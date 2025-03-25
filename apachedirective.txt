@@ -1,0 +1,11 @@
+ServerName sms.com
+DocumentRoot /var/www/clients/client2/web4/web/dist
+
+<Directory /var/www/clients/client2/web4/web/dist>
+    Options Indexes FollowSymLinks
+    AllowOverride All
+    Require all granted
+</Directory>
+
+ErrorLog ${APACHE_LOG_DIR}/error.log
+CustomLog ${APACHE_LOG_DIR}/access.log combined

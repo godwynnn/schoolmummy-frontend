@@ -1,0 +1,50 @@
+<div class="tab-pane fade show" id="nav-participants" role="tabpanel"
+aria-labelledby="nav-participants-tab">
+<div class="single-course-details p-3 rounded-4">
+
+    <div class="">
+        <div class="p-2 bg-light rounded-4 mb-1">
+            <button style="height: 40px;width: 40px;"
+                class="btn p-0 rounded-circle btn-light bg-white">
+                {% if request.user.avatar %}
+                <img src="participant.user.avatar.url" alt=""
+                    class="rounded-circle border">
+                
+                <span class="uk-text-bold text-primary"
+                    style="font-size: 18px;">request.user.first_name.0</span>
+                
+
+            </button>
+            <span>request.user.get_full_name
+
+                <span class="text-gray"> (You)</span> </span>
+        </div>
+
+    </div>
+
+    {% for participant in participants %}
+    {% if participant.user.id == request.user.id %}
+    
+    <div class="">
+        <div class="p-2 bg-light rounded-4 mb-1">
+            <button style="height: 40px;width: 40px;"
+                class="btn p-0 rounded-circle btn-light bg-white">
+                {% if participant.user.avatar %}
+                <img src="participant.user.avatar.url" alt=""
+                    class="rounded-circle border">
+                
+                <span class="uk-text-bold text-primary"
+                    style="font-size: 18px;">participant.user.first_name.0</span>
+                
+
+            </button>
+            <span>participant.user.get_full_name
+                {% if participant.user.id == request.user.id %}
+                <span class="text-gray"> (You)</span>  </span>
+        </div>
+    </div>
+    
+    {% endfor %}
+
+</div>
+</div>
