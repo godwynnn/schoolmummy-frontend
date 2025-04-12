@@ -1,0 +1,36 @@
+import { XMarkIcon } from "@heroicons/react/24/outline";
+import React from "react";
+
+function SelectedOptions({ options, setSelectedOptions, setOriginalOptions }) {
+  return (
+    options.length > 0 && (
+      <div className="flex-row flex gap-1 mt-4 w-full flex-wrap justify-center">
+        {options.map((option, index) => (
+          <div className="border border-blue-600 px-2 py-1 rounded-md justify-between flex-row gap-1 items-center flex">
+            <p className="font-poppins-regular text-sm text-blue-800 capitalize">
+              {option}
+            </p>
+            <div className=" cursor-pointer">
+              <XMarkIcon
+                width={15}
+                color={"black"}
+                className=""
+                onClick={() => {
+                  setOriginalOptions((current) => [...current, option]);
+                  setSelectedOptions((current) => [
+                    ...current.filter(
+                      (selectedOption, _) =>
+                        selectedOption.toLowerCase() != option.toLowerCase()
+                    ),
+                  ]);
+                }}
+              ></XMarkIcon>
+            </div>
+          </div>
+        ))}
+      </div>
+    )
+  );
+}
+
+export default SelectedOptions;

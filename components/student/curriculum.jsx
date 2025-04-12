@@ -1,12 +1,12 @@
 
 {% if classroom.course.is_foundation and modules %}
-<div class="mt-4">
-    <ul class="uk-nav-default shadow-none uk-width-1-1 border rounded-3 p-0 overflow-hidden" uk-nav>
+<div className="mt-4">
+    <ul className="uk-nav-default shadow-none uk-width-1-1 border rounded-3 p-0 overflow-hidden" uk-nav>
         {% for module in modules %}
 
-        <li class="uk-parent">
-            <a href="#" class="text-dark p-3 {% cycle 'bg-white' 'bg-light' %}">module.subject
-                <span class=" px-2 bg-primary-blue-light rounded-3 text-dark">
+        <li className="uk-parent">
+            <a href="#" className="text-dark p-3 {% cycle 'bg-white' 'bg-light' %}">module.subject
+                <span className=" px-2 bg-primary-blue-light rounded-3 text-dark">
                     module.duration_hourhr.module.duration_minutes
                     min</span>
                 {% for topic in topics %}
@@ -18,11 +18,11 @@
                     {% endfor %}
             </a>
 
-            <ul class="uk-nav-sub uk-margin-left">
+            <ul className="uk-nav-sub uk-margin-left">
                 {% for topic in topics %}
                 {% if topic.module.id == module.id %}
 
-                <li class="p-1 border-bottom">topic.title</li>
+                <li className="p-1 border-bottom">topic.title</li>
 
                 
                 {% endfor %}
@@ -35,22 +35,22 @@
 </div>
 
 {% for level in course.levels.all %}
-<div class="mt-4" id="nav-level.id">
-    <ul class="uk-nav-default shadow-none uk-width-1-1 border rounded-3 overflow-hidden" uk-nav>
-        <li class="uk-parent ">
-            <a href="" class="text-dark p-3 uk-text-lead bg-gray">level.name
+<div className="mt-4" id="nav-level.id">
+    <ul className="uk-nav-default shadow-none uk-width-1-1 border rounded-3 overflow-hidden" uk-nav>
+        <li className="uk-parent ">
+            <a href="" className="text-dark p-3 uk-text-lead bg-gray">level.name
                 <span uk-nav-parent-icon></span>
             </a>
-            <ul class="uk-nav-sub p-3 rounded-3">
+            <ul className="uk-nav-sub p-3 rounded-3">
 
 
 
-                <ul class="uk-nav-default shadow-none uk-width-1-1 border rounded-3 p-0 overflow-hidden" uk-nav>
+                <ul className="uk-nav-default shadow-none uk-width-1-1 border rounded-3 p-0 overflow-hidden" uk-nav>
                     {% for module in modules %}
                     {% if module.level == level %}
-                    <li class="uk-parent">
-                        <a href="#" class="text-dark p-3 {% cycle 'bg-white' 'bg-light' %}">module.subject
-                            <span class=" px-2 bg-primary-blue-light rounded-3 text-dark">
+                    <li className="uk-parent">
+                        <a href="#" className="text-dark p-3 {% cycle 'bg-white' 'bg-light' %}">module.subject
+                            <span className=" px-2 bg-primary-blue-light rounded-3 text-dark">
                                 module.duration_hourhr.module.duration_minutes
                                 min</span>
                             {% for topic in topics %}
@@ -63,11 +63,11 @@
                                 {% endfor %}
                         </a>
 
-                        <ul class="uk-nav-sub uk-margin-left">
+                        <ul className="uk-nav-sub uk-margin-left">
                             {% for topic in topics %}
                             {% if topic.module.id == module.id %}
 
-                            <li class="p-1 border-bottom">topic.title</li>
+                            <li className="p-1 border-bottom">topic.title</li>
 
                             
                             {% endfor %}

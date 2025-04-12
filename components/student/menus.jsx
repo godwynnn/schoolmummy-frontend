@@ -1,14 +1,50 @@
+import { ClipboardDocumentListIcon, DocumentIcon, HomeIcon, TableCellsIcon, UsersIcon } from "@heroicons/react/24/outline";
+import { ComputerRounded, School, SchoolOutlined, SchoolRounded } from "@mui/icons-material";
+import React from "react";
+import { Link } from "react-router-dom";
 
-<li class=""><a class="btn btn-white p-3 px-1 text-dark uk-child-width-expand uk-grid-small m-0"
-    uk-grid href="{% url 'student_dashboard' %}">
-    <i class="fa fa-home uk-margin-small-right uk-width-1-6 m-0"></i><span
-        class="uk-text-left  uk-text-normal ">Home</span> </a></li>
-<li class=""><a class="btn btn-white p-3  px-1 text-dark uk-child-width-expand uk-grid-small m-0"
-    uk-grid href="{% url 'student_application' %}">
-    <i class="fa fa-list uk-margin-small-right uk-width-1-6 m-0"></i><span
-        class="uk-text-left  uk-text-normal ">Applications</span> </a></li>
+function Menu() {
+  return (
+    <>
+      <li className="">
+        <a className="flex-col flex justify-items-center items-center hover:bg-teal-100 rounded-2xl p-3" href="">
+          <HomeIcon width={20} color="black"></HomeIcon>
+          <span className="text-sm">Home</span>{" "}
+        </a>
+      </li>
+      <li className="">
+        <Link to={'/student/result'} className="flex-col flex justify-items-center items-center hover:bg-teal-100 rounded-2xl p-3" href="">
+          <TableCellsIcon width={20} color="black"></TableCellsIcon>
+          <span className="text-sm">Results</span>{" "}
+        </Link>
+      </li>
+      <li className="">
+        <Link to={'/comingsoon'} className="flex-col flex justify-items-center items-center hover:bg-teal-100 rounded-2xl p-3" href="">
+          <ComputerRounded width={20} color="black"></ComputerRounded>
+          <span className="text-sm">CBT</span>{" "}
+        </Link>
+      </li>
+      <li className="">
+        <Link className="flex-col flex justify-items-center items-center hover:bg-teal-100 rounded-2xl p-3" to="/student/admission">
+          <SchoolOutlined width={20} color="black"></SchoolOutlined>
+          <span className="text-sm">Admission</span>{" "}
+        </Link>
+      </li>
 
-<li class=""><a class="btn btn-white p-3  px-1 text-dark uk-child-width-expand uk-grid-small m-0"
-    uk-grid href="{% url 'student_my_classrooms' %}">
-    <i class="fa fa-chalkboard-teacher uk-margin-small-right uk-width-1-6 m-0"></i><span
-        class="uk-text-left uk-text-normal ">Classrooms</span> </a></li>
+      <li className="">
+        <Link className="flex-col flex justify-items-center items-center hover:bg-teal-100 rounded-2xl p-3" to={'/comingsoon'}>
+          <UsersIcon width={20} color="black"></UsersIcon>
+          <span className="text-sm">Classrooms</span>{" "}
+        </Link>
+      </li>
+      <li className="">
+        <Link className="flex-col flex justify-items-center items-center hover:bg-orange-100 rounded-2xl p-3" to={'/comingsoon'}>
+         <img src="/images/gemini.PNG" className="w-15" alt="" />
+          <span className="text-sm">AI</span>{" "}
+        </Link>
+      </li>
+    </>
+  );
+}
+
+export default Menu;

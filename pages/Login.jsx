@@ -17,44 +17,44 @@ function Login() {
     });
     const navigate = useNavigate();
     const submitLogin = async (e) => {
-        setIsLoading(true);
+
+        setIsLoading(()=>true);
         e.preventDefault();
         POST({ url: "/auth/token", body: loginForm })
             .then((response) => {
                 if (response.status == "success") {
-                   get_authenticated_user().then((user)=>{
-                    localStorage.setItem("user", JSON.stringify(user));
-                    setUser(() => user)
-                    console.log('New user')
-                    console.log(user)
-                    toastMessage("success", "Logged in successfully");
-                    navigate("/");
+                    get_authenticated_user().then((user) => {
+                        localStorage.setItem("user", JSON.stringify(user));
+                        setUser(() => user)
+                        toastMessage("success", "Logged in successfully");
+                        navigate("/");
+                        setIsLoading(()=>false);
+
                     })
                 } else if (response.error) {
                     toastMessage("error", response.error);
+                    setIsLoading(()=>false);
+
                 }
             })
             .catch((error) => {
-                setIsLoading(false);
+                toastMessage('error',error)
+                setIsLoading(()=>false);
             });
-        setIsLoading(false);
+    
     };
 
     return (
         <>
             <div className="flex min-h-full flex-1 flex-col justify-center px-6 py-12 lg:px-8">
                 <div className="sm:mx-auto sm:w-full sm:max-w-sm">
-                    <img
-                        alt="Your Company"
-                        src="/images/lyron_logo.png"
-                        className="mx-auto h-5 w-30"
-                    />
-                    <h2 className="mt-10 text-center text-2xl/9 font-bold tracking-tight text-gray-900">
+
+                    <h2 className="mt-10 text-center text-2xl/9 font-semibold tracking-tight text-gray-900">
                         Sign in to your account
                     </h2>
                 </div>
 
-                <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+                <div className="mt-10 mx-auto w-full max-w-sm">
                     <form onSubmit={submitLogin} method="POST" className="space-y-6">
                         <div>
                             <Input
@@ -64,10 +64,10 @@ function Login() {
                                 name={"email"}
                                 required={"1"}
                                 value={loginForm.email}
-                                onChange={(e) => {
+                                onChange={(value) => {
                                     setLoginForm((current) => ({
                                         ...current,
-                                        email: e.target.value,
+                                        email:value,
                                     }));
                                 }}
                             ></Input>
@@ -80,10 +80,10 @@ function Login() {
                                 name={"password"}
                                 required={"1"}
                                 value={loginForm.password}
-                                onChange={(e) => {
+                                onChange={(value) => {
                                     setLoginForm((current) => ({
                                         ...current,
-                                        password: e.target.value,
+                                        password:value,
                                     }));
                                 }}
                             ></Input>

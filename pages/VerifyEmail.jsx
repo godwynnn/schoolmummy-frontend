@@ -56,7 +56,7 @@ function VerifyEmail() {
                         src="/images/lyron_logo.png"
                         className="mx-auto h-10 w-auto"
                     />
-                    <h2 className="mt-10 text-center text-2xl/9 font-bold tracking-tight text-gray-900">
+                    <h2 className="mt-10 text-center text-2xl/9 font-semibold tracking-tight text-gray-900">
                         Email verification
                     </h2>
                 </div>
@@ -64,7 +64,7 @@ function VerifyEmail() {
                 <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
                     <form onSubmit={submitVerifyEmailForm} method="POST" className="space-y-6">
                         <div>
-                            Check your email <span className="font-bold">{state.email}</span>  for 4-digits code sent to you.
+                            Check your email <span className="font-semibold">{state.email}</span>  for 4-digits code sent to you.
                         </div>
                         <div>
                             <Input label={'4-digits code'} id={'code'} type={'text'} name={'code'} required={'1'} placeholder={'Enter 4-digits code'}

@@ -78,8 +78,8 @@ function EvCharger() {
             </section>
             <section className="lg:flex-row flex-col flex p-10  w-full justify-between lg:items-center">
                 <div className="lg:p-20 lg:pr-32 flex-1">
-                    <p className="text-5xl text-orange-400 font-bold">Power your way</p>
-                    <p className="text-5xl text-orange-600 font-bold mt-5">Your life</p>
+                    <p className="text-5xl text-orange-400 font-semibold">Power your way</p>
+                    <p className="text-5xl text-orange-600 font-semibold mt-5">Your life</p>
                     <p className="mt-5 text-xl text-gray-800">
                         LyronEnergy is the smart energy ecosystem that puts you in control
                         of your own solar power production and management.

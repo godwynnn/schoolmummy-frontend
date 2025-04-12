@@ -1,0 +1,169 @@
+import React, { useEffect, useState } from "react";
+import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
+import SelectedOptions from "./SelectedOptions";
+import { ArrowDropDown, ChevronLeft } from "@mui/icons-material";
+import { ChevronDownIcon } from "@heroicons/react/24/outline";
+import { ChevronUpDownIcon } from "@heroicons/react/20/solid";
+function Select({
+  label,
+  multiple,
+  options,
+  setOptions,
+  title,
+  selected,
+  value,
+  placeholder,
+  onChange,
+  id,
+  name,
+  type,
+  required,
+  autoComplete,
+  className,
+}) {
+  const [selectOptions, setSelectOptions] = useState(options);
+
+  const [selectedOptionsList, setSelectedOptionsList] = useState([]);
+
+  useEffect(() => {
+    if (multiple) {
+      let value = [];
+      let selectedOptions = [];
+      if (selected?.length > 0) {
+        for (let i = 0; i < selected.length; i++) {
+          for (let opt = 0; opt < selectOptions?.length; opt++) {
+            if (selectOptions[opt].toLowerCase() == selected[i])
+              selectedOptions.push(selectOptions[opt]);
+          }
+          setSelectedOptionsList((current) =>
+            Array.from(new Set([...current, ...selectedOptions]))
+          );
+        }
+      }
+      for (let i = 0; i < selectedOptionsList.length; i++) {
+        value.push(selectedOptionsList[i].toLowerCase());
+      }
+      setOptions((current) => value.join("|"));
+    }
+    let unSelectedOptions = selectOptions;
+    for (let usOpt = 0; usOpt < unSelectedOptions?.length; usOpt++) {
+      for (let sOtp = 0; sOtp < selectedOptionsList.length; sOtp++) {
+        unSelectedOptions = unSelectedOptions.filter(
+          (option) => option.toLowerCase() != selectedOptionsList[sOtp].toLowerCase()
+        );
+      }
+    }
+    setSelectOptions(() => unSelectedOptions);
+  }, []);
+
+  useEffect(() => {
+    let value = [];
+    for (let i = 0; i < selectedOptionsList.length; i++) {
+      value.push(selectedOptionsList[i].toLowerCase());
+    }
+    setOptions((current) => value.join("|"));
+  }, [selectedOptionsList]);
+
+  return (
+    <>
+      <div className="relative">
+        <label
+          for="countries"
+          class="block mb-2 text-sm font-medium text-gray-900 "
+        >
+          {label}
+        </label>
+        {multiple ? (
+          <>
+            <Popover className={"relative w-full"}>
+              <PopoverButton className="rounded-md text-sm flex justify-items-center w-full">
+                <div className="relative w-full">
+                  <input
+                    placeholder={title}
+                    type="text"
+                    class="bg-gray-50 border cursor-pointer border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 
+                focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 
+                 dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                  />
+                  <ChevronDownIcon
+                    width={13}
+                    fontWeight={900}
+                    className="absolute right-1 top-1/3 font-extrabold"
+                  />
+                </div>
+              </PopoverButton>
+              <PopoverPanel
+                transition
+                style={{
+                  maxHeight: "200px",
+                }}
+                className="overflow-y-auto absolute z-10 bg-white w-[300px] drop-shadow-2xl flex-col mt-2 flex  transition data-closed:translate-y-1 data-closed:opacity-0 data-enter:duration-200 data-enter:ease-out data-leave:duration-150 data-leave:ease-in"
+              >
+                <div className="">
+                  <div className="">
+                    <ul>
+                      <li className="py-2 px-3 border-t border-t-gray-200">
+                        {title}
+                      </li>
+                      {selectOptions?.length > 0 ? (
+                        selectOptions?.map((option, index) => (
+                          <li
+                            onClick={() => {
+                              setSelectedOptionsList((current) => [
+                                ...current,
+                                option,
+                              ]);
+                              setSelectOptions((current) => [
+                                ...current.filter(
+                                  (selectedOption, _) =>
+                                    selectedOption != option
+                                ),
+                              ]);
+                            }}
+                            value={option}
+                            className="flex-row cursor-pointer hover:bg-gray-100 py-2 px-3 border-t border-t-gray-200 flex items-center"
+                          >
+                            <span className="text-sm capitalize">{option}</span>
+                          </li>
+                        ))
+                      ) : (
+                        <li className="py-2 px-3 border-t border-t-gray-200 text-center">
+                          No option to select
+                        </li>
+                      )}
+                    </ul>
+                  </div>
+                </div>
+              </PopoverPanel>
+            </Popover>
+            <SelectedOptions
+              options={selectedOptionsList}
+              setSelectedOptions={setSelectedOptionsList}
+              setOriginalOptions={setSelectOptions}
+            />
+          </>
+        ) : (
+          <select
+            onChange={(e) => onChange(e.target.value)}
+            required={required}
+            id="countries"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 capitalize
+             focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 
+              dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          >
+            <option selected value={""}>
+              {title}
+            </option>
+            {selectOptions?.map((option, index) => (
+              <option value={option} selected={option == selected} className="capitalize">
+                {option}
+              </option>
+            ))}
+          </select>
+        )}
+      </div>
+    </>
+  );
+}
+
+export default Select;

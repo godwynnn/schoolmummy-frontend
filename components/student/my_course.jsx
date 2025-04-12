@@ -1,27 +1,27 @@
 {% load humanize %}
 
-<div class="bg-white col-sm-6 col-lg-4 col-xl-4 p-2">
+<div className="bg-white col-sm-6 col-lg-4 col-xl-4 p-2">
 
 
-        <a href="{% url 'classroom_dashboard' %}?id=course.classroom.id" target="_blank" class="btn btn-white uk-text-left border rounded-4">
-            <span class="text-dark uk-text-large uk-margin-remove ">course.course.name
+        <a href="{% url 'classroom_dashboard' %}?id=course.classroom.id" target="_blank" className="btn btn-white uk-text-left border rounded-4">
+            <span className="text-dark uk-text-large uk-margin-remove ">course.course.name
           </span> <br>
         {% if not course.course.is_foundation %}
-       <span class="text-primary bg-primary-blue-light rounded-pill p-1 px-2">course.level.name </span>  <br>
+       <span className="text-primary bg-primary-blue-light rounded-pill p-1 px-2">course.level.name </span>  <br>
         
-       <span class="text-primary bg-primary-blue-light rounded-pill p-1 px-2">Foundation</span>  <br>
+       <span className="text-primary bg-primary-blue-light rounded-pill p-1 px-2">Foundation</span>  <br>
 
         
 
         <br>
-        <i class="fa fa-circle-notch me-2"></i>
+        <i className="fa fa-circle-notch me-2"></i>
 
         {% if course.status == 'in progress' %}
-        <span class="text-blue">In progress </span>
+        <span className="text-blue">In progress </span>
         {% elif course.status == 'completed' %}
-        <span class="text-green"> Completed </span>
+        <span className="text-green"> Completed </span>
         {% elif course.status == 'not started' %}
-        <span class="text-gray">
+        <span className="text-gray">
             Not started
         </span> 
         

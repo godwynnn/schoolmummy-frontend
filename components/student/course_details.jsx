@@ -2,18 +2,18 @@
 
 {% block content %}
 
-<section class="page-wrapper p-4">
-    <div class="tutori-course-content ">
-        <div class="container">
-            <div class="row justify-content-center">
+<section className="page-wrapper p-4">
+    <div className="tutori-course-content ">
+        <div className="container">
+            <div className="row justify-content-center">
 
-                <div class="col-12">
-                    <p class="font-md uk-text-bold">course.name</p>
+                <div className="col-12">
+                    <p className="font-md uk-text-bold">course.name</p>
                     {% if course.is_foundation %}
-                    <p class="">
-                        <span class="p-1 border border-2 uk-text-bold border-primary rounded-2 text-primary">Foundation
+                    <p className="">
+                        <span className="p-1 border border-2 uk-text-bold border-primary rounded-2 text-primary">Foundation
                             course</span>
-                        <span class="bg-dark text-white p-1 rounded-2 px-2 uk-text-bold">Free</span>
+                        <span className="bg-dark text-white p-1 rounded-2 px-2 uk-text-bold">Free</span>
                     </p>
                     
                 </div>
@@ -21,102 +21,102 @@
 
                 
                 {% if pending %}
-                <div class="col-12 mt-4">
-                    <button class="bg-light text-gray  rounded-3"><i class="fa fa-plus"></i> Add course</button>
+                <div className="col-12 mt-4">
+                    <button className="bg-light text-gray  rounded-3"><i className="fa fa-plus"></i> Add course</button>
                     <div uk-dropdown="mode:hover;" style="left: 0px !important;width: 200px;"
-                        class="p-3 rounded-4 shadow-none bg-gray-dark">
-                        <p class="text-white">You already have a running program. Complete it to add
+                        className="p-3 rounded-4 shadow-none bg-gray-dark">
+                        <p className="text-white">You already have a running program. Complete it to add
                             another</p>
 
                     </div>
                 </div>
                 {% elif in_progress %}
-                <div class="col-12 mt-4">
-                    <button class="bg-light text-gray  rounded-3"><i class="fa fa-plus"></i> Add course</button>
+                <div className="col-12 mt-4">
+                    <button className="bg-light text-gray  rounded-3"><i className="fa fa-plus"></i> Add course</button>
                     <div uk-dropdown="mode:hover;" style="left: 0px !important;width: 200px;"
-                        class="p-3 rounded-4 shadow-none bg-gray-dark">
-                        <p class="text-white">You already have a running program on this course. Complete it to add
+                        className="p-3 rounded-4 shadow-none bg-gray-dark">
+                        <p className="text-white">You already have a running program on this course. Complete it to add
                             another</p>
 
                     </div>
                 </div>
                 {% elif not next_session %}
-                <div class="col-12 mt-4">
-                    <button class="bg-light text-gray  rounded-3"><i class="fa fa-plus"></i> Add course</button>
+                <div className="col-12 mt-4">
+                    <button className="bg-light text-gray  rounded-3"><i className="fa fa-plus"></i> Add course</button>
                     <div uk-dropdown="mode:hover;" style="left: 0px !important;width: 200px;"
-                        class="p-3 rounded-4 shadow-none bg-gray-dark">
-                        <p class="text-white">There is no upcoming session yet. Check back later</p>
+                        className="p-3 rounded-4 shadow-none bg-gray-dark">
+                        <p className="text-white">There is no upcoming session yet. Check back later</p>
 
                     </div>
                 </div>
                 
 
-                <div class="col-12 mt-4">
-                    <a href="{% url 'student_add_course' %}?id=course.id" class="btn btn-primary rounded-3"><i
-                            class="fa fa-plus"></i> Add course</a>
+                <div className="col-12 mt-4">
+                    <a href="{% url 'student_add_course' %}?id=course.id" className="btn btn-primary rounded-3"><i
+                            className="fa fa-plus"></i> Add course</a>
                 </div>
                 
                 
 
-                <!-- <p class="uk-text-lead uk-text-bold mt-5 border-bottom text-gray">Summary</p> -->
-                <div class="row">
-                    <p class="uk-text-bold mt-5 uk-text-lead">Your applications</p>
+                <!-- <p className="uk-text-lead uk-text-bold mt-5 border-bottom text-gray">Summary</p> -->
+                <div className="row">
+                    <p className="uk-text-bold mt-5 uk-text-lead">Your applications</p>
 
                     {% if course_applications %}
                     {% for application in course_applications %}
-                    <div class="col-lg-6 col-xl-6 col-sm-6 mt-3">
-                        <div class="rounded-4 p-3 border bg-white">
+                    <div className="col-lg-6 col-xl-6 col-sm-6 mt-3">
+                        <div className="rounded-4 p-3 border bg-white">
                             {% if not application.course.is_foundation %}
-                            <p class="uk-text-bold"> <span
-                                    class="p-2 bg-primary-blue-light rounded-5 px-4 text-primary">application.level.name</span>
+                            <p className="uk-text-bold"> <span
+                                    className="p-2 bg-primary-blue-light rounded-5 px-4 text-primary">application.level.name</span>
                             </p>
                             
-                            <p class=" mt-1"><span class="uk-text-bold uk-margin-small-right"><i
-                                        class="far fa-clock"></i> </span>
+                            <p className=" mt-1"><span className="uk-text-bold uk-margin-small-right"><i
+                                        className="far fa-clock"></i> </span>
                                 {% if application.course.is_foundation %}
                                 application.course.duration
                                 
                                 application.level.duration
                                 
                             </p>
-                            <p><span class="uk-text-bold  uk-margin-small-right"> <i
-                                        class="fa fa-circle-notch"></i></span> application.status
+                            <p><span className="uk-text-bold  uk-margin-small-right"> <i
+                                        className="fa fa-circle-notch"></i></span> application.status
                             </p>
                         </div>
 
                     </div>
                     {% endfor %}
                     
-                    <div class="col-12 uk-text-center">
+                    <div className="col-12 uk-text-center">
                         <p>You have no previous application</p>
                     </div>
 
                     
-                    <div class="col-12">
+                    <div className="col-12">
 
                     </div>
                 </div>
-                <div class="row mt-5">
+                <div className="row mt-5">
 
-                    <div class="col-lg-12 col-xl-12">
+                    <div className="col-lg-12 col-xl-12">
 
 
-                        <!-- <div class="course-header-wrapper">
-                                <div class="course-thumb">
-                                    <img src="assets/images/course/lg-course.html" alt="" class="img-fluid w-100">
+                        <!-- <div className="course-header-wrapper">
+                                <div className="course-thumb">
+                                    <img src="assets/images/course/lg-course.html" alt="" className="img-fluid w-100">
                                 </div>
 
-                                <div class="course-single-header">
-                                    <h2 class="course-title">course.name </h2>
+                                <div className="course-single-header">
+                                    <h2 className="course-title">course.name </h2>
                                     <p>course.short_description
                                     </p>
                                     {% if course.student_count == 0 %}
 
                                     
-                                    <div class="course-header-meta">
-                                        <ul class="inline-list list-info">
+                                    <div className="course-header-meta">
+                                        <ul className="inline-list list-info">
 
-                                            <li><i class="fa fa-user me-2"></i>course.student_count enrolled
+                                            <li><i className="fa fa-user me-2"></i>course.student_count enrolled
                                                 students
                                             </li>
                                         </ul>
@@ -127,37 +127,37 @@
 
 
                         <div>
-                            <ul class="uk-child-width-expand nav nav-tabs course-nav border-bottom" uk-tab id="nav-tab"
+                            <ul className="uk-child-width-expand nav nav-tabs course-nav border-bottom" uk-tab id="nav-tab"
                                 role="tablist">
-                                <li class=""><a class="nav-item nav-link active" id="nav-home-tab" data-bs-toggle="tab"
+                                <li className=""><a className="nav-item nav-link active" id="nav-home-tab" data-bs-toggle="tab"
                                         href="#nav-home" role="tab" aria-controls="nav-home-tab"
                                         aria-selected="true">Description</a></li>
-                                <li><a href="#nav-topics" class="nav-item nav-link" id="nav-topics-tab"
+                                <li><a href="#nav-topics" className="nav-item nav-link" id="nav-topics-tab"
                                         data-bs-toggle="tab">Curriculum</a></li>
 
                             </ul>
                         </div>
-                        <div class="tab-content tutori-course-content mt-4" id="nav-tabContent">
-                            <div class="tab-pane fade show active" id="nav-home" role="tabpanel"
+                        <div className="tab-content tutori-course-content mt-4" id="nav-tabContent">
+                            <div className="tab-pane fade show active" id="nav-home" role="tabpanel"
                                 aria-labelledby="nav-home-tab">
-                                <div class="single-course-details ">
+                                <div className="single-course-details ">
                                     <p>course.full_description</p>
 
                                 </div>
                             </div>
 
-                            <div class="tab-pane fade" id="nav-topics" role="tabpanel" aria-labelledby="nav-topics-tab">
+                            <div className="tab-pane fade" id="nav-topics" role="tabpanel" aria-labelledby="nav-topics-tab">
 
                                 {% if course.is_foundation and modules %}
-                                <div class="mt-4">
-                                    <ul class="uk-nav-default shadow-none uk-width-1-1 border rounded-3 p-0 overflow-hidden"
+                                <div className="mt-4">
+                                    <ul className="uk-nav-default shadow-none uk-width-1-1 border rounded-3 p-0 overflow-hidden"
                                         uk-nav>
                                         {% for module in modules %}
 
-                                        <li class="uk-parent">
+                                        <li className="uk-parent">
                                             <a href="#"
-                                                class="text-dark p-3 {% cycle 'bg-white' 'bg-light' %}">module.subject
-                                                <span class=" px-2 bg-primary-blue-light rounded-3 text-dark">
+                                                className="text-dark p-3 {% cycle 'bg-white' 'bg-light' %}">module.subject
+                                                <span className=" px-2 bg-primary-blue-light rounded-3 text-dark">
                                                     module.duration_hourhr.module.duration_minutes
                                                     min</span>
                                                 {% for topic in topics %}
@@ -169,11 +169,11 @@
                                                     {% endfor %}
                                             </a>
 
-                                            <ul class="uk-nav-sub uk-margin-left">
+                                            <ul className="uk-nav-sub uk-margin-left">
                                                 {% for topic in topics %}
                                                 {% if topic.module.id == module.id %}
 
-                                                <li class="p-1 border-bottom">topic.title</li>
+                                                <li className="p-1 border-bottom">topic.title</li>
 
                                                 
                                                 {% endfor %}
@@ -185,26 +185,26 @@
 
                                 </div>
                                 {% for level in course.levels.all %}
-                                <div class="mt-4" id="nav-level.id">
-                                    <ul class="uk-nav-default shadow-none uk-width-1-1 border rounded-3 overflow-hidden"
+                                <div className="mt-4" id="nav-level.id">
+                                    <ul className="uk-nav-default shadow-none uk-width-1-1 border rounded-3 overflow-hidden"
                                         uk-nav>
-                                        <li class="uk-parent ">
-                                            <a href="" class="text-dark p-3 uk-text-lead bg-gray">level.name
+                                        <li className="uk-parent ">
+                                            <a href="" className="text-dark p-3 uk-text-lead bg-gray">level.name
                                                 <span uk-nav-parent-icon></span>
                                             </a>
-                                            <ul class="uk-nav-sub p-3 rounded-3">
+                                            <ul className="uk-nav-sub p-3 rounded-3">
 
 
 
-                                                <ul class="uk-nav-default shadow-none uk-width-1-1 border rounded-3 p-0 overflow-hidden"
+                                                <ul className="uk-nav-default shadow-none uk-width-1-1 border rounded-3 p-0 overflow-hidden"
                                                     uk-nav>
                                                     {% for module in modules %}
                                                     {% if module.level == level %}
-                                                    <li class="uk-parent">
+                                                    <li className="uk-parent">
                                                         <a href="#"
-                                                            class="text-dark p-3 {% cycle 'bg-white' 'bg-light' %}">module.subject
+                                                            className="text-dark p-3 {% cycle 'bg-white' 'bg-light' %}">module.subject
                                                             <span
-                                                                class=" px-2 bg-primary-blue-light rounded-3 text-dark">
+                                                                className=" px-2 bg-primary-blue-light rounded-3 text-dark">
                                                                 module.duration_hourhr.module.duration_minutes
                                                                 min</span>
                                                             {% for topic in topics %}
@@ -217,11 +217,11 @@
                                                                 {% endfor %}
                                                         </a>
 
-                                                        <ul class="uk-nav-sub uk-margin-left">
+                                                        <ul className="uk-nav-sub uk-margin-left">
                                                             {% for topic in topics %}
                                                             {% if topic.module.id == module.id %}
 
-                                                            <li class="p-1 border-bottom">topic.title</li>
+                                                            <li className="p-1 border-bottom">topic.title</li>
 
                                                             
                                                             {% endfor %}

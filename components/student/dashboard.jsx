@@ -1,62 +1,62 @@
 import React from 'react'
 
-function dashboard() {
+function Dashboard() {
   return (
-    <section class="section-instructors p-4">
-    <div class="container" uk-grid>
-        <div class="uk-width-1-6@s uk-width-1-2 mt-2 p-1">
-            <a href="{% url 'student_results' %}" class="uk-height-small btn-primary bg-2 uk-width-1-1 btn uk-text-left shadow-lg
+    <section className="section-instructors p-4">
+    <div className="container" uk-grid>
+        <div className="uk-width-1-6@s uk-width-1-2 mt-2 p-1">
+            <a href="{% url 'student_results' %}" className="uk-height-small btn-primary bg-2 uk-width-1-1 btn uk-text-left shadow-lg
             rounded-4 p-3">
-                <span class="text-white uk-margin-remove ">My result
+                <span className="text-white uk-margin-remove ">My result
                 </span>
 
-                <i class="fa fa-file-invoice fa-2x uk-position-bottom-right mb-3 uk-margin-right"></i>
+                <i className="fa fa-file-invoice fa-2x uk-position-bottom-right mb-3 uk-margin-right"></i>
             </a>
 
         </div>
 
-        <div class="uk-width-1-6@s uk-width-1-2 mt-2 p-1">
+        <div className="uk-width-1-6@s uk-width-1-2 mt-2 p-1">
             <a href="{% url 'student_scores' %}" 
-            class="uk-button-default uk-height-small btn-primary bg-3 uk-width-1-1 btn uk-text-left shadow-lg
+            className="uk-button-default uk-height-small btn-primary bg-3 uk-width-1-1 btn uk-text-left shadow-lg
             rounded-4 p-3">
-                <span class="text-white uk-margin-remove ">My Scores
+                <span className="text-white uk-margin-remove ">My Scores
                 </span>
-                <i class="fa fa-calculator fa-2x uk-position-bottom-right mb-3 uk-margin-right"></i>
+                <i className="fa fa-calculator fa-2x uk-position-bottom-right mb-3 uk-margin-right"></i>
 
             </a>
 
         </div>
 
-        <div class="uk-width-1-6@s uk-width-1-2 mt-2 p-1">
+        <div className="uk-width-1-6@s uk-width-1-2 mt-2 p-1">
 
 
             <a href="{% url 'student_id_card' %}" 
-            class="uk-button-default uk-height-small btn-primary bg-4 uk-width-1-1 btn uk-text-left shadow-lg
+            className="uk-button-default uk-height-small btn-primary bg-4 uk-width-1-1 btn uk-text-left shadow-lg
             rounded-4 p-3">
-                <span class="text-white uk-margin-remove ">My ID Card
+                <span className="text-white uk-margin-remove ">My ID Card
                 </span>
-                <i class="fa fa-id-card fa-2x uk-position-bottom-right mb-3 uk-margin-right"></i>
+                <i className="fa fa-id-card fa-2x uk-position-bottom-right mb-3 uk-margin-right"></i>
 
             </a>
 
         </div>
     </div>
-    <div class="container mt-4">
+    <div className="container mt-4">
 
         <div>
-            <p class="uk-text-lead uk-text-bold">Your active classrooms</p>
+            <p className="uk-text-lead uk-text-bold">Your active classrooms</p>
 
-            <div class="uk-child-width-expand uk-grid-small m-0" uk-grid>
+            <div className="uk-child-width-expand uk-grid-small m-0" uk-grid>
                 { }
 
             </div>
         </div>
-        <div class="mt-4">
+        <div className="mt-4">
 
-            <div class="bg-light rounded-5 p-4">
-                <span class=" uk-text-bold bg-info-light rounded-pill p-2">Announcement</span>
+            <div className="bg-light rounded-5 p-4">
+                <span className=" uk-text-bold bg-info-light rounded-pill p-2">Announcement</span>
 
-                <p class="mt-4">No announcement for now</p>
+                <p className="mt-4">No announcement for now</p>
 
             </div>
 
@@ -68,5 +68,5 @@ function dashboard() {
   )
 }
 
-export default dashboard
+export default Dashboard
 

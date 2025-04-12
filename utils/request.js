@@ -1,11 +1,8 @@
 import axios from "axios";
-
-const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT
-
-
+const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 const refreshToken = async () => {
-    const response = await axios
+  const response = await axios
     .post(ENDPOINT + "/auth/token/refresh", {}, { withCredentials: true })
     .catch((error) => {});
   return response;
@@ -20,13 +17,14 @@ export const GET = async ({ url, token = "" }) => {
     .catch(async (error) => {
       if (error.response.status == 401) {
         const refresh_reponse = await refreshToken();
-        if (refresh_reponse?.data['refreshed'] == true) {
+        if (refresh_reponse?.data["refreshed"] == true) {
           return await axios
             .get(url, { withCredentials: true })
             .catch((error) => {
               return { error: error, status: "error" };
             });
         } else {
+          localStorage.clear();
           return { error: error, status: "error" };
         }
       }
@@ -34,12 +32,10 @@ export const GET = async ({ url, token = "" }) => {
 
   if (response?.data) {
     return response.data;
-  }
-  else{
-    return {}
+  } else {
+    return {};
   }
 };
-
 
 export const POST = async ({
   url,
@@ -50,28 +46,75 @@ export const POST = async ({
 }) => {
   url = ENDPOINT + url;
   let headers = { ...headersObj };
-   headers["Content-Type"]="application/json";
-  token ? (headers["Authorization"] = "Token " + token) : false;
+  // headers["Content-Type"] = "application/json";
+  // token ? (headers["Authorization"] = "Token " + token) : false;
+
   const response = await axios
     .post(url, body, { withCredentials: true, headers: headers })
+    .then((response) => {
+      return response.data;
+    })
     .catch(async (error) => {
       if (error.response.status == 401) {
         const refresh_reponse = await refreshToken();
-        if (refresh_reponse?.data['refreshed'] == true) {
+        if (refresh_reponse?.data["refreshed"] == true) {
           return await axios
-            .post(url, { withCredentials: true })
+            .post(url, body, { withCredentials: true, headers: headers }).then((response) => {
+              return response.data;
+            })
             .catch((error) => {
               return { error: error, status: "error" };
             });
         } else {
-          return { error: error, status: "error" };
+          localStorage.clear();
+          return error.response.data
         }
       }
+      else{
+        // console.log(error.response)
+        return error.response.data
+      }
     });
-  if (response?.data) {
-    console.log(response);
-    return response.data;
-  }
+    return response
+};
+
+
+export const PUT = async ({
+  url,
+  body = {},
+  headersObj = { "Content-Type": "application/json" },
+}) => {
+  url = ENDPOINT + url;
+  let headers = { ...headersObj };
+  // headers["Content-Type"] = "application/json";
+  // token ? (headers["Authorization"] = "Token " + token) : false;
+
+  const response = await axios
+    .put(url, body, { withCredentials: true, headers: headers })
+    .then((response) => {
+      return response.data;
+    })
+    .catch(async (error) => {
+      if (error.response.status == 401) {
+        const refresh_reponse = await refreshToken();
+        if (refresh_reponse?.data["refreshed"] == true) {
+          return await axios
+            .put(url, body, { withCredentials: true, headers: headers }).then((response) => {
+              return response.data;
+            })
+            .catch((error) => {
+              return { error: error, status: "error" };
+            });
+        } else {
+          localStorage.clear();
+          return error.response.data
+        }
+      }
+      else{
+        return error.response.data
+      }
+    });
+    return response
 };
 
 export const DELETE = async ({
@@ -83,16 +126,16 @@ export const DELETE = async ({
 }) => {
   url = ENDPOINT + url;
   let headers = { ...headersObj };
-   headers["Content-Type"]="application/json";
+  headers["Content-Type"] = "application/json";
   token ? (headers["Authorization"] = "Token " + token) : false;
   const response = await axios
-    .delete(url,{withCredentials:true,data:body})
+    .delete(url, { withCredentials: true, data: body })
     .catch(async (error) => {
       if (error.response.status == 401) {
         const refresh_reponse = await refreshToken();
-        if (refresh_reponse?.data['refreshed'] == true) {
+        if (refresh_reponse?.data["refreshed"] == true) {
           return await axios
-            .delete(url,{withCredentials:truez,data:body})
+            .delete(url, { withCredentials: truez, data: body })
             .catch((error) => {
               return { error: error, status: "error" };
             });

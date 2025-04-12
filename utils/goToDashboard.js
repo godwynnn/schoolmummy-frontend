@@ -1,12 +1,13 @@
-import { router } from "expo-router"
+
 
 const goToDashboard = (user) => {
-    if (!user.is_active) router.push('/(auth)/verify_email')
-    else if (user.is_owner) router.replace('/(owner)/Dashboard')
-    else if (user.is_sud) router.replace('/(sud)/Dashboard')
-    else {
-        router.push('/(auth)/select_profile')
-    }
-}
+  if (!user.is_active) navigate("/verify_email");
+  else if (user.is_student) navigate("/student/home");
+  else if (user.is_teacher) navigate("/teacher/dashboard");
+  else if (user.is_owner) navigate("/teacher/dashboard");
+  else {
+    navigate("/auth/choose-profile");
+  }
+};
 
-export default goToDashboard
+export default goToDashboard;

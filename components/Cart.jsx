@@ -46,7 +46,7 @@ export default function Cart({ isOpen, setOpen }) {
 
                   <div className="mt-8">
                     <div className="flow-root">
-                      <p><span className='font-bold'>{cartProducts.length}</span> product(s) in cart</p>
+                      <p><span className='font-semibold'>{cartProducts.length}</span> product(s) in cart</p>
                       <ul role="list" className="-my-6 divide-y divide-gray-200 mt-5">
                         {cartProducts.map((cartProduct) => (
                           <li key={cartProduct.id} className="flex py-6">

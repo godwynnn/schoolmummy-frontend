@@ -29,19 +29,19 @@ function About() {
                     </div>
                     <div className="flex flex-row scale-[85%] lg:scale-100 lg:flex-row gap-16 text-white justify-center w-full lg:mt-56 mt-24 ">
                         <div className="text-center">
-                            <p className='font-bold text-2xl'>
+                            <p className='font-semibold text-2xl'>
                                 <CountUp end={1000} /> +
                             </p>
                             <p className=''>Customers</p>
                         </div>
                         <div className="text-center">
-                            <p className='font-bold text-2xl'>
+                            <p className='font-semibold text-2xl'>
                                 <CountUp end={500} /> +
                             </p>
                             <p className=''>Projects</p>
                         </div>
                         <div className="text-center">
-                            <p className='font-bold text-2xl'>
+                            <p className='font-semibold text-2xl'>
                                 <CountUp end={500} /> +
                             </p>
                             <p className=''>Team</p>
@@ -91,8 +91,8 @@ function About() {
 
             <section className="lg:flex-row flex-col flex p-10  w-full justify-between lg:items-center">
                 <div className="lg:p-20 lg:pr-32 flex-1">
-                    <p className="text-5xl text-orange-400 font-bold">Power your way</p>
-                    <p className="text-5xl text-orange-600 font-bold mt-5">Your life</p>
+                    <p className="text-5xl text-orange-400 font-semibold">Power your way</p>
+                    <p className="text-5xl text-orange-600 font-semibold mt-5">Your life</p>
                     <p className="mt-5 text-xl text-gray-800">
                         LyronEnergy is the smart energy ecosystem that puts you in control
                         of your own solar power production and management.

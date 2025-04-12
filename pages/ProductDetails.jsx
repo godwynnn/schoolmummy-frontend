@@ -53,9 +53,9 @@ export default function ProductDetails() {
                                 </div>
                             </div>
                             <div className="lg:flex-1">
-                                <h2 className="text-4xl font-bold">{product.name}</h2>
-                                <div className="text-sm font-bold">SKU: BST-498</div>
-                                <div className="font-bold">
+                                <h2 className="text-4xl font-semibold">{product.name}</h2>
+                                <div className="text-sm font-semibold">SKU: BST-498</div>
+                                <div className="font-semibold">
                                     <span>{product.price}</span>
                                 </div>
                                 <div className="flex flex-col mt-10 gap-5">

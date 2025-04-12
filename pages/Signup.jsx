@@ -42,7 +42,7 @@ function Signup() {
                         src="/images/lyron_logo.png"
                         className="mx-auto h-10 w-30"
                     />
-                    <h2 className="mt-10 text-center text-2xl/9 font-bold tracking-tight text-gray-900">
+                    <h2 className="mt-10 text-center text-2xl/9 font-semibold tracking-tight text-gray-900">
                         Create account
                     </h2>
                 </div>

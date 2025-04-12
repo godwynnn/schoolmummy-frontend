@@ -4,18 +4,18 @@
 {% block content %}
 
 <!--course section start-->
-<section class="section-padding page p-4 ">
-    <div class="course-top-wrap">
-        <div class="container border-bottom">
-            <div class="uk-text-right">
-                <a href="{% url 'student_courses' %}" class="btn btn-primary rounded-3">
-                    <i class="fa fa-plus uk-margin-small-right"></i> <span class="">Add course</span> </a>
+<section className="section-padding page p-4 ">
+    <div className="course-top-wrap">
+        <div className="container border-bottom">
+            <div className="uk-text-right">
+                <a href="{% url 'student_courses' %}" className="btn btn-primary rounded-3">
+                    <i className="fa fa-plus uk-margin-small-right"></i> <span className="">Add course</span> </a>
             </div>
-            <div class="row justify-content-center mt-4">
-                    <p class="text-dark uk-text-lead">My courses</p>
+            <div className="row justify-content-center mt-4">
+                    <p className="text-dark uk-text-lead">My courses</p>
                 
-                <div class="row align-items-center mb-2">
-                    {% comment %} <div class="col-lg-8">
+                <div className="row align-items-center mb-2">
+                    {% comment %} <div className="col-lg-8">
                         <p>Showing 1-6 of 8 results</p>
                     </div> {% endcomment %}
 
@@ -23,9 +23,9 @@
             </div>
         </div>
 
-        <div class="container mt-4">
+        <div className="container mt-4">
 
-            <div class="row">
+            <div className="row">
               
                     {% if courses %}
                     {% for course in courses %}

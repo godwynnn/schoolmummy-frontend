@@ -24,20 +24,20 @@
 
 </head>
 
-<body id="top-header" class="bg-gray uk-height-viewport position-fixed"  uk-height-viewport="offset-top: true" >
+<body id="top-header" className="bg-gray uk-height-viewport position-fixed"  uk-height-viewport="offset-top: true" >
    {% include 'base/messages.html' %}    
    {% include 'base/progress_bar.html' %}
 
-    <div class="uk-child-width-expand uk-grid-small m-0 uk-height-viewport" uk-grid>
+    <div className="uk-child-width-expand uk-grid-small m-0 uk-height-viewport" uk-grid>
         {% include 'student/sidenav.html' %}
-        <div class="uk-position-relative p-0">
+        <div className="uk-position-relative p-0">
             {% include 'student/heading.html' %}
-            <div class="p-3">
-                <div class="uk-position-relative uk-width-1-1 uk-child-width-expand" uk-height-viewport="offset-top: true">
-                    <div class="bg-white rounded-5 mb-4 uk-box-shadow-medium uk-overflow-auto p-0
+            <div className="p-3">
+                <div className="uk-position-relative uk-width-1-1 uk-child-width-expand" uk-height-viewport="offset-top: true">
+                    <div className="bg-white rounded-5 mb-4 uk-box-shadow-medium uk-overflow-auto p-0
                 bottom-0 top-0  uk-position-absolute">
-                        <section class="section-padding page p-0">
-                            <div class="course-top-wrap">
+                        <section className="section-padding page p-0">
+                            <div className="course-top-wrap">
                                 {% block content %}
                                 {% endblock content %}
                             </div>
