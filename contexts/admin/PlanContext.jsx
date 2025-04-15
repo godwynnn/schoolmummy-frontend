@@ -1,34 +1,42 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useState, useEffect } from "react";
 import { GET } from "../../utils/request";
-import { UseUserContext } from "../UserContext";
 
-
-
-
-const PlanContext = createContext()
-export const UsePlanContext = () => useContext(PlanContext)
+const PlanContext = createContext();
+export const UsePlanContext = () => useContext(PlanContext);
 export const PlanContextProvider = ({ children }) => {
-    const { user } = UseUserContext()
-    const [plan, setPlan] = useState(null)
+  const [plan, setPlan] = useState(
+    JSON.parse(localStorage.getItem("plan")) || false
+  );
 
-    const getPlan = async () => {
-        let response = await GET({ url: '/admin/plan' })
-        if (response.status == 'success') {
-            setPlan(() => response.plan)
-        }
+  useEffect(() => {
+    if (!plan) {
+      const storedPlan = JSON.parse(localStorage.getItem("plan")) || false;
+      if (storedPlan) {
+        setPlan(() => storedPlan);
+      } else {
+        GET({ url: "/admin/plan"})
+          .then((response) => {
+            if (response.status == "success") {
+                
+              if (response.plan) {
+                setPlan(() => response.plan);
+                localStorage.setItem("plan", JSON.stringify(response.plan));
+              }
+            } else if (response.error) {
+              toastMessage("error", response.error);
+            }
+          })
+          .catch((error) => {
+            toastMessage("error", error);
+          });
+
+      }
     }
+  }, [plan]);
 
-    useEffect(() => {
-        if (user) {
-            getPlan()
-        }
-    }, [user])
-
-    return (
-        <PlanContext.Provider value=
-            {{ plan, setPlan }}
-        >
-            {children}
-        </PlanContext.Provider>
-    )
-}
+  return (
+    <PlanContext.Provider value={{ plan, setPlan }}>
+      {children}
+    </PlanContext.Provider>
+  );
+};

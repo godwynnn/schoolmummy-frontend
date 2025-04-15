@@ -50,6 +50,8 @@ import EditCampus from "../pages/admin/EditCampus";
 import EditSchool from "../pages/admin/EditSchool";
 import ChoosePlan from "../pages/admin/ChoosePlan";
 import { PlanContextProvider } from "../contexts/admin/PlanContext";
+import PaymentLayout from "../layouts/PaymentLayout";
+import MakePayment from "../pages/payment/MakePayment";
 
 function App() {
   const { isLoading, setIsLoading } = UseLoadingContext();
@@ -84,6 +86,7 @@ function App() {
                 <Route path="dashboard" element={<AdminDashboard />} />
                 <Route path="schools" element={<Schools />} />
                 <Route path="choose-plan" element={<ChoosePlan />} />
+                {/* <Route path="set-plan/:name" element={<School />} /> */}
                 <Route path="school/:id" element={<School />} />
                 <Route path="school/edit/:id" element={<EditSchool />} />
                 <Route path="campus/:sid/:cid" element={<Campus />} />
@@ -94,12 +97,7 @@ function App() {
                 <Route path="edit-profile" element={<EditProfile />} />
                 <Route path="comingsoon" element={<ComingSoon />} />
               </Route>
-              <Route path="/" element={<SecondaryLayout />}>
-                <Route path="/shop" element={<Shop />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/product/:id" element={<ProductDetails />} />
-                <Route path="*" element={<PageNotFound />} />
-              </Route>
+
               <Route path="/auth" element={<AuthLayout />}>
                 <Route path="login" element={<Login />} />
                 <Route path="signup" element={<Signup />} />
@@ -108,6 +106,10 @@ function App() {
                 <Route path="verify-email" element={<VerifyEmail />} />
                 <Route path="set-new-password" element={<SetNewPassword />} />
                 <Route path="choose-profile" element={<ChooseProfile />} />
+              </Route>
+              <Route path="/pay" element={<PaymentLayout />}>
+                <Route path="make-payment/:id" element={<MakePayment />} />
+                
               </Route>
             </Routes>
             <Spinner loading={isLoading} />

@@ -1,8 +1,4 @@
-import {
-  Popover,
-  PopoverButton,
-  PopoverPanel,
-} from "@headlessui/react";
+import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import {
   HelpOutline,
   Login,
@@ -33,9 +29,12 @@ import toastMessage from "../utils/toast";
 import { POST } from "../utils/request";
 import { UseUserContext } from "../contexts/UserContext";
 import { logout } from "../utils/auth";
+import { UsePlanContext } from "../contexts/admin/PlanContext";
+import Button from "./Button";
 
 export default function Header({ mode }) {
   const { user, setUser } = UseUserContext();
+  const { plan } = UsePlanContext();
 
   const destroyUserData = () => {
     logout().then((response) => {
@@ -47,9 +46,27 @@ export default function Header({ mode }) {
   };
   return (
     <div
-      className={`justify-center p-5 text-black border-b-1 border-b-gray-200 fixed w-full z-20 pr-40 h-16 bg-white`}
+      className={`justify-center p-3 text-black border-b-1 border-b-gray-200 fixed w-full z-20 pr-40 h-16 bg-white`}
     >
-      <div className="flex-row w-full flex justify-between relative">
+      <div className="flex-row w-full flex justify-between relative items-center">
+        <div className="text-xs  flex items-center">
+          {plan && plan.name == "free" ? (
+            <div className="p-1 rounded-full bg-gray-200 flex flex-row gap-1 items-center">
+              <span className="text-black px-3 rounded-full p-2 ">
+                Free
+              </span>
+              <Link className="text-black bg-amber-200 p-2 hover:bg-amber-300 px-5 font-bold rounded-full " to={'/admin/choose-plan'}>
+                Upgrade
+              </Link>
+            </div>
+          ) : (
+            <div className="p-1 rounded-full bg-gray-200">
+            <span className="text-black px-3 rounded-full p-1 bg-amber-400">
+              Premium
+            </span>
+            </div>
+          )}
+        </div>
         <div className="flex justify-end flex-row flex-[2.5] lg:visible ">
           <div className="flex-row gap-5 flex items-center justify-items-center">
             <Popover>
@@ -83,31 +100,30 @@ export default function Header({ mode }) {
                           <span>Profile</span>
                         </Link>
                       </li>
-                 
 
-                    <li>
-                      {user ? (
-                        <a
-                          onClick={destroyUserData}
-                          className="flex-row hover:bg-gray-100 py-2 cursor-pointer px-3 border-t border-t-gray-200 items-center flex text-red-700"
-                        >
-                          <span className="mr-4">
-                            <Logout fontSize="medium" />
-                          </span>
-                          <span>Logout</span>
-                        </a>
-                      ) : (
-                        <Link
-                          to={"auth/login"}
-                          className="items-center hover:bg-gray-100 py-2 px-3 border-t border-t-gray-200 flex-row flex text-red-700"
-                        >
-                          <span className="mr-4">
-                            <Login fontSize="medium"></Login>
-                          </span>
-                          <span>Login</span>
-                        </Link>
-                      )}
-                    </li>
+                      <li>
+                        {user ? (
+                          <a
+                            onClick={destroyUserData}
+                            className="flex-row hover:bg-gray-100 py-2 cursor-pointer px-3 border-t border-t-gray-200 items-center flex text-red-700"
+                          >
+                            <span className="mr-4">
+                              <Logout fontSize="medium" />
+                            </span>
+                            <span>Logout</span>
+                          </a>
+                        ) : (
+                          <Link
+                            to={"auth/login"}
+                            className="items-center hover:bg-gray-100 py-2 px-3 border-t border-t-gray-200 flex-row flex text-red-700"
+                          >
+                            <span className="mr-4">
+                              <Login fontSize="medium"></Login>
+                            </span>
+                            <span>Login</span>
+                          </Link>
+                        )}
+                      </li>
                     </ul>
                   </div>
                 </div>
@@ -130,7 +146,7 @@ export default function Header({ mode }) {
           </div>
         </div>
       </div>
-        <MobileSideBar></MobileSideBar>
+      <MobileSideBar></MobileSideBar>
       {/* <Cart isOpen={cartNavStatus} setOpen={setCartNavStatus} /> */}
     </div>
   );

@@ -15,8 +15,8 @@ function Button({
       className={`${className} ${textColor ? textColor : "text-white"} ${
         disabled
           ? "bg-gray-300"
-          : " bg-blue-700  hover:bg-blue-800 cursor-pointer "
-      } ${backgroundColor} hover:${hoverBackgroundColor} font-semibold  text-xs sm:text-sm h-10 
+          : `${backgroundColor || 'bg-blue-700'}   hover:bg-blue-800 cursor-pointer `
+      }  hover:${hoverBackgroundColor} font-semibold  text-xs sm:text-sm h-10 
       
     py-1 px-5 rounded-lg items-center`}
     >
