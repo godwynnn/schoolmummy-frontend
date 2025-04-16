@@ -4,7 +4,9 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 const refreshToken = async () => {
   const response = await axios
     .post(ENDPOINT + "/auth/token/refresh", {}, { withCredentials: true })
-    .catch((error) => {});
+    .catch((error) => {
+      localStorage.clear();
+    });
   return response;
 };
 
@@ -14,27 +16,31 @@ export const GET = async ({ url, token = "" }) => {
   // token ? (headers["Authorization"] = "Token " + token) : false;
   const response = await axios
     .get(url, { withCredentials: true })
+    .then((response) => {
+      return response.data;
+    })
     .catch(async (error) => {
       if (error.response.status == 401) {
         const refresh_reponse = await refreshToken();
         if (refresh_reponse?.data["refreshed"] == true) {
           return await axios
-            .get(url, { withCredentials: true })
+            .get(url, { withCredentials: true, headers: headers })
+            .then((response) => {
+              return response.data;
+            })
             .catch((error) => {
               return { error: error, status: "error" };
             });
         } else {
           localStorage.clear();
-          return { error: error, status: "error" };
+          return error.response.data;
         }
+      } else {
+        // console.log(error.response)
+        return error.response.data;
       }
     });
-
-  if (response?.data) {
-    return response.data;
-  } else {
-    return {};
-  }
+  return response;
 };
 
 export const POST = async ({
@@ -46,8 +52,6 @@ export const POST = async ({
 }) => {
   url = ENDPOINT + url;
   let headers = { ...headersObj };
-  // headers["Content-Type"] = "application/json";
-  // token ? (headers["Authorization"] = "Token " + token) : false;
 
   const response = await axios
     .post(url, body, { withCredentials: true, headers: headers })
@@ -59,7 +63,8 @@ export const POST = async ({
         const refresh_reponse = await refreshToken();
         if (refresh_reponse?.data["refreshed"] == true) {
           return await axios
-            .post(url, body, { withCredentials: true, headers: headers }).then((response) => {
+            .post(url, body, { withCredentials: true, headers: headers })
+            .then((response) => {
               return response.data;
             })
             .catch((error) => {
@@ -67,17 +72,15 @@ export const POST = async ({
             });
         } else {
           localStorage.clear();
-          return error.response.data
+          return error.response.data;
         }
-      }
-      else{
+      } else {
         // console.log(error.response)
-        return error.response.data
+        return error.response.data;
       }
     });
-    return response
+  return response;
 };
-
 
 export const PUT = async ({
   url,
@@ -99,7 +102,8 @@ export const PUT = async ({
         const refresh_reponse = await refreshToken();
         if (refresh_reponse?.data["refreshed"] == true) {
           return await axios
-            .put(url, body, { withCredentials: true, headers: headers }).then((response) => {
+            .put(url, body, { withCredentials: true, headers: headers })
+            .then((response) => {
               return response.data;
             })
             .catch((error) => {
@@ -107,14 +111,13 @@ export const PUT = async ({
             });
         } else {
           localStorage.clear();
-          return error.response.data
+          return error.response.data;
         }
-      }
-      else{
-        return error.response.data
+      } else {
+        return error.response.data;
       }
     });
-    return response
+  return response;
 };
 
 export const DELETE = async ({

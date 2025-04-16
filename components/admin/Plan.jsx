@@ -8,14 +8,17 @@ import { UseLoadingContext } from "../../contexts/LoadingContext";
 import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { UsePlanContext } from "../../contexts/admin/PlanContext";
+import { UseUserContext } from "../../contexts/UserContext";
 
 function Plan({ name, price, features }) {
   const navigate = useNavigate();
   const { setIsLoading } = UseLoadingContext();
   const { setPlan } = UsePlanContext();
+  const { user } = UseUserContext();
   const paymentData = {
     amount: 5000,
     purpose: "Premium Subscription",
+    user: user.id,
   };
 
   const setAdminPlan = () => {
@@ -31,7 +34,7 @@ function Plan({ name, price, features }) {
                   if (response.plan) {
                     setPlan(() => response.plan);
                     localStorage.setItem("plan", JSON.stringify(response.plan));
-                    navigate('/admin/dashboard')
+                    navigate("/admin/dashboard");
                   }
                 } else if (response.error) {
                   toastMessage("error", response.error);
@@ -53,11 +56,23 @@ function Plan({ name, price, features }) {
       POST({ url: "/pay/payment", body: paymentData })
         .then((response) => {
           if (response.status == "success") {
-            navigate(`/pay/make-payment/${response.payment.payment_ref}`);
+            setIsLoading(() => true);
+            POST({
+              url: "/pay/subscribe",
+              body: { reference: response.payment.reference },
+            }).then((response) => {
+              if (response.status == "success") {
+                navigate(`/pay/make-payment/${response.payment.reference}`);
+              } else if (response.error) {
+                toastMessage("error", response.error);
+              }
+              setIsLoading(() => false);
+            });
           } else if (response.error) {
             toastMessage("error", response.error);
           }
           setIsLoading(() => false);
+
         })
         .catch((error) => {
           toastMessage("error", error);
