@@ -23,62 +23,63 @@ function Plan({ name, price, features }) {
 
   const setAdminPlan = () => {
     setIsLoading(() => true);
-    if (name.toLowerCase() == "free") {
-      POST({ url: "/admin/plan", body: { name: "free" } })
-        .then((response) => {
-          if (response.status == "success") {
-            toastMessage("success", "Plan set successfully");
-            GET({ url: "/admin/plan" })
-              .then((response) => {
-                if (response.status == "success") {
-                  if (response.plan) {
-                    setPlan(() => response.plan);
-                    localStorage.setItem("plan", JSON.stringify(response.plan));
-                    navigate("/admin/dashboard");
-                  }
-                } else if (response.error) {
-                  toastMessage("error", response.error);
-                }
-              })
-              .catch((error) => {
-                toastMessage("error", error);
-              });
-          } else if (response.error) {
-            toastMessage("error", response.error);
-          }
-          setIsLoading(() => false);
-        })
-        .catch((error) => {
-          toastMessage("error", error);
-          setIsLoading(() => false);
-        });
-    } else {
-      POST({ url: "/pay/payment", body: paymentData })
-        .then((response) => {
-          if (response.status == "success") {
-            setIsLoading(() => true);
-            POST({
-              url: "/pay/subscribe",
-              body: { reference: response.payment.reference },
-            }).then((response) => {
+
+    POST({ url: "/admin/plan", body: { name: name } })
+      .then((response) => {
+        if (response.status == "success") {
+          toastMessage("success", "Plan set successfully");
+          GET({ url: "/admin/plan" })
+            .then((response) => {
               if (response.status == "success") {
-                navigate(`/pay/make-payment/${response.payment.reference}`);
+                if (response.plan) {
+                  setPlan(() => response.plan);
+                  localStorage.setItem("plan", JSON.stringify(response.plan));
+                  navigate("/admin/dashboard");
+                }
               } else if (response.error) {
                 toastMessage("error", response.error);
               }
-              setIsLoading(() => false);
+            })
+            .catch((error) => {
+              toastMessage("error", error);
             });
-          } else if (response.error) {
-            toastMessage("error", response.error);
-          }
-          setIsLoading(() => false);
+        } else if (response.error) {
+          toastMessage("error", response.error);
+        }
+        setIsLoading(() => false);
+      })
+      .catch((error) => {
+        toastMessage("error", error);
+        setIsLoading(() => false);
+      });
 
-        })
-        .catch((error) => {
-          toastMessage("error", error);
-          setIsLoading(() => false);
-        });
-    }
+    // else {
+    //   POST({ url: "/pay/payment", body: paymentData })
+    //     .then((response) => {
+    //       if (response.status == "success") {
+    //         setIsLoading(() => true);
+    //         POST({
+    //           url: "/pay/subscribe",
+    //           body: { reference: response.payment.reference },
+    //         }).then((response) => {
+    //           if (response.status == "success") {
+    //             navigate(`/pay/make-payment/${response.payment.reference}`);
+    //           } else if (response.error) {
+    //             toastMessage("error", response.error);
+    //           }
+    //           setIsLoading(() => false);
+    //         });
+    //       } else if (response.error) {
+    //         toastMessage("error", response.error);
+    //       }
+    //       setIsLoading(() => false);
+
+    //     })
+    //     .catch((error) => {
+    //       toastMessage("error", error);
+    //       setIsLoading(() => false);
+    //     });
+    // }
   };
   return (
     <div className="w-full max-w-sm p-4 bg-white border border-black rounded-lg shadow-lg sm:p-8 dark:bg-gray-800 dark:border-gray-700">

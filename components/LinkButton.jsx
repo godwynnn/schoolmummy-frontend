@@ -1,4 +1,4 @@
-import { Link as ReactLink} from "react-router-dom";
+import { Link } from "react-router-dom";
 
 function LinkButton({
   text,
@@ -8,19 +8,20 @@ function LinkButton({
   icon,
   className,
   to,
+  replace,
 }) {
+  
   return (
-   
-
-    <ReactLink
-      to={to}
-      className={`${className} ${backgroundColor} hover:${hoverBackgroundColor} bg-blue-700  hover:bg-blue-800 text-xs sm:text-sm h-10
-    ${textColor} text-white py-1 px-5 rounded-lg items-center flex flex-row justify-center font-semibold`}
-    >
-        <span> {text}</span> {icon && <span className="ml-2">{icon}</span> }
-      
-    </ReactLink>
-    
+    <span>
+      <Link
+      replace={replace}
+        to={to}
+        className={`py-2 px-5 ${className} ${backgroundColor} hover:${hoverBackgroundColor} bg-blue-700  hover:bg-blue-800 text-xs sm:text-sm
+    ${textColor} text-white rounded-lg items-center flex flex-row justify-center font-semibold w-max`}
+      >
+        <span> {text}</span> {icon && <span className="ml-2">{icon}</span>}
+      </Link>
+    </span>
   );
 }
 

@@ -60,7 +60,7 @@ function Apply() {
                 <form
                   method="post"
                   id="application-form"
-                  enctype="multipart/form-data"
+                  encType="multipart/form-data"
                   className="register"
                 >
                   <div className="row">

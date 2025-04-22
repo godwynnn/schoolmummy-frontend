@@ -7,21 +7,25 @@ function Button({
   className,
   onClick,
   disabled,
+  type,
 }) {
   return (
     <button
+    type={type}
       disabled={disabled}
       onClick={() => onClick?.()}
       className={`${className} ${textColor ? textColor : "text-white"} ${
         disabled
           ? "bg-gray-300"
-          : `${backgroundColor || 'bg-blue-700'}   hover:bg-blue-800 cursor-pointer `
-      }  hover:${hoverBackgroundColor} font-semibold  text-xs sm:text-sm h-10 
+          : `${
+              backgroundColor || "bg-blue-700"
+            }   hover:bg-blue-800 cursor-pointer `
+      }  hover:${hoverBackgroundColor} font-semibold  text-xs sm:text-sm flex flex-row items-center justify-center gap-2
       
-    py-1 px-5 rounded-lg items-center`}
+    py-2 px-5 rounded-lg `}
     >
-      {text}
-      {icon && <span className="ml-2">{icon}</span>}
+     <span>{text}</span> 
+      {icon && <span className="">{icon}</span>}
     </button>
   );
 }

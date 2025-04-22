@@ -58,9 +58,9 @@ function Login() {
                     <form onSubmit={submitLogin} method="POST" className="space-y-6">
                         <div>
                             <Input
-                                label={"Email"}
+                                label={"Email/ID"}
                                 id={"email"}
-                                type={"email"}
+                                type={"text"}
                                 name={"email"}
                                 required={"1"}
                                 value={loginForm.email}

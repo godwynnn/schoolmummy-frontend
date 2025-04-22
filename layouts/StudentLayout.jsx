@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react'
-import Header from '../components/Header'
 import { Outlet, useNavigate } from 'react-router-dom'
 import Footer from '../components/Footer'
 import { CartContextProvider } from '../contexts/CartContext'
@@ -10,6 +9,7 @@ import { ProductsContextProvider } from '../contexts/ProductsContext'
 import { UseUserContext } from '../contexts/UserContext'
 import SideNav from '../components/student/Sidenav'
 import { SchoolsContextProvider } from '../contexts/student/SchoolsContext'
+import Header from '../components/student/Header'
 
 function StudentLayout() {
   const { user } = UseUserContext()

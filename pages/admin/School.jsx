@@ -20,7 +20,6 @@ function School() {
       setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);
     }
   }, [schools]);
-  console.log(school);
   const [activeTab, setActiveTab] = useState(0);
 
   return (
@@ -47,7 +46,7 @@ function School() {
             <Tab>
               <button
                 type="button"
-                class={`${
+                className={`${
                   activeTab == 0 ? "bg-black text-white" : ""
                 } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
               >
@@ -57,7 +56,7 @@ function School() {
             <Tab>
               <button
                 type="button"
-                class={`${
+                className={`${
                   activeTab == 1 ? "bg-black text-white" : ""
                 } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
               >
@@ -68,7 +67,7 @@ function School() {
             <Tab>
               <button
                 type="button"
-                class={`${
+                className={`${
                   activeTab == 2 ? "bg-black text-white" : ""
                 } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
               >
@@ -79,7 +78,7 @@ function School() {
             <Tab>
               <button
                 type="button"
-                class={`${
+                className={`${
                   activeTab == 3 ? "bg-black text-white" : ""
                 } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
               >
@@ -89,7 +88,7 @@ function School() {
             <Tab>
               <button
                 type="button"
-                class={`${
+                className={`${
                   activeTab == 4 ? "bg-black text-white" : ""
                 } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
               >

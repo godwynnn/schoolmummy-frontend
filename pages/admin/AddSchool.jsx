@@ -135,7 +135,7 @@ function AddSchool() {
               <p className="text-center text-2xl font-semibold mt-5">Add School</p>
 
               <div className="mt-2 rounded-5">
-                <p class="mt-1 text-center">
+                <p className="mt-1 text-center">
                   Setup your school so that students, parents and teachers can
                   find it.
                 </p>
@@ -145,7 +145,7 @@ function AddSchool() {
                 <form
                   method="post"
                   id="application-form"
-                  enctype="multipart/form-data"
+                  encType="multipart/form-data"
                   className="register"
                   onSubmit={submitAddSchoolForm}
                 >

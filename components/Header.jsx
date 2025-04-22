@@ -50,7 +50,7 @@ export default function Header({ mode }) {
     >
       <div className="flex-row w-full flex justify-between relative items-center">
         <div className="text-xs  flex items-center">
-          {plan && plan.name == "free" ? (
+          {plan? plan.name.toLowerCase() == "free" ? (
             <div className="p-1 rounded-full bg-gray-200 flex flex-row gap-1 items-center">
               <span className="text-black px-3 rounded-full p-2 ">
                 Free
@@ -59,13 +59,14 @@ export default function Header({ mode }) {
                 Upgrade
               </Link>
             </div>
-          ) : (
+          ) : plan.name.toLowerCase() == "premium"  && (
             <div className="p-1 rounded-full bg-gray-200">
             <span className="text-black px-3 rounded-full p-1 bg-amber-400">
               Premium
             </span>
             </div>
-          )}
+        
+      ):false}
         </div>
         <div className="flex justify-end flex-row flex-[2.5] lg:visible ">
           <div className="flex-row gap-5 flex items-center justify-items-center">

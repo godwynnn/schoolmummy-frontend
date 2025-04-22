@@ -1,10 +1,6 @@
 import "./App.css";
 import { Route, Routes, BrowserRouter, useNavigate } from "react-router-dom";
 import StudentLayout from "../layouts/StudentLayout";
-import Home from "../pages/Home";
-import PageNotFound from "../pages/PageNotFound";
-import Shop from "../pages/Shop";
-import ProductDetails from "../pages/ProductDetails";
 import AuthLayout from "../layouts/AuthLayout";
 import Login from "../pages/Login";
 import Signup from "../pages/Signup";
@@ -12,8 +8,6 @@ import ForgotPassword from "../pages/ForgotPassword";
 import VerifyEmail from "../pages/VerifyEmail";
 import ConfirmCode from "../pages/ConfirmCode";
 import SetNewPassword from "../pages/SetNewPassword";
-import About from "../pages/About";
-import SecondaryLayout from "../layouts/SecondaryLayout";
 import { ProductsContextProvider } from "../contexts/ProductsContext";
 import LoadingContextProvider, {
   UseLoadingContext,
@@ -24,8 +18,7 @@ import ResultTemplate from "../components/student/ResultTemplate";
 import ComingSoon from "../pages/ComingSoon";
 import Admission from "../pages/students/Admission";
 import Apply from "../pages/students/Apply";
-import Profile from "../pages/Profile";
-import EditProfile from "../pages/EditProfile";
+import EditProfile from "../pages/profile/EditProfile";
 import SplashScreen from "../pages/SplashScreen";
 import Onboarding from "../layouts/Onboarding";
 import Spinner from "../components/Spinner";
@@ -33,7 +26,6 @@ import ChooseProfile from "../pages/auth/ChooseProfile";
 import { ToastContainer } from "react-toastify";
 import { Dashboard as StudentDashboard } from "../pages/students/Dashboard";
 import { Dashboard as AdminDashboard } from "../pages/admin/Dashboard";
-import AdminLayout from "../layouts/AdminLayout";
 import Schools from "../pages/admin/Schools";
 import AddSchool from "../pages/admin/AddSchool";
 import SelectSchool from "../pages/students/SelectSchool";
@@ -53,6 +45,18 @@ import { PlanContextProvider } from "../contexts/admin/PlanContext";
 import PaymentLayout from "../layouts/PaymentLayout";
 import MakePayment from "../pages/payment/MakePayment";
 import Authenticator from "../layouts/Authenticator";
+import AdminLayoutWrapper from "../layouts/AdminLayoutWrapper";
+import Billing from "../pages/Billing";
+import ProfileLayout from "../layouts/ProfileLayout";
+import ChangePassword from "../pages/profile/ChangePassword";
+import ProfileConfirmCode from "../pages/profile/ProfileConfirmCode";
+import ProfileSetNewPassword from "../pages/profile/ProfileSetNewPassword";
+import AdminProfile from "../pages/admin/AdminProfile";
+import ProfileSetNewEmail from "../pages/profile/ProfileSetNewEmail";
+import ChangeEmail from "../pages/profile/ChangeEmail";
+import AddStudent from "../pages/admin/AddStudent";
+import Student from "../pages/admin/Student";
+import StudentProfile from "../pages/students/StudentProfile";
 
 function App() {
   const { isLoading, setIsLoading } = UseLoadingContext();
@@ -79,33 +83,45 @@ function App() {
               <Route path="admission" element={<Admission />} />
               <Route path="apply/:id" element={<Apply />} />
               <Route path="select-school" element={<SelectSchool />} />
-              <Route path="profile" element={<Profile />} />
-              <Route path="edit-profile" element={<EditProfile />} />
+              <Route path="profile" element={<StudentProfile />} />
               <Route path="comingsoon" element={<ComingSoon />} />
             </Route>
-            <Route path="/admin" element={<Authenticator Element={<AdminLayout />} />}>
+            <Route path="/admin" element={<Authenticator Element={<AdminLayoutWrapper />} />}>
               <Route index element={<AdminDashboard />} />
               <Route path="dashboard" element={<AdminDashboard />} />
               <Route path="schools" element={<Schools />} />
+              <Route path="profile/billing" element={<Billing />} />
               <Route path="choose-plan" element={<ChoosePlan />} />
               {/* <Route path="set-plan/:name" element={<School />} /> */}
               <Route path="school/:id" element={<School />} />
               <Route path="school/edit/:id" element={<EditSchool />} />
+              <Route path="student/profile/:id" element={<Student />} />
               <Route path="campus/:sid/:cid" element={<Campus />} />
               <Route path="campus/edit/:sid/:cid" element={<EditCampus />} />
               <Route path="school/add-campus/:id" element={<AddCampus />} />
-              <Route path="add-school" element={<AddSchool />} />
-              <Route path="profile" element={<Profile />} />
+              <Route path="add-school/" element={<AddSchool />} />
+              <Route path="add-student/:sid/:cid" element={<AddStudent />} />
+              <Route path="profile" element={<AdminProfile />} />
               <Route path="edit-profile" element={<EditProfile />} />
               <Route path="comingsoon" element={<ComingSoon />} />
             </Route>
 
+            <Route path="/profile" element={<ProfileLayout />}>
+              {/* <Route index element={<Profile />} /> */}
+              <Route path="edit" element={<EditProfile />} />
+              <Route path="password/change" element={<ChangePassword />} />
+              <Route path="email/change" element={<ChangeEmail />} />
+              <Route path="confirm-code" element={<ProfileConfirmCode/>} />
+              <Route path="password/set" element={<ProfileSetNewPassword/>} />
+              <Route path="email/set" element={<ProfileSetNewEmail/>} />
+            </Route>
             <Route path="/auth" element={<AuthLayout />}>
               <Route path="login" element={<Login />} />
               <Route path="signup" element={<Signup />} />
               <Route path="forgot-password" element={<ForgotPassword />} />
               <Route path="confirm-code" element={<ConfirmCode />} />
               <Route path="verify-email" element={<VerifyEmail />} />
+              <Route path="profile/edit" element={<EditProfile />} />
               <Route path="set-new-password" element={<SetNewPassword />} />
               <Route path="choose-profile" element={<ChooseProfile />} />
             </Route>

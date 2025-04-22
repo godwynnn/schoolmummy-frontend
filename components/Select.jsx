@@ -57,19 +57,30 @@ function Select({
   }, []);
 
   useEffect(() => {
-    let value = [];
-    for (let i = 0; i < selectedOptionsList.length; i++) {
-      value.push(selectedOptionsList[i].toLowerCase());
+    if (multiple) {
+
+      let value = [];
+      for (let i = 0; i < selectedOptionsList.length; i++) {
+        value.push(selectedOptionsList[i].toLowerCase());
+      }
+      setOptions((current) => value.join("|"));
     }
-    setOptions((current) => value.join("|"));
   }, [selectedOptionsList]);
+
+
+  useEffect(() => {
+    setSelectOptions(()=>options)
+  }, [options]);
+
 
   return (
     <>
+    {
+      selectOptions.length> 0 &&
       <div className="relative">
         <label
           for="countries"
-          class="block mb-2 text-sm font-medium text-gray-900 "
+          className="block mb-2 text-sm font-medium text-gray-900 "
         >
           {label}
         </label>
@@ -81,7 +92,7 @@ function Select({
                   <input
                     placeholder={title}
                     type="text"
-                    class="bg-gray-50 border cursor-pointer border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 
+                    className="bg-gray-50 border cursor-pointer border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 
                 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 
                  dark:focus:ring-blue-500 dark:focus:border-blue-500"
                   />
@@ -147,7 +158,7 @@ function Select({
             onChange={(e) => onChange(e.target.value)}
             required={required}
             id="countries"
-            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 capitalize
+            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 capitalize
              focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 
               dark:focus:ring-blue-500 dark:focus:border-blue-500"
           >
@@ -162,6 +173,7 @@ function Select({
           </select>
         )}
       </div>
+    }
     </>
   );
 }

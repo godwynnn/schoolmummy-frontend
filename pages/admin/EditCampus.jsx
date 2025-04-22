@@ -189,7 +189,7 @@ function EditCampus() {
                 <form
                   method="post"
                   id="application-form"
-                  enctype="multipart/form-data"
+                  encType="multipart/form-data"
                   className="register"
                   onSubmit={submitEditCampusForm}
                 >

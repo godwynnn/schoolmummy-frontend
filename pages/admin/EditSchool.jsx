@@ -58,7 +58,6 @@ function EditSchool() {
   }, [school]);
 
   const navigate = useNavigate();
-  console.log(EditSchoolForm);
 
   useEffect(() => {
     setEditSchoolForm((current) => ({ ...current, sections: sections }));
@@ -135,7 +134,7 @@ function EditSchool() {
                 <form
                   method="post"
                   id="application-form"
-                  enctype="multipart/form-data"
+                  encType="multipart/form-data"
                   className="register"
                   onSubmit={submitEditSchoolForm}
                 >

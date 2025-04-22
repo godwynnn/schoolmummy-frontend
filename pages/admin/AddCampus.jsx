@@ -86,7 +86,6 @@ function AddCampus() {
     school: schoolId,
   });
 
-  console.log(schoolId)
   const { coords, isGeolocationAvailable, isGeolocationEnabled } =
     useGeolocated({
       positionOptions: {
@@ -94,7 +93,6 @@ function AddCampus() {
       },
       userDecisionTimeout: 5000,
     });
-  console.log(addCampusForm);
 
   useEffect(() => {
     if (schools) {
@@ -203,7 +201,7 @@ function AddCampus() {
             <p className="text-center text-2xl font-semibold mt-5">Add Campus</p>
 
             <div className="mt-2 rounded-5">
-              <p class="mt-1 text-center">
+              <p className="mt-1 text-center">
                 Add a campus to {school.name} so that students, parents and
                 teachers can find it.
               </p>
@@ -213,7 +211,7 @@ function AddCampus() {
               <form
                 method="post"
                 id="application-form"
-                enctype="multipart/form-data"
+                encType="multipart/form-data"
                 className="register"
                 onSubmit={submitaddCampusForm}
               >

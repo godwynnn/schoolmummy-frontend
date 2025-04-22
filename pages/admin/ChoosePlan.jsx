@@ -21,7 +21,7 @@ function ChoosePlan() {
   return (
     <section>
               <div className="container border-b border-b-gray-200 pb-3 mb-10">
-        <p className="text-xl">Make Payment</p>
+        <p className="text-xl">Choose Plan</p>
       </div>
     <div className="flex flex-wrap gap-5 justify-center">
 

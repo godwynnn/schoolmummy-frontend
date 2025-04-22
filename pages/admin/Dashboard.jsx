@@ -15,10 +15,10 @@ function Dashboard() {
       </div>
       {schools?.length > 0 ? (
         <div className="flex flex-wrap justify-center gap-10">
-          <div class="shadow-lg rounded-xl xl:p-6 p-4 sm:w-full md:w-[400px] bg-white relative z-20 md:mt-0 sm:-mt-5 mt-4 ">
-            <p class="text-base leading-4 text-gray-600">Students</p>
+          <div className="shadow-lg rounded-xl xl:p-6 p-4 sm:w-full md:w-[400px] bg-white relative z-20 md:mt-0 sm:-mt-5 mt-4 ">
+            <p className="text-base leading-4 text-gray-600">Students</p>
             <div className="flex flex-row justify-between gap-10 justify-items-center xl:mt-4 mt-2">
-              <p class="text-3xl font-semibold text-gray-800">15K</p>
+              <p className="text-3xl font-semibold text-gray-800">15K</p>
               <UsersIcon className="text-blue-400" width={20} />
             </div>
             <div className="mt-10">
@@ -27,10 +27,10 @@ function Dashboard() {
               </Link>
             </div>
           </div>
-          <div class="shadow-lg rounded-xl xl:p-6 p-4 sm:w-full md:w-[400px] bg-white relative z-20 md:mt-0 sm:-mt-5 mt-4 ">
-            <p class="text-base leading-4 text-gray-600">Teachers</p>
+          <div className="shadow-lg rounded-xl xl:p-6 p-4 sm:w-full md:w-[400px] bg-white relative z-20 md:mt-0 sm:-mt-5 mt-4 ">
+            <p className="text-base leading-4 text-gray-600">Teachers</p>
             <div className="flex flex-row justify-between gap-10 justify-items-center xl:mt-4 mt-2">
-              <p class="text-3xl font-semibold text-gray-800">15K</p>
+              <p className="text-3xl font-semibold text-gray-800">15K</p>
               <BriefcaseIcon className="text-blue-400" width={20} />
             </div>
             <div className="mt-10">

@@ -5,8 +5,6 @@ import useResizeObserver from "use-resize-observer";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import Students from "../../components/admin/Students";
 import AdminOverview from "../../components/admin/AdminOverview";
-import Campuses from "../../components/admin/Campuses";
-import LinkButton from "../../components/LinkButton";
 import CampusSettings from "../../components/admin/CampusSettings";
 
 function Campus() {
@@ -50,7 +48,7 @@ function Campus() {
             <Tab>
               <button
                 type="button"
-                class={`${
+                className={`${
                   activeTab == 0 ? "bg-black text-white" : ""
                 } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
               >
@@ -60,7 +58,7 @@ function Campus() {
             <Tab>
               <button
                 type="button"
-                class={`${
+                className={`${
                   activeTab == 1 ? "bg-black text-white" : ""
                 } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
               >
@@ -71,7 +69,7 @@ function Campus() {
             <Tab>
               <button
                 type="button"
-                class={`${
+                className={`${
                   activeTab == 2 ? "bg-black text-white" : ""
                 } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
               >
@@ -82,7 +80,7 @@ function Campus() {
             <Tab>
               <button
                 type="button"
-                class={`${
+                className={`${
                   activeTab == 4 ? "bg-black text-white" : ""
                 } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
               >
@@ -98,12 +96,13 @@ function Campus() {
           <TabPanel>
             <AdminOverview />
           </TabPanel>
+          {
+            campus &&
           <TabPanel>
-            <Students students={school.students}></Students>
+            <Students students={campus.students} campus={campus}></Students>
           </TabPanel>
-          <TabPanel>
-            <Students students={school.students}></Students>
-          </TabPanel>
+          }
+          
           <TabPanel>
            <CampusSettings campus={campus} school={school}/>
           </TabPanel>

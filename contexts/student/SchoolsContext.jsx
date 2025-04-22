@@ -18,11 +18,11 @@ export const SchoolsContextProvider = ({ children }) => {
         }
     }
 
-    useEffect(() => {
-        if (user) {
-            getSchools()
-        }
-    }, [user])
+    // useEffect(() => {
+    //     if (user) {
+    //         getSchools()
+    //     }
+    // }, [])
 
     return (
         <SchoolsContext.Provider value=

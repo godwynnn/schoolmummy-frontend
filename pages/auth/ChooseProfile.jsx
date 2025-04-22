@@ -18,10 +18,9 @@ function ChooseProfile() {
       body: { profile_type: profile_type },
     }).then((response) => {
       if (response?.status == "success") {
-        console.log('Response data')
-        console.log(response.data)
+
         localStorage.setItem("user", JSON.stringify(response.data));
-        console.log(response.data)
+
         setUser(() =>response.data);
         toastMessage("success", "Profile set successfully");
         navigate('/')
