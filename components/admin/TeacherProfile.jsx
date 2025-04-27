@@ -1,0 +1,124 @@
+import React, { useEffect, useState } from "react";
+import LinkButton from "../LinkButton";
+import { ArrowRightIcon, XMarkIcon } from "@heroicons/react/20/solid";
+import Button from "../Button";
+const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
+
+function TeacherProfile({ teacher, campus, school, schools }) {
+  const [teacherClasses, setTeacherClasses] = useState([])
+  useEffect(() => {
+    if (teacher) {
+      if (teacher.classes.length > 0) {
+        let classesList = [];
+        for (let i = 0; i < teacher.classes.length; i++) {
+          classesList.push(`${teacher.classes[i].section.name} ${teacher.classes[i].index}`);
+        }
+        setTeacherClasses((current) => (classesList ));
+      }
+    }
+  }, [teacher]);
+  return (
+    <>
+      <div className="w-full">
+        {teacher.avatar ? (
+          <img
+            className="md:w-32 md:h-32 h-20 w-20 mx-auto rounded-full"
+            src={ENDPOINT + teacher.avatar}
+            alt={teacher.first_name}
+          />
+        ) : (
+          <div className="md:w-24 md:h-24 h-20 w-20 rounded-full mx-auto bg-green-200 items-center justify-center flex">
+            <span className="text-4xl">{teacher?.first_name[0]}</span>
+          </div>
+        )}
+
+        <h2 className="text-center sm:text-2xl font-semibold mt-3">
+          {" "}
+          {teacher.first_name} {teacher.last_name}
+        </h2>
+        <p className="text-center text-gray-600 mt-1">
+          {" "}
+          {teacher.current_class?.section.name} {teacher.current_class?.index}
+        </p>
+        <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize bg-gray-50">
+          <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
+            <p className="font-semibold text-lg text-blue-600">
+              Personal Information
+            </p>{" "}
+          </div>
+          <div className="flex flex-wrap gap-5">
+            <p className="font-semibold">Gender:</p> <p>{teacher?.gender}</p>
+          </div>
+          <div className="flex flex-wrap gap-5">
+            <p className="font-semibold">Email address:</p>{" "}
+            <p className=" normal-case">{teacher?.email}</p>
+          </div>
+          {/* <LinkButton to={`/admin/teacher/profile/edit/${teacher.id}`} text={"Edit Teacher Profile"} /> */}
+        </div>
+
+        <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize mt-5 bg-gray-50">
+          <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
+            <p className="font-semibold text-lg text-black">Academic Profile</p>{" "}
+          </div>
+
+          <div className="border-b border-neutral-200 bg-gray-200 p-3 rounded-lg">
+            <div className="flex flex-wrap gap-5">
+              <span className="font-semibold"> School:</span>
+              <span>{teacher ? school.name : "Not assigned"}</span>
+            </div>
+            {schools.length > 1 && (
+              <LinkButton
+              icon={<ArrowRightIcon width={18} />}
+                to={`/admin/assign/school/${teacher.id}`}
+                text={`${
+                  school ? "Transfer to another School" : "Assign School"
+                }`}
+                className={"py-1 mt-5"}
+              />
+            )}
+          </div>
+          <div className="border-b border-neutral-200 pb-5 bg-gray-200 p-5 rounded-lg">
+            <div className="flex flex-wrap gap-5">
+              <span className="font-semibold"> Campus:</span>{" "}
+              <span>{campus ? campus.name : "Not assigned"}</span>
+            </div>
+            <LinkButton
+              to={`/admin/assign/campus/${teacher.id}`}
+              text={`${campus ? "Change Campus" : "Assign Campus"}`}
+              className={"py-1 mt-5"}
+            />
+          </div>
+          <div className="border-b border-neutral-200 pb-5 bg-gray-200 p-5 rounded-lg">
+            <div className="flex flex-wrap gap-5">
+              <span className="font-semibold"> Classes:</span>{" "}
+              <span>{teacher.classes.length ? teacherClasses.join(', ') : "Assign Classes"}</span>
+            </div>
+            <LinkButton
+              to={`/admin/teacher/assign-class`}
+              text={teacher.classes.length ? 'Change Classes' : "Assign Classes"}
+              className={"py-1 mt-5"}
+            />
+          </div>
+        </div>
+        <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize mt-5 bg-gray-50">
+          <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
+            <p className="font-semibold text-lg text-gray-600">Access</p>{" "}
+          </div>
+
+          <div className="flex flex-wrap mt-10">
+            <Button
+              icon={<XMarkIcon width={18} />}
+              className={
+                "hover:bg-red-500 bg-transparent text-red-500 border-2 border-red-500"
+              }
+              textColor={"hover:text-white text-red-500"}
+              text={"Remove Teacher"}
+            ></Button>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default TeacherProfile;

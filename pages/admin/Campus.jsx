@@ -6,6 +6,7 @@ import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import Students from "../../components/admin/Students";
 import AdminOverview from "../../components/admin/AdminOverview";
 import CampusSettings from "../../components/admin/CampusSettings";
+import Teachers from "../../components/admin/Teachers";
 
 function Campus() {
   const { ref, width, height } = useResizeObserver();
@@ -19,9 +20,11 @@ function Campus() {
   useEffect(() => {
     if (schools) {
       setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);
-      setCampus((_) => school.campuses?.filter((campus) => campus.id == campusId)[0]);
+      setCampus(
+        (_) => school.campuses?.filter((campus) => campus.id == campusId)[0]
+      );
     }
-  }, [schools,school]);
+  }, [schools, school,campusId]);
   const [activeTab, setActiveTab] = useState(0);
 
   return (
@@ -40,7 +43,11 @@ function Campus() {
           }}
         >
           <div className="container pb-3 ">
-            <p className="text-lg"> <span className="font-semibold">{campus?.name}</span>  - {school.name}</p>
+            <p className="text-lg">
+              {" "}
+              <span className="font-semibold">{campus?.name}</span> -{" "}
+              {school.name}
+            </p>
           </div>
           <TabList
             className={`flex flex-wrap justify-center gap-3 w-full bg-white`}
@@ -89,26 +96,27 @@ function Campus() {
             </Tab>
           </TabList>
         </div>
-        {
-          school &&
-
+        {school && (
           <div className="p-2 pt-10 mt-36 md:mt-32 lg:mt-28">
-          <TabPanel>
-            <AdminOverview />
-          </TabPanel>
-          {
-            campus &&
-          <TabPanel>
-            <Students students={campus.students} campus={campus}></Students>
-          </TabPanel>
-          }
-          
-          <TabPanel>
-           <CampusSettings campus={campus} school={school}/>
-          </TabPanel>
-        </div>
-        }
-
+            <TabPanel>
+              <AdminOverview />
+            </TabPanel>
+            {campus && (
+              <>
+              <TabPanel>
+                <Students students={campus.students} campus={campus}></Students>
+              </TabPanel>
+           
+            <TabPanel>
+              <Teachers teachers={campus.teachers} />
+            </TabPanel>
+              </>
+             )}
+            <TabPanel>
+              <CampusSettings campus={campus} school={school} />
+            </TabPanel>
+          </div>
+        )}
       </Tabs>
     </div>
   );

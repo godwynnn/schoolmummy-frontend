@@ -6,7 +6,7 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 function CampusCard({ campus }) {
   return (
     <div
-      className="relative space-y-4 flex-[25%] sm:flex-row sm:space-y-0 sm:space-x-6 p-5 
+      className="relative space-y-4 lg:w-[32%] md:w-[45%] sm:w-[45%] w-[100%]sm:flex-row sm:space-y-0 sm:space-x-6 p-5 
   border-gray-200 border rounded-2xl"
     >
       <p className="font-display mb-2 text-xl text-gray-700">

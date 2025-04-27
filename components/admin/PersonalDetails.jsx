@@ -2,6 +2,7 @@ import React from "react";
 import Button from "../Button";
 import LinkButton from "../LinkButton";
 import { TrashIcon } from "@heroicons/react/20/solid";
+import SecurityProfile from "../SecurityProfile";
 
 function PersonalDetails({ user }) {
   return (
@@ -25,35 +26,7 @@ function PersonalDetails({ user }) {
             text={"Edit Profile"}
           />
       </div>
-      <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize mt-5">
-        <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
-          <p className="font-semibold text-lg text-gray-600">Security</p>{" "}
-
-        </div>
-
-        <div className="">
-          <p className="flex flex-col gap-2">
-
-            <span className="font-semibold"> Password</span> <span>*******</span> 
-            <LinkButton
-              to={`/profile/password/change`}
-              text={"Change Password"}
-              className={'py-1'}
-            />
-          </p>
-        </div>
-        <div className="mt-5">
-          <p className="flex flex-col gap-2">
-
-            <span className="font-semibold"> Email:</span> <span className="lowercase">{user?.email}</span> 
-            <LinkButton
-              to={`/profile/email/change`}
-              text={"Change Email"}
-              className={'py-1'}
-            />
-          </p>
-        </div>
-      </div>
+      <SecurityProfile user={user} />
       <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize mt-5">
         <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
           <p className="font-semibold text-lg text-gray-600">Account</p>{" "}

@@ -1,0 +1,315 @@
+import React, { useEffect, useState } from "react";
+import { UseUserContext } from "../../contexts/UserContext";
+import Input from "../../components/Input";
+import Button from "../../components/Button";
+import Select from "../../components/Select";
+import { GET, POST, PUT } from "../../utils/request";
+import toastMessage from "../../utils/toast";
+import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useNavigate, useParams } from "react-router-dom";
+import { useGeolocated } from "react-geolocated";
+import { UseModalContext } from "../../contexts/ModalContext";
+import { UseLoadingContext } from "../../contexts/LoadingContext";
+import CircularLoading from "../../components/CircularLoading";
+
+function AddStudent() {
+  const {
+    ModalStatus: { isOpen, onClose, content, title },
+    setModalStatus,
+  } = UseModalContext();
+
+  const { user, setUser } = UseUserContext();
+  const { schools, setSchools } = UseSchoolsContext();
+  const [school, setSchool] = useState(false);
+  const [campus, setCampus] = useState(false);
+  const params = useParams();
+  const schoolId = params.sid;
+  const campusId = params.cid;
+  const [gender, setGenders] = useState(["male", "female"]);
+  const [classes, setClasses] = useState([]);
+  const [allClasses, setAllClasses] = useState([]);
+  const [modes, setModes] = useState(["day", "boarding"]);
+  const [AddStudentForm, setAddStudentForm] = useState({
+    first_name: "",
+    last_name: "",
+    current_class: "",
+    mode: "",
+    gender: "",
+    passport_photograph: "",
+    campus: campusId,
+  });
+
+  useEffect(() => {
+    if (schools) {
+      setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);
+    }
+  }, [school, schools]);
+
+  useEffect(() => {
+    if (school) {
+      setCampus(
+        (_) => school.campuses?.filter((campus) => campus.id == campusId)[0]
+      );
+      setAddStudentForm((current) => ({
+        ...current,
+        campus: campus?.id,
+      }));
+    }
+  }, [school, schools, campus, campusId]);
+
+  useEffect(() => {
+    GET({ url: "/academy/classes" })
+      .then((response) => {
+        if (response.status == "success") {
+          setAllClasses(() => response.classes);
+          let classes = [];
+         
+          for (let i = 0; i < response.classes.length; i++) {
+            classes.push(
+              `${response.classes[i].section.name} ${response.classes[i].index} `
+            );
+          } 
+          if (classes.length >0 ) setClasses(() => classes);
+        } else if (response.error) {
+          toastMessage("error", response.error);
+        }
+      })
+      .catch((error) => {
+        toastMessage("error", error);
+      });
+  }, [school, schools, campus, campusId]);
+
+  const navigate = useNavigate();
+
+  const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
+  const { isLoading, setIsLoading } = UseLoadingContext();
+
+  useEffect(() => {
+    let emptyFields = 0;
+    Object.entries(AddStudentForm).forEach((entry) => {
+      const [key, value] = entry;
+      if (!value) {
+        emptyFields++;
+      }
+    });
+
+    if (emptyFields) setSubmitBtnStatus(() => true);
+    else setSubmitBtnStatus(() => false);
+  }, [AddStudentForm]);
+
+  const submitAddStudentForm = async (e) => {
+    setIsLoading(() => true);
+
+    e.preventDefault();
+    const AddStudentFormData = new FormData();
+    Object.entries(AddStudentForm).forEach((entry) => {
+      const [key, value] = entry;
+      AddStudentFormData.append(key, value);
+    });
+    AddStudentFormData.append(
+      "passport_photograph",
+      AddStudentForm.passport_photograph
+    );
+    console.log(AddStudentFormData);
+    POST({
+      url: "/admin/students",
+      body: AddStudentFormData,
+      headersObj: {
+        Accept: "application/json",
+        "content-type": "multipart/form-data",
+      },
+    })
+      .then((response) => {
+        setIsLoading(() => false);
+        if (response["status"] == "success") {
+          toastMessage("success", "Student added successfully");
+          setSchools((current) => response.schools);
+          navigate(`/admin/campus/${campus?.school}/${campus?.id}`);
+        } else if (response["status"] == "error") {
+          toastMessage("error", response["error"]);
+        }
+      })
+      .catch((error) => {
+        toastMessage("error", error);
+        setIsLoading(() => false);
+      });
+  };
+  return (
+    <section className="">
+      <div className="container border-b border-b-gray-200 pb-3 mb-10 w-full">
+        <p className="text-lg">Add Student</p>
+      </div>
+      <div className="mt-5">
+        <div className="flex items-center flex-col">
+          <div
+            className="border-gray-300 border p-4 w-full rounded-2xl flex-col flex items-center flex-1"
+            style={{
+              maxWidth: "550px",
+            }}
+          >
+            <p className="text-center text-2xl font-semibold mt-5">
+              Add Student
+            </p>
+
+            <div className="mt-4 p-3 w-full">
+              {campus && classes ? (
+                <form
+                  method="post"
+                  id="application-form"
+                  encType="multipart/form-data"
+                  className="register"
+                  onSubmit={submitAddStudentForm}
+                >
+                  <div className="">
+                    <div className="col-xl-12 mt-4 ">
+                      <Input
+                        type="text"
+                        label={"First Name *"}
+                        value={AddStudentForm.first_name}
+                        className=""
+                        placeholder={"Enter Student's First Name"}
+                        name="first_name"
+                        required
+                        onChange={(value) => {
+                          setAddStudentForm((current) => ({
+                            ...current,
+                            first_name: value,
+                          }));
+                        }}
+                      />
+                    </div>
+                    <div className="col-xl-12 mt-4 ">
+                      <Input
+                        type="text"
+                        label={"Last Name *"}
+                        value={AddStudentForm.last_name}
+                        className=""
+                        placeholder={"Enter Student's Last Name"}
+                        name="last_name"
+                        required
+                        onChange={(value) => {
+                          setAddStudentForm((current) => ({
+                            ...current,
+                            last_name: value,
+                          }));
+                        }}
+                      />
+                    </div>
+                    <div className="col-xl-12 mt-4 ">
+                      <Input
+                        type="text"
+                        label={"Campus *"}
+                        value={campus.name}
+                        className=""
+                        disabled={true}
+                        name="campus-name"
+                        required
+                        onChange={(value) => {
+                          setAddStudentForm((current) => ({
+                            ...current,
+                            name: value,
+                          }));
+                        }}
+                      />
+                    </div>
+
+                  
+                      <div className="col-xl-12 mt-4 ">
+                        <Select
+                          multiple={0}
+                          label={"Class *"}
+                          name={"class"}
+                          id={"class"}
+                          title={"Select Class"}
+                          options={classes}
+                          onChange={(value) => {
+                            let chosenClass = value?.split(" ");
+                            let currentClass = allClasses.filter(
+                              (selectedClass, _) =>
+                                selectedClass.index == chosenClass[1] &&
+                                selectedClass.section.name == chosenClass[0]
+                            )[0];
+                            if (currentClass)
+                              setAddStudentForm((current) => ({
+                                ...current,
+                                current_class: currentClass.id,
+                              }));
+                          }}
+                        ></Select>
+                      </div>
+                    
+                    <div className="mt-4 ">
+                      <Select
+                        required
+                        label={"Mode *"}
+                        name={"mode"}
+                        id={"mode"}
+                        title={"Select Mode"}
+                        options={modes}
+                        setOptions={setModes}
+                        value={AddStudentForm.mode}
+                        onChange={(value) => {
+                          setAddStudentForm((current) => ({
+                            ...current,
+                            mode: value,
+                          }));
+                        }}
+                      ></Select>
+                    </div>
+                    <div className="mt-4 ">
+                      <Select
+                        label={"Gender *"}
+                        name={"gender-accepted"}
+                        id={"gender-accepted"}
+                        title={"Select gender"}
+                        options={gender}
+                        setOptions={setGenders}
+                        value={AddStudentForm.gender}
+                        onChange={(value) => {
+                          setAddStudentForm((current) => ({
+                            ...current,
+                            gender: value,
+                          }));
+                        }}
+                      ></Select>
+                    </div>
+                    <div className="mt-4 ">
+                      <Input
+                        type="file"
+                        label={"Student Passport Photograph *"}
+                        className=""
+                        name="passport_photograph"
+                        required
+                        value={AddStudentForm.passport_photograph?.fileName}
+                        onChange={(file) =>
+                          setAddStudentForm((current) => ({
+                            ...current,
+                            passport_photograph: file,
+                          }))
+                        }
+                      />
+                    </div>
+                  </div>
+
+                  <p className=" mt-10 text-center flex justify-center">
+                    <Button
+                      disabled={submitBtnDisabled}
+                      className=""
+                      name="register"
+                      value="Register"
+                      text={"Submit"}
+                    />
+                  </p>
+                </form>
+              ) : (
+                <CircularLoading />
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default AddStudent;

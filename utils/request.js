@@ -10,12 +10,12 @@ const refreshToken = async () => {
   return response;
 };
 
-export const GET = async ({ url, token = "" }) => {
+export const GET = async ({ url, token = "", params }) => {
   url = ENDPOINT + url;
   const headers = { "Content-Type": "application/json" };
   // token ? (headers["Authorization"] = "Token " + token) : false;
   const response = await axios
-    .get(url, { withCredentials: true })
+    .get(url, { withCredentials: true, params: params })
     .then((response) => {
       return response.data;
     })
@@ -81,7 +81,6 @@ export const POST = async ({
     });
   return response;
 };
-
 
 export const PUT = async ({
   url,

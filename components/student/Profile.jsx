@@ -6,7 +6,7 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 function Profile({student}) {
   return (
     <>
-    <div className="w-full md:max-w-4xl">
+    <div className="w-full">
 
       <img
         className="md:w-32 md:h-32 h-20 w-20 rounded-full mx-auto"
@@ -21,7 +21,7 @@ function Profile({student}) {
         {" "}
         {student.current_class?.section.name} {student.current_class?.index}
       </p>
-      <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize">
+      <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize bg-gray-50">
         <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
           <p className="font-semibold text-lg text-blue-600">Personal Information</p>{" "}
         </div>

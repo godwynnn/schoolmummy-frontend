@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
-import Input from "../components/Input";
+import Input from "../../components/Input";
 import { Link, Navigate, useNavigate } from "react-router-dom";
-import Button from "../components/Button";
-import { POST } from '../utils/request';
-import toastMessage from "../utils/toast";
+import Button from "../../components/Button";
+import { POST } from '../../utils/request';
+import toastMessage from "../../utils/toast";
 
 function ForgotPassword() {
     const [email, setEmail] = useState('')
@@ -43,8 +43,8 @@ function ForgotPassword() {
                             Enter your email address below to verify your account.
                         </div>
                         <div>
-                            <Input onChange={(e) => {
-                                setEmail(e.target.value)
+                            <Input onChange={(value) => {
+                                setEmail(()=>value)
                             }} value={email} label={'Email address'} id={'email'} type={'email'} name={'email'} required={'1'} ></Input>
                         </div>
 

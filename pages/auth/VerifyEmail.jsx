@@ -1,12 +1,12 @@
 import React, { useState } from "react";
-import Input from "../components/Input";
+import Input from "../../components/Input";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import Button from "../components/Button";
-import toastMessage from "../utils/toast";
-import { POST } from '../utils/request';
-import { UseLoadingContext } from "../contexts/LoadingContext";
-import { get_authenticated_user } from "../utils/auth";
-import { UseUserContext } from "../contexts/UserContext";
+import Button from "../../components/Button";
+import toastMessage from "../../utils/toast";
+import { POST } from '../../utils/request';
+import { UseLoadingContext } from "../../contexts/LoadingContext";
+import { get_authenticated_user } from "../../utils/auth";
+import { UseUserContext } from "../../contexts/UserContext";
 
 function VerifyEmail() {
     const { setIsLoading } = UseLoadingContext()
@@ -68,8 +68,8 @@ function VerifyEmail() {
                         </div>
                         <div>
                             <Input label={'4-digits code'} id={'code'} type={'text'} name={'code'} required={'1'} placeholder={'Enter 4-digits code'}
-                                value={verifyEmailForm.code} onChange={(e) => {
-                                    setVerifyEmailForm((current) => ({ ...current, code: e.target.value }))
+                                value={verifyEmailForm.code} onChange={(value) => {
+                                    setVerifyEmailForm((current) => ({ ...current, code: value }))
                                 }} ></Input>
                         </div>
 

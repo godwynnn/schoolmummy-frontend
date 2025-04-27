@@ -2,12 +2,6 @@ import "./App.css";
 import { Route, Routes, BrowserRouter, useNavigate } from "react-router-dom";
 import StudentLayout from "../layouts/StudentLayout";
 import AuthLayout from "../layouts/AuthLayout";
-import Login from "../pages/Login";
-import Signup from "../pages/Signup";
-import ForgotPassword from "../pages/ForgotPassword";
-import VerifyEmail from "../pages/VerifyEmail";
-import ConfirmCode from "../pages/ConfirmCode";
-import SetNewPassword from "../pages/SetNewPassword";
 import { ProductsContextProvider } from "../contexts/ProductsContext";
 import LoadingContextProvider, {
   UseLoadingContext,
@@ -26,6 +20,7 @@ import ChooseProfile from "../pages/auth/ChooseProfile";
 import { ToastContainer } from "react-toastify";
 import { Dashboard as StudentDashboard } from "../pages/students/Dashboard";
 import { Dashboard as AdminDashboard } from "../pages/admin/Dashboard";
+import { Dashboard as TeacherDashboard } from "../pages/teacher/Dashboard";
 import Schools from "../pages/admin/Schools";
 import AddSchool from "../pages/admin/AddSchool";
 import SelectSchool from "../pages/students/SelectSchool";
@@ -41,7 +36,6 @@ import Campus from "../pages/admin/campus";
 import EditCampus from "../pages/admin/EditCampus";
 import EditSchool from "../pages/admin/EditSchool";
 import ChoosePlan from "../pages/admin/ChoosePlan";
-import { PlanContextProvider } from "../contexts/admin/PlanContext";
 import PaymentLayout from "../layouts/PaymentLayout";
 import MakePayment from "../pages/payment/MakePayment";
 import Authenticator from "../layouts/Authenticator";
@@ -57,6 +51,20 @@ import ChangeEmail from "../pages/profile/ChangeEmail";
 import AddStudent from "../pages/admin/AddStudent";
 import Student from "../pages/admin/Student";
 import StudentProfile from "../pages/students/StudentProfile";
+import EditStudent from "../pages/admin/EditStudent";
+import Login from "../pages/auth/Login";
+import Signup from "../pages/auth/Signup";
+import ForgotPassword from "../pages/auth/ForgotPassword";
+import VerifyEmail from "../pages/auth/VerifyEmail";
+import SetNewPassword from "../pages/auth/SetNewPassword";
+import ConfirmCode from "../pages/auth/ConfirmCode";
+import PageNotFound from "../pages/PageNotFound";
+import TeacherLayoutWrapper from "../layouts/TeacherLayoutWrapper";
+import TeacherProfile from "../pages/teacher/TeacherProfile";
+import JoinSchool from "../pages/teacher/JoinSchool";
+import JoinRequest from "../pages/admin/JoinRequest";
+import Teacher from "../pages/admin/Teacher";
+import AdminRoutes from "../routes/AdminRoutes";
 
 function App() {
   const { isLoading, setIsLoading } = UseLoadingContext();
@@ -65,7 +73,6 @@ function App() {
     setModalStatus,
   } = UseModalContext();
   return (
-    <PlanContextProvider>
       <ProductsContextProvider>
         <BrowserRouter>
           <Routes>
@@ -86,9 +93,10 @@ function App() {
               <Route path="profile" element={<StudentProfile />} />
               <Route path="comingsoon" element={<ComingSoon />} />
             </Route>
-            <Route path="/admin" element={<Authenticator Element={<AdminLayoutWrapper />} />}>
-              <Route index element={<AdminDashboard />} />
-              <Route path="dashboard" element={<AdminDashboard />} />
+            {AdminRoutes}
+            <Route path="/teacher" element={<Authenticator Element={<TeacherLayoutWrapper />} />}>
+              <Route index element={<TeacherDashboard />} />
+              <Route path="dashboard" element={<TeacherDashboard />} />
               <Route path="schools" element={<Schools />} />
               <Route path="profile/billing" element={<Billing />} />
               <Route path="choose-plan" element={<ChoosePlan />} />
@@ -99,9 +107,10 @@ function App() {
               <Route path="campus/:sid/:cid" element={<Campus />} />
               <Route path="campus/edit/:sid/:cid" element={<EditCampus />} />
               <Route path="school/add-campus/:id" element={<AddCampus />} />
-              <Route path="add-school/" element={<AddSchool />} />
+              <Route path="join-school/" element={<JoinSchool />} />
               <Route path="add-student/:sid/:cid" element={<AddStudent />} />
-              <Route path="profile" element={<AdminProfile />} />
+              <Route path="student/profile/edit/:id" element={<EditStudent />} />
+              <Route path="profile" element={<TeacherProfile />} />
               <Route path="edit-profile" element={<EditProfile />} />
               <Route path="comingsoon" element={<ComingSoon />} />
             </Route>
@@ -127,6 +136,9 @@ function App() {
             </Route>
             <Route path="/pay" element={<Authenticator Element={<PaymentLayout />} />}>
               <Route path="make-payment/:id" element={<MakePayment />} />
+            </Route>
+            <Route path="*" element={<PageNotFound />}>
+              {/* <Route path="make-payment/:id" element={<MakePayment />} /> */}
             </Route>
           </Routes>
           <Spinner loading={isLoading} />
@@ -165,7 +177,6 @@ function App() {
           </Modal>
         </BrowserRouter>
       </ProductsContextProvider>
-    </PlanContextProvider>
   );
 }
 

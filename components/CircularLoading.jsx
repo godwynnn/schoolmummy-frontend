@@ -3,7 +3,10 @@ import React from 'react'
 
 function CircularLoading() {
   return (
-              <CircularProgress className="self-center" />
+    <div className='flex justify-center'>
+
+      <CircularProgress />
+    </div>
     
   )
 }

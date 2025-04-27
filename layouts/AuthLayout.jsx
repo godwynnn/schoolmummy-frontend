@@ -9,15 +9,15 @@ function AuthLayout() {
   const { isLoading, setIsLoading } = UseLoadingContext();
   const {user} = UseUserContext()
   const navigate = useNavigate()
-  useEffect(()=>{
-   setIsLoading(()=>true)
-    if(user){
-      navigate('/')
-    setIsLoading(()=>false)
-  }
-  setIsLoading(()=>false)
+  // useEffect(()=>{
+  //  setIsLoading(()=>true)
+  //   if(!user){
+  //     navigate('/')
+  //   setIsLoading(()=>false)
+  // }
+  // setIsLoading(()=>false)
 
-  },[])
+  // },[])
 
   return (
     <div className="h-full bg-white">

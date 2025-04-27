@@ -8,6 +8,7 @@ import AdminOverview from "../../components/admin/AdminOverview";
 import Campuses from "../../components/admin/Campuses";
 import LinkButton from "../../components/LinkButton";
 import SchoolSettings from "../../components/admin/SchoolSettings";
+import Teachers from "../../components/admin/Teachers";
 
 function School() {
   const { ref, width, height } = useResizeObserver();
@@ -106,7 +107,7 @@ function School() {
               <Students students={school.students}></Students>
             </TabPanel>
             <TabPanel>
-              <Students students={school.students}></Students>
+              <Teachers teachers={school.teachers} />
             </TabPanel>
             <TabPanel>
               {school.campuses?.length > 0 ? (

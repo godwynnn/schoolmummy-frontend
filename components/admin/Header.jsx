@@ -1,5 +1,6 @@
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import {
+  CreditCard,
   HelpOutline,
   Login,
   Logout,
@@ -12,6 +13,7 @@ import { Link } from "react-router-dom";
 
 // import { UseCartContext } from '../contexts/CartContext';
 import {
+  CreditCardIcon,
   PowerIcon,
   ShoppingBagIcon,
   UserCircleIcon,
@@ -19,13 +21,13 @@ import {
 } from "@heroicons/react/24/outline";
 import MobileSideBar from "./MobileSideBar";
 import { UseUserContext } from "../../contexts/UserContext";
-import { UsePlanContext } from "../../contexts/admin/PlanContext";
+import { UseAdminPlanContext } from "../../contexts/admin/AdminPlanContext";
 import { logout } from "../../utils/auth";
 import Ping from "../Ping";
 
 export default function Header({ mode }) {
   const { user, setUser } = UseUserContext();
-  const { plan } = UsePlanContext();
+  const { plan } = UseAdminPlanContext();
 
   const destroyUserData = () => {
     logout().then((response) => {
@@ -105,9 +107,20 @@ export default function Header({ mode }) {
                           className="flex-row hover:bg-gray-100 py-2 px-3 border-t border-t-gray-200 flex items-center"
                         >
                           <span className="mr-4">
-                            <PersonOutline fontSize="medium"></PersonOutline>
+                            <PersonOutline fontSize="small"></PersonOutline>
                           </span>
                           <span>Profile</span>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          to={"/admin/profile/billing"}
+                          className="flex-row hover:bg-gray-100 py-2 px-3 border-t border-t-gray-200 flex items-center"
+                        >
+                          <span className="mr-4">
+                            <CreditCard fontSize="small" />
+                          </span>
+                          <span>Billing</span>
                         </Link>
                       </li>
 
@@ -118,7 +131,7 @@ export default function Header({ mode }) {
                             className="flex-row hover:bg-gray-100 py-2 cursor-pointer px-3 border-t border-t-gray-200 items-center flex text-red-700"
                           >
                             <span className="mr-4">
-                              <Logout fontSize="medium" />
+                              <Logout fontSize="small" />
                             </span>
                             <span>Logout</span>
                           </a>

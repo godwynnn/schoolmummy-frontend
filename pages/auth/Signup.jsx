@@ -1,9 +1,10 @@
 import React, { useState } from "react";
-import Input from "../components/Input";
+import Input from "../../components/Input";
 import { Link, useNavigate } from "react-router-dom";
-import { POST } from "../utils/request";
-import toastMessage from "../utils/toast";
-import { UseLoadingContext } from "../contexts/LoadingContext";
+import { POST } from "../../utils/request";
+import toastMessage from "../../utils/toast";
+import { UseLoadingContext } from "../../contexts/LoadingContext";
+import Select from "../../components/Select";
 
 function Signup() {
   const { isLoading, setIsLoading } = UseLoadingContext();
@@ -13,7 +14,9 @@ function Signup() {
     last_name: "",
     password: "",
     email: "",
+    gender: "",
   });
+  const [gender, setGenders] = useState(["male", "female"]);
   const navigate = useNavigate();
   const submitSignupForm = async (e) => {
     setIsLoading(true);
@@ -57,10 +60,10 @@ function Signup() {
                 name={"first_name"}
                 required={"1"}
                 value={signupForm.first_name}
-                onChange={(e) => {
+                onChange={(value) => {
                   setSignupForm((current) => ({
                     ...current,
-                    first_name: e.target.value,
+                    first_name: value,
                   }));
                 }}
               ></Input>
@@ -74,10 +77,10 @@ function Signup() {
                 name={"last_name"}
                 required={"1"}
                 value={signupForm.last_name}
-                onChange={(e) => {
+                onChange={(value) => {
                   setSignupForm((current) => ({
                     ...current,
-                    last_name: e.target.value,
+                    last_name: value,
                   }));
                 }}
               ></Input>
@@ -91,13 +94,30 @@ function Signup() {
                 name={"email"}
                 required={"1"}
                 value={signupForm.email}
-                onChange={(e) => {
+                onChange={(value) => {
                   setSignupForm((current) => ({
                     ...current,
-                    email: e.target.value,
+                    email: value,
                   }));
                 }}
               ></Input>
+            </div>
+            <div className="mt-4 ">
+              <Select
+                label={"Gender *"}
+                name={"gender-accepted"}
+                id={"gender-accepted"}
+                title={"Select gender"}
+                options={gender}
+                setOptions={setGenders}
+                value={signupForm.gender}
+                onChange={(value) => {
+                  setSignupForm((current) => ({
+                    ...current,
+                    gender: value,
+                  }));
+                }}
+              ></Select>
             </div>
             <div>
               <Input
@@ -108,10 +128,10 @@ function Signup() {
                 name={"password"}
                 required={"1"}
                 value={signupForm.password}
-                onChange={(e) => {
+                onChange={(value) => {
                   setSignupForm((current) => ({
                     ...current,
-                    password: e.target.value,
+                    password: value,
                   }));
                 }}
               ></Input>

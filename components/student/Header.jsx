@@ -19,13 +19,12 @@ import {
 } from "@heroicons/react/24/outline";
 import MobileSideBar from "./MobileSideBar";
 import { UseUserContext } from "../../contexts/UserContext";
-import { UsePlanContext } from "../../contexts/admin/PlanContext";
 import { logout } from "../../utils/auth";
 import Ping from "../Ping";
 
 export default function Header({ mode }) {
   const { user, setUser } = UseUserContext();
-  const { plan } = UsePlanContext();
+  const  plan  = {};
 
   const destroyUserData = () => {
     logout().then((response) => {

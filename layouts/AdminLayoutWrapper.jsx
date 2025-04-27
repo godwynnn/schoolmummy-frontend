@@ -1,26 +1,31 @@
 import React, { useEffect } from "react";
 import "react-toastify/dist/ReactToastify.css";
 import { SchoolsContextProvider } from "../contexts/admin/SchoolsContext";
-import { PlanContextProvider } from "../contexts/admin/PlanContext";
 import AdminLayout from "./AdminLayout";
 import { InvoicesContextProvider } from "../contexts/admin/InvoicesContext";
 import { StudentsContextProvider } from "../contexts/admin/StudentsContext";
 import { CampusesContextProvider } from "../contexts/admin/CampusesContext";
+import { AdminPlanContextProvider } from "../contexts/admin/AdminPlanContext";
+import { TeachersContextProvider } from "../contexts/admin/TeachersContext";
+import { ClassesContextProvider } from "../contexts/admin/ClassesContext";
 
 function AdminLayoutWrapper() {
   return (
     <>
       <InvoicesContextProvider>
-        <PlanContextProvider>
+        <AdminPlanContextProvider>
           <SchoolsContextProvider>
-            <StudentsContextProvider> 
-              <CampusesContextProvider>
-             
-                <AdminLayout></AdminLayout>
-            </CampusesContextProvider>
-              </StudentsContextProvider>
+            <StudentsContextProvider>
+              <ClassesContextProvider>
+                <TeachersContextProvider>
+                  <CampusesContextProvider>
+                    <AdminLayout></AdminLayout>
+                  </CampusesContextProvider>
+                </TeachersContextProvider>
+              </ClassesContextProvider>{" "}
+            </StudentsContextProvider>
           </SchoolsContextProvider>
-        </PlanContextProvider>
+        </AdminPlanContextProvider>
       </InvoicesContextProvider>
     </>
   );

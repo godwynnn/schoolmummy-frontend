@@ -1,9 +1,9 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { GET } from "../../utils/request";
 
-const PlanContext = createContext();
-export const UsePlanContext = () => useContext(PlanContext);
-export const PlanContextProvider = ({ children }) => {
+const AdminPlanContext = createContext();
+export const UseAdminPlanContext = () => useContext(AdminPlanContext);
+export const AdminPlanContextProvider = ({ children }) => {
   const [plan, setPlan] = useState(false);
 
   useEffect(() => {
@@ -31,8 +31,8 @@ export const PlanContextProvider = ({ children }) => {
   }, []);
 
   return (
-    <PlanContext.Provider value={{ plan, setPlan }}>
+    <AdminPlanContext.Provider value={{ plan, setPlan }}>
       {children}
-    </PlanContext.Provider>
+    </AdminPlanContext.Provider>
   );
 };
