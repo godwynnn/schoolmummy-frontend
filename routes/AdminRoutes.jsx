@@ -22,6 +22,7 @@ import { Dashboard } from "../pages/admin/Dashboard";
 import Billing from "../pages/Billing";
 import AssignSchool from "../pages/admin/AssignSchool";
 import AssignCampus from "../pages/admin/AssignCampus";
+import AssignClass from "../pages/admin/AssignClass";
 
 const AdminRoutes =
   <Route
@@ -39,10 +40,12 @@ const AdminRoutes =
     <Route path="school/edit/:id" element={<EditSchool />} />
     <Route path="student/profile/:id" element={<Student />} />
     <Route path="teacher/profile/:id" element={<Teacher />} />
+    <Route path="teacher/profile/:sid/:id" element={<Teacher />} />
     <Route path="campus/:sid/:cid" element={<Campus />} />
     <Route path="campus/edit/:sid/:cid" element={<EditCampus />} />
     <Route path="assign/school/:tid" element={<AssignSchool />} />
-    <Route path="assign/campus/:tid" element={<AssignCampus />} />
+    <Route path="assign/class/:tid" element={<AssignClass />} />
+    <Route path="assign/campus/:sid/:tid" element={<AssignCampus />} />
     <Route path="school/add-campus/:id" element={<AddCampus />} />
     <Route path="add-school/" element={<AddSchool />} />
     <Route path="add-student/:sid/:cid" element={<AddStudent />} />

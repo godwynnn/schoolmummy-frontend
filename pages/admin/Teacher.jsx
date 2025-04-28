@@ -18,6 +18,7 @@ function Teacher() {
   const [teacher, setTeacher] = useState(false);
   const params = useParams();
   const teacherId = params.id;
+  const schoolId = params.sid;
 
 
   useEffect(() => {
@@ -32,15 +33,15 @@ function Teacher() {
   useEffect(() => {
     if (campuses && teacher) {
       setCampus(
-        (_) => campuses.filter((campus) => campus.id == teacher.campus)[0]
+        (_) => campuses.filter((campus) => teacher.campuses.includes(campus.id))[0]
       );
     }
-  }, [teacher]);
+  }, [teacher,campuses]);
 
   useEffect(() => {
     if (schools && teacher) {
       setSchool(
-        (_) => schools.filter((school) => school.id == teacher.school)[0]
+        (_) => schools.filter((school) => school.id == schoolId)[0]
       );
     }
   }, [schools, teacher]);

@@ -23,37 +23,44 @@ function AssignCampus() {
   const { teachers } = UseTeachersContext();
   const params = useParams();
   const teacherId = params.tid;
-  const [classesList, setClassesList] = useState({ value: "" });
-  const [campusesList, setCampusesList] = useState({ value: "" });
+  const schoolId = params.sid;
+  const [classesList, setClassesList] = useState("");
+  const [campusesList, setCampusesList] = useState("");
   const { classes } = UseClassesContext();
   const [teacherClasses, setTeacherClasses] = useState([]);
   const [assignSchoolForm, setAssignSchoolForm] = useState({
-    campus: campusesList.value || "",
-    classes: classesList.value || "",
-    teacher: teacher.id,
+    campus: "",
+    classes: "",
+    teacher: teacher?.id,
+    school_id: school?.id,
   });
 
   useEffect(() => {
     if (schools) {
-      setSchool(
-        () => schools.filter((school, _) => school.id == teacher.school)[0]
-      );
+      setSchool(() => schools.filter((school, _) => school.id == schoolId)[0]);
+      setAssignSchoolForm((current) => ({ ...current, school_id: school.id }));
     }
   }, [schools]);
+
+
+  useEffect(() => {
+    if (schools) {
+      setAssignSchoolForm((current) => ({ ...current, school_id: school.id }));
+    }
+  }, [school]);
 
   useEffect(() => {
     if (campuses) {
       let campusesList = [];
       campuses
-        .filter((campus, _) => campus.school == teacher.school)
+        .filter((campus, _) => campus.school == schoolId)
         .map((campus, _) =>
           campusesList.push({ value: campus.id, title: campus.name })
         );
       setCampusesList(() => ({ options: campusesList }));
     }
-  }, [school]);
+  }, [campuses]);
 
-  console.log(campusesList);
   useEffect(() => {
     setAssignSchoolForm((current) => ({
       ...current,
@@ -130,7 +137,7 @@ function AssignCampus() {
         if (response["status"] == "success") {
           toastMessage("success", "Campus assigned successfully");
           setSchools((current) => response.schools);
-          navigate(`/admin/teacher/profile/${teacher.id}`);
+          navigate(`/admin/teacher/profile/${school.id}/${teacher.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

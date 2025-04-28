@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import TeacherItem from "./TeacherItem";
 
-function Teachers({ teachers, campus }) {
+function Teachers({ teachers, campus, school }) {
   return (
     <div className="w-full flex flex-col items-center">
       {teachers?.length > 0 ? (
@@ -17,7 +17,7 @@ function Teachers({ teachers, campus }) {
           </div>
           <div className="flex flex-col gap-3">
             {teachers.map((teacher, _) => (
-              <TeacherItem teacher={teacher} key={teacher.id} />
+              <TeacherItem teacher={teacher} key={teacher.id} school={school}/>
             ))}
           </div>
         </div>

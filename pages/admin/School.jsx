@@ -107,7 +107,7 @@ function School() {
               <Students students={school.students}></Students>
             </TabPanel>
             <TabPanel>
-              <Teachers teachers={school.teachers} />
+              <Teachers teachers={school.teachers} school={school}/>
             </TabPanel>
             <TabPanel>
               {school.campuses?.length > 0 ? (

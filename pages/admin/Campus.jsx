@@ -108,7 +108,7 @@ function Campus() {
               </TabPanel>
            
             <TabPanel>
-              <Teachers teachers={campus.teachers} />
+              <Teachers teachers={campus.teachers} school={school}/>
             </TabPanel>
               </>
              )}

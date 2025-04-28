@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
-function TeacherItem({ teacher }) {
+function TeacherItem({ teacher, school }) {
   return (
     <div className="py-3 sm:py-4 border p-3 border-gray-200 rounded-3xl hover:bg-gray-100">
       <div className="flex items-center">
@@ -29,7 +29,7 @@ function TeacherItem({ teacher }) {
           </p>
         </div>
         <div className="inline-flex items-center text-gray-900 dark:text-white">
-          <Link className="text-sm" to={`/admin/teacher/profile/${teacher.id}`}>
+          <Link className="text-sm" to={`/admin/teacher/profile/${school.id}/${teacher.id}`}>
             See more
           </Link>
         </div>

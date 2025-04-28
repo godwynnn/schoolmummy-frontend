@@ -2,21 +2,56 @@ import React, { useEffect, useState } from "react";
 import LinkButton from "../LinkButton";
 import { ArrowRightIcon, XMarkIcon } from "@heroicons/react/20/solid";
 import Button from "../Button";
+import { UseLoadingContext } from "../../contexts/LoadingContext";
+import { POST } from "../../utils/request";
+import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import toastMessage from "../../utils/toast";
+import ConfirmDialog from "../ConfirmDialog";
+import { UseConfirmContext } from "../../contexts/ConfirmDialogContext";
+import { useNavigate } from "react-router-dom";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
-function TeacherProfile({ teacher, campus, school, schools }) {
-  const [teacherClasses, setTeacherClasses] = useState([])
+function TeacherProfile({ teacher, campus, school }) {
+  const { isLoading, setIsLoading } = UseLoadingContext();
+  const { schools, setSchools } = UseSchoolsContext();
+  const [teacherClasses, setTeacherClasses] = useState([]);
+  const { confirmStatus, setConfirmStatus } = UseConfirmContext();
+  const navigate = useNavigate()
   useEffect(() => {
     if (teacher) {
       if (teacher.classes.length > 0) {
         let classesList = [];
         for (let i = 0; i < teacher.classes.length; i++) {
-          classesList.push(`${teacher.classes[i].section.name} ${teacher.classes[i].index}`);
+          classesList.push(
+            `${teacher.classes[i].section.name} ${teacher.classes[i].index}`
+          );
         }
-        setTeacherClasses((current) => (classesList ));
+        setTeacherClasses((current) => classesList);
       }
     }
   }, [teacher]);
+
+  const removeTeacherFromSchool = () => {
+    setIsLoading(() => true);
+    POST({
+      url: "/admin/teacher/remove",
+      body: { teacher_id: teacher.id, school_id:school.id },
+    })
+      .then((response) => {
+        setIsLoading(() => false);
+        if (response["status"] == "success") {
+          toastMessage("success", "Teacher removed successfully");
+          setSchools((current) => response.schools);
+          navigate(`/admin/school/${school.id}`);
+        } else if (response["status"] == "error") {
+          toastMessage("error", response["error"]);
+        }
+      })
+      .catch((error) => {
+        toastMessage("error", error);
+        setIsLoading(() => false);
+      });
+  };
   return (
     <>
       <div className="w-full">
@@ -68,7 +103,7 @@ function TeacherProfile({ teacher, campus, school, schools }) {
             </div>
             {schools.length > 1 && (
               <LinkButton
-              icon={<ArrowRightIcon width={18} />}
+                icon={<ArrowRightIcon width={18} />}
                 to={`/admin/assign/school/${teacher.id}`}
                 text={`${
                   school ? "Transfer to another School" : "Assign School"
@@ -83,7 +118,7 @@ function TeacherProfile({ teacher, campus, school, schools }) {
               <span>{campus ? campus.name : "Not assigned"}</span>
             </div>
             <LinkButton
-              to={`/admin/assign/campus/${teacher.id}`}
+              to={`/admin/assign/campus/${school.id}/${teacher.id}`}
               text={`${campus ? "Change Campus" : "Assign Campus"}`}
               className={"py-1 mt-5"}
             />
@@ -91,11 +126,17 @@ function TeacherProfile({ teacher, campus, school, schools }) {
           <div className="border-b border-neutral-200 pb-5 bg-gray-200 p-5 rounded-lg">
             <div className="flex flex-wrap gap-5">
               <span className="font-semibold"> Classes:</span>{" "}
-              <span>{teacher.classes.length ? teacherClasses.join(', ') : "Assign Classes"}</span>
+              <span>
+                {teacher.classes.length
+                  ? teacherClasses.join(", ")
+                  : "Assign Classes"}
+              </span>
             </div>
             <LinkButton
-              to={`/admin/teacher/assign-class`}
-              text={teacher.classes.length ? 'Change Classes' : "Assign Classes"}
+              to={`/admin/assign/class/${teacher.id}`}
+              text={
+                teacher.classes.length ? "Change Classes" : "Assign Classes"
+              }
               className={"py-1 mt-5"}
             />
           </div>
@@ -107,6 +148,15 @@ function TeacherProfile({ teacher, campus, school, schools }) {
 
           <div className="flex flex-wrap mt-10">
             <Button
+              onClick={() =>
+                setConfirmStatus(() => ({
+                  onAccept:removeTeacherFromSchool,
+                  isOpen: true,
+                  title: "Are you sure you want to remove this teacher?",
+                  message: <p>This teacher will be removed from <strong>{school.name}</strong></p>,
+                  status:'danger'
+                }))
+              }
               icon={<XMarkIcon width={18} />}
               className={
                 "hover:bg-red-500 bg-transparent text-red-500 border-2 border-red-500"
