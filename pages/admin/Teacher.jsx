@@ -14,7 +14,7 @@ function Teacher() {
   const { campuses } = UseCampusesContext();
   const { teachers } = UseTeachersContext();
   const [school, setSchool] = useState(false);
-  const [campus, setCampus] = useState(false);
+  const [teacherCampuses, setTeacherCampuses] = useState(false);
   const [teacher, setTeacher] = useState(false);
   const params = useParams();
   const teacherId = params.id;
@@ -32,8 +32,8 @@ function Teacher() {
 
   useEffect(() => {
     if (campuses && teacher) {
-      setCampus(
-        (_) => campuses.filter((campus) => teacher.campuses.includes(campus.id))[0]
+      setTeacherCampuses(
+        (_) => campuses.filter((campus) => teacher.campuses.includes(campus.id))
       );
     }
   }, [teacher,campuses]);
@@ -55,7 +55,7 @@ function Teacher() {
       </div>
       {teacher ? (
         <div className="my-10 bg-white rounded-lg p-5">
-          <TeacherProfile teacher={teacher} campus={campus} school={school} schools={schools} />
+          <TeacherProfile teacher={teacher} teacherCampuses={teacherCampuses} school={school} schools={schools} />
 
         </div>
       ) : (

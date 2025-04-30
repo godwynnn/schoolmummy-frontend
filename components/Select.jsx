@@ -32,7 +32,7 @@ function Select({
       for (let i = 0; i < selectedOptionsList.length; i++) {
         values.push(selectedOptionsList[i]);
       }
-      setOptions((current) => ({ ...current, value: values.length>0?values:'' }));
+      onChange(values.length>0?values:'');
     }
     let unSelectedOptions = selectOptions;
     for (let usOpt = 0; usOpt < unSelectedOptions?.length; usOpt++) {
@@ -63,16 +63,18 @@ function Select({
     if (multiple) {
       let selectedOptions = [];
       if (selected?.options?.length > 0) {
+        // alert('Great')
         for (let i = 0; i < selected.options.length; i++) {
-          for (let opt = 0; opt < selectOptions?.length; opt++) {
-            if (selectOptions[opt].value == selected.options[i].value)
-              selectedOptions.push(selectOptions[opt]);
+          for (let opt = 0; opt < allOptions?.length; opt++) {
+            if (allOptions[opt].value == selected.options[i].value)
+              selectedOptions.push(allOptions[opt]);
           }
-          setSelectedOptionsList((current) =>
-            Array.from(new Set([...selectedOptions]))
-          );
         }
+        setSelectedOptionsList((current) =>
+          Array.from(new Set([...selectedOptions]))
+        );
       }
+
     }
   }, [selected]);
 
@@ -82,7 +84,7 @@ function Select({
       for (let i = 0; i < selectedOptionsList.length; i++) {
         values.push(selectedOptionsList[i].value);
       }
-      setOptions((current) => ({ ...current, value:  values.length>0?values:''  }));
+      onChange(values.length>0?values:'');
     }
   }, [selectedOptionsList]);
 
