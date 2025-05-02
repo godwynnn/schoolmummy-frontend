@@ -22,7 +22,7 @@ function AddCampus() {
   const [school, setSchool] = useState(false);
   const params = useParams();
   const schoolId = params.id;
-  const [sections, setSections] = useState([
+  const [sections, setSections] = useState({options:[
     {
       value: "creche",
       title: "Creche",
@@ -44,9 +44,9 @@ function AddCampus() {
       value: "secondary",
       title: "Secondary",
     },
-  ]);
+  ]});
 
-  const [gender, setGenders] = useState([
+  const [gender, setGenders] = useState({options:[
     {
       value: "male",
       title: "Male",
@@ -59,9 +59,9 @@ function AddCampus() {
       value: "mixed",
       title: "Mixed",
     },
-  ]);
+  ]});
 
-  const [modes, setModes] = useState([
+  const [modes, setModes] = useState({options:[
     {
       value: "day",
       title: "Day",
@@ -74,7 +74,7 @@ function AddCampus() {
       value: "both",
       title: "Both",
     },
-  ]);
+  ]});
   const [addCampusForm, setAddCampusForm] = useState({
     name: "",
     sections: sections,
@@ -239,7 +239,12 @@ function AddCampus() {
                       id={"sections"}
                       title={"Select Section"}
                       options={sections}
-                      setOptions={setSections}
+                      onChange={(value) => {
+                        setAddCampusForm((current) => ({
+                          ...current,
+                          sections: value,
+                        }));
+                      }}
                     ></Select>
                   </div>
                   <div className="mt-4 ">

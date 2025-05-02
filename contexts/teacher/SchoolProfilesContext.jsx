@@ -1,0 +1,34 @@
+import { createContext, useContext, useEffect, useState } from "react";
+import { GET } from "../../utils/request";
+import { UseUserContext } from "../UserContext";
+
+
+
+
+const SchoolProfilesContext = createContext()
+export const UseSchoolProfilesContext = () => useContext(SchoolProfilesContext)
+export const SchoolProfilesContextProvider = ({ children }) => {
+    const { user } = UseUserContext()
+    const [schoolProfiles, setSchoolProfiles] = useState(null)
+
+    const getSchoolProfiles = async () => {
+        let response = await GET({ url: '/teacher/school-profiles' })
+        if (response.status == 'success') {
+            setSchoolProfiles(() => response.profiles)
+        }
+    }
+
+    useEffect(() => {
+        if (user) {
+            getSchoolProfiles()
+        }
+    }, [user])
+
+    return (
+        <SchoolProfilesContext.Provider value=
+            {{ schoolProfiles, setSchoolProfiles }}
+        >
+            {children}
+        </SchoolProfilesContext.Provider>
+    )
+}

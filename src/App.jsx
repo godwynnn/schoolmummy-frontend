@@ -1,12 +1,11 @@
 import "./App.css";
-import { Route, Routes, BrowserRouter, useNavigate } from "react-router-dom";
+import { Route, Routes, BrowserRouter } from "react-router-dom";
 import StudentLayout from "../layouts/StudentLayout";
 import AuthLayout from "../layouts/AuthLayout";
 import { ProductsContextProvider } from "../contexts/ProductsContext";
 import LoadingContextProvider, {
   UseLoadingContext,
 } from "../contexts/LoadingContext";
-import { UserContextProvider, UseUserContext } from "../contexts/UserContext";
 import Result from "../pages/students/Results";
 import ResultTemplate from "../components/student/ResultTemplate";
 import ComingSoon from "../pages/ComingSoon";
@@ -19,39 +18,22 @@ import Spinner from "../components/Spinner";
 import ChooseProfile from "../pages/auth/ChooseProfile";
 import { ToastContainer } from "react-toastify";
 import { Dashboard as StudentDashboard } from "../pages/students/Dashboard";
-import { Dashboard as AdminDashboard } from "../pages/admin/Dashboard";
-import { Dashboard as TeacherDashboard } from "../pages/teacher/Dashboard";
-import Schools from "../pages/admin/Schools";
-import AddSchool from "../pages/admin/AddSchool";
 import SelectSchool from "../pages/students/SelectSchool";
-import School from "../pages/admin/School";
-import AddCampus from "../pages/admin/AddCampus";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import Modal from "@mui/material/Modal";
 import { UseModalContext } from "../contexts/ModalContext";
 import { XMarkIcon } from "@heroicons/react/24/outline";
-import Campus from "../pages/admin/campus";
-import EditCampus from "../pages/admin/EditCampus";
-import EditSchool from "../pages/admin/EditSchool";
-import ChoosePlan from "../pages/admin/ChoosePlan";
 import PaymentLayout from "../layouts/PaymentLayout";
 import MakePayment from "../pages/payment/MakePayment";
 import Authenticator from "../layouts/Authenticator";
-import AdminLayoutWrapper from "../layouts/AdminLayoutWrapper";
-import Billing from "../pages/Billing";
 import ProfileLayout from "../layouts/ProfileLayout";
 import ChangePassword from "../pages/profile/ChangePassword";
 import ProfileConfirmCode from "../pages/profile/ProfileConfirmCode";
 import ProfileSetNewPassword from "../pages/profile/ProfileSetNewPassword";
-import AdminProfile from "../pages/admin/AdminProfile";
 import ProfileSetNewEmail from "../pages/profile/ProfileSetNewEmail";
 import ChangeEmail from "../pages/profile/ChangeEmail";
-import AddStudent from "../pages/admin/AddStudent";
-import Student from "../pages/admin/Student";
 import StudentProfile from "../pages/students/StudentProfile";
-import EditStudent from "../pages/admin/EditStudent";
 import Login from "../pages/auth/Login";
 import Signup from "../pages/auth/Signup";
 import ForgotPassword from "../pages/auth/ForgotPassword";
@@ -59,14 +41,9 @@ import VerifyEmail from "../pages/auth/VerifyEmail";
 import SetNewPassword from "../pages/auth/SetNewPassword";
 import ConfirmCode from "../pages/auth/ConfirmCode";
 import PageNotFound from "../pages/PageNotFound";
-import TeacherLayoutWrapper from "../layouts/TeacherLayoutWrapper";
-import TeacherProfile from "../pages/teacher/TeacherProfile";
-import JoinSchool from "../pages/teacher/JoinSchool";
-import JoinRequest from "../pages/admin/JoinRequest";
-import Teacher from "../pages/admin/Teacher";
 import AdminRoutes from "../routes/AdminRoutes";
 import ConfirmDialog from "../components/ConfirmDialog";
-import { UseConfirmContext } from "../contexts/ConfirmDialogContext";
+import TeacherRoutes from "../routes/TeacherRoutes";
 
 function App() {
   const { isLoading, setIsLoading } = UseLoadingContext();
@@ -96,7 +73,8 @@ function App() {
             <Route path="comingsoon" element={<ComingSoon />} />
           </Route>
           {AdminRoutes}
-          <Route
+          {TeacherRoutes}
+          {/* <Route
             path="/teacher"
             element={<Authenticator Element={<TeacherLayoutWrapper />} />}
           >
@@ -105,7 +83,6 @@ function App() {
             <Route path="schools" element={<Schools />} />
             <Route path="profile/billing" element={<Billing />} />
             <Route path="choose-plan" element={<ChoosePlan />} />
-            {/* <Route path="set-plan/:name" element={<School />} /> */}
             <Route path="school/:id" element={<School />} />
             <Route path="school/edit/:id" element={<EditSchool />} />
             <Route path="student/profile/:id" element={<Student />} />
@@ -118,7 +95,7 @@ function App() {
             <Route path="profile" element={<TeacherProfile />} />
             <Route path="edit-profile" element={<EditProfile />} />
             <Route path="comingsoon" element={<ComingSoon />} />
-          </Route>
+          </Route> */}
 
           <Route path="/profile" element={<ProfileLayout />}>
             {/* <Route index element={<Profile />} /> */}

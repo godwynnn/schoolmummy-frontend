@@ -12,7 +12,7 @@ export const SchoolsContextProvider = ({ children }) => {
     const [schools, setSchools] = useState(null)
 
     const getSchools = async () => {
-        let response = await GET({ url: '/teacher/schools' })
+        let response = await GET({ url: '/academy/schools' })
         if (response.status == 'success') {
             setSchools(() => response.schools)
         }

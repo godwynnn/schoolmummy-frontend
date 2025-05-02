@@ -1,25 +1,29 @@
 import React, { useEffect, useRef, useState } from "react";
-import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
-import Students from "../../components/admin/Students";
-import AdminOverview from "../../components/admin/AdminOverview";
-import Campuses from "../../components/admin/Campuses";
+import Students from "../../components/teacher/Students";
 import LinkButton from "../../components/LinkButton";
-import SchoolSettings from "../../components/admin/SchoolSettings";
+import { UseSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesContext";
+import CampusCard from "../../components/teacher/CampusCard";
 
 function School() {
   const { ref, width, height } = useResizeObserver();
-  const { schools } = UseSchoolsContext();
+  const { schoolProfiles } = UseSchoolProfilesContext();
   const [school, setSchool] = useState(false);
   const params = useParams();
   const schoolId = params.id;
+  console.log(school);
   useEffect(() => {
-    if (schools) {
-      setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);
+    if (schoolProfiles) {
+      setSchool(
+        (_) =>
+          schoolProfiles.filter(
+            (schoolProfile) => schoolProfile.school.id == schoolId
+          )[0]
+      );
     }
-  }, [schools]);
+  }, [schoolProfiles]);
   const [activeTab, setActiveTab] = useState(0);
 
   return (
@@ -38,7 +42,7 @@ function School() {
           }}
         >
           <div className="container pb-3 ">
-            <p className="text-lg">{school.name}</p>
+            <p className="text-lg">{school?.school?.name}</p>
           </div>
           <TabList
             className={`flex flex-wrap justify-center gap-3 w-full bg-white`}
@@ -50,7 +54,7 @@ function School() {
                   activeTab == 0 ? "bg-black text-white" : ""
                 } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
               >
-                Overview
+                Campuses
               </button>
             </Tab>
             <Tab>
@@ -60,39 +64,7 @@ function School() {
                   activeTab == 1 ? "bg-black text-white" : ""
                 } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
               >
-                Students
-              </button>
-            </Tab>
-
-            <Tab>
-              <button
-                type="button"
-                className={`${
-                  activeTab == 2 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
-              >
-                Teachers
-              </button>
-            </Tab>
-
-            <Tab>
-              <button
-                type="button"
-                className={`${
-                  activeTab == 3 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
-              >
-                Campuses
-              </button>
-            </Tab>
-            <Tab>
-              <button
-                type="button"
-                className={`${
-                  activeTab == 4 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
-              >
-                Settings
+                Classes
               </button>
             </Tab>
           </TabList>
@@ -100,33 +72,26 @@ function School() {
         {school && (
           <div className="p-10 mt-36 md:mt-32 lg:mt-28">
             <TabPanel>
-              <AdminOverview />
+              <div className="w-full flex flex-wrap gap-2 justify-between">
+                {school.campuses?.length > 0 ? (
+                  school.campuses.map((campus) => (
+                    <CampusCard campus={campus.campus} />
+                  ))
+                ) : (
+                  <>
+                    <div className="flex flex-col items-center">
+                      <div>No campus found</div>
+                      <LinkButton
+                        text={"Add campus"}
+                        to={`/teacher/school/add-campus/${school.id}`}
+                        className={"mt-5"}
+                      />
+                    </div>
+                  </>
+                )}
+              </div>
             </TabPanel>
-            <TabPanel>
-              <Students students={school.students}></Students>
-            </TabPanel>
-            <TabPanel>
-              <Students students={school.students}></Students>
-            </TabPanel>
-            <TabPanel>
-              {school.campuses?.length > 0 ? (
-                <Campuses campuses={school.campuses}></Campuses>
-              ) : (
-                <>
-                  <div className="flex flex-col items-center">
-                    <div>None campus found</div>
-                    <LinkButton
-                      text={"Add campus"}
-                      to={`/admin/school/add-campus/${school.id}`}
-                      className={"mt-5"}
-                    />
-                  </div>
-                </>
-              )}
-            </TabPanel>
-            <TabPanel>
-              <SchoolSettings school={school} />
-            </TabPanel>
+            <TabPanel>Classes</TabPanel>
           </div>
         )}
       </Tabs>

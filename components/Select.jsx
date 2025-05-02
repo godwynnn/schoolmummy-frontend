@@ -32,7 +32,7 @@ function Select({
       for (let i = 0; i < selectedOptionsList.length; i++) {
         values.push(selectedOptionsList[i]);
       }
-      onChange(values.length>0?values:'');
+      onChange && onChange(values.length>0?values:'');
     }
     let unSelectedOptions = selectOptions;
     for (let usOpt = 0; usOpt < unSelectedOptions?.length; usOpt++) {
@@ -84,11 +84,12 @@ function Select({
       for (let i = 0; i < selectedOptionsList.length; i++) {
         values.push(selectedOptionsList[i].value);
       }
-      onChange(values.length>0?values:'');
+      onChange && onChange(values.length>0?values:'');
     }
   }, [selectedOptionsList]);
 
   useEffect(() => {
+    setSelectedOptionsList(()=>[])
     setSelectOptions(() => options.options);
     setAllOptions(() => options.options);
   }, [options.options]);

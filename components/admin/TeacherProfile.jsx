@@ -15,7 +15,7 @@ function TeacherProfile({ teacher, teacherCampuses, school }) {
   const { isLoading, setIsLoading } = UseLoadingContext();
   const { schools, setSchools } = UseSchoolsContext();
   const [teacherClasses, setTeacherClasses] = useState([]);
-  // const [teacherCampuses, setTeacherCampuses] = useState([]);
+  const [teacherAdminCampuses, setTeacherAdminCampuses] = useState([]);
   const { confirmStatus, setConfirmStatus } = UseConfirmContext();
   const navigate = useNavigate();
   useEffect(() => {
@@ -32,19 +32,13 @@ function TeacherProfile({ teacher, teacherCampuses, school }) {
     }
   }, [teacher]);
 
-  // useEffect(() => {
-  //   if (teacher) {
-  //     if (teacher.campuses.length > 0) {
-  //       let campusesList = [];
-  //       for (let i = 0; i < teacher.campuses.length; i++) {
-  //         campusesList.push(
-  //           `${teacher.campuses[i].name}`
-  //         );
-  //       }
-  //       setTeacherCampuses((current) => campusesList);
-  //     }
-  //   }
-  // }, [teacher]);
+  useEffect(() => {
+    if (teacherCampuses) {
+      setTeacherAdminCampuses((_) =>
+        teacherCampuses.filter((campus) => campus.is_admin)
+      );
+    }
+  }, [teacher, teacherCampuses]);
 
   const removeTeacherFromSchool = () => {
     setIsLoading(() => true);
@@ -181,7 +175,7 @@ function TeacherProfile({ teacher, teacherCampuses, school }) {
             <div className="flex flex-wrap gap-5">
               <span className="font-semibold"> Administrator</span>
             </div>
-            {teacher.admin_campuses.length > 0 ? (
+            {teacherAdminCampuses.length > 0 ? (
               <p>
                 This Teacher is an Administrator for the following campus(es)
               </p>
@@ -192,7 +186,7 @@ function TeacherProfile({ teacher, teacherCampuses, school }) {
               <LinkButton
                 to={`/admin/make-campus-admin/${school.id}/${teacher.id}`}
                 text={`${
-                  teacher.admin_campuses.length > 0
+                  teacherAdminCampuses.length > 0
                     ? "Change Admin privilege"
                     : "Add Admin privilege"
                 }`}
@@ -202,9 +196,15 @@ function TeacherProfile({ teacher, teacherCampuses, school }) {
           </div>
           <div className="border-b border-neutral-200 bg-gray-200 p-3 rounded-lg">
             <div className="flex flex-wrap gap-5">
-              <span className="font-semibold text-red-600"> Remove Teacher From School</span>
+              <span className="font-semibold text-red-600">
+                {" "}
+                Remove Teacher From School
+              </span>
             </div>
-            <span className="p-1 bg-amber-300 px-2 text-sm">Removing this Teacher will remove his/her profile from your school and campuses</span>
+            <span className="p-1 bg-amber-300 px-2 text-sm">
+              Removing this Teacher will remove his/her profile from your school
+              and campuses
+            </span>
             <div className="flex flex-wrap mt-5">
               <Button
                 onClick={() =>

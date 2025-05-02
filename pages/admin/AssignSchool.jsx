@@ -24,7 +24,7 @@ function AssignSchool() {
 
   const { user, setUser } = UseUserContext();
   const { schools, setSchools } = UseSchoolsContext();
-  const [school, setSchool] = useState(false);
+  const [school, setSchool] = useState('');
   const [campus, setCampus] = useState(false);
   const [teacher, setTeacher] = useState(false);
   const { teachers } = UseTeachersContext();
@@ -34,12 +34,12 @@ function AssignSchool() {
   const [schoolList, setSchoolList] = useState({ value: "" });
   const [campusesList, setCampusesList] = useState({ value: "" });
   const { classes } = UseClassesContext();
-  const [teacherClasses, setTeacherClasses] = useState([])
+  const [teacherClasses, setTeacherClasses] = useState([]);
   const [assignSchoolForm, setAssignSchoolForm] = useState({
-    school: schoolList.value || "",
-    campus: campusesList.value || "",
-    classes: classesList.value || "",
-    teacher: teacher.id,
+    school_id: "",
+    campus_ids: "",
+    // classes: classesList.value || "",
+    teacher_id: "",
   });
 
   useEffect(() => {
@@ -50,13 +50,14 @@ function AssignSchool() {
       );
       setSchoolList(() => ({ options: schoolList }));
     }
-  }, [school, schools]);
+  }, [schools]);
 
   useEffect(() => {
-    if (assignSchoolForm.school) {
+    if (assignSchoolForm.school_id) {
+      setCampusesList(() => ({ options: [] }));
       let campusesList = [];
       schools
-        .filter((school, _) => school.id == assignSchoolForm.school)[0]
+        .filter((school, _) => school.id == assignSchoolForm.school_id)[0]
         .campuses.map((campus, _) =>
           campusesList.push({ value: campus.id, title: campus.name })
         );
@@ -65,29 +66,29 @@ function AssignSchool() {
 
     setAssignSchoolForm((current) => ({
       ...current,
-      campus: "",
+      campus_ids: "",
     }));
-  }, [assignSchoolForm.school]);
+  }, [assignSchoolForm.school_id]);
 
-  useEffect(() => {
-    setAssignSchoolForm((current) => ({
-      ...current,
-      classes: classesList.value,
-    }));
-  }, [classesList.value]);
+  // useEffect(() => {
+  //   setAssignSchoolForm((current) => ({
+  //     ...current,
+  //     classes: classesList.value,
+  //   }));
+  // }, [classesList.value]);
 
-  useEffect(() => {
-    if (classes.length > 0) {
-      let classesList = [];
-      for (let i = 0; i < classes.length; i++) {
-        classesList.push({
-          value: classes[i].id,
-          title: `${classes[i].section.name} ${classes[i].index}`,
-        });
-      }
-      setClassesList((current) => ({ options: classesList }));
-    }
-  }, [school, schools, campus]);
+  // useEffect(() => {
+  //   if (classes.length > 0) {
+  //     let classesList = [];
+  //     for (let i = 0; i < classes.length; i++) {
+  //       classesList.push({
+  //         value: classes[i].id,
+  //         title: `${classes[i].section.name} ${classes[i].index}`,
+  //       });
+  //     }
+  //     setClassesList((current) => ({ options: classesList }));
+  //   }
+  // }, [school, schools, campus]);
 
   useEffect(() => {
     if (teachers) {
@@ -98,22 +99,23 @@ function AssignSchool() {
   }, [teachers]);
 
   useEffect(() => {
+    if (schools && teacher) {
+      setSchool(
+        () => schools.filter((school, _) => school.id == teacher.school)[0]
+      );
+    }
+  }, [schools]);
+
+  console.log(school)
+
+  useEffect(() => {
     if (teacher) {
-      setAssignSchoolForm((current) => ({ ...current, teacher: teacher.id }));
-      if (teacher.classes.length > 0) {
-        let classesList = [];
-        for (let i = 0; i < teacher.classes.length; i++) {
-          classesList.push({
-            value: teacher.classes[i].id,
-            title: `${teacher.classes[i].section.name} ${teacher.classes[i].index}`,
-          });
-        }
-        setTeacherClasses((current) => ({ options: classesList }));
-      }
+      setAssignSchoolForm((current) => ({
+        ...current,
+        teacher_id: teacher.teacher,
+      }));
     }
   }, [teacher]);
-
-  console.log(teacherClasses)
 
   const navigate = useNavigate();
 
@@ -147,7 +149,7 @@ function AssignSchool() {
         if (response["status"] == "success") {
           toastMessage("success", "School assigned successfully");
           setSchools((current) => response.schools);
-          navigate(`/admin/teacher/profile/${teacher.id}`);
+          navigate(`/admin/schools`,{replace:true});
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -214,7 +216,7 @@ function AssignSchool() {
                         onChange={(value) =>
                           setAssignSchoolForm((current) => ({
                             ...current,
-                            school: value,
+                            school_id: value,
                           }))
                         }
                       ></Select>
@@ -222,7 +224,8 @@ function AssignSchool() {
 
                     <div className="col-xl-12 mt-4 ">
                       <Select
-                        label={"Select Campus"}
+                        label={"Select Campus(es)"}
+                        multiple={campusesList?.options?.length > 1}
                         name={"campus"}
                         id={"campus"}
                         title={"Select Campus"}
@@ -230,12 +233,12 @@ function AssignSchool() {
                         onChange={(value) =>
                           setAssignSchoolForm((current) => ({
                             ...current,
-                            campus: value,
+                            campus_ids: value ? [...value] : "",
                           }))
                         }
                       ></Select>
                     </div>
-                    <div className="mt-4 ">
+                    {/* <div className="mt-4 ">
                       <Select
                         multiple={1}
                         label={"Classes (Select all that applies) *"}
@@ -247,7 +250,7 @@ function AssignSchool() {
                         selected={teacherClasses}
                         setOptions={setClassesList}
                       ></Select>
-                    </div>
+                    </div> */}
                   </div>
 
                   <p className=" mt-10 text-center">

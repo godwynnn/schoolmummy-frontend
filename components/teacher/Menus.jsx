@@ -14,7 +14,7 @@ function Menu() {
         </Link>
       </li>
       <li className="">
-        <Link to={'/admin/schools'} className="flex-col flex justify-items-center items-center hover:bg-teal-100 rounded-2xl p-3" href="">
+        <Link to={'/teacher/schools'} className="flex-col flex justify-items-center items-center hover:bg-teal-100 rounded-2xl p-3" href="">
           <BuildingOfficeIcon width={20} color="black"></BuildingOfficeIcon>
           <span className="text-sm">Schools</span>{" "}
         </Link>

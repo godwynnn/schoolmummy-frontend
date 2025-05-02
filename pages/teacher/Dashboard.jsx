@@ -63,4 +63,4 @@ function Dashboard() {
   );
 }
 
-export { Dashboard };
+export default Dashboard;

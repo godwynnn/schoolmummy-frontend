@@ -8,7 +8,6 @@ import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { UseLoadingContext } from "../../contexts/LoadingContext";
 import { UseTeachersContext } from "../../contexts/admin/TeachersContext";
-import { UseClassesContext } from "../../contexts/admin/ClassesContext";
 import CircularLoading from "../../components/CircularLoading";
 import { ENDPOINT } from "../../utils/env";
 import { UseCampusesContext } from "../../contexts/admin/CampusesContext";
@@ -24,16 +23,12 @@ function AssignCampus() {
   const params = useParams();
   const teacherId = params.tid;
   const schoolId = params.sid;
-  const [classesList, setClassesList] = useState("");
   const [campusesList, setCampusesList] = useState("");
-  const { classes } = UseClassesContext();
-  const [teacherClasses, setTeacherClasses] = useState([]);
   const [teacherCampuses, setTeacherCampuses] = useState([]);
   const [assignCampusForm, setAssignCampusForm] = useState({
     campus_ids: "",
-    class_ids: "",
-    teacher_id: teacher?.id,
-    school_id: school?.id,
+    teacher_id: '',
+    school_id: '',
   });
 
     useEffect(() => {
@@ -45,9 +40,8 @@ function AssignCampus() {
     }, [teacher]);
 
   useEffect(() => {
-    if (schools) {
-      setSchool(() => schools.filter((school, _) => school.id == schoolId)[0]);
-      setAssignCampusForm((current) => ({ ...current, school_id: school.id }));
+    if (schools && teacher) {
+      setSchool(() => schools.filter((school, _) => school.id == teacher.school)[0]);
     }
   }, [schools]);
 
@@ -58,6 +52,12 @@ function AssignCampus() {
       setAssignCampusForm((current) => ({ ...current, school_id: school.id }));
     }
   }, [school]);
+
+  useEffect(() => {
+    if (teacher) {
+      setAssignCampusForm((current) => ({ ...current, teacher_id: teacher.id }));
+    }
+  }, [teacher]);
 
   useEffect(() => {
     if (campuses) {
@@ -71,25 +71,7 @@ function AssignCampus() {
     }
   }, [teacher]);
 
-  // useEffect(() => {
-  //   setAssignCampusForm((current) => ({
-  //     ...current,
-  //     class_ids: classesList.value,
-  //   }));
-  // }, [classesList.value]);
 
-  useEffect(() => {
-    if (classes.length > 0) {
-      let classesList = [];
-      for (let i = 0; i < classes.length; i++) {
-        classesList.push({
-          value: classes[i].id,
-          title: `${classes[i].section.name} ${classes[i].index}`,
-        });
-      }
-      setClassesList((current) => ({ options: classesList }));
-    }
-  }, [teacher]);
 
   useEffect(() => {
     if (teachers) {
@@ -99,21 +81,6 @@ function AssignCampus() {
     }
   }, [teachers]);
 
-  useEffect(() => {
-    if (teacher) {
-      setAssignCampusForm((current) => ({ ...current, teacher_id: teacher.id }));
-      if (teacher.classes.length > 0) {
-        let classesList = [];
-        for (let i = 0; i < teacher.classes.length; i++) {
-          classesList.push({
-            value: teacher.classes[i].id,
-            title: `${teacher.classes[i].section.name} ${teacher.classes[i].index}`,
-          });
-        }
-        setTeacherClasses((current) => ({ options: classesList }));
-      }
-    }
-  }, [teacher]);
 
   const navigate = useNavigate();
 
@@ -175,7 +142,7 @@ function AssignCampus() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {teacher && classesList && campusesList ? (
+              {teacher && campusesList ? (
                 <form
                   method="post"
                   id="application-form"
@@ -222,24 +189,7 @@ function AssignCampus() {
                         }
                       ></Select>
                     </div>
-                    <div className="mt-4 ">
-                      <Select
-                        multiple={1}
-                        label={"Classes (Select all that applies) *"}
-                        name={"classes"}
-                        // selected={campus.sections.split("|")}
-                        id={"classes"}
-                        title={"Select classes"}
-                        options={classesList}
-                        selected={teacherClasses}
-                        onChange={(value) =>
-                          setAssignCampusForm((current) => ({
-                            ...current,
-                            class_ids: value,
-                          }))
-                        }
-                      ></Select>
-                    </div>
+
                   </div>
 
                   <p className=" mt-10 text-center">
