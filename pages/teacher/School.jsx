@@ -6,6 +6,7 @@ import Students from "../../components/teacher/Students";
 import LinkButton from "../../components/LinkButton";
 import { UseSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesContext";
 import CampusCard from "../../components/teacher/CampusCard";
+import CircularLoading from "../../components/CircularLoading";
 
 function School() {
   const { ref, width, height } = useResizeObserver();
@@ -13,7 +14,8 @@ function School() {
   const [school, setSchool] = useState(false);
   const params = useParams();
   const schoolId = params.id;
-  console.log(school);
+
+
   useEffect(() => {
     if (schoolProfiles) {
       setSchool(
@@ -27,74 +29,105 @@ function School() {
   const [activeTab, setActiveTab] = useState(0);
 
   return (
-    <div className="relative container" ref={ref}>
-      <Tabs
-        onSelect={(index) => setActiveTab(() => index)}
-        className={`flex flex-col relative`}
-        style={{
-          width: width,
-        }}
-      >
-        <div
-          className={`flex flex-col justify-center p-5 fixed rounded-t-4xl z-10 bg-white border-b border-b-gray-200`}
+    <div className="p-5 flex flex-col items-center">
+      <div className="container border-b border-b-gray-200 pb-3 mb-10">
+        <p className="text-lg">School - <strong>{school?.school?.name}</strong></p>
+      </div>
+
+      {school ? (
+        <div className="w-full flex flex-wrap gap-2 justify-between">
+          {school.campuses?.length > 0 ? (
+            school.campuses.map((campus) => (
+              <CampusCard campus={campus.campus} />
+            ))
+          ) : (
+            <>
+              <div className="flex flex-col items-center">
+                <div>No campus found</div>
+                <LinkButton
+                  text={"Add campus"}
+                  to={`/teacher/school/add-campus/${school.id}`}
+                  className={"mt-5"}
+                />
+              </div>
+            </>
+          )}
+        </div>
+      ) : (
+        <CircularLoading />
+      )}
+
+      {/* <div className="relative container" ref={ref}>
+        <Tabs
+          onSelect={(index) => setActiveTab(() => index)}
+          className={`flex flex-col relative`}
           style={{
             width: width,
           }}
         >
-          <div className="container pb-3 ">
-            <p className="text-lg">{school?.school?.name}</p>
-          </div>
-          <TabList
-            className={`flex flex-wrap justify-center gap-3 w-full bg-white`}
+          <div
+            className={`flex flex-col justify-center p-5 fixed rounded-t-4xl z-10 bg-white border-b border-b-gray-200`}
+            style={{
+              width: width,
+            }}
           >
-            <Tab>
-              <button
-                type="button"
-                className={`${
-                  activeTab == 0 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
-              >
-                Campuses
-              </button>
-            </Tab>
-            <Tab>
-              <button
-                type="button"
-                className={`${
-                  activeTab == 1 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
-              >
-                Classes
-              </button>
-            </Tab>
-          </TabList>
-        </div>
-        {school && (
-          <div className="p-10 mt-36 md:mt-32 lg:mt-28">
-            <TabPanel>
-              <div className="w-full flex flex-wrap gap-2 justify-between">
-                {school.campuses?.length > 0 ? (
-                  school.campuses.map((campus) => (
-                    <CampusCard campus={campus.campus} />
-                  ))
-                ) : (
-                  <>
-                    <div className="flex flex-col items-center">
-                      <div>No campus found</div>
-                      <LinkButton
-                        text={"Add campus"}
-                        to={`/teacher/school/add-campus/${school.id}`}
-                        className={"mt-5"}
-                      />
-                    </div>
-                  </>
-                )}
-              </div>
-            </TabPanel>
-            <TabPanel>Classes</TabPanel>
+            <div className="container pb-3 ">
+              <p className="text-lg">{school?.school?.name}</p>
+            </div>
+            <TabList
+              className={`flex flex-wrap justify-center gap-3 w-full bg-white`}
+            >
+              <Tab>
+                <button
+                  type="button"
+                  className={`${
+                    activeTab == 0 ? "bg-black text-white" : ""
+                  } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                >
+                  Campuses
+                </button>
+              </Tab>
+              <Tab>
+                <button
+                  type="button"
+                  className={`${
+                    activeTab == 1 ? "bg-black text-white" : ""
+                  } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                >
+                  Classes
+                </button>
+              </Tab>
+            </TabList>
           </div>
-        )}
-      </Tabs>
+          {school ? (
+            <div className="p-10 mt-36 md:mt-32 lg:mt-28">
+              <TabPanel>
+                <div className="w-full flex flex-wrap gap-2 justify-between">
+                  {school.campuses?.length > 0 ? (
+                    school.campuses.map((campus) => (
+                      <CampusCard campus={campus.campus} />
+                    ))
+                  ) : (
+                    <>
+                      <div className="flex flex-col items-center">
+                        <div>No campus found</div>
+                        <LinkButton
+                          text={"Add campus"}
+                          to={`/teacher/school/add-campus/${school.id}`}
+                          className={"mt-5"}
+                        />
+                      </div>
+                    </>
+                  )}
+                </div>
+              </TabPanel>
+              <TabPanel>Classes</TabPanel>
+            </div>
+          ) : (
+            <CircularLoading />
+          )}
+        </Tabs>
+      </div> */}
     </div>
   );
 }

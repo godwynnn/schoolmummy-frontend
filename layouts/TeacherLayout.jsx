@@ -53,9 +53,9 @@ function TeacherLayout({title}) {
 
         <div className="h-screen bg-gray-100 w-full relative flex-1">
           <Header mode={"primary"}></Header>
-          <div className="mt-16 p-5 overflow-hidden" ref={ref}>
+          <div className="mt-16 md:p-5 overflow-hidden" ref={ref}>
             <div
-              className={`overflow-y-auto h-full pb-40 flex flex-col fixed bg-white p-5 rounded-4xl`}
+              className={`overflow-y-auto h-full pb-40 flex flex-col fixed bg-white lg:rounded-4xl`}
               style={{
                 width: width,
               }}

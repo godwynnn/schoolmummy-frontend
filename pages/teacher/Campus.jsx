@@ -1,27 +1,44 @@
 import React, { useEffect, useRef, useState } from "react";
-import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import Students from "../../components/admin/Students";
 import AdminOverview from "../../components/admin/AdminOverview";
 import CampusSettings from "../../components/admin/CampusSettings";
+import { UseSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesContext";
+import ClassCard from "../../components/teacher/ClassCard";
+import CircularLoading from "../../components/CircularLoading";
 
 function Campus() {
   const { ref, width, height } = useResizeObserver();
-  const { schools } = UseSchoolsContext();
-  const [school, setSchool] = useState(false);
-  const [campus, setCampus] = useState(false);
+  const { schoolProfiles } = UseSchoolProfilesContext();
+  const [schoolProfile, setSchoolProfile] = useState(false);
+  const [campusProfile, setCampusProfile] = useState(false);
   const params = useParams();
   const schoolId = params.sid;
   const campusId = params.cid;
 
   useEffect(() => {
-    if (schools) {
-      setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);
-      setCampus((_) => school.campuses?.filter((campus) => campus.id == campusId)[0]);
+    if (schoolProfiles) {
+      setSchoolProfile(
+        (_) =>
+          schoolProfiles.filter(
+            (schoolProfile) => schoolProfile.school.id == schoolId
+          )[0]
+      );
     }
-  }, [schools,school]);
+  }, [schoolProfiles]);
+
+  useEffect(() => {
+    if (schoolProfile) {
+      setCampusProfile(
+        (_) => schoolProfile.campuses?.filter((campus) => campus.campus.id == campusId)[0]
+      );
+    }
+  }, [schoolProfile]);
+
+  console.log(campusProfile)
+
   const [activeTab, setActiveTab] = useState(0);
 
   return (
@@ -40,7 +57,11 @@ function Campus() {
           }}
         >
           <div className="container pb-3 ">
-            <p className="text-lg"> <span className="font-semibold">{campus?.name}</span>  - {school.name}</p>
+            <p className="text-lg">
+           
+              <span className="font-semibold">{campusProfile?.campus?.name}</span> -{" "}
+              {schoolProfile?.school?.name}
+            </p>
           </div>
           <TabList
             className={`flex flex-wrap justify-center gap-3 w-full bg-white`}
@@ -50,9 +71,9 @@ function Campus() {
                 type="button"
                 className={`${
                   activeTab == 0 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
               >
-                Overview
+                Classes
               </button>
             </Tab>
             <Tab>
@@ -60,7 +81,7 @@ function Campus() {
                 type="button"
                 className={`${
                   activeTab == 1 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Students
               </button>
@@ -71,7 +92,7 @@ function Campus() {
                 type="button"
                 className={`${
                   activeTab == 2 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Teachers
               </button>
@@ -82,33 +103,37 @@ function Campus() {
                 type="button"
                 className={`${
                   activeTab == 4 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Settings
               </button>
             </Tab>
           </TabList>
         </div>
-        {
-          school &&
+        {schoolProfile && (
+          <div className="p-5 pt-10 mt-48 sm:mt-36 md:mt-32 lg:mt-28">
+                    
 
-          <div className="p-2 pt-10 mt-36 md:mt-32 lg:mt-28">
-          <TabPanel>
-            <AdminOverview />
-          </TabPanel>
-          {
-            campus &&
-          <TabPanel>
-            <Students students={campus.students} campus={campus}></Students>
-          </TabPanel>
-          }
-          
-          <TabPanel>
-           <CampusSettings campus={campus} school={school}/>
-          </TabPanel>
-        </div>
-        }
+            <TabPanel>
+            <div className="w-full flex flex-wrap flex-row gap-5">  {
+                campusProfile ?
+                campusProfile.classes.map((currentClass)=> <ClassCard currentclass={currentClass} />)
+                :
+                <CircularLoading />
+              }
+           </div>
+            </TabPanel>
+            {campusProfile && (
+              <TabPanel>
+                <Students students={campusProfile.campus.students} campus={campusProfile.campus}></Students>
+              </TabPanel>
+            )}
 
+            <TabPanel>
+              <CampusSettings campus={campusProfile?.campus} school={schoolProfile.school} />
+            </TabPanel>
+          </div>
+        )}
       </Tabs>
     </div>
   );

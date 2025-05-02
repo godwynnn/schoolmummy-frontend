@@ -6,10 +6,8 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function SchoolCard({ school }) {
   return (
-    <div
-      className="relative space-y-4 lg:w-[33%] md:w-[45%] sm:w-[100%] w-[100%] sm:space-y-0 sm:space-x-6
-  border-gray-200 border rounded-2xl"
-    >
+    <div className="shadow-lg rounded-xl relative lg:w-[25%] md:w-[33%] sm:w-[100%] w-[100%]
+    border-neutral-100 border bg-white ">
       <Link className="p-5 block" to={`/teacher/school/${school.id}`}>
       <p className="font-display mb-2 text-xl text-gray-700">
         {school.name}
