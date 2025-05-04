@@ -28,7 +28,7 @@ function AssignCampus() {
   const [assignCampusForm, setAssignCampusForm] = useState({
     campus_ids: "",
     teacher_id: '',
-    school_id: '',
+    school_id: schoolId,
   });
 
     useEffect(() => {
@@ -51,7 +51,7 @@ function AssignCampus() {
     if (school) {
       setAssignCampusForm((current) => ({ ...current, school_id: school.id }));
     }
-  }, [school]);
+  }, [teacher]);
 
   useEffect(() => {
     if (teacher) {
@@ -114,7 +114,7 @@ function AssignCampus() {
         if (response["status"] == "success") {
           toastMessage("success", "Campus assigned successfully");
           setSchools((current) => response.schools);
-          navigate(`/admin/teacher/profile/${school.id}/${teacher.id}`);
+          navigate(`/admin/assign/class/${teacher.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

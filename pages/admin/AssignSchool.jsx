@@ -149,7 +149,7 @@ function AssignSchool() {
         if (response["status"] == "success") {
           toastMessage("success", "School assigned successfully");
           setSchools((current) => response.schools);
-          navigate(`/admin/schools`,{replace:true});
+          navigate(`/admin/assign/campus/${school.id}/${teacher.id}`,{replace:true});
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

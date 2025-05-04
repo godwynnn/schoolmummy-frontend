@@ -63,7 +63,6 @@ function Select({
     if (multiple) {
       let selectedOptions = [];
       if (selected?.options?.length > 0) {
-        // alert('Great')
         for (let i = 0; i < selected.options.length; i++) {
           for (let opt = 0; opt < allOptions?.length; opt++) {
             if (allOptions[opt].value == selected.options[i].value)
@@ -76,7 +75,7 @@ function Select({
       }
 
     }
-  }, [selected]);
+  }, [selected, allOptions]);
 
   useEffect(() => {
     if (multiple) {

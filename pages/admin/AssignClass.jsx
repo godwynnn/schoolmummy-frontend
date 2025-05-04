@@ -103,6 +103,7 @@ console.log(campusesList)
     }
   }, [teachers]);
 
+
   useEffect(() => {
     if (teacher) {
       setAssignCampusForm((current) => ({ ...current, teacher_id: teacher.id }));
@@ -110,8 +111,8 @@ console.log(campusesList)
         let classesList = [];
         for (let i = 0; i < teacher.classes.length; i++) {
           classesList.push({
-            value: teacher.classes[i].id,
-            title: `${teacher.classes[i].section.name} ${teacher.classes[i].index}`,
+            value: teacher.classes[i].class.id,
+            title: `${teacher.classes[i].class.section.name} ${teacher.classes[i].class.index}`,
           });
         }
         setTeacherClasses((current) => ({ options: classesList }));
@@ -151,7 +152,7 @@ console.log(campusesList)
         if (response["status"] == "success") {
           toastMessage("success", "Campus assigned successfully");
           setSchools((current) => response.schools);
-          navigate(`/admin/teacher/profile/${school.id}/${teacher.id}`);
+          navigate(`/admin/assign/subject/${teacher.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

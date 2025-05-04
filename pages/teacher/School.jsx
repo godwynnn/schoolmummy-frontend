@@ -15,7 +15,6 @@ function School() {
   const params = useParams();
   const schoolId = params.id;
 
-
   useEffect(() => {
     if (schoolProfiles) {
       setSchool(
@@ -31,7 +30,12 @@ function School() {
   return (
     <div className="p-5 flex flex-col items-center">
       <div className="container border-b border-b-gray-200 pb-3 mb-10">
-        <p className="text-lg">School - <strong>{school?.school?.name}</strong></p>
+        <p className="text-2xl">
+          <span className="font-semibold">School</span>
+        </p>
+        <p className="text-lg">
+          {school?.school?.name}
+        </p>
       </div>
 
       {school ? (

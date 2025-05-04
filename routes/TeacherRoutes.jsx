@@ -17,6 +17,7 @@ import Dashboard from "../pages/teacher/Dashboard";
 import Billing from "../pages/Billing";
 import JoinSchool from "../pages/teacher/JoinSchool";
 import AssignClass from "../pages/admin/AssignClass";
+import Class from "../pages/teacher/Class";
 
 const TeacherRoutes =
   <Route
@@ -30,6 +31,7 @@ const TeacherRoutes =
     <Route path="choose-plan" element={<ChoosePlan />} />
     {/* <Route path="set-plan/:name" element={<School />} /> */}
     <Route path="school/:id" element={<School />} />
+    <Route path="class/:spid/:cpid/:cid" element={<Class />} />
     <Route path="join-school/" element={<JoinSchool />} />
     <Route path="student/profile/:id" element={<Student />} />
     {/* <Route path="teacher/profile/:id" element={<Teacher />} /> */}

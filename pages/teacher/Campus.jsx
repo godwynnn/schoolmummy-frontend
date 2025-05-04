@@ -51,27 +51,28 @@ function Campus() {
         }}
       >
         <div
-          className={`flex flex-col justify-center p-5 fixed rounded-t-4xl z-10 bg-white border-b border-b-gray-200`}
+          className={`flex flex-col justify-center p-5 rounded-t-4xl z-10 bg-white border-b border-b-gray-200`}
           style={{
             width: width,
           }}
         >
           <div className="container pb-3 ">
-            <p className="text-lg">
+            <p className="text-2xl">
            
-              <span className="font-semibold">{campusProfile?.campus?.name}</span> -{" "}
-              {schoolProfile?.school?.name}
+              <span className="font-semibold">{campusProfile?.campus?.name}</span>
+             
             </p>
+            <p className="text-sm"> {schoolProfile?.school?.name}</p>
           </div>
           <TabList
-            className={`flex flex-wrap justify-center gap-3 w-full bg-white`}
+            className={`flex flex-wrap gap-3 w-full bg-white mt-5 text-sm font-semibold`}
           >
             <Tab>
               <button
                 type="button"
                 className={`${
                   activeTab == 0 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Classes
               </button>
@@ -81,7 +82,7 @@ function Campus() {
                 type="button"
                 className={`${
                   activeTab == 1 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Students
               </button>
@@ -92,7 +93,7 @@ function Campus() {
                 type="button"
                 className={`${
                   activeTab == 2 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Teachers
               </button>
@@ -103,7 +104,7 @@ function Campus() {
                 type="button"
                 className={`${
                   activeTab == 4 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Settings
               </button>
@@ -111,13 +112,13 @@ function Campus() {
           </TabList>
         </div>
         {schoolProfile && (
-          <div className="p-5 pt-10 mt-48 sm:mt-36 md:mt-32 lg:mt-28">
+          <div className="p-5 mt-10 sm:mt-10 md:mt-10 lg:mt-10">
                     
 
             <TabPanel>
             <div className="w-full flex flex-wrap flex-row gap-5">  {
                 campusProfile ?
-                campusProfile.classes.map((currentClass)=> <ClassCard currentclass={currentClass} />)
+                campusProfile.classes.map((currentClass)=> <ClassCard schoolProfile={schoolProfile}  campusProfile={campusProfile} currentClass={currentClass} />)
                 :
                 <CircularLoading />
               }

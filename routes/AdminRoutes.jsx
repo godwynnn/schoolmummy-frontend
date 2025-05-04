@@ -24,6 +24,7 @@ import AssignSchool from "../pages/admin/AssignSchool";
 import AssignCampus from "../pages/admin/AssignCampus";
 import AssignClass from "../pages/admin/AssignClass";
 import MakeCampusAdmin from "../pages/admin/MakeCampusAdmin";
+import AssignSubject from "../pages/admin/AssignSubject";
 
 const AdminRoutes =
   <Route
@@ -46,6 +47,8 @@ const AdminRoutes =
     <Route path="campus/edit/:sid/:cid" element={<EditCampus />} />
     <Route path="assign/school/:tid" element={<AssignSchool />} />
     <Route path="assign/class/:tid" element={<AssignClass />} />
+      <Route path="assign/subject/:tid" element={<AssignSubject />} />
+  
     <Route path="make-campus-admin/:sid/:tid" element={<MakeCampusAdmin />} />
     <Route path="assign/campus/:sid/:tid" element={<AssignCampus />} />
     <Route path="school/add-campus/:id" element={<AddCampus />} />

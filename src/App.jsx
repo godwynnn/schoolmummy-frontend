@@ -2,8 +2,7 @@ import "./App.css";
 import { Route, Routes, BrowserRouter } from "react-router-dom";
 import StudentLayout from "../layouts/StudentLayout";
 import AuthLayout from "../layouts/AuthLayout";
-import { ProductsContextProvider } from "../contexts/ProductsContext";
-import LoadingContextProvider, {
+import {
   UseLoadingContext,
 } from "../contexts/LoadingContext";
 import Result from "../pages/students/Results";
@@ -51,8 +50,9 @@ function App() {
     ModalStatus: { isOpen, onClose, content, title },
     setModalStatus,
   } = UseModalContext();
+
   return (
-    <ProductsContextProvider>
+
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Onboarding />}>
@@ -127,7 +127,7 @@ function App() {
           </Route>
         </Routes>
         <Spinner loading={isLoading} />
-        <ConfirmDialog/>
+        <ConfirmDialog />
         <ToastContainer />
 
         {/* <Button onClick={handleOpen}>Open modal</Button> */}
@@ -162,7 +162,6 @@ function App() {
           </Box>
         </Modal>
       </BrowserRouter>
-    </ProductsContextProvider>
   );
 }
 

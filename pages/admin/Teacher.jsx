@@ -17,11 +17,12 @@ function Teacher() {
   const { teachers } = UseTeachersContext();
   const [school, setSchool] = useState(false);
   const [teacherCampuses, setTeacherCampuses] = useState(false);
+  const [teacherClasses, setTeacherClasses] = useState(false);
   const [teacher, setTeacher] = useState(false);
   const params = useParams();
   const teacherId = params.id;
   const schoolId = params.sid;
-
+console.log(teacher)
   useEffect(() => {
     if (teachers) {
       setTeacher(
@@ -31,25 +32,26 @@ function Teacher() {
   }, [schools, school, teacherId]);
 
   useEffect(() => {
-    if (campuses && teacher) {
+    if (teacher) {
       setTeacherCampuses((_) =>
-        campuses.filter((campus) => teacher.campuses.includes(campus.id))
+        teacher.campuses.map((campus) => campus)
       );
     }
   }, [teacher, campuses]);
 
-  useEffect(() => {
-    if (campuses && teacher) {
+  // useEffect(() => {
+  //   if (campuses && teacher) {
 
-      setTeacherCampuses((_) =>
-        teacher.campuses.map(
-          (teacherCampus) => teacherCampus.is_admin ?
-         ({...campuses.filter((campus) => teacherCampus.campus == campus.id)[0],is_admin:true }) :
-         ({...campuses.filter((campus) => teacherCampus.campus == campus.id)[0],is_admin:false }) )
+  //     setTeacherCampuses((_) =>
+  //       teacher.campuses.map(
+  //         (teacherCampus) => teacherCampus.is_admin ?
+  //        ({...campuses.filter((campus) => teacherCampus.campus == campus.id)[0],is_admin:true }) :
+  //        ({...campuses.filter((campus) => teacherCampus.campus == campus.id)[0],is_admin:false }) )
 
-      );
-    }
-  }, [teacher, campuses]);
+  //     );
+  //   }
+  // }, [teacher, campuses]);
+
 
   useEffect(() => {
     if (schools && teacher) {

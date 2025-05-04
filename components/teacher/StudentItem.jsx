@@ -6,7 +6,9 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function StudentItem({ student }) {
   return (
-    <div className="py-3 sm:py-4 border p-3 border-gray-200 rounded-3xl">
+    <Link className="text-sm hover:bg-gray-50" to={`/admin/student/profile/${student.id}`}>
+
+    <div className="py-3 sm:py-4 border p-3 border-gray-200 w-full">
       <div className="flex items-center">
         <div className="shrink-0">
           <img
@@ -23,13 +25,10 @@ function StudentItem({ student }) {
            {student.current_class.section.name} {student.current_class.index}
           </p>
         </div>
-        <div className="inline-flex items-center text-gray-900 dark:text-white">
-          <Link className="text-sm" to={`/admin/student/profile/${student.id}`}>
-            See more
-          </Link>
-        </div>
+     
       </div>
     </div>
+    </Link>
   );
 }
 

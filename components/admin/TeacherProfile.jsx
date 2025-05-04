@@ -15,6 +15,7 @@ function TeacherProfile({ teacher, teacherCampuses, school }) {
   const { isLoading, setIsLoading } = UseLoadingContext();
   const { schools, setSchools } = UseSchoolsContext();
   const [teacherClasses, setTeacherClasses] = useState([]);
+  const [teacherSubjects, setTeacherSubjects] = useState([]);
   const [teacherAdminCampuses, setTeacherAdminCampuses] = useState([]);
   const { confirmStatus, setConfirmStatus } = UseConfirmContext();
   const navigate = useNavigate();
@@ -24,10 +25,24 @@ function TeacherProfile({ teacher, teacherCampuses, school }) {
         let classesList = [];
         for (let i = 0; i < teacher.classes.length; i++) {
           classesList.push(
-            `${teacher.classes[i].section.name} ${teacher.classes[i].index}`
+            `${teacher.classes[i].class.section.name} ${teacher.classes[i].class.index}`
           );
         }
         setTeacherClasses((current) => classesList);
+      }
+    }
+  }, [teacher]);
+
+  useEffect(() => {
+    if (teacher) {
+      if (teacher.subjects?.length > 0) {
+        let subjectsList = [];
+        for (let i = 0; i < teacher.subjects?.length; i++) {
+          subjectsList.push(
+            `${teacher.subjects[i]}`
+          );
+        }
+        setTeacherSubjects((current) => subjectsList);
       }
     }
   }, [teacher]);
@@ -129,7 +144,7 @@ function TeacherProfile({ teacher, teacherCampuses, school }) {
               </span>{" "}
               <span>
                 {teacherCampuses?.length > 0
-                  ? teacherCampuses.map((campus) => campus.name).join(", ")
+                  ? teacherCampuses.map((campus) => campus.campus.name).join(", ")
                   : "Not assigned"}
               </span>
             </div>
@@ -163,6 +178,25 @@ function TeacherProfile({ teacher, teacherCampuses, school }) {
                 To assign class, use the button above to assign campus first
               </span>
             )}
+          </div>
+          <div className="border-b border-neutral-200 pb-5 bg-gray-200 p-5 rounded-lg">
+            <div className="flex flex-wrap gap-5">
+              <span className="font-semibold"> Subjects:</span>{" "}
+              <span>
+                {teacher.subjects?.length
+                  ? teacherSubjects.join(", ")
+                  : "Not assigned"}
+              </span>
+            </div>
+            
+              <LinkButton
+                to={`/admin/assign/subject/${teacher.id}`}
+                text={
+                  teacher.subjects?.length ? "Change Subjects" : "Assign Subjects"
+                }
+                className={"py-1 mt-5"}
+              />
+            
           </div>
         </div>
         <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 mt-5 bg-gray-50">

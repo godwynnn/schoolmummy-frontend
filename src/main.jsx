@@ -5,10 +5,12 @@ import LoadingContextProvider from "../contexts/LoadingContext.jsx";
 import { ModalContextProvider } from "../contexts/ModalContext.jsx";
 import { UserContextProvider } from "../contexts/UserContext.jsx";
 import { ConfirmContextProvider } from "../contexts/ConfirmDialogContext.jsx";
+import { SubjectsContextProvider } from "../contexts/admin/SubjectsContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <UserContextProvider>
+      <SubjectsContextProvider>
       <ConfirmContextProvider>
         <ModalContextProvider>
           <LoadingContextProvider>
@@ -16,6 +18,7 @@ createRoot(document.getElementById("root")).render(
           </LoadingContextProvider>
         </ModalContextProvider>
       </ConfirmContextProvider>
+      </SubjectsContextProvider>
     </UserContextProvider>
   </StrictMode>
 );
