@@ -30,51 +30,48 @@ function AssignSubject() {
   const [campusesList, setCampusesList] = useState("");
   const { classes } = UseClassesContext();
   const [teacherClasses, setTeacherClasses] = useState([]);
+  const [teacherSubjects, setTeacherSubjects] = useState([]);
   const [teacherCampuses, setTeacherCampuses] = useState([]);
   const [assignSubjectForm, setAssignSubjectForm] = useState({
     campus_id: "",
     class_id: "",
     teacher_id: teacherId,
-    school_id: '',
-    subject_ids:''
+    school_id: "",
+    subject_ids: "",
   });
 
+  useEffect(() => {
+    if (teacher && campuses) {
+      let campusesList = teacher.campuses.map((campus, _) => ({
+        value: campus.campus.id,
+        title: campus.campus.name,
+      }));
+      setCampusesList(() => ({ options: campusesList }));
+    }
+  }, [teacher, campuses]);
 
-    useEffect(() => {
-      if (teacher && campuses) {
-        let campusesList =
-        teacher.campuses
-          .map((campus, _) =>
-            ({ value: campus.campus.id, title: campus.campus.name })
-          );
-        setCampusesList(() => ({ options: campusesList }));
-      }
-    }, [teacher,campuses]);
-  
-    
-    // useEffect(() => {
-    //   if (campuses && teacher) {
-    //     setTeacherCampuses(
-    //       (_) =>({options:campuses.filter((campus) => teacher.campuses.includes(campus.id)).map((campus)=>({value:campus.id,title:campus.name}))})
-    //     );
-    //   }
-    // }, [teacher]);
+  // useEffect(() => {
+  //   if (campuses && teacher) {
+  //     setTeacherCampuses(
+  //       (_) =>({options:campuses.filter((campus) => teacher.campuses.includes(campus.id)).map((campus)=>({value:campus.id,title:campus.name}))})
+  //     );
+  //   }
+  // }, [teacher]);
 
   useEffect(() => {
     if (schools && teacher) {
-      setSchool(() => schools.filter((school, _) => school.id == teacher.school)[0]);
+      setSchool(
+        () => schools.filter((school, _) => school.id == teacher.school)[0]
+      );
     }
   }, [schools, teacher]);
 
-  // console.log(teacherCampuses)
 
   useEffect(() => {
     if (school) {
       setAssignSubjectForm((current) => ({ ...current, school_id: school.id }));
     }
   }, [school]);
-
-
 
   // useEffect(() => {
   //   setAssignSubjectForm((current) => ({
@@ -96,8 +93,6 @@ function AssignSubject() {
     }
   }, [teacher]);
 
-
-
   useEffect(() => {
     if (subjects.length > 0) {
       let subjectsList = [];
@@ -111,8 +106,6 @@ function AssignSubject() {
     }
   }, [teacher]);
 
-
-
   useEffect(() => {
     if (teachers) {
       setTeacher(
@@ -123,7 +116,10 @@ function AssignSubject() {
 
   useEffect(() => {
     if (teacher) {
-      setAssignSubjectForm((current) => ({ ...current, teacher_id: teacher.id }));
+      setAssignSubjectForm((current) => ({
+        ...current,
+        teacher_id: teacher.id,
+      }));
       if (teacher.classes.length > 0) {
         let classesList = [];
         for (let i = 0; i < teacher.classes.length; i++) {
@@ -136,6 +132,26 @@ function AssignSubject() {
       }
     }
   }, [teacher]);
+
+  useEffect(() => {
+    if (teacher) {
+      setAssignSubjectForm((current) => ({ ...current, subject_ids: "" }))
+      setTeacherSubjects((current) => ([]));
+
+      if (teacher.classes.length > 0) {
+        let subjectsList = teacher.classes
+          .filter(
+            (classProfile, _) =>
+              classProfile.class.id == assignSubjectForm.class_id
+          )[0]
+          ?.subjects.map((subject) => ({
+            value: subject.id,
+            title: subject.name,
+          }));
+          setTeacherSubjects((current) => ({ options: subjectsList }));
+      }
+    }
+  }, [assignSubjectForm.class_id]);
 
   const navigate = useNavigate();
 
@@ -231,7 +247,6 @@ function AssignSubject() {
                       <Select
                         label={"Select Campus"}
                         name={"campus"}
-                        
                         id={"campus"}
                         title={"Select Campus"}
                         options={campusesList}
@@ -246,7 +261,6 @@ function AssignSubject() {
                     </div>
                     <div className="mt-4 ">
                       <Select
-                        
                         label={"Class"}
                         name={"class"}
                         // selected={campus.sections.split("|")}
@@ -271,7 +285,7 @@ function AssignSubject() {
                         id={"subjects"}
                         title={"Select subjects"}
                         options={subjectsList}
-                        selected={[]}
+                        selected={teacherSubjects}
                         onChange={(value) =>
                           setAssignSubjectForm((current) => ({
                             ...current,

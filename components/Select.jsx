@@ -32,7 +32,7 @@ function Select({
       for (let i = 0; i < selectedOptionsList.length; i++) {
         values.push(selectedOptionsList[i]);
       }
-      onChange && onChange(values.length>0?values:'');
+      onChange && onChange(values.length > 0 ? values : "");
     }
     let unSelectedOptions = selectOptions;
     for (let usOpt = 0; usOpt < unSelectedOptions?.length; usOpt++) {
@@ -60,20 +60,19 @@ function Select({
   }, [selectedOptionsList]);
 
   useEffect(() => {
-    if (multiple) {
-      let selectedOptions = [];
-      if (selected?.options?.length > 0) {
-        for (let i = 0; i < selected.options.length; i++) {
-          for (let opt = 0; opt < allOptions?.length; opt++) {
-            if (allOptions[opt].value == selected.options[i].value)
-              selectedOptions.push(allOptions[opt]);
-          }
+    let selectedOptions = [];
+    setSelectedOptionsList((current) => []);
+    setSelectOptions(()=>allOptions)
+    if (selected?.options?.length > 0) {
+      for (let i = 0; i < selected.options.length; i++) {
+        for (let opt = 0; opt < allOptions?.length; opt++) {
+          if (allOptions[opt].value == selected.options[i].value)
+            selectedOptions.push(allOptions[opt]);
         }
-        setSelectedOptionsList((current) =>
-          Array.from(new Set([...selectedOptions]))
-        );
       }
-
+      setSelectedOptionsList((current) =>
+        Array.from(new Set([...selectedOptions]))
+      );
     }
   }, [selected, allOptions]);
 
@@ -83,12 +82,12 @@ function Select({
       for (let i = 0; i < selectedOptionsList.length; i++) {
         values.push(selectedOptionsList[i].value);
       }
-      onChange && onChange(values.length>0?values:'');
+      onChange && onChange(values.length > 0 ? values : "");
     }
   }, [selectedOptionsList]);
 
   useEffect(() => {
-    setSelectedOptionsList(()=>[])
+    setSelectedOptionsList(() => []);
     setSelectOptions(() => options.options);
     setAllOptions(() => options.options);
   }, [options.options]);
