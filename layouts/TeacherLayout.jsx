@@ -8,8 +8,9 @@ import useResizeObserver from "use-resize-observer";
 import { UseTeacherPlanContext } from "../contexts/teacher/TeacherPlanContext";
 import { GET } from "../utils/request";
 import Header from "../components/teacher/Header";
+import { BuildingOfficeIcon, ComputerDesktopIcon, HomeIcon } from "@heroicons/react/24/outline";
 
-function TeacherLayout({title}) {
+function TeacherLayout({ title }) {
   const { user } = UseUserContext();
   const { plan, setPlan } = UseTeacherPlanContext();
   const navigate = useNavigate();
@@ -44,18 +45,24 @@ function TeacherLayout({title}) {
 
   const { ref, width, height } = useResizeObserver();
 
+  const menuItems = [
+    { title: "Dashboard", icon: HomeIcon, to: "/teacher/dashboard" },
+    { title: "Schools", icon: BuildingOfficeIcon, to: "/teacher/schools" },
+    { title: "CBT", icon: ComputerDesktopIcon, to: "/teacher/cbt" },
+    { title: "E-Class", icon: HomeIcon, to: "/teacher/classroom" },
+  ];
   return (
     <>
       <div className="flex flex-row">
         <div className=" hidden md:block">
-          <SideNav></SideNav>
+          <SideNav menuItems={menuItems}></SideNav>
         </div>
 
         <div className="h-screen bg-gray-100 w-full relative flex-1">
           <Header mode={"primary"}></Header>
           <div className="mt-16 md:p-5 overflow-hidden" ref={ref}>
             <div
-              className={`overflow-y-auto h-full pb-40 flex flex-col fixed bg-white lg:rounded-4xl xl:px-52 xl:py-10`}
+              className={`overflow-y-auto h-full pb-40 flex flex-col fixed bg-white lg:rounded-4xl xl:px-32 xl:py-10`}
               style={{
                 width: width,
               }}

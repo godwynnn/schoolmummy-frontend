@@ -1,7 +1,7 @@
 import { useContext, createContext, useState } from "react";
 
 const LoadingContext = createContext();
-export const  UseLoadingContext = () => useContext(LoadingContext);
+export const  useLoadingContext = () => useContext(LoadingContext);
 const LoadingContextProvider = ({ children }) => {
   const [isLoading, setIsLoading] = useState(false);
   return (

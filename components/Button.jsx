@@ -21,7 +21,7 @@ function Button({
             : `${
                 backgroundColor || "bg-blue-700"
               }   hover:bg-blue-800 cursor-pointer `
-        }  hover:${hoverBackgroundColor} font-semibold  text-xs sm:text-sm flex flex-row items-center justify-center gap-2
+        }  hover:${hoverBackgroundColor} font-semibold  text-xs flex flex-row items-center justify-center gap-2
       
     py-2 px-5 rounded-lg `}
       >

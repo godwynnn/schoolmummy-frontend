@@ -1,10 +1,10 @@
 import React, { useEffect } from "react";
 import { UseUserContext } from "../contexts/UserContext";
 import { useNavigate } from "react-router-dom";
-import { UseLoadingContext } from "../contexts/LoadingContext";
+import { useLoadingContext } from "../contexts/LoadingContext";
 
 function Authenticator({ Element }) {
-  const { isLoading, setIsLoading } = UseLoadingContext();
+  const { isLoading, setIsLoading } = useLoadingContext();
 
   const { user } = UseUserContext();
   const navigate = useNavigate();

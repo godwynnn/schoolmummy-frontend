@@ -22,7 +22,7 @@ function Teacher() {
   const params = useParams();
   const teacherId = params.id;
   const schoolId = params.sid;
-console.log(teacher)
+
   useEffect(() => {
     if (teachers) {
       setTeacher(

@@ -37,7 +37,6 @@ function Campus() {
     }
   }, [schoolProfile]);
 
-  console.log(campusProfile)
 
   const [activeTab, setActiveTab] = useState(0);
 
@@ -118,7 +117,7 @@ function Campus() {
             <TabPanel>
             <div className="w-full flex flex-wrap flex-row gap-5">  {
                 campusProfile ?
-                campusProfile.classes.map((currentClass)=> <ClassCard schoolProfile={schoolProfile}  campusProfile={campusProfile} currentClass={currentClass} />)
+                campusProfile.class_profiles.map((classProfile)=> <ClassCard schoolProfile={schoolProfile}  campusProfile={campusProfile} classProfile={classProfile} />)
                 :
                 <CircularLoading />
               }

@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { UseUserContext } from "../contexts/UserContext";
-import { UseLoadingContext } from "../contexts/LoadingContext";
+import { useLoadingContext } from "../contexts/LoadingContext";
 import goToDashboard from "../utils/goToDashboard";
 import { useNavigate } from "react-router-dom";
 import { get_authenticated_user } from "../utils/auth";
@@ -8,7 +8,7 @@ import { get_authenticated_user } from "../utils/auth";
 function SplashScreen() {
   const navigate = useNavigate();
   const { user, setUser } = UseUserContext();
-  const { setIsLoading } = UseLoadingContext();
+  const { setIsLoading } = useLoadingContext();
 
   useEffect(() => {
     setIsLoading(() => true);

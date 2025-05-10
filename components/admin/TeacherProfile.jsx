@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import LinkButton from "../LinkButton";
 import { ArrowRightIcon, XMarkIcon } from "@heroicons/react/20/solid";
 import Button from "../Button";
-import { UseLoadingContext } from "../../contexts/LoadingContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 import { POST } from "../../utils/request";
 import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import toastMessage from "../../utils/toast";
@@ -12,7 +12,7 @@ import { useNavigate } from "react-router-dom";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function TeacherProfile({ teacher, teacherCampuses, school }) {
-  const { isLoading, setIsLoading } = UseLoadingContext();
+  const { isLoading, setIsLoading } = useLoadingContext();
   const { schools, setSchools } = UseSchoolsContext();
   const [teacherClasses, setTeacherClasses] = useState([]);
   const [teacherSubjects, setTeacherSubjects] = useState([]);

@@ -5,11 +5,11 @@ import Button from "../../components/Button";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { UseUserContext } from "../../contexts/UserContext";
-import { UseLoadingContext } from "../../contexts/LoadingContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 
 function ChangeEmail() {
   const { user, setUser } = UseUserContext();
-  const { setIsLoading } = UseLoadingContext();
+  const { setIsLoading } = useLoadingContext();
   const navigate = useNavigate();
   const submitRequestCode = (e) => {
     setIsLoading(true);

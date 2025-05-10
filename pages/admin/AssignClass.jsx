@@ -6,7 +6,7 @@ import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useNavigate, useParams } from "react-router-dom";
-import { UseLoadingContext } from "../../contexts/LoadingContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 import { UseTeachersContext } from "../../contexts/admin/TeachersContext";
 import { UseClassesContext } from "../../contexts/admin/ClassesContext";
 import CircularLoading from "../../components/CircularLoading";
@@ -123,7 +123,7 @@ console.log(campusesList)
   const navigate = useNavigate();
 
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
-  const { isLoading, setIsLoading } = UseLoadingContext();
+  const { isLoading, setIsLoading } = useLoadingContext();
 
   useEffect(() => {
     let emptyFields = 0;

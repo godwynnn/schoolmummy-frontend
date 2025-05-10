@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { GET, POST } from "../../utils/request";
-import { UseLoadingContext } from "../../contexts/LoadingContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
@@ -9,7 +9,7 @@ import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
 
 export default function JoinRequest() {
   const [request, setRequest] = useState("");
-  const { isLoading, setIsLoading } = UseLoadingContext();
+  const { isLoading, setIsLoading } = useLoadingContext();
   const {setSchools} = UseSchoolsContext()
   const navigate = useNavigate();
   const params = useParams();

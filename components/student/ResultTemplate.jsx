@@ -1,6 +1,6 @@
 import React, { useRef } from 'react'
 import { UseUserContext } from '../../contexts/UserContext'
-import { UseLoadingContext } from '../../contexts/LoadingContext'
+import { useLoadingContext } from '../../contexts/LoadingContext'
 import ResultScore from './ResultScore'
 import ResultAttendance from './ResultAttendance'
 import Button from '../Button'
@@ -11,7 +11,7 @@ import jsPDF from 'jspdf'
 
 function ResultTemplate(term, resultClass) {
     const { user, setUser } = UseUserContext()
-    const { isLoading, setIsLoading } = UseLoadingContext()
+    const { isLoading, setIsLoading } = useLoadingContext()
     const scores = [
         {
             subject: {

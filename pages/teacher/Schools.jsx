@@ -29,20 +29,21 @@ function Schools() {
             ))}
           </div>
         ) : (
-          <div className="mt-5 p-10 rounded-2xl border text-center w-fit">
+          <div className="mt-5 p-10 rounded-2xl border text-center ">
             <p>
-              Hi <b>{user.first_name}</b>, you have not added any school yet.
+              Hi <b>{user.first_name}</b>, <br /> you have not added any school yet. <br />
               Click on the button below to add.
             </p>
 
-            <p className="mt-10">
+         
               <Link
+              text={'Add School'}
                 to="/teacher/add-school"
-                className="bg-blue-500 rounded-3xl hover:bg-blue-600 text-white p-3 px-10 shadow-lg"
+                className="bg-blue-500 rounded-3xl hover:bg-blue-600 text-white p-3 px-10 shadow-lg mt-10"
               >
-                Add School
+               
               </Link>
-            </p>
+            
           </div>
         )}
       </div>

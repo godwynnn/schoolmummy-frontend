@@ -10,7 +10,7 @@ const refreshToken = async () => {
   return response;
 };
 
-export const GET = async ({ url, token = "", params }) => {
+export const GET = async ({ url, params }) => {
   url = ENDPOINT + url;
   const headers = { "Content-Type": "application/json" };
   // token ? (headers["Authorization"] = "Token " + token) : false;

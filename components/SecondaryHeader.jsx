@@ -11,7 +11,7 @@ import { UseCartContext } from '../contexts/CartContext';
 import { PowerIcon, ShoppingBagIcon, UserCircleIcon } from '@heroicons/react/24/outline';
 import MobileSideBar from './MobileSideBar'
 import { UseCartNavContext } from '../contexts/CartNavContext';
-import { UseLoadingContext } from "../contexts/LoadingContext";
+import { useLoadingContext } from "../contexts/LoadingContext";
 import toastMessage from "../utils/toast";
 import { POST } from "../utils/request";
 import { UseUserContext } from '../contexts/UserContext';

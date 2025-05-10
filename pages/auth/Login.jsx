@@ -3,12 +3,12 @@ import Input from "../../components/Input";
 import { Link, useNavigate } from "react-router-dom";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { UseLoadingContext } from "../../contexts/LoadingContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 import { UseUserContext } from "../../contexts/UserContext";
 import { get_authenticated_user } from "../../utils/auth";
 
 function Login() {
-    const { isLoading, setIsLoading } = UseLoadingContext();
+    const { isLoading, setIsLoading } = useLoadingContext();
     const { setUser } = UseUserContext();
 
     const [loginForm, setLoginForm] = useState({

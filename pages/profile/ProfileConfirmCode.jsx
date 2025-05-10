@@ -3,12 +3,12 @@ import Input from "../../components/Input";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Button from "../../components/Button";
 import toastMessage from "../../utils/toast";
-import { UseLoadingContext } from "../../contexts/LoadingContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 import { POST } from "../../utils/request";
 import { UseUserContext } from "../../contexts/UserContext";
 
 function ProfileConfirmCode() {
-  const { setIsLoading } = UseLoadingContext();
+  const { setIsLoading } = useLoadingContext();
   const { user, setUser } = UseUserContext();
   const navigate = useNavigate();
   const { state } = useLocation();

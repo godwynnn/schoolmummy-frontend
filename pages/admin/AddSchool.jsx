@@ -8,7 +8,7 @@ import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useNavigate } from "react-router-dom";
-import { UseLoadingContext } from "../../contexts/LoadingContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 
 function AddSchool() {
   const { user, setUser } = UseUserContext();
@@ -83,7 +83,7 @@ function AddSchool() {
   }, [sections]);
 
   const payment = { status: "success" };
-  const { isLoading, setIsLoading } = UseLoadingContext();
+  const { isLoading, setIsLoading } = useLoadingContext();
 
   const submitAddSchoolForm = async (e) => {
     e.preventDefault();

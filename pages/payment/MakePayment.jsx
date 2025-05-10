@@ -3,7 +3,7 @@ import Button from "../../components/Button";
 import { useNavigate, useParams } from "react-router-dom";
 import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { UseLoadingContext } from "../../contexts/LoadingContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 import { CircularProgress } from "@mui/material";
 import Error from "../../components/Error";
 import { usePaystackPayment } from "react-paystack";
@@ -14,7 +14,7 @@ function MakePayment() {
   const params = useParams();
   const paymentId = params.id;
   const [payment, setPayment] = useState({});
-  const { isLoading, setIsLoading } = UseLoadingContext();
+  const { isLoading, setIsLoading } = useLoadingContext();
   const {user} = UseUserContext()
   const navigate = useNavigate();
 

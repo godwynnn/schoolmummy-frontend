@@ -2,13 +2,13 @@ import React from "react";
 import Button from "../../components/Button";
 import { POST } from "../../utils/request";
 import { UseUserContext } from "../../contexts/UserContext";
-import { UseLoadingContext } from "../../contexts/LoadingContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 import toastMessage from "../../utils/toast";
 import { useNavigate } from "react-router-dom";
 
 function ChooseProfile() {
   const {user, setUser } = UseUserContext();
-  const { setIsLoading } = UseLoadingContext();
+  const { setIsLoading } = useLoadingContext();
   const navigate = useNavigate()
     if(!user) navigate('/auth/login')
   const chooseProfile = (profile_type) => {

@@ -41,7 +41,6 @@ function Class() {
     }
   }, [campusProfile]);
 
-  console.log(campusProfile)
   useEffect(() => {
     if (schoolProfile) {
       setCampusProfile(
@@ -57,8 +56,8 @@ function Class() {
     if (campusProfile) {
       setCampusClass(
         (_) =>
-          campusProfile.classes?.filter(
-            (currentClass) => currentClass.id == classId
+          campusProfile.class_profiles?.filter(
+            (classProfile) => classProfile.class.id == classId
           )[0]
       );
     }
@@ -87,7 +86,7 @@ function Class() {
             </p>
             <p className="text-sm">
               <span className="font-semibold">
-                {campusClass?.section?.name} {campusClass?.index}
+                {campusClass?.class?.section?.name} {campusClass?.class?.index}
               </span>{" "}
               - {campusProfile?.campus?.name}, {schoolProfile?.school?.name}
             </p>
@@ -123,7 +122,7 @@ function Class() {
                   activeTab == 2 ? "bg-black text-white" : ""
                 } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
               >
-                Scores
+                Report
               </button>
             </Tab>
           </TabList>
@@ -146,7 +145,7 @@ function Class() {
             </TabPanel>
 
             <TabPanel>
-              <Report ></Report>
+              <Report students={classStudents} subjects={campusClass.subjects}  campusClass={campusClass} />
             </TabPanel>
           </div>
         )}

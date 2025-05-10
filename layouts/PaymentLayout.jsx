@@ -1,12 +1,12 @@
 import React, { useEffect } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
-import { UseLoadingContext } from "../contexts/LoadingContext";
+import { useLoadingContext } from "../contexts/LoadingContext";
 import Spinner from "../components/Spinner";
 import { UseUserContext } from "../contexts/UserContext";
 
 function PaymentLayout() {
-  const { isLoading, setIsLoading } = UseLoadingContext();
+  const { isLoading, setIsLoading } = useLoadingContext();
   const { user } = UseUserContext();
   const navigate = useNavigate();
   // useEffect(() => {

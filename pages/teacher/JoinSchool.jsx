@@ -8,14 +8,14 @@ import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { UseSchoolsContext } from "../../contexts/teacher/SchoolsContext";
 import { useNavigate } from "react-router-dom";
-import { UseLoadingContext } from "../../contexts/LoadingContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 import JoinSchoolCard from "../../components/teacher/JoinSchoolCard";
 import filterData from "../../utils/filterList";
 import SearchInput from "../../components/SearchInput";
 
 function JoinSchool() {
   const { user, setUser } = UseUserContext();
-  const { isLoading, setIsLoading } = UseLoadingContext();
+  const { isLoading, setIsLoading } = useLoadingContext();
   const [school, setSchool] = useState({});
   const [schools, setSchools] = useState("");
   const [filteredSchools, setFilteredSchools] = useState("");

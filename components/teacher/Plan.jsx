@@ -4,7 +4,7 @@ import React from "react";
 import LinkButton from "../LinkButton";
 import Button from "../Button";
 import { useNavigate } from "react-router-dom";
-import { UseLoadingContext } from "../../contexts/LoadingContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { UseUserContext } from "../../contexts/UserContext";
@@ -12,7 +12,7 @@ import { UseAdminPlanContext } from "../../contexts/admin/AdminPlanContext";
 
 function Plan({ name, price, features }) {
   const navigate = useNavigate();
-  const { setIsLoading } = UseLoadingContext();
+  const { setIsLoading } = useLoadingContext();
   const { setPlan } = UseAdminPlanContext();
   const { user } = UseUserContext();
   const paymentData = {

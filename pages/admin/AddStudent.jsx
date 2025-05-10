@@ -8,15 +8,15 @@ import toastMessage from "../../utils/toast";
 import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGeolocated } from "react-geolocated";
-import { UseModalContext } from "../../contexts/ModalContext";
-import { UseLoadingContext } from "../../contexts/LoadingContext";
+import { useModalContext } from "../../contexts/ModalContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 import CircularLoading from "../../components/CircularLoading";
 
 function AddStudent() {
   const {
     ModalStatus: { isOpen, onClose, content, title },
     setModalStatus,
-  } = UseModalContext();
+  } = useModalContext();
 
   const { user, setUser } = UseUserContext();
   const { schools, setSchools } = UseSchoolsContext();
@@ -82,7 +82,7 @@ function AddStudent() {
   const navigate = useNavigate();
 
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
-  const { isLoading, setIsLoading } = UseLoadingContext();
+  const { isLoading, setIsLoading } = useLoadingContext();
 
   useEffect(() => {
     let emptyFields = 0;

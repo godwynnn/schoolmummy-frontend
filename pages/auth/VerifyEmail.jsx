@@ -4,12 +4,12 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import Button from "../../components/Button";
 import toastMessage from "../../utils/toast";
 import { POST } from '../../utils/request';
-import { UseLoadingContext } from "../../contexts/LoadingContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 import { get_authenticated_user } from "../../utils/auth";
 import { UseUserContext } from "../../contexts/UserContext";
 
 function VerifyEmail() {
-    const { setIsLoading } = UseLoadingContext()
+    const { setIsLoading } = useLoadingContext()
     const { user, setUser } = UseUserContext();
 
     const navigate = useNavigate()

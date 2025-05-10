@@ -39,7 +39,7 @@ function School() {
       </div>
 
       {school ? (
-        <div className="w-full flex flex-wrap gap-2 justify-between">
+        <div className="w-full flex flex-wrap gap-5">
           {school.campuses?.length > 0 ? (
             school.campuses.map((campus) => (
               <CampusCard campus={campus.campus} />

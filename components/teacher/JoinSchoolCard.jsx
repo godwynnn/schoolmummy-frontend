@@ -5,14 +5,14 @@ import { Link, useNavigate } from "react-router-dom";
 import LinkButton from "../LinkButton";
 import Button from "../Button";
 import { UseUserContext } from "../../contexts/UserContext";
-import { UseLoadingContext } from "../../contexts/LoadingContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function JoinSchoolCard({ school }) {
     const { user, setUser } = UseUserContext();
-    const { isLoading, setIsLoading } = UseLoadingContext();
+    const { isLoading, setIsLoading } = useLoadingContext();
     const navigate = useNavigate()
   const [hovered, setHovered] = useState(false);
   const [joinSchoolForm , setJoinSchoolForm] = useState({

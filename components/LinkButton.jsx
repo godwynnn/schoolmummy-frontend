@@ -12,7 +12,7 @@ function LinkButton({
 }) {
   
   return (
-    <span>
+    <span className="inline-block">
       <Link
       replace={replace}
         to={to}

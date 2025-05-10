@@ -8,15 +8,15 @@ import toastMessage from "../../utils/toast";
 import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGeolocated } from "react-geolocated";
-import { UseModalContext } from "../../contexts/ModalContext";
-import { UseLoadingContext } from "../../contexts/LoadingContext";
+import { useModalContext } from "../../contexts/ModalContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 import { CircularProgress } from "@mui/material";
 
 function EditCampus() {
   const {
     ModalStatus: { isOpen, onClose, content, title },
     setModalStatus,
-  } = UseModalContext();
+  } = useModalContext();
 
   const { user, setUser } = UseUserContext();
   const { schools, setSchools } = UseSchoolsContext();
@@ -119,7 +119,7 @@ function EditCampus() {
   }, [sections]);
 
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
-  const { isLoading, setIsLoading } = UseLoadingContext();
+  const { isLoading, setIsLoading } = useLoadingContext();
 
   useEffect(() => {
     let emptyFields = 0;

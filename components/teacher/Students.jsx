@@ -4,6 +4,7 @@ import StudentItem from "./StudentItem";
 import SearchInput from "../SearchInput";
 
 function Students({ students, campus }) {
+  console.log(students)
   return (
     <div className="w-full flex flex-col items-center">
       <SearchInput />

@@ -3,12 +3,12 @@ import Input from "../../components/Input";
 import { Link, useNavigate } from "react-router-dom";
 import {  PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { UseLoadingContext } from "../../contexts/LoadingContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 import { UseUserContext } from "../../contexts/UserContext";
 import Button from "../../components/Button";
 
 function EditProfile() {
-  const { isLoading, setIsLoading } = UseLoadingContext();
+  const { isLoading, setIsLoading } = useLoadingContext();
   const { user, setUser } = UseUserContext();
   const [editProfileForm, setEditProfileForm] = useState({
     first_name: user.first_name,

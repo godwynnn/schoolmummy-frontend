@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import Button from './Button'
 import { UseCartContext } from '../contexts/CartContext'
 import addToCart from '../utils/CartUtilities'
-import { UseLoadingContext } from '../contexts/LoadingContext'
+import { useLoadingContext } from '../contexts/LoadingContext'
 import { UseUserContext } from '../contexts/UserContext'
 
 
@@ -12,7 +12,7 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT
 
 function Product({ product }) {
         const {cartProducts, setCartProducts} = UseCartContext()
-    const { isLoading, setIsLoading } = UseLoadingContext()
+    const { isLoading, setIsLoading } = useLoadingContext()
   const { user, setUser } = UseUserContext()
 
     return (

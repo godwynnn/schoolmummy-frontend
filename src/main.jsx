@@ -6,9 +6,11 @@ import { ModalContextProvider } from "../contexts/ModalContext.jsx";
 import { UserContextProvider } from "../contexts/UserContext.jsx";
 import { ConfirmContextProvider } from "../contexts/ConfirmDialogContext.jsx";
 import { SubjectsContextProvider } from "../contexts/admin/SubjectsContext.jsx";
+import { TermsContextProvider } from "../contexts/TermsContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
+    <TermsContextProvider>
     <UserContextProvider>
       <SubjectsContextProvider>
       <ConfirmContextProvider>
@@ -20,5 +22,6 @@ createRoot(document.getElementById("root")).render(
       </ConfirmContextProvider>
       </SubjectsContextProvider>
     </UserContextProvider>
+    </TermsContextProvider>
   </StrictMode>
 );
