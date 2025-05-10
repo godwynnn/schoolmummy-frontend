@@ -89,9 +89,6 @@ export const PUT = async ({
 }) => {
   url = ENDPOINT + url;
   let headers = { ...headersObj };
-  // headers["Content-Type"] = "application/json";
-  // token ? (headers["Authorization"] = "Token " + token) : false;
-
   const response = await axios
     .put(url, body, { withCredentials: true, headers: headers })
     .then((response) => {
@@ -123,32 +120,34 @@ export const PUT = async ({
 export const DELETE = async ({
   url,
   body = {},
-  token = "",
-  method = "DELETE",
   headersObj = { "Content-Type": "application/json" },
 }) => {
   url = ENDPOINT + url;
   let headers = { ...headersObj };
-  headers["Content-Type"] = "application/json";
-  token ? (headers["Authorization"] = "Token " + token) : false;
   const response = await axios
-    .delete(url, { withCredentials: true, data: body })
+  .delete(url, { withCredentials: true, data: body })
+  .then((response) => {
+      return response.data;
+    })
     .catch(async (error) => {
       if (error.response.status == 401) {
         const refresh_reponse = await refreshToken();
         if (refresh_reponse?.data["refreshed"] == true) {
           return await axios
-            .delete(url, { withCredentials: truez, data: body })
+          .delete(url, { withCredentials: true, data: body })
+          .then((response) => {
+              return response.data;
+            })
             .catch((error) => {
               return { error: error, status: "error" };
             });
         } else {
-          return { error: error, status: "error" };
+          localStorage.clear();
+          return error.response.data;
         }
+      } else {
+        return error.response.data;
       }
     });
-  if (response?.data) {
-    console.log(response);
-    return response.data;
-  }
+  return response;
 };

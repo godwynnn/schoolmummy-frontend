@@ -1,13 +1,9 @@
 import React, { useEffect, useState } from "react";
 import Input from "../Input";
 import Button from "../Button";
-import SearchableDropdown from "../SearchableDropdown";
-import SearchInput from "../SearchInput";
-import StudentItem from "./StudentItem";
 import Select from "../Select";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useNavigate } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useTermsContext } from "../../contexts/TermsContext";
 

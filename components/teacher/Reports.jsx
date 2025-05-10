@@ -10,10 +10,14 @@ import { GET } from "../../utils/request";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useTermsContext } from "../../contexts/TermsContext";
 import ScoreItem from "./ScoreItem";
+import SearchInput from "../SearchInput";
 
 function Report({ students, subjects, campusClass }) {
   const [subjectsList, setSubjectsList] = useState("");
   const [selectedSubject, setSelectedSubject] = useState("");
+  const [subjectScores, setSubjectScores] = useState("");
+  const [filteredSubjectScores, setFilteredSubjectScores] = useState([]);
+
   const { isLoading, setIsLoading } = useLoadingContext();
   const { terms } = useTermsContext();
 
@@ -38,19 +42,28 @@ function Report({ students, subjects, campusClass }) {
     GET({
       url: "/teacher/scores",
       params: {
-        term_id: terms.filter((term, _) => term.is_current)[0].id,
+        term_id: terms?.filter((term, _) => term.is_current)[0].id,
         subject_id: selectedSubject,
         class_id: campusClass.class.id,
       },
     }).then((response) => {
       setIsLoading(() => false);
       if (response.status == "success") {
-        console.log(response.scores);
         setScores(response.scores);
+        setSubjectScores(response.scores);
       }
     });
     setIsLoading(() => false);
-  }, [selectedSubject]);
+  }, []);
+
+  useEffect(() => {
+    setSubjectScores(() =>
+      scores.filter((score, _) => score.subject == selectedSubject)
+    );
+    setFilteredSubjectScores(() =>
+      scores.filter((score, _) => score.subject == selectedSubject)
+    );
+  }, [selectedSubject, scores]);
 
   return (
     <div>
@@ -90,28 +103,19 @@ function Report({ students, subjects, campusClass }) {
           Search
         </label>
         <div className="relative">
-          <div className="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
-            <svg
-              className="w-4 h-4 text-gray-500 dark:text-gray-400"
-              aria-hidden="true"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 20 20"
-            >
-              <path
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"
-              />
-            </svg>
-          </div>
-          <input
-            type="text"
-            id="table-search-users"
-            className="block p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg w-80 bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            placeholder="Search for scores"
+          <SearchInput
+            placeholder={"Search Scores"}
+            data={subjectScores}
+            setter={setFilteredSubjectScores}
+            attributes={[
+              "first_name",
+              "last_name",
+              "ca",
+              "test",
+              "final_exam",
+              "mid_term_project",
+              "mid_term_exam",
+            ]}
           />
         </div>
       </div>
@@ -148,17 +152,23 @@ function Report({ students, subjects, campusClass }) {
               </tr>
             </thead>
             <tbody>
-              {scores
-                .filter((score, _) => score.subject == selectedSubject)
-                .map((score, _) => (
-                  <ScoreItem score={score} />
-                ))}
+              {filteredSubjectScores?.length > 0 ? (
+                filteredSubjectScores.map((score, _) => (
+                  <ScoreItem score={score} setScores={setScores} />
+                ))
+              ) : (
+                <tr
+                  className=""
+                >
+                  <td className="text-center p-5" colSpan={8}>No Score to display for the selected Subject</td>
+                  
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
       ) : (
         <div className="text-center p-10 border rounded-md mt-10">
-
           <p>Select a subject to populate scores</p>
         </div>
       )}

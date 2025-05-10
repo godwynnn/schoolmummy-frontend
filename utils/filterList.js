@@ -6,8 +6,8 @@
         // alert(data[i][attributes[i]])
         filteredData.push(
           ...data.filter(
-            (item, _) =>
-              item[attributes[i]].toLowerCase().includes(value.toLowerCase())
+            (item, _) => String(item[attributes[i]]).toLowerCase().includes(String(value).toLowerCase())
+            
           )
         );
       }
