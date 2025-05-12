@@ -13,7 +13,10 @@ import { Link } from "react-router-dom";
 
 // import { UseCartContext } from '../contexts/CartContext';
 import {
+  BuildingOfficeIcon,
+  ComputerDesktopIcon,
   CreditCardIcon,
+  HomeIcon,
   PowerIcon,
   ShoppingBagIcon,
   UserCircleIcon,
@@ -37,12 +40,19 @@ export default function Header({ mode }) {
       }
     });
   };
+  const menuItems = [
+    { title: "Dashboard", icon: HomeIcon, to: "/teacher/dashboard" },
+    { title: "Schools", icon: BuildingOfficeIcon, to: "/teacher/schools" },
+    { title: "CBT", icon: ComputerDesktopIcon, to: "/teacher/comingsoon" },
+    { title: "E-Class", icon: HomeIcon, to: "/teacher/comingsoon" },
+  ];
   return (
     <div
-      className={`justify-center p-3 text-black border-b-1 border-b-gray-200 fixed w-full z-20 pr-40 h-16 bg-white`}
+      className={`p-3 text-black justify-between items-center flex-row border-b-1 border-b-gray-200 flex bg-white flex-1 w-full z-10 h-16`}
     >
-      <div className="flex-row w-full flex justify-between relative items-center">
-        <div className="text-xs  flex items-center">
+      <MobileSideBar menuItems={menuItems} ></MobileSideBar>
+      <div className="flex flex-1 items-center ">
+        <div className="text-xs  flex items-center flex-1">
           {plan ? (
             plan.name.toLowerCase() == "free" ? (
               <div className="p-1 rounded-full bg-gray-200 flex flex-row gap-1 items-center">
@@ -79,40 +89,42 @@ export default function Header({ mode }) {
             false
           )}
         </div>
-        <div className="flex justify-end flex-row flex-[2.5] lg:visible ">
-          <div className="flex-row gap-5 flex items-center justify-items-center">
-            <Popover>
-              <PopoverButton className="hover:bg-gray-200 hover:text-gray-900 rounded-md text-sm flex justify-items-center">
-                <UserCircleIcon width={25} color={"black"}></UserCircleIcon>
-              </PopoverButton>
-              <PopoverPanel
-                transition
-                className="overflow-y-auto absolute bg-white w-[300px] drop-shadow-2xl flex-col mt-5 flex -translate-x-1/2 transition data-closed:translate-y-1 data-closed:opacity-0 data-enter:duration-200 data-enter:ease-out data-leave:duration-150 data-leave:ease-in"
-              >
+        <div
+          className="flex justify-end flex-1 flex-row
+           pr-5"
+        >
+          <Popover className={""}>
+            <PopoverButton className="cursor-pointer hover:text-gray-900 rounded-md text-sm flex items-center justify-items-center outline-0">
+              <UserCircleIcon width={25} color={"black"}></UserCircleIcon>
+            </PopoverButton>
+            <PopoverPanel
+              transition
+              className="overflow-y-auto absolute bg-white w-[300px] drop-shadow-2xl flex-col mt-7 rounded-lg flex right-2 transition data-closed:translate-y-1 data-closed:opacity-0 data-enter:duration-200 data-enter:ease-out data-leave:duration-150 data-leave:ease-in"
+            >
+              <div className="">
+                <p className="p-3">
+                  {user && (
+                    <p>
+                      <span className="font-semibold text-gray-600">
+                        {user.first_name} {user.last_name}
+                      </span>{" "}
+                    </p>
+                  )}
+                </p>
                 <div className="">
-                  <p className="p-3">
-                    {user && (
-                      <p>
-                        <span className="font-semibold text-gray-600">
-                          {user.first_name} {user.last_name}
-                        </span>{" "}
-                      </p>
-                    )}
-                  </p>
-                  <div className="">
-                    <ul>
-                      <li>
-                        <Link
-                          to={"/teacher/profile"}
-                          className="flex-row hover:bg-gray-100 py-2 px-3 border-t border-t-gray-200 flex items-center"
-                        >
-                          <span className="mr-4">
-                            <PersonOutline fontSize="small"></PersonOutline>
-                          </span>
-                          <span>Profile</span>
-                        </Link>
-                      </li>
-                      <li>
+                  <ul>
+                    <li>
+                      <Link
+                        to={"/teacher/profile"}
+                        className="flex-row hover:bg-gray-100 py-2 px-3 border-t border-t-gray-200 flex items-center"
+                      >
+                        <span className="mr-4">
+                          <PersonOutline fontSize="small"></PersonOutline>
+                        </span>
+                        <span>Profile</span>
+                      </Link>
+                    </li>
+                    {/* <li>
                         <Link
                           to={"/teacher/profile/billing"}
                           className="flex-row hover:bg-gray-100 py-2 px-3 border-t border-t-gray-200 flex items-center"
@@ -122,41 +134,42 @@ export default function Header({ mode }) {
                           </span>
                           <span>Billing</span>
                         </Link>
-                      </li>
+                      </li> */}
 
-                      <li>
-                        {user ? (
-                          <a
-                            onClick={destroyUserData}
-                            className="flex-row hover:bg-gray-100 py-2 cursor-pointer px-3 border-t border-t-gray-200 items-center flex text-red-700"
-                          >
-                            <span className="mr-4">
-                              <Logout fontSize="small" />
-                            </span>
-                            <span>Logout</span>
-                          </a>
-                        ) : (
-                          <Link
-                            to={"auth/login"}
-                            className="items-center hover:bg-gray-100 py-2 px-3 border-t border-t-gray-200 flex-row flex text-red-700"
-                          >
-                            <span className="mr-4">
-                              <Login fontSize="medium"></Login>
-                            </span>
-                            <span>Login</span>
-                          </Link>
-                        )}
-                      </li>
-                    </ul>
-                  </div>
+                    <li>
+                      {user ? (
+                        <a
+                          onClick={destroyUserData}
+                          className="flex-row hover:bg-gray-100 py-2 cursor-pointer px-3 border-t border-t-gray-200 items-center flex text-red-700"
+                        >
+                          <span className="mr-4">
+                            <Logout fontSize="small" />
+                          </span>
+                          <span>Logout</span>
+                        </a>
+                      ) : (
+                        <Link
+                          to={"auth/login"}
+                          className="items-center hover:bg-gray-100 py-2 px-3 border-t border-t-gray-200 flex-row flex text-red-700"
+                        >
+                          <span className="mr-4">
+                            <Login fontSize="medium"></Login>
+                          </span>
+                          <span>Login</span>
+                        </Link>
+                      )}
+                    </li>
+                  </ul>
                 </div>
-              </PopoverPanel>
-            </Popover>
+              </div>
+            </PopoverPanel>
+          </Popover>
 
+          {/* 
             <Link to={"/about"}>
               <HelpOutline color={"black"} />
-            </Link>
-
+            </Link> */}
+          {/* 
             <button className="cursor-pointer relative mr-5" onClick={() => ""}>
               <ShoppingBagIcon width={25} color={"black"} />
               <span
@@ -165,11 +178,10 @@ export default function Header({ mode }) {
               >
                 0
               </span>
-            </button>
-          </div>
+            </button> */}
         </div>
       </div>
-      <MobileSideBar></MobileSideBar>
+
       {/* <Cart isOpen={cartNavStatus} setOpen={setCartNavStatus} /> */}
     </div>
   );

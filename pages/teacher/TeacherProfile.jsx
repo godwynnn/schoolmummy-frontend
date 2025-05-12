@@ -21,7 +21,7 @@ function TeacherProfile() {
         }}
       >
         <div
-          className={`flex flex-col justify-center p-5 fixed rounded-t-4xl z-10 bg-white border-b border-b-gray-200`}
+          className={`flex flex-col justify-center p-5 rounded-t-4xl z-10 bg-white border-b border-b-gray-200`}
           style={{
             width: width,
           }}
@@ -54,7 +54,7 @@ function TeacherProfile() {
            </TabList>
         </div>
         {user && (
-          <div className="p-10 mt-36 md:mt-32 lg:mt-28">
+          <div className="mt-10">
             <TabPanel>
                <PersonalDetails user={user} />  
             </TabPanel>

@@ -30,7 +30,7 @@ function SplashScreen() {
 
   return (
     <div className="flex flex-col h-screen items-center w-screen justify-center bg-white p-10">
-      <img src="/algoridm/algoridm-logo.png" className="w-40 md:w-60" alt="" />
+      <img src="/images/logo-full-h.png" className="w-40 md:w-60" alt="" />
     </div>
   );
 }

@@ -135,7 +135,7 @@ export default function Header({ mode }) {
               <HelpOutline color={"black"} />
             </Link>
 
-            <button className="cursor-pointer relative mr-5" onClick={() => ""}>
+            {/* <button className="cursor-pointer relative mr-5" onClick={() => ""}>
               <ShoppingBagIcon width={25} color={"black"} />
               <span
                 className="absolute w-6 h-6 bg-blue-800 rounded-full top-[-5px] ml-3
@@ -143,7 +143,7 @@ export default function Header({ mode }) {
               >
                 0
               </span>
-            </button>
+            </button> */}
           </div>
         </div>
       </div>

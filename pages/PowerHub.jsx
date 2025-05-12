@@ -6,7 +6,7 @@ import Button from "../components/Button";
 
 function PowerHub() {
 
-    document.title = "PowerHub - Lyron Energy";
+    document.title = "PowerHub - SchoolMummy";
     return (
         <>
             <section className="h-screen w-full overflow-clip relative bg-black">

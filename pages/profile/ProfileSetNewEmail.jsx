@@ -41,17 +41,12 @@ function ProfileSetNewEmail() {
     <>
       <div className="flex min-h-full flex-1 flex-col justify-center px-6 py-12 lg:px-8">
         <div className="sm:mx-auto sm:w-full sm:max-w-sm">
-          <img
-            alt="Your Company"
-            src="/images/lyron_logo.png"
-            className="mx-auto h-10 w-auto"
-          />
           <h2 className="mt-10 text-center text-2xl/9 font-semibold tracking-tight text-gray-900">
             Change email
           </h2>
         </div>
 
-        <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+        <div className="mt-5 sm:mx-auto sm:w-full sm:max-w-sm">
           <form
             onSubmit={submitNewEmail}
             method="POST"
@@ -71,9 +66,10 @@ function ProfileSetNewEmail() {
                 type={"email"}
                 name={"email"}
                 required={"1"}
+                placeholder={'Enter New Email Addess'}
               ></Input>
             </div>
-            <div>
+            <div className="text-center">
               <Button text={"Set new email"} className={'w-full'} textColor={"text-white"} />
             </div>
           </form>

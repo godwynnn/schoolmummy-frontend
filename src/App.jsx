@@ -46,6 +46,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Onboarding />}>
           <Route index element={<SplashScreen />} />
+          <Route path="comingsoon" element={<ComingSoon />} />
         </Route>
         <Route
           path="/student"
@@ -59,7 +60,6 @@ function App() {
           <Route path="apply/:id" element={<Apply />} />
           <Route path="select-school" element={<SelectSchool />} />
           <Route path="profile" element={<StudentProfile />} />
-          <Route path="comingsoon" element={<ComingSoon />} />
         </Route>
         {AdminRoutes}
         {TeacherRoutes}

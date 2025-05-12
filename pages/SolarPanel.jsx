@@ -6,7 +6,7 @@ import Button from "../components/Button";
 
 function SolarPanel() {
 
-    document.title = "Solar Panel - Lyron Energy";
+    document.title = "Solar Panel - SchoolMummy";
     return (
         <>
             <section className="h-screen w-full overflow-clip relative bg-black">

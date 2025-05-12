@@ -6,7 +6,7 @@ import Button from "../components/Button";
 
 function PowerWall() {
 
-    document.title = "PowerWall - Lyron Energy";
+    document.title = "PowerWall - SchoolMummy";
     return (
         <>
             <section className="h-screen w-full overflow-clip relative bg-black">

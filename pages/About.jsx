@@ -7,7 +7,7 @@ import CountUp from "react-countup";
 
 function About() {
 
-    document.title = "About - Lyron Energy";
+    document.title = "About - SchoolMummy";
     return (
         <>
             <section className="h-screen w-full overflow-clip relative bg-black">
@@ -24,7 +24,7 @@ function About() {
                             About us
                         </p>
                         <p className="lg:text-3xl text-xl text-orange-400 mt-5">
-                            Lyron Energy
+                            SchoolMummy
                         </p>
                     </div>
                     <div className="flex flex-row scale-[85%] lg:scale-100 lg:flex-row gap-16 text-white justify-center w-full lg:mt-56 mt-24 ">

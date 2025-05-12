@@ -6,7 +6,7 @@ import Button from "../components/Button";
 
 function EvCharger() {
 
-    document.title = "EV Charger - Lyron Energy";
+    document.title = "EV Charger - SchoolMummy";
     return (
         <>
             <section className="h-screen w-full overflow-clip relative bg-black">
