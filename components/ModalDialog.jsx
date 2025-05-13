@@ -26,7 +26,7 @@ function ModalDialog() {
     ModalStatus: { isOpen, onClose, content, title },
     setModalStatus,
   } = useModalContext();
-  console.log(isOpen)
+  
   return (
     <div>
       <Modal

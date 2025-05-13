@@ -15,7 +15,7 @@ function ProfileSetNewPassword() {
   const [confirmCodeForm, setNewPasswordForm] = useState({
     code: state.code,
     password: "",
-    email: user.email,
+    email: state.email,
   });
   const submitNewPassword = (e) => {
     e.preventDefault();
@@ -24,8 +24,6 @@ function ProfileSetNewPassword() {
     POST({ url: "/auth/set-password", body: confirmCodeForm })
       .then((response) => {
         if (response.status == "success") {
-          setUser(() => response.user);
-          localStorage.setItem("user", JSON.stringify(response.user));
           toastMessage("success", "Password changed successfully");
           navigate(-1);
         } else if (response.error) {
@@ -40,45 +38,35 @@ function ProfileSetNewPassword() {
 
   return (
     <>
-      <div className="flex min-h-full flex-1 flex-col justify-center px-6 py-12 lg:px-8">
-        <div className="sm:mx-auto sm:w-full sm:max-w-sm">
-          <img
-            alt="Your Company"
-            src="/images/lyron_logo.png"
-            className="mx-auto h-10 w-auto"
-          />
-          <h2 className="mt-10 text-center text-2xl/9 font-semibold tracking-tight text-gray-900">
-            Set New Password
-          </h2>
-        </div>
+      <h2 className="mt-10 text-center text-2xl/9 font-semibold tracking-tight text-gray-900">
+        Set New Password
+      </h2>
 
-        <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
-          <form
-            onSubmit={submitNewPassword}
-            method="POST"
-            className="space-y-6"
-          >
-         
-            <div>
-              <Input
-                onChange={(value) => {
-                  setNewPasswordForm((current) => ({
-                    ...current,
-                    password: value,
-                  }));
-                }}
-                label={"New Password"}
-                id={"password"}
-                type={"password"}
-                name={"password"}
-                required={"1"}
-              ></Input>
-            </div>
-            <div>
-              <Button text={"Set new password"}  className={'w-full'}  textColor={"text-white"} />
-            </div>
-          </form>
-        </div>
+      <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+        <form onSubmit={submitNewPassword} method="POST" className="space-y-6">
+          <div>
+            <Input
+              onChange={(value) => {
+                setNewPasswordForm((current) => ({
+                  ...current,
+                  password: value,
+                }));
+              }}
+              label={"New Password"}
+              id={"password"}
+              type={"password"}
+              name={"password"}
+              required={"1"}
+            ></Input>
+          </div>
+          <div className="text-center">
+            <Button
+              text={"Set new password"}
+              className={"w-full"}
+              textColor={"text-white"}
+            />
+          </div>
+        </form>
       </div>
     </>
   );

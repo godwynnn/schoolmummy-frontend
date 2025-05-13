@@ -22,11 +22,11 @@ import {
   UserCircleIcon,
   UserIcon,
 } from "@heroicons/react/24/outline";
-import MobileSideBar from "./MobileSideBar";
 import { UseUserContext } from "../../contexts/UserContext";
 import { UseTeacherPlanContext } from "../../contexts/teacher/TeacherPlanContext";
 import { logout } from "../../utils/auth";
 import Ping from "../Ping";
+import MobileSideBar from "../MobileSideBar";
 
 export default function Header({ mode }) {
   const { user, setUser } = UseUserContext();
@@ -99,7 +99,7 @@ export default function Header({ mode }) {
             </PopoverButton>
             <PopoverPanel
               transition
-              className="overflow-y-auto absolute bg-white w-[300px] drop-shadow-2xl flex-col mt-7 rounded-lg flex right-2 transition data-closed:translate-y-1 data-closed:opacity-0 data-enter:duration-200 data-enter:ease-out data-leave:duration-150 data-leave:ease-in"
+              className="overflow-y-auto absolute bg-white md:w-[300px] drop-shadow-2xl flex-col mt-7 rounded-lg flex right-2 transition data-closed:translate-y-1 data-closed:opacity-0 data-enter:duration-200 data-enter:ease-out data-leave:duration-150 data-leave:ease-in"
             >
               <div className="">
                 <p className="p-3">

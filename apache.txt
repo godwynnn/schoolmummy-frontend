@@ -1,0 +1,8 @@
+ServerName app.schoolmummy.com
+DocumentRoot /var/www/clients/client3/web5/web/dist
+
+<Directory /var/www/clients/client3/web5/web/dist>
+    Options Indexes FollowSymLinks
+    AllowOverride All
+    Require all granted
+</Directory>

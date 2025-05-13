@@ -8,7 +8,7 @@ function SideNav({ menuItems }) {
           id="classroom-side-nav"
           className="h-screen md:w-40 md:border-r bg-white md:border-r-neutral-200  justify-items-center flex flex-col"
         >
-          <div className="text-center mt-3 p-2">
+          <div className="text-center mt-3 p-2 px-5">
             <a className="text-center flex justify-items-center items-center flex-col">
               <img src="/images/logo-full-h.png" className="" alt="" />
             </a>

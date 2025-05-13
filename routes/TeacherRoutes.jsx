@@ -18,11 +18,13 @@ import Billing from "../pages/Billing";
 import JoinSchool from "../pages/teacher/JoinSchool";
 import AssignClass from "../pages/admin/AssignClass";
 import Class from "../pages/teacher/Class";
+import SplashScreen from "../pages/SplashScreen";
+import PageNotFound from "../pages/PageNotFound";
 
 const TeacherRoutes =
   <Route
     path="/teacher"
-    element={<Authenticator Element={<TeacherLayoutWrapper />} />}
+    element={ <SplashScreen Element = {<Authenticator Element={<TeacherLayoutWrapper />} />} />}
   >
     <Route index element={<Dashboard />} />
     <Route path="dashboard" element={<Dashboard />} />
@@ -44,6 +46,8 @@ const TeacherRoutes =
     <Route path="profile" element={<TeacherProfile />} />
     <Route path="edit-profile" element={<EditProfile />} />
     <Route path="comingsoon" element={<ComingSoon />} />
+    <Route path="*" element={<PageNotFound />} />
+
   </Route>
 
 

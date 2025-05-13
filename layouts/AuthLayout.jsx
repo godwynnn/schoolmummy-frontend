@@ -1,34 +1,18 @@
-import React, { useEffect } from "react";
-import { Outlet, useNavigate } from "react-router-dom";
-import { ToastContainer } from "react-toastify";
-import { useLoadingContext } from "../contexts/LoadingContext";
-import Spinner from "../components/Spinner";
-import { UseUserContext } from "../contexts/UserContext";
+import React from "react";
+import { Outlet } from "react-router-dom";
 
 function AuthLayout() {
-  const { isLoading, setIsLoading } = useLoadingContext();
-  const {user} = UseUserContext()
-  const navigate = useNavigate()
-  // useEffect(()=>{
-  //  setIsLoading(()=>true)
-  //   if(!user){
-  //     navigate('/')
-  //   setIsLoading(()=>false)
-  // }
-  // setIsLoading(()=>false)
-
-  // },[])
-
+ 
   return (
-    <div className="h-full bg-white">
-      <div className="p-5">
+    <div className="h-full bg-white px-6 py-12 lg:px-8">
+      <div className="flex flex-1 flex-col justify-center sm:mx-auto sm:w-full sm:max-w-sm border p-5 border-neutral-200 rounded-lg">
         <img
-          src="/algoridm/algoridm-logo.png"
-          className="w-20 md:w-28"
-          alt=""
+          alt="SchoolMummy"
+          src="/images/logo-full-h.png"
+          className="mx-auto h-10 w-auto"
         />
-      </div>
       <Outlet></Outlet>
+    </div>
     </div>
   );
 }

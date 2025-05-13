@@ -3,7 +3,7 @@ import LinkButton from "./LinkButton";
 
 function SecurityProfile({user}) {
   return (
-    <div className="w-full md:max-w-4xl">
+    <div className="w-full">
 
     <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize mt-5">
       <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">

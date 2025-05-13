@@ -21,7 +21,7 @@ function Profile({student}) {
         {" "}
         {student.current_class?.section.name} {student.current_class?.index}
       </p>
-      <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize bg-gray-50">
+      <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize">
         <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
           <p className="font-semibold text-lg text-blue-600">Personal Information</p>{" "}
         </div>

@@ -23,7 +23,6 @@ function ProfileSetNewEmail() {
     POST({ url: "/auth/email/set", body: confirmCodeForm })
       .then((response) => {
         if (response.status == "success") {
-          setUser(() => response.user);
           localStorage.setItem("user", JSON.stringify(response.user));
           toastMessage("success", "Email address changed successfully");
           navigate(-1);
@@ -39,12 +38,10 @@ function ProfileSetNewEmail() {
 
   return (
     <>
-      <div className="flex min-h-full flex-1 flex-col justify-center px-6 py-12 lg:px-8">
-        <div className="sm:mx-auto sm:w-full sm:max-w-sm">
+
           <h2 className="mt-10 text-center text-2xl/9 font-semibold tracking-tight text-gray-900">
-            Change email
+            Change Email
           </h2>
-        </div>
 
         <div className="mt-5 sm:mx-auto sm:w-full sm:max-w-sm">
           <form
@@ -70,11 +67,11 @@ function ProfileSetNewEmail() {
               ></Input>
             </div>
             <div className="text-center">
-              <Button text={"Set new email"} className={'w-full'} textColor={"text-white"} />
+              <Button text={"Set new email"} textColor={"text-white"} />
             </div>
           </form>
         </div>
-      </div>
+    
     </>
   );
 }

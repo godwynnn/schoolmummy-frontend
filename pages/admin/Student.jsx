@@ -47,11 +47,11 @@ function Student() {
               /> */}
             </p>
           </div>
-          {!student?.email?.startsWith(student.username)  && 
+          {student?.email?.startsWith(student.username)  && 
           <div className="mt-5">
             <p className="flex flex-col gap-2">
             <span className="font-semibold"> Email:</span>
-              <span className="lowercase"> student?.email</span>
+              <span className="lowercase"> {student?.email}</span>
               {/* <LinkButton
                 to={`/profile/email/change`}
                 text={"Change Email"}

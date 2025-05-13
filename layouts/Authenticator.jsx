@@ -11,7 +11,7 @@ function Authenticator({ Element }) {
   useEffect(() => {
     setIsLoading(() => true);
     if (!user) {
-      navigate("/");
+      navigate("/auth/login");
       setIsLoading(() => false);
     }
     setIsLoading(() => false);

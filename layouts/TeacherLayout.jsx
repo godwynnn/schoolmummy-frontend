@@ -13,6 +13,7 @@ import {
   HomeIcon,
 } from "@heroicons/react/24/outline";
 import SideNav from "../components/Sidenav";
+import LayoutContainer from "../components/LayoutContainer";
 
 function TeacherLayout({ title }) {
   const { user } = UseUserContext();
@@ -47,8 +48,7 @@ function TeacherLayout({ title }) {
       });
   }, []);
 
-  const { ref, width, height } = useResizeObserver();
-  const { ref:headerWidthRef, width:headerWidth, height:headerHeight } = useResizeObserver();
+
   const menuItems = [
     { title: "Dashboard", icon: HomeIcon, to: "/teacher/dashboard" },
     { title: "Schools", icon: BuildingOfficeIcon, to: "/teacher/schools" },
@@ -57,41 +57,7 @@ function TeacherLayout({ title }) {
   ];
   return (
     <>
-      <div className="flex flex-row">
-        <div className="hidden md:block w-40 ">
-          <SideNav menuItems={menuItems}></SideNav>
-        </div>
-
-        <div
-          className="h-screen bg-gray-100 relative flex-1"
-          ref={headerWidthRef}
-        >
-          <div className="fixed z-20" style={{
-                width: headerWidth,
-              }}>
-            <Header mode={"primary"}></Header>
-          </div>
-          <div className="mt-16 md:p-5 overflow-hidden" ref={ref}>
-            <div
-              className={`overflow-y-auto h-full flex flex-col fixed bg-white md:rounded-4xl xl:px-32 px-5 pt-10 pb-32`}
-              style={{
-                width: width,
-              }}
-            >
-              {/* {
-                title &&<div className="border-b border-b-gray-200 pb-3 mb-10 fixed bg-white"  style={{
-                width: width-50,
-              }}>
-                <p className="text-lg">{title}</p>
-              </div>
-              }
-               */}
-              <Outlet></Outlet>
-            </div>
-          </div>
-          {/* <Footer></Footer> */}
-        </div>
-      </div>
+    <LayoutContainer menuItems={menuItems} Header={Header} />
     </>
   );
 }

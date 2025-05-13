@@ -1,9 +1,9 @@
 import React from 'react'
 
-function Dashboard() {
+function StudentDashboard() {
   return (
     <div>Dashboard</div>
   )
 }
 
-export {Dashboard}
+export default StudentDashboard

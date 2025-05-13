@@ -9,12 +9,14 @@ import toastMessage from "../../utils/toast";
 import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useNavigate } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useSectionsContext } from "../../contexts/admin/SectionsContext";
 
 function AddSchool() {
   const { user, setUser } = UseUserContext();
   const { setSchools } = UseSchoolsContext();
   const navigate = useNavigate();
-  const [sections, setSections] = useState([
+  const { sections } = useSectionsContext();
+  const [sectionsList, setSectionsList] = useState([
     {
       value: "creche",
       title: "Creche",
@@ -39,7 +41,17 @@ function AddSchool() {
     },
   ]);
 
-  const [gender, setGenders] = useState([
+  useEffect(() => {
+    if (sections) {
+      let sectionsList = [];
+      sections.map((section, _) =>
+        sectionsList.push({ value: section.id, title: section.name })
+      );
+      setSectionsList(() => ({ options: sectionsList }));
+    }
+  }, [sections]);
+
+  const [gender, setGenders] = useState({options:[
     {
       value: "male",
       title: "Male",
@@ -52,9 +64,9 @@ function AddSchool() {
       value: "mixed",
       title: "Mixed",
     },
-  ]);
+  ]});
 
-  const [modes, setModes] = useState([
+  const [modes, setModes] = useState({options:[
     {
       value: "day",
       title: "Day",
@@ -67,39 +79,27 @@ function AddSchool() {
       value: "both",
       title: "Both",
     },
-  ]);
+  ]});
 
   const [addSchoolForm, setAddSchoolForm] = useState({
     name: "",
-    sections: sections,
+    sections:'',
     mode: "",
     gender: "",
-    logo: "",
     user: user?.id,
   });
 
-  useEffect(() => {
-    setAddSchoolForm((current) => ({ ...current, sections: sections }));
-  }, [sections]);
 
   const payment = { status: "success" };
   const { isLoading, setIsLoading } = useLoadingContext();
 
   const submitAddSchoolForm = async (e) => {
     e.preventDefault();
-    const createSchoolFormData = new FormData();
-    Object.entries(addSchoolForm).forEach((entry) => {
-      const [key, value] = entry;
-      createSchoolFormData.append(key, value);
-    });
-    createSchoolFormData.append("logo", addSchoolForm.logo);
+
     POST({
       url: "/admin/schools",
-      body: createSchoolFormData,
-      headersObj: {
-        Accept: "application/json",
-        "content-type": "multipart/form-data",
-      },
+      body: addSchoolForm,
+     
     })
       .then((response) => {
         setIsLoading(() => false);
@@ -107,7 +107,8 @@ function AddSchool() {
         if (response["status"] == "success") {
           toastMessage("success", "School created successfully");
           setSchools((current) => response.schools);
-          navigate("/admin/schools");
+          console.log(response.school)
+          navigate("/admin/upload-logo",{state:{school_id:response.school.id}});
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -132,7 +133,9 @@ function AddSchool() {
                 maxWidth: "550px",
               }}
             >
-              <p className="text-center text-2xl font-semibold mt-5">Add School</p>
+              <p className="text-center text-2xl font-semibold mt-5">
+                Add School
+              </p>
 
               <div className="mt-2 rounded-5">
                 <p className="mt-1 text-center">
@@ -172,8 +175,12 @@ function AddSchool() {
                         name={"sections"}
                         id={"sections"}
                         title={"Select Section"}
-                        options={sections}
-                        setOptions={setSections}
+                        options={sectionsList}
+                        onChange={(value)=>{
+                          setAddSchoolForm((current)=>(
+                            {...current,sections:value}
+                          ))
+                        }}
                       ></Select>
                     </div>
                     <div className="mt-4 ">
@@ -210,22 +217,6 @@ function AddSchool() {
                           }));
                         }}
                       ></Select>
-                    </div>
-                    <div className="mt-4 ">
-                      <Input
-                        type="file"
-                        label={"Upload School Logo *"}
-                        className=""
-                        name="school-logo"
-                        required
-                        value={addSchoolForm.logo?.fileName}
-                        onChange={(file) =>
-                          setAddSchoolForm((current) => ({
-                            ...current,
-                            logo: file,
-                          }))
-                        }
-                      />
                     </div>
                   </div>
 

@@ -9,7 +9,7 @@ import { UseAdminPlanContext } from "../contexts/admin/AdminPlanContext";
 import { GET } from "../utils/request";
 import Header from "../components/admin/Header";
 
-function AdminLayout({title}) {
+function AdminLayout({ title }) {
   const { user } = UseUserContext();
   const { plan, setPlan } = UseAdminPlanContext();
   const navigate = useNavigate();

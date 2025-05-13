@@ -16,12 +16,7 @@ function ConfirmCode() {
         e.preventDefault();
         navigate('/auth/set-new-password', {state:confirmCodeForm} )
         toastMessage('success',confirmCodeForm)
-    //     POST('/api/user/login',{email:email}).
-    //     then( ({status,msg})=> {
-    //        toastMessage(status,msg)    
-    //        navigate('/')
-    // }
-    // )
+  
     }
 
 

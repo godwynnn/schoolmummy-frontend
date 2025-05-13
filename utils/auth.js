@@ -14,7 +14,6 @@ export const loginUser = async (username, password) => {
   const user = await login(username, password);
   if (user) {
     setUser(user);
-    nav("/");
   } else {
     alert("Incorrect username or password");
   }
@@ -50,7 +49,6 @@ export const registerUser = async (
     if (password === confirm_password) {
       await register(username, email, password);
       alert("User successfully registered");
-      nav("/login");
     }
   } catch {
     alert("error registering user");

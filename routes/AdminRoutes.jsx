@@ -25,17 +25,20 @@ import AssignCampus from "../pages/admin/AssignCampus";
 import AssignClass from "../pages/admin/AssignClass";
 import MakeCampusAdmin from "../pages/admin/MakeCampusAdmin";
 import AssignSubject from "../pages/admin/AssignSubject";
+import UploadSchoolLogo from "../pages/admin/UploadSchoolLogo";
+import SplashScreen from "../pages/SplashScreen";
 
 const AdminRoutes =
   <Route
     path="/admin"
-    element={<Authenticator Element={<AdminLayoutWrapper />} />}
+    element={ <SplashScreen Element = {<Authenticator Element={<AdminLayoutWrapper />} />} />}
   >
     <Route index element={<Dashboard />} />
     <Route path="dashboard" element={<Dashboard />} />
     <Route path="schools" element={<Schools />} />
     <Route path="profile/billing" element={<Billing />} />
     <Route path="choose-plan" element={<ChoosePlan />} />
+    <Route path="upload-logo" element={<UploadSchoolLogo />} />
     {/* <Route path="set-plan/:name" element={<School />} /> */}
     <Route path="school/:id" element={<School />} />
     <Route path="join-request/:id" element={<JoinRequest />} />

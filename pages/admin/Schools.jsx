@@ -22,7 +22,7 @@ function Schools() {
       <div className="mt-10">
 
       {schools?.length > 0 ? (
-        <div className="w-full flex flex-wrap gap-2 justify-between">
+        <div className="w-full flex flex-wrap gap-5 justify-center">
           {schools.map((school, index) => (
             <SchoolCard school={school} />
           ))}

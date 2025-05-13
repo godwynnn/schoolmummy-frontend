@@ -7,12 +7,14 @@ import { UserContextProvider } from "../contexts/UserContext.jsx";
 import { ConfirmContextProvider } from "../contexts/ConfirmDialogContext.jsx";
 import { SubjectsContextProvider } from "../contexts/admin/SubjectsContext.jsx";
 import { TermsContextProvider } from "../contexts/TermsContext.jsx";
+import { SectionsContextProvider } from "../contexts/admin/SectionsContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <TermsContextProvider>
     <UserContextProvider>
       <SubjectsContextProvider>
+      <SectionsContextProvider>
       <ConfirmContextProvider>
         <ModalContextProvider>
           <LoadingContextProvider>
@@ -20,6 +22,7 @@ createRoot(document.getElementById("root")).render(
           </LoadingContextProvider>
         </ModalContextProvider>
       </ConfirmContextProvider>
+      </SectionsContextProvider>
       </SubjectsContextProvider>
     </UserContextProvider>
     </TermsContextProvider>

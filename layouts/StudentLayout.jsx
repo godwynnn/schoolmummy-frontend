@@ -1,49 +1,44 @@
-import React, { useEffect } from 'react'
-import { Outlet, useNavigate } from 'react-router-dom'
-import Footer from '../components/Footer'
-import { CartContextProvider } from '../contexts/CartContext'
-import { CartNavContextProvider } from '../contexts/CartNavContext'
-import { ToastContainer } from 'react-toastify'
-import 'react-toastify/dist/ReactToastify.css';
-import { ProductsContextProvider } from '../contexts/ProductsContext'
-import { UseUserContext } from '../contexts/UserContext'
-import SideNav from '../components/student/Sidenav'
-import { SchoolsContextProvider } from '../contexts/student/SchoolsContext'
-import Header from '../components/student/Header'
+import React, { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import "react-toastify/dist/ReactToastify.css";
+import { UseUserContext } from "../contexts/UserContext";
+import { SchoolsContextProvider } from "../contexts/student/SchoolsContext";
+import Header from "../components/student/Header";
+import {
+  ComputerDesktopIcon,
+  HomeIcon,
+  TableCellsIcon,
+} from "@heroicons/react/24/outline";
+import { ResultsContextProvider } from "../contexts/student/ResultsContext";
+import LayoutContainer from "../components/LayoutContainer";
 
 function StudentLayout() {
-  const { user } = UseUserContext()
+  const { user } = UseUserContext();
   const navigate = useNavigate();
 
   useEffect(() => {
-
     if (!user) {
       navigate("/auth/login");
     }
-  }, [user])
+  }, [user]);
+  const menuItems = [
+    { title: "Dashboard", icon: HomeIcon, to: "/student/dashboard" },
+    { title: "Results", icon: TableCellsIcon, to: "/student/results" },
+    { title: "CBT", icon: ComputerDesktopIcon, to: "/student/comingsoon" },
+    { title: "E-Class", icon: HomeIcon, to: "/student/comingsoon" },
+  ];
   return (
     <>
       <SchoolsContextProvider>
+        <ResultsContextProvider>
 
-        <div className='flex flex-row'>
-          <div className=' hidden md:block'>
-          <SideNav></SideNav>            
-          </div>
+        <LayoutContainer menuItems={menuItems} Header={Header} />
 
-          <div className='h-screen w-full relative flex-1'>
-            <Header mode={'primary'}></Header>
-            <div className='mt-16 p-10 bg-gray-100'>
-              <div className='rounded-4xl bg-white p-5'>
-              <Outlet></Outlet>
-              </div>
-            </div>
-            <Footer></Footer>
-          </div>
-        </div>
-
-      </SchoolsContextProvider >
+    
+        </ResultsContextProvider>
+      </SchoolsContextProvider>
     </>
-  )
+  );
 }
 
-export default StudentLayout
+export default StudentLayout;

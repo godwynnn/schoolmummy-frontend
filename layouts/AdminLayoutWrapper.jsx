@@ -22,7 +22,7 @@ function AdminLayoutWrapper() {
                     <AdminLayout></AdminLayout>
                   </CampusesContextProvider>
                 </TeachersContextProvider>
-              </ClassesContextProvider>{" "}
+              </ClassesContextProvider>
             </StudentsContextProvider>
           </SchoolsContextProvider>
         </AdminPlanContextProvider>
