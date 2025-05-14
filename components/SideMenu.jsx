@@ -13,8 +13,8 @@ function SideMenu({ menuItems }) {
             <Link
               onClick={() => setActiveTab(() => index)}
               to={item.to}
-              className={`flex-col flex justify-items-center items-center hover:bg-teal-100 ${
-                activeTab == index ? "bg-teal-100" : ""
+              className={`flex-col flex justify-items-center items-center hover:bg-teal-50 ${
+                activeTab == index ? "bg-teal-50" : ""
               } rounded-2xl p-2 px-4`}
              
             >

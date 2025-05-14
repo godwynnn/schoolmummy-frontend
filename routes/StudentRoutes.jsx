@@ -12,6 +12,7 @@ import ResultTemplate from "../components/student/ResultTemplate";
 import StudentDashboard from "../pages/students/SudentDashboard";
 import Results from "../pages/students/Results";
 import PageNotFound from "../pages/PageNotFound";
+import Result from "../pages/students/Result";
 
 const StudentRoutes = (
   <Route
@@ -23,7 +24,7 @@ const StudentRoutes = (
     <Route path="results" element={<Results />} />
     <Route index element={<StudentDashboard />} />
     <Route path="dashboard" element={<StudentDashboard />} />
-    <Route path="result/view" element={<ResultTemplate />} />
+    <Route path="result/:id" element={<Result />} />
     <Route path="admission" element={<Admission />} />
     <Route path="apply/:id" element={<Apply />} />
     <Route path="select-school" element={<SelectSchool />} />

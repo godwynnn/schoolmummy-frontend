@@ -8,6 +8,8 @@ import useResizeObserver from "use-resize-observer";
 import { UseAdminPlanContext } from "../contexts/admin/AdminPlanContext";
 import { GET } from "../utils/request";
 import Header from "../components/admin/Header";
+import LayoutContainer from "../components/LayoutContainer";
+import { BuildingOfficeIcon, ComputerDesktopIcon, HomeIcon, TableCellsIcon } from "@heroicons/react/24/outline";
 
 function AdminLayout({ title }) {
   const { user } = UseUserContext();
@@ -41,39 +43,15 @@ function AdminLayout({ title }) {
         toastMessage("error", error);
       });
   }, []);
-
-  const { ref, width, height } = useResizeObserver();
-
+  const menuItems = [
+    { title: "Dashboard", icon: HomeIcon, to: "/admin/dashboard" },
+    { title: "Schools", icon: BuildingOfficeIcon, to: "/admin/schools" },
+    { title: "CBT", icon: ComputerDesktopIcon, to: "/admin/comingsoon" },
+    { title: "E-Class", icon: HomeIcon, to: "/admin/comingsoon" },
+  ];
   return (
     <>
-      <div className="flex flex-row">
-        <div className=" hidden md:block">
-          <SideNav></SideNav>
-        </div>
-
-        <div className="h-screen bg-gray-100 w-full relative flex-1">
-          <Header mode={"primary"}></Header>
-          <div className="mt-16 p-5 overflow-hidden" ref={ref}>
-            <div
-              className={`overflow-y-auto h-full pb-40 flex flex-col fixed bg-white p-5 rounded-4xl`}
-              style={{
-                width: width,
-              }}
-            >
-              {/* {
-                title &&<div className="border-b border-b-gray-200 pb-3 mb-10 fixed bg-white"  style={{
-                width: width-50,
-              }}>
-                <p className="text-lg">{title}</p>
-              </div>
-              }
-               */}
-              <Outlet></Outlet>
-            </div>
-          </div>
-          {/* <Footer></Footer> */}
-        </div>
-      </div>
+      <LayoutContainer menuItems={menuItems} Header={Header} />
     </>
   );
 }

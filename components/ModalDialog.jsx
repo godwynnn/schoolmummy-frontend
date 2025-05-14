@@ -41,7 +41,7 @@ function ModalDialog() {
       >
         <Box
           className={
-            " p-10 outline-0 relative w-full md:w-lg h-screen overflow-y-scroll"
+            " p-10 outline-0 relative w-full md:w-lg h-screen overflow-y-auto"
           }
         >
           <div className="bg-white rounded-2xl p-5">

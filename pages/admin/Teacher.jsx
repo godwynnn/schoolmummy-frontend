@@ -74,10 +74,10 @@ function Teacher() {
         }}
       >
         <div
-          className={`flex flex-col justify-center p-5 fixed rounded-t-4xl z-10 bg-white border-b border-b-gray-200`}
-          style={{
-            width: width,
-          }}
+          className={`flex flex-col justify-center p-5 rounded-t-4xl z-10 bg-white border-b border-b-gray-200`}
+          // style={{
+          //   width: width,
+          // }}
         >
           <div className="container pb-3 ">
             <p className="text-lg">
@@ -123,7 +123,7 @@ function Teacher() {
           </TabList>
         </div>
         {school && (
-          <div className="p-2 pt-10 mt-36 md:mt-32 lg:mt-28">
+          <div className="p-2 pt-10 ">
             <TabPanel></TabPanel>
 
             <TabPanel>
