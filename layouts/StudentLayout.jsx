@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "react-toastify/dist/ReactToastify.css";
-import { UseUserContext } from "../contexts/UserContext";
+import { useUserContext } from "../contexts/UserContext";
 import { SchoolsContextProvider } from "../contexts/student/SchoolsContext";
 import Header from "../components/student/Header";
 import {
@@ -13,7 +13,7 @@ import { ResultsContextProvider } from "../contexts/student/ResultsContext";
 import LayoutContainer from "../components/LayoutContainer";
 
 function StudentLayout() {
-  const { user } = UseUserContext();
+  const { user } = useUserContext();
   const navigate = useNavigate();
 
   useEffect(() => {

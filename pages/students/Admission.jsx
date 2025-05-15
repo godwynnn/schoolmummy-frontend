@@ -1,11 +1,11 @@
 import React from 'react'
-import { UseUserContext } from '../../contexts/UserContext'
+import { useUserContext } from '../../contexts/UserContext'
 import Button from '../../components/Button'
 import { Link } from 'react-router-dom'
 
 
 function Admission({ application }) {
-    const { user, setUser } = UseUserContext()
+    const { user, setUser } = useUserContext()
 
     return (
         <section className="section-padding page p-2 px-3">

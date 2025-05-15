@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { UseUserContext } from "../../contexts/UserContext";
+import { useUserContext } from "../../contexts/UserContext";
 import Button from "../../components/Button";
 import Select from "../../components/Select";
 import { POST } from "../../utils/request";
@@ -13,7 +13,7 @@ import { ENDPOINT } from "../../utils/env";
 import { UseCampusesContext } from "../../contexts/admin/CampusesContext";
 
 function AssignCampus() {
-  const { user, setUser } = UseUserContext();
+  const { user, setUser } = useUserContext();
   const { campuses } = UseCampusesContext();
   const { schools, setSchools } = UseSchoolsContext();
   const [school, setSchool] = useState(false);

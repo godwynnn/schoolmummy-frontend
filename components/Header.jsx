@@ -27,13 +27,13 @@ import MobileSideBar from "./MobileSideBar";
 // import { useLoadingContext } from "../contexts/LoadingContext";
 import toastMessage from "../utils/toast";
 import { POST } from "../utils/request";
-import { UseUserContext } from "../contexts/UserContext";
+import { useUserContext } from "../contexts/UserContext";
 import { logout } from "../utils/auth";
 import { UsePlanContext } from "../contexts/admin/PlanContext";
 import Button from "./Button";
 
 export default function Header({ mode }) {
-  const { user, setUser } = UseUserContext();
+  const { user, setUser } = useUserContext();
   const { plan } = UsePlanContext();
 
   const destroyUserData = () => {

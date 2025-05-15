@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Download } from "@mui/icons-material";
 import html2canvas from "html2canvas-pro";
 import jsPDF from "jspdf";
-import { UseUserContext } from "../../contexts/UserContext";
+import { useUserContext } from "../../contexts/UserContext";
 import { useResultsContext } from "../../contexts/student/ResultsContext";
 import ResultScore from "../../components/student/ResultScore";
 import ResultAttendance from "../../components/student/ResultAttendance";
@@ -10,7 +10,7 @@ import Button from "../../components/Button";
 import { useParams } from "react-router-dom";
 
 function Result() {
-  const { user, setUser } = UseUserContext();
+  const { user, setUser } = useUserContext();
   const { results } = useResultsContext();
   const [result, setResult] = useState("");
   const params = useParams();

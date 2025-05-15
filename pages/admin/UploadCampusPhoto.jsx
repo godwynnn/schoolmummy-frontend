@@ -1,0 +1,124 @@
+import React, { useState } from "react";
+import { useUserContext } from "../../contexts/UserContext";
+import Input from "../../components/Input";
+import Button from "../../components/Button";
+import { POST, PUT } from "../../utils/request";
+import toastMessage from "../../utils/toast";
+import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+
+function UploadCampusPhoto() {
+  const { user, setUser } = useUserContext();
+  const { setSchools } = UseSchoolsContext();
+  const navigate = useNavigate();
+  const {state} = useLocation()  
+
+  console.log(state)
+  const [uploadCampusPhotoForm, setUploadCampusPhotoForm] = useState({
+    photo: "",
+  });
+
+  const { isLoading, setIsLoading } = useLoadingContext();
+
+  const submitUploadCampusPhotoForm = async (e) => {
+    e.preventDefault();
+    const uploadCampusPhotoFormData = new FormData();
+    uploadCampusPhotoFormData.append("photo", uploadCampusPhotoForm.photo);
+    uploadCampusPhotoFormData.append("id", state.campus_id);
+    PUT({
+      url: "/admin/campuses",
+      body: uploadCampusPhotoFormData,
+      headersObj: {
+        Accept: "application/json",
+        "content-type": "multipart/form-data",
+      },
+    })
+      .then((response) => {
+        setIsLoading(() => false);
+
+        if (response["status"] == "success") {
+          toastMessage("success", "Photo uploaded successfully");
+          setSchools((_) => response.schools);
+          navigate(`/admin/campus/${state.school_id}/${state.campus_id}`);
+        } else if (response["status"] == "error") {
+          toastMessage("error", response["error"]);
+        }
+      })
+      .catch((error) => {
+        toastMessage("error", error);
+        setIsLoading(() => false);
+      });
+  };
+
+  return (
+    <section className="">
+      <div className="container border-b border-b-gray-200 pb-3 mb-10">
+        <p className="text-lg">Upload Campus Photo</p>
+      </div>
+
+        <div className="mt-5">
+          <div className="flex items-center flex-col">
+            <div
+              className="border-gray-300 border p-4 rounded-2xl"
+              style={{
+                maxWidth: "550px",
+              }}
+            >
+              <p className="text-center text-2xl font-semibold mt-5">
+                Upload Campus Photo
+              </p>
+
+              <div className="mt-2 rounded-5">
+                <p className="mt-1 text-center">
+                  Add your Campus's Photo to standout.
+                </p>
+              </div>
+
+              <div className="mt-4 p-3">
+                <form
+                  method="post"
+                  id="application-form"
+                  encType="multipart/form-data"
+                  className="register"
+                  onSubmit={submitUploadCampusPhotoForm}
+                >
+                  <div className="">
+
+                    <div className="mt-4 ">
+                      <Input
+                        type="file"
+                        label={"Upload Campus Photo *"}
+                        className=""
+                        name="campus-photo"
+                        required
+                        value={uploadCampusPhotoForm.photo?.fileName}
+                        onChange={(file) =>
+                          setUploadCampusPhotoForm((current) => ({
+                            ...current,
+                            photo: file,
+                          }))
+                        }
+                      />
+                    </div>
+                  </div>
+
+                  <p className=" mt-10 text-center">
+                    <Button
+                      className=""
+                      name="register"
+                      value="Register"
+                      text={"Upload Photo"}
+                    />
+                  </p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+    </section>
+  );
+}
+
+export default UploadCampusPhoto;

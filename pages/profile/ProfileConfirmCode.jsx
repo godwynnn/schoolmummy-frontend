@@ -5,11 +5,11 @@ import Button from "../../components/Button";
 import toastMessage from "../../utils/toast";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { POST } from "../../utils/request";
-import { UseUserContext } from "../../contexts/UserContext";
+import { useUserContext } from "../../contexts/UserContext";
 
 function ProfileConfirmCode() {
   const { setIsLoading } = useLoadingContext();
-  const { user, setUser } = UseUserContext();
+  const { user, setUser } = useUserContext();
   const navigate = useNavigate();
   const { state } = useLocation();
   const [confirmCodeForm, setConfirmCodeForm] = useState({

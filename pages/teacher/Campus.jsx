@@ -8,6 +8,7 @@ import CampusSettings from "../../components/admin/CampusSettings";
 import { UseSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesContext";
 import ClassCard from "../../components/teacher/ClassCard";
 import CircularLoading from "../../components/CircularLoading";
+import Teachers from "../../components/teacher/Teachers";
 
 function Campus() {
   const { ref, width, height } = useResizeObserver();
@@ -39,6 +40,7 @@ function Campus() {
 
 
   const [activeTab, setActiveTab] = useState(0);
+
 
   return (
     <div className="relative container" ref={ref}>
@@ -130,7 +132,10 @@ function Campus() {
             )}
 
             <TabPanel>
-              <CampusSettings campus={campusProfile?.campus} school={schoolProfile.school} />
+             <Teachers teachers={campusProfile?.campus?.teachers} campus={campusProfile?.campus} school={schoolProfile?.school} />
+            </TabPanel>
+            <TabPanel>
+              <CampusSettings campus={campusProfile?.campus} school={schoolProfile?.school} />
             </TabPanel>
           </div>
         )}

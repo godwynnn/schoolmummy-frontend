@@ -5,13 +5,13 @@ import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/re
 import { TrashIcon, XMarkIcon } from '@heroicons/react/24/outline'
 import { UseCartContext } from '../contexts/CartContext'
 import { removeFromCart } from '../utils/CartUtilities'
-import { UseUserContext } from '../contexts/UserContext'
+import { useUserContext } from '../contexts/UserContext'
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT
 
 
 export default function Cart({ isOpen, setOpen }) {
   const { cartProducts, setCartProducts } = UseCartContext()
-  const { user, setUser } = UseUserContext()
+  const { user, setUser } = useUserContext()
 
   return (
     <Dialog open={isOpen} onClose={setOpen} className="relative z-10">

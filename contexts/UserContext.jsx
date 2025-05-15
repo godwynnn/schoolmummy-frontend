@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { get_authenticated_user } from "../utils/auth";
 
 const UserContext = createContext();
-export const UseUserContext = () => useContext(UserContext);
+export const useUserContext = () => useContext(UserContext);
 export const UserContextProvider = ({ children }) => {
   const [user, setUser] = useState( JSON.parse(localStorage.getItem("user")) || false);
   useEffect(() => {

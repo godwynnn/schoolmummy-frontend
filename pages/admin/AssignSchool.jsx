@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { UseUserContext } from "../../contexts/UserContext";
+import { useUserContext } from "../../contexts/UserContext";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
 import Select from "../../components/Select";
@@ -22,7 +22,7 @@ function AssignSchool() {
     setModalStatus,
   } = useModalContext();
 
-  const { user, setUser } = UseUserContext();
+  const { user, setUser } = useUserContext();
   const { schools, setSchools } = UseSchoolsContext();
   const [school, setSchool] = useState('');
   const [campus, setCampus] = useState(false);

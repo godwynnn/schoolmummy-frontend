@@ -4,11 +4,11 @@ import { Link, Navigate, replace, useNavigate } from "react-router-dom";
 import Button from "../../components/Button";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { UseUserContext } from "../../contexts/UserContext";
+import { useUserContext } from "../../contexts/UserContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 
 function ChangeEmail() {
-  const { user, setUser } = UseUserContext();
+  const { user, setUser } = useUserContext();
   const { setIsLoading } = useLoadingContext();
   const navigate = useNavigate();
   const submitRequestCode = (e) => {

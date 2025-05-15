@@ -23,17 +23,7 @@ function SideMenu({ menuItems }) {
             </Link>
           </li>
         ))}
-
-        <li className="">
-          <Link
-            className="flex-col flex justify-items-center items-center hover:bg-orange-100 rounded-2xl p-3"
-            to={"/comingsoon"}
-          >
-            <img src="/images/gemini.PNG" className="w-15" alt="" />
-            <span className="text-sm">AI</span>{" "}
-          </Link>
-        </li>
-      </ul>{" "}
+      </ul>
     </>
   );
 }

@@ -1,22 +1,25 @@
 import React, { useEffect } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
 import "react-toastify/dist/ReactToastify.css";
-import { UseUserContext } from "../contexts/UserContext";
+import { useUserContext } from "../contexts/UserContext";
 import toastMessage from "../utils/toast";
 import useResizeObserver from "use-resize-observer";
 import { UseTeacherPlanContext } from "../contexts/teacher/TeacherPlanContext";
 import { GET } from "../utils/request";
 import Header from "../components/teacher/Header";
 import {
+  BriefcaseIcon,
   BuildingOfficeIcon,
   ComputerDesktopIcon,
   HomeIcon,
+  UserGroupIcon,
 } from "@heroicons/react/24/outline";
 import SideNav from "../components/Sidenav";
 import LayoutContainer from "../components/LayoutContainer";
+import { PersonOutline } from "@mui/icons-material";
 
 function TeacherLayout({ title }) {
-  const { user } = UseUserContext();
+  const { user } = useUserContext();
   const { plan, setPlan } = UseTeacherPlanContext();
   const navigate = useNavigate();
   useEffect(() => {
@@ -52,12 +55,18 @@ function TeacherLayout({ title }) {
   const menuItems = [
     { title: "Dashboard", icon: HomeIcon, to: "/teacher/dashboard" },
     { title: "Schools", icon: BuildingOfficeIcon, to: "/teacher/schools" },
-    { title: "CBT", icon: ComputerDesktopIcon, to: "/teacher/comingsoon" },
-    { title: "E-Class", icon: HomeIcon, to: "/teacher/comingsoon" },
+    { title: "Community", icon: UserGroupIcon, to: "/teacher/comingsoon" },
+    { title: "Jobs", icon: BriefcaseIcon, to: "/teacher/comingsoon" },
   ];
+
+
+  const userAccountMenuItems = [
+    { title: "Profile", icon: PersonOutline, to: "/teacher/profile" },
+  ];
+
   return (
     <>
-    <LayoutContainer menuItems={menuItems} Header={Header} />
+    <LayoutContainer menuItems={menuItems} Header={Header} userAccountMenuItems={userAccountMenuItems} />
     </>
   );
 }

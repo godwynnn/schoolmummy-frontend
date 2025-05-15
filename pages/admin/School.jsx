@@ -107,15 +107,26 @@ function School() {
               <Students students={school.students}></Students>
             </TabPanel>
             <TabPanel>
-              <Teachers teachers={school.teachers} school={school}/>
+              <Teachers teachers={school.teachers} school={school} />
             </TabPanel>
             <TabPanel>
               {school.campuses?.length > 0 ? (
-                <Campuses campuses={school.campuses}></Campuses>
+                <>
+                  <div className="w-full">
+                    <LinkButton
+                      text={"Add campus"}
+                      to={`/admin/school/add-campus/${school?.id}`}
+                    />
+                  </div>
+                  <div className="mt-5">
+                    {" "}
+                    <Campuses campuses={school.campuses}></Campuses>
+                  </div>
+                </>
               ) : (
                 <>
                   <div className="flex flex-col items-center">
-                    <div>None campus found</div>
+                    <div>No campus added</div>
                     <LinkButton
                       text={"Add campus"}
                       to={`/admin/school/add-campus/${school.id}`}

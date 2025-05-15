@@ -3,12 +3,12 @@ import Input from "../../components/Input";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import toastMessage from "../../utils/toast";
 import Button from "../../components/Button";
-import { UseUserContext } from "../../contexts/UserContext";
+import { useUserContext } from "../../contexts/UserContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { POST } from "../../utils/request";
 
 function ProfileSetNewEmail() {
-  const { user, setUser } = UseUserContext();
+  const { user, setUser } = useUserContext();
   const navigate = useNavigate();
   const { setIsLoading } = useLoadingContext();
   const { state } = useLocation();

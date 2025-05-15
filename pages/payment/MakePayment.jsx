@@ -7,7 +7,7 @@ import { useLoadingContext } from "../../contexts/LoadingContext";
 import { CircularProgress } from "@mui/material";
 import Error from "../../components/Error";
 import { usePaystackPayment } from "react-paystack";
-import { UseUserContext } from "../../contexts/UserContext";
+import { useUserContext } from "../../contexts/UserContext";
 const PAYSTACK_PUBLIC_KEY = import.meta.env.VITE_APP_PAYSTACK_PUBLIC_KEY;
 
 function MakePayment() {
@@ -15,7 +15,7 @@ function MakePayment() {
   const paymentId = params.id;
   const [payment, setPayment] = useState({});
   const { isLoading, setIsLoading } = useLoadingContext();
-  const {user} = UseUserContext()
+  const {user} = useUserContext()
   const navigate = useNavigate();
 
   useEffect(() => {

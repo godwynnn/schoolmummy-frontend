@@ -27,6 +27,7 @@ import MakeCampusAdmin from "../pages/admin/MakeCampusAdmin";
 import AssignSubject from "../pages/admin/AssignSubject";
 import UploadSchoolLogo from "../pages/admin/UploadSchoolLogo";
 import SplashScreen from "../pages/SplashScreen";
+import UploadCampusPhoto from "../pages/admin/UploadCampusPhoto";
 
 const AdminRoutes =
   <Route
@@ -38,7 +39,8 @@ const AdminRoutes =
     <Route path="schools" element={<Schools />} />
     <Route path="profile/billing" element={<Billing />} />
     <Route path="choose-plan" element={<ChoosePlan />} />
-    <Route path="upload-logo" element={<UploadSchoolLogo />} />
+    <Route path="school/upload-logo/:sid" element={<UploadSchoolLogo />} />
+    <Route path="campus/upload-photo" element={<UploadCampusPhoto />} />
     {/* <Route path="set-plan/:name" element={<School />} /> */}
     <Route path="school/:id" element={<School />} />
     <Route path="join-request/:id" element={<JoinRequest />} />

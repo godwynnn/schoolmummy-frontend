@@ -23,13 +23,13 @@ import {
   UserCircleIcon,
   UserIcon,
 } from "@heroicons/react/24/outline";
-import { UseUserContext } from "../../contexts/UserContext";
+import { useUserContext } from "../../contexts/UserContext";
 import { logout } from "../../utils/auth";
 import Ping from "../Ping";
 import MobileSideBar from "../MobileSideBar";
 
 export default function Header({ mode }) {
-  const { user, setUser } = UseUserContext();
+  const { user, setUser } = useUserContext();
 
   const destroyUserData = () => {
     logout().then((response) => {

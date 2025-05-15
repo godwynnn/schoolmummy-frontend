@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { UseUserContext } from "../../contexts/UserContext";
+import { useUserContext } from "../../contexts/UserContext";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
 import Select from "../../components/Select";
@@ -10,6 +10,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useGeolocated } from "react-geolocated";
 import { useModalContext } from "../../contexts/ModalContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useSectionsContext } from "../../contexts/admin/SectionsContext";
 
 function AddCampus() {
   const {
@@ -17,70 +18,62 @@ function AddCampus() {
     setModalStatus,
   } = useModalContext();
 
-  const { user, setUser } = UseUserContext();
+  const { user, setUser } = useUserContext();
   const { schools, setSchools } = UseSchoolsContext();
   const [school, setSchool] = useState(false);
   const params = useParams();
   const schoolId = params.id;
-  const [sections, setSections] = useState({options:[
-    {
-      value: "creche",
-      title: "Creche",
-    },
-    {
-      value: "day care",
-      title: "Day Care",
-    },
-    {
-      value: "nursery",
-      title: "Nursery",
-    },
-    {
-      value: "primary",
-      title: "Primary",
-    },
+  const { sections } = useSectionsContext();
+  const [sectionsList, setSectionsList] = useState("");
+  const [gender, setGenders] = useState({
+    options: [
+      {
+        value: "male",
+        title: "Male",
+      },
+      {
+        value: "female",
+        title: "Female",
+      },
+      {
+        value: "mixed",
+        title: "Mixed",
+      },
+    ],
+  });
 
-    {
-      value: "secondary",
-      title: "Secondary",
-    },
-  ]});
+  const [modes, setModes] = useState({
+    options: [
+      {
+        value: "day",
+        title: "Day",
+      },
+      {
+        value: "boarding",
+        title: "Boarding",
+      },
+      {
+        value: "both",
+        title: "Both",
+      },
+    ],
+  });
 
-  const [gender, setGenders] = useState({options:[
-    {
-      value: "male",
-      title: "Male",
-    },
-    {
-      value: "female",
-      title: "Female",
-    },
-    {
-      value: "mixed",
-      title: "Mixed",
-    },
-  ]});
+  useEffect(() => {
+    if (sections) {
+      let sectionsList = [];
+      sections.map((section, _) =>
+        sectionsList.push({ value: section.id, title: section.name })
+      );
+      setSectionsList(() => ({ options: sectionsList }));
+    }
+  }, [sections]);
 
-  const [modes, setModes] = useState({options:[
-    {
-      value: "day",
-      title: "Day",
-    },
-    {
-      value: "boarding",
-      title: "Boarding",
-    },
-    {
-      value: "both",
-      title: "Both",
-    },
-  ]});
   const [addCampusForm, setAddCampusForm] = useState({
     name: "",
     sections: sections,
     mode: "",
     gender: "",
-    photo: "",
     longitude: "",
     latitude: "",
     school: schoolId,
@@ -155,34 +148,30 @@ function AddCampus() {
     setIsLoading(() => true);
 
     e.preventDefault();
-    const createCampusFormData = new FormData();
-    Object.entries(addCampusForm).forEach((entry) => {
-      const [key, value] = entry;
-      createCampusFormData.append(key, value);
-    });
-    createCampusFormData.append("photo", addCampusForm.logo);
+
     POST({
       url: "/admin/campuses",
-      body: createCampusFormData,
+      body: addCampusForm,
       headersObj: {
         Accept: "application/json",
         "content-type": "multipart/form-data",
       },
-    }).then((response) => {
+    })
+      .then((response) => {
         setIsLoading(() => false);
-      if (response["status"] == "success") {
-        toastMessage("success", "Campus created successfully");
-        setSchools((current) => response.schools);
+        if (response["status"] == "success") {
+          toastMessage("success", "Campus created successfully");
+          setSchools((current) => response.schools);
 
-        navigate("/admin/schools");
-      } else if (response["status"] == "error") {
-
-        toastMessage("error", response["error"]);
-      }
-    }) .catch((error) => {
-      toastMessage('error',error)
-      setIsLoading(()=>false);
-  });
+          navigate("/admin/campus/upload-photo",{state:{school_id:schoolId, campus_id:response.campus.id}});
+        } else if (response["status"] == "error") {
+          toastMessage("error", response["error"]);
+        }
+      })
+      .catch((error) => {
+        toastMessage("error", error);
+        setIsLoading(() => false);
+      });
   };
 
   return (
@@ -198,7 +187,9 @@ function AddCampus() {
               maxWidth: "550px",
             }}
           >
-            <p className="text-center text-2xl font-semibold mt-5">Add Campus</p>
+            <p className="text-center text-2xl font-semibold mt-5">
+              Add Campus
+            </p>
 
             <div className="mt-2 rounded-5">
               <p className="mt-1 text-center">
@@ -238,7 +229,7 @@ function AddCampus() {
                       name={"sections"}
                       id={"sections"}
                       title={"Select Section"}
-                      options={sections}
+                      options={sectionsList}
                       onChange={(value) => {
                         setAddCampusForm((current) => ({
                           ...current,
@@ -281,22 +272,6 @@ function AddCampus() {
                         }));
                       }}
                     ></Select>
-                  </div>
-                  <div className="mt-4 ">
-                    <Input
-                      type="file"
-                      label={"Upload Campus Photo *"}
-                      className=""
-                      name="campus-photo"
-                      required
-                      value={addCampusForm.logo?.fileName}
-                      onChange={(file) =>
-                        setAddCampusForm((current) => ({
-                          ...current,
-                          photo: file,
-                        }))
-                      }
-                    />
                   </div>
                 </div>
 

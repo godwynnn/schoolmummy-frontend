@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { GET } from "../../utils/request";
-import { UseUserContext } from "../UserContext";
+import { useUserContext } from "../UserContext";
 
 
 
@@ -8,7 +8,7 @@ import { UseUserContext } from "../UserContext";
 const SchoolProfilesContext = createContext()
 export const UseSchoolProfilesContext = () => useContext(SchoolProfilesContext)
 export const SchoolProfilesContextProvider = ({ children }) => {
-    const { user } = UseUserContext()
+    const { user } = useUserContext()
     const [schoolProfiles, setSchoolProfiles] = useState(null)
 
     const getSchoolProfiles = async () => {

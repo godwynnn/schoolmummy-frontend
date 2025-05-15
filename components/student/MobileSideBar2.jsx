@@ -4,12 +4,12 @@ import { Menu as MenuContainer, MenuButton, MenuItem, MenuItems,} from '@headles
 import { Bars2Icon, Bars3Icon, XMarkIcon } from '@heroicons/react/20/solid';
 import { ShoppingBagIcon, UserCircleIcon } from '@heroicons/react/24/outline';
 import { HelpOutline, Login, Logout } from '@mui/icons-material';
-import { UseUserContext } from '../../contexts/UserContext';
+import { useUserContext } from '../../contexts/UserContext';
 
 export default function BasicPopover({iconColor}) {
     // const { cartNavStatus, setCartNavStatus } = UseCartNavContext()
     // const { cartProducts, setCartProducts } = UseCartContext()
-  const { user, setUser } = UseUserContext()
+  const { user, setUser } = useUserContext()
 
     return (
 

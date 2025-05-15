@@ -6,11 +6,11 @@ import toastMessage from "../../utils/toast";
 import { POST } from '../../utils/request';
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { get_authenticated_user } from "../../utils/auth";
-import { UseUserContext } from "../../contexts/UserContext";
+import { useUserContext } from "../../contexts/UserContext";
 
 function VerifyEmail() {
     const { setIsLoading } = useLoadingContext()
-    const { user, setUser } = UseUserContext();
+    const { user, setUser } = useUserContext();
 
     const navigate = useNavigate()
     const { state } = useLocation();

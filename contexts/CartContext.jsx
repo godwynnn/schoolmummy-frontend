@@ -1,11 +1,11 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { GET } from "../utils/request";
-import { UseUserContext } from "./UserContext";
+import { useUserContext } from "./UserContext";
 
 const CartContext = createContext()
 export const UseCartContext = () => useContext(CartContext)
 export const CartContextProvider = ({ children }) => {
-    const { user } = UseUserContext()
+    const { user } = useUserContext()
 
     const productsInCart = []
 

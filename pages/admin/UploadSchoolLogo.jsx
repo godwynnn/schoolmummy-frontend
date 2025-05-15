@@ -1,20 +1,20 @@
 import React, { useState } from "react";
-import { UseUserContext } from "../../contexts/UserContext";
+import { useUserContext } from "../../contexts/UserContext";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
 import { POST, PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 
 function UploadSchoolLogo() {
-  const { user, setUser } = UseUserContext();
+  const { user, setUser } = useUserContext();
   const { setSchools } = UseSchoolsContext();
   const navigate = useNavigate();
-  const {state} = useLocation()  
+  const param = useParams() 
+  const schoolId = param.sid
 
-  console.log(state)
   const [uploadSchoolLogoForm, setUploadSchoolLogoForm] = useState({
     logo: "",
   });
@@ -25,7 +25,7 @@ function UploadSchoolLogo() {
     e.preventDefault();
     const uploadSchoolLogoFormData = new FormData();
     uploadSchoolLogoFormData.append("logo", uploadSchoolLogoForm.logo);
-    uploadSchoolLogoFormData.append("id", state.school_id);
+    uploadSchoolLogoFormData.append("id", schoolId);
     PUT({
       url: "/admin/schools",
       body: uploadSchoolLogoFormData,

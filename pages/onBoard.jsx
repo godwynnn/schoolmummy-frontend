@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { UseUserContext } from "../contexts/UserContext";
+import { useUserContext } from "../contexts/UserContext";
 import { useLoadingContext } from "../contexts/LoadingContext";
 import goToDashboard from "../utils/goToDashboard";
 import { useNavigate } from "react-router-dom";
@@ -7,7 +7,7 @@ import { get_authenticated_user } from "../utils/auth";
 
 function OnBoard() {
   const navigate = useNavigate();
-  const { user, setUser } = UseUserContext();
+  const { user, setUser } = useUserContext();
   const { setIsLoading } = useLoadingContext();
 
   useEffect(() => {

@@ -1,5 +1,5 @@
 import React from "react";
-import { UseUserContext } from "../../contexts/UserContext";
+import { useUserContext } from "../../contexts/UserContext";
 import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import Link from "../../components/LinkButton";
 import { MapPinIcon } from "@heroicons/react/24/outline";
@@ -8,7 +8,7 @@ import SchoolCard from "../../components/admin/SchoolCard";
 
 
 function Schools() {
-  const { user } = UseUserContext();
+  const { user } = useUserContext();
   const { schools } = UseSchoolsContext();
   return (
     <div className="flex flex-col items-center">
@@ -19,7 +19,7 @@ function Schools() {
         <Link to={'/admin/add-school'} text={'Add School'} icon={<PlusCircleIcon width={22} />} />
         </div>
       </div>
-      <div className="mt-10">
+      <div className="mt-10 w-full">
 
       {schools?.length > 0 ? (
         <div className="w-full flex flex-wrap gap-5 justify-center">
@@ -35,12 +35,8 @@ function Schools() {
           </p>
 
           <p className="mt-10">
-            <Link
-              to="/admin/add-school"
-              className="bg-blue-500 rounded-3xl hover:bg-blue-600 text-white p-3 px-10 shadow-lg"
-            >
-              Add School
-            </Link>
+          <Link to={'/admin/add-school'} text={'Add School'} icon={<PlusCircleIcon width={22} />} />
+
           </p>
         </div>
       )}

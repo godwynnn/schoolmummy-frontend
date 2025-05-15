@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { UseUserContext } from "../../contexts/UserContext";
+import { useUserContext } from "../../contexts/UserContext";
 import Link from "../../components/LinkButton";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
@@ -12,7 +12,7 @@ import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSectionsContext } from "../../contexts/admin/SectionsContext";
 
 function AddSchool() {
-  const { user, setUser } = UseUserContext();
+  const { user, setUser } = useUserContext();
   const { setSchools } = UseSchoolsContext();
   const navigate = useNavigate();
   const { sections } = useSectionsContext();
@@ -106,9 +106,9 @@ function AddSchool() {
 
         if (response["status"] == "success") {
           toastMessage("success", "School created successfully");
-          setSchools((current) => response.schools);
+          setSchools((_) => response.schools);
           console.log(response.school)
-          navigate("/admin/upload-logo",{state:{school_id:response.school.id}});
+          navigate(`/admin/school/upload-logo/${response.school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

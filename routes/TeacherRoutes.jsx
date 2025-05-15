@@ -20,6 +20,8 @@ import AssignClass from "../pages/admin/AssignClass";
 import Class from "../pages/teacher/Class";
 import SplashScreen from "../pages/SplashScreen";
 import PageNotFound from "../pages/PageNotFound";
+import Teacher from "../pages/teacher/Teacher";
+import JoinRequest from "../pages/teacher/JoinRequest";
 
 const TeacherRoutes =
   <Route
@@ -31,12 +33,14 @@ const TeacherRoutes =
     <Route path="schools" element={<Schools />} />
     <Route path="profile/billing" element={<Billing />} />
     <Route path="choose-plan" element={<ChoosePlan />} />
+    <Route path="join-request/:id" element={<JoinRequest />} />
+
     {/* <Route path="set-plan/:name" element={<School />} /> */}
     <Route path="school/:id" element={<School />} />
     <Route path="class/:spid/:cpid/:cid" element={<Class />} />
     <Route path="join-school/" element={<JoinSchool />} />
     <Route path="student/profile/:id" element={<Student />} />
-    {/* <Route path="teacher/profile/:id" element={<Teacher />} /> */}
+    <Route path="teacher/profile/:id" element={<Teacher />} />
     {/* <Route path="teacher/profile/:sid/:id" element={<Teacher />} /> */}
     <Route path="campus/:sid/:cid" element={<Campus />} />
     <Route path="campus/edit/:sid/:cid" element={<EditCampus />} />

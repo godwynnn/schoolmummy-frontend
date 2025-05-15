@@ -9,32 +9,84 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useGeolocated } from "react-geolocated";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { CircularProgress } from "@mui/material";
+import { useSectionsContext } from "../../contexts/admin/SectionsContext";
 
 function EditSchool() {
   const { schools, setSchools } = UseSchoolsContext();
   const [school, setSchool] = useState(false);
   const params = useParams();
   const schoolId = params.id;
+  const { sections } = useSectionsContext();
+  const [sectionsList, setSectionsList] = useState([
+    {
+      value: "creche",
+      title: "Creche",
+    },
+    {
+      value: "day care",
+      title: "Day Care",
+    },
+    {
+      value: "nursery",
+      title: "Nursery",
+    },
 
-  const [sections, setSections] = useState([
-    "creche",
-    "day care",
-    "nursery",
-    "primary",
-    "secondary",
+    {
+      value: "primary",
+      title: "Primary",
+    },
+
+    {
+      value: "secondary",
+      title: "Secondary",
+    },
   ]);
 
-  const [gender, setGenders] = useState(["male", "female", "mixed"]);
+  useEffect(() => {
+    if (sections) {
+      let sectionsList = [];
+      sections.map((section, _) =>
+        sectionsList.push({ value: section.id, title: section.name })
+      );
+      setSectionsList(() => ({ options: sectionsList }));
+    }
+  }, [sections]);
 
-  const [modes, setModes] = useState(["day", "boarding", , "both"]);
-  const [EditSchoolForm, setEditSchoolForm] = useState({
+
+  const [gender, setGenders] = useState({options:[
+    {
+      value: "male",
+      title: "Male",
+    },
+    {
+      value: "female",
+      title: "Female",
+    },
+    {
+      value: "mixed",
+      title: "Mixed",
+    },
+  ]});
+
+  const [modes, setModes] = useState({options:[
+    {
+      value: "day",
+      title: "Day",
+    },
+    {
+      value: "boarding",
+      title: "Boarding",
+    },
+    {
+      value: "both",
+      title: "Both",
+    },
+  ]});
+  const [editSchoolForm, setEditSchoolForm] = useState({
     name: "",
-    sections: sections,
+    sections: '',
     mode: "",
     gender: "",
-    logo: "",
-    // longitude: "",
-    // latitude: "",
     id: "",
   });
 
@@ -50,7 +102,6 @@ function EditSchool() {
         ...current,
         name: school?.name,
         mode: school?.mode,
-        sections: school?.sections,
         gender: school?.gender,
         id: school?.id,
       }));
@@ -59,16 +110,12 @@ function EditSchool() {
 
   const navigate = useNavigate();
 
-  useEffect(() => {
-    setEditSchoolForm((current) => ({ ...current, sections: sections }));
-  }, [sections]);
-
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
   const { isLoading, setIsLoading } = useLoadingContext();
 
   useEffect(() => {
     let emptyFields = 0;
-    Object.entries(EditSchoolForm).forEach((entry) => {
+    Object.entries(editSchoolForm).forEach((entry) => {
       const [key, value] = entry;
       if (!value) {
         emptyFields++;
@@ -77,32 +124,23 @@ function EditSchool() {
 
     if (emptyFields) setSubmitBtnStatus(() => true);
     else setSubmitBtnStatus(() => false);
-  }, [EditSchoolForm]);
+  }, [editSchoolForm]);
 
   const submitEditSchoolForm = async (e) => {
     setIsLoading(() => true);
 
     e.preventDefault();
-    const editSchoolFormData = new FormData();
-    Object.entries(EditSchoolForm).forEach((entry) => {
-      const [key, value] = entry;
-      editSchoolFormData.append(key, value);
-    });
-    editSchoolFormData.append("logo", EditSchoolForm.logo);
+
     PUT({
       url: "/admin/schools",
-      body: editSchoolFormData,
-      headersObj: {
-        Accept: "application/json",
-        "content-type": "multipart/form-data",
-      },
+      body: editSchoolForm,
     })
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "School edited successfully");
           setSchools((current) => response.schools);
-          navigate("/admin/schools");
+          navigate(`/admin/school/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -114,7 +152,7 @@ function EditSchool() {
   };
   return (
     <section className="">
-      <div className="container border-b border-b-gray-200 pb-3 mb-10 w-full">
+      <div className="border-b border-b-gray-200 pb-3 mb-10 w-full">
         <p className="text-lg">Edit School</p>
       </div>
       <div className="mt-5">
@@ -143,7 +181,7 @@ function EditSchool() {
                       <Input
                         type="text"
                         label={"School Name *"}
-                        value={EditSchoolForm.name}
+                        value={editSchoolForm.name}
                         className=""
                         name="school-name"
                         required
@@ -157,28 +195,19 @@ function EditSchool() {
                     </div>
 
                     <div className="col-xl-12 mt-4 ">
-                      {school.sections.split("|").length > 0 ? (
-                        <Select
-                          multiple={1}
-                          label={"Sections (Select all that applies) *"}
-                          name={"sections"}
-                          selected={school.sections.split("|")}
-                          id={"sections"}
-                          title={"Select Section"}
-                          options={sections}
-                          setOptions={setSections}
-                        ></Select>
-                      ) : (
-                        <Select
-                          multiple={1}
-                          label={"Sections (Select all that applies) *"}
-                          name={"sections"}
-                          id={"sections"}
-                          title={"Select Section"}
-                          options={sections}
-                          setOptions={setSections}
-                        ></Select>
-                      )}
+                    <Select
+                        multiple={1}
+                        label={"Sections (Select all that applies) *"}
+                        name={"sections"}
+                        id={"sections"}
+                        title={"Select Section"}
+                        options={sectionsList}
+                        onChange={(value)=>{
+                          setEditSchoolForm((current)=>(
+                            {...current,sections:value}
+                          ))
+                        }}
+                      />
                     </div>
                     <div className="mt-4 ">
                       <Select
@@ -190,7 +219,7 @@ function EditSchool() {
                         options={modes}
                         setOptions={setModes}
                         selected={school.mode}
-                        value={EditSchoolForm.mode}
+                        value={editSchoolForm.mode}
                         onChange={(value) => {
                           setEditSchoolForm((current) => ({
                             ...current,
@@ -208,7 +237,7 @@ function EditSchool() {
                         options={gender}
                         setOptions={setGenders}
                         selected={school.gender}
-                        value={EditSchoolForm.gender}
+                        value={editSchoolForm.gender}
                         onChange={(value) => {
                           setEditSchoolForm((current) => ({
                             ...current,
@@ -216,22 +245,6 @@ function EditSchool() {
                           }));
                         }}
                       ></Select>
-                    </div>
-                    <div className="mt-4 ">
-                      <Input
-                        type="file"
-                        label={"Upload School Logo *"}
-                        className=""
-                        name="school-logo"
-                        required
-                        value={EditSchoolForm.logo?.fileName}
-                        onChange={(file) =>
-                          setEditSchoolForm((current) => ({
-                            ...current,
-                            logo: file,
-                          }))
-                        }
-                      />
                     </div>
                   </div>
 

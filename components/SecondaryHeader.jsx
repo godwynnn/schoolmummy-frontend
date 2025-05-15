@@ -14,12 +14,12 @@ import { UseCartNavContext } from '../contexts/CartNavContext';
 import { useLoadingContext } from "../contexts/LoadingContext";
 import toastMessage from "../utils/toast";
 import { POST } from "../utils/request";
-import { UseUserContext } from '../contexts/UserContext';
+import { useUserContext } from '../contexts/UserContext';
 import { logout } from '../utils/auth';
 
 
 export default function SecondaryHeader() {
-  const { user, setUser } = UseUserContext()
+  const { user, setUser } = useUserContext()
   // alert(user)
   const { cartProducts, setCartProducts } = UseCartContext()
   const { cartNavStatus, setCartNavStatus } = UseCartNavContext()

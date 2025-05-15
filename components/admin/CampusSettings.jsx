@@ -26,7 +26,7 @@ function CampusSettings({ campus, school }) {
         </div>
         <div className="flex flex-wrap gap-5">
           <p className="font-semibold">Sections:</p>{" "}
-          <p>{campus?.sections.split("|").join(", ")}</p>
+          <p>{campus?.sections?.map((section)=>section.name).join(", ")}</p>
         </div>
       </div>
     </section>

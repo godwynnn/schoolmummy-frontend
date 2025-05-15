@@ -2,11 +2,11 @@ import React, { useEffect, useRef, useState } from "react";
 import useResizeObserver from "use-resize-observer";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import PersonalDetails from "../../components/admin/PersonalDetails";
-import { UseUserContext } from "../../contexts/UserContext";
+import { useUserContext } from "../../contexts/UserContext";
 import Invoices from "../../components/Invoices";
 
 function AdminProfile() {
-  const { user } = UseUserContext();
+  const { user } = useUserContext();
   const { ref, width, height } = useResizeObserver();
 
   const [activeTab, setActiveTab] = useState(0);

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { UseUserContext } from "../../contexts/UserContext";
+import { useUserContext } from "../../contexts/UserContext";
 import Link from "../../components/LinkButton";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
@@ -14,7 +14,7 @@ import filterData from "../../utils/filterList";
 import SearchInput from "../../components/SearchInput";
 
 function JoinSchool() {
-  const { user, setUser } = UseUserContext();
+  const { user, setUser } = useUserContext();
   const { isLoading, setIsLoading } = useLoadingContext();
   const [school, setSchool] = useState({});
   const [schools, setSchools] = useState("");

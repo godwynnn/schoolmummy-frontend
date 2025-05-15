@@ -4,7 +4,7 @@ import Button from './Button'
 import { UseCartContext } from '../contexts/CartContext'
 import addToCart from '../utils/CartUtilities'
 import { useLoadingContext } from '../contexts/LoadingContext'
-import { UseUserContext } from '../contexts/UserContext'
+import { useUserContext } from '../contexts/UserContext'
 
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT
@@ -13,7 +13,7 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT
 function Product({ product }) {
         const {cartProducts, setCartProducts} = UseCartContext()
     const { isLoading, setIsLoading } = useLoadingContext()
-  const { user, setUser } = UseUserContext()
+  const { user, setUser } = useUserContext()
 
     return (
         <div key={product.id} className="group relative">

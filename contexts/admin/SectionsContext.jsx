@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { GET } from "../../utils/request";
-import { UseUserContext } from "../UserContext";
+import { useUserContext } from "../UserContext";
 
 
 
@@ -8,7 +8,7 @@ import { UseUserContext } from "../UserContext";
 const sectionsContext = createContext()
 export const useSectionsContext = () => useContext(sectionsContext)
 export const SectionsContextProvider = ({ children }) => {
-    const { user } = UseUserContext()
+    const { user } = useUserContext()
     const [sections, setSections] = useState('')
 
     const getSections = async () => {

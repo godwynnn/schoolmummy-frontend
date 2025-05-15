@@ -1,10 +1,10 @@
 import React from 'react'
-import { UseUserContext } from '../../contexts/UserContext'
+import { useUserContext } from '../../contexts/UserContext'
 import ResultScore from './ResultScore'
 import ResultAttendance from './ResultAttendance'
 
 function Result({scores}) {
-        const { user, setUser } = UseUserContext()
+        const { user, setUser } = useUserContext()
     return (
 
         <div className='p-10 relative overflow-hidden' >

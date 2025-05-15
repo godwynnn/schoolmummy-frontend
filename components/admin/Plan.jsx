@@ -7,14 +7,14 @@ import { useNavigate } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { UseUserContext } from "../../contexts/UserContext";
+import { useUserContext } from "../../contexts/UserContext";
 import { UseAdminPlanContext } from "../../contexts/admin/AdminPlanContext";
 
 function Plan({ name, price, features }) {
   const navigate = useNavigate();
   const { setIsLoading } = useLoadingContext();
   const { setPlan } = UseAdminPlanContext();
-  const { user } = UseUserContext();
+  const { user } = useUserContext();
   const paymentData = {
     amount: 5000,
     purpose: "Premium Subscription",

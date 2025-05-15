@@ -2,11 +2,11 @@ import { BriefcaseIcon, UsersIcon } from "@heroicons/react/24/outline";
 import React from "react";
 import { Link } from "react-router-dom";
 import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
-import { UseUserContext } from "../../contexts/UserContext";
+import { useUserContext } from "../../contexts/UserContext";
 
 function Dashboard() {
   const { schools } = UseSchoolsContext();
-  const { user } = UseUserContext();
+  const { user } = useUserContext();
   // const schools = '';
   return (
     <div className="p-5 flex flex-col items-center">

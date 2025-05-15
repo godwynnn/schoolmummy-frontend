@@ -3,7 +3,7 @@ import { Outlet } from "react-router-dom";
 import SideNav from "./Sidenav";
 import useResizeObserver from "use-resize-observer";
 
-function LayoutContainer({ menuItems, Header }) {
+function LayoutContainer({ menuItems, userAccountMenuItems, Header }) {
   const { ref, width, height } = useResizeObserver();
   const {
     ref: headerWidthRef,
@@ -26,7 +26,7 @@ function LayoutContainer({ menuItems, Header }) {
             width: headerWidth,
           }}
         >
-          <Header></Header>
+          <Header menuItems={menuItems} userAccountMenuItems={userAccountMenuItems} />
         </div>
         <div className="mt-16 md:p-5 overflow-hidden" ref={ref}>
           <div

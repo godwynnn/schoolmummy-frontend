@@ -6,12 +6,12 @@ import { ShoppingBagIcon, UserCircleIcon } from '@heroicons/react/24/outline';
 import { UseCartContext } from '../contexts/CartContext';
 import { UseCartNavContext } from '../contexts/CartNavContext';
 import { HelpOutline, Login, Logout } from '@mui/icons-material';
-import { UseUserContext } from '../contexts/UserContext';
+import { useUserContext } from '../contexts/UserContext';
 
 export default function BasicPopover({iconColor}) {
     // const { cartNavStatus, setCartNavStatus } = UseCartNavContext()
     // const { cartProducts, setCartProducts } = UseCartContext()
-  const { user, setUser } = UseUserContext()
+  const { user, setUser } = useUserContext()
 
     return (
 

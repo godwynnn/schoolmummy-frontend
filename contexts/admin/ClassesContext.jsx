@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { GET } from "../../utils/request";
-import { UseUserContext } from "../UserContext";
+import { useUserContext } from "../UserContext";
 
 
 
@@ -8,7 +8,7 @@ import { UseUserContext } from "../UserContext";
 const ClassesContext = createContext()
 export const UseClassesContext = () => useContext(ClassesContext)
 export const ClassesContextProvider = ({ children }) => {
-    const { user } = UseUserContext()
+    const { user } = useUserContext()
     const [classes, setClasses] = useState('')
 
     const getClasses = async () => {

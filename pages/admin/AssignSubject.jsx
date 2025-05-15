@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { UseUserContext } from "../../contexts/UserContext";
+import { useUserContext } from "../../contexts/UserContext";
 import Button from "../../components/Button";
 import Select from "../../components/Select";
 import { POST } from "../../utils/request";
@@ -15,7 +15,7 @@ import { UseCampusesContext } from "../../contexts/admin/CampusesContext";
 import { useSubjectsContext } from "../../contexts/admin/SubjectsContext";
 
 function AssignSubject() {
-  const { user, setUser } = UseUserContext();
+  const { user, setUser } = useUserContext();
   const { campuses } = UseCampusesContext();
   const { schools, setSchools } = UseSchoolsContext();
   const { subjects, setSubjects } = useSubjectsContext();

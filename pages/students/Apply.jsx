@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { UseUserContext } from "../../contexts/UserContext";
+import { useUserContext } from "../../contexts/UserContext";
 import Link from "../../components/LinkButton";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
@@ -8,7 +8,7 @@ import { UseSchoolsContext } from "../../contexts/student/SchoolsContext";
 import { useParams } from "react-router-dom";
 
 function Apply() {
-  const { user, setUser } = UseUserContext();
+  const { user, setUser } = useUserContext();
   const { schools } = UseSchoolsContext();
   const [school, setSchool] = useState(false);
   const params = useParams();

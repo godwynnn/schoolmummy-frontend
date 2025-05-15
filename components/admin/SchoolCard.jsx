@@ -13,11 +13,16 @@ function SchoolCard({ school }) {
       <Link className="p-5 block" to={`/admin/school/${school.id}`}>
         <p className="font-display mb-2 text-xl text-gray-700">{school.name}</p>{" "}
         <div className="flex flex-row justify-items-center items-center gap-3">
-          <div className="flex justify-center sm:justify-start sm:w-auto w-20 h-20 ">
-            <img
-              className="w-20 h-20 rounded-full border border-gray-200"
-              src={ENDPOINT + school.logo}
-            />
+          <div className="flex rounded-full items-center justify-center w-16 h-16 border-gray-200 border">
+            {
+              school.logo ?
+              <img
+                className="w-16 h-16 rounded-full "
+                src={ENDPOINT + school.logo}
+              />
+              :
+              <span className="text-3xl">{school.name[0]}</span>
+            }
           </div>
 
           <div className="sm:w-auto flex flex-col">

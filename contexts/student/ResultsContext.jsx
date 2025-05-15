@@ -1,11 +1,11 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { GET } from "../../utils/request";
-import { UseUserContext } from "../UserContext";
+import { useUserContext } from "../UserContext";
 
 const resultsContext = createContext();
 export const useResultsContext = () => useContext(resultsContext);
 export const ResultsContextProvider = ({ children }) => {
-  const { user } = UseUserContext();
+  const { user } = useUserContext();
   const [results, setResults] = useState(null);
 
   const getResults = async () => {
