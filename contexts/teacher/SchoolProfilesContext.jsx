@@ -6,7 +6,7 @@ import { useUserContext } from "../UserContext";
 
 
 const SchoolProfilesContext = createContext()
-export const UseSchoolProfilesContext = () => useContext(SchoolProfilesContext)
+export const useSchoolProfilesContext = () => useContext(SchoolProfilesContext)
 export const SchoolProfilesContextProvider = ({ children }) => {
     const { user } = useUserContext()
     const [schoolProfiles, setSchoolProfiles] = useState(null)

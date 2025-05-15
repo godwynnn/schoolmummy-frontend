@@ -4,11 +4,11 @@ import Link from "../../components/LinkButton";
 import { MapPinIcon } from "@heroicons/react/24/outline";
 import { PlusCircleIcon } from "@heroicons/react/20/solid";
 import SchoolCard from "../../components/teacher/SchoolCard";
-import { UseSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesContext";
+import { useSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesContext";
 
 function Schools() {
   const { user } = useUserContext();
-  const { schoolProfiles } = UseSchoolProfilesContext();
+  const { schoolProfiles } = useSchoolProfilesContext();
   return (
     <div className="flex flex-col items-center">
       <div className="container border-b border-b-gray-200 pb-3 flex flex-wrap items-center justify-between">
@@ -22,9 +22,9 @@ function Schools() {
         </div>
       </div>
       <div className="mt-10 w-full">
-        {schoolProfiles?.length > 0 ? (
+        {schoolProfiles?.school_profiles.length > 0 ? (
           <div className="w-full flex flex-row flex-1 flex-wrap gap-2 justify-between">
-            {schoolProfiles.map((profile, index) => (
+            {schoolProfiles.school_profiles.map((profile, index) => (
               <SchoolCard school={profile.school} />
             ))}
           </div>

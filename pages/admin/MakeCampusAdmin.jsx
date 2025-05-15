@@ -24,7 +24,7 @@ function MakeCampusAdmin() {
   const teacherId = params.tid;
   const schoolId = params.sid;
   const [campusesList, setCampusesList] = useState("");
-  const [teacherAdminCampuses, setTeacherAdminCampuses] = useState('');
+  const [teacherAdminCampuses, setTeacherAdminCampuses] = useState("");
   const [makeCampusAdminForm, setMakeCampusAdminForm] = useState({
     campus_ids: "",
     teacher_id: "",
@@ -32,15 +32,16 @@ function MakeCampusAdmin() {
   });
 
   useEffect(() => {
-    if (campuses && teacher) {
+    if (teacher) {
       setTeacherAdminCampuses((_) => ({
-        options: campuses
-          .filter((campus) => teacher.admin_campuses.includes(campus.id))
+        options: teacher.campuses?.filter((campus) => teacher.admin_campuses.includes(campus.id))
           .map((campus) => ({ value: campus.id, title: campus.name })),
       }));
     }
   }, [teacher]);
+  
 
+  console.log(teacher);
   useEffect(() => {
     if (schools) {
       setSchool(() => schools.filter((school, _) => school.id == schoolId)[0]);
@@ -67,14 +68,11 @@ function MakeCampusAdmin() {
   }, [teacher]);
 
   useEffect(() => {
-    if (campuses) {
-      let campusesList = [];
-      campuses
-        .filter((campus, _) => campus.school == schoolId)
-        .map((campus, _) =>
-          campusesList.push({ value: campus.id, title: campus.name })
-        );
-      setCampusesList(() => ({ options: campusesList }));
+    if (teacher) {
+      setCampusesList(() => ({
+        options: teacher?.campuses?.filter((campus, _) => campus.school == schoolId)
+          .map((campus, _) => ({ value: campus.campus.id, title: campus.campus.name })),
+      }));
     }
   }, [teacher]);
 
@@ -130,7 +128,7 @@ function MakeCampusAdmin() {
   };
   return (
     <section className="">
-      <div className="container border-b border-b-gray-200 pb-3 mb-10 w-full">
+      <div className="border-b border-b-gray-200 pb-3 mb-10 w-full">
         <p className="text-lg">Assign Campus</p>
       </div>
       <div className="mt-5">

@@ -10,8 +10,8 @@ function Dashboard() {
   // const schools = '';
   return (
     <div className="p-5 flex flex-col items-center">
-      <div className="container border-b border-b-gray-200 pb-3 mb-10">
-        <p className="text-lg">Dashboard</p>
+          <div className="container pb-3 ">
+        <span className="text-lg rounded-full p-1 text-xs bg-gray-200 px-3 font-semibold">/Dashboard</span>
       </div>
       {schools?.length > 0 ? (
         <div className="flex flex-wrap justify-center gap-10">

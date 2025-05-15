@@ -22,6 +22,7 @@ import SplashScreen from "../pages/SplashScreen";
 import PageNotFound from "../pages/PageNotFound";
 import Teacher from "../pages/teacher/Teacher";
 import JoinRequest from "../pages/teacher/JoinRequest";
+import Attendance from "../pages/teacher/Attendance";
 
 const TeacherRoutes =
   <Route
@@ -33,6 +34,7 @@ const TeacherRoutes =
     <Route path="schools" element={<Schools />} />
     <Route path="profile/billing" element={<Billing />} />
     <Route path="choose-plan" element={<ChoosePlan />} />
+    <Route path="attendance" element={<Attendance />} />
     <Route path="join-request/:id" element={<JoinRequest />} />
 
     {/* <Route path="set-plan/:name" element={<School />} /> */}

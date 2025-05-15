@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-// import { UseSchoolProfilesContext } from "./SchoolProfilesContext";
+// import { useSchoolProfilesContext } from "./SchoolProfilesContext";
 
 const StudentsContext = createContext();
 export const UseStudentsContext = () => useContext(StudentsContext);

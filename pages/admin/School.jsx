@@ -25,31 +25,34 @@ function School() {
 
   return (
     <div className="relative container" ref={ref}>
+      <div className="container pb-3 ">
+        <span className="text-lg rounded-full p-1 text-xs bg-gray-200 px-3 font-semibold">/School</span>
+      </div>
+      <div className="container pb-3 ">
+        <p className="text-lg">{school.name}</p>
+      </div>
       <Tabs
         onSelect={(index) => setActiveTab(() => index)}
         className={`flex flex-col relative`}
-        style={{
-          width: width,
-        }}
+        // style={{
+        //   width: width,
+        // }}
       >
         <div
-          className={`flex flex-col justify-center p-5 fixed rounded-t-4xl z-10 bg-white border-b border-b-gray-200`}
-          style={{
-            width: width,
-          }}
+          className={`flex flex-col justify-center rounded-t-4xl z-10 bg-white border-b-gray-200`}
+          // style={{
+          //   width: width,
+          // }}
         >
-          <div className="container pb-3 ">
-            <p className="text-lg">{school.name}</p>
-          </div>
           <TabList
-            className={`flex flex-wrap justify-center gap-3 w-full bg-white`}
+            className={`flex flex-wrap gap-3 w-full bg-white`}
           >
             <Tab>
               <button
                 type="button"
                 className={`${
                   activeTab == 0 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Overview
               </button>
@@ -59,7 +62,7 @@ function School() {
                 type="button"
                 className={`${
                   activeTab == 1 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Students
               </button>
@@ -70,7 +73,7 @@ function School() {
                 type="button"
                 className={`${
                   activeTab == 2 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Teachers
               </button>
@@ -81,7 +84,7 @@ function School() {
                 type="button"
                 className={`${
                   activeTab == 3 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Campuses
               </button>
@@ -91,7 +94,7 @@ function School() {
                 type="button"
                 className={`${
                   activeTab == 4 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Settings
               </button>
@@ -99,7 +102,7 @@ function School() {
           </TabList>
         </div>
         {school && (
-          <div className="p-10 mt-36 md:mt-32 lg:mt-28">
+          <div className="pt-10">
             <TabPanel>
               <AdminOverview />
             </TabPanel>

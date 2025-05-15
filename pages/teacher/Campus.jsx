@@ -5,14 +5,14 @@ import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import Students from "../../components/admin/Students";
 import AdminOverview from "../../components/admin/AdminOverview";
 import CampusSettings from "../../components/admin/CampusSettings";
-import { UseSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesContext";
+import { useSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesContext";
 import ClassCard from "../../components/teacher/ClassCard";
 import CircularLoading from "../../components/CircularLoading";
 import Teachers from "../../components/teacher/Teachers";
 
 function Campus() {
   const { ref, width, height } = useResizeObserver();
-  const { schoolProfiles } = UseSchoolProfilesContext();
+  const { schoolProfiles } = useSchoolProfilesContext();
   const [schoolProfile, setSchoolProfile] = useState(false);
   const [campusProfile, setCampusProfile] = useState(false);
   const params = useParams();
@@ -23,7 +23,7 @@ function Campus() {
     if (schoolProfiles) {
       setSchoolProfile(
         (_) =>
-          schoolProfiles.filter(
+          schoolProfiles.school_profiles.filter(
             (schoolProfile) => schoolProfile.school.id == schoolId
           )[0]
       );

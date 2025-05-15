@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import SideMenu from "./SideMenu";
 
 function SideNav({ menuItems }) {
@@ -9,9 +10,9 @@ function SideNav({ menuItems }) {
           className="h-screen md:w-40 md:border-r bg-white md:border-r-neutral-200  justify-items-center flex flex-col"
         >
           <div className="text-center mt-3 p-2 px-5">
-            <a className="text-center flex justify-items-center items-center flex-col">
+            <Link to={menuItems.filter((item,_)=>item.title == 'Dashboard')[0].to || '/'} className="text-center flex justify-items-center items-center flex-col">
               <img src="/images/logo-full-h.png" className="" alt="" />
-            </a>
+            </Link>
           </div>
 
           <div className="mt-5 flex flex-col items-center">

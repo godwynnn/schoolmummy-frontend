@@ -1,9 +1,9 @@
 import { CircularProgress } from '@mui/material'
 import React from 'react'
 
-function CircularLoading() {
+function CircularLoading({className}) {
   return (
-    <div className='flex justify-center'>
+    <div className={`flex justify-center ${className}`}>
 
       <CircularProgress />
     </div>

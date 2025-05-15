@@ -6,17 +6,18 @@ import { Link, useNavigate } from "react-router-dom";
 import { UserCircleIcon } from "@heroicons/react/24/outline";
 import { logout } from "../utils/auth";
 import { useUserContext } from "../contexts/UserContext";
+import toastMessage from "../utils/toast";
 
 function UserAccountMenu({ menuItems }) {
   const { user, setUser } = useUserContext();
   const navigate = useNavigate();
-  const logOutUser = async (user, setUser) => {
+  const logOutUser = async () => {
     logout()
       .then((response) => {
         if (response) {
           setUser(() => false);
-          localStorage.clear();
           navigate("/auth/login", { replace: true });
+          localStorage.clear();
         }
       })
       .catch((error) => {

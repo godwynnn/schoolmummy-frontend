@@ -7,16 +7,17 @@ import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useNavigate, useParams } from "react-router-dom";
-import { useGeolocated } from "react-geolocated";
 import { useModalContext } from "../../contexts/ModalContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSectionsContext } from "../../contexts/admin/SectionsContext";
+import { UseConfirmContext } from "../../contexts/ConfirmDialogContext";
 
 function AddCampus() {
   const {
     ModalStatus: { isOpen, onClose, content, title },
     setModalStatus,
   } = useModalContext();
+  const { setConfirmStatus } = UseConfirmContext();
 
   const { user, setUser } = useUserContext();
   const { schools, setSchools } = UseSchoolsContext();
@@ -74,54 +75,13 @@ function AddCampus() {
     sections: sections,
     mode: "",
     gender: "",
-    longitude: "",
-    latitude: "",
     school: schoolId,
   });
-
-  const { coords, isGeolocationAvailable, isGeolocationEnabled } =
-    useGeolocated({
-      positionOptions: {
-        enableHighAccuracy: true,
-      },
-      userDecisionTimeout: 5000,
-    });
-
   useEffect(() => {
     if (schools) {
       setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);
     }
   }, [schools]);
-
-  useEffect(() => {
-    setModalStatus((current) => ({
-      ...current,
-      isOpen: true,
-      title: "Location Permision Needed",
-      content: (
-        <>
-          <div>
-            <p>
-              We need your Permision to access to your location. This is
-              required to continue with this action.
-            </p>
-          </div>
-        </>
-      ),
-    }));
-  }, []);
-
-  useEffect(() => {
-    // alert(coords.longitude);
-    if (coords?.longitude && coords?.latitude) {
-      setAddCampusForm((current) => ({
-        ...current,
-        longitude: coords?.longitude,
-        latitude: coords?.latitude,
-      }));
-    }
-  }, [coords]);
-
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -163,7 +123,9 @@ function AddCampus() {
           toastMessage("success", "Campus created successfully");
           setSchools((current) => response.schools);
 
-          navigate("/admin/campus/upload-photo",{state:{school_id:schoolId, campus_id:response.campus.id}});
+          navigate("/admin/campus/upload-photo", {
+            state: { school_id: schoolId, campus_id: response.campus.id },
+          });
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

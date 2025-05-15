@@ -4,8 +4,8 @@ import Invoices from "../components/Invoices";
 function Billing() {
   return (
     <section className="">
-      <div className="container border-b border-b-gray-200 pb-3 mb-10 w-full">
-        <p className="text-lg">Billing</p>
+           <div className="container pb-3 ">
+        <span className="text-lg rounded-full p-1 text-xs bg-gray-200 px-3 font-semibold">/Billing</span>
       </div>
       <Invoices></Invoices>
     </section>

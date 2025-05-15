@@ -4,13 +4,13 @@ import useResizeObserver from "use-resize-observer";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import Students from "../../components/teacher/Students";
 import CampusSettings from "../../components/teacher/CampusSettings";
-import { UseSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesContext";
+import { useSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesContext";
 import CircularLoading from "../../components/CircularLoading";
 import Report from "../../components/teacher/Reports";
 
 function Class() {
   const { ref, width, height } = useResizeObserver();
-  const { schoolProfiles } = UseSchoolProfilesContext();
+  const { schoolProfiles } = useSchoolProfilesContext();
   const [schoolProfile, setSchoolProfile] = useState(false);
   const [campusProfile, setCampusProfile] = useState(false);
   const [campusClass, setCampusClass] = useState(false);
@@ -24,7 +24,7 @@ function Class() {
     if (schoolProfiles) {
       setSchoolProfile(
         (_) =>
-          schoolProfiles.filter(
+          schoolProfiles.school_profiles.filter(
             (schoolProfile) => schoolProfile.id == schoolProfileId
           )[0]
       );

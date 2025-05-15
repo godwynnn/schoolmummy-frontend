@@ -19,6 +19,7 @@ function TeacherProfile({ teacher, teacherCampuses, school }) {
   const [teacherAdminCampuses, setTeacherAdminCampuses] = useState([]);
   const { confirmStatus, setConfirmStatus } = UseConfirmContext();
   const navigate = useNavigate();
+
   useEffect(() => {
     if (teacher) {
       if (teacher.classes.length > 0) {
@@ -210,9 +211,14 @@ function TeacherProfile({ teacher, teacherCampuses, school }) {
               <span className="font-semibold"> Administrator</span>
             </div>
             {teacherAdminCampuses.length > 0 ? (
+              <>
               <p>
                 This Teacher is an Administrator for the following campus(es)
               </p>
+             
+
+              <p>{teacherAdminCampuses.map((campus,_)=>campus.campus.name).join(', ')}</p>
+              </>
             ) : (
               <p>This Teacher does not have any Administrator privilege</p>
             )}
