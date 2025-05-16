@@ -1,4 +1,10 @@
-import { CompareArrows } from "@mui/icons-material";
+import {
+  ArrowLeft,
+  Check,
+  CompareArrows,
+  SubdirectoryArrowLeft,
+  SubdirectoryArrowRight,
+} from "@mui/icons-material";
 import React, { useEffect, useState } from "react";
 import { useGeolocated } from "react-geolocated";
 import { UseConfirmContext } from "../../contexts/ConfirmDialogContext";
@@ -7,6 +13,10 @@ import { useSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesC
 import { getDistance, getPreciseDistance } from "geolib";
 import CircularLoading from "../../components/CircularLoading";
 import toastMessage from "../../utils/toast";
+import { GET, POST } from "../../utils/request";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import AttendanceItem from "../../components/AttendanceItem";
+import { CheckIcon } from "@heroicons/react/24/outline";
 
 function Attendance() {
   const { setConfirmStatus } = UseConfirmContext();
@@ -18,11 +28,15 @@ function Attendance() {
 
   const { schoolProfiles } = useSchoolProfilesContext();
   const [campuses, setCampuses] = useState("");
-  const [isLoading, setLoading] = useState(false);
-  const [askPermission, setAskPermission] = useState(false);
+  //   const [isLoading, setLoading] = useState(false);
+  const [btnDisabled, setBtnDisabled] = useState(true);
   const [distance, setDistance] = useState(100000);
   const [selectedCampus, setSelectedCampus] = useState("");
   const [campusesList, setCampusesList] = useState("");
+  const [attendances, setAttendances] = useState("");
+  const [filteredAttendances, setFilteredAttendances] = useState("");
+  const [todayAttendance, setTodayAttendance] = useState("");
+  const { setIsLoading } = useLoadingContext();
 
   useEffect(() => {
     if (schoolProfiles?.campus_profiles) {
@@ -64,29 +78,55 @@ function Attendance() {
       suppressLocationOnMount: true,
     });
 
-  //   useEffect(() => {
-  //     if (coords?.longitude && coords?.latitude && selectedCampus) {
-  //       setDistance(() =>
-  //         getDistance(
-  //           {
-  //             latitude: selectedCampus.latitude,
-  //             longitude: selectedCampus.longitude,
-  //           },
-  //           {
-  //             latitude: coords.latitude,
-  //             longitude: coords.longitude,
-  //           }
-  //         )
-  //       );
-  //     }
-  //   }, [coords, selectedCampus, markAttendanceForm.campus_id]);
+  useEffect(() => {
+    if (coords?.latitude && coords?.longitude && markAttendanceForm.campus_id) {
+      setBtnDisabled(() => false);
+    } else setBtnDisabled(() => true);
+  }, [coords, markAttendanceForm.campus_id]);
 
   useEffect(() => {
     getPosition();
   }, [isGeolocationEnabled]);
 
+  useEffect(() => {
+    GET({ url: "/attendance/attendances" })
+      .then((response) => {
+        if (response.status == "success") {
+          setAttendances(() => response.attendances);
+        } else if (response.error) {
+          toastMessage("error", response.error);
+        }
+      })
+      .catch((error) => {
+        toastMessage("error", error);
+      });
+  }, []);
+
+  useEffect(() => {
+    if (attendances) {
+      setFilteredAttendances(() =>
+        attendances?.filter(
+          (attendance, _) => attendance.campus == selectedCampus.id
+        )
+      );
+    }
+  }, [selectedCampus, attendances]);
+
+  useEffect(() => {
+    if (filteredAttendances) {
+      setTodayAttendance(
+        () =>
+          filteredAttendances.filter(
+            (attendance, _) =>
+              new Date(attendance.clock_in_date_time).toLocaleDateString() ==
+              new Date().toLocaleDateString()
+          )[0]
+      );
+    }
+  }, [filteredAttendances, attendances, selectedCampus]);
+
   const submitMarkAttendance = () => {
-    if (coords?.longitude && coords?.latitude && selectedCampus) {
+    if (coords?.longitude && coords?.latitude && markAttendanceForm.campus_id) {
       let distance = getDistance(
         {
           latitude: selectedCampus.latitude,
@@ -99,7 +139,23 @@ function Attendance() {
       );
 
       if (distance <= 30) {
-        toastMessage("success", "You clocked in succcessfully");
+        POST({
+          url: "/attendance/attendances",
+          body: { campus_id: markAttendanceForm.campus_id },
+        })
+          .then((response) => {
+            setIsLoading(() => false);
+            if (response["status"] == "success") {
+              setAttendances(() => response.attendances);
+              toastMessage("success", response.message);
+            } else if (response["status"] == "error") {
+              toastMessage("error", response["error"]);
+            }
+          })
+          .catch((error) => {
+            toastMessage("error", error);
+            setIsLoading(() => false);
+          });
       } else
         toastMessage(
           "error",
@@ -107,7 +163,6 @@ function Attendance() {
         );
     }
   };
-
   const acceptLocationPermision = () => {
     setConfirmStatus(() => ({
       onAccept: submitMarkAttendance,
@@ -144,19 +199,72 @@ function Attendance() {
           />
         </div>
       </div>
-
+      {selectedCampus ? (
+        <div className="relative overflow-x-auto shadow-md sm:rounded-lg mt-5">
+          <table className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400 mt-5">
+            <thead className="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400 text-center">
+              <tr>
+                <th scope="col" className="px-6 py-3">
+                  Date
+                </th>
+                <th scope="col" className="px-6 py-3">
+                  Time In
+                </th>
+                <th scope="col" className="px-6 py-3">
+                  Time Out
+                </th>
+                {/* <th scope="col" className="px-6 py-3">
+                  Clocked-In
+                </th>
+                <th scope="col" className="px-6 py-3">
+                  Clocked-Out
+                </th> */}
+              </tr>
+            </thead>
+            <tbody>
+              {filteredAttendances?.length > 0 ? (
+                filteredAttendances.map((attendance, _) => (
+                  <AttendanceItem attendance={attendance} />
+                ))
+              ) : (
+                <tr className="">
+                  <td className="text-center p-5" colSpan={8}>
+                    No Attendances to display for the selected Campus
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div className="text-center p-10 border rounded-md mt-10">
+          <p>Select a Campus to populate attendances</p>
+        </div>
+      )}
       <div className="fixed right-[20px] bottom-[60px] sm:mr-10">
         <div
-          className="flex items-center justify-center rounded-full bg-black hover:bg-gray-800 cursor-pointer h-12 w-12 shadow shadow-lg"
-          title="Clock In or Out"
+          className={`flex items-center justify-center rounded-full ${
+            btnDisabled || todayAttendance?.is_clocked_out
+              ? "bg-gray-500"
+              : "bg-black hover:bg-gray-800"
+          } 
+           cursor-pointer h-12 w-12 shadow shadow-lg`}
+          title={`${!todayAttendance?.is_clocked_in?'Clock In':!todayAttendance?.is_clocked_out?'Clock Out':''}`}
           onClick={() => {
-            // setLoading(() => true);
-            // getPosition();
-            submitMarkAttendance();
+            (!todayAttendance?.is_clocked_out || !todayAttendance?.is_clocked_in) && submitMarkAttendance();
           }}
         >
-          <CompareArrows fontSize={"large"} htmlColor="#ffffff" />
-          {isLoading && <CircularLoading className={"absolute"} />}
+          {todayAttendance ? (
+            !todayAttendance?.is_clocked_out ? (
+              <SubdirectoryArrowLeft fontSize={"large"} htmlColor="#ffffff" />
+            ) : !todayAttendance?.is_clocked_in ? (
+              <SubdirectoryArrowRight fontSize={"large"} htmlColor="#ffffff" />
+            ) : (
+              <Check fontSize={"large"} htmlColor="#ffffff" />
+            )
+          ) : (
+            <SubdirectoryArrowRight fontSize={"large"} htmlColor="#ffffff" />
+          )}
         </div>
       </div>
     </section>

@@ -9,7 +9,7 @@ function SideMenu({ menuItems }) {
     <>
       <ul className="flex-col gap-5 flex p-0  w-max">
         {menuItems.map((item,index) => (
-          <li className="">
+          <li key={index} className="">
             <Link
               onClick={() => setActiveTab(() => index)}
               to={item.to}

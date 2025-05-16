@@ -51,7 +51,7 @@ function UserAccountMenu({ menuItems }) {
             <div className="">
               <ul>
                 {menuItems.map((item, index) => (
-                  <li>
+                  <li key={index}>
                     <Link
                       to={item.to}
                       className="flex-row hover:bg-gray-100 py-2 px-3 border-t border-t-gray-200 flex items-center"

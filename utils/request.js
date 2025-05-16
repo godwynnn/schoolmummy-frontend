@@ -1,4 +1,5 @@
 import axios from "axios";
+import toastMessage from "./toast";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 const refreshToken = async () => {
@@ -36,7 +37,7 @@ export const GET = async ({ url, params }) => {
           return error.response.data;
         }
       } else {
-        // console.log(error.response)
+        toastMessage('error','An Error occured. Try again later')
         return error.response.data;
       }
     });
@@ -75,7 +76,7 @@ export const POST = async ({
           return error.response.data;
         }
       } else {
-        // console.log(error.response)
+        toastMessage('error','An Error occured. Try again later')
         return error.response.data;
       }
     });
@@ -146,6 +147,7 @@ export const DELETE = async ({
           return error.response.data;
         }
       } else {
+        toastMessage('error','An Error occured. Try again later')
         return error.response.data;
       }
     });

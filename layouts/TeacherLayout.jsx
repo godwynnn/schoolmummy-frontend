@@ -33,23 +33,23 @@ function TeacherLayout({ title }) {
     }
   }, [user]);
 
-  useEffect(() => {
-    GET({ url: "/teacher/plan" })
-      .then((response) => {
-        if (response.status == "success") {
-          if (!response.plan) {
-            navigate("/teacher/choose-plan");
-          }
-          setPlan(() => response.plan);
-          // localStorage.setItem("plan", JSON.stringify(response.plan));
-        } else if (response.error) {
-          toastMessage("error", response.error);
-        }
-      })
-      .catch((error) => {
-        toastMessage("error", error);
-      });
-  }, []);
+  // useEffect(() => {
+  //   GET({ url: "/teacher/plan" })
+  //     .then((response) => {
+  //       if (response.status == "success") {
+  //         if (!response.plan) {
+  //           navigate("/teacher/choose-plan");
+  //         }
+  //         setPlan(() => response.plan);
+  //         // localStorage.setItem("plan", JSON.stringify(response.plan));
+  //       } else if (response.error) {
+  //         toastMessage("error", response.error);
+  //       }
+  //     })
+  //     .catch((error) => {
+  //       toastMessage("error", error);
+  //     });
+  // }, []);
 
 
   const menuItems = [

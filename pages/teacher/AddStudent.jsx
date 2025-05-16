@@ -110,7 +110,6 @@ function AddStudent() {
       "passport_photograph",
       AddStudentForm.passport_photograph
     );
-    console.log(AddStudentFormData);
     POST({
       url: "/admin/students",
       body: AddStudentFormData,
