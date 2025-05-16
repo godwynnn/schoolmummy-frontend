@@ -5,12 +5,12 @@ import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import toastMessage from "../../utils/toast";
-import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 
 export default function JoinRequest() {
   const [request, setRequest] = useState("");
   const { isLoading, setIsLoading } = useLoadingContext();
-  const {setSchools} = UseSchoolsContext()
+  const {setSchools} = useSchoolsContext()
   const navigate = useNavigate();
   const params = useParams();
   const requestId = params.id;

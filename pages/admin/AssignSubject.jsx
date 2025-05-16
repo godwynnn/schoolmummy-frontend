@@ -4,7 +4,7 @@ import Button from "../../components/Button";
 import Select from "../../components/Select";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { UseTeachersContext } from "../../contexts/admin/TeachersContext";
@@ -17,7 +17,7 @@ import { useSubjectsContext } from "../../contexts/admin/SubjectsContext";
 function AssignSubject() {
   const { user, setUser } = useUserContext();
   const { campuses } = UseCampusesContext();
-  const { schools, setSchools } = UseSchoolsContext();
+  const { schools, setSchools } = useSchoolsContext();
   const { subjects, setSubjects } = useSubjectsContext();
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(false);

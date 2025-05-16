@@ -1,11 +1,11 @@
 import { BriefcaseIcon, UsersIcon } from "@heroicons/react/24/outline";
 import React from "react";
 import { Link } from "react-router-dom";
-import { UseSchoolsContext } from "../../contexts/teacher/SchoolsContext";
+import { useSchoolsContext } from "../../contexts/teacher/SchoolsContext";
 import { useUserContext } from "../../contexts/UserContext";
 
 function Dashboard() {
-  const { schools } = UseSchoolsContext();
+  const { schools } = useSchoolsContext();
   const { user } = useUserContext();
   // const schools = '';
   return (

@@ -4,7 +4,7 @@ import { ArrowRightIcon, XMarkIcon } from "@heroicons/react/20/solid";
 import Button from "../Button";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { POST } from "../../utils/request";
-import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import toastMessage from "../../utils/toast";
 import ConfirmDialog from "../ConfirmDialog";
 import { UseConfirmContext } from "../../contexts/ConfirmDialogContext";
@@ -13,7 +13,7 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function TeacherProfile({ teacher, teacherCampuses, school }) {
   const { isLoading, setIsLoading } = useLoadingContext();
-  const { schools, setSchools } = UseSchoolsContext();
+  const { schools, setSchools } = useSchoolsContext();
   const [teacherClasses, setTeacherClasses] = useState([]);
   const [teacherSubjects, setTeacherSubjects] = useState([]);
   const [teacherAdminCampuses, setTeacherAdminCampuses] = useState([]);

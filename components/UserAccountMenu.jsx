@@ -36,10 +36,10 @@ function UserAccountMenu({ menuItems }) {
         </PopoverButton>
         <PopoverPanel
           transition
-          className="overflow-y-auto absolute bg-white md:w-[300px] drop-shadow-2xl flex-col mt-7 rounded-lg flex right-2 transition data-closed:translate-y-1 data-closed:opacity-0 data-enter:duration-200 data-enter:ease-out data-leave:duration-150 data-leave:ease-in"
+          className="overflow-y-auto absolute bg-white md:w-[250px] drop-shadow-2xl flex-col mt-7 rounded-lg flex right-2 transition data-closed:translate-y-1 data-closed:opacity-0 data-enter:duration-200 data-enter:ease-out data-leave:duration-150 data-leave:ease-in"
         >
           <div className="">
-            <p className="p-3">
+            <p className="p-3 px-4">
               {user && (
                 <p>
                   <span className="font-semibold text-gray-600">
@@ -54,7 +54,7 @@ function UserAccountMenu({ menuItems }) {
                   <li key={index}>
                     <Link
                       to={item.to}
-                      className="flex-row hover:bg-gray-100 py-2 px-3 border-t border-t-gray-200 flex items-center"
+                      className="flex-row hover:bg-gray-100 py-2 px-4 border-t border-t-gray-200 flex items-center"
                     >
                       <span className="mr-4">
                         <item.icon fontSize="small" />
@@ -68,7 +68,7 @@ function UserAccountMenu({ menuItems }) {
                   {user ? (
                     <a
                       onClick={logOutUser}
-                      className="flex-row hover:bg-gray-100 py-2 cursor-pointer px-3 border-t border-t-gray-200 items-center flex text-red-700"
+                      className="flex-row hover:bg-gray-100 py-2 cursor-pointer px-4 border-t border-t-gray-200 items-center flex text-red-700"
                     >
                       <span className="mr-4">
                         <Logout fontSize="small" />

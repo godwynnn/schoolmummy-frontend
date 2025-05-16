@@ -4,12 +4,12 @@ import Link from "../../components/LinkButton";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
 import Select from "../../components/Select";
-import { UseSchoolsContext } from "../../contexts/student/SchoolsContext";
+import { useSchoolsContext } from "../../contexts/student/SchoolsContext";
 import { useParams } from "react-router-dom";
 
 function Apply() {
   const { user, setUser } = useUserContext();
-  const { schools } = UseSchoolsContext();
+  const { schools } = useSchoolsContext();
   const [school, setSchool] = useState(false);
   const params = useParams();
   const schoolId = params.id;

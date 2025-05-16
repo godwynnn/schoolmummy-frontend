@@ -46,14 +46,14 @@ function ModalDialog() {
         >
           <div className="bg-white rounded-2xl p-5">
 
-          <div className="flex flex-row justify-items-center justify-between border-b border-b-neutral-300 pb-2">
+          <div className="flex flex-row gap-5 justify-between items-start border-b border-b-neutral-300 pb-2">
           <Typography id="modal-modal-title" variant="h6" component="h2">
             <p className="font-semibold">{title}</p>
           </Typography>
 
           <XMarkIcon
             className="cursor-pointer"
-            width={25}
+            width={50}
             onClick={() =>
               setModalStatus((current) => ({ isOpen: false }))
             }

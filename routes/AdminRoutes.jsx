@@ -28,6 +28,7 @@ import AssignSubject from "../pages/admin/AssignSubject";
 import UploadSchoolLogo from "../pages/admin/UploadSchoolLogo";
 import SplashScreen from "../pages/SplashScreen";
 import UploadCampusPhoto from "../pages/admin/UploadCampusPhoto";
+import SetCampusLocation from "../pages/admin/SetCampusLocation";
 
 const AdminRoutes =
   <Route
@@ -49,6 +50,7 @@ const AdminRoutes =
     <Route path="teacher/profile/:id" element={<Teacher />} />
     <Route path="teacher/profile/:sid/:id" element={<Teacher />} />
     <Route path="campus/:sid/:cid" element={<Campus />} />
+    <Route path="campus/set-location/:sid/:cid" element={<SetCampusLocation />} />
     <Route path="campus/edit/:sid/:cid" element={<EditCampus />} />
     <Route path="assign/school/:tid" element={<AssignSchool />} />
     <Route path="assign/class/:tid" element={<AssignClass />} />

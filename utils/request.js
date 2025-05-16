@@ -112,6 +112,8 @@ export const PUT = async ({
           return error.response.data;
         }
       } else {
+        toastMessage('error','An Error occured. Try again later')
+
         return error.response.data;
       }
     });

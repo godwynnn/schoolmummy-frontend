@@ -1,6 +1,6 @@
 import React from "react";
 import { useUserContext } from "../../contexts/UserContext";
-import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import Link from "../../components/LinkButton";
 import { MapPinIcon } from "@heroicons/react/24/outline";
 import { PlusCircleIcon } from "@heroicons/react/20/solid";
@@ -9,7 +9,7 @@ import SchoolCard from "../../components/admin/SchoolCard";
 
 function Schools() {
   const { user } = useUserContext();
-  const { schools } = UseSchoolsContext();
+  const { schools } = useSchoolsContext();
   return (
     <div className="flex flex-col items-center">
       <div className="container border-b border-b-gray-200 pb-3 flex flex-wrap items-center justify-between">

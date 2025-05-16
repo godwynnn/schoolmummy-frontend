@@ -2,6 +2,7 @@ import {
   ArrowLeft,
   Check,
   CompareArrows,
+  DirectionsWalk,
   SubdirectoryArrowLeft,
   SubdirectoryArrowRight,
 } from "@mui/icons-material";
@@ -256,14 +257,14 @@ function Attendance() {
         >
           {todayAttendance ? (
             !todayAttendance?.is_clocked_out ? (
-              <SubdirectoryArrowLeft fontSize={"large"} htmlColor="#ffffff" />
+              <DirectionsWalk fontSize={"large"} className="scale-x-[-1]" htmlColor="#ffffff" />
             ) : !todayAttendance?.is_clocked_in ? (
-              <SubdirectoryArrowRight fontSize={"large"} htmlColor="#ffffff" />
+              <DirectionsWalk fontSize={"large"} htmlColor="#ffffff" />
             ) : (
               <Check fontSize={"large"} htmlColor="#ffffff" />
             )
           ) : (
-            <SubdirectoryArrowRight fontSize={"large"} htmlColor="#ffffff" />
+            <DirectionsWalk  fontSize={"large"} htmlColor="#ffffff" />
           )}
         </div>
       </div>

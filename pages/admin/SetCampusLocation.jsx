@@ -3,9 +3,9 @@ import { useUserContext } from "../../contexts/UserContext";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
 import Select from "../../components/Select";
-import { POST } from "../../utils/request";
+import { POST, PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGeolocated } from "react-geolocated";
 import { useModalContext } from "../../contexts/ModalContext";
@@ -13,72 +13,20 @@ import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSectionsContext } from "../../contexts/admin/SectionsContext";
 import { UseConfirmContext } from "../../contexts/ConfirmDialogContext";
 
-function AddCampus() {
+function SetCampusLocation() {
   const {
-    ModalStatus: { isOpen, onClose, content, title },
     setModalStatus,
   } = useModalContext();
-  const { setConfirmStatus } = UseConfirmContext();
-
-  const { user, setUser } = useUserContext();
-  const { schools, setSchools } = UseSchoolsContext();
-  const [school, setSchool] = useState(false);
   const params = useParams();
-  const schoolId = params.id;
-  const { sections } = useSectionsContext();
-  const [sectionsList, setSectionsList] = useState("");
-  const [gender, setGenders] = useState({
-    options: [
-      {
-        value: "male",
-        title: "Male",
-      },
-      {
-        value: "female",
-        title: "Female",
-      },
-      {
-        value: "mixed",
-        title: "Mixed",
-      },
-    ],
-  });
+  const schoolId = params.sid;
+  const campusId = params.sid;
+  const {setSchools} = useSchoolsContext()
 
-  const [modes, setModes] = useState({
-    options: [
-      {
-        value: "day",
-        title: "Day",
-      },
-      {
-        value: "boarding",
-        title: "Boarding",
-      },
-      {
-        value: "both",
-        title: "Both",
-      },
-    ],
-  });
-
-  useEffect(() => {
-    if (sections) {
-      let sectionsList = [];
-      sections.map((section, _) =>
-        sectionsList.push({ value: section.id, title: section.name })
-      );
-      setSectionsList(() => ({ options: sectionsList }));
-    }
-  }, [sections]);
-
-  const [addCampusForm, setAddCampusForm] = useState({
-    name: "",
-    sections: sections,
-    mode: "",
-    gender: "",
+  const [setCampusLocationForm, setSetCampusLocationForm] = useState({
     longitude: "",
     latitude: "",
     school: schoolId,
+    campus_id: campusId,
   });
 
   const { coords, isGeolocationAvailable, isGeolocationEnabled, getPosition } =
@@ -88,25 +36,45 @@ function AddCampus() {
       },
       watchPosition: true,
       userDecisionTimeout: 5000,
-      suppressLocationOnMount:true,
+      suppressLocationOnMount: true,
     });
 
-  useEffect(() => {
-    if (schools) {
-      setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);
-    }
-  }, [schools]);
+  // useEffect(() => {
+  //   if (schools) {
+  //     setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);
+  //   }
+  // }, [schools]);
 
   useEffect(() => {
-    setConfirmStatus(() => ({
+    setModalStatus(() => ({
       onAccept: getPosition,
       isOpen: true,
-      title: "Location Permision Needed",
-      message: (
-        <p>
-          We need your Permision to access your location. This is required to
-          continue with this action.
-        </p>
+      title:
+        "Important Notice: Location Permission Requirement for Clock In/Out",
+      content: (
+        <div>
+          <p>
+            To ensure accurate and secure location-based{" "}
+            <strong>clock in and clock out </strong>
+            for students and staff at your school, you are required to{" "}
+            <strong>grant location permission</strong> on this web application.
+            Granting this permission allows the system to confirm that teachers
+            and students are physically present at the designated school
+            location when clocking in or out. This enhances accountability and
+            prevents misuse. For best accuracy,{" "}
+            <strong>this action must be performed using a mobile phone</strong>,
+            not a laptop. Mobile devices are equipped with GPS technology that
+            provides precise location data, while laptops typically rely on less
+            accurate methods like IP-based location or Wi-Fi triangulation. We
+            appreciate your cooperation in helping us maintain reliable
+            attendance records.
+          </p>
+          <div className="mt-5 text-center">
+            <Button text={'Grant Permission'} onClick={()=>{
+              setModalStatus(()=>({isOpen:false}))
+              getPosition()}} />
+          </div>
+        </div>
       ),
       status: "danger",
     }));
@@ -115,7 +83,7 @@ function AddCampus() {
   useEffect(() => {
     // alert(coords.longitude);
     if (coords?.longitude && coords?.latitude) {
-      setAddCampusForm((current) => ({
+      setSetCampusLocationForm((current) => ({
         ...current,
         longitude: coords?.longitude,
         latitude: coords?.latitude,
@@ -125,16 +93,12 @@ function AddCampus() {
 
   const navigate = useNavigate();
 
-  useEffect(() => {
-    setAddCampusForm((current) => ({ ...current, sections: sections }));
-  }, [sections]);
-
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
   const { isLoading, setIsLoading } = useLoadingContext();
 
   useEffect(() => {
     let emptyFields = 0;
-    Object.entries(addCampusForm).forEach((entry) => {
+    Object.entries(setCampusLocationForm).forEach((entry) => {
       const [key, value] = entry;
       if (!value) {
         emptyFields++;
@@ -143,30 +107,23 @@ function AddCampus() {
 
     if (emptyFields) setSubmitBtnStatus(() => true);
     else setSubmitBtnStatus(() => false);
-  }, [addCampusForm]);
+  }, [setCampusLocationForm]);
 
-  const submitaddCampusForm = async (e) => {
+  const submitsetCampusLocationForm = async (e) => {
     setIsLoading(() => true);
 
     e.preventDefault();
 
-    POST({
+    PUT({
       url: "/admin/campuses",
-      body: addCampusForm,
-      headersObj: {
-        Accept: "application/json",
-        "content-type": "multipart/form-data",
-      },
+      body: setCampusLocationForm,
     })
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-          toastMessage("success", "Campus created successfully");
+          toastMessage("success", "Campus Location updated successfully");
           setSchools((current) => response.schools);
-
-          navigate("/admin/campus/upload-photo", {
-            state: { school_id: schoolId, campus_id: response.campus.id },
-          });
+          navigate(`/admin/campus/${schoolId}/${campusId}`)
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -179,27 +136,33 @@ function AddCampus() {
 
   return (
     <section className="">
-      <div className="container border-b border-b-gray-200 pb-3 mb-10">
-        <p className="text-lg">Add School</p>
+      <div className="container pb-3 ">
+        <span className="text-lg rounded-full p-1 text-xs bg-gray-200 px-3 font-semibold">
+          /Set Campus Location
+        </span>
       </div>
       <div className="mt-5">
         <div className="flex items-center flex-col">
           <div
-            className="border-gray-300 border p-4 rounded-2xl"
-            style={{
-              maxWidth: "550px",
-            }}
+            className="border-gray-300 border p-10 rounded-2xl md:w-lg text-center"
+            
           >
-            <p className="text-center text-2xl font-semibold mt-5">
-              Add Campus
+            <p className=" text-2xl font-semibold mt-5">
+              Set Campus Location
             </p>
-
-            <div className="mt-2 rounded-5">
-              <p className="mt-1 text-center">
-                Add a campus to {school.name} so that students, parents and
-                teachers can find it.
-              </p>
-            </div>
+            <p className="mt-10 font-semibold">Obtained Location</p>
+            <p className="mt-5">
+              Longitude:{" "}
+              <span className="px-2 p-1 bg-blue-50 rounded-lg">
+                {setCampusLocationForm.longitude}
+              </span>{" "}
+            </p>
+            <p>
+              Latitude:{" "}
+              <span className="px-2 p-1 bg-blue-50 rounded-lg">
+                {setCampusLocationForm.latitude}
+              </span>
+            </p>
 
             <div className="mt-4 p-3">
               <form
@@ -207,77 +170,8 @@ function AddCampus() {
                 id="application-form"
                 encType="multipart/form-data"
                 className="register"
-                onSubmit={submitaddCampusForm}
+                onSubmit={submitsetCampusLocationForm}
               >
-                <div className="">
-                  <div className="col-xl-12 mt-4 ">
-                    <Input
-                      type="text"
-                      label={"Campus Name *"}
-                      className=""
-                      name="campus-name"
-                      required
-                      onChange={(value) => {
-                        setAddCampusForm((current) => ({
-                          ...current,
-                          name: value,
-                        }));
-                      }}
-                    />
-                  </div>
-                  <div className="col-xl-12 mt-4 ">
-                    <Select
-                      multiple={1}
-                      label={"Sections (Select all that applies) *"}
-                      name={"sections"}
-                      id={"sections"}
-                      title={"Select Section"}
-                      options={sectionsList}
-                      onChange={(value) => {
-                        setAddCampusForm((current) => ({
-                          ...current,
-                          sections: value,
-                        }));
-                      }}
-                    ></Select>
-                  </div>
-                  <div className="mt-4 ">
-                    <Select
-                      required
-                      label={"Mode *"}
-                      name={"mode"}
-                      id={"mode"}
-                      title={"Select Mode"}
-                      options={modes}
-                      setOptions={setModes}
-                      value={addCampusForm.mode}
-                      onChange={(value) => {
-                        setAddCampusForm((current) => ({
-                          ...current,
-                          mode: value,
-                        }));
-                      }}
-                    ></Select>
-                  </div>
-                  <div className="mt-4 ">
-                    <Select
-                      label={"Gender accepted *"}
-                      name={"gender-accepted"}
-                      id={"gender-accepted"}
-                      title={"Select accepted gender(s)"}
-                      options={gender}
-                      setOptions={setGenders}
-                      value={addCampusForm.gender}
-                      onChange={(value) => {
-                        setAddCampusForm((current) => ({
-                          ...current,
-                          gender: value,
-                        }));
-                      }}
-                    ></Select>
-                  </div>
-                </div>
-
                 <p className=" mt-10 text-center">
                   <Button
                     disabled={submitBtnDisabled}
@@ -296,4 +190,4 @@ function AddCampus() {
   );
 }
 
-export default AddCampus;
+export default SetCampusLocation;

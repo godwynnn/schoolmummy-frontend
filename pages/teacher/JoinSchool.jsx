@@ -6,7 +6,7 @@ import Button from "../../components/Button";
 import Select from "../../components/Select";
 import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { UseSchoolsContext } from "../../contexts/teacher/SchoolsContext";
+import { useSchoolsContext } from "../../contexts/teacher/SchoolsContext";
 import { useNavigate } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import JoinSchoolCard from "../../components/teacher/JoinSchoolCard";

@@ -4,7 +4,7 @@ import Button from "../../components/Button";
 import Select from "../../components/Select";
 import { PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGeolocated } from "react-geolocated";
 import { useLoadingContext } from "../../contexts/LoadingContext";
@@ -12,7 +12,7 @@ import { CircularProgress } from "@mui/material";
 import { useSectionsContext } from "../../contexts/admin/SectionsContext";
 
 function EditSchool() {
-  const { schools, setSchools } = UseSchoolsContext();
+  const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState(false);
   const params = useParams();
   const schoolId = params.id;

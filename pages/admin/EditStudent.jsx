@@ -5,7 +5,7 @@ import Button from "../../components/Button";
 import Select from "../../components/Select";
 import { GET, POST, PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGeolocated } from "react-geolocated";
 import { useModalContext } from "../../contexts/ModalContext";
@@ -23,7 +23,7 @@ function EditStudent() {
   const [student, setStudent] = useState(false);
   const studentId = params.id;
   const { user, setUser } = useUserContext();
-  const { schools, setSchools } = UseSchoolsContext();
+  const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState(false);
   const [gender, setGenders] = useState(["male", "female"]);
   const [classes, setClasses] = useState([]);

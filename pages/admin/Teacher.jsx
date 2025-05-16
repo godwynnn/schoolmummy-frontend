@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import { TrashIcon } from "@heroicons/react/20/solid";
@@ -12,7 +12,7 @@ import { Tab, TabList, TabPanel, Tabs } from "react-tabs";
 import useResizeObserver from "use-resize-observer";
 
 function Teacher() {
-  const { schools } = UseSchoolsContext();
+  const { schools } = useSchoolsContext();
   const { campuses } = UseCampusesContext();
   const { teachers } = UseTeachersContext();
   const [school, setSchool] = useState(false);

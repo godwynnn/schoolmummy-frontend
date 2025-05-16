@@ -4,13 +4,13 @@ import Input from "../../components/Input";
 import Button from "../../components/Button";
 import { POST, PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 
 function UploadSchoolLogo() {
   const { user, setUser } = useUserContext();
-  const { setSchools } = UseSchoolsContext();
+  const { setSchools } = useSchoolsContext();
   const navigate = useNavigate();
   const param = useParams() 
   const schoolId = param.sid

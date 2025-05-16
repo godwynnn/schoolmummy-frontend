@@ -6,14 +6,14 @@ import Button from "../../components/Button";
 import Select from "../../components/Select";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useNavigate } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSectionsContext } from "../../contexts/admin/SectionsContext";
 
 function AddSchool() {
   const { user, setUser } = useUserContext();
-  const { setSchools } = UseSchoolsContext();
+  const { setSchools } = useSchoolsContext();
   const navigate = useNavigate();
   const { sections } = useSectionsContext();
   const [sectionsList, setSectionsList] = useState([

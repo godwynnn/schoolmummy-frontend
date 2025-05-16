@@ -5,12 +5,13 @@ import Button from "../../components/Button";
 import Select from "../../components/Select";
 import { POST, PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGeolocated } from "react-geolocated";
 import { useModalContext } from "../../contexts/ModalContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { CircularProgress } from "@mui/material";
+import { useSectionsContext } from "../../contexts/admin/SectionsContext";
 
 function EditCampus() {
   const {
@@ -19,28 +20,65 @@ function EditCampus() {
   } = useModalContext();
 
   const { user, setUser } = useUserContext();
-  const { schools, setSchools } = UseSchoolsContext();
+  const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(false);
   const params = useParams();
   const schoolId = params.sid;
   const campusId = params.cid;
+  const { sections } = useSectionsContext();
+  const [sectionsList, setSectionsList] = useState("");
+  const [gender, setGenders] = useState({
+    options: [
+      {
+        value: "male",
+        title: "Male",
+      },
+      {
+        value: "female",
+        title: "Female",
+      },
+      {
+        value: "mixed",
+        title: "Mixed",
+      },
+    ],
+  });
 
-  const [sections, setSections] = useState(["creche", "day care", "nursery", "primary", "secondary"]);
+  const [modes, setModes] = useState({
+    options: [
+      {
+        value: "day",
+        title: "Day",
+      },
+      {
+        value: "boarding",
+        title: "Boarding",
+      },
+      {
+        value: "both",
+        title: "Both",
+      },
+    ],
+  });
 
-  const [gender, setGenders] = useState(["male", "female", "mixed"]);
+    useEffect(() => {
+      if (sections) {
+        let sectionsList = [];
+        sections.map((section, _) =>
+          sectionsList.push({ value: section.id, title: section.name })
+        );
+        setSectionsList(() => ({ options: sectionsList }));
+      }
+    }, [sections]);
 
-  const [modes, setModes] = useState(["day", "boarding", , "both"]);
   const [EditCampusForm, setEditCampusForm] = useState({
     name: "",
-    sections: sections,
+    sections: '',
     mode: "",
     gender: "",
-    photo: "",
-    longitude: "",
-    latitude: "",
     school: schoolId,
-    id: "",
+    campus_id: campusId,
   });
 
   useEffect(() => {
@@ -51,9 +89,9 @@ function EditCampus() {
           ...current,
           name: campus?.name,
           mode: campus.mode,
-          sections: campus.sections,
+          // sections: campus.sections,
           gender: campus.gender,
-          id: campus.id,
+          campus_id: campus.id,
         }));
       }
     }
@@ -64,59 +102,11 @@ function EditCampus() {
       setCampus(
         (_) => school.campuses?.filter((campus) => campus.id == campusId)[0]
       );
-      setEditCampusForm((current) => ({
-        ...current,
-        name: campus?.name,
-        mode: campus?.mode,
-        sections: campus?.sections,
-        gender: campus?.gender,
-        id: campus?.id,
-      }));
     }
   }, [school, schools,campus]);
 
-  const { coords, isGeolocationAvailable, isGeolocationEnabled } =
-    useGeolocated({
-      positionOptions: {
-        enableHighAccuracy: true,
-      },
-      userDecisionTimeout: 5000,
-    });
-
-  useEffect(() => {
-    setModalStatus((current) => ({
-      ...current,
-      isOpen: true,
-      title: "Location Permision Needed",
-      content: (
-        <>
-          <div>
-            <p>
-              We need your Permision to access to your location. This is
-              required to continue with this action.
-            </p>
-          </div>
-        </>
-      ),
-    }));
-  }, []);
-
-  useEffect(() => {
-    // alert(coords.longitude);
-    if (coords?.longitude && coords?.latitude) {
-      setEditCampusForm((current) => ({
-        ...current,
-        longitude: coords?.longitude,
-        latitude: coords?.latitude,
-      }));
-    }
-  }, [coords]);
 
   const navigate = useNavigate();
-
-  useEffect(() => {
-    setEditCampusForm((current) => ({ ...current, sections: sections }));
-  }, [sections]);
 
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
   const { isLoading, setIsLoading } = useLoadingContext();
@@ -138,26 +128,16 @@ function EditCampus() {
     setIsLoading(() => true);
 
     e.preventDefault();
-    const editCampusFormData = new FormData();
-    Object.entries(EditCampusForm).forEach((entry) => {
-      const [key, value] = entry;
-      editCampusFormData.append(key, value);
-    });
-    editCampusFormData.append("photo", EditCampusForm.logo);
     PUT({
       url: "/admin/campuses",
-      body: editCampusFormData,
-      headersObj: {
-        Accept: "application/json",
-        "content-type": "multipart/form-data",
-      },
+      body: EditCampusForm,
     })
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Campus edited successfully");
           setSchools((current) => response.schools);
-          navigate("/admin/schools");
+          navigate(`/admin/campus/${schoolId}/${campusId}`)
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -212,28 +192,23 @@ function EditCampus() {
                     </div>
 
                     <div className="col-xl-12 mt-4 ">
-                      {campus.sections.split("|").length > 0 ? (
+                     
                         <Select
                           multiple={1}
                           label={"Sections (Select all that applies) *"}
                           name={"sections"}
-                          selected={campus.sections.split("|")}
+                          // selected={campus.sections.split("|")}
                           id={"sections"}
                           title={"Select Section"}
-                          options={sections}
-                          setOptions={setSections}
+                          options={sectionsList}
+                          onChange={(value) => {
+                            setEditCampusForm((current) => ({
+                              ...current,
+                              sections: value,
+                            }));
+                          }}
                         ></Select>
-                      ) : (
-                        <Select
-                          multiple={1}
-                          label={"Sections (Select all that applies) *"}
-                          name={"sections"}
-                          id={"sections"}
-                          title={"Select Section"}
-                          options={sections}
-                          setOptions={setSections}
-                        ></Select>
-                      )}
+                      
                     </div>
                     <div className="mt-4 ">
                       <Select
@@ -272,22 +247,7 @@ function EditCampus() {
                         }}
                       ></Select>
                     </div>
-                    <div className="mt-4 ">
-                      <Input
-                        type="file"
-                        label={"Upload Campus Photo *"}
-                        className=""
-                        name="campus-photo"
-                        required
-                        value={EditCampusForm.logo?.fileName}
-                        onChange={(file) =>
-                          setEditCampusForm((current) => ({
-                            ...current,
-                            photo: file,
-                          }))
-                        }
-                      />
-                    </div>
+
                   </div>
 
                   <p className=" mt-10 text-center">

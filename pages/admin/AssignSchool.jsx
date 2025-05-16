@@ -5,7 +5,7 @@ import Button from "../../components/Button";
 import Select from "../../components/Select";
 import { POST, PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGeolocated } from "react-geolocated";
 import { useModalContext } from "../../contexts/ModalContext";
@@ -23,7 +23,7 @@ function AssignSchool() {
   } = useModalContext();
 
   const { user, setUser } = useUserContext();
-  const { schools, setSchools } = UseSchoolsContext();
+  const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState('');
   const [campus, setCampus] = useState(false);
   const [teacher, setTeacher] = useState(false);

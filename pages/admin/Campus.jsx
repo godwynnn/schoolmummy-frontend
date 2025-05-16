@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
@@ -10,7 +10,7 @@ import Teachers from "../../components/admin/Teachers";
 
 function Campus() {
   const { ref, width, height } = useResizeObserver();
-  const { schools } = UseSchoolsContext();
+  const { schools } = useSchoolsContext();
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(false);
   const params = useParams();
@@ -32,15 +32,15 @@ function Campus() {
       <Tabs
         onSelect={(index) => setActiveTab(() => index)}
         className={`flex flex-col relative`}
-        style={{
-          width: width,
-        }}
+        // style={{
+        //   width: width,
+        // }}
       >
         <div
-          className={`flex flex-col justify-center p-5 fixed rounded-t-4xl z-10 bg-white border-b border-b-gray-200`}
-          style={{
-            width: width,
-          }}
+          className={`flex flex-col justify-center p-5 rounded-t-4xl z-10 bg-white border-b border-b-gray-200`}
+          // style={{
+          //   width: width,
+          // }}
         >
           <div className="container pb-3 ">
             <p className="text-lg">
@@ -50,14 +50,14 @@ function Campus() {
             </p>
           </div>
           <TabList
-            className={`flex flex-wrap justify-center gap-3 w-full bg-white`}
+            className={`flex flex-wrap gap-1 w-full bg-white`}
           >
             <Tab>
               <button
                 type="button"
                 className={`${
                   activeTab == 0 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex flex-col items-center text-sm py-1 rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Overview
               </button>
@@ -67,7 +67,7 @@ function Campus() {
                 type="button"
                 className={`${
                   activeTab == 1 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex flex-col items-center text-sm py-1 rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Students
               </button>
@@ -78,7 +78,7 @@ function Campus() {
                 type="button"
                 className={`${
                   activeTab == 2 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex flex-col items-center text-sm py-1 rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Teachers
               </button>
@@ -89,7 +89,7 @@ function Campus() {
                 type="button"
                 className={`${
                   activeTab == 4 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex flex-col items-center text-sm py-1 rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Settings
               </button>
@@ -97,7 +97,7 @@ function Campus() {
           </TabList>
         </div>
         {school && (
-          <div className="p-2 pt-10 mt-36 md:mt-32 lg:mt-28">
+          <div className="p-2 pt-10">
             <TabPanel>
               <AdminOverview />
             </TabPanel>

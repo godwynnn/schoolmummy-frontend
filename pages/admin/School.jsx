@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { UseSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
@@ -12,7 +12,7 @@ import Teachers from "../../components/admin/Teachers";
 
 function School() {
   const { ref, width, height } = useResizeObserver();
-  const { schools } = UseSchoolsContext();
+  const { schools } = useSchoolsContext();
   const [school, setSchool] = useState(false);
   const params = useParams();
   const schoolId = params.id;
