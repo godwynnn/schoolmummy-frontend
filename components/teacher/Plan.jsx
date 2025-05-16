@@ -82,14 +82,14 @@ function Plan({ name, price, features }) {
     // }
   };
   return (
-    <div className="w-full max-w-sm p-4 bg-white border border-black rounded-lg shadow-lg sm:p-8 dark:bg-gray-800 dark:border-gray-700">
-      <h5 className="mb-4 text-xl font-medium text-gray-500 dark:text-gray-400">
+    <div className="w-full max-w-sm p-4 bg-white border border-black rounded-lg shadow-lg sm:p-8  ">
+      <h5 className="mb-4 text-xl font-medium text-gray-500 ">
         {name}
       </h5>
-      <div className="flex items-baseline text-gray-900 dark:text-white">
+      <div className="flex items-baseline text-gray-900 ">
         <span className="text-3xl font-semibold">₦</span>
         <span className="text-4xl font-bold tracking-tight">{price}</span>
-        <span className="ms-1 text-xl font-normal text-gray-500 dark:text-gray-400">
+        <span className="ms-1 text-xl font-normal text-gray-500 ">
           /month
         </span>
       </div>
@@ -98,7 +98,7 @@ function Plan({ name, price, features }) {
           ? features[0]?.map((feature, _) => (
               <li className="flex items-center">
                 <CheckCircle fontSize="10" className="text-blue-700" />
-                <span className="text-base font-normal leading-tight text-gray-500 dark:text-gray-400 ms-3">
+                <span className="text-base font-normal leading-tight text-gray-500  ms-3">
                   {feature}
                 </span>
               </li>
@@ -108,7 +108,7 @@ function Plan({ name, price, features }) {
           ? features[1]?.map((feature, _) => (
               <li className="flex items-center">
                 <CheckCircleOutline fontSize="10" className="text-gray-700" />
-                <span className="text-base font-normal leading-tight text-gray-500 dark:text-gray-400 ms-3">
+                <span className="text-base font-normal leading-tight text-gray-500  ms-3">
                   {feature}
                 </span>
               </li>

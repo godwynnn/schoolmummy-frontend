@@ -114,8 +114,8 @@ function Select({
                       placeholder={title}
                       type="text"
                       className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 
-                focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 
-                 dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                focus:border-blue-500 block w-full p-2.5    
+                 :ring-blue-500 :border-blue-500"
                     />
                     <ChevronDownIcon
                       width={13}
@@ -199,8 +199,8 @@ function Select({
               defaultValue={selected}
               id="countries"
               className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 capitalize
-             focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 
-              dark:focus:ring-blue-500 dark:focus:border-blue-500"
+             focus:border-blue-500 block w-full p-2.5    
+              :ring-blue-500 :border-blue-500"
             >
               <option value={""}>{title}</option>
               {selectOptions?.map((option, index) => (

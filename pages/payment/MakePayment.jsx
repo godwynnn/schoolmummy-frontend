@@ -80,7 +80,7 @@ function MakePayment() {
   };
 
   return (
-    <section className="bg-white py-8 antialiased dark:bg-gray-900 md:py-16 p-10">
+    <section className="bg-white py-8 antialiased  md:py-16 p-10">
       <div className="container border-b border-b-gray-200 pb-3 mb-10">
         <p className="text-xl">Make Payment</p>
       </div>
@@ -94,29 +94,29 @@ function MakePayment() {
             <div>Payment record not found</div>
           ) : (
             <div className="mx-auto max-w-2xl">
-              <h2 className="text-xl font-semibold text-gray-900 dark:text-white sm:text-2xl">
+              <h2 className="text-xl font-semibold text-gray-900  sm:text-2xl">
                 {payment.purpose}
               </h2>
 
               <div className="mt-6 sm:mt-8 lg:flex lg:items-start lg:gap-12">
                 <div className="mt-6 grow sm:mt-8 lg:mt-0">
-                  <div className="space-y-4 rounded-lg border border-gray-100 bg-gray-50 p-6 dark:border-gray-700 dark:bg-gray-800">
+                  <div className="space-y-4 rounded-lg border border-gray-100 bg-gray-50 p-6  ">
                     <div className="space-y-2">
                       <dl className="flex items-center justify-between gap-4">
-                        <dt className="text-base font-normal text-gray-500 dark:text-gray-400">
+                        <dt className="text-base font-normal text-gray-500 ">
                           Amount
                         </dt>
-                        <dd className="text-base font-medium text-gray-900 dark:text-white">
+                        <dd className="text-base font-medium text-gray-900 ">
                           ₦{payment.amount}
                         </dd>
                       </dl>
                     </div>
                     {/* 
-                    <dl className="flex items-center justify-between gap-4 border-t border-gray-200 pt-2 dark:border-gray-700">
-                      <dt className="text-base font-bold text-gray-900 dark:text-white">
+                    <dl className="flex items-center justify-between gap-4 border-t border-gray-200 pt-2 ">
+                      <dt className="text-base font-bold text-gray-900 ">
                         Total
                       </dt>
-                      <dd className="text-base font-bold text-gray-900 dark:text-white">
+                      <dd className="text-base font-bold text-gray-900 ">
                       ₦{payment.total}
                       </dd>
                     </dl> */}
@@ -126,22 +126,22 @@ function MakePayment() {
 
                   <div className="mt-6 flex items-center justify-center gap-8">
                     <img
-                      className="h-8 w-auto dark:hidden"
+                      className="h-8 w-auto "
                       src="https://flowbite.s3.amazonaws.com/blocks/e-commerce/brand-logos/visa.svg"
                       alt=""
                     />
                     <img
-                      className="hidden h-8 w-auto dark:flex"
+                      className="hidden h-8 w-auto "
                       src="https://flowbite.s3.amazonaws.com/blocks/e-commerce/brand-logos/visa-dark.svg"
                       alt=""
                     />
                     <img
-                      className="h-8 w-auto dark:hidden"
+                      className="h-8 w-auto "
                       src="https://flowbite.s3.amazonaws.com/blocks/e-commerce/brand-logos/mastercard.svg"
                       alt=""
                     />
                     <img
-                      className="hidden h-8 w-auto dark:flex"
+                      className="hidden h-8 w-auto "
                       src="https://flowbite.s3.amazonaws.com/blocks/e-commerce/brand-logos/mastercard-dark.svg"
                       alt=""
                     />
@@ -149,7 +149,7 @@ function MakePayment() {
                 </div>
               </div>
 
-              <p className="mt-6 text-center text-gray-500 dark:text-gray-400 sm:mt-8">
+              <p className="mt-6 text-center text-gray-500  sm:mt-8">
                 Payment processed by{" "}
                <strong>Paystack Limited</strong>
               </p>

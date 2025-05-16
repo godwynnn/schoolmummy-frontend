@@ -7,7 +7,7 @@ function Students({ students, campus }) {
   return (
     <div className="w-full flex flex-col items-center">
       {students?.length > 0 ? (
-        <div className="w-full md:w-xl p-4 bg-white border border-gray-200 rounded-lg shadow-sm sm:p-8 dark:bg-gray-800 dark:border-gray-700">
+        <div className="w-full md:w-xl p-4 bg-white border border-gray-200 rounded-lg shadow-sm sm:p-8  ">
           <div className="flex items-center justify-end mb-4">
           <div className="flex items-center justify-end mb-4">
             {

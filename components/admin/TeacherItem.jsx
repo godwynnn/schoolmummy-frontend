@@ -21,14 +21,14 @@ function TeacherItem({ teacher, school }) {
           )}
         </div>
         <div className="flex-1 min-w-0 ms-4">
-          <p className="text-sm font-medium text-gray-900 truncate dark:text-white">
+          <p className="text-sm font-medium text-gray-900 truncate ">
             {teacher.first_name} {teacher.last_name}
           </p>
-          <p className="text-sm text-gray-500 truncate dark:text-gray-400">
+          <p className="text-sm text-gray-500 truncate ">
             {/* {teacher.current_class.section.name} {teacher.current_class.index} */}
           </p>
         </div>
-        <div className="inline-flex items-center text-gray-900 dark:text-white">
+        <div className="inline-flex items-center text-gray-900 ">
           <Link className="text-sm" to={`/admin/teacher/profile/${school.id}/${teacher.id}`}>
             See more
           </Link>

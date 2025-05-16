@@ -61,7 +61,7 @@ function EditScore({ score, setScores }) {
 
   return (
     <form
-      className="relative bg-white rounded-lg dark:bg-gray-700"
+      className="relative bg-white rounded-lg "
       onSubmit={submitEditScoreForm}
     >
       <div className="grid grid-cols-3 gap-6">
@@ -69,7 +69,7 @@ function EditScore({ score, setScores }) {
           <label
             for="ca"
             title="Continuous Assessment"
-            className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-sm font-medium text-gray-900 "
           >
             CA
           </label>
@@ -85,7 +85,7 @@ function EditScore({ score, setScores }) {
         <div className="">
           <label
             for="test"
-            className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-sm font-medium text-gray-900 "
           >
             Test
           </label>
@@ -105,7 +105,7 @@ function EditScore({ score, setScores }) {
           <label
             for="mid_term_project"
             title="Mid-Term Project"
-            className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-sm font-medium text-gray-900 "
           >
             M-T P
           </label>
@@ -124,7 +124,7 @@ function EditScore({ score, setScores }) {
           <label
             for="mid_term_exam"
             title="Mid-Term Exam"
-            className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-sm font-medium text-gray-900 "
           >
             M-T E
           </label>
@@ -142,7 +142,7 @@ function EditScore({ score, setScores }) {
         <div className="">
           <label
             for="final_exam"
-            className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-sm font-medium text-gray-900 "
           >
             Final Exam
           </label>
@@ -172,8 +172,8 @@ function EditScore({ score, setScores }) {
         </div>
       </div>
 
-      <div className="flex items-center pt-6 space-x-3 rtl:space-x-reverse border-t mt-5 border-gray-200 rounded-b dark:border-gray-600">
-        <div className="text-center pt-6 space-x-3 rtl:space-x-reverse border-t mt-5 border-gray-200 rounded-b dark:border-gray-600">
+      <div className="flex items-center pt-6 space-x-3 rtl:space-x-reverse border-t mt-5 border-gray-200 rounded-b ">
+        <div className="text-center pt-6 space-x-3 rtl:space-x-reverse border-t mt-5 border-gray-200 rounded-b ">
           <Button text={"Save Score"} disabled={btnDisabled} />
         </div>
       </div>

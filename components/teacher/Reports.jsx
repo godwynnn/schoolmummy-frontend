@@ -67,7 +67,7 @@ function Report({ students, subjects, campusClass }) {
 
   return (
     <div>
-      <div className="flex items-center justify-between gap-5 flex-column flex-wrap md:flex-row space-y-4 md:space-y-0 pb-4 bg-white dark:bg-gray-900">
+      <div className="flex items-center justify-between gap-5 flex-column flex-wrap md:flex-row space-y-4 md:space-y-0 pb-4 bg-white ">
         <div className="flex items-center justify-between flex-column flex-wrap md:flex-row gap-2">
           {/* <SelectButtonDropdown label={"Select Subject"} items={subjects} /> */}
           <div>
@@ -122,8 +122,8 @@ function Report({ students, subjects, campusClass }) {
 
       {selectedSubject ? (
         <div className="relative overflow-x-auto shadow-md sm:rounded-lg">
-          <table className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400 mt-5">
-            <thead className="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+          <table className="w-full text-sm text-left rtl:text-right text-gray-500  mt-5">
+            <thead className="text-xs text-gray-700 uppercase bg-gray-50  ">
               <tr>
                 <th scope="col" className="px-6 py-3">
                   Name

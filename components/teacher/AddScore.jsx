@@ -104,7 +104,7 @@ function AddScore({ students, setScores, campusClass, subjects }) {
   return (
     <form
       onSubmit={submitAddScoreForm}
-      className="relative bg-white rounded-lg dark:bg-gray-700"
+      className="relative bg-white rounded-lg "
     >
       <div class="w-full items-center justify-center">
         <div class="w-full">
@@ -141,7 +141,7 @@ function AddScore({ students, setScores, campusClass, subjects }) {
           <label
             for="ca"
             title="Continuous Assessment"
-            className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-sm font-medium text-gray-900 "
           >
             CA
           </label>
@@ -157,7 +157,7 @@ function AddScore({ students, setScores, campusClass, subjects }) {
         <div className="">
           <label
             for="test"
-            className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-sm font-medium text-gray-900 "
           >
             Test
           </label>
@@ -177,7 +177,7 @@ function AddScore({ students, setScores, campusClass, subjects }) {
           <label
             for="mid_term_project"
             title="Mid-Term Project"
-            className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-sm font-medium text-gray-900 "
           >
             M-T P
           </label>
@@ -196,7 +196,7 @@ function AddScore({ students, setScores, campusClass, subjects }) {
           <label
             for="mid_term_exam"
             title="Mid-Term Exam"
-            className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-sm font-medium text-gray-900 "
           >
             M-T E
           </label>
@@ -214,7 +214,7 @@ function AddScore({ students, setScores, campusClass, subjects }) {
         <div className="">
           <label
             for="final_exam"
-            className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-sm font-medium text-gray-900 "
           >
             Final Exam
           </label>
@@ -244,7 +244,7 @@ function AddScore({ students, setScores, campusClass, subjects }) {
         </div>
       </div>
 
-      <div className="text-center pt-6 space-x-3 rtl:space-x-reverse border-t mt-5 border-gray-200 rounded-b dark:border-gray-600">
+      <div className="text-center pt-6 space-x-3 rtl:space-x-reverse border-t mt-5 border-gray-200 rounded-b ">
         <Button text={"Save Score"} disabled={btnDisabled} />
       </div>
     </form>

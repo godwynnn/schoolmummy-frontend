@@ -39,10 +39,10 @@ function ScoreItem({ score, setScores }) {
       });
   };
   return (
-    <tr className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600">
+    <tr className="bg-white border-b   border-gray-200 hover:bg-gray-50 :bg-gray-600">
       <th
         scope="row"
-        className="flex items-center px-6 py-4 text-gray-900 whitespace-nowrap dark:text-white"
+        className="flex items-center px-6 py-4 text-gray-900 whitespace-nowrap "
       >
         <div className="flex items-center">
           <div className="shrink-0">
@@ -59,10 +59,10 @@ function ScoreItem({ score, setScores }) {
             )}
           </div>
           <div className="flex-1 min-w-0 ms-4">
-            <p className="text-sm font-medium text-gray-900 truncate dark:text-white">
+            <p className="text-sm font-medium text-gray-900 truncate ">
               {score.student.first_name} {score.student.last_name}
             </p>
-            {/* <p className="text-sm text-gray-500 truncate dark:text-gray-400">
+            {/* <p className="text-sm text-gray-500 truncate ">
             {score.student.current_class.section.name}{" "}
             {score.student.current_class.index}
           </p> */}
@@ -92,7 +92,7 @@ function ScoreItem({ score, setScores }) {
               title: "Add Score",
             }))
           }
-          className="font-medium text-blue-600 dark:text-blue-500 cursor-pointer"
+          className="font-medium text-blue-600  cursor-pointer"
         >
           Edit
         </button>
@@ -111,7 +111,7 @@ function ScoreItem({ score, setScores }) {
               status: "danger",
             }))
           }
-          className="font-medium text-red-600 dark:text-red-500 cursor-pointer"
+          className="font-medium text-red-600  cursor-pointer"
         >
           Delete
         </button>

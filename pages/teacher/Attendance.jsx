@@ -202,8 +202,8 @@ function Attendance() {
       </div>
       {selectedCampus ? (
         <div className="relative overflow-x-auto shadow-md sm:rounded-lg mt-5">
-          <table className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400 mt-5">
-            <thead className="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400 text-center">
+          <table className="w-full text-sm text-left rtl:text-right text-gray-500  mt-5">
+            <thead className="text-xs text-gray-700 uppercase bg-gray-50   text-center">
               <tr>
                 <th scope="col" className="px-6 py-3">
                   Date

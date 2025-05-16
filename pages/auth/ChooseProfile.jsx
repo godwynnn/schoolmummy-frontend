@@ -51,13 +51,13 @@ function ChooseProfile() {
         <div className="">
           <div className="rounded-2xl border  p-10">
             <div className="text-left flex flex-col md:flex-wrap lg:flex-row gap-5 mt-10 justify-center">
-              <div className="max-w-sm p-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
+              <div className="max-w-sm p-6 bg-white border border-gray-200 rounded-lg shadow-sm  ">
                 <a href="#">
-                  <h5 className="mb-2 text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">
+                  <h5 className="mb-2 text-2xl font-semibold tracking-tight text-gray-900 ">
                     Student
                   </h5>
                 </a>
-                <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
+                <p className="mb-3 font-normal text-gray-700 ">
                   With this profile you will be able to check your results, join
                   classNamees and do much more.
                 </p>
@@ -66,17 +66,17 @@ function ChooseProfile() {
                   onClick={() => chooseProfile("student")}
                   textColor={"text-black"}
                   className="inline-flex items-center px-3 py-2 text-sm font-medium text-center  bg-emerald-200 rounded-lg
-                     hover:bg-emerald-300 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+                     hover:bg-emerald-300 focus:ring-4 focus:outline-none focus:ring-blue-300  :bg-blue-700 :ring-blue-800"
                 />
               </div>
 
-              <div className="max-w-sm p-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
+              <div className="max-w-sm p-6 bg-white border border-gray-200 rounded-lg shadow-sm  ">
                 <a href="#">
-                  <h5 className="mb-2 text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">
+                  <h5 className="mb-2 text-2xl font-semibold tracking-tight text-gray-900 ">
                     Teacher
                   </h5>
                 </a>
-                <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
+                <p className="mb-3 font-normal text-gray-700 ">
                   With this profile you will be able to upload scores, mark
                   attendace and do much more.
                 </p>
@@ -85,17 +85,17 @@ function ChooseProfile() {
                   onClick={() => chooseProfile("teacher")}
                   textColor={"text-black"}
                   className="inline-flex items-center px-3 py-2 text-sm font-medium text-center  bg-orange-200 rounded-lg
-                     hover:bg-orange-300 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+                     hover:bg-orange-300 focus:ring-4 focus:outline-none focus:ring-blue-300  :bg-blue-700 :ring-blue-800"
                 />
               </div>
 
-              <div className="max-w-sm p-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
+              <div className="max-w-sm p-6 bg-white border border-gray-200 rounded-lg shadow-sm  ">
                 <a href="#">
-                  <h5 className="mb-2 text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">
+                  <h5 className="mb-2 text-2xl font-semibold tracking-tight text-gray-900 ">
                     School Administrator
                   </h5>
                 </a>
-                <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
+                <p className="mb-3 font-normal text-gray-700 ">
                   {" "}
                   With this profile you will be able to upload scores, mark
                   attendace and do much more.
@@ -105,7 +105,7 @@ function ChooseProfile() {
                   onClick={() => chooseProfile("admin")}
                   textColor={"text-white"}
                   className="inline-flex items-center px-3 py-2 text-sm font-medium text-center  bg-blue-600 rounded-lg
-                     hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+                     hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300  :bg-blue-700 :ring-blue-800"
                 />
               </div>
             </div>
