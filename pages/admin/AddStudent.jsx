@@ -3,32 +3,52 @@ import { useUserContext } from "../../contexts/UserContext";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
 import Select from "../../components/Select";
-import { GET, POST, PUT } from "../../utils/request";
+import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useNavigate, useParams } from "react-router-dom";
-import { useGeolocated } from "react-geolocated";
-import { useModalContext } from "../../contexts/ModalContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import CircularLoading from "../../components/CircularLoading";
 
 function AddStudent() {
-  const {
-    ModalStatus: { isOpen, onClose, content, title },
-    setModalStatus,
-  } = useModalContext();
-
-  const { user, setUser } = useUserContext();
   const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(false);
   const params = useParams();
   const schoolId = params.sid;
   const campusId = params.cid;
-  const [gender, setGenders] = useState(["male", "female"]);
-  const [classes, setClasses] = useState([]);
-  const [allClasses, setAllClasses] = useState([]);
-  const [modes, setModes] = useState(["day", "boarding"]);
+  const [classesList, setClassesList] = useState([]);
+  const [allClasses, setAllClasses] = useState('');
+  const [gender, setGenders] = useState({
+    options: [
+      {
+        value: "male",
+        title: "Male",
+      },
+      {
+        value: "female",
+        title: "Female",
+      },
+    ],
+  });
+
+  const [modes, setModes] = useState({
+    options: [
+      {
+        value: "day",
+        title: "Day",
+      },
+      {
+        value: "boarding",
+        title: "Boarding",
+      },
+      {
+        value: "both",
+        title: "Both",
+      },
+    ],
+  });
+
   const [AddStudentForm, setAddStudentForm] = useState({
     first_name: "",
     last_name: "",
@@ -63,13 +83,13 @@ function AddStudent() {
         if (response.status == "success") {
           setAllClasses(() => response.classes);
           let classes = [];
-         
+
           for (let i = 0; i < response.classes.length; i++) {
             classes.push(
               `${response.classes[i].section.name} ${response.classes[i].index} `
             );
-          } 
-          if (classes.length >0 ) setClasses(() => classes);
+          }
+          if (classes.length > 0) setClasses(() => classes);
         } else if (response.error) {
           toastMessage("error", response.error);
         }
@@ -78,6 +98,18 @@ function AddStudent() {
         toastMessage("error", error);
       });
   }, [school, schools, campus, campusId]);
+
+  useEffect(() => {
+    if(allClasses.length>0){
+
+      setClassesList(() => ({
+        options: allClasses.map((_class, _) => ({
+          value: _class.id,
+          title: `${_class.section.name} ${_class.index}`,
+        })),
+      }));
+    }
+  }, [allClasses]);
 
   const navigate = useNavigate();
 
@@ -110,7 +142,7 @@ function AddStudent() {
       "passport_photograph",
       AddStudentForm.passport_photograph
     );
-    console.log(AddStudentFormData);
+
     POST({
       url: "/admin/students",
       body: AddStudentFormData,
@@ -152,7 +184,7 @@ function AddStudent() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {campus && classes ? (
+              {campus ? (
                 <form
                   method="post"
                   id="application-form"
@@ -213,31 +245,30 @@ function AddStudent() {
                       />
                     </div>
 
-                  
-                      <div className="col-xl-12 mt-4 ">
-                        <Select
-                          multiple={0}
-                          label={"Class *"}
-                          name={"class"}
-                          id={"class"}
-                          title={"Select Class"}
-                          options={classes}
-                          onChange={(value) => {
-                            let chosenClass = value?.split(" ");
-                            let currentClass = allClasses.filter(
-                              (selectedClass, _) =>
-                                selectedClass.index == chosenClass[1] &&
-                                selectedClass.section.name == chosenClass[0]
-                            )[0];
-                            if (currentClass)
-                              setAddStudentForm((current) => ({
-                                ...current,
-                                current_class: currentClass.id,
-                              }));
-                          }}
-                        ></Select>
-                      </div>
-                    
+                    <div className="col-xl-12 mt-4 ">
+                      <Select
+                        multiple={0}
+                        label={"Class *"}
+                        name={"class"}
+                        id={"class"}
+                        title={"Select Class"}
+                        options={classesList}
+                        onChange={(value) => {
+                          // let chosenClass = value?.split(" ");
+                          // let currentClass = allClasses.filter(
+                          //   (selectedClass, _) =>
+                          //     selectedClass.index == chosenClass[1] &&
+                          //     selectedClass.section.name == chosenClass[0]
+                          // )[0];
+                          // if (currentClass)
+                          setAddStudentForm((current) => ({
+                            ...current,
+                            current_class: value,
+                          }));
+                        }}
+                      ></Select>
+                    </div>
+
                     <div className="mt-4 ">
                       <Select
                         required
