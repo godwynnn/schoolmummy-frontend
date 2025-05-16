@@ -107,7 +107,7 @@ function School() {
               <AdminOverview />
             </TabPanel>
             <TabPanel>
-              <Students students={school.students}></Students>
+              <Students students={school.students} ></Students>
             </TabPanel>
             <TabPanel>
               <Teachers teachers={school.teachers} school={school} />
