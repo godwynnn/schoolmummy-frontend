@@ -89,6 +89,8 @@ function AddSchool() {
     user: user?.id,
   });
 
+  console.log(user)
+
 
   const payment = { status: "success" };
   const { isLoading, setIsLoading } = useLoadingContext();
@@ -121,8 +123,10 @@ function AddSchool() {
 
   return (
     <section className="">
-      <div className="container border-b border-b-gray-200 pb-3 mb-10">
-        <p className="text-lg">Add Campus</p>
+      <div className="container pb-3 ">
+        <span className="text-lg rounded-full p-1 text-xs bg-gray-200 px-3 font-semibold">
+          /Add School
+        </span>
       </div>
       {payment?.status == "success" ? (
         <div className="mt-5">

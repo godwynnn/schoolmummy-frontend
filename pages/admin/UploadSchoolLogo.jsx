@@ -25,7 +25,7 @@ function UploadSchoolLogo() {
     e.preventDefault();
     const uploadSchoolLogoFormData = new FormData();
     uploadSchoolLogoFormData.append("logo", uploadSchoolLogoForm.logo);
-    uploadSchoolLogoFormData.append("id", schoolId);
+    uploadSchoolLogoFormData.append("school_id", schoolId);
     PUT({
       url: "/admin/schools",
       body: uploadSchoolLogoFormData,
@@ -53,8 +53,10 @@ function UploadSchoolLogo() {
 
   return (
     <section className="">
-      <div className="container border-b border-b-gray-200 pb-3 mb-10">
-        <p className="text-lg">Upload School Logo</p>
+      <div className="container pb-3 ">
+        <span className="text-lg rounded-full p-1 text-xs bg-gray-200 px-3 font-semibold">
+          /Upload School Logo
+        </span>
       </div>
 
         <div className="mt-5">

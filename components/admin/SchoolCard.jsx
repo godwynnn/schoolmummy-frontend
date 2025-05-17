@@ -11,13 +11,13 @@ function SchoolCard({ school }) {
       border-neutral-200 bg-white hover:bg-gray-50"
     >
       <Link className="p-5 block" to={`/admin/school/${school.id}`}>
-        <p className="font-display mb-2 text-xl text-gray-700">{school.name}</p>{" "}
-        <div className="flex flex-row justify-items-center items-center gap-3">
-          <div className="flex rounded-full items-center justify-center w-16 h-16 border-gray-200 border">
+        <p className="font-display mb-2 text-xl text-gray-700 font-semibold">{school.name}</p>{" "}
+        <div className="flex flex-row items-center gap-3">
+          <div className="rounded-full w-10 h-10 border-gray-200 border">
             {
               school.logo ?
               <img
-                className="w-16 h-16 rounded-full "
+                className="w-10 h-10 rounded-full "
                 src={ENDPOINT + school.logo}
               />
               :
