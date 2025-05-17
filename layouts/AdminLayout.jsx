@@ -34,6 +34,7 @@ function AdminLayout({ title }) {
     GET({ url: "/admin/plan" })
       .then((response) => {
         if (response.status == "success") {
+          console.log(response.plan)
           if (!response.plan) {
             navigate("/admin/choose-plan");
           }

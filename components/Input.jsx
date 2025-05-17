@@ -18,14 +18,14 @@ function Input({
   const [currentType, setCurrentType] = useState(type || "");
   return (
     <>
-      <label htmlFor={id} className="block text-sm/6 font-medium text-gray-900">
+      {/* <label htmlFor={id} className="block text-sm/6 font-medium text-gray-900">
         {label}
-      </label>
-      <div className="mt-2 relative">
+      </label> */}
+      <div className="relative">
         <input
           value={value}
           disabled={disabled}
-          placeholder={placeholder}
+          placeholder={label}
           onChange={(e) =>
             onChange(type != "file" ? e.target.value : e.target.files[0])
           }
@@ -44,7 +44,7 @@ function Input({
         {originalType == "password" ? (
           currentType == "password" ? (
             <EyeIcon
-              width={20}
+              width={17}
               className="absolute top-2.5 right-3"
               onClick={() => {
                 setCurrentType(() => "text");
@@ -52,7 +52,7 @@ function Input({
             />
           ) : (
             <EyeSlashIcon
-              width={20}
+              width={17}
               className="absolute top-2.5 right-3"
               onClick={() => {
                 setCurrentType(() => "password");

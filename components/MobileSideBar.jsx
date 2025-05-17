@@ -42,7 +42,7 @@ export default function MobileSideBar({ menuItems }) {
           onClick={toggleDrawer("left", true)}
           className="cursor-pointer md:hidden"
           color="black"
-          width={20}
+          width={25}
         />
         <SwipeableDrawer
           anchor={"left"}
