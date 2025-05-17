@@ -3,13 +3,45 @@ import Button from "../Button";
 import LinkButton from "../LinkButton";
 import { ENDPOINT } from "../../utils/env";
 import { Link } from "react-router-dom";
+import { Switch } from "@mui/material";
+import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { PUT } from "../../utils/request";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import toastMessage from "../../utils/toast";
 
 function SchoolSettings({ school }) {
+  const { schools, setSchools } = useSchoolsContext();
+  const { setIsLoading } = useLoadingContext();
+
+  const toggleResultPinRequired = () => {
+    setIsLoading(() => true);
+    PUT({
+      url: "/admin/schools",
+      body: {require_result_pin:!school.require_result_pin,school_id:school.id},
+    })
+      .then((response) => {
+        setIsLoading(() => false);
+        if (response["status"] == "success") {
+          // toastMessage("success", "School edited successfully");
+          setSchools((current) => response.schools);
+          // navigate(`/admin/school/${school.id}`);
+        } else if (response["status"] == "error") {
+          toastMessage("error", response["error"]);
+        }
+      })
+      .catch((error) => {
+        toastMessage("error", error);
+        setIsLoading(() => false);
+      });
+  };
+
   return (
-    <section>
-      <div className="border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize">
-        <div className="flex flex-row justify-between items-center border-b border-b-gray-400 pb-2">
-          <p className="font-semibold text-lg text-gray-600">Profile</p>
+    <section className="">
+      <div className="border-gray-100  border rounded-3xl p-5 flex flex-col gap-3 capitalize">
+        <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
+          <p className="font-semibold text-sm bg-blue-50 p-1 px-2 rounded-lg">
+            Profile
+          </p>
         </div>
         <div className="flex flex-wrap gap-5">
           <p className="font-semibold">Name:</p> <p>{school?.name}</p>
@@ -24,9 +56,9 @@ function SchoolSettings({ school }) {
           <p className="font-semibold">Sections:</p>{" "}
           <p>{school?.sections.map((section) => section.name).join(", ")}</p>
         </div>
-        <div className="flex flex-wrap gap-5">
+        <div>
           <p className="font-semibold ">Logo:</p>{" "}
-          <p>
+          <p className="flex flex-wrap gap-5 mt-5">
             {" "}
             {school.logo ? (
               <>
@@ -54,6 +86,29 @@ function SchoolSettings({ school }) {
           to={`/admin/school/edit/${school.id}`}
           text={"Edit Profile"}
         />
+      </div>
+      <div className="border-gray-100  border rounded-3xl p-5 flex flex-col gap-3 mt-5">
+        <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
+          <p className="font-semibold text-sm bg-blue-50 p-1 px-2 rounded-lg">
+            Enable Features
+          </p>
+        </div>
+        <div className="w-md">
+          <div className="flex gap-5 justify-between items-center bg-gray-50 p-5 py-2 rounded-xl">
+            <div>
+              <p className="font-semibold">Require Result PIn</p> 
+              <p className="text-xs">Turn on to prompt students to enter Result PIN before viewing or downloading their Results</p>
+            </div>
+            <p>
+              {" "}
+              <Switch
+                checked={school.require_result_pin}
+                onChange={toggleResultPinRequired}
+                defaultChecked={school.require_result_pin}
+              />
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

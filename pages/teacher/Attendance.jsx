@@ -139,7 +139,7 @@ function Attendance() {
         }
       );
 
-      if (distance <= 30) {
+      if (distance <= 20) {
         POST({
           url: "/attendance/attendances",
           body: { campus_id: markAttendanceForm.campus_id },
@@ -214,12 +214,6 @@ function Attendance() {
                 <th scope="col" className="px-6 py-3">
                   Time Out
                 </th>
-                {/* <th scope="col" className="px-6 py-3">
-                  Clocked-In
-                </th>
-                <th scope="col" className="px-6 py-3">
-                  Clocked-Out
-                </th> */}
               </tr>
             </thead>
             <tbody>

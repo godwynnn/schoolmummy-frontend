@@ -6,12 +6,11 @@ const resultsContext = createContext();
 export const useResultsContext = () => useContext(resultsContext);
 export const ResultsContextProvider = ({ children }) => {
   const { user } = useUserContext();
-  const [results, setResults] = useState(null);
+  const [results, setResults] = useState('');
 
   const getResults = async () => {
     let response = await GET({ url: "/student/results" });
     if (response.status == "success") {
-        console.log(response.results)
       setResults(() => response.results);
     }
   };
@@ -23,7 +22,7 @@ export const ResultsContextProvider = ({ children }) => {
   }, []);
 
   return (
-    <resultsContext.Provider value={{ results }}>
+    <resultsContext.Provider value={{ results,setResults }}>
       {children}
     </resultsContext.Provider>
   );

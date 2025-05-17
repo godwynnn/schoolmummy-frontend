@@ -4,7 +4,7 @@ import LinkButton from "../LinkButton";
 
 function CampusSettings({ campus, school }) {
   return (
-    <section>
+    <section className="text-sm">
       <div className="border-gray-200 border rounded-3xl p-5 flex flex-col gap-3 capitalize">
         <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
         <p className="font-semibold text-sm bg-blue-50 p-1 px-2 rounded-lg">Profile</p>

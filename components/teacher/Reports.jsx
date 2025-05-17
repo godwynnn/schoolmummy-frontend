@@ -22,7 +22,6 @@ function Report({ students, subjects, campusClass }) {
   const { terms } = useTermsContext();
 
   const {
-    ModalStatus: { isOpen, onClose, content, title },
     setModalStatus,
   } = useModalContext();
   const [scores, setScores] = useState([]);

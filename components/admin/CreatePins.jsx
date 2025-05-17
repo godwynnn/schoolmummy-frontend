@@ -1,0 +1,74 @@
+import React, { useEffect, useState } from "react";
+import Input from "../Input";
+import Button from "../Button";
+import { POST } from "../../utils/request";
+import toastMessage from "../../utils/toast";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+
+
+function CreatePins({ campus, setPins }) {
+ 
+  const [createPinsForm, setCreatePinsForm] = useState({
+    campus_id: campus?.id,
+    number: "",
+  });
+
+  const [btnDisabled, setBtnDisabled] = useState(false);
+  const { isLoading, setIsLoading } = useLoadingContext();
+
+  const submitCreatePinsForm = (e) => {
+    e.preventDefault();
+    setIsLoading(() => true);
+    POST({
+      url: "/admin/pins",
+      body: createPinsForm,
+    })
+      .then((response) => {
+        setIsLoading(() => false);
+        if (response["status"] == "success") {
+          toastMessage("success", "Score added successfully");
+          setPins((_) => response.pins);
+        } else if (response["status"] == "error") {
+          toastMessage("error", response["error"]);
+        }
+      })
+      .catch((error) => {
+        toastMessage("error", error);
+        setIsLoading(() => false);
+      });
+  };
+
+
+  return (
+    <form
+      onSubmit={submitCreatePinsForm}
+      className="relative bg-white rounded-lg "
+    >
+      <div className="grid grid-cols-3 gap-3 mt-3">
+        <div className="">
+          <label
+            for="ca"
+            title="Continuous Assessment"
+            className="block mb-2 text-sm font-medium text-gray-900 "
+          >
+            Number of PINS
+          </label>
+          <Input
+            type={"number"}
+            value={createPinsForm?.number}
+            onChange={(value) =>
+              setCreatePinsForm((current) => ({ ...current, number: value }))
+            }
+          />
+        </div>
+
+      </div>
+
+      <div className="text-center pt-6 space-x-3 rtl:space-x-reverse border-t mt-5 border-gray-200 rounded-b ">
+        <Button text={"Create Pins"} disabled={btnDisabled} />
+      </div>
+    </form>
+  );
+}
+
+export default CreatePins;

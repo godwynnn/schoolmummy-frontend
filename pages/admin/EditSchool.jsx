@@ -111,7 +111,7 @@ function EditSchool() {
   const navigate = useNavigate();
 
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
-  const { isLoading, setIsLoading } = useLoadingContext();
+  const { setIsLoading } = useLoadingContext();
 
   useEffect(() => {
     let emptyFields = 0;
