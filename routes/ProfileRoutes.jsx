@@ -11,6 +11,7 @@ import ProfileConfirmCode from "../pages/profile/ProfileConfirmCode";
 import ProfileSetNewPassword from "../pages/profile/ProfileSetNewPassword";
 import ProfileSetNewEmail from "../pages/profile/ProfileSetNewEmail";
 import PageNotFound from "../pages/PageNotFound";
+import UploadProfilePicture from "../pages/profile/UploadProfilePicture";
 
 const ProfileRoutes = (
   <Route
@@ -22,6 +23,7 @@ const ProfileRoutes = (
     {/* <Route index element={<Profile />} /> */}
     <Route path="edit" element={<EditProfile />} />
     <Route path="password/change" element={<ChangePassword />} />
+    <Route path="upload-avatar" element={<UploadProfilePicture />} />
     <Route path="email/change" element={<ChangeEmail />} />
     <Route path="confirm-code" element={<ProfileConfirmCode />} />
     <Route path="password/set" element={<ProfileSetNewPassword />} />

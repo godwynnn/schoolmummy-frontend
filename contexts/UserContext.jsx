@@ -4,7 +4,9 @@ import { get_authenticated_user } from "../utils/auth";
 const UserContext = createContext();
 export const useUserContext = () => useContext(UserContext);
 export const UserContextProvider = ({ children }) => {
-  const [user, setUser] = useState( JSON.parse(localStorage.getItem("user")) || false);
+  const [user, setUser] = useState(
+    JSON.parse(localStorage.getItem("user")) || false
+  );
   useEffect(() => {
     try {
       setUser(() => JSON.parse(localStorage.getItem("user")) || false);
@@ -27,6 +29,7 @@ export const UserContextProvider = ({ children }) => {
         });
       }
     }
+    localStorage.setItem("user", JSON.stringify(user));
   }, [user]);
 
   return (
