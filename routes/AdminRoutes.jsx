@@ -29,6 +29,7 @@ import UploadSchoolLogo from "../pages/admin/UploadSchoolLogo";
 import SplashScreen from "../pages/SplashScreen";
 import UploadCampusPhoto from "../pages/admin/UploadCampusPhoto";
 import SetCampusLocation from "../pages/admin/SetCampusLocation";
+import PageNotFound from "../pages/PageNotFound";
 
 const AdminRoutes =
   <Route
@@ -65,6 +66,8 @@ const AdminRoutes =
     <Route path="profile" element={<AdminProfile />} />
     <Route path="edit-profile" element={<EditProfile />} />
     <Route path="comingsoon" element={<ComingSoon />} />
+    <Route path="*" element={<PageNotFound />} />
+
   </Route>
 
 

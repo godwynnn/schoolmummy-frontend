@@ -97,17 +97,6 @@ function Teacher() {
                 Overview
               </button>
             </Tab>
-            {/* <Tab>
-              <button
-                type="button"
-                className={`${
-                  activeTab == 1 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
-              >
-                Campuses
-              </button>
-            </Tab> */}
-
             <Tab>
               <button
                 type="button"

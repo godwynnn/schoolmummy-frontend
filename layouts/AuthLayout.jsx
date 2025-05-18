@@ -15,9 +15,9 @@ function AuthLayout() {
         </div>
         <Outlet></Outlet>
 
-        <div className="flex flex-row gap-5 items-center justify-center mt-20 text-xs">
-          <Link to={"/privacy"}>Privacy</Link> <span>|</span>
-          <Link to={"/terms"}>Terms</Link>
+        <div className="flex flex-row gap-3 items-center justify-center mt-20 text-xs">
+          <Link to={"/privacy"}>Privacy Policy</Link> <span>|</span>
+          <Link to={"/terms"}>Terms of Service</Link>
         </div>
       </div>
     </div>
