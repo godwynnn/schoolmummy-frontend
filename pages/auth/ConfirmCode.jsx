@@ -3,6 +3,8 @@ import Input from "../../components/Input";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Button from "../../components/Button";
 import toastMessage from "../../utils/toast";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import { POST } from "../../utils/request";
 
 function ConfirmCode() {
   const navigate = useNavigate();
@@ -11,15 +13,53 @@ function ConfirmCode() {
     code: "",
     email: state.email,
   });
+  const { setIsLoading } = useLoadingContext();
 
   const submitCode = (e) => {
+        setIsLoading(() => true);
+
     e.preventDefault();
-    navigate("/auth/set-new-password", { state: confirmCodeForm });
-    toastMessage("success", confirmCodeForm);
+      POST({
+      url: "/auth/confirm-code",
+      body: confirmCodeForm,
+    }).then((response) => {
+      setIsLoading(() => false);
+
+      if (response.status == "success") {
+        toastMessage("success", "Email address verified successfully");
+        setIsLoading(() => false);
+        navigate("/auth/set-new-password", { state: confirmCodeForm });
+
+      } else if (response.error) {
+        toastMessage("error", response.error);
+      }
+    });
   };
 
+    const resendCode = () => {
+      setIsLoading(() => true);
+      POST  ({
+        url: "/auth/resend-code",
+        body: confirmCodeForm,
+      })
+        .then((response) => {
+          if (response.status == "success") {
+            toastMessage("success", "Code resent successfully");
+          } else if (response.error) {
+            toastMessage("error", response.error);
+          }
+          setIsLoading(()=>false);
+        })
+        .catch((error) => {
+          toastMessage("error", error);
+  
+          setIsLoading(() => false);
+        });
+    };
   return (
     <>
+    <div className="text-center">
+
       <h2 className="mt-10 text-center text-2xl/9 font-semibold tracking-tight text-gray-900">
         Email verification
       </h2>
@@ -48,17 +88,19 @@ function ConfirmCode() {
             <Button text={"Confirm code"} textColor={"text-white"} />
           </div>
         </form>
-
-        <p className="mt-10 text-center text-sm/6 text-gray-500">
-          Remembered your password?{" "}
-          <Link
-            to="/auth/login"
-            className="font-semibold text-indigo-600 hover:text-indigo-500"
-          >
-            Login
-          </Link>
-        </p>
       </div>
+              <div className="mt-5 text-sm">
+          <p>
+            Didn't receive code?{" "}
+            <button
+              className="text-blue-500 cursor-pointer"
+              onClick={resendCode}
+            >
+              Resend
+            </button>
+          </p>
+        </div>
+    </div>
     </>
   );
 }

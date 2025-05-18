@@ -13,38 +13,35 @@ function AdminProfile() {
 
   return (
     <div className="relative container" ref={ref}>
+     <div className="pb-3 ">
+          <span className="text-lg rounded-full p-1 text-xs bg-gray-200 px-3 font-semibold">
+            /My Profile
+          </span>
+        </div>
       <Tabs
         onSelect={(index) => setActiveTab(() => index)}
         className={`flex flex-col relative`}
-        style={{
-          width: width,
-        }}
       >
         <div
-          className={`flex flex-col justify-center p-5 fixed rounded-t-4xl z-10 bg-white border-b border-b-gray-200`}
-          style={{
-            width: width,
-          }}
+          className={`flex flex-col justify-center p-5 rounded-t-4xl z-10 bg-white border-b border-b-gray-200`}
+          
         >
-          <div className="container pb-3 ">
-            <p className="text-lg">Profile</p>
-          </div>
           <TabList
             className={`flex flex-wrap justify-center gap-3 w-full bg-white`}
           >
             <Tab>
               <button
                 type="button"
-                className={`cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-black hover:text-white group text-black ${
+                className={`cursor-pointer inline-flex flex-col items-center rounded-full justify-center text-sm px-3 py-1 hover:bg-black hover:text-white group text-black ${
                     activeTab == 0 ? "bg-black text-white" : ""
                   } `}>
-                Persol Information
+                Personal
               </button>
             </Tab>
             <Tab>
               <button
                 type="button"
-                className={`cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-black hover:text-white group text-black ${
+                className={`cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 text-sm py-1 hover:bg-black hover:text-white group text-black ${
                   activeTab == 1 ? "bg-black text-white" : ""
                 } `}
               >
@@ -54,7 +51,7 @@ function AdminProfile() {
            </TabList>
         </div>
         {user && (
-          <div className="p-10 mt-36 md:mt-32 lg:mt-28">
+          <div className="mt-5">
             <TabPanel>
                <PersonalDetails user={user} />  
             </TabPanel>

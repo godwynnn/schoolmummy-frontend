@@ -37,7 +37,7 @@ export const GET = async ({ url, params }) => {
           return error.response.data;
         }
       } else {
-        toastMessage('error','An Error occured. Try again later')
+        toastMessage("error", "An Error occured. Try again later");
         return error.response.data;
       }
     });
@@ -53,7 +53,6 @@ export const POST = async ({
 }) => {
   url = ENDPOINT + url;
   let headers = { ...headersObj };
-
   const response = await axios
     .post(url, body, { withCredentials: true, headers: headers })
     .then((response) => {
@@ -75,8 +74,10 @@ export const POST = async ({
           localStorage.clear();
           return error.response.data;
         }
+      } else if (error.response.status == 404) {
+                return error.response.data;
       } else {
-        toastMessage('error','An Error occured. Try again later')
+        toastMessage("error", "An Error occured. Try again later");
         return error.response.data;
       }
     });
@@ -112,7 +113,7 @@ export const PUT = async ({
           return error.response.data;
         }
       } else {
-        toastMessage('error','An Error occured. Try again later')
+        toastMessage("error", "An Error occured. Try again later");
 
         return error.response.data;
       }
@@ -128,8 +129,8 @@ export const DELETE = async ({
   url = ENDPOINT + url;
   let headers = { ...headersObj };
   const response = await axios
-  .delete(url, { withCredentials: true, data: body })
-  .then((response) => {
+    .delete(url, { withCredentials: true, data: body })
+    .then((response) => {
       return response.data;
     })
     .catch(async (error) => {
@@ -137,8 +138,8 @@ export const DELETE = async ({
         const refresh_reponse = await refreshToken();
         if (refresh_reponse?.data["refreshed"] == true) {
           return await axios
-          .delete(url, { withCredentials: true, data: body })
-          .then((response) => {
+            .delete(url, { withCredentials: true, data: body })
+            .then((response) => {
               return response.data;
             })
             .catch((error) => {
@@ -149,7 +150,7 @@ export const DELETE = async ({
           return error.response.data;
         }
       } else {
-        toastMessage('error','An Error occured. Try again later')
+        toastMessage("error", "An Error occured. Try again later");
         return error.response.data;
       }
     });

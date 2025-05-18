@@ -21,9 +21,8 @@ function ForgotPassword() {
       .then((response) => {
         if (response.status == "success") {
           toastMessage("success", "Code sent successfully");
-          navigate("/profile/confirm-code", {
-            state: { email: email, url: "/profile/password/set" },
-            replace: true,
+          navigate("/auth/confirm-code", {
+            state: { email: email, },
           });
         } else if (response.error) {
           toastMessage("error", response.error);
@@ -37,18 +36,21 @@ function ForgotPassword() {
 
   return (
     <>
-      <h2 className="mt-10 text-center text-2xl/9 font-semibold tracking-tight text-gray-900">
+    <div className="text-center ">
+
+      <h2 className="text-3xl font-semibold tracking-tight text-gray-900">
         Change your password
       </h2>
+        <p className="text-sm mt-5">Enter your email address below to verify your account.</p>
+    </div>
 
-      <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+      <div className="sm:mx-auto sm:w-full sm:max-w-sm text-center mt-5">
         <form
           onSubmit={submitRequestCode}
           action="#"
           method="POST"
           className="space-y-6"
         >
-          <div>Enter your email address below to verify your account.</div>
           <div>
             <Input
               onChange={(value) => {

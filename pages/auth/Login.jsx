@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Input from "../../components/Input";
 import { Link, useNavigate } from "react-router-dom";
 import { POST } from "../../utils/request";
@@ -9,8 +9,10 @@ import { get_authenticated_user } from "../../utils/auth";
 
 function Login() {
   const { isLoading, setIsLoading } = useLoadingContext();
-  const { setUser } = useUserContext();
-
+  const { user, setUser } = useUserContext();
+  useEffect(() => {
+    if (user) navigate("/");
+  }, [user]);
   const [loginForm, setLoginForm] = useState({
     password: "",
     email: "",
@@ -29,6 +31,9 @@ function Login() {
             navigate("/");
             setIsLoading(() => false);
           });
+        } else if (response.in_active) {
+          setIsLoading(() => false);
+          navigate("/auth/verify-email", { state: loginForm });
         } else if (response.error) {
           toastMessage("error", response.error);
           setIsLoading(() => false);
@@ -102,7 +107,7 @@ function Login() {
         </form>
 
         <p className="mt-10 text-center text-sm/6 text-gray-500">
-          Not a member?{" "}
+          Don't have an account?{" "}
           <Link
             to="/auth/signup"
             className="font-semibold text-indigo-600 hover:text-indigo-500"

@@ -4,9 +4,11 @@ import Button from "../Button";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useModalContext } from "../../contexts/ModalContext";
 
 
 function CreatePins({ campus, setPins }) {
+   const { setModalStatus } = useModalContext();
  
   const [createPinsForm, setCreatePinsForm] = useState({
     campus_id: campus?.id,
@@ -26,8 +28,9 @@ function CreatePins({ campus, setPins }) {
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-          toastMessage("success", "Score added successfully");
+          toastMessage("success", "PIN(s) created successfully");
           setPins((_) => response.pins);
+          setModalStatus(()=>({isOpen:false}))
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

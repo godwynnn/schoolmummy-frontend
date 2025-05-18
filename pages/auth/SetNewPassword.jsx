@@ -3,70 +3,81 @@ import Input from "../../components/Input";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import toastMessage from "../../utils/toast";
 import Button from "../../components/Button";
+import { POST } from "../../utils/request";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 
 function SetNewPassword() {
-    const navigate = useNavigate()
-    const {state} = useLocation()  
-    const [confirmCodeForm, setNewPasswordForm] = useState({
-        code:'',
-        password:'',
-        email:state.email
-    })
+  const navigate = useNavigate();
+  const { state } = useLocation();
+  const [confirmCodeForm, setNewPasswordForm] = useState({
+    code: state.code,
+    password: "",
+    email: state.email,
+  });
+  const { setIsLoading } = useLoadingContext();
+  console.log(confirmCodeForm);
+  const submitNewPassword = (e) => {
+    e.preventDefault();
+    setIsLoading(true);
 
-    const submitNewPassword = (e) => {
-        e.preventDefault();
-        // navigate('/auth/set-new-password', {state:} setNewPasswordForm)
-        toastMessage('success',confirmCodeForm)
-    //     POST('/api/user/login',{email:email}).
-    //     then( ({status,msg})=> {
-    //        toastMessage(status,msg)    
-    //        navigate('/')
-    // }
-    // )
-    }
+    POST({ url: "/auth/set-password", body: confirmCodeForm })
+      .then((response) => {
+        if (response.status == "success") {
+          toastMessage("success", "Password changed successfully");
+          navigate('/');
+        } else if (response.error) {
+          toastMessage("error", response.error);
+        }
+        setIsLoading(false);
+      })
+      .catch(() => {
+        setIsLoading(false);
+      });
+  };
 
+  return (
+    <>
+   <div className="text-center ">
 
-    return (
-        <>
-            <div className="flex min-h-full flex-1 flex-col justify-center px-6 py-12 lg:px-8">
-                <div className="sm:mx-auto sm:w-full sm:max-w-sm">
-                    <img
-                        alt="Your Company"
-                        src="/images/lyron_logo.png"
-                        className="mx-auto h-10 w-auto"
-                    />
-                    <h2 className="mt-10 text-center text-2xl/9 font-semibold tracking-tight text-gray-900">
-                        Change password
-                    </h2>
-                </div>
+      <h2 className="text-3xl font-semibold tracking-tight text-gray-900">
+        Set New Password
+      </h2>
+        <p className="text-sm">Enter new Password below.</p>
+    </div>
+      <div className="sm:mx-auto sm:w-full sm:max-w-sm text-center mt-10">
+        <form onSubmit={submitNewPassword} method="POST" className="space-y-6">
+          <div>
+            <Input
+             onChange={(value) => {
+                setNewPasswordForm((current) => ({
+                  ...current,
+                  password: value,
+                }));
+              }}
+              label={"New password"}
+              id={"password"}
+              type={"password"}
+              name={"password"}
+              required={"1"}
+            ></Input>
+          </div>
+          <div>
+            <Button text={"Set new password"} textColor={"text-white"} />
+          </div>
+        </form>
 
-                <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
-                    <form onSubmit={submitNewPassword} method="POST" className="space-y-6">
-                        <div>
-                            Enter new password
-                        </div>
-                        <div>
-                            <Input label={'New password'} id={'password'} type={'password'} name={'password'} required={'1'} ></Input>
-                        </div>
-                        <div>
-                            <Button text={'Set new password'} textColor={'text-white'}  />
-                               
-                        </div>
-                    </form>
-
-                    <p className="mt-10 text-center text-sm/6 text-gray-500">
-                        Remembered your password?{" "}
-                        <Link
-                            to="/auth/login"
-                            className="font-semibold text-indigo-600 hover:text-indigo-500"
-                        >
-                            Login
-                        </Link>
-                    </p>
-                </div>
-            </div>
-        </>
-    );
+        <p className="mt-10 text-center text-sm/6 text-gray-500">
+          Remembered your password?{" "}
+          <Link
+            to="/auth/login"
+            className="font-semibold text-indigo-600 hover:text-indigo-500"
+          >
+            Login
+          </Link>
+        </p>
+      </div>
+    </>
+  );
 }
 
 export default SetNewPassword;

@@ -16,7 +16,7 @@ function VerifyEmail() {
   const { state } = useLocation();
   const [verifyEmailForm, setVerifyEmailForm] = useState({
     code: "",
-    email: state.email,
+    email: state?.email,
   });
   const submitVerifyEmailForm = (e) => {
     setIsLoading(() => true);
@@ -25,6 +25,8 @@ function VerifyEmail() {
       url: "/auth/verify-email",
       body: verifyEmailForm,
     }).then((response) => {
+      setIsLoading(() => false);
+
       if (response.status == "success") {
         toastMessage("success", "Email address verified successfully");
         setIsLoading(() => true);
@@ -35,11 +37,12 @@ function VerifyEmail() {
           .then((response) => {
             if (response.status == "success") {
               get_authenticated_user().then((user) => {
-                localStorage.setItem("user", JSON.stringify(user));
-                setUser(() => user);
+               setUser(() => user) 
+               localStorage.setItem("user", JSON.stringify(user));
+                ;
               });
               toastMessage("success", "Logged in successfully");
-                setIsLoading(() => false);
+              setIsLoading(() => false);
 
               navigate("/");
             } else if (response.error) {
@@ -54,14 +57,34 @@ function VerifyEmail() {
         toastMessage("error", response.error);
       }
     });
-    setIsLoading(false);
+  };
+
+  const resendCode = () => {
+    setIsLoading(() => true);
+    POST({
+      url: "/auth/resend-code",
+      body: verifyEmailForm,
+    })
+      .then((response) => {
+        if (response.status == "success") {
+          toastMessage("success", "Code resent successfully");
+        } else if (response.error) {
+          toastMessage("error", response.error);
+        }
+        setIsLoading(false);
+      })
+      .catch((error) => {
+        toastMessage("error", error);
+
+        setIsLoading(() => false);
+      });
   };
   return (
     <>
       <p className="mt-10 text-center text-4xl font-semibold text-gray-900">
         Email verification
       </p>
-      <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+      <div className="sm:mx-auto sm:w-full sm:max-w-sm text-center">
         <form
           onSubmit={submitVerifyEmailForm}
           method="POST"
@@ -69,7 +92,7 @@ function VerifyEmail() {
         >
           <div>
             Check your email{" "}
-            <span className="font-semibold">{state.email}</span> for 4-digits
+            <span className="font-semibold">{state?.email}</span> for 4-digits
             code sent to you.
           </div>
           <div>
@@ -91,13 +114,20 @@ function VerifyEmail() {
           </div>
 
           <div>
-            <Button
-              text={"Confirm code"}
-              textColor={"text-white"}
-              className="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:border-2 focus-visible:border-offset-2 focus-visible:border-indigo-600"
-            />
+            <Button text={"Confirm code"} textColor={"text-white"} />
           </div>
         </form>
+        <div className="mt-5 text-sm">
+          <p>
+            Didn't receive code?{" "}
+            <button
+              className="text-blue-500 cursor-pointer"
+              onClick={resendCode}
+            >
+              Resend
+            </button>
+          </p>
+        </div>
       </div>
     </>
   );

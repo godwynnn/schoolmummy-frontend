@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import { get_authenticated_user } from "../utils/auth";
 
 const UserContext = createContext();

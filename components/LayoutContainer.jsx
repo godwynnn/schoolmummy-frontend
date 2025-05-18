@@ -30,7 +30,7 @@ function LayoutContainer({ menuItems, userAccountMenuItems, Header }) {
         </div>
         <div className="mt-16 md:p-5 overflow-hidden" ref={ref}>
           <div
-            className={`overflow-y-auto h-full flex flex-col fixed bg-white md:rounded-4xl xl:px-32 px-5 pt-10 pb-32`}
+            className={`overflow-y-auto h-full flex flex-col fixed bg-white md:rounded-4xl xl:px-32 px-5 pt-5 pb-32`}
             style={{
               width: width,
             }}

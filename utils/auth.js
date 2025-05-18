@@ -54,3 +54,21 @@ export const registerUser = async (
     alert("error registering user");
   }
 };
+
+export const resendCode = (body) => {
+    POST({
+      url: "/auth/resend-code",
+      body: body,
+    })
+      .then((response) => {
+        if (response.status == "success") {
+          toastMessage("success", "Code resent successfully");
+        } else if (response.error) {
+          toastMessage("error", response.error);
+        }
+      })
+      .catch((error) => {
+        toastMessage("error", error);
+
+      });
+  };

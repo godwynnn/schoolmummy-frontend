@@ -11,7 +11,7 @@ function Schools() {
   const { schools } = useSchoolsContext();
   return (
     <div className="flex flex-col">
-      <div className="container border-b border-b-gray-200 pb-3 flex flex-wrap items-center justify-between">
+      <div className="pb-3 flex flex-wrap items-center justify-between">
         <div className="pb-3 ">
           <span className="text-lg rounded-full p-1 text-xs bg-gray-200 px-3 font-semibold">
             /My Schools

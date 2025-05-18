@@ -9,15 +9,15 @@ function Dashboard() {
   const { user } = useUserContext();
   // const schools = '';
   return (
-    <div className="p-5 flex flex-col items-center">
+    <div className="flex flex-col items-center">
       <div className="container pb-3 ">
         <span className="text-lg rounded-full p-1 text-xs bg-gray-200 px-3 font-semibold">
           /Dashboard
         </span>
       </div>
       {schools?.length > 0 ? (
-        <div className="flex flex-wrap justify-center gap-10">
-          <div className="shadow-lg rounded-xl xl:p-6 p-4 sm:w-full md:w-[400px] bg-white relative z-20 md:mt-0 sm:-mt-5 mt-4 ">
+        <div className="flex flex-wrap flex-row justify-center gap-5 w-full">
+          <div className="shadow-lg rounded-xl xl:p-6 p-4 sm:w-[33%] w-[47%] md:w-[400px] bg-white relative">
             <p className="text-base leading-4 text-gray-600">Students</p>
             <div className="flex flex-row justify-between gap-10 justify-items-center xl:mt-4 mt-2">
               <p className="text-3xl font-semibold text-gray-800">15K</p>
@@ -29,7 +29,7 @@ function Dashboard() {
               </Link>
             </div>
           </div>
-          <div className="shadow-lg rounded-xl xl:p-6 p-4 sm:w-full md:w-[400px] bg-white relative z-20 md:mt-0 sm:-mt-5 mt-4 ">
+          <div className="shadow-lg rounded-xl xl:p-6 p-4 sm:w-[33%] w-[47%] md:w-[400px] bg-white relative">
             <p className="text-base leading-4 text-gray-600">Teachers</p>
             <div className="flex flex-row justify-between gap-10 justify-items-center xl:mt-4 mt-2">
               <p className="text-3xl font-semibold text-gray-800">15K</p>

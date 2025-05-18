@@ -5,6 +5,7 @@ import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import Select from "../../components/Select";
+import Button from "../../components/Button";
 
 function Signup() {
   const { isLoading, setIsLoading } = useLoadingContext();
@@ -37,120 +38,116 @@ function Signup() {
   };
   return (
     <>
-      <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
-        <h2 className="mt-10 text-center text-4xl font-semibold tracking-tight text-gray-900">
-          Create account
-        </h2>
-        <form
-          onSubmit={submitSignupForm}
-          method="POST"
-          className="space-y-6 mt-10"
-        >
-          <div>
-            <Input
-              label={"First name"}
-              id={"first_name"}
-              type={"text"}
-              placeholder="Enter first name"
-              name={"first_name"}
-              required={"1"}
-              value={signupForm.first_name}
-              onChange={(value) => {
-                setSignupForm((current) => ({
-                  ...current,
-                  first_name: value,
-                }));
-              }}
-            ></Input>
-          </div>
-          <div>
-            <Input
-              label={"Last name"}
-              id={"last_name"}
-              type={"text"}
-              placeholder="Enter your last name"
-              name={"last_name"}
-              required={"1"}
-              value={signupForm.last_name}
-              onChange={(value) => {
-                setSignupForm((current) => ({
-                  ...current,
-                  last_name: value,
-                }));
-              }}
-            ></Input>
-          </div>
-          <div>
-            <Input
-              label={"Email address"}
-              id={"email"}
-              type={"email"}
-              placeholder={"Enter email address"}
-              name={"email"}
-              required={"1"}
-              value={signupForm.email}
-              onChange={(value) => {
-                setSignupForm((current) => ({
-                  ...current,
-                  email: value,
-                }));
-              }}
-            ></Input>
-          </div>
-          <div className="mt-4 ">
-            <Select
-              label={"Gender *"}
-              name={"gender-accepted"}
-              id={"gender-accepted"}
-              title={"Select gender"}
-              options={gender}
-              setOptions={setGenders}
-              value={signupForm.gender}
-              onChange={(value) => {
-                setSignupForm((current) => ({
-                  ...current,
-                  gender: value,
-                }));
-              }}
-            ></Select>
-          </div>
-          <div>
-            <Input
-              label={"Password"}
-              id={"password"}
-              type={"password"}
-              placeholder={"Enter password"}
-              name={"password"}
-              required={"1"}
-              value={signupForm.password}
-              onChange={(value) => {
-                setSignupForm((current) => ({
-                  ...current,
-                  password: value,
-                }));
-              }}
-            ></Input>
-          </div>
-          <div>
-            <button
-              type="submit"
-              className="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:border-2 focus-visible:border-offset-2 focus-visible:border-indigo-600"
-            >
-              Sign up
-            </button>
-          </div>
-        </form>
+      <p className="text-center text-3xl font-semibold tracking-tight text-gray-900">
+        Create Account
+      </p>
+      <form
+        onSubmit={submitSignupForm}
+        method="POST"
+        className="space-y-6 mt-10"
+      >
+        <div>
+          <Input
+            label={"First name"}
+            id={"first_name"}
+            type={"text"}
+            placeholder="Enter first name"
+            name={"first_name"}
+            required={"1"}
+            value={signupForm.first_name}
+            onChange={(value) => {
+              setSignupForm((current) => ({
+                ...current,
+                first_name: value,
+              }));
+            }}
+          ></Input>
+        </div>
+        <div>
+          <Input
+            label={"Last name"}
+            id={"last_name"}
+            type={"text"}
+            placeholder="Enter your last name"
+            name={"last_name"}
+            required={"1"}
+            value={signupForm.last_name}
+            onChange={(value) => {
+              setSignupForm((current) => ({
+                ...current,
+                last_name: value,
+              }));
+            }}
+          ></Input>
+        </div>
+        <div>
+          <Input
+            label={"Email address"}
+            id={"email"}
+            type={"email"}
+            placeholder={"Enter email address"}
+            name={"email"}
+            required={"1"}
+            value={signupForm.email}
+            onChange={(value) => {
+              setSignupForm((current) => ({
+                ...current,
+                email: value,
+              }));
+            }}
+          ></Input>
+        </div>
+        <div className="mt-4 ">
+          <Select
+            label={"Gender *"}
+            name={"gender-accepted"}
+            id={"gender-accepted"}
+            title={"Select gender"}
+            options={gender}
+            setOptions={setGenders}
+            value={signupForm.gender}
+            onChange={(value) => {
+              setSignupForm((current) => ({
+                ...current,
+                gender: value,
+              }));
+            }}
+          ></Select>
+        </div>
+        <div>
+          <Input
+            label={"Password"}
+            id={"password"}
+            type={"password"}
+            placeholder={"Enter password"}
+            name={"password"}
+            required={"1"}
+            value={signupForm.password}
+            onChange={(value) => {
+              setSignupForm((current) => ({
+                ...current,
+                password: value,
+              }));
+            }}
+          ></Input>
+        </div>
+        <div className="text-center">
+          <Button
+            text={"Sign up"}
+            type="submit"
+          />
+        </div>
+      </form>
 
-        <p className="mt-10 text-center text-sm/6 text-gray-500">
-          Already have an account?{" "}
-          <Link
-            to="/auth/login"
-            className="font-semibold text-indigo-600 hover:text-indigo-500"
-          >
-            login
-          </Link>
-        </p>
-      </div>
+      <p className="mt-10 text-center text-sm/6 text-gray-500">
+        Already have an account?{" "}
+        <Link
+          to="/auth/login"
+          className="font-semibold text-indigo-600 hover:text-indigo-500"
+        >
+          login
+        </Link>
+      </p>
     </>
   );
 }

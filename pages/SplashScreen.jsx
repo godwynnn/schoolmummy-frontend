@@ -9,7 +9,7 @@ function SplashScreen({ Element }) {
   const navigate = useNavigate();
   const { user, setUser } = useUserContext();
   const { setIsLoading } = useLoadingContext();
-
+  
   useEffect(() => {
     if (!user) navigate("/auth/login");
   }, [user]);
