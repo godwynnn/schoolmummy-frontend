@@ -28,20 +28,19 @@ function UserAccountMenu({ menuItems }) {
 
   return (
     <div
-      className="flex justify-end flex-1 flex-row
-               pr-5"
+      className="flex justify-end flex-1 flex-row"
     >
       <Popover className={""}>
         <PopoverButton className="cursor-pointer hover:text-gray-900 rounded-md text-sm flex items-center justify-items-center outline-0">
-                     <p className="p-3 pl-5">
+                     <p className="">
               {user.avatar ? (
                 <img
-                  className="md:w-10 md:h-10 h-10 w-10 mx-auto rounded-full"
+                  className="md:w-10 md:h-10 h-10 w-10 rounded-full"
                   src={ENDPOINT + user.avatar}
                   alt={user.first_name}
                 />
               ) : (
-                <div className="md:w-10 md:h-10 h-10 w-10 rounded-full mx-auto bg-green-200 border-3 border-green-100 items-center justify-center flex">
+                <div className="md:w-10 md:h-10 h-10 w-10 rounded-full bg-blue-50 border-3 border-green-100 items-center justify-center flex">
                   <span className="text-2xl">{user?.first_name[0]}</span>
                 </div>
               )}
@@ -50,7 +49,7 @@ function UserAccountMenu({ menuItems }) {
         </PopoverButton>
         <PopoverPanel
           transition
-          className="overflow-y-auto absolute bg-white w-[300px] drop-shadow-2xl flex-col mt-7 rounded-3xl flex right-2 transition data-closed:translate-y-1 data-closed:opacity-0 data-enter:duration-200 data-enter:ease-out data-leave:duration-150 data-leave:ease-in"
+          className="overflow-y-auto absolute bg-white w-[300px] drop-shadow-2xl flex-col mt-2 rounded-3xl flex right-0 transition data-closed:translate-y-1 data-closed:opacity-0 data-enter:duration-200 data-enter:ease-out data-leave:duration-150 data-leave:ease-in"
         >
           <div className="">
             <p className="p-3 pl-5">
@@ -61,7 +60,7 @@ function UserAccountMenu({ menuItems }) {
                   alt={user.first_name}
                 />
               ) : (
-                <div className="md:w-15 md:h-15 h-15 w-15 rounded-full mx-auto bg-green-200 items-center justify-center flex">
+                <div className="md:w-15 md:h-15 h-15 w-15 rounded-full mx-auto bg-blue-50 items-center justify-center flex">
                   <span className="text-4xl">{user?.first_name[0]}</span>
                 </div>
               )}

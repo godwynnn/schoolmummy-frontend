@@ -3,17 +3,17 @@ import React from "react";
 function Privacy() {
   return (
     <div className="text-sm">
-      <h1 className="text-3xl text-center">
+      <h1 className="text-2xl md:text-3xl text-center">
         <strong>Privacy Policy for SchoolMummy (Nigeria)</strong>
       </h1>
-      <p className="mt-5 rounded-3xl w-max">
+      <p className="mt-10 rounded-3xl w-max">
         <strong>Effective Date:</strong> April 18th, 2025
         <br />
         <strong>Last Updated:</strong> April 18th, 2025
       </p>
 
       <div className="p-5 rounded-lg bg-gray-50 mt-5">
-        <h2 className="text-xl font-semibold">1. Introduction</h2>
+        <h2 className="md:text-xl text-lg font-semibold">1. Introduction</h2>
         <p className="mt-5">
           Welcome to <strong>SchoolMummy</strong> — your comprehensive school
           management and learning platform. We are committed to safeguarding the
@@ -33,7 +33,7 @@ function Privacy() {
         </p>
       </div>
       <div className="p-5 rounded-lg bg-gray-50 mt-5">
-        <h2 className="text-xl font-semibold">2. Applicability</h2>
+        <h2 className="md:text-xl text-lg font-semibold">2. Applicability</h2>
         <p>
           This Privacy Policy applies to all individuals and institutions using
           SchoolMummy in Nigeria. It includes users accessing the platform
@@ -42,7 +42,7 @@ function Privacy() {
       </div>
 
       <div className="p-5 rounded-lg bg-gray-50 mt-5">
-        <h2 className="text-xl font-semibold">
+        <h2 className="md:text-xl text-lg font-semibold">
           3. What Information We Collect
         </h2>
         <p>
@@ -50,7 +50,7 @@ function Privacy() {
           to provide our services. The types of data we collect include:
         </p>
       
-        <h3 className="text-lg font-semibold">3.1 Personal Data</h3>
+        <h3 className="md:text-lg font-semibold">3.1 Personal Data</h3>
         <ul>
           <li>
             <p>Full name</p>
@@ -80,7 +80,7 @@ function Privacy() {
             <p>Teacher/staff employment data</p>
           </li>
         </ul>
-        <h3 className="text-lg font-semibold">
+        <h3 className="md:text-lg font-semibold">
           3.2 Technical and Usage Information
         </h3>
         <ul>
@@ -102,7 +102,7 @@ function Privacy() {
         </ul>
       </div>
       <div className="p-5 rounded-lg bg-gray-50 mt-5">
-        <h2 className="text-xl font-semibold">
+        <h2 className="md:text-xl text-lg font-semibold">
           4. Lawful Basis for Data Processing
         </h2>
         <p>
@@ -143,7 +143,7 @@ function Privacy() {
         </ul>
       </div>
       <div className="p-5 rounded-lg bg-gray-50 mt-5">
-        <h2 className="text-xl font-semibold">
+        <h2 className="md:text-xl text-lg font-semibold">
           5. How We Use Your Information
         </h2>
         <p>We use the information we collect to:</p>
@@ -174,7 +174,7 @@ function Privacy() {
         </ul>
       </div>
       <div className="p-5 rounded-lg bg-gray-50 mt-5">
-        <h2 className="text-xl font-semibold">
+        <h2 className="md:text-xl text-lg font-semibold">
           6. Consent and Parental Control
         </h2>
         <p>
@@ -189,26 +189,26 @@ function Privacy() {
         </p>
       </div>
       <div className="p-5 rounded-lg bg-gray-50 mt-5">
-        <h2 className="text-xl font-semibold">
+        <h2 className="md:text-xl text-lg font-semibold">
           7. Data Sharing and Disclosure
         </h2>
         <p>
           We do <strong>not</strong> sell personal data to third parties.
           However, data may be shared in the following circumstances:
         </p>
-        <h3 className="text-lg font-semibold">
+        <h3 className="md:text-lg font-semibold">
           7.1 With Schools and Educators
         </h3>
         <p>
           Relevant data is shared with authorized school personnel for academic,
           administrative, and welfare purposes.
         </p>
-        <h3 className="text-lg font-semibold">7.2 With Parents/Guardians</h3>
+        <h3 className="md:text-lg font-semibold">7.2 With Parents/Guardians</h3>
         <p>
           Information relevant to a student’s academic progress, attendance, or
           behavior may be shared with the designated guardian(s).
         </p>
-        <h3 className="text-lg font-semibold">
+        <h3 className="md:text-lg font-semibold">
           7.3 With Third-Party Service Providers
         </h3>
         <p>
@@ -216,7 +216,7 @@ function Privacy() {
           technical support, etc. These providers are bound by data protection
           agreements.
         </p>
-        <h3 className="text-lg font-semibold">
+        <h3 className="md:text-lg font-semibold">
           7.4 Legal and Regulatory Requirements
         </h3>
         <p>
@@ -225,7 +225,7 @@ function Privacy() {
         </p>
       </div>
       <div className="p-5 rounded-lg bg-gray-50 mt-5">
-        <h2 className="text-xl font-semibold">8. Data Retention</h2>
+        <h2 className="md:text-xl text-lg font-semibold">8. Data Retention</h2>
         <p>
           We retain personal data only for as long as it is necessary to fulfill
           educational, legal, or contractual obligations.
@@ -237,7 +237,7 @@ function Privacy() {
         </p>
       </div>
       <div className="p-5 rounded-lg bg-gray-50 mt-5">
-        <h2 className="text-xl font-semibold">9. Data Security</h2>
+        <h2 className="md:text-xl text-lg font-semibold">9. Data Security</h2>
         <p>
           We implement reasonable and appropriate security measures to protect
           your data, including:
@@ -258,7 +258,7 @@ function Privacy() {
         </ul>
       </div>
       <div className="p-5 rounded-lg bg-gray-50 mt-5">
-        <h2 className="text-xl font-semibold">
+        <h2 className="md:text-xl text-lg font-semibold">
           10. Your Rights Under Nigerian Law
         </h2>
         <p>As a data subject under the NDPA, you have the right to:</p>
@@ -290,7 +290,7 @@ function Privacy() {
         </p>
       </div>
       <div className="p-5 rounded-lg bg-gray-50 mt-5">
-        <h2 className="text-xl font-semibold">11. Cookies and Tracking</h2>
+        <h2 className="md:text-xl text-lg font-semibold">11. Cookies and Tracking</h2>
         <p>
           SchoolMummy uses cookies to improve user experience and system
           performance. You may disable cookies in your browser settings, though
@@ -298,7 +298,7 @@ function Privacy() {
         </p>
       </div>
       <div className="p-5 rounded-lg bg-gray-50 mt-5">
-        <h2 className="text-xl font-semibold">
+        <h2 className="md:text-xl text-lg font-semibold">
           12. International Data Transfers
         </h2>
         <p>
@@ -309,7 +309,7 @@ function Privacy() {
         </p>
       </div>
       <div className="p-5 rounded-lg bg-gray-50 mt-5">
-        <h2 className="text-xl font-semibold">13. Third-Party Links</h2>
+        <h2 className="md:text-xl text-lg font-semibold">13. Third-Party Links</h2>
         <p>
           Our platform may include links to third-party websites. We are not
           responsible for the privacy practices of these websites. Please review
@@ -317,7 +317,7 @@ function Privacy() {
         </p>
       </div>
       <div className="p-5 rounded-lg bg-gray-50 mt-5">
-        <h2 className="text-xl font-semibold">
+        <h2 className="md:text-xl text-lg font-semibold">
           14. Changes to This Privacy Policy
         </h2>
         <p>
@@ -328,7 +328,7 @@ function Privacy() {
         </p>
       </div>
       <div className="p-5 rounded-lg bg-gray-50 mt-5">
-        <h2 className="text-xl font-semibold">15. Contact Us</h2>
+        <h2 className="md:text-xl text-lg font-semibold">15. Contact Us</h2>
         <p>
           If you have questions, requests, or complaints about this Privacy
           Policy or our data practices, please contact:

@@ -17,7 +17,7 @@ function Dashboard() {
       </div>
       {schools?.length > 0 ? (
         <div className="flex flex-wrap flex-row justify-center gap-5 w-full">
-          <div className="shadow-lg rounded-xl xl:p-6 p-4 sm:w-[33%] w-[47%] md:w-[400px] bg-white relative">
+          <div className="shadow-lg rounded-xl xl:p-6 p-4 sm:w-[33%] w-[45%] md:w-[400px] bg-white relative">
             <p className="text-base leading-4 text-gray-600">Students</p>
             <div className="flex flex-row justify-between gap-10 justify-items-center xl:mt-4 mt-2">
               <p className="text-3xl font-semibold text-gray-800">15K</p>
