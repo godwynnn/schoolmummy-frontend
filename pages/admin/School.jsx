@@ -45,7 +45,7 @@ function School() {
           // }}
         >
           <TabList
-            className={`flex flex-wrap gap-3 w-full bg-white`}
+            className={`flex flex-wrap md:gap-3 gap-1 w-full bg-white`}
           >
             <Tab>
               <button

@@ -26,7 +26,7 @@ function ModalDialog() {
     ModalStatus: { isOpen, onClose, content, title },
     setModalStatus,
   } = useModalContext();
-  
+
   return (
     <div>
       <Modal
@@ -41,27 +41,24 @@ function ModalDialog() {
       >
         <Box
           className={
-            " p-10 outline-0 relative w-full md:w-lg h-screen overflow-y-auto"
+            " p-5 outline-0 relative w-full md:w-lg h-screen overflow-y-auto"
           }
         >
           <div className="bg-white rounded-2xl p-5">
+            <div className="flex flex-row gap-5 justify-between items-start border-b border-b-neutral-300 pb-2">
+              <Typography id="modal-modal-title" variant="h6" component="h2">
+                <p className="font-semibold">{title}</p>
+              </Typography>
 
-          <div className="flex flex-row gap-5 justify-between items-start border-b border-b-neutral-300 pb-2">
-          <Typography id="modal-modal-title" variant="h6" component="h2">
-            <p className="font-semibold">{title}</p>
-          </Typography>
-
-          <XMarkIcon
-            className="cursor-pointer"
-            width={30}
-            onClick={() =>
-              setModalStatus((current) => ({ isOpen: false }))
-            }
-          ></XMarkIcon>
-          </div>
-          <Typography id="modal-modal-description" sx={{ mt: 2 }}>
-            {content}
-          </Typography>
+              <XMarkIcon
+                className="cursor-pointer"
+                width={30}
+                onClick={() => setModalStatus((current) => ({ isOpen: false }))}
+              ></XMarkIcon>
+            </div>
+            <Typography id="modal-modal-description" sx={{ mt: 2 }}>
+              {content}
+            </Typography>
           </div>
         </Box>
       </Modal>

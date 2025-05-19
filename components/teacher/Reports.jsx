@@ -15,7 +15,6 @@ function Report({ students, subjects, campusClass }) {
   const [selectedSubject, setSelectedSubject] = useState("");
   const [subjectScores, setSubjectScores] = useState("");
   const [filteredSubjectScores, setFilteredSubjectScores] = useState([]);
-
   const { setIsLoading } = useLoadingContext();
   const { terms } = useTermsContext();
 
@@ -24,7 +23,7 @@ function Report({ students, subjects, campusClass }) {
   } = useModalContext();
   const [scores, setScores] = useState([]);
   useEffect(() => {
-    if (subjects.length > 0) {
+    if (subjects?.length > 0) {
       setSubjectsList(() => ({
         options: subjects.map((subject) => ({
           value: subject.id,
@@ -41,7 +40,7 @@ function Report({ students, subjects, campusClass }) {
       params: {
         term_id: terms?.filter((term, _) => term.is_current)[0].id,
         subject_id: selectedSubject,
-        class_id: campusClass.class.id,
+        class_id: campusClass?.class?.id,
       },
     }).then((response) => {
       setIsLoading(() => false);
@@ -55,10 +54,10 @@ function Report({ students, subjects, campusClass }) {
 
   useEffect(() => {
     setSubjectScores(() =>
-      scores.filter((score, _) => score.subject == selectedSubject)
+      scores.filter((score, _) => score.subject.id == selectedSubject)
     );
     setFilteredSubjectScores(() =>
-      scores.filter((score, _) => score.subject == selectedSubject)
+      scores.filter((score, _) => score.subject.id == selectedSubject)
     );
   }, [selectedSubject, scores]);
 

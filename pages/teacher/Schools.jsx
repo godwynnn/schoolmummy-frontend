@@ -9,11 +9,12 @@ import { useSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesC
 function Schools() {
   const { user } = useUserContext();
   const { schoolProfiles } = useSchoolProfilesContext();
+  document.title = 'Schools - SchoolMummy'
   return (
     <div className="">
       <div className="container pb-3 ">
-        <span className="text-lg rounded-full p-1 bg-gray-200 px-3 font-semibold">
-          /Schools
+        <span className="text-xl font-semibold">
+          Schools
         </span>
       </div>
 <div className="mt-10">

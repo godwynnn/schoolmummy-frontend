@@ -9,6 +9,7 @@ import Button from "../../components/Button";
 
 function Signup() {
   const { isLoading, setIsLoading } = useLoadingContext();
+  document.title = 'SignUp - SchoolMummy'
 
   const [signupForm, setSignupForm] = useState({
     first_name: "",

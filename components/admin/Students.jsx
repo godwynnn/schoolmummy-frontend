@@ -7,14 +7,14 @@ function Students({ students, campus }) {
   return (
     <div className="w-full flex flex-col items-center">
       {students?.length > 0 ? (
-        <div className="w-full md:w-xl p-4 bg-white border border-gray-200 rounded-lg shadow-sm sm:p-8  ">
+        <div className="w-full md:w-xl p-4 bg-white sm:p-8  ">
           <div className="flex items-center justify-end mb-4">
-          <div className="flex items-center justify-end mb-4">
+          <div className="flex items-center mb-4">
             {
               campus &&
           <LinkButton
             text={'Add Student'}
-              to={`/admin/add-student/${campus?.school}/${campus?.id}`}
+              to={`/teacher/add-student/${campus?.school}/${campus?.id}`}
               className="bg-blue-500 rounded-3xl hover:bg-blue-600 text-white p-2 text-sm px-5 shadow-lg"
             />
             }

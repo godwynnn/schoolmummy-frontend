@@ -7,6 +7,8 @@ import toastMessage from "../../utils/toast";
 import { useNavigate } from "react-router-dom";
 
 function ChooseProfile() {
+  document.title = 'Choose Profile - SchoolMummy'
+
   const { user, setUser } = useUserContext();
   const { setIsLoading } = useLoadingContext();
   const navigate = useNavigate();

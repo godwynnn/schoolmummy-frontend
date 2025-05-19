@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
-import Students from "../../components/admin/Students";
+import Students from "../../components/teacher/Students";
 import AdminOverview from "../../components/admin/AdminOverview";
 import CampusSettings from "../../components/admin/CampusSettings";
 import { useSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesContext";
@@ -18,7 +18,7 @@ function Campus() {
   const params = useParams();
   const schoolId = params.sid;
   const campusId = params.cid;
-
+  document.title = `${campusProfile?.campus?.name || ''} Campus - SchoolMummy`
   useEffect(() => {
     if (schoolProfiles) {
       setSchoolProfile(
@@ -46,10 +46,10 @@ function Campus() {
   return (
     <div className="relative container" ref={ref}>
       <div className="container pb-3">
-        <span className="text-lg rounded-full p-1 bg-gray-200 px-3 font-semibold">
-          /Campus
+        <span className="text-xl font-semibold">
+          Campus
         </span>
-        <p className="text-2xl mt-10">
+        <p className="text-2xl">
           <span className="font-semibold">{campusProfile?.campus?.name}</span>
         </p>
         <p className="text-sm"> {schoolProfile?.school?.name}</p>
@@ -57,19 +57,16 @@ function Campus() {
       <Tabs
         onSelect={(index) => setActiveTab(() => index)}
         className={`flex flex-col relative`}
-        // style={{
-        //   width: width,
-        // }}
       >
         <TabList
-          className={`flex flex-wrap gap-3 w-full bg-white mt-5 text-sm font-semibold`}
+          className={`flex flex-wrap md:gap-3 gap-1 w-full bg-white mt-5 text-xs md:text-sm font-semibold`}
         >
           <Tab>
             <button
               type="button"
               className={`${
                 activeTab == 0 ? "bg-black text-white" : ""
-              } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
+              } cursor-pointer inline-flex flex-col items-center rounded-full justify-center md:px-3 px-2 py-1 hover:bg-gray-100 hover:text-black group text-black`}
             >
               Classes
             </button>
@@ -79,7 +76,7 @@ function Campus() {
               type="button"
               className={`${
                 activeTab == 1 ? "bg-black text-white" : ""
-              } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
+              } cursor-pointer inline-flex flex-col items-center rounded-full justify-center md:px-3 px-2 py-1 hover:bg-gray-100 hover:text-black group text-black`}
             >
               Students
             </button>
@@ -90,7 +87,7 @@ function Campus() {
               type="button"
               className={`${
                 activeTab == 2 ? "bg-black text-white" : ""
-              } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
+              } cursor-pointer inline-flex flex-col items-center rounded-full justify-center md:px-3 px-2 py-1 hover:bg-gray-100 hover:text-black group text-black`}
             >
               Teachers
             </button>
@@ -101,7 +98,7 @@ function Campus() {
               type="button"
               className={`${
                 activeTab == 4 ? "bg-black text-white" : ""
-              } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
+              } cursor-pointer inline-flex flex-col items-center rounded-full justify-center md:px-3 px-2 py-1 hover:bg-gray-100 hover:text-black group text-black`}
             >
               Settings
             </button>

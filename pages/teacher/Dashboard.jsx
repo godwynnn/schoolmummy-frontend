@@ -10,14 +10,12 @@ import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfile
 
 function Dashboard() {
   const { teacherProfiles } = useTeacherProfilesContext();
-  const { user } = useUserContext();
-  // const schools = '';
-  console.log(teacherProfiles);
+document.title = 'Dashboard - SchoolMummy'
   return (
     <div className="">
-      <div className="container pb-3 ">
-        <span className="text-lg rounded-full p-1 bg-gray-200 px-3 font-semibold">
-          /Dashboard
+      <div className="">
+        <span className="text-xl font-semibold">
+          Dashboard
         </span>
       </div>
       <div className="mt-10">

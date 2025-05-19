@@ -1,16 +1,17 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import StudentItem from "./StudentItem";
 import SearchInput from "../SearchInput";
 import CircularLoading from "../CircularLoading";
 
 function Students({ students, campus }) {
+  const [filteredStudents, setFilteredStudents] = useState(students)
   return (
-    <div className="w-full flex flex-col items-center">
-      <SearchInput />
+    <div className="w-full flex flex-col">
       {students? students?.length > 0 ? (
-        <div className="flex flex-col gap-3 w-full mt-5">
-          {students.map((student, _) => (
+        <div className="flex flex-col md:gap-3 gap-1 w-md mt-5">
+          <SearchInput data={students} setter={setFilteredStudents} attributes={['first_name','last_name']}/>
+          {filteredStudents.map((student, _) => (
             <StudentItem student={student} key={student.id} campus={campus} />
           ))}
         </div>

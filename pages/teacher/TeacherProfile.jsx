@@ -4,6 +4,7 @@ import { useUserContext } from "../../contexts/UserContext";
 import PersonalDetails from "../../components/PersonalDetails";
 
 function TeacherProfile() {
+  document.title = 'My Profile - SchoolMummy'
   const { user } = useUserContext();
   const { ref, width, height } = useResizeObserver();
 

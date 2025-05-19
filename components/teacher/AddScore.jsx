@@ -13,13 +13,13 @@ function AddScore({ students, setScores, campusClass, subjects }) {
   const [studentsList, setStudentsList] = useState("");
   const [subjectsList, setSubjectsList] = useState("");
   const [addScoreForm, setAddScoreForm] = useState({
-    test: "",
-    ca: "",
-    mid_term_project: "",
-    mid_term_exam: "",
-    final_exam: "",
-    student: "",
-    subject: "",
+    test: 0,
+    ca: 0,
+    mid_term_project: 0,
+    mid_term_exam: 0,
+    final_exam: 0,
+    student: 0,
+    subject: 0,
     student_class: campusClass?.class.id,
     term: terms?.filter((term, _) => term.is_current)[0].id,
   });
@@ -56,11 +56,11 @@ function AddScore({ students, setScores, campusClass, subjects }) {
           setScores((_) => response.scores);
           setAddScoreForm((current) => ({
             ...current,
-            ca: "",
-            test: "",
-            mid_term_project: "",
-            mid_term_exam: "",
-            final_exam: "",
+            ca: 0,
+            test: 0,
+            mid_term_project: 0,
+            mid_term_exam: 0,
+            final_exam: 0,
           }));
           setSelectedStudent(() => []);
           setStudentsList(() => ({

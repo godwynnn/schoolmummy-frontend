@@ -14,6 +14,7 @@ function School() {
   const [school, setSchool] = useState(false);
   const params = useParams();
   const schoolId = params.id;
+  document.title = `${school?.school?.name || ''}  - SchoolMummy`
 
   useEffect(() => {
     if (schoolProfiles) {
@@ -30,16 +31,16 @@ function School() {
   return (
     <div className="">
       <div className="container pb-3 ">
-        <span className="text-lg rounded-full p-1 bg-gray-200 px-3 font-semibold">
-          /School
+        <span className="text-xl font-semibold">
+          School
         </span>
-        <p className="text-2xl mt-10">
+        <p className="text-2xl">
           <span className="font-semibold">{school?.school?.name}</span>
         </p>
       </div>
 
       {school ? (
-        <div className="w-full flex flex-wrap gap-5">
+        <div className="w-full flex flex-wrap gap-5 mt-10">
           {school.campuses?.length > 0 ? (
             school.campuses.map((campus) => (
               <CampusCard campus={campus.campus} />
@@ -79,7 +80,7 @@ function School() {
               <p className="text-lg">{school?.school?.name}</p>
             </div>
             <TabList
-              className={`flex flex-wrap justify-center gap-3 w-full bg-white`}
+              className={`flex flex-wrap justify-center md:gap-3 gap-1 w-full bg-white`}
             >
               <Tab>
                 <button

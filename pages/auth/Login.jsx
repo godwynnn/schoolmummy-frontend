@@ -10,6 +10,7 @@ import { get_authenticated_user } from "../../utils/auth";
 function Login() {
   const { isLoading, setIsLoading } = useLoadingContext();
   const { user, setUser } = useUserContext();
+  document.title = 'Login - SchoolMummy'
   useEffect(() => {
     if (user) navigate("/");
   }, [user]);
@@ -97,7 +98,7 @@ function Login() {
           <div>
             <button
               type="submit"
-              className="flex w-full justify-center cursor-pointer rounded-md bg-indigo-600 px-3 py-1.5 text-sm/6 
+              className="flex w-full justify-center cursor-pointer rounded-md bg-indigo-600 md:px-3 px-2 py-1.5 text-sm/6 
                                 font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:border-2 focus-visible:border-offset-2 
                                 focus-visible:border-indigo-600"
             >

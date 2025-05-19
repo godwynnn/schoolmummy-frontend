@@ -6,7 +6,7 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function StudentItem({ student }) {
   return (
-    <div className="py-3 sm:py-4 border p-3 border-gray-200 rounded-3xl">
+    <div className="py-3 sm:py-4 border p-3 border-gray-200 rounded-lg">
       <div className="flex items-center">
         <div className="shrink-0">
           <img

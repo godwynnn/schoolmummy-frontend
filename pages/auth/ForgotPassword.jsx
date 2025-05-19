@@ -7,6 +7,8 @@ import toastMessage from "../../utils/toast";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 
 function ForgotPassword() {
+  document.title = 'Forgot Password - SchoolMummy'
+
   const [email, setEmail] = useState("");
   const navigate = useNavigate();
   const { setIsLoading } = useLoadingContext();

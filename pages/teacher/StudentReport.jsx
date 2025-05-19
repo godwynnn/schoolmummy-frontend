@@ -16,7 +16,6 @@ import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfile
 import Report from "../../components/Report";
 
 function StudentReport() {
-  document.title = "Report";
   const { teacherProfiles } = useTeacherProfilesContext();
   const [schoolProfile, setSchoolProfile] = useState("");
   const params = useParams();
@@ -25,8 +24,8 @@ function StudentReport() {
   const reportId = params.id;
   const [student, setStudent] = useState(false);
   const [campusProfile, setcampusProfile] = useState(false);
+  document.title = `${student?.first_name || ''} ${student?.last_name || ''} Report - SchoolMummy`
 
-  console.log(campusProfile)
   useEffect(() => {
     if (campusProfile) {
       setStudent(
@@ -72,40 +71,6 @@ function StudentReport() {
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
   const { setIsLoading } = useLoadingContext();
 
-  // useEffect(() => {
-  //   let emptyFields = 0;
-  //   Object.entries(attachPinForm).forEach((entry) => {
-  //     const [key, value] = entry;
-  //     if (!value) {
-  //       emptyFields++;
-  //     }
-  //   });
-
-  //   if (emptyFields) setSubmitBtnStatus(() => true);
-  //   else setSubmitBtnStatus(() => false);
-  // }, [attachPinForm]);
-
-  // const attachReportToPin = () => {
-  //   setIsLoading(() => true);
-  //   PUT({
-  //     url: "/student/attach-report-to-pin",
-  //     body: attachPinForm,
-  //   })
-  //     .then((response) => {
-  //       setIsLoading(() => false);
-  //       if (response["status"] == "success") {
-  //         setReports((_) => response.reports);
-  //         // toastMessage('success','PIN attached')
-  //       } else if (response["status"] == "error") {
-  //         toastMessage("error", response["error"]);
-  //       }
-  //     })
-  //     .catch((error) => {
-  //       toastMessage("error", error);
-  //       setIsLoading(() => false);
-  //     });
-  // };
-
   useEffect(() => {
     if (teacherProfiles) {
       setReport(() => teacherProfiles.reports.filter((report, _) => report.id == reportId)[0]);
@@ -132,18 +97,18 @@ function StudentReport() {
   return (
     <div className=" relative w-full">
       <div className="container pb-3">
-        <span className="text-lg rounded-full p-1 bg-gray-200 px-3 font-semibold">
-          /Student Report
+        <span className="text-xl rounded-full font-semibold">
+          Student Report
         </span>
 
-        <p className="md:text-2xl mt-10">
+        <p className="md:text-sm">
           <span className="font-semibold">
             {student?.first_name} {student?.last_name}
           </span>{" "}
                {report &&   `- ${report?.class.section.name} ${report?.class.index}`}
         </p>
       </div>
-      <div className="">
+      <div className="mt-10">
         {report ? (
           <>
             <div className="">
@@ -153,7 +118,7 @@ function StudentReport() {
                 icon={<Download />}
               ></Button>
             </div>
-            <div className="p-10 relative w-[900] h-[1260px] mt-10" ref={reportRef}>
+            <div className="p-10 relative w-[900px] h-[1260px] mt-10" ref={reportRef}>
               <img
                 src="/images/result-background.jpg"
                 alt=""

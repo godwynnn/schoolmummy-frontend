@@ -23,7 +23,7 @@ function TeacherProfile() {
         className={`flex flex-col relative mt-10`}
       >
         <TabList
-          className={`flex flex-wrap justify-center gap-3 w-full bg-white`}
+          className={`flex flex-wrap justify-center md:gap-3 gap-1 w-full bg-white`}
         >
           <Tab>
             <button

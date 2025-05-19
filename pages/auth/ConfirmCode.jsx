@@ -7,6 +7,8 @@ import { useLoadingContext } from "../../contexts/LoadingContext";
 import { POST } from "../../utils/request";
 
 function ConfirmCode() {
+  document.title = 'Confirm Code - SchoolMummy'
+
   const navigate = useNavigate();
   const { state } = useLocation();
   const [confirmCodeForm, setConfirmCodeForm] = useState({

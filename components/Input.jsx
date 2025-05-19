@@ -36,7 +36,7 @@ function Input({
           autoComplete={autoComplete}
           className={`${className} ${
             disabled ? "bg-gray-200" : "bg-white"
-          } block w-full rounded-md  px-3 py-1.5 text-base text-gray-900 
+          } block w-full rounded-md  md:px-3 px-2 py-1.5 text-base text-gray-900 
                     border-1 -border-offset-1 border-solid
                     border-gray-300 placeholder:text-gray-400 focus:border-2 
                     focus:-border-offset-2 focus:border-indigo-400 sm:text-sm/6`}

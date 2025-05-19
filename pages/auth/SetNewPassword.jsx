@@ -7,6 +7,8 @@ import { POST } from "../../utils/request";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 
 function SetNewPassword() {
+  document.title = 'Set New Password - SchoolMummy'
+
   const navigate = useNavigate();
   const { state } = useLocation();
   const [confirmCodeForm, setNewPasswordForm] = useState({

@@ -9,6 +9,8 @@ import { get_authenticated_user } from "../../utils/auth";
 import { useUserContext } from "../../contexts/UserContext";
 
 function VerifyEmail() {
+    document.title = 'Verify Your Email - SchoolMummy'
+
   const { setIsLoading } = useLoadingContext();
   const { user, setUser } = useUserContext();
 
