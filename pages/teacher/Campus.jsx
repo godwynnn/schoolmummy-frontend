@@ -33,109 +33,120 @@ function Campus() {
   useEffect(() => {
     if (schoolProfile) {
       setCampusProfile(
-        (_) => schoolProfile.campuses?.filter((campus) => campus.campus.id == campusId)[0]
+        (_) =>
+          schoolProfile.campuses?.filter(
+            (campus) => campus.campus.id == campusId
+          )[0]
       );
     }
   }, [schoolProfile]);
 
-
   const [activeTab, setActiveTab] = useState(0);
-
 
   return (
     <div className="relative container" ref={ref}>
+      <div className="container pb-3">
+        <span className="text-lg rounded-full p-1 bg-gray-200 px-3 font-semibold">
+          /Campus
+        </span>
+        <p className="text-2xl mt-10">
+          <span className="font-semibold">{campusProfile?.campus?.name}</span>
+        </p>
+        <p className="text-sm"> {schoolProfile?.school?.name}</p>
+      </div>
       <Tabs
         onSelect={(index) => setActiveTab(() => index)}
         className={`flex flex-col relative`}
-        style={{
-          width: width,
-        }}
+        // style={{
+        //   width: width,
+        // }}
       >
-        <div
-          className={`flex flex-col justify-center p-5 rounded-t-4xl z-10 bg-white border-b border-b-gray-200`}
-          style={{
-            width: width,
-          }}
+        <TabList
+          className={`flex flex-wrap gap-3 w-full bg-white mt-5 text-sm font-semibold`}
         >
-          <div className="container pb-3 ">
-            <p className="text-2xl">
-           
-              <span className="font-semibold">{campusProfile?.campus?.name}</span>
-             
-            </p>
-            <p className="text-sm"> {schoolProfile?.school?.name}</p>
-          </div>
-          <TabList
-            className={`flex flex-wrap gap-3 w-full bg-white mt-5 text-sm font-semibold`}
-          >
-            <Tab>
-              <button
-                type="button"
-                className={`${
-                  activeTab == 0 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
-              >
-                Classes
-              </button>
-            </Tab>
-            <Tab>
-              <button
-                type="button"
-                className={`${
-                  activeTab == 1 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
-              >
-                Students
-              </button>
-            </Tab>
+          <Tab>
+            <button
+              type="button"
+              className={`${
+                activeTab == 0 ? "bg-black text-white" : ""
+              } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
+            >
+              Classes
+            </button>
+          </Tab>
+          <Tab>
+            <button
+              type="button"
+              className={`${
+                activeTab == 1 ? "bg-black text-white" : ""
+              } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
+            >
+              Students
+            </button>
+          </Tab>
 
-            <Tab>
-              <button
-                type="button"
-                className={`${
-                  activeTab == 2 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
-              >
-                Teachers
-              </button>
-            </Tab>
+          <Tab>
+            <button
+              type="button"
+              className={`${
+                activeTab == 2 ? "bg-black text-white" : ""
+              } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
+            >
+              Teachers
+            </button>
+          </Tab>
 
-            <Tab>
-              <button
-                type="button"
-                className={`${
-                  activeTab == 4 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
-              >
-                Settings
-              </button>
-            </Tab>
-          </TabList>
-        </div>
+          <Tab>
+            <button
+              type="button"
+              className={`${
+                activeTab == 4 ? "bg-black text-white" : ""
+              } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
+            >
+              Settings
+            </button>
+          </Tab>
+        </TabList>
+
         {schoolProfile && (
           <div className="p-5 mt-10 sm:mt-10 md:mt-10 lg:mt-10">
-                    
-
             <TabPanel>
-            <div className="w-full flex flex-wrap flex-row gap-5">  {
-                campusProfile ?
-                campusProfile.class_profiles.map((classProfile)=> <ClassCard schoolProfile={schoolProfile}  campusProfile={campusProfile} classProfile={classProfile} />)
-                :
-                <CircularLoading />
-              }
-           </div>
+              <div className="w-full flex flex-wrap flex-row gap-5">
+                {" "}
+                {campusProfile ? (
+                  campusProfile.class_profiles.map((classProfile) => (
+                    <ClassCard
+                      schoolProfile={schoolProfile}
+                      campusProfile={campusProfile}
+                      classProfile={classProfile}
+                    />
+                  ))
+                ) : (
+                  <CircularLoading />
+                )}
+              </div>
             </TabPanel>
             {campusProfile && (
               <TabPanel>
-                <Students students={campusProfile.campus.students} campus={campusProfile.campus}></Students>
+                <Students
+                  students={campusProfile.campus.students}
+                  campus={campusProfile.campus}
+                ></Students>
               </TabPanel>
             )}
 
             <TabPanel>
-             <Teachers teachers={campusProfile?.campus?.teachers} campus={campusProfile?.campus} school={schoolProfile?.school} />
+              <Teachers
+                teachers={campusProfile?.campus?.teachers}
+                campus={campusProfile?.campus}
+                school={schoolProfile?.school}
+              />
             </TabPanel>
             <TabPanel>
-              <CampusSettings campus={campusProfile?.campus} school={schoolProfile?.school} />
+              <CampusSettings
+                campus={campusProfile?.campus}
+                school={schoolProfile?.school}
+              />
             </TabPanel>
           </div>
         )}

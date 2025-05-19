@@ -20,7 +20,7 @@ function AddScore({ students, setScores, campusClass, subjects }) {
     final_exam: "",
     student: "",
     subject: "",
-    student_class: campusClass.class.id,
+    student_class: campusClass?.class.id,
     term: terms?.filter((term, _) => term.is_current)[0].id,
   });
 
@@ -69,7 +69,7 @@ function AddScore({ students, setScores, campusClass, subjects }) {
               title: `${student.first_name} ${student.last_name}`,
             })),
           }));
-        } else if (response["status"] == "error") {
+        } else if (response.error == "error") {
           toastMessage("error", response["error"]);
         }
       })
@@ -106,8 +106,8 @@ function AddScore({ students, setScores, campusClass, subjects }) {
       onSubmit={submitAddScoreForm}
       className="relative bg-white rounded-lg "
     >
-      <div class="w-full items-center justify-center">
-        <div class="w-full">
+      <div className="w-full items-center justify-center">
+        <div className="w-full">
           <Select
             // searchable = {true}
             multiple={0}
@@ -121,7 +121,7 @@ function AddScore({ students, setScores, campusClass, subjects }) {
             }}
           />
         </div>
-        <div class="w-full mt-3">
+        <div className="w-full mt-3">
           <Select
             searchable={true}
             multiple={0}

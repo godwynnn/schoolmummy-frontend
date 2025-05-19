@@ -51,26 +51,25 @@ function UserAccountMenu({ menuItems }) {
           {({ close }) => (
             <div className="">
               <div className="p-5 flex justify-center">
-
-              <p className="relative h-15 w-15">
-                {user.avatar ? (
-                  <img
-                    className="md:w-15 md:h-15 h-15 w-15 mx-auto rounded-full"
-                    src={ENDPOINT + user.avatar}
-                    alt={user.first_name[0]}
-                  />
-                ) : (
-                  <div className="md:w-15 md:h-15 h-15 w-15 rounded-full mx-auto bg-blue-50 items-center justify-center flex relative">
-                    <span className="text-3xl">{user?.first_name[0]}</span>
-                  </div>
-                )}
-                <Link
-                  to={"/profile/upload-avatar"}
-                  className="h-6 w-6 rounded-full bg-white absolute bottom-0 hover:bg-gray-100 -right-1 flex items-center justify-center border border-neutral-300"
-                >
-                  <PencilIcon width={14} className="" />
-                </Link>
-              </p>
+                <p className="relative h-15 w-15">
+                  {user.avatar ? (
+                    <img
+                      className="md:w-15 md:h-15 h-15 w-15 mx-auto rounded-full"
+                      src={ENDPOINT + user.avatar}
+                      alt={user.first_name[0]}
+                    />
+                  ) : (
+                    <div className="md:w-15 md:h-15 h-15 w-15 rounded-full mx-auto bg-blue-50 items-center justify-center flex relative">
+                      <span className="text-3xl">{user?.first_name[0]}</span>
+                    </div>
+                  )}
+                  <Link
+                    to={"/profile/upload-avatar"}
+                    className="h-6 w-6 rounded-full bg-white absolute bottom-0 hover:bg-gray-100 -right-1 flex items-center justify-center border border-neutral-300"
+                  >
+                    <PencilIcon width={14} className="" />
+                  </Link>
+                </p>
               </div>
               {user && (
                 <p className="text-center">

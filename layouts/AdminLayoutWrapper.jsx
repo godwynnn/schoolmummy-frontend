@@ -8,6 +8,7 @@ import { CampusesContextProvider } from "../contexts/admin/CampusesContext";
 import { AdminPlanContextProvider } from "../contexts/admin/AdminPlanContext";
 import { TeachersContextProvider } from "../contexts/admin/TeachersContext";
 import { ClassesContextProvider } from "../contexts/admin/ClassesContext";
+import { DashboardContextProvider } from "../contexts/admin/DashboardContext";
 
 function AdminLayoutWrapper() {
   return (
@@ -19,7 +20,9 @@ function AdminLayoutWrapper() {
               <ClassesContextProvider>
                 <TeachersContextProvider>
                   <CampusesContextProvider>
-                    <AdminLayout></AdminLayout>
+                    <DashboardContextProvider>
+                        <AdminLayout></AdminLayout>
+                    </DashboardContextProvider>
                   </CampusesContextProvider>
                 </TeachersContextProvider>
               </ClassesContextProvider>

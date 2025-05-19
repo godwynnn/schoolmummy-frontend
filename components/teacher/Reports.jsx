@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from "react";
-import SelectButtonDropdown from "../SelectButtonDropdown";
 import Button from "../Button";
 import { PlusIcon } from "@heroicons/react/20/solid";
 import { useModalContext } from "../../contexts/ModalContext";
-import EditScore from "./EditScore";
 import AddScore from "./AddScore";
 import Select from "../Select";
 import { GET } from "../../utils/request";
@@ -18,7 +16,7 @@ function Report({ students, subjects, campusClass }) {
   const [subjectScores, setSubjectScores] = useState("");
   const [filteredSubjectScores, setFilteredSubjectScores] = useState([]);
 
-  const { isLoading, setIsLoading } = useLoadingContext();
+  const { setIsLoading } = useLoadingContext();
   const { terms } = useTermsContext();
 
   const {
@@ -98,7 +96,7 @@ function Report({ students, subjects, campusClass }) {
             }
           />
         </div>
-        <label for="table-search" className="sr-only">
+        <label className="sr-only">
           Search
         </label>
         <div className="relative">

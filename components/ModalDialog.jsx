@@ -53,7 +53,7 @@ function ModalDialog() {
 
           <XMarkIcon
             className="cursor-pointer"
-            width={50}
+            width={30}
             onClick={() =>
               setModalStatus((current) => ({ isOpen: false }))
             }

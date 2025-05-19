@@ -32,6 +32,15 @@ export const UserContextProvider = ({ children }) => {
     localStorage.setItem("user", JSON.stringify(user));
   }, [user]);
 
+  useEffect(() => {
+    get_authenticated_user().then((user) => {
+      if (user) {
+        setUser(() => user);
+        localStorage.setItem("user", JSON.stringify(user));
+      }
+    });
+  }, []);
+
   return (
     <UserContext.Provider value={{ user, setUser }}>
       {children}

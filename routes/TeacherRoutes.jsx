@@ -23,6 +23,7 @@ import PageNotFound from "../pages/PageNotFound";
 import Teacher from "../pages/teacher/Teacher";
 import JoinRequest from "../pages/teacher/JoinRequest";
 import Attendance from "../pages/teacher/Attendance";
+import StudentReport from "../pages/teacher/StudentReport";
 
 const TeacherRoutes =
   <Route
@@ -39,9 +40,10 @@ const TeacherRoutes =
 
     {/* <Route path="set-plan/:name" element={<School />} /> */}
     <Route path="school/:id" element={<School />} />
+    <Route path="student/report/:cid/:id" element={<StudentReport />} />
     <Route path="class/:spid/:cpid/:cid" element={<Class />} />
     <Route path="join-school/" element={<JoinSchool />} />
-    <Route path="student/profile/:id" element={<Student />} />
+    <Route path="student/profile/:cid/:id" element={<Student />} />
     <Route path="teacher/profile/:id" element={<Teacher />} />
     {/* <Route path="teacher/profile/:sid/:id" element={<Teacher />} /> */}
     <Route path="campus/:sid/:cid" element={<Campus />} />

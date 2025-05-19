@@ -9,7 +9,7 @@ function SchoolCard({ school }) {
     <div className="shadow-lg rounded-xl relative lg:w-[25%] md:w-[33%] sm:w-[100%] w-[100%]
     border-neutral-100 border bg-white ">
       <Link className="p-5 block" to={`/teacher/school/${school.id}`}>
-      <p className="font-display mb-2 text-xl text-gray-700">
+      <p className="font-display mb-2 font-semibold">
         {school.name}
       </p>{" "}
       <div className="flex flex-row justify-items-center items-center gap-3">
@@ -24,12 +24,12 @@ function SchoolCard({ school }) {
           <div className="mb-4 md:text-lg text-gray-400 flex flex-col">
             <div className="flex flex-row gap-2 items-center">
               <UsersIcon width={15} color="black" />
-              <div className="capitalize  text-sm">{school.gender}</div>
+              <div className="capitalize text-xs">{school.gender}</div>
             </div>
 
             <div className="flex flex-row gap-2 items-center">
               <BuildingOfficeIcon width={15} color="black" />
-              <div className="capitalize  text-sm">{school.mode}</div>
+              <div className="capitalize text-xs">{school.mode}</div>
             </div>
           </div>
         </div>

@@ -28,13 +28,13 @@ function School() {
   const [activeTab, setActiveTab] = useState(0);
 
   return (
-    <div className="p-5 flex flex-col items-center">
-      <div className="container border-b border-b-gray-200 pb-3 mb-10">
-        <p className="text-2xl">
-          <span className="font-semibold">School</span>
-        </p>
-        <p className="text-lg">
-          {school?.school?.name}
+    <div className="">
+      <div className="container pb-3 ">
+        <span className="text-lg rounded-full p-1 bg-gray-200 px-3 font-semibold">
+          /School
+        </span>
+        <p className="text-2xl mt-10">
+          <span className="font-semibold">{school?.school?.name}</span>
         </p>
       </div>
 

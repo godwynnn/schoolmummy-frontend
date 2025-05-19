@@ -2,16 +2,16 @@ import React from "react";
 import { Link } from "react-router-dom";
 import StudentItem from "./StudentItem";
 import SearchInput from "../SearchInput";
+import CircularLoading from "../CircularLoading";
 
 function Students({ students, campus }) {
-  console.log(students)
   return (
     <div className="w-full flex flex-col items-center">
       <SearchInput />
-      {students?.length > 0 ? (
+      {students? students?.length > 0 ? (
         <div className="flex flex-col gap-3 w-full mt-5">
           {students.map((student, _) => (
-            <StudentItem student={student} key={student.id} />
+            <StudentItem student={student} key={student.id} campus={campus} />
           ))}
         </div>
       ) : (
@@ -26,7 +26,8 @@ function Students({ students, campus }) {
             </Link>
           </p>
         </>
-      )}
+      ):
+      <CircularLoading />}
     </div>
   );
 }

@@ -124,7 +124,7 @@ function Result() {
                   </div>
                   <div className="px-5 mt-5 flex flex-row w-full">
                     <div className="w-[50%]">
-                      <p className="font-semibold">Name of student:</p>
+                      <p className="font-semibold">Name:</p>
                       <p className=" font-18">
                         {user.first_name} {user.last_name}
                       </p>
@@ -151,7 +151,7 @@ function Result() {
 
                   <div className="w-full">
                     <div className="w-full m-0 bg-gray-100  mt-5">
-                      <table className="text-gray-800 bg-gray-200 p-1 text-center border w-full">
+                      <table className="text-gray-800 bg-gray-50 p-1 text-center border w-full">
                         <thead className="text-gray-800 bg-gray-300 p-1">
                           <tr>
                             {" "}

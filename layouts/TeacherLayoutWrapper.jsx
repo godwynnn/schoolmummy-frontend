@@ -7,6 +7,7 @@ import { CampusesContextProvider } from "../contexts/teacher/CampusesContext";
 import { TeacherPlanContextProvider } from "../contexts/teacher/TeacherPlanContext";
 import TeacherLayout from "./TeacherLayout";
 import { SchoolProfilesContextProvider } from "../contexts/teacher/SchoolProfilesContext";
+import { TeacherProfilesContextProvider } from "../contexts/teacher/TeacherProfiles";
 
 function TeacherLayoutWrapper() {
   return (
@@ -14,14 +15,15 @@ function TeacherLayoutWrapper() {
       <InvoicesContextProvider>
         <TeacherPlanContextProvider>
           <SchoolProfilesContextProvider>
-          <SchoolsContextProvider>
-            <StudentsContextProvider> 
-              <CampusesContextProvider>
-             
-                <TeacherLayout></TeacherLayout>
-            </CampusesContextProvider>
+            <SchoolsContextProvider>
+              <StudentsContextProvider>
+                <CampusesContextProvider>
+                  <TeacherProfilesContextProvider>
+                    <TeacherLayout></TeacherLayout>
+                  </TeacherProfilesContextProvider>
+                </CampusesContextProvider>
               </StudentsContextProvider>
-          </SchoolsContextProvider>
+            </SchoolsContextProvider>
           </SchoolProfilesContextProvider>
         </TeacherPlanContextProvider>
       </InvoicesContextProvider>

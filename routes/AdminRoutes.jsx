@@ -30,6 +30,7 @@ import SplashScreen from "../pages/SplashScreen";
 import UploadCampusPhoto from "../pages/admin/UploadCampusPhoto";
 import SetCampusLocation from "../pages/admin/SetCampusLocation";
 import PageNotFound from "../pages/PageNotFound";
+import ForYou from "../pages/admin/ForYou";
 
 const AdminRoutes =
   <Route
@@ -38,6 +39,7 @@ const AdminRoutes =
   >
     <Route index element={<Dashboard />} />
     <Route path="dashboard" element={<Dashboard />} />
+    <Route path="for-you" element={<ForYou />} />
     <Route path="schools" element={<Schools />} />
     <Route path="profile/billing" element={<Billing />} />
     <Route path="choose-plan" element={<ChoosePlan />} />

@@ -9,7 +9,7 @@ function ResultAttendance() {
                     <p className="uk-text-bold font-sm-14 ">ATTENDANCE</p>
                 </div>
 
-                <table className='text-gray-800 bg-gray-200 p-5 text-center border'>
+                <table className='text-gray-800 bg-gray-50 p-5 text-center border'>
                     <thead className='text-gray-800 bg-gray-300 p-5'>
                         <tr> <th className='p-3 border'>TOTAL</th>
                             <th className='p-3 border'>ATTENDED</th>

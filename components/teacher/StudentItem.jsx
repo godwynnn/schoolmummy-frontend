@@ -4,9 +4,9 @@ import { Link } from "react-router-dom";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 
-function StudentItem({ student }) {
+function StudentItem({ student, campus }) {
   return (
-    <Link className="text-sm hover:bg-gray-50" to={`/admin/student/profile/${student.id}`}>
+    <Link className="text-sm hover:bg-gray-50" to={`/teacher/student/profile/${campus.id}/${student.id}`}>
 
     <div className="py-3 sm:py-4 border p-3 border-gray-200 w-full">
       <div className="flex items-center">

@@ -1,10 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import useResizeObserver from "use-resize-observer";
-import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import { useUserContext } from "../../contexts/UserContext";
-import Invoices from "../../components/Invoices";
-import Profile from "../../components/Profile";
-import SecurityProfile from "../../components/SecurityProfile";
 import PersonalDetails from "../../components/PersonalDetails";
 
 function TeacherProfile() {

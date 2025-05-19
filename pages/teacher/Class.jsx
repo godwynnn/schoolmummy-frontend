@@ -7,6 +7,8 @@ import CampusSettings from "../../components/teacher/CampusSettings";
 import { useSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesContext";
 import CircularLoading from "../../components/CircularLoading";
 import Report from "../../components/teacher/Reports";
+import OverviewCard from "../../components/OverviewCard";
+import { School } from "@mui/icons-material";
 
 function Class() {
   const { ref, width, height } = useResizeObserver();
@@ -32,11 +34,10 @@ function Class() {
   }, [schoolProfiles]);
   useEffect(() => {
     if (campusProfile) {
-      setClassStudents(
-        (_) =>
-          campusProfile.students.filter(
-            (student) => student.current_class.id == classId
-          )
+      setClassStudents((_) =>
+        campusProfile.students.filter(
+          (student) => student.current_class.id == classId
+        )
       );
     }
   }, [campusProfile]);
@@ -67,72 +68,66 @@ function Class() {
 
   return (
     <div className="relative" ref={ref}>
+      <div className="container pb-3">
+        <span className="text-lg rounded-full p-1 bg-gray-200 px-3 font-semibold">
+          /Class
+        </span>
+        <p className="text-2xl mt-10">
+          <span className="font-semibold">
+            {campusClass?.class?.section?.name} {campusClass?.class?.index}
+          </span>{" "}
+          - {campusProfile?.campus?.name}
+        </p>
+        <p className="text-sm"> {schoolProfile?.school?.name}</p>
+      </div>
       <Tabs
         onSelect={(index) => setActiveTab(() => index)}
         className={`flex flex-col relative`}
-        style={{
-          width: width,
-        }}
       >
-        <div
-          className={`flex flex-col justify-center p-5 rounded-t-4xl z-10 bg-white border-b border-b-gray-200`}
-          style={{
-            width: width,
-          }}
+        <TabList
+          className={`flex flex-wrap gap-3 w-full bg-white mt-5 text-sm font-semibold`}
         >
-          <div className="container pb-3 ">
-            <p className="text-2xl">
-              <span className="font-semibold">Class</span>
-            </p>
-            <p className="text-sm">
-              <span className="font-semibold">
-                {campusClass?.class?.section?.name} {campusClass?.class?.index}
-              </span>{" "}
-              - {campusProfile?.campus?.name}, {schoolProfile?.school?.name}
-            </p>
-          </div>
-          <TabList
-            className={`flex flex-wrap gap-3 w-full bg-white mt-5 text-sm font-semibold`}
-          >
-            <Tab>
-              <button
-                type="button"
-                className={`${
-                  activeTab == 0 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
-              >
-                Overview
-              </button>
-            </Tab>
-            <Tab>
-              <button
-                type="button"
-                className={`${
-                  activeTab == 1 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
-              >
-                Students
-              </button>
-            </Tab>
+          <Tab>
+            <button
+              type="button"
+              className={`${
+                activeTab == 0 ? "bg-black text-white" : ""
+              } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
+            >
+              Overview
+            </button>
+          </Tab>
+          <Tab>
+            <button
+              type="button"
+              className={`${
+                activeTab == 1 ? "bg-black text-white" : ""
+              } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
+            >
+              Students
+            </button>
+          </Tab>
 
-            <Tab>
-              <button
-                type="button"
-                className={`${
-                  activeTab == 2 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
-              >
-                Report
-              </button>
-            </Tab>
-          </TabList>
-        </div>
+          <Tab>
+            <button
+              type="button"
+              className={`${
+                activeTab == 2 ? "bg-black text-white" : ""
+              } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 py-1 hover:bg-gray-100 hover:text-black group text-black`}
+            >
+              Report
+            </button>
+          </Tab>
+        </TabList>
+
         {schoolProfile && (
           <div className="p-5 mt-10 sm:mt-10 md:mt-10 lg:mt-10">
             <TabPanel>
               <div className="w-full flex flex-wrap flex-row gap-5">
-                {" "}
-                {campusProfile ? <p>Overview</p> : <CircularLoading />}
+                
+                {campusClass ? 
+                <>
+                <OverviewCard title={"Students"} Icon={School} number={classStudents.length} /></> : <CircularLoading />}
               </div>
             </TabPanel>
             <TabPanel>
@@ -145,7 +140,11 @@ function Class() {
             </TabPanel>
 
             <TabPanel>
-              <Report students={classStudents} subjects={campusClass.subjects}  campusClass={campusClass} />
+              <Report
+                students={classStudents}
+                subjects={campusClass.subjects}
+                campusClass={campusClass}
+              />
             </TabPanel>
           </div>
         )}

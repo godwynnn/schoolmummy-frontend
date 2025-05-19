@@ -339,7 +339,7 @@ function Privacy() {
           SchoolMummy
           <br />
           Email:
-          <a class="cursor-pointer" rel="noopener">
+          <a className="cursor-pointer" rel="noopener">
             privacy@schoolmummy.com
           </a>
           <br />

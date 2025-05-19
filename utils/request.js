@@ -36,6 +36,10 @@ export const GET = async ({ url, params }) => {
           localStorage.clear();
           return error.response.data;
         }
+      } else if (error.response.status == 404) {
+        return error.response.data;
+      } else if (error.response.status == 400) {
+        return error.response.data;
       } else {
         toastMessage("error", "An Error occured. Try again later");
         return error.response.data;
@@ -75,7 +79,9 @@ export const POST = async ({
           return error.response.data;
         }
       } else if (error.response.status == 404) {
-                return error.response.data;
+        return error.response.data;
+      } else if (error.response.status == 400) {
+        return error.response.data;
       } else {
         toastMessage("error", "An Error occured. Try again later");
         return error.response.data;
@@ -112,9 +118,12 @@ export const PUT = async ({
           localStorage.clear();
           return error.response.data;
         }
+      } else if (error.response.status == 404) {
+        return error.response.data;
+      } else if (error.response.status == 400) {
+        return error.response.data;
       } else {
         toastMessage("error", "An Error occured. Try again later");
-
         return error.response.data;
       }
     });
@@ -149,6 +158,10 @@ export const DELETE = async ({
           localStorage.clear();
           return error.response.data;
         }
+      } else if (error.response.status == 404) {
+        return error.response.data;
+      } else if (error.response.status == 400) {
+        return error.response.data;
       } else {
         toastMessage("error", "An Error occured. Try again later");
         return error.response.data;

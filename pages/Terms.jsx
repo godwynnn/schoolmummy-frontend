@@ -274,7 +274,7 @@ function Terms() {
         <strong>SchoolMummy</strong>
         <br />
         Email:
-        <a class="cursor-pointer" rel="noopener">
+        <a className="cursor-pointer" rel="noopener">
           support@schoolmummy.com
         </a>
         <br />

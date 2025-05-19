@@ -44,8 +44,8 @@ function JoinSchool() {
 
       {schools?.length > 0 ? (
         <div>
-          <div class="w-full items-center flex justify-center">
-            <div class="w-full max-w-sm min-w-[200px]">
+          <div className="w-full items-center flex justify-center">
+            <div className="w-full max-w-sm min-w-[200px]">
               <SearchInput data={schools} setter={setFilteredSchools} />
             </div>
           </div>

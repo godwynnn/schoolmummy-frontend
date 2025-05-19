@@ -121,7 +121,8 @@ function Select({
                       !multiple ? selectedOption.title || title : title
                     }
                     type="text"
-                    // value={!multiple ? selectedOption.title || title : title}
+                    onChange={()=>(false)}
+                    value={!multiple ? selectedOption.title || title : title}
                     className="cursor-pointer bg-gray-50 border border-gray-300 text-black p-2 px-3 text-sm rounded-lg focus:ring-blue-500 
                 focus:border-blue-500 block w-full    
                  :ring-blue-500 :border-blue-500"
