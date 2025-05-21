@@ -22,7 +22,7 @@ function PersonalDetails({ user }) {
           {user?.phone_number}
         </div> */}
         <LinkButton
-            to={`/profile/edit`}
+            to={`/account/profile/edit`}
             text={"Edit Profile"}
           />
       </div>

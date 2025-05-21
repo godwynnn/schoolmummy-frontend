@@ -14,13 +14,11 @@ import { useSectionsContext } from "../../contexts/admin/SectionsContext";
 import { UseConfirmContext } from "../../contexts/ConfirmDialogContext";
 
 function SetCampusLocation() {
-  const {
-    setModalStatus,
-  } = useModalContext();
+  const { setModalStatus } = useModalContext();
   const params = useParams();
   const schoolId = params.sid;
   const campusId = params.sid;
-  const {setSchools} = useSchoolsContext()
+  const { setSchools } = useSchoolsContext();
 
   const [setCampusLocationForm, setSetCampusLocationForm] = useState({
     longitude: "",
@@ -58,21 +56,18 @@ function SetCampusLocation() {
             <strong>clock in and clock out </strong>
             for students and staff at your school, you are required to{" "}
             <strong>grant location permission</strong> on this web application.
-            Granting this permission allows the system to confirm that teachers
-            and students are physically present at the designated school
-            location when clocking in or out. This enhances accountability and
-            prevents misuse. For best accuracy,{" "}
+            This enhances accountability and prevents misuse. For best accuracy,{" "}
             <strong>this action must be performed using a mobile phone</strong>,
-            not a laptop. Mobile devices are equipped with GPS technology that
-            provides precise location data, while laptops typically rely on less
-            accurate methods like IP-based location or Wi-Fi triangulation. We
-            appreciate your cooperation in helping us maintain reliable
-            attendance records.
+            not a laptop.
           </p>
           <div className="mt-5 text-center">
-            <Button text={'Grant Permission'} onClick={()=>{
-              setModalStatus(()=>({isOpen:false}))
-              getPosition()}} />
+            <Button
+              text={"Grant Permission"}
+              onClick={() => {
+                setModalStatus(() => ({ isOpen: false }));
+                getPosition();
+              }}
+            />
           </div>
         </div>
       ),
@@ -123,7 +118,7 @@ function SetCampusLocation() {
         if (response["status"] == "success") {
           toastMessage("success", "Campus Location updated successfully");
           setSchools((current) => response.schools);
-          navigate(`/admin/campus/${schoolId}/${campusId}`)
+          navigate(`/admin/campus/${schoolId}/${campusId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -136,20 +131,15 @@ function SetCampusLocation() {
 
   return (
     <section className="">
-      <div className="container pb-3 ">
-        <span className="text-lg rounded-full p-1 text-xs bg-gray-200 px-3 font-semibold">
-          /Set Campus Location
+      <div className="">
+        <span className="text-xl font-semibold">
+          Set Campus Location
         </span>
       </div>
-      <div className="mt-5">
+      <div className="mt-10">
         <div className="flex items-center flex-col">
-          <div
-            className="border-gray-300 border p-10 rounded-2xl md:w-lg text-center"
-            
-          >
-            <p className=" text-2xl font-semibold mt-5">
-              Set Campus Location
-            </p>
+          <div className="border-gray-300 border p-10 rounded-2xl md:w-lg text-center">
+            <p className=" text-2xl font-semibold mt-5">Campus Location</p>
             <p className="mt-10 font-semibold">Obtained Location</p>
             <p className="mt-5">
               Longitude:{" "}

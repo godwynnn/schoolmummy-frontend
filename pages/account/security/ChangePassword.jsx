@@ -17,8 +17,8 @@ function ChangePassword() {
       .then((response) => {
         if (response.status == "success") {
           toastMessage("success", "Code sent successfully");
-          navigate("/profile/confirm-code", {
-            state: { email: user.email, url: "/profile/password/set" },
+          navigate("/account/profile/confirm-code", {
+            state: { email: user.email, url: "/account/profile/password/set" },
             replace: true,
           });
         } else if (response.error) {

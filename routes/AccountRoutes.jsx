@@ -25,17 +25,21 @@ const AccountRoutes = (
       />
     }
   >
-    <Route path="profile" element={<Profile />} />
-    <Route path="billing" element={<Billing />} />
-    <Route path="choose-plan" element={<ChoosePlan />} />
-    <Route path="edit" element={<EditProfile />} />
-    <Route path="password/change" element={<ChangePassword />} />
-    <Route path="upload-avatar" element={<UploadProfilePicture />} />
-    <Route path="email/change" element={<ChangeEmail />} />
-    <Route path="confirm-code" element={<ProfileConfirmCode />} />
-    <Route path="password/set" element={<ProfileSetNewPassword />} />
-    <Route path="email/set" element={<ProfileSetNewEmail />} />
-    <Route path="comingsoon" element={<ComingSoon />} />
+    <Route
+      path="profile"
+    >
+      <Route index element={<Profile />} />
+      <Route path="choose-plan" element={<ChoosePlan />} />
+      <Route path="edit" element={<EditProfile />} />
+      <Route path="password/change" element={<ChangePassword />} />
+      <Route path="upload-avatar" element={<UploadProfilePicture />} />
+      <Route path="email/change" element={<ChangeEmail />} />
+      <Route path="confirm-code" element={<ProfileConfirmCode />} />
+      <Route path="password/set" element={<ProfileSetNewPassword />} />
+      <Route path="email/set" element={<ProfileSetNewEmail />} />
+    </Route>
+      <Route path="billing" element={<Billing />} />
+      <Route path="comingsoon" element={<ComingSoon />} />
     <Route path="*" element={<PageNotFound />} />
   </Route>
 );

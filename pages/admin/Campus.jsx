@@ -30,35 +30,34 @@ function Campus() {
 
   return (
     <div className="relative container" ref={ref}>
+          <div className="">
+            <p className="text-xl">
+              <span className="font-semibold">{campus?.name}</span> -{" "}
+              {school.name}
+            </p>
+          </div>
       <Tabs
         onSelect={(index) => setActiveTab(() => index)}
-        className={`flex flex-col relative`}
+        className={`flex flex-col relative mt-10`}
         // style={{
         //   width: width,
         // }}
       >
         <div
-          className={`flex flex-col justify-center p-5 rounded-t-4xl z-10 bg-white border-b border-b-gray-200`}
+          className={`bg-white`}
           // style={{
           //   width: width,
           // }}
         >
-          <div className="container pb-3 ">
-            <p className="text-lg">
-              {" "}
-              <span className="font-semibold">{campus?.name}</span> -{" "}
-              {school.name}
-            </p>
-          </div>
           <TabList
-            className={`flex flex-wrap gap-1 w-full bg-white`}
+            className={`flex gap-1 w-full bg-white overflow-x-auto`}
           >
             <Tab>
               <button
                 type="button"
                 className={`${
                   activeTab == 0 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center text-sm py-1 rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex flex-col items-center w-max text-sm py-1 rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Overview
               </button>
@@ -68,7 +67,7 @@ function Campus() {
                 type="button"
                 className={`${
                   activeTab == 1 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center text-sm py-1 rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex flex-col items-center w-max text-sm py-1 rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Students
               </button>
@@ -79,7 +78,7 @@ function Campus() {
                 type="button"
                 className={`${
                   activeTab == 2 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center text-sm py-1 rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex flex-col items-center w-max text-sm py-1 rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Teachers
               </button>
@@ -89,7 +88,7 @@ function Campus() {
                 type="button"
                 className={`${
                   activeTab == 3 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center text-sm py-1 rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex flex-col items-center w-max text-sm py-1 rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Result Pins
               </button>
@@ -100,7 +99,7 @@ function Campus() {
                 type="button"
                 className={`${
                   activeTab == 4 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center text-sm py-1 rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex flex-col items-center w-max text-sm py-1 rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Settings
               </button>

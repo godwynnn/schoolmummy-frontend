@@ -9,6 +9,7 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 
 function UploadSchoolLogo() {
+  document.title = 'Upload Logo - SchoolMummy'
   const { user, setUser } = useUserContext();
   const { setSchools } = useSchoolsContext();
   const navigate = useNavigate();
@@ -40,7 +41,7 @@ function UploadSchoolLogo() {
         if (response["status"] == "success") {
           toastMessage("success", "Logo uploaded successfully");
           setSchools((current) => response.schools);
-          navigate("/admin/schools");
+          navigate(`/admin/school/${schoolId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -53,13 +54,13 @@ function UploadSchoolLogo() {
 
   return (
     <section className="">
-      <div className="container pb-3 ">
-        <span className="text-lg rounded-full p-1 text-xs bg-gray-200 px-3 font-semibold">
-          /Upload School Logo
+      <div className="">
+        <span className="text-xl font-semibold">
+          Upload School Logo
         </span>
       </div>
 
-        <div className="mt-5">
+        <div className="mt-10">
           <div className="flex items-center flex-col">
             <div
               className="border-gray-300 border p-4 rounded-2xl"

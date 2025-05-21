@@ -14,7 +14,6 @@ function UploadCampusPhoto() {
   const navigate = useNavigate();
   const {state} = useLocation()  
 
-  console.log(state)
   const [uploadCampusPhotoForm, setUploadCampusPhotoForm] = useState({
     photo: "",
   });
@@ -25,7 +24,7 @@ function UploadCampusPhoto() {
     e.preventDefault();
     const uploadCampusPhotoFormData = new FormData();
     uploadCampusPhotoFormData.append("photo", uploadCampusPhotoForm.photo);
-    uploadCampusPhotoFormData.append("id", state.campus_id);
+    uploadCampusPhotoFormData.append("campus_id", state.campus_id);
     PUT({
       url: "/admin/campuses",
       body: uploadCampusPhotoFormData,
@@ -53,13 +52,13 @@ function UploadCampusPhoto() {
 
   return (
     <section className="">
-      <div className="container pb-3 ">
-        <span className="text-lg rounded-full p-1 text-xs bg-gray-200 px-3 font-semibold">
-          /Upload Campus Photo
+      <div className="">
+        <span className="text-xl font-semibold">
+          Upload Campus Photo
         </span>
       </div>
 
-        <div className="mt-5">
+        <div className="mt-10">
           <div className="flex items-center flex-col">
             <div
               className="border-gray-300 border p-4 rounded-2xl"

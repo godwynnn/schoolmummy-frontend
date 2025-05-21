@@ -17,7 +17,7 @@ function ChangeEmail() {
       .then((response) => {
         if (response.status == "success") {
           toastMessage("success", "Code sent successfully");
-          navigate("/profile/confirm-code", { state: { email: user.email,url:'/profile/email/set' },replace:true });
+          navigate("/account/profile/confirm-code", { state: { email: user.email,url:'/account/profile/email/set' },replace:true });
         } else if (response.error) {
           toastMessage("error", response.error);
         }
@@ -30,13 +30,10 @@ function ChangeEmail() {
 
   return (
     <>
-      <div className="flex min-h-full flex-1 flex-col justify-center px-6 py-12 lg:px-8">
-        <div className="sm:mx-auto sm:w-full sm:max-w-sm">
 
           <h2 className="mt-5 text-center text-2xl/9 font-semibold tracking-tight text-gray-900">
             Change your Email
           </h2>
-        </div>
 
         <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
           <div className="text-center">
@@ -52,7 +49,7 @@ function ChangeEmail() {
             />
           </div>
         </div>
-      </div>
+
     </>
   );
 }

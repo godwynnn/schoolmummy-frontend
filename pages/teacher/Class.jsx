@@ -86,14 +86,14 @@ function Class() {
         className={`flex flex-col relative`}
       >
         <TabList
-          className={`flex flex-wrap md:gap-3 gap-1 w-full bg-white mt-5 sm:text-sm text-xs font-semibold`}
+          className={`flex flex-wrap md:gap-1 gap-1 w-full bg-white mt-5 sm:text-sm text-xs font-semibold`}
         >
           <Tab>
             <button
               type="button"
               className={`${
                 activeTab == 0 ? "bg-black text-white" : ""
-              } cursor-pointer inline-flex flex-col items-center rounded-full justify-center md:px-3 px-2 py-1 hover:bg-gray-100 hover:text-black group text-black`}
+              } cursor-pointer inline-flex flex-col items-center w-max  rounded-full justify-center md:px-3 px-2 py-1 hover:bg-gray-100 hover:text-black group text-black`}
             >
               Overview
             </button>
@@ -103,7 +103,7 @@ function Class() {
               type="button"
               className={`${
                 activeTab == 1 ? "bg-black text-white" : ""
-              } cursor-pointer inline-flex flex-col items-center rounded-full justify-center md:px-3 px-2 py-1 hover:bg-gray-100 hover:text-black group text-black`}
+              } cursor-pointer inline-flex flex-col items-center w-max  rounded-full justify-center md:px-3 px-2 py-1 hover:bg-gray-100 hover:text-black group text-black`}
             >
               Students
             </button>
@@ -114,7 +114,7 @@ function Class() {
               type="button"
               className={`${
                 activeTab == 2 ? "bg-black text-white" : ""
-              } cursor-pointer inline-flex flex-col items-center rounded-full justify-center md:px-3 px-2 py-1 hover:bg-gray-100 hover:text-black group text-black`}
+              } cursor-pointer inline-flex flex-col items-center w-max  rounded-full justify-center md:px-3 px-2 py-1 hover:bg-gray-100 hover:text-black group text-black`}
             >
               Report
             </button>

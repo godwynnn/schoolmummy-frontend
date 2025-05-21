@@ -23,7 +23,7 @@ function Profile({user}) {
                     </div>
                   )}
                   <Link
-                    to={"/profile/upload-avatar"}
+                    to={"/account/profile/upload-avatar"}
                     className="h-6 w-6 rounded-full bg-white absolute bottom-0 hover:bg-gray-100 -right-1 flex items-center justify-center border border-neutral-300"
                   >
                     <PencilIcon width={14} className="" />

@@ -19,7 +19,7 @@ function StudentProfile({ student }) {
             />
           ) : (
             <div className="md:w-15 md:h-15 h-15 w-15 rounded-full mx-auto bg-blue-50 items-center justify-center flex relative">
-              <span className="text-3xl">{student?.first_name[0]}</span>
+              <span className="text-3xl">{student?.first_name?student?.first_name[0]:'S'}</span>
             </div>
           )}
           </div>

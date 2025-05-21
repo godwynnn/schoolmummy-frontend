@@ -11,13 +11,11 @@ function Schools() {
   const { schools } = useSchoolsContext();
   return (
     <div className="flex flex-col">
-      <div className="pb-3 flex flex-wrap items-center justify-between">
-        <div className="pb-3 ">
-          <span className="text-lg rounded-full p-1 text-xs bg-gray-200 px-3 font-semibold">
-            /My Schools
+        <div className="">
+          <span className="text-xl font-semibold">
+            My Schools
           </span>
         </div>
-      </div>
 
       <div className="w-max mt-10">
         <Link

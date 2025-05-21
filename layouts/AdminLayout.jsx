@@ -44,8 +44,8 @@ function AdminLayout({ title }) {
   ];
 
   const userAccountMenuItems = [
-    { title: "Profile", icon: PersonOutline, to: "/admin/profile" },
-    { title: "Billing", icon: CreditCard, to: "/admin/profile/billing" },
+    { title: "Profile", icon: PersonOutline, to: "/account/profile" },
+    { title: "Billing", icon: CreditCard, to: "/account/billing" },
   ];
 
   return (

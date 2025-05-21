@@ -4,11 +4,12 @@ import Link from "../../components/LinkButton";
 import { MapPinIcon } from "@heroicons/react/24/outline";
 import { PlusCircleIcon } from "@heroicons/react/20/solid";
 import SchoolCard from "../../components/teacher/SchoolCard";
-import { useSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesContext";
+import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
 
 function Schools() {
   const { user } = useUserContext();
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { teacherProfiles } = useTeacherProfilesContext();
+
   document.title = 'Schools - SchoolMummy'
   return (
     <div className="">
@@ -26,23 +27,23 @@ function Schools() {
       />
 
       <div className="mt-10 w-full">
-        {schoolProfiles?.school_profiles.length > 0 ? (
+        { teacherProfiles && teacherProfiles?.school_profiles.length > 0 ? (
           <div className="w-full flex flex-row flex-1 flex-wrap gap-2 justify-between">
-            {schoolProfiles.school_profiles.map((profile, index) => (
+            {teacherProfiles?.school_profiles.map((profile, index) => (
               <SchoolCard school={profile.school} />
             ))}
           </div>
         ) : (
           <div className="mt-5 p-10 rounded-2xl border text-center ">
             <p>
-              Hi <b>{user.first_name}</b>, <br /> you have not added any school
+              Hi <b>{user.first_name}</b>, <br /> you have not joined any school
               yet. <br />
               Click on the button below to add.
             </p>
 
             <Link
-              text={"Add School"}
-              to="/teacher/add-school"
+              text={"Join School"}
+              to="/teacher/join-school"
               className="bg-blue-500 rounded-3xl hover:bg-blue-600 text-white p-3 px-10 shadow-lg mt-10"
             ></Link>
           </div>

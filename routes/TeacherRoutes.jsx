@@ -22,6 +22,7 @@ import Teacher from "../pages/teacher/Teacher";
 import JoinRequest from "../pages/teacher/JoinRequest";
 import Attendance from "../pages/teacher/Attendance";
 import StudentReport from "../pages/teacher/StudentReport";
+import SchoolInvitation from "../pages/teacher/schoolInvitation";
 
 const TeacherRoutes =
   <Route
@@ -46,6 +47,7 @@ const TeacherRoutes =
     <Route path="campus/:sid/:cid" element={<Campus />} />
     <Route path="campus/edit/:sid/:cid" element={<EditCampus />} />
     <Route path="assign/class/:tid" element={<AssignClass />} />
+    <Route path="invite/:iid" element={<SchoolInvitation />} />
     <Route path="add-student/:sid/:cid" element={<AddStudent />} />
     <Route path="student/profile/edit/:id" element={<EditStudent />} />
     <Route path="profile" element={<TeacherProfile />} />

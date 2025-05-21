@@ -23,12 +23,12 @@ function TeacherProfile() {
         className={`flex flex-col relative mt-10`}
       >
         <TabList
-          className={`flex flex-wrap justify-center md:gap-3 gap-1 w-full bg-white`}
+          className={`flex flex-wrap justify-center md:gap-1 gap-1 w-full bg-white`}
         >
           <Tab>
             <button
               type="button"
-              className={`cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-black hover:text-white group text-black ${
+              className={`cursor-pointer inline-flex flex-col items-center w-max  rounded-full justify-center px-5 hover:bg-black hover:text-white group text-black ${
                 activeTab == 0 ? "bg-black text-white" : ""
               } `}
             >
@@ -38,7 +38,7 @@ function TeacherProfile() {
           <Tab>
             <button
               type="button"
-              className={`cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-black hover:text-white group text-black ${
+              className={`cursor-pointer inline-flex flex-col items-center w-max  rounded-full justify-center px-5 hover:bg-black hover:text-white group text-black ${
                 activeTab == 1 ? "bg-black text-white" : ""
               } `}
             >

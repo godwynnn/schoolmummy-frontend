@@ -1,31 +1,28 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
-import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
-import Students from "../../components/teacher/Students";
 import LinkButton from "../../components/LinkButton";
-import { useSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesContext";
 import CampusCard from "../../components/teacher/CampusCard";
 import CircularLoading from "../../components/CircularLoading";
+import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
 
 function School() {
-  const { ref, width, height } = useResizeObserver();
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { teacherProfiles } = useTeacherProfilesContext();
   const [school, setSchool] = useState(false);
   const params = useParams();
   const schoolId = params.id;
   document.title = `${school?.school?.name || ''}  - SchoolMummy`
 
   useEffect(() => {
-    if (schoolProfiles) {
+    if (teacherProfiles) {
       setSchool(
         (_) =>
-          schoolProfiles.school_profiles.filter(
+          teacherProfiles.school_profiles.filter(
             (schoolProfile) => schoolProfile.school.id == schoolId
           )[0]
       );
     }
-  }, [schoolProfiles]);
+  }, [teacherProfiles]);
   const [activeTab, setActiveTab] = useState(0);
 
   return (
@@ -80,14 +77,14 @@ function School() {
               <p className="text-lg">{school?.school?.name}</p>
             </div>
             <TabList
-              className={`flex flex-wrap justify-center md:gap-3 gap-1 w-full bg-white`}
+              className={`flex flex-wrap justify-center md:gap-1 gap-1 w-full bg-white`}
             >
               <Tab>
                 <button
                   type="button"
                   className={`${
                     activeTab == 0 ? "bg-black text-white" : ""
-                  } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                  } cursor-pointer inline-flex flex-col items-center w-max  rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
                 >
                   Campuses
                 </button>
@@ -97,7 +94,7 @@ function School() {
                   type="button"
                   className={`${
                     activeTab == 1 ? "bg-black text-white" : ""
-                  } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                  } cursor-pointer inline-flex flex-col items-center w-max  rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
                 >
                   Classes
                 </button>

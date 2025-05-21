@@ -22,11 +22,12 @@ function School() {
     }
   }, [schools]);
   const [activeTab, setActiveTab] = useState(0);
-
+  
+  document.title = `${school?.name || ''} - SchoolMummy`
   return (
     <div className="relative container" ref={ref}>
-      <div className="container pb-3 ">
-        <span className="text-lg rounded-full p-1 text-xs bg-gray-200 px-3 font-semibold">/School</span>
+      <div className="">
+        <span className="text-xl font-semibold">School</span>
       </div>
       <div className="container pb-3 ">
         <p className="text-lg">{school.name}</p>
@@ -45,14 +46,14 @@ function School() {
           // }}
         >
           <TabList
-            className={`flex flex-wrap md:gap-3 gap-1 w-full bg-white`}
+            className={`flex flex-wrap md:gap-2 gap-1 w-full bg-white`}
           >
             <Tab>
               <button
                 type="button"
                 className={`${
                   activeTab == 0 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Overview
               </button>
@@ -62,7 +63,7 @@ function School() {
                 type="button"
                 className={`${
                   activeTab == 1 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Students
               </button>
@@ -73,7 +74,7 @@ function School() {
                 type="button"
                 className={`${
                   activeTab == 2 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Teachers
               </button>
@@ -84,7 +85,7 @@ function School() {
                 type="button"
                 className={`${
                   activeTab == 3 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Campuses
               </button>
@@ -94,7 +95,7 @@ function School() {
                 type="button"
                 className={`${
                   activeTab == 4 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Settings
               </button>

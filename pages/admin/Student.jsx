@@ -26,8 +26,8 @@ function Student() {
 
   return (
     <section className="">
-      <div className="container border-b border-b-gray-200 pb-3 mb-10 w-full">
-        <p className="text-lg">Student Profile</p>
+      <div className="">
+        <p className="text-xl font-semibold">Student Profile</p>
       </div>
       <div className="my-10 bg-white rounded-lg p-5">
         <StudentProfile student={student} />

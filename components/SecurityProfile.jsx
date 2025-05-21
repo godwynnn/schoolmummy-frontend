@@ -14,7 +14,7 @@ function SecurityProfile({user}) {
         <p className="flex flex-col gap-2">
           <span className="font-semibold"> Password</span> <span>*******</span>
           <LinkButton
-            to={`/profile/password/change`}
+            to={`/account/profile/password/change`}
             text={"Change Password"}
             className={"py-1"}
           />
@@ -25,7 +25,7 @@ function SecurityProfile({user}) {
           <span className="font-semibold"> Email:</span>{" "}
           <span className="lowercase">{user?.email}</span>
           <LinkButton
-            to={`/profile/email/change`}
+            to={`/account/profile/email/change`}
             text={"Change Email"}
             className={"py-1"}
           />

@@ -28,6 +28,7 @@ import UploadCampusPhoto from "../pages/admin/UploadCampusPhoto";
 import SetCampusLocation from "../pages/admin/SetCampusLocation";
 import PageNotFound from "../pages/PageNotFound";
 import ForYou from "../pages/admin/ForYou";
+import InviteTeacher from "../pages/admin/InviteTeacher";
 
 const AdminRoutes =
   <Route
@@ -53,6 +54,7 @@ const AdminRoutes =
     <Route path="assign/school/:tid" element={<AssignSchool />} />
     <Route path="assign/class/:tid" element={<AssignClass />} />
       <Route path="assign/subject/:tid" element={<AssignSubject />} />
+      <Route path="invite-teacher" element={<InviteTeacher />} />
   
     <Route path="make-campus-admin/:sid/:tid" element={<MakeCampusAdmin />} />
     <Route path="assign/campus/:sid/:tid" element={<AssignCampus />} />

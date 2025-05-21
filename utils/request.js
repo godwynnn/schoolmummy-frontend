@@ -88,7 +88,6 @@ export const POST = async ({
         return error.response.data;
       } else if (error.response.status == 400) {
         toastMessage("error", error.response.data.error);
-
         return error.response.data;
       } else {
         toastMessage("error", "An Error occured. Try again later");

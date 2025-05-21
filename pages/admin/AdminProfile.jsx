@@ -22,11 +22,11 @@ function AdminProfile() {
         onSelect={(index) => setActiveTab(() => index)}
         className={`flex flex-col relative mt-10`}
       >
-        <TabList className={`flex flex-wrap md:gap-3 gap-1 w-full bg-white`}>
+        <TabList className={`flex flex-wrap md:gap-1 gap-1 w-full bg-white`}>
           <Tab>
             <button
               type="button"
-              className={`cursor-pointer inline-flex flex-col items-center rounded-full justify-center text-sm md:px-3 px-2 py-1 hover:bg-black hover:text-white group text-black ${
+              className={`cursor-pointer inline-flex flex-col items-center w-max  rounded-full justify-center text-sm md:px-3 px-2 py-1 hover:bg-black hover:text-white group text-black ${
                 activeTab == 0 ? "bg-black text-white" : ""
               } `}
             >
@@ -36,7 +36,7 @@ function AdminProfile() {
           <Tab>
             <button
               type="button"
-              className={`cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-3 text-sm py-1 hover:bg-black hover:text-white group text-black ${
+              className={`cursor-pointer inline-flex flex-col items-center w-max  rounded-full justify-center px-3 text-sm py-1 hover:bg-black hover:text-white group text-black ${
                 activeTab == 1 ? "bg-black text-white" : ""
               } `}
             >

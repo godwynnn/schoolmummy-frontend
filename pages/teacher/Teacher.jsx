@@ -85,14 +85,14 @@ function Teacher() {
             </p>
           </div>
           <TabList
-            className={`flex flex-wrap justify-center md:gap-3 gap-1 w-full bg-white`}
+            className={`flex flex-wrap justify-center md:gap-1 gap-1 w-full bg-white`}
           >
             <Tab>
               <button
                 type="button"
                 className={`${
                   activeTab == 0 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex flex-col items-center w-max  rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Overview
               </button>
@@ -102,7 +102,7 @@ function Teacher() {
                 type="button"
                 className={`${
                   activeTab == 1 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex flex-col items-center w-max  rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Campuses
               </button>
@@ -113,7 +113,7 @@ function Teacher() {
                 type="button"
                 className={`${
                   activeTab == 1 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex flex-col items-center rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
+                } cursor-pointer inline-flex flex-col items-center w-max  rounded-full justify-center px-5 hover:bg-gray-100 hover:text-black group text-black`}
               >
                 Profile
               </button>
