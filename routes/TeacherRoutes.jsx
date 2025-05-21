@@ -12,9 +12,7 @@ import AddStudent from "../pages/teacher/AddStudent";
 import EditStudent from "../pages/teacher/EditStudent";
 import TeacherProfile from "../pages/teacher/TeacherProfile";
 import ComingSoon from "../pages/ComingSoon";
-import EditProfile from "../pages/profile/EditProfile";
 import Dashboard from "../pages/teacher/Dashboard";
-import Billing from "../pages/Billing";
 import JoinSchool from "../pages/teacher/JoinSchool";
 import AssignClass from "../pages/admin/AssignClass";
 import Class from "../pages/teacher/Class";
@@ -33,7 +31,6 @@ const TeacherRoutes =
     <Route index element={<Dashboard />} />
     <Route path="dashboard" element={<Dashboard />} />
     <Route path="schools" element={<Schools />} />
-    <Route path="profile/billing" element={<Billing />} />
     <Route path="choose-plan" element={<ChoosePlan />} />
     <Route path="attendance" element={<Attendance />} />
     <Route path="join-request/:id" element={<JoinRequest />} />
@@ -52,7 +49,6 @@ const TeacherRoutes =
     <Route path="add-student/:sid/:cid" element={<AddStudent />} />
     <Route path="student/profile/edit/:id" element={<EditStudent />} />
     <Route path="profile" element={<TeacherProfile />} />
-    <Route path="edit-profile" element={<EditProfile />} />
     <Route path="comingsoon" element={<ComingSoon />} />
     <Route path="*" element={<PageNotFound />} />
 

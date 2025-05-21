@@ -3,8 +3,7 @@ import { Outlet, useNavigate } from "react-router-dom";
 
 function GeneralLayout() {
   return (
-    <div className="h-full bg-white sm:p-10">
-        <div className="sm:mx-auto w-full md:w-[700px] sm:border p-10 border-neutral-200 rounded-3xl flex min-h-full flex-1 flex-col justify-center px-6 py-12 lg:px-8">
+    <div className="h-full bg-white p-10">
           <img
             alt="SchoolMummy"
             src="/images/logo-full-h.png"
@@ -14,7 +13,6 @@ function GeneralLayout() {
 
           <Outlet></Outlet>
           </div>
-      </div>
     </div>
   );
 }

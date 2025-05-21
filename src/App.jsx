@@ -18,6 +18,7 @@ import Privacy from "../pages/Privacy";
 import PageNotFound from "../pages/PageNotFound";
 import GeneralLayout from "../layouts/GeneralLayout";
 import Terms from "../pages/Terms";
+import AccountRoutes from "../routes/AccountRoutes";
 
 function App() {
   const { isLoading, setIsLoading } = useLoadingContext();
@@ -28,7 +29,15 @@ function App() {
         <Route path="/" element={<Onboarding />}>
           <Route index element={<OnBoard />} />
           <Route path="comingsoon" element={<ComingSoon />} />
-          <Route path="*" element={ <GeneralLayout > <PageNotFound /> </GeneralLayout>} />
+          <Route
+            path="*"
+            element={
+              <GeneralLayout>
+                {" "}
+                <PageNotFound />{" "}
+              </GeneralLayout>
+            }
+          />
         </Route>
         <Route path="/" element={<GeneralLayout />}>
           <Route path="privacy" element={<Privacy />} />
@@ -36,6 +45,7 @@ function App() {
         </Route>
 
         {AdminRoutes}
+        {AccountRoutes}
         {TeacherRoutes}
         {ProfileRoutes}
         {AuthRoutes}

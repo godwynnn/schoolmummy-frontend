@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import useResizeObserver from "use-resize-observer";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
-import PersonalDetails from "../../components/admin/PersonalDetails";
+import PersonalDetails from "../../components/PersonalDetails";
 import { useUserContext } from "../../contexts/UserContext";
 import Invoices from "../../components/Invoices";
 
@@ -13,9 +13,9 @@ function AdminProfile() {
 
   return (
     <div className="relative container" ref={ref}>
-      <div className="pb-3 ">
-        <span className="text-lg rounded-full p-1 text-xs bg-gray-200 px-3 font-semibold">
-          /My Profile
+      <div className="">
+        <span className="text-xl font-semibold">
+          My Profile
         </span>
       </div>
       <Tabs

@@ -1,11 +1,11 @@
 import React, { useState } from "react";
-import Input from "../../components/Input";
+import Input from "../../../components/Input";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import Button from "../../components/Button";
-import toastMessage from "../../utils/toast";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { POST } from "../../utils/request";
-import { useUserContext } from "../../contexts/UserContext";
+import Button from "../../../components/Button";
+import toastMessage from "../../../utils/toast";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { POST } from "../../../utils/request";
+import { useUserContext } from "../../../contexts/UserContext";
 
 function ProfileConfirmCode() {
   const { setIsLoading } = useLoadingContext();

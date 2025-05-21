@@ -3,7 +3,12 @@ import { Outlet } from "react-router-dom";
 import SideNav from "./Sidenav";
 import useResizeObserver from "use-resize-observer";
 
-function LayoutContainer({ menuItems, userAccountMenuItems, Header }) {
+function LayoutContainer({
+  menuItems,
+  userAccountMenuItems,
+  Header,
+  hideSideBar,
+}) {
   const { ref, width, height } = useResizeObserver();
   const {
     ref: headerWidthRef,
@@ -12,7 +17,7 @@ function LayoutContainer({ menuItems, userAccountMenuItems, Header }) {
   } = useResizeObserver();
   return (
     <div className="flex flex-row">
-      <div className="hidden md:block w-40 ">
+      <div className={`${hideSideBar ? "hidden" : "hidden md:block w-40"}`}>
         <SideNav menuItems={menuItems}></SideNav>
       </div>
 
@@ -26,7 +31,10 @@ function LayoutContainer({ menuItems, userAccountMenuItems, Header }) {
             width: headerWidth,
           }}
         >
-          <Header menuItems={menuItems} userAccountMenuItems={userAccountMenuItems} />
+          <Header
+            menuItems={menuItems}
+            userAccountMenuItems={userAccountMenuItems}
+          />
         </div>
         <div className="mt-16 md:p-5 overflow-hidden" ref={ref}>
           <div

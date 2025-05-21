@@ -8,12 +8,12 @@ import { useLoadingContext } from "../../contexts/LoadingContext";
 import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useUserContext } from "../../contexts/UserContext";
-import { UseAdminPlanContext } from "../../contexts/admin/AdminPlanContext";
+import { usePlanContext } from "../../contexts/admin/AdminPlanContext";
 
 function Plan({ name, price, features }) {
   const navigate = useNavigate();
   const { setIsLoading } = useLoadingContext();
-  const { setPlan } = UseAdminPlanContext();
+  const { setPlan } = usePlanContext();
   const { user } = useUserContext();
   const paymentData = {
     amount: 5000,

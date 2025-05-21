@@ -1,13 +1,13 @@
 import React, { useState } from "react";
-import { useUserContext } from "../../contexts/UserContext";
-import Input from "../../components/Input";
-import Button from "../../components/Button";
-import { POST, PUT } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useUserContext } from "../../../contexts/UserContext";
+import Input from "../../../components/Input";
+import Button from "../../../components/Button";
+import { POST, PUT } from "../../../utils/request";
+import toastMessage from "../../../utils/toast";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useNavigate } from "react-router-dom";
-import { ENDPOINT } from "../../utils/env";
-import InputFileUpload from "../../components/InputFileUpload";
+import { ENDPOINT } from "../../../utils/env";
+import InputFileUpload from "../../../components/InputFileUpload";
 
 function UploadProfilePicture() {
   const { user, setUser } = useUserContext();

@@ -3,7 +3,6 @@ import { Route } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
 import AdminLayoutWrapper from "../layouts/AdminLayoutWrapper";
 import Schools from "../pages/admin/Schools";
-import ChoosePlan from "../pages/admin/ChoosePlan";
 import School from "../pages/admin/School";
 import JoinRequest from "../pages/admin/JoinRequest";
 import EditSchool from "../pages/admin/EditSchool";
@@ -17,9 +16,7 @@ import AddStudent from "../pages/admin/AddStudent";
 import EditStudent from "../pages/admin/EditStudent";
 import AdminProfile from "../pages/admin/AdminProfile";
 import ComingSoon from "../pages/ComingSoon";
-import EditProfile from "../pages/profile/EditProfile";
 import { Dashboard } from "../pages/admin/Dashboard";
-import Billing from "../pages/Billing";
 import AssignSchool from "../pages/admin/AssignSchool";
 import AssignCampus from "../pages/admin/AssignCampus";
 import AssignClass from "../pages/admin/AssignClass";
@@ -41,8 +38,6 @@ const AdminRoutes =
     <Route path="dashboard" element={<Dashboard />} />
     <Route path="for-you" element={<ForYou />} />
     <Route path="schools" element={<Schools />} />
-    <Route path="profile/billing" element={<Billing />} />
-    <Route path="choose-plan" element={<ChoosePlan />} />
     <Route path="school/upload-logo/:sid" element={<UploadSchoolLogo />} />
     <Route path="campus/upload-photo" element={<UploadCampusPhoto />} />
     {/* <Route path="set-plan/:name" element={<School />} /> */}
@@ -66,7 +61,6 @@ const AdminRoutes =
     <Route path="add-student/:sid/:cid" element={<AddStudent />} />
     <Route path="student/profile/edit/:id" element={<EditStudent />} />
     <Route path="profile" element={<AdminProfile />} />
-    <Route path="edit-profile" element={<EditProfile />} />
     <Route path="comingsoon" element={<ComingSoon />} />
     <Route path="*" element={<PageNotFound />} />
 

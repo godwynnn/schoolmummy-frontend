@@ -11,13 +11,16 @@ function TeacherProfile() {
   const [activeTab, setActiveTab] = useState(0);
 
   return (
-    <div className="relative container" ref={ref}>
-      <div className="pb-3 ">
-        <span className="text-lg rounded-full p-1 text-xs bg-gray-200 px-3 font-semibold">
-          /My Profile
+    <div className="relative" ref={ref}>
+      <div className="">
+        <span className="text-xl font-semibold">
+          My Profile
         </span>
       </div>
+      <div className="mt-10">
+
     <PersonalDetails user={user} />
+      </div>
     </div>
   );
 }

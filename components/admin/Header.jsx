@@ -2,7 +2,7 @@ import { CreditCard, PersonOutline } from "@mui/icons-material";
 import { Link } from "react-router-dom";
 
 import { useUserContext } from "../../contexts/UserContext";
-import { UseAdminPlanContext } from "../../contexts/admin/AdminPlanContext";
+import { usePlanContext } from "../../contexts/PlanContext";
 import Ping from "../Ping";
 import MobileSideBar from "../MobileSideBar";
 import UserAccountMenu from "../UserAccountMenu";
@@ -14,7 +14,7 @@ import {
 
 export default function Header({ menuItems, userAccountMenuItems }) {
   const { user, setUser } = useUserContext();
-  const { plan } = UseAdminPlanContext();
+  const { plan } = usePlanContext();
 
 
   return (

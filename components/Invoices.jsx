@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import Invoice from "./Invoice";
-import { UseInvoicesContext } from "../contexts/admin/InvoicesContext";
+import { UseInvoicesContext } from "../contexts/InvoicesContext";
 import CircularLoading from "./CircularLoading";
 function Invoices() {
   const { invoices } = UseInvoicesContext();

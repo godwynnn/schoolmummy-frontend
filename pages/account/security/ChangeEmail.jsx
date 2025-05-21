@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
-import Input from "../../components/Input";
+import Input from "../../../components/Input";
 import { Link, Navigate, replace, useNavigate } from "react-router-dom";
-import Button from "../../components/Button";
-import { POST } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import { useUserContext } from "../../contexts/UserContext";
-import { useLoadingContext } from "../../contexts/LoadingContext";
+import Button from "../../../components/Button";
+import { POST } from "../../../utils/request";
+import toastMessage from "../../../utils/toast";
+import { useUserContext } from "../../../contexts/UserContext";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
 
 function ChangeEmail() {
   const { user, setUser } = useUserContext();

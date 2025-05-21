@@ -8,23 +8,29 @@ import { ConfirmContextProvider } from "../contexts/ConfirmDialogContext.jsx";
 import { SubjectsContextProvider } from "../contexts/admin/SubjectsContext.jsx";
 import { TermsContextProvider } from "../contexts/TermsContext.jsx";
 import { SectionsContextProvider } from "../contexts/admin/SectionsContext.jsx";
+import { PlanContextProvider } from "../contexts/PlanContext.jsx";
+import { InvoicesContextProvider } from "../contexts/InvoicesContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <TermsContextProvider>
-    <UserContextProvider>
-      <SubjectsContextProvider>
-      <SectionsContextProvider>
-      <ConfirmContextProvider>
-        <ModalContextProvider>
-          <LoadingContextProvider>
-            <App />
-          </LoadingContextProvider>
-        </ModalContextProvider>
-      </ConfirmContextProvider>
-      </SectionsContextProvider>
-      </SubjectsContextProvider>
-    </UserContextProvider>
+      <UserContextProvider>
+        <InvoicesContextProvider>
+        <SubjectsContextProvider>
+          <PlanContextProvider>
+            <SectionsContextProvider>
+              <ConfirmContextProvider>
+                <ModalContextProvider>
+                  <LoadingContextProvider>
+                    <App />
+                  </LoadingContextProvider>
+                </ModalContextProvider>
+              </ConfirmContextProvider>
+            </SectionsContextProvider>
+          </PlanContextProvider>
+        </SubjectsContextProvider>
+        </InvoicesContextProvider>
+      </UserContextProvider>
     </TermsContextProvider>
   </StrictMode>
 );

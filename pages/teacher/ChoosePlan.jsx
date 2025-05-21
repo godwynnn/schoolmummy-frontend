@@ -1,5 +1,5 @@
 import React from "react";
-import Plan from "../../components/admin/Plan";
+import Plan from "../../components/Plan";
 
 function ChoosePlan() {
   const freePlanFeatures = [

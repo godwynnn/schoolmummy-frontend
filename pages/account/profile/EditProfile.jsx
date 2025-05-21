@@ -1,11 +1,11 @@
 import React, { useState } from "react";
-import Input from "../../components/Input";
+import Input from "../../../components/Input";
 import { Link, useNavigate } from "react-router-dom";
-import {  PUT } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useUserContext } from "../../contexts/UserContext";
-import Button from "../../components/Button";
+import {  PUT } from "../../../utils/request";
+import toastMessage from "../../../utils/toast";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { useUserContext } from "../../../contexts/UserContext";
+import Button from "../../../components/Button";
 
 function EditProfile() {
   const { isLoading, setIsLoading } = useLoadingContext();
