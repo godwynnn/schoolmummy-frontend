@@ -7,7 +7,7 @@ import Students from "../../components/admin/Students";
 import AdminOverview from "../../components/admin/AdminOverview";
 import CampusSettings from "../../components/admin/CampusSettings";
 import Teachers from "../../components/admin/Teachers";
-import ResultPins from "../../components/admin/ResultPins";
+import ReportPins from "../../components/admin/ReportPins";
 
 function Campus() {
   const { ref, width, height } = useResizeObserver();
@@ -90,7 +90,7 @@ function Campus() {
                   activeTab == 3 ? "bg-black text-white" : ""
                 } cursor-pointer inline-flex flex-col items-center w-max text-sm py-1 rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
               >
-                Result Pins
+                Report Pins
               </button>
             </Tab>
 
@@ -121,7 +121,7 @@ function Campus() {
               <Teachers teachers={campus.teachers} school={school}/>
             </TabPanel>
             <TabPanel>
-            <ResultPins campus={campus} />
+            <ReportPins campus={campus} />
             </TabPanel>
               </>
              )}

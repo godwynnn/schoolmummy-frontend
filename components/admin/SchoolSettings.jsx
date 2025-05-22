@@ -13,11 +13,11 @@ function SchoolSettings({ school }) {
   const { schools, setSchools } = useSchoolsContext();
   const { setIsLoading } = useLoadingContext();
 
-  const toggleResultPinRequired = () => {
+  const toggleReportPinRequired = () => {
     setIsLoading(() => true);
     PUT({
       url: "/admin/schools",
-      body: {require_result_pin:!school.require_result_pin,school_id:school.id},
+      body: {require_report_pin:!school.require_report_pin,school_id:school.id},
     })
       .then((response) => {
         setIsLoading(() => false);
@@ -96,15 +96,15 @@ function SchoolSettings({ school }) {
         <div className="w-md">
           <div className="flex gap-5 justify-between items-center bg-gray-50 p-5 py-2 rounded-xl">
             <div>
-              <p className="font-semibold">Require Result PIn</p> 
-              <p className="text-xs">Turn on to prompt students to enter Result PIN before viewing or downloading their Results</p>
+              <p className="font-semibold">Require Report PIn</p> 
+              <p className="text-xs">Turn on to prompt students to enter Report PIN before viewing or downloading their Reports</p>
             </div>
             <p>
               {" "}
               <Switch
-                checked={school.require_result_pin}
-                onChange={toggleResultPinRequired}
-                defaultChecked={school.require_result_pin}
+                checked={school.require_report_pin}
+                onChange={toggleReportPinRequired}
+                defaultChecked={school.require_report_pin}
               />
             </p>
           </div>

@@ -1,15 +1,15 @@
 import React, { useRef } from 'react'
 import { useUserContext } from '../../contexts/UserContext'
 import { useLoadingContext } from '../../contexts/LoadingContext'
-import ResultScore from './ResultScore'
-import ResultAttendance from './ResultAttendance'
+import ReportScore from './ReportScore'
+import ReportAttendance from './ReportAttendance'
 import Button from '../Button'
 import { Download } from '@mui/icons-material'
 
 import html2canvas from 'html2canvas-pro'
 import jsPDF from 'jspdf'
 
-function ResultTemplate(term, resultClass) {
+function ReportTemplate(term, reportClass) {
     const { user, setUser } = useUserContext()
     const { isLoading, setIsLoading } = useLoadingContext()
     const scores = [
@@ -166,22 +166,22 @@ function ResultTemplate(term, resultClass) {
 
     ]
     // setIsLoading(true)
-    const resultRef = useRef(null)
+    const reportRef = useRef(null)
 
     const downloadPDF = async () => {
-    const element = resultRef.current
+    const element = reportRef.current
     if (!element){
         alert('No element found')
     }
-    const resultCanvas = await html2canvas(element)
-    const resultData = resultCanvas.toDataURL('image/png')
-    const resultPdf = new jsPDF({
+    const reportCanvas = await html2canvas(element)
+    const reportData = reportCanvas.toDataURL('image/png')
+    const reportPdf = new jsPDF({
         orientation: "portrait",
         unit: "px",
         format: 'A4'
       });
-      resultPdf.addImage(resultData,'png',0,0,450,630 )
-      resultPdf.save('result.pdf')
+      reportPdf.addImage(reportData,'png',0,0,450,630 )
+      reportPdf.save('report.pdf')
     }
     return (
         <div className=" relative w-full p-20">
@@ -189,9 +189,9 @@ function ResultTemplate(term, resultClass) {
                 <Button onClick={() => downloadPDF()} text={'Download'} className={'bg-blue-500 hover:bg-blue-600 text-white font-semibold cursor-pointer'} icon={<Download />}></Button>
             </div>
 
-            <div className='p-10 relative w-full' ref={resultRef} >
+            <div className='p-10 relative w-full' ref={reportRef} >
 
-                <img src="/images/result-background.jpg" alt="" className=' rounded-2xl absolute z-0 top-0 right-0 left-0 bottom-0 opacity-15 h-full w-full' />
+                <img src="/images/report-background.jpg" alt="" className=' rounded-2xl absolute z-0 top-0 right-0 left-0 bottom-0 opacity-15 h-full w-full' />
                 <div className='flex items-center flex-col z-10 relative'>
 
                     <div className="flex flex-col items-center">
@@ -246,7 +246,7 @@ function ResultTemplate(term, resultClass) {
 
                                     {
                                         scores.map((score, index) =>
-                                            <ResultScore score={score} />
+                                            <ReportScore score={score} />
                                         )}
                                 </tbody>
 
@@ -260,10 +260,10 @@ function ResultTemplate(term, resultClass) {
                         <div className='flex flex-row justify-between'>
 
                             <div className="m-0  border-bottom">
-                                <ResultAttendance />
+                                <ReportAttendance />
                             </div>
                             <div className="m-0  border-bottom">
-                                <ResultAttendance />
+                                <ReportAttendance />
                             </div>
                         </div>
 
@@ -291,6 +291,6 @@ function ResultTemplate(term, resultClass) {
     )
 }
 
-export default ResultTemplate
+export default ReportTemplate
 
 

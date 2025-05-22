@@ -1,6 +1,6 @@
 import React from 'react'
 
-function ResultAttendance() {
+function ReportAttendance() {
     return (
 
         <div className="uk-width-1-3 mt-5">
@@ -31,4 +31,4 @@ function ResultAttendance() {
     )
 }
 
-export default ResultAttendance
+export default ReportAttendance

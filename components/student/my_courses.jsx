@@ -16,7 +16,7 @@
                 
                 <div className="row align-items-center mb-2">
                     {% comment %} <div className="col-lg-8">
-                        <p>Showing 1-6 of 8 results</p>
+                        <p>Showing 1-6 of 8 reports</p>
                     </div> {% endcomment %}
 
                 </div>

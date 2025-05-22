@@ -1,18 +1,60 @@
-import React from "react";
-import ResultScore from "./student/ResultScore";
-import ResultAttendance from "./student/ResultAttendance";
+import React, { useEffect, useState } from "react";
+import ReportScore from "./ReportScore";
+import ReportAttendance from "./ReportAttendance";
 import { ENDPOINT } from "../utils/env";
 
-function Report({ report, student, school }) {
+function ReportTemplate({ report, student,campus, school }) {
+ const [imageUrl, setImageUrl] = useState();
+  const [base64, setBase64] = useState('');
+  const [error, setError] = useState('');
+  
+    const handleConvert = async () => {
+      setError('');
+      try {
+        const result = await convertToBase64(imageUrl);
+        setBase64(result);
+      } catch (err) {
+        setError(err.toString());
+      }
+    };
+
+  useEffect(()=>{
+    if(school.logo){
+      setImageUrl(()=>`${ENDPOINT + school.logo}`)
+      handleConvert(imageUrl)
+    }
+  },[school])
+  
+  const convertToBase64 = (url) => {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.crossOrigin = 'Anonymous'; // Required for cross-origin images
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width;
+        canvas.height = img.height;
+
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+
+        const dataURL = canvas.toDataURL('image/png');
+        resolve(dataURL);
+      };
+      img.onerror = (err) => reject('Failed to load image: ' + err);
+      img.src = url;
+    });
+  };
   return (
     <div className="relative ">
       <div className="flex flex-col items-center">
         <img
-          src={`${ENDPOINT + school.logo}`}
+          src={`${base64}`}
           alt=""
           style={{ width: "40px" }}
         />
-        <p className="text-gray font-semibold">{school.name}</p>
+        <p className="text-gray text-4xl font-semibold">{school.name}</p>
+        <p className="text-gray text-xl font-semibold">{campus.name}</p>
+
         <p>{school.location}</p>
       </div>
       <div className="px-5 mt-5 flex flex-row w-full">
@@ -59,7 +101,7 @@ function Report({ report, student, school }) {
             </thead>
             <tbody className="">
               {report?.scores?.map((score, index) => (
-                <ResultScore score={score} />
+                <ReportScore score={score} />
               ))}
             </tbody>
           </table>
@@ -69,10 +111,10 @@ function Report({ report, student, school }) {
       <div className="w-full mt-5">
         <div className="flex flex-row justify-between">
           <div className="m-0  border-bottom">
-            <ResultAttendance />
+            <ReportAttendance />
           </div>
           <div className="m-0  border-bottom">
-            <ResultAttendance />
+            <ReportAttendance />
           </div>
         </div>
 
@@ -88,7 +130,7 @@ function Report({ report, student, school }) {
       <div className="flex flex-col items-center mt-10">
         <div className="flex flex-col items-center w-xs">
           <img
-            src={`${ENDPOINT + school.logo}`}
+            src={`${base64}`}
             style={{ width: "150px" }}
             alt=""
           />
@@ -106,4 +148,4 @@ function Report({ report, student, school }) {
   );
 }
 
-export default Report;
+export default ReportTemplate;

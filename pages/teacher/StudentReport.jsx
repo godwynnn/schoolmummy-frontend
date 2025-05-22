@@ -10,10 +10,8 @@ import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import toastMessage from "../../utils/toast";
 import { PUT } from "../../utils/request";
-import ResultScore from "../../components/student/ResultScore";
-import ResultAttendance from "../../components/student/ResultAttendance";
 import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
-import Report from "../../components/Report";
+import Report from "../../components/ReportTemplate";
 
 function StudentReport() {
   const { teacherProfiles } = useTeacherProfilesContext();
@@ -120,7 +118,7 @@ function StudentReport() {
             </div>
             <div className="p-10 relative w-[900px] h-[1260px] mt-10" ref={reportRef}>
               <img
-                src="/images/result-background.jpg"
+                src="/images/report-background.jpg"
                 alt=""
                 className=" rounded-2xl absolute z-0 top-0 right-0 left-0 bottom-0 opacity-15  w-full "
               />

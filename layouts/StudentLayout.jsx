@@ -9,9 +9,9 @@ import {
   HomeIcon,
   UserGroupIcon,
 } from "@heroicons/react/24/outline";
-import { ResultsContextProvider } from "../contexts/student/ResultsContext";
 import LayoutContainer from "../components/LayoutContainer";
 import { AssessmentOutlined, CastForEducationOutlined, PersonOutline, SmartToyOutlined } from "@mui/icons-material";
+import { ReportsContextProvider } from "../contexts/student/ReportContext";
 
 function StudentLayout() {
   const { user } = useUserContext();
@@ -24,7 +24,7 @@ function StudentLayout() {
   }, [user]);
   const menuItems = [
     { title: "Dashboard", icon: HomeIcon, to: "/student/dashboard" },
-    { title: "Results", icon: AssessmentOutlined, to: "/student/results" },
+    { title: "Reports", icon: AssessmentOutlined, to: "/student/reports" },
     { title: "CBT", icon: ComputerDesktopIcon, to: "/student/comingsoon" },
     { title: "Community", icon: UserGroupIcon, to: "/student/comingsoon" },
     { title: "E-Classroom", icon: CastForEducationOutlined, to: "/student/comingsoon" },
@@ -38,9 +38,9 @@ function StudentLayout() {
   return (
     <>
       <SchoolsContextProvider>
-        <ResultsContextProvider>
+        <ReportsContextProvider>
         <LayoutContainer menuItems={menuItems} Header={Header} userAccountMenuItems={userAccountMenuItems} /> 
-        </ResultsContextProvider>
+        </ReportsContextProvider>
       </SchoolsContextProvider>
     </>
   );

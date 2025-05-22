@@ -13,9 +13,9 @@ function Menu() {
         </a>
       </li>
       <li className="">
-        <Link to={'/student/result'} className="flex-col flex justify-items-center items-center hover:bg-teal-100 rounded-2xl p-3" href="">
+        <Link to={'/student/report'} className="flex-col flex justify-items-center items-center hover:bg-teal-100 rounded-2xl p-3" href="">
           <TableCellsIcon width={20} color="black"></TableCellsIcon>
-          <span className="text-sm">Results</span>{" "}
+          <span className="text-sm">Reports</span>{" "}
         </Link>
       </li>
       <li className="">

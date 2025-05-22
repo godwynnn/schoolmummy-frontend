@@ -9,7 +9,7 @@ import { get_authenticated_user } from "../../utils/auth";
 import { useUserContext } from "../../contexts/UserContext";
 
 function VerifyEmail() {
-    document.title = 'Verify Your Email - SchoolMummy'
+  document.title = "Verify Your Email - SchoolMummy";
 
   const { setIsLoading } = useLoadingContext();
   const { user, setUser } = useUserContext();
@@ -36,16 +36,12 @@ function VerifyEmail() {
           url: "/auth/token",
           body: { email: verifyEmailForm.email, password: state.password },
         })
-          .then((response) => {
+        .then((response) => {
             if (response.status == "success") {
-              get_authenticated_user().then((user) => {
-               setUser(() => user) 
-               localStorage.setItem("user", JSON.stringify(user));
-                ;
-              });
+              setUser(() => response.user);
+              localStorage.setItem("user", JSON.stringify(response.user));
               toastMessage("success", "Logged in successfully");
               setIsLoading(() => false);
-
               navigate("/");
             } else if (response.error) {
               toastMessage("error", response.error);

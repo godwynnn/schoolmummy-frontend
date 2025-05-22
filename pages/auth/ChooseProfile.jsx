@@ -61,7 +61,7 @@ function ChooseProfile() {
             Student
           </h5>
           <p className="font-normal text-gray-700 text-xs ">
-            With this profile you will be able to check your results, join
+            With this profile you will be able to check your reports, join
             classNamees and do much more.
           </p>
         </div>

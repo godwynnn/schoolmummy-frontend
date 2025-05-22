@@ -3,16 +3,16 @@ import Plan from "../../components/Plan";
 
 function ChoosePlan() {
   const freePlanFeatures = [
-    ["Upload results", "Add 1 Campus", "Student Cesult Checking","Enroll 100 Students"],
-    ["Result Checking with PIN", "Accept Admission", "Attendance Marking"],
+    ["Upload reports", "Add 1 Campus", "Student Cesult Checking","Enroll 100 Students"],
+    ["Report Checking with PIN", "Accept Admission", "Attendance Marking"],
   ];
   const premiumPlanFeatures = [
     [
-      "Upload results",
+      "Upload reports",
       "Add Unlimited Campuses",
-      "Student Result Checking",
+      "Student Report Checking",
       "Unlimited Number of Students",
-      "Result Checking with PIN",
+      "Report Checking with PIN",
       "Accept Admission",
       "Attendance Marking",
     ],

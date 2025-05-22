@@ -1,15 +1,15 @@
 import React from 'react'
 import { useUserContext } from '../../contexts/UserContext'
-import ResultScore from './ResultScore'
-import ResultAttendance from './ResultAttendance'
+import ReportScore from './ReportScore'
+import ReportAttendance from './ReportAttendance'
 
-function Result({scores}) {
+function Report({scores}) {
         const { user, setUser } = useUserContext()
     return (
 
         <div className='p-10 relative overflow-hidden' >
 
-            <img src="/images/result-background.jpg" alt="" className='absolute z-0 top-0 right-0 left-0 bottom-0 opacity-15' />
+            <img src="/images/report-background.jpg" alt="" className='absolute z-0 top-0 right-0 left-0 bottom-0 opacity-15' />
             <div className='flex items-center flex-col z-10 relative'>
 
                 <div className="flex flex-col items-center">
@@ -64,7 +64,7 @@ function Result({scores}) {
 
                                 {
                                     scores.map((score, index) =>
-                                        <ResultScore score={score} />
+                                        <ReportScore score={score} />
                                     )}
                             </tbody>
 
@@ -78,10 +78,10 @@ function Result({scores}) {
                     <div className='flex flex-row justify-between'>
 
                         <div className="m-0  border-bottom">
-                            <ResultAttendance />
+                            <ReportAttendance />
                         </div>
                         <div className="m-0  border-bottom">
-                            <ResultAttendance />
+                            <ReportAttendance />
                         </div>
                     </div>
 
@@ -109,4 +109,4 @@ function Result({scores}) {
     )
 }
 
-export default Result
+export default Report

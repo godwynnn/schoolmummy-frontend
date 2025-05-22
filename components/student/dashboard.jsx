@@ -5,9 +5,9 @@ function Dashboard() {
     <section className="section-instructors p-4">
     <div className="container" uk-grid>
         <div className="uk-width-1-6@s uk-width-1-2 mt-2 p-1">
-            <a href="{% url 'student_results' %}" className="uk-height-small btn-primary bg-2 uk-width-1-1 btn uk-text-left shadow-lg
+            <a href="{% url 'student_reports' %}" className="uk-height-small btn-primary bg-2 uk-width-1-1 btn uk-text-left shadow-lg
             rounded-4 p-3">
-                <span className="text-white uk-margin-remove ">My result
+                <span className="text-white uk-margin-remove ">My report
                 </span>
 
                 <i className="fa fa-file-invoice fa-2x uk-position-bottom-right mb-3 uk-margin-right"></i>

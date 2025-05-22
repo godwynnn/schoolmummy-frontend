@@ -10,7 +10,7 @@ import { get_authenticated_user } from "../../utils/auth";
 function Login() {
   const { isLoading, setIsLoading } = useLoadingContext();
   const { user, setUser } = useUserContext();
-  document.title = 'Login - SchoolMummy'
+  document.title = "Login - SchoolMummy";
   useEffect(() => {
     if (user) navigate("/");
   }, [user]);
@@ -25,16 +25,14 @@ function Login() {
     POST({ url: "/auth/token", body: loginForm })
       .then((response) => {
         if (response.status == "success") {
-          get_authenticated_user().then((user) => {
-            localStorage.setItem("user", JSON.stringify(user));
-            setUser(() => user);
-            toastMessage("success", "Logged in successfully");
-            navigate("/");
-            setIsLoading(() => false);
-          });
+          localStorage.setItem("user", JSON.stringify(response.user));
+          setUser(() => response.user);
+          toastMessage("success", "Logged in successfully");
+          navigate("/");
+          setIsLoading(() => false);
         } else if (response.in_active) {
           setIsLoading(() => false);
-          navigate("/auth/verify-email", { state: loginForm });
+          navigate("/auth/verify-email", { state: response.user });
         } else if (response.error) {
           toastMessage("error", response.error);
           setIsLoading(() => false);

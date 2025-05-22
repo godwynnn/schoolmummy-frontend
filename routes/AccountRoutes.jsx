@@ -6,7 +6,6 @@ import SplashScreen from "../pages/SplashScreen";
 import PageNotFound from "../pages/PageNotFound";
 import AccountLayoutWrapper from "../layouts/AccountLayoutWrapper";
 import Billing from "../pages/account/billing/Billing";
-import ChoosePlan from "../pages/account/profile/ChoosePlan";
 import EditProfile from "../pages/account/profile/EditProfile";
 import ChangePassword from "../pages/account/security/ChangePassword";
 import UploadProfilePicture from "../pages/account/profile/UploadProfilePicture";
@@ -15,21 +14,22 @@ import ProfileConfirmCode from "../pages/account/security/ProfileConfirmCode";
 import ProfileSetNewPassword from "../pages/account/security/ProfileSetNewPassword";
 import ProfileSetNewEmail from "../pages/account/security/ProfileSetNewEmail";
 import Profile from "../pages/account/profile/Profile";
+import ChoosePlan from "../pages/account/ChoosePlan";
 
 const AccountRoutes = (
   <Route
     path="/account"
     element={
       <SplashScreen
-        Element={<Authenticator Element={<AccountLayoutWrapper />} />}
+      Element={<Authenticator Element={<AccountLayoutWrapper />} />}
       />
     }
-  >
+    >
+      <Route path="choose-plan" element={<ChoosePlan />} />
     <Route
       path="profile"
     >
       <Route index element={<Profile />} />
-      <Route path="choose-plan" element={<ChoosePlan />} />
       <Route path="edit" element={<EditProfile />} />
       <Route path="password/change" element={<ChangePassword />} />
       <Route path="upload-avatar" element={<UploadProfilePicture />} />

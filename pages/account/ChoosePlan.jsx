@@ -1,27 +1,27 @@
 import React from "react";
-import Plan from "../../../components/Plan";
+import Plan from "../../components/Plan";
 
 function ChoosePlan() {
   console.log('Loading')
   document.title = 'Choose Plan - SchoolMummy'
   const starterPlanFeatures = [
     [
-      "Upload results",
+      "Upload reports",
       "Add 1 School",
       "Add 1 Campus",
-      "Result Checking",
+      "Report Checking",
       "Enroll 100 Students",
     ],
-    ["Result Checking with PIN","Attendance Marking" , "Accept Admission", 'Job Marketplace','E-Classroom'],
+    ["Report Checking with PIN","Attendance Marking" , "Accept Admission", 'Job Marketplace','E-Classroom'],
   ];
   const basicPlanFeatures = [
     [
-      "Upload results",
+      "Upload reports",
       "Add 1 School",
       "Add Unlimited Campuses",
-      "Result Checking",
+      "Report Checking",
       "Unlimited No. of Students",
-      "Result Checking with PIN",
+      "Report Checking with PIN",
       
       "Attendance Marking",
     ],
@@ -29,12 +29,12 @@ function ChoosePlan() {
   ];
   const premiumPlanFeatures = [
     [
-      "Upload results",
+      "Upload reports",
       "Add Unlimited No. of Schools",
       "Add Unlimited No. of Campuses",
-      "Result Checking",
+      "Report Checking",
       "Unlimited No. of Students",
-      "Result Checking with PIN",
+      "Report Checking with PIN",
       "Attendance Marking",
       "Accept Admission",
       "Job Marketplace",

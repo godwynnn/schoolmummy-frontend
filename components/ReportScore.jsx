@@ -1,6 +1,6 @@
 import React from 'react'
 
-function ResultScore({ score }) {
+function ReportScore({ score }) {
     return (
 
         <tr className='border'>
@@ -18,4 +18,4 @@ function ResultScore({ score }) {
     )
 }
 
-export default ResultScore
+export default ReportScore

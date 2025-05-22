@@ -153,7 +153,7 @@ function Terms() {
         Nigerian law.
       </p>
       <p>
-        Failure to pay may result in suspension or termination of access to paid
+        Failure to pay may report in suspension or termination of access to paid
         features.
       </p>
       </div>
