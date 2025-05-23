@@ -23,10 +23,11 @@ function Report() {
     pin: "",
     report_id: reportId,
   });
-
+  
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
   const { setIsLoading } = useLoadingContext();
-
+  
+  document.title = `${report?.class?.section?.name} ${report?.class?.index} Report - SchoolMummy`
   useEffect(() => {
     let emptyFields = 0;
     Object.entries(attachPinForm).forEach((entry) => {

@@ -16,6 +16,7 @@
     "@heroicons/react": "^2.2.0",
     "@mui/icons-material": "^6.4.8",
     "@mui/material": "^6.4.8",
+    "@react-pdf/renderer": "^4.3.0",
     "@tailwindcss/vite": "^4.0.0",
     "axios": "^1.7.9",
     "dom-to-pdf": "^0.3.2",

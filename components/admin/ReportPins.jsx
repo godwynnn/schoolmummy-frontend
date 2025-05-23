@@ -6,6 +6,10 @@ import { useModalContext } from "../../contexts/ModalContext";
 import CreatePins from "./CreatePins";
 import PinItem from "./PinItem";
 import domToPdf from "dom-to-pdf";
+import { PDFViewer, usePDF } from "@react-pdf/renderer";
+import PINDoc from "./PINDoc";
+import LinkButton from "../LinkButton";
+import CircularLoading from "../CircularLoading";
 
 function ReportPins({ campus }) {
   const [pins, setPins] = useState("");
@@ -49,27 +53,45 @@ function ReportPins({ campus }) {
       // callback function
     });
   };
+
+  const [instance, updateInstance] = usePDF({
+    document: <PINDoc pins={pins} />,
+  });
   return (
     <section>
-      <Button
-        text={"Create Pins"}
-        onClick={() =>
-          setModalStatus(() => ({
-            isOpen: true,
-            content: <CreatePins campus={campus} setPins={setPins} />,
-            title: "Create Pins",
-          }))
-        }
-      />
+      <div className="flex flex-row gap-5">
+        <Button
+          text={"Create Pins"}
+          onClick={() =>
+            setModalStatus(() => ({
+              isOpen: true,
+              content: <CreatePins campus={campus} setPins={setPins} />,
+              title: "Create Pins",
+            }))
+          }
+        />
+        {/* {pins && (<Button text={"Download Pins"} onClick={downloadPins} />)} */}
+        {instance.error
+          ? instance.error
+          : pins &&
+            instance.url && (
+              <a
+                className="text-white bg-blue-700
+             hover:bg-blue-800 cursor-pointer font-semibold  text-xs flex flex-row items-center justify-center py-2 px-5 rounded-lg"
+                href={instance.url}
+                download={"pins.pdf"}
+              >
+                Download{" "}
+              </a>
+            )}
+      </div>
 
       <div>
         {pins ? (
-          <div className="relative overflow-x-auto shadow-md sm:rounded-lg mt-5">
-            <div>
-              <Button text={"Download Pins"} onClick={downloadPins} />
-            </div>
-            <div id="pins">
-              <table className="w-max text-sm text-left rtl:text-right text-gray-500">
+          pins.length > 0 ? (
+            <div className="relative overflow-x-auto shadow-md sm:rounded-lg mt-5">
+              <div id="pins" className="p-5">
+                {/* <table className="w-max text-sm text-left rtl:text-right text-gray-500">
                 <thead className="text-xs text-gray-700 uppercase bg-gray-50   text-center">
                   <tr>
                     <th scope="col" className="px-6 py-3">
@@ -91,13 +113,28 @@ function ReportPins({ campus }) {
                     </tr>
                   )}
                 </tbody>
-              </table>
+              </table> */}
+                <PDFViewer width={"100%"} height={"500px"}>
+                  <PINDoc pins={pins} />
+                </PDFViewer>
+                {/* <div className="flex-row flex-wrap gap-3 flex">
+                      {pins.map((pin) => (
+                        <div className="border p-2 w-[500px]">
+                          <p className="text-3xl" key={pin.id}>
+                            PIN: <strong>{pin.pin}</strong>{" "}
+                          </p>
+                        </div>
+                      ))}
+                    </div> */}
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="text-center p-10 border rounded-md mt-10">
+              <p>No PINs to show.</p>
+            </div>
+          )
         ) : (
-          <div className="text-center p-10 border rounded-md mt-10">
-            <p>Select a Campus to populate pins</p>
-          </div>
+          <CircularLoading />
         )}
       </div>
     </section>
