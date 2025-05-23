@@ -6,7 +6,7 @@ import { useModalContext } from "../../contexts/ModalContext";
 import CreatePins from "./CreatePins";
 import PinItem from "./PinItem";
 import domToPdf from "dom-to-pdf";
-import { PDFViewer, usePDF } from "@react-pdf/renderer";
+import { PDFViewer, usePDF, pdf } from "@react-pdf/renderer";
 import PINDoc from "./PINDoc";
 import LinkButton from "../LinkButton";
 import CircularLoading from "../CircularLoading";
@@ -54,6 +54,12 @@ function ReportPins({ campus }) {
     });
   };
 
+  const handleDownload = async () => {
+    const blob = await pdf(<PINDoc pins={pins} />).toBlob();
+    const url = URL.createObjectURL(blob);
+    window.open(url); // Or trigger <a download> programmatically
+  };
+
   const [instance, updateInstance] = usePDF({
     document: <PINDoc pins={pins} />,
   });
@@ -70,8 +76,8 @@ function ReportPins({ campus }) {
             }))
           }
         />
-        {/* {pins && (<Button text={"Download Pins"} onClick={downloadPins} />)} */}
-        {instance.error
+        {pins && <Button text={"Download Pins"} onClick={handleDownload} />}
+        {/* {instance.error
           ? instance.error
           : pins &&
             instance.url && (
@@ -83,7 +89,7 @@ function ReportPins({ campus }) {
               >
                 Download{" "}
               </a>
-            )}
+            )} */}
       </div>
 
       <div>
@@ -114,18 +120,20 @@ function ReportPins({ campus }) {
                   )}
                 </tbody>
               </table> */}
-                <PDFViewer width={"100%"} height={"500px"}>
-                  <PINDoc pins={pins} />
-                </PDFViewer>
-                {/* <div className="flex-row flex-wrap gap-3 flex">
-                      {pins.map((pin) => (
-                        <div className="border p-2 w-[500px]">
-                          <p className="text-3xl" key={pin.id}>
-                            PIN: <strong>{pin.pin}</strong>{" "}
-                          </p>
-                        </div>
-                      ))}
-                    </div> */}
+                <div className="hidden md:block">
+                  <PDFViewer width={"100%"} height={"500px"}>
+                    <PINDoc pins={pins} />
+                  </PDFViewer>
+                </div>
+                <div className="grid sm:grid-cols-2 grid-cols-1 gap-3 md:hidden">
+                  {pins.map((pin) => (
+                    <div className="border p-2">
+                      <p className="" key={pin.id}>
+                        PIN: <strong>{pin.pin}</strong>{" "}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           ) : (
