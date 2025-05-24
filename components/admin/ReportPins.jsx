@@ -96,6 +96,7 @@ function ReportPins({ campus }) {
         {pins ? (
           pins.length > 0 ? (
             <div className="relative overflow-x-auto shadow-md sm:rounded-lg mt-5">
+              <p className="p-5"><strong>{pins.length} PINS</strong></p>
               <div id="pins" className="p-5">
                 {/* <table className="w-max text-sm text-left rtl:text-right text-gray-500">
                 <thead className="text-xs text-gray-700 uppercase bg-gray-50   text-center">

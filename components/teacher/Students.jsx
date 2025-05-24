@@ -9,11 +9,14 @@ function Students({ students, campus }) {
   return (
     <div className="w-full flex flex-col">
       {students? students?.length > 0 ? (
-        <div className="flex flex-col md:gap-1 gap-1 w-md mt-5">
-          <SearchInput data={students} setter={setFilteredStudents} attributes={['first_name','last_name']}/>
+        <div className="flex flex-col md:gap-1 gap-1 w-md">
+          <SearchInput data={students} setter={setFilteredStudents} attributes={['first_name','last_name']} placeholder={'Enter Student name to search'}/>
+          <div className="mt-10">
+
           {filteredStudents.map((student, _) => (
             <StudentItem student={student} key={student.id} campus={campus} />
           ))}
+          </div>
         </div>
       ) : (
         <>

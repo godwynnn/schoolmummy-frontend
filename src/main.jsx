@@ -16,19 +16,19 @@ createRoot(document.getElementById("root")).render(
     <TermsContextProvider>
       <UserContextProvider>
         <InvoicesContextProvider>
-        <SubjectsContextProvider>
-          <PlanContextProvider>
-            <SectionsContextProvider>
-              <ConfirmContextProvider>
-                <ModalContextProvider>
-                  <LoadingContextProvider>
-                    <App />
-                  </LoadingContextProvider>
-                </ModalContextProvider>
-              </ConfirmContextProvider>
-            </SectionsContextProvider>
-          </PlanContextProvider>
-        </SubjectsContextProvider>
+          <SubjectsContextProvider>
+            <PlanContextProvider>
+              <SectionsContextProvider>
+                <ConfirmContextProvider>
+                  <ModalContextProvider>
+                    <LoadingContextProvider>
+                      <App />
+                    </LoadingContextProvider>
+                  </ModalContextProvider>
+                </ConfirmContextProvider>
+              </SectionsContextProvider>
+            </PlanContextProvider>
+          </SubjectsContextProvider>
         </InvoicesContextProvider>
       </UserContextProvider>
     </TermsContextProvider>

@@ -19,45 +19,49 @@ import PageNotFound from "../pages/PageNotFound";
 import GeneralLayout from "../layouts/GeneralLayout";
 import Terms from "../pages/Terms";
 import AccountRoutes from "../routes/AccountRoutes";
+import useResizeObserver from "use-resize-observer";
 
 function App() {
-  const { isLoading, setIsLoading } = useLoadingContext();
+  const { ref, width, height } = useResizeObserver();
 
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Onboarding />}>
-          <Route index element={<OnBoard />} />
-          <Route path="comingsoon" element={<ComingSoon />} />
-          <Route
-            path="*"
-            element={
-              <GeneralLayout>
-                {" "}
-                <PageNotFound />{" "}
-              </GeneralLayout>
-            }
-          />
-        </Route>
-        <Route path="/" element={<GeneralLayout />}>
-          <Route path="privacy" element={<Privacy />} />
-          <Route path="terms" element={<Terms />} />
-        </Route>
+    <div className="md:flex md:justify-center">
+      <div className="lg:w-[1200px] w-full ">
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Onboarding />}>
+              <Route index element={<OnBoard />} />
+              <Route path="comingsoon" element={<ComingSoon />} />
+              <Route
+                path="*"
+                element={
+                  <GeneralLayout>
+                    {" "}
+                    <PageNotFound />{" "}
+                  </GeneralLayout>
+                }
+              />
+            </Route>
+            <Route path="/" element={<GeneralLayout />}>
+              <Route path="privacy" element={<Privacy />} />
+              <Route path="terms" element={<Terms />} />
+            </Route>
 
-        {AdminRoutes}
-        {AccountRoutes}
-        {TeacherRoutes}
-        {ProfileRoutes}
-        {AuthRoutes}
-        {PaymentRoutes}
-        {StudentRoutes}
-      </Routes>
-      <Spinner loading={isLoading} />
-      <ConfirmDialog />
-      <ToastContainer />
+            {AdminRoutes}
+            {AccountRoutes}
+            {TeacherRoutes}
+            {ProfileRoutes}
+            {AuthRoutes}
+            {PaymentRoutes}
+            {StudentRoutes}
+          </Routes>
+          <ConfirmDialog />
+          <ToastContainer />
 
-      <ModalDialog />
-    </BrowserRouter>
+          <ModalDialog />
+        </BrowserRouter>
+      </div>
+    </div>
   );
 }
 

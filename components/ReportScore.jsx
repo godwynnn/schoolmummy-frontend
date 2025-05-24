@@ -3,7 +3,7 @@ import React from 'react'
 function ReportScore({ score }) {
     return (
 
-        <tr className='border'>
+        <tr className='border odd:bg-white even:bg-gray-100'>
             <td className='p-1 border'>{score.subject.name}</td>
             <td  className='p-1 border'>{score.ca}</td>
             <td className='p-1 border'>{score.test}</td>

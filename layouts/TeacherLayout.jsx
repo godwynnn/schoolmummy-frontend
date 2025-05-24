@@ -16,7 +16,7 @@ import {
 } from "@heroicons/react/24/outline";
 import SideNav from "../components/Sidenav";
 import LayoutContainer from "../components/LayoutContainer";
-import { PersonOutline, SmartToyOutlined } from "@mui/icons-material";
+import { GamepadOutlined, PersonOutline, SmartToyOutlined } from "@mui/icons-material";
 
 function TeacherLayout({ title }) {
   const { user } = useUserContext();
@@ -55,6 +55,7 @@ function TeacherLayout({ title }) {
   const menuItems = [
     { title: "Dashboard", icon: HomeIcon, to: "/teacher/dashboard" },
     { title: "Schools", icon: BuildingOfficeIcon, to: "/teacher/schools" },
+      { title: "Game", icon: GamepadOutlined, to: "/student/comingsoon" },
     { title: "Community", icon: UserGroupIcon, to: "/teacher/comingsoon" },
     { title: "Attendance", icon: ClockIcon, to: "/teacher/attendance" },
     { title: "Jobs", icon: BriefcaseIcon, to: "/teacher/comingsoon" },
