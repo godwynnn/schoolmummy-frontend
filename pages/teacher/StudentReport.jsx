@@ -158,7 +158,7 @@ function StudentReport() {
       format: "A4",
     });
     reportPdf.addImage(reportData, "png", 0, 0, 450, 630);
-    reportPdf.save(`${student.first_name}-${student.last_name}-${report.class.section.name}-${report.class.index}-${report.term.name}-report.pdf`);
+    reportPdf.save(`${student.user.first_name}-${student.user.last_name}-${report.class.section.name}-${report.class.index}-${report.term.name}-report.pdf`);
   };
   return (
     <div className=" relative w-full">

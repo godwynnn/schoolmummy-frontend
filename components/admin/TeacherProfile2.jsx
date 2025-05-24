@@ -7,7 +7,7 @@ import { POST } from "../../utils/request";
 import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import toastMessage from "../../utils/toast";
 import ConfirmDialog from "../ConfirmDialog";
-import { UseConfirmContext } from "../../contexts/ConfirmDialogContext";
+import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { useNavigate } from "react-router-dom";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
@@ -16,7 +16,7 @@ function TeacherProfile({ teacher, teacherCampuses, school }) {
   const { schools, setSchools } = useSchoolsContext();
   const [teacherClasses, setTeacherClasses] = useState([]);
   // const [teacherCampuses, setTeacherCampuses] = useState([]);
-  const { confirmStatus, setConfirmStatus } = UseConfirmContext();
+  const { confirmStatus, setConfirmStatus } = useConfirmContext();
   const navigate = useNavigate();
 
 
@@ -48,17 +48,17 @@ function TeacherProfile({ teacher, teacherCampuses, school }) {
           <img
             className="md:w-32 md:h-32 h-20 w-20 mx-auto rounded-full"
             src={ENDPOINT + teacher.avatar}
-            alt={teacher.first_name}
+            alt={teacher.user.first_name}
           />
         ) : (
           <div className="md:w-24 md:h-24 h-20 w-20 rounded-full mx-auto bg-green-200 items-center justify-center flex">
-            <span className="text-4xl">{teacher?.first_name[0]}</span>
+            <span className="text-4xl">{teacher?.user?.first_name[0]}</span>
           </div>
         )}
 
         <h2 className="text-center sm:text-2xl font-semibold mt-3">
           {" "}
-          {teacher.first_name} {teacher.last_name}
+          {teacher.user.first_name} {teacher.user.last_name}
         </h2>
         <p className="text-center text-gray-600 mt-1">
           {" "}
@@ -130,7 +130,7 @@ function TeacherProfile({ teacher, teacherCampuses, school }) {
                   : "Not assigned"}
               </span>
             </div>
-            {teacher.campuses.length > 0 ? (
+            {teacher?.campus_profiles.length > 0 ? (
               <LinkButton
                 to={`/admin/assign/class/${teacher.id}`}
                 text={

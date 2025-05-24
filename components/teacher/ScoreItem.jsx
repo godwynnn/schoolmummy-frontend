@@ -1,7 +1,7 @@
 import React from "react";
 import { useModalContext } from "../../contexts/ModalContext";
 import EditScore from "./EditScore";
-import { UseConfirmContext } from "../../contexts/ConfirmDialogContext";
+import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { DELETE } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useLoadingContext } from "../../contexts/LoadingContext";
@@ -11,7 +11,7 @@ function ScoreItem({ score, setScores }) {
   const {
     setModalStatus,
   } = useModalContext();
-  const { setConfirmStatus } = UseConfirmContext();
+  const { setConfirmStatus } = useConfirmContext();
   const { setIsLoading } = useLoadingContext();
 
   const submitDeleteScoreForm = () => {
@@ -54,13 +54,13 @@ function ScoreItem({ score, setScores }) {
               />
             ) : (
               <div className="w-8 h-8 rounded-full bg-green-200 items-center justify-center flex">
-                {score.student.first_name[0]}
+                {score.student.user.first_name[0]}
               </div>
             )}
           </div>
           <div className="flex-1 min-w-0 ms-4">
             <p className="text-sm font-medium text-gray-900 truncate ">
-              {score.student.first_name} {score.student.last_name}
+              {score.student.user.first_name} {score.student.user.last_name}
             </p>
             {/* <p className="text-sm text-gray-500 truncate ">
             {score.student.current_class.section.name}{" "}

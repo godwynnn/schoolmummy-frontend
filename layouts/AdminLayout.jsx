@@ -31,7 +31,7 @@ function AdminLayout({ title }) {
   }, [user]);
 
   useEffect(() => {
-    if (user && !plan) {
+    if (plan != null && !plan) {
       navigate("/account/choose-plan");
     }
   },);

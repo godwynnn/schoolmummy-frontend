@@ -6,7 +6,7 @@ const PlanContext = createContext();
 export const usePlanContext = () => useContext(PlanContext);
 export const PlanContextProvider = ({ children }) => {
   const [plan, setPlan] = useState(
-    JSON.parse(localStorage.getItem("plan")) || false
+    JSON.parse(localStorage.getItem("plan")) || null
   );
   const { user } = useUserContext();
   const getPlan = () => {

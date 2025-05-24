@@ -10,7 +10,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useModalContext } from "../../contexts/ModalContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSectionsContext } from "../../contexts/admin/SectionsContext";
-import { UseConfirmContext } from "../../contexts/ConfirmDialogContext";
+import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 
 function AddCampus() {
 

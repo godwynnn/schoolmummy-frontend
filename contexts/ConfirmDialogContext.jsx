@@ -1,7 +1,7 @@
 import { createContext, useContext, useState } from "react";
 
 const ConfirmContext = createContext()
-export const UseConfirmContext = () => useContext(ConfirmContext)
+export const useConfirmContext = () => useContext(ConfirmContext)
 export const ConfirmContextProvider = ({ children }) => {
 
   const [confirmStatus, setConfirmStatus] = useState({

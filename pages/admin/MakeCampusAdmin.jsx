@@ -34,14 +34,14 @@ function MakeCampusAdmin() {
   useEffect(() => {
     if (teacher) {
       setTeacherAdminCampuses((_) => ({
-        options: teacher.campuses?.filter((campus) => teacher.admin_campuses.includes(campus.id))
-          .map((campus) => ({ value: campus.id, title: campus.name })),
+        options: teacher?.campus_profiles?.filter((profile) => profile.is_admin)
+          .map((campus) => ({ value: campus.campus.id, title: campus.campus.name })),
       }));
     }
   }, [teacher]);
   
 
-  console.log(teacher);
+  // console.log(teacher);
   useEffect(() => {
     if (schools) {
       setSchool(() => schools.filter((school, _) => school.id == schoolId)[0]);
@@ -70,7 +70,7 @@ function MakeCampusAdmin() {
   useEffect(() => {
     if (teacher) {
       setCampusesList(() => ({
-        options: teacher?.campuses?.filter((campus, _) => campus.school == schoolId)
+        options: teacher?.campus_profiles?.filter((campus, _) => campus.school == schoolId)
           .map((campus, _) => ({ value: campus.campus.id, title: campus.campus.name })),
       }));
     }
@@ -158,19 +158,19 @@ function MakeCampusAdmin() {
                         <img
                           className="md:w-24 md:h-24 h-20 w-20 mx-auto rounded-full"
                           src={ENDPOINT + teacher.avatar}
-                          alt={teacher.first_name}
+                          alt={teacher.user.first_name}
                         />
                       ) : (
                         <div className="md:w-20 md:h-20 h-16 w-16 rounded-full mx-auto bg-green-200 items-center justify-center flex">
                           <span className="text-4xl">
-                            {teacher?.first_name[0]}
+                            {teacher?.user?.first_name[0]}
                           </span>
                         </div>
                       )}
 
                       <h2 className="text-center sm:text-2xl font-semibold mt-3">
                         {" "}
-                        {teacher.first_name} {teacher.last_name}
+                        {teacher.user.first_name} {teacher.user.last_name}
                       </h2>
                     </div>
 

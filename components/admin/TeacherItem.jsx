@@ -16,17 +16,17 @@ function TeacherItem({ teacher, school }) {
               <img
                 className="w-8 h-8 rounded-full"
                 src={ENDPOINT + teacher.avatar}
-                alt={teacher.first_name}
+                alt={teacher?.user?.first_name}
               />
             ) : (
               <div className="w-8 h-8 rounded-full bg-green-200 items-center justify-center flex">
-                {teacher.first_name[0]}
+                {teacher?.user.first_name[0]}
               </div>
             )}
           </div>
           <div className="flex-1 min-w-0 ms-4">
             <p className="text-sm font-medium text-gray-900 truncate ">
-              {teacher.first_name} {teacher.last_name}
+              {teacher.user.first_name} {teacher.user.last_name}
             </p>
             <p className="text-sm text-gray-500 truncate ">
               {/* {teacher.current_class.section.name} {teacher.current_class.index} */}

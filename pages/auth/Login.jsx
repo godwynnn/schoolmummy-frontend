@@ -5,7 +5,6 @@ import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useUserContext } from "../../contexts/UserContext";
-import { get_authenticated_user } from "../../utils/auth";
 
 function Login() {
   const { isLoading, setIsLoading } = useLoadingContext();

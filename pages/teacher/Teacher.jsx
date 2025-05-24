@@ -34,7 +34,7 @@ function Teacher() {
   useEffect(() => {
     if (teacher) {
       setTeacherCampuses((_) =>
-        teacher.campuses.map((campus) => campus)
+        teacher?.campus_profiles.map((campus) => campus)
       );
     }
   }, [teacher, campuses]);
@@ -43,7 +43,7 @@ function Teacher() {
   //   if (campuses && teacher) {
 
   //     setTeacherCampuses((_) =>
-  //       teacher.campuses.map(
+  //       teacher?.campus_profiles.map(
   //         (teacherCampus) => teacherCampus.is_admin ?
   //        ({...campuses.filter((campus) => teacherCampus.campus == campus.id)[0],is_admin:true }) :
   //        ({...campuses.filter((campus) => teacherCampus.campus == campus.id)[0],is_admin:false }) )

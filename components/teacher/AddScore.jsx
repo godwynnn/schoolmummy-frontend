@@ -66,7 +66,7 @@ function AddScore({ students, setScores, campusClass, subjects }) {
           setStudentsList(() => ({
             options: students.map((student) => ({
               value: student.id,
-              title: `${student.first_name} ${student.last_name}`,
+              title: `${student.user.first_name} ${student.user.last_name}`,
             })),
           }));
         } else if (response.error == "error") {
@@ -84,7 +84,7 @@ function AddScore({ students, setScores, campusClass, subjects }) {
       setStudentsList(() => ({
         options: students.map((student) => ({
           value: student.id,
-          title: `${student.first_name} ${student.last_name}`,
+          title: `${student.user.first_name} ${student.user.last_name}`,
         })),
       }));
     }

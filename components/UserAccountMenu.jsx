@@ -50,7 +50,7 @@ function UserAccountMenu({ menuItems }) {
         >
           {({ close }) => (
             <div className="">
-              <div className="p-5 flex justify-center">
+              <div className="pt-5 flex justify-center">
                 <p className="relative h-15 w-15">
                   {user.avatar ? (
                     <img
@@ -78,7 +78,18 @@ function UserAccountMenu({ menuItems }) {
                   </span>
                 </p>
               )}
-              <div className="">
+              {
+                <div className="flex justify-center text-xs">
+                  <span className="text-blue-500 border-blue-500 px-2  border rounded-md">
+                    {user.is_student
+                      ? "Student"
+                      : user.is_teacher
+                      ? "Teacher"
+                      : "Admin"}
+                  </span>
+                </div>
+              }
+              <div className="mt-5">
                 <ul>
                   {menuItems.map((item, index) => (
                     <li key={index}>

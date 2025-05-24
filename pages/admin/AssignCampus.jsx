@@ -34,7 +34,7 @@ function AssignCampus() {
     useEffect(() => {
       if (campuses && teacher) {
         setTeacherCampuses(
-          (_) =>({options:campuses.filter((campus) => teacher.campuses.includes(campus.id)).map((campus)=>({value:campus.id,title:campus.name}))})
+          (_) =>({options:campuses.filter((campus) => teacher?.campus_profiles.includes(campus.id)).map((campus)=>({value:campus.id,title:campus.name}))})
         );
       }
     }, [teacher]);
@@ -156,19 +156,19 @@ function AssignCampus() {
                         <img
                           className="md:w-24 md:h-24 h-20 w-20 mx-auto rounded-full"
                           src={ENDPOINT + teacher.avatar}
-                          alt={teacher.first_name}
+                          alt={teacher.user.first_name}
                         />
                       ) : (
                         <div className="md:w-20 md:h-20 h-16 w-16 rounded-full mx-auto bg-green-200 items-center justify-center flex">
                           <span className="text-4xl">
-                            {teacher?.first_name[0]}
+                            {teacher?.user?.first_name[0]}
                           </span>
                         </div>
                       )}
 
                       <h2 className="text-center sm:text-2xl font-semibold mt-3">
                         {" "}
-                        {teacher.first_name} {teacher.last_name}
+                        {teacher.user.first_name} {teacher.user.last_name}
                       </h2>
                     </div>
 

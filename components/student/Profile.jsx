@@ -15,7 +15,7 @@ function Profile({student}) {
       />
       <h2 className="text-center sm:text-2xl font-semibold mt-3">
         {" "}
-        {student.first_name} {student.last_name}
+        {student.user.first_name} {student.user.last_name}
       </h2>
       <p className="text-center text-gray-600 mt-1">
         {" "}

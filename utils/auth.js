@@ -2,12 +2,12 @@ import { GET, POST } from "./request";
 import toastMessage from "./toast";
 
 export const get_authenticated_user = async () => {
-  const response = await GET({ url: "/auth/user" });
-  if (response.status == "success") {
-    return response.data;
-  } 
-  return false
-
+  GET({ url: "/auth/user" }).then((response) => {
+    if (response.status == "success") {
+      return response.data;
+    }
+  });
+  return false;
 };
 
 export const loginUser = async (username, password) => {
@@ -19,25 +19,21 @@ export const loginUser = async (username, password) => {
   }
 };
 
-export  const logout = async () => {
-    
-    let response = await POST({ url: '/auth/logout', body: {} })
-    if (response.status == 'success') {
-      
-      toastMessage('success', 'Logged out successfully')
-      return true
-    }
-    else if (response.error) {
-        toastMessage('error', response.error)
-        return false
-    }
-    else{
-        toastMessage('error', 'Check your network connection')
+export const logout = async () => {
+  let response = await POST({ url: "/auth/logout", body: {} });
+  if (response.status == "success") {
+    toastMessage("success", "Logged out successfully");
+    return true;
+  } else if (response.error) {
+    toastMessage("error", response.error);
+    return false;
+  } else {
+    toastMessage("error", "Check your network connection");
 
-        return false
-    }
-    setIsLoading(false)
+    return false;
   }
+  setIsLoading(false);
+};
 
 export const registerUser = async (
   username,
@@ -56,19 +52,18 @@ export const registerUser = async (
 };
 
 export const resendCode = (body) => {
-    POST({
-      url: "/auth/resend-code",
-      body: body,
+  POST({
+    url: "/auth/resend-code",
+    body: body,
+  })
+    .then((response) => {
+      if (response.status == "success") {
+        toastMessage("success", "Code resent successfully");
+      } else if (response.error) {
+        toastMessage("error", response.error);
+      }
     })
-      .then((response) => {
-        if (response.status == "success") {
-          toastMessage("success", "Code resent successfully");
-        } else if (response.error) {
-          toastMessage("error", response.error);
-        }
-      })
-      .catch((error) => {
-        toastMessage("error", error);
-
-      });
-  };
+    .catch((error) => {
+      toastMessage("error", error);
+    });
+};

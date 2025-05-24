@@ -51,8 +51,8 @@ function EditStudent() {
   } = useModalContext();
 
   const [EditStudentForm, setEditStudentForm] = useState({
-    first_name: student.first_name,
-    last_name: student.last_name,
+    first_name: student.user.first_name,
+    last_name: student.user.last_name,
     current_class:
       student.current_class?.section.name + " " + student.current_class?.index,
     mode: student.mode,
@@ -72,8 +72,8 @@ function EditStudent() {
   useEffect(() => {
     if (student) {
       setEditStudentForm((_) => ({
-        first_name: student.first_name,
-        last_name: student.last_name,
+        first_name: student.user.first_name,
+        last_name: student.user.last_name,
         current_class: student.current_class.id,
         mode: student.mode,
         gender: student.gender,

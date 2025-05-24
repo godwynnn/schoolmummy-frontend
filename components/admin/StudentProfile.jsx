@@ -15,7 +15,7 @@ function StudentProfile({ student }) {
             <img
               className="md:w-15 md:h-15 h-15 w-15 mx-auto rounded-full"
               src={ENDPOINT + student.passport_photograph}
-              alt={student.first_name[0]}
+              alt={student.user.first_name[0]}
             />
           ) : (
             <div className="md:w-15 md:h-15 h-15 w-15 rounded-full mx-auto bg-blue-50 items-center justify-center flex relative">
@@ -27,7 +27,7 @@ function StudentProfile({ student }) {
 
           <h2 className="sm:text-xl font-semibold">
             {" "}
-            {student.first_name} {student.last_name}
+            {student.user.first_name} {student.user.last_name}
           </h2>
           <p className="text-gray-600">
             {student.current_class?.section.name} {student.current_class?.index}

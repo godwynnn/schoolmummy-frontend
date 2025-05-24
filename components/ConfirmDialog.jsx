@@ -5,10 +5,10 @@ import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
-import { UseConfirmContext } from "../contexts/ConfirmDialogContext";
+import { useConfirmContext } from "../contexts/ConfirmDialogContext";
 
 export default function ConfirmDialog() {
-  const { confirmStatus, setConfirmStatus } = UseConfirmContext();
+  const { confirmStatus, setConfirmStatus } = useConfirmContext();
 
   const handleClose = () => {
     setConfirmStatus((current) => ({ isOpen: false }));

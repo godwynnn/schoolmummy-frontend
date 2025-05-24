@@ -56,7 +56,7 @@ function Student() {
 
         <p className="md:text-2xl">
           <span className="font-semibold">
-            {student.first_name} {student.last_name}
+            {student.user.first_name} {student.user.last_name}
           </span>{" "}
           - {student.current_class?.section.name} {student.current_class?.index}
         </p>

@@ -8,7 +8,7 @@ import {
 } from "@mui/icons-material";
 import React, { useEffect, useState } from "react";
 import { useGeolocated } from "react-geolocated";
-import { UseConfirmContext } from "../../contexts/ConfirmDialogContext";
+import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import Select from "../../components/Select";
 import { useSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesContext";
 import { getDistance, getPreciseDistance } from "geolib";
@@ -20,7 +20,7 @@ import AttendanceItem from "../../components/AttendanceItem";
 import { CheckIcon } from "@heroicons/react/24/outline";
 
 function Attendance() {
-  const { setConfirmStatus } = UseConfirmContext();
+  const { setConfirmStatus } = useConfirmContext();
   const [markAttendanceForm, setMarkAttendanceForm] = useState({
     longitude: "",
     latitude: "",

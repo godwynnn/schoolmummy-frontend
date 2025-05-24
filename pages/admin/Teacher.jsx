@@ -34,7 +34,7 @@ function Teacher() {
   useEffect(() => {
     if (teacher) {
       setTeacherCampuses((_) =>
-        teacher.campuses.map((campus) => campus)
+        teacher?.campus_profiles.map((campus) => campus)
       );
     }
   }, [teacher, campuses]);
@@ -43,7 +43,7 @@ function Teacher() {
   //   if (campuses && teacher) {
 
   //     setTeacherCampuses((_) =>
-  //       teacher.campuses.map(
+  //       teacher?.campus_profiles.map(
   //         (teacherCampus) => teacherCampus.is_admin ?
   //        ({...campuses.filter((campus) => teacherCampus.campus == campus.id)[0],is_admin:true }) :
   //        ({...campuses.filter((campus) => teacherCampus.campus == campus.id)[0],is_admin:false }) )
@@ -66,24 +66,18 @@ function Teacher() {
 
   return (
     <div className="relative container" ref={ref}>
-      <Tabs
-        onSelect={(index) => setActiveTab(() => index)}
-        className={`flex flex-col relative`}
-        style={{
-          width: width,
-        }}
-      >
-        <div
-          className={`flex flex-col justify-center p-5 rounded-t-4xl z-10 bg-white border-b border-b-gray-200`}
-          // style={{
-          //   width: width,
-          // }}
-        >
-          <div className="container pb-3 ">
-            <p className="text-lg">
+          <div className="">
+            <p className="text-xl">
             Teacher
             </p>
           </div>
+      <Tabs
+        onSelect={(index) => setActiveTab(() => index)}
+        className={`flex flex-col relative`}
+      >
+        <div
+          className={`flex flex-col justify-center p-5 rounded-t-4xl bg-white border-b border-b-gray-200`}
+        >
           <TabList
             className={`flex flex-wrap justify-center md:gap-1 gap-1 w-full bg-white`}
           >
@@ -112,7 +106,7 @@ function Teacher() {
           </TabList>
         </div>
         {school && (
-          <div className="p-2 pt-10 ">
+          <div className="">
             <TabPanel></TabPanel>
 
             <TabPanel>
