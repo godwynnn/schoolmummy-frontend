@@ -1,112 +1,57 @@
-import { CheckCircleIcon } from "@heroicons/react/24/outline";
-import { CheckCircle, CheckCircleOutline } from "@mui/icons-material";
-import React from "react";
-import LinkButton from "./LinkButton";
-import Button from "./Button";
-import { useNavigate } from "react-router-dom";
-import { useLoadingContext } from "../contexts/LoadingContext";
-import { GET, POST } from "../utils/request";
-import toastMessage from "../utils/toast";
-import { useUserContext } from "../contexts/UserContext";
-import { usePlanContext } from "../contexts/PlanContext";
+import { CheckCircleIcon } from "@heroicons/react/20/solid";
+import {
+  CheckCircle,
+  CheckCircleOutline,
+  CircleOutlined,
+} from "@mui/icons-material";
 
-function Plan({ name, price, features }) {
-  const navigate = useNavigate();
-  const { setIsLoading } = useLoadingContext();
-  const { setPlan } = usePlanContext();
-  const { user } = useUserContext();
+function Plan({children, plan, selected, setSelected }) {
 
-  const setAdminPlan = () => {
-    setIsLoading(() => true);
 
-    POST({ url: "/account/plan", body: { name: name } })
-      .then((response) => {
-        if (response.status == "success") {
-          toastMessage("success", "Plan set successfully");
-          GET({ url: "/account/plan" })
-            .then((response) => {
-              if (response.status == "success") {
-                if (response.plan) {
-                  setPlan(() => response.plan);
-                  localStorage.setItem("plan", JSON.stringify(response.plan));
-                  navigate("/admin/dashboard");
-                }
-              } else if (response.error) {
-                toastMessage("error", response.error);
-              }
-            })
-            .catch((error) => {
-              toastMessage("error", error);
-            });
-        } else if (response.error) {
-          toastMessage("error", response.error);
-        }
-        setIsLoading(() => false);
-      })
-      .catch((error) => {
-        toastMessage("error", error);
-        setIsLoading(() => false);
-      });
 
-    // else {
-    //   POST({ url: "/pay/payment", body: paymentData })
-    //     .then((response) => {
-    //       if (response.status == "success") {
-    //         setIsLoading(() => true);
-    //         POST({
-    //           url: "/pay/subscribe",
-    //           body: { reference: response.payment.reference },
-    //         }).then((response) => {
-    //           if (response.status == "success") {
-    //             navigate(`/pay/make-payment/${response.payment.reference}`);
-    //           } else if (response.error) {
-    //             toastMessage("error", response.error);
-    //           }
-    //           setIsLoading(() => false);
-    //         });
-    //       } else if (response.error) {
-    //         toastMessage("error", response.error);
-    //       }
-    //       setIsLoading(() => false);
-
-    //     })
-    //     .catch((error) => {
-    //       toastMessage("error", error);
-    //       setIsLoading(() => false);
-    //     });
-    // }
-  };
   return (
-    <div className="w-full md:w-[45%]  lg:w-[31%] p-4 bg-white border border-neutral-200 rounded-3xl sm:p-5  ">
-      <div className="text-center">
-        <h5 className="mb-4 text-xl font-medium text-gray-500 ">{name}</h5>
-      {name.toLowerCase() == "starter" ? (
-        <div className="text-gray-900 ">
-          <span className="text-3xl font-semibold">Free Forever</span>
+    <div
+      className={`${
+        selected?.name ==plan.name ? "lg:border-2 lg:border-blue-500" : ""
+      } w-full md:w-[48%]  lg:w-[40%] p-7 bg-gray-50 rounded-3xl hover:cursor-pointer relative`}
+      onClick={() => {
+        setSelected(() => plan);
+      }}
+    >
+      <div className="flex justify-between items-center">
+        <h5 className="text-xl font-medium">{plan.name}</h5>
+        <div className="">
+          {selected?.name == plan.name ? (
+            <CheckCircleIcon width={30} className="text-blue-500" />
+          ) : (
+            <CircleOutlined fontSize="medium" className="text-blue-500" />
+          )}
         </div>
-      ) : (
-        <div className="flex items-center justify-center text-gray-900 ">
-          <span className="text-3xl font-semibold">₦</span>
-          <span className="text-4xl font-bold tracking-tight">{price}</span>
+      </div>
+      <div className="text-left mt-5">
+        <div className="flex items-center text-gray-900 ">
+          <span className="text-4xl font-semibold">NGN</span>
+          <span className="text-4xl font-semibold">{plan.price}</span>
           <span className="ms-1 text-xl font-normal text-gray-500 ">
             /month
           </span>
         </div>
-      )}
-        </div>
-      <ul role="list" className="space-y-3 my-7 text-xs bg-blue-50 p-5 rounded-3xl">
-        {features
-          ? features[0]?.map((feature, index) => (
+      </div>
+      {children}
+      <ul
+        role="list"
+        className="space-y-3 mt-5 text-sm bg-blue-50 p-5 rounded-3xl"
+      >
+        {plan.features
+          ? plan.features[0]?.map((feature, index) => (
               <li className="flex items-center" key={index}>
                 <CheckCircle fontSize="10" className="text-blue-700" />
-                <span className="leading-tight text-gray-500  ms-3">
-                  {feature}
-                </span>
+                <span className="ms-3">{feature}</span>
               </li>
             ))
           : false}
-        {features
-          ? features[1]?.map((feature, index) => (
+        {plan.features
+          ? plan.features[1]?.map((feature, index) => (
               <li className="flex items-center" key={index}>
                 <CheckCircleOutline fontSize="10" className="text-gray-700" />
                 <span className="leading-tight text-gray-500  ms-3">
@@ -116,14 +61,7 @@ function Plan({ name, price, features }) {
             ))
           : false}
       </ul>
-      <div className="text-center">
-        <Button
-          text={"Choose Plan"}
-          to={"/pay/make-payment"}
-          className={"w-full"}
-          onClick={setAdminPlan}
-        />
-      </div>
+     
     </div>
   );
 }

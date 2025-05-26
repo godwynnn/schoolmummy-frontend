@@ -46,7 +46,7 @@ function ForgotPassword() {
         <p className="text-sm mt-5">Enter your email address below to verify your account.</p>
     </div>
 
-      <div className="sm:mx-auto sm:w-full sm:max-w-sm text-center mt-5">
+      <div className="sm:mx-auto sm:w-full sm:max-w-sm mt-5">
         <form
           onSubmit={submitRequestCode}
           action="#"
@@ -59,7 +59,7 @@ function ForgotPassword() {
                 setEmail(() => value);
               }}
               value={email}
-              label={"Email address"}
+              label={"Email Address"}
               id={"email"}
               type={"email"}
               name={"email"}
@@ -71,6 +71,7 @@ function ForgotPassword() {
             <Button
               text={"Request verificaton code"}
               textColor={"text-white"}
+              className={'w-full'}
             />
           </div>
         </form>

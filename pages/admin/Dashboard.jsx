@@ -27,7 +27,7 @@ function Dashboard() {
       <div className="mt-10">
         {schools ? (
           schools.length > 0 ? (
-            <div className="flex flex-wrap flex-row justify-center gap-5 w-full">
+            <div className="flex flex-wrap flex-row justify-between gap-5 w-full">
               <OverviewCard
                 number={
                   dashboard?.teachers?.length > 999
@@ -35,7 +35,7 @@ function Dashboard() {
                     : dashboard?.teachers?.length
                 }
                 title={"Teachers"}
-                Icon={BriefcaseIcon}
+                Icon={UsersIcon}
               />
               <OverviewCard
                 number={

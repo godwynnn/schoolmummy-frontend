@@ -40,7 +40,7 @@ export default function MobileSideBar({ menuItems }) {
       <React.Fragment key={"left"}>
         <Bars3Icon
           onClick={toggleDrawer("left", true)}
-          className="cursor-pointer md:hidden"
+          className="cursor-pointer lg:hidden"
           color="black"
           width={25}
         />

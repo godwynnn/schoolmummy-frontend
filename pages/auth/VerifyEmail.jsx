@@ -35,7 +35,7 @@ function VerifyEmail() {
           url: "/auth/token",
           body: { email: verifyEmailForm.email, password: state.password },
         })
-        .then((response) => {
+          .then((response) => {
             if (response.status == "success") {
               setUser(() => response.user);
               localStorage.setItem("user", JSON.stringify(response.user));
@@ -111,7 +111,11 @@ function VerifyEmail() {
           </div>
 
           <div>
-            <Button text={"Confirm code"} textColor={"text-white"} />
+            <Button
+              text={"Confirm code"}
+              className={"w-full"}
+              textColor={"text-white"}
+            />
           </div>
         </form>
         <div className="mt-5 text-sm">

@@ -4,21 +4,22 @@ import { POST } from "../../utils/request";
 import { useUserContext } from "../../contexts/UserContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import toastMessage from "../../utils/toast";
-import { useNavigate } from "react-router-dom";
+import { replace, useNavigate } from "react-router-dom";
+import ProfileOption from "../../components/ProfileOption";
 
 function ChooseProfile() {
-  document.title = 'Choose Profile - SchoolMummy'
+  document.title = "Choose Profile - SchoolMummy";
 
   const { user, setUser } = useUserContext();
   const { setIsLoading } = useLoadingContext();
   const navigate = useNavigate();
-  const [profileType, setProfileType] = useState("");
+  const [selectedProfileType, setSelectedProfileType] = useState("");
   if (!user) navigate("/auth/login");
   const chooseProfile = () => {
     setIsLoading(() => true);
     POST({
       url: "/auth/set-profile",
-      body: { profile_type: profileType },
+      body: { profile_type: selectedProfileType.name },
     })
       .then((response) => {
         if (response?.status == "success") {
@@ -26,7 +27,7 @@ function ChooseProfile() {
 
           setUser(() => response.data);
           toastMessage("success", "Profile set successfully");
-          navigate("/");
+          navigate("/", { replace: true });
           setIsLoading(() => false);
         } else if (response.error) {
           toastMessage("error", response.error);
@@ -40,7 +41,19 @@ function ChooseProfile() {
         toastMessage("error", String(error));
       });
   };
+  const teacher = {
+    name: "teacher",
+    title: "Teacher",
+    description:
+      "With this profile you will be able to upload scores, mark attendace and do much more.",
+  };
 
+  const admin = {
+    name: "admin",
+    title: "School Administrator",
+    description:
+      "With this profile you will be able to create schools and campuses, add teachers and students and do much more.",
+  };
   return (
     <>
       <div className="pb-3 text-center">
@@ -51,58 +64,25 @@ function ChooseProfile() {
       </div>
 
       <div className="flex flex-col gap-5 mt-5 items-center">
-        <div
-          className={`max-w-sm p-3 border border-black rounded-2xl hover:bg-gray-100 ${
-            profileType == "student" && "bg-gray-200"
-          } cursor-pointer`}
-          onClick={() => setProfileType(() => "student")}
-        >
-          <h5 className="mb-2 text-xl font-semibold tracking-tight text-gray-900 ">
-            Student
-          </h5>
-          <p className="font-normal text-gray-700 text-xs ">
-            With this profile you will be able to check your reports, join
-            classNamees and do much more.
-          </p>
-        </div>
-
-        <div
-          className={`max-w-sm p-3 border border-black rounded-2xl hover:bg-gray-100 ${
-            profileType == "teacher" && "bg-gray-200"
-          } cursor-pointer`}
-          onClick={() => setProfileType(() => "teacher")}
-        >
-          <h5 className="mb-2 text-xl font-semibold tracking-tight text-gray-900 ">
-            Teacher
-          </h5>
-          <p className="text-xs font-normal text-gray-700 ">
-            With this profile you will be able to upload scores, mark attendace
-            and do much more.
-          </p>
-        </div>
-
-        <div
-          className={`max-w-sm p-3 border border-black rounded-2xl hover:bg-gray-100 ${
-            profileType == "admin" && "bg-gray-200"
-          } cursor-pointer`}
-          onClick={() => setProfileType(() => "admin")}
-        >
-          <h5 className="mb-2 text-xl font-semibold tracking-tight text-gray-900 ">
-            School Administrator
-          </h5>
-          <p className="text-xs font-normal text-gray-700 ">
-            With this profile you will be able to create schools and campuses,
-            add teachers and students and do much more.
-          </p>
-        </div>
-        <div className="text-center">
+        <ProfileOption
+          profile={teacher}
+          selected={selectedProfileType}
+          setSelectedProfileType={setSelectedProfileType}
+        />
+        <ProfileOption
+          profile={admin}
+          selected={selectedProfileType}
+          setSelectedProfileType={setSelectedProfileType}
+        />
+      </div>
+        <div className="text-center mt-10">
           <Button
             text={"Submit"}
-            disabled={!profileType}
+            className={"w-full"}
+            disabled={!selectedProfileType}
             onClick={chooseProfile}
           />
         </div>
-      </div>
     </>
   );
 }

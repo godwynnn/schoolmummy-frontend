@@ -5,6 +5,7 @@ import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useUserContext } from "../../contexts/UserContext";
+import Button from "../../components/Button";
 
 function Login() {
   const { isLoading, setIsLoading } = useLoadingContext();
@@ -93,14 +94,7 @@ function Login() {
           </div>
 
           <div>
-            <button
-              type="submit"
-              className="flex w-full justify-center cursor-pointer rounded-md bg-indigo-600 md:px-3 px-2 py-1.5 text-sm/6 
-                                font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:border-2 focus-visible:border-offset-2 
-                                focus-visible:border-indigo-600"
-            >
-              Sign in
-            </button>
+          <Button text={'Sign In'} className={'w-full'} />
           </div>
         </form>
 
@@ -110,7 +104,7 @@ function Login() {
             to="/auth/signup"
             className="font-semibold text-indigo-600 hover:text-indigo-500"
           >
-            Sign up
+            Sign Up
           </Link>
         </p>
       </div>

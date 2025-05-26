@@ -7,7 +7,7 @@ import { POST } from "../../utils/request";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 
 function SetNewPassword() {
-  document.title = 'Set New Password - SchoolMummy'
+  document.title = "Set New Password - SchoolMummy";
 
   const navigate = useNavigate();
   const { state } = useLocation();
@@ -26,7 +26,7 @@ function SetNewPassword() {
       .then((response) => {
         if (response.status == "success") {
           toastMessage("success", "Password changed successfully");
-          navigate('/');
+          navigate("/");
         } else if (response.error) {
           toastMessage("error", response.error);
         }
@@ -39,18 +39,17 @@ function SetNewPassword() {
 
   return (
     <>
-   <div className="text-center ">
-
-      <h2 className="text-3xl font-semibold tracking-tight text-gray-900">
-        Set New Password
-      </h2>
+      <div className="text-center ">
+        <h2 className="text-3xl font-semibold tracking-tight text-gray-900">
+          Set New Password
+        </h2>
         <p className="text-sm">Enter new Password below.</p>
-    </div>
+      </div>
       <div className="sm:mx-auto sm:w-full sm:max-w-sm text-center mt-10">
         <form onSubmit={submitNewPassword} method="POST" className="space-y-6">
           <div>
             <Input
-             onChange={(value) => {
+              onChange={(value) => {
                 setNewPasswordForm((current) => ({
                   ...current,
                   password: value,
@@ -64,7 +63,11 @@ function SetNewPassword() {
             ></Input>
           </div>
           <div>
-            <Button text={"Set new password"} textColor={"text-white"} />
+            <Button
+              text={"Set new password"}
+              className={"w-full"}
+              textColor={"text-white"}
+            />
           </div>
         </form>
 

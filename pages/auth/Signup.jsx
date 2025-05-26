@@ -18,8 +18,18 @@ function Signup() {
     email: "",
     gender: "",
   });
-  const [gender, setGenders] = useState(["male", "female"]);
-  const navigate = useNavigate();
+ const [gender, setGenders] = useState({
+    options: [
+      {
+        value: "male",
+        title: "Male",
+      },
+      {
+        value: "female",
+        title: "Female",
+      },
+    ],
+  });  const navigate = useNavigate();
   const submitSignupForm = async (e) => {
     setIsLoading(() => true);
     e.preventDefault();
@@ -45,7 +55,7 @@ function Signup() {
       <form
         onSubmit={submitSignupForm}
         method="POST"
-        className="space-y-6 mt-10"
+        className="space-y-2 mt-10"
       >
         <div>
           <Input
@@ -136,6 +146,7 @@ function Signup() {
           <Button
             text={"Sign up"}
             type="submit"
+            className={'w-full'}
           />
         </div>
       </form>
@@ -146,7 +157,7 @@ function Signup() {
           to="/auth/login"
           className="font-semibold text-indigo-600 hover:text-indigo-500"
         >
-          login
+          Login
         </Link>
       </p>
     </>

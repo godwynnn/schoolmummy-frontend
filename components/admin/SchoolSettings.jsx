@@ -93,7 +93,7 @@ function SchoolSettings({ school }) {
             Enable Features
           </p>
         </div>
-        <div className="w-md">
+        <div className="w-full">
           <div className="flex gap-5 justify-between items-center bg-gray-50 p-5 py-2 rounded-xl">
             <div>
               <p className="font-semibold">Require Report PIn</p> 

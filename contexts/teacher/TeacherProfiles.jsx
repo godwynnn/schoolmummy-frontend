@@ -9,7 +9,7 @@ const TeacherProfilesContext = createContext()
 export const useTeacherProfilesContext = () => useContext(TeacherProfilesContext)
 export const TeacherProfilesContextProvider = ({ children }) => {
     const { user } = useUserContext()
-    const [teacherProfiles, setTeacherProfiles] = useState('')
+    const [teacherProfiles, setTeacherProfiles] = useState(null)
 
     const getTeacherProfiles = async () => {
         let response = await GET({ url: '/teacher/profiles' })

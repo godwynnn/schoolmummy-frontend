@@ -180,9 +180,9 @@ function Attendance() {
   };
   return (
     <section className="relative">
-      <div className="container pb-3 ">
-        <span className="text-lg rounded-full p-1 text-xs bg-gray-200 px-3 font-semibold">
-          /Attendance
+      <div className="container">
+        <span className="text-xl font-semibold">
+          Attendance
         </span>
       </div>
       <div>

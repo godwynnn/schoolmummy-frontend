@@ -9,16 +9,15 @@ function Students({ students, campus }) {
       {students?.length > 0 ? (
         <div className="w-full md:w-xl p-4 bg-white sm:p-8  ">
           <div className="flex items-center mb-4">
-          <div className="flex items-center mb-4">
             {
               campus &&
           <LinkButton
             text={'Add Student'}
               to={`/admin/add-student/${campus?.school}/${campus?.id}`}
-              className="bg-blue-500 rounded-3xl hover:bg-blue-600 text-white p-2 text-sm px-5 shadow-lg"
+              className=""
             />
             }
-          </div>
+      
           </div>
           <div className="flex flex-col gap-3">
             {students.map((student, _) => (

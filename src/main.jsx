@@ -13,8 +13,8 @@ import { InvoicesContextProvider } from "../contexts/InvoicesContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <TermsContextProvider>
       <UserContextProvider>
+    <TermsContextProvider>
         <InvoicesContextProvider>
           <SubjectsContextProvider>
             <PlanContextProvider>
@@ -30,7 +30,7 @@ createRoot(document.getElementById("root")).render(
             </PlanContextProvider>
           </SubjectsContextProvider>
         </InvoicesContextProvider>
-      </UserContextProvider>
     </TermsContextProvider>
+      </UserContextProvider>
   </StrictMode>
 );

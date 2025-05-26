@@ -55,7 +55,7 @@ function TeacherLayout({ title }) {
   const menuItems = [
     { title: "Dashboard", icon: HomeIcon, to: "/teacher/dashboard" },
     { title: "Schools", icon: BuildingOfficeIcon, to: "/teacher/schools" },
-      { title: "Game", icon: GamepadOutlined, to: "/student/comingsoon" },
+      { title: "Game", icon: GamepadOutlined, to: "/teacher/comingsoon" },
     { title: "Community", icon: UserGroupIcon, to: "/teacher/comingsoon" },
     { title: "Attendance", icon: ClockIcon, to: "/teacher/attendance" },
     { title: "Jobs", icon: BriefcaseIcon, to: "/teacher/comingsoon" },

@@ -22,10 +22,10 @@ function School() {
     }
   }, [schools]);
   const [activeTab, setActiveTab] = useState(0);
-  
-  document.title = `${school?.name || ''} - SchoolMummy`
+
+  document.title = `${school?.name || ""} - SchoolMummy`;
   return (
-    <div className="relative container" ref={ref}>
+    <div className="relative" ref={ref}>
       <div className="">
         <span className="text-xl font-semibold">School</span>
       </div>
@@ -45,106 +45,108 @@ function School() {
           //   width: width,
           // }}
         >
-          <TabList
-            className={`flex flex-wrap md:gap-2 gap-1 w-full bg-white`}
-          >
-            <Tab>
-              <button
-                type="button"
-                className={`${
-                  activeTab == 0 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
+          {school && (
+            <>
+              <TabList
+                className={`flex flex-wrap md:gap-2 gap-1 w-full bg-white`}
               >
-                Overview
-              </button>
-            </Tab>
-            <Tab>
-              <button
-                type="button"
-                className={`${
-                  activeTab == 1 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
-              >
-                Students
-              </button>
-            </Tab>
+                <Tab>
+                  <button
+                    type="button"
+                    className={`${
+                      activeTab == 0 ? "bg-black text-white" : ""
+                    } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
+                  >
+                    Overview
+                  </button>
+                </Tab>
+                <Tab>
+                  <button
+                    type="button"
+                    className={`${
+                      activeTab == 1 ? "bg-black text-white" : ""
+                    } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
+                  >
+                    Students
+                  </button>
+                </Tab>
 
-            <Tab>
-              <button
-                type="button"
-                className={`${
-                  activeTab == 2 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
-              >
-                Teachers
-              </button>
-            </Tab>
+                <Tab>
+                  <button
+                    type="button"
+                    className={`${
+                      activeTab == 2 ? "bg-black text-white" : ""
+                    } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
+                  >
+                    Teachers
+                  </button>
+                </Tab>
 
-            <Tab>
-              <button
-                type="button"
-                className={`${
-                  activeTab == 3 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
-              >
-                Campuses
-              </button>
-            </Tab>
-            <Tab>
-              <button
-                type="button"
-                className={`${
-                  activeTab == 4 ? "bg-black text-white" : ""
-                } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
-              >
-                Settings
-              </button>
-            </Tab>
-          </TabList>
+                <Tab>
+                  <button
+                    type="button"
+                    className={`${
+                      activeTab == 3 ? "bg-black text-white" : ""
+                    } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
+                  >
+                    Campuses
+                  </button>
+                </Tab>
+                <Tab>
+                  <button
+                    type="button"
+                    className={`${
+                      activeTab == 4 ? "bg-black text-white" : ""
+                    } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
+                  >
+                    Settings
+                  </button>
+                </Tab>
+              </TabList>
+              <div className="pt-10">
+                <TabPanel>
+                  <AdminOverview />
+                </TabPanel>
+                <TabPanel>
+                  <Students students={school.students}></Students>
+                </TabPanel>
+                <TabPanel>
+                  <Teachers teachers={school.teachers} school={school} />
+                </TabPanel>
+                <TabPanel>
+                  {school.campuses?.length > 0 ? (
+                    <>
+                      <div className="w-full">
+                        <LinkButton
+                          text={"Add campus"}
+                          to={`/admin/school/add-campus/${school?.id}`}
+                        />
+                      </div>
+                      <div className="mt-5">
+                        {" "}
+                        <Campuses campuses={school.campuses}></Campuses>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="flex flex-col items-center">
+                        <div>No campus added</div>
+                        <LinkButton
+                          text={"Add campus"}
+                          to={`/admin/school/add-campus/${school.id}`}
+                          className={"mt-5"}
+                        />
+                      </div>
+                    </>
+                  )}
+                </TabPanel>
+                <TabPanel>
+                  <SchoolSettings school={school} />
+                </TabPanel>
+              </div>
+            </>
+          )}
         </div>
-        {school && (
-          <div className="pt-10">
-            <TabPanel>
-              <AdminOverview />
-            </TabPanel>
-            <TabPanel>
-              <Students students={school.students} ></Students>
-            </TabPanel>
-            <TabPanel>
-              <Teachers teachers={school.teachers} school={school} />
-            </TabPanel>
-            <TabPanel>
-              {school.campuses?.length > 0 ? (
-                <>
-                  <div className="w-full">
-                    <LinkButton
-                      text={"Add campus"}
-                      to={`/admin/school/add-campus/${school?.id}`}
-                    />
-                  </div>
-                  <div className="mt-5">
-                    {" "}
-                    <Campuses campuses={school.campuses}></Campuses>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <div className="flex flex-col items-center">
-                    <div>No campus added</div>
-                    <LinkButton
-                      text={"Add campus"}
-                      to={`/admin/school/add-campus/${school.id}`}
-                      className={"mt-5"}
-                    />
-                  </div>
-                </>
-              )}
-            </TabPanel>
-            <TabPanel>
-              <SchoolSettings school={school} />
-            </TabPanel>
-          </div>
-        )}
       </Tabs>
     </div>
   );

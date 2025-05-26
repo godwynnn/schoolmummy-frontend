@@ -1,9 +1,12 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { GET } from "../utils/request";
+import { useUserContext } from "./UserContext";
 
 const termsContext = createContext();
 export const useTermsContext = () => useContext(termsContext);
 export const TermsContextProvider = ({ children }) => {
+  const { user } = useUserContext();
+
   const getTerms = async () => {
     GET({ url: "/academy/terms" }).then((response) => {
       if (response.status == "success") {
@@ -14,7 +17,9 @@ export const TermsContextProvider = ({ children }) => {
   const [terms, setTerms] = useState([]);
 
   useEffect(() => {
-    getTerms();
+    if (user) {
+      getTerms();
+    }
   }, []);
 
   return (
