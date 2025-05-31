@@ -1,13 +1,15 @@
 import { GET, POST } from "./request";
 import toastMessage from "./toast";
 
-export const get_authenticated_user = async () => {
+export const get_authenticated_user = () => {
   GET({ url: "/auth/user" }).then((response) => {
     if (response.status == "success") {
       return response.data;
     }
+    else{
+      return false
+    }
   });
-  return false;
 };
 
 export const loginUser = async (username, password) => {

@@ -3,7 +3,6 @@ import { Route } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
 import TeacherLayoutWrapper from "../layouts/TeacherLayoutWrapper";
 import Schools from "../pages/teacher/Schools";
-import ChoosePlan from "../pages/teacher/ChoosePlan";
 import School from "../pages/teacher/School";
 import Student from "../pages/teacher/Student";
 import Campus from "../pages/teacher/campus";
@@ -16,28 +15,27 @@ import Dashboard from "../pages/teacher/Dashboard";
 import JoinSchool from "../pages/teacher/JoinSchool";
 import AssignClass from "../pages/admin/AssignClass";
 import Class from "../pages/teacher/Class";
-import SplashScreen from "../pages/SplashScreen";
 import PageNotFound from "../pages/PageNotFound";
 import Teacher from "../pages/teacher/Teacher";
 import JoinRequest from "../pages/teacher/JoinRequest";
 import Attendance from "../pages/teacher/Attendance";
 import StudentReport from "../pages/teacher/StudentReport";
 import SchoolInvitation from "../pages/teacher/schoolInvitation";
+import ForYou from "../pages/teacher/ForYou";
 
 const TeacherRoutes =
   <Route
     path="/teacher"
-    element={ <SplashScreen Element = {<Authenticator Element={<TeacherLayoutWrapper />} />} />}
+    element={ <Authenticator element={<TeacherLayoutWrapper />} />}
   >
     <Route index element={<Dashboard />} />
     <Route path="dashboard" element={<Dashboard />} />
     <Route path="schools" element={<Schools />} />
-    <Route path="choose-plan" element={<ChoosePlan />} />
     <Route path="attendance" element={<Attendance />} />
     <Route path="join-request/:id" element={<JoinRequest />} />
-
-    {/* <Route path="set-plan/:name" element={<School />} /> */}
+    <Route path="add-student/:sid/:cid" element={<AddStudent />} />
     <Route path="school/:id" element={<School />} />
+    <Route path="for-you" element={<ForYou />} />
     <Route path="student/report/:cid/:id" element={<StudentReport />} />
     <Route path="class/:spid/:cpid/:cid" element={<Class />} />
     <Route path="join-school/" element={<JoinSchool />} />

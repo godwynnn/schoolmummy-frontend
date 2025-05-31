@@ -66,7 +66,6 @@ function AssignClass() {
   }
   }, [teacher]);
 
-  console.log(assignClassForm)
   useEffect(() => {
     if (classes.length > 0) {
       let classesList = [];

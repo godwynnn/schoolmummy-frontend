@@ -9,8 +9,7 @@ import useResizeObserver from "use-resize-observer";
 import Button from "../../components/Button";
 import toastMessage from "../../utils/toast";
 
-function ChoosePlan() {
-  console.log("Loading");
+function Upgrade() {
   document.title = "Choose Plan - SchoolMummy";
   const navigate = useNavigate();
   const { setIsLoading } = useLoadingContext();
@@ -18,7 +17,7 @@ function ChoosePlan() {
   const { user } = useUserContext();
   const premiumPlanFeatures = {
     name: "Premium",
-    price: "12,000",
+    price: "7,000",
     features: [
       [
         "Upload reports",
@@ -37,7 +36,7 @@ function ChoosePlan() {
   };
   const basicPlanFeatures = {
     name: "Basic",
-    price: "5,000",
+    price: "4,000",
     features: [
       [
         "Upload reports",
@@ -79,8 +78,8 @@ function ChoosePlan() {
 
   return (
     <section className="relative" ref={ref}>
-      <div className="">
-        <span className="text-xl font-semibold">Choose Plan</span>
+      <div className="mt-10">
+        <p className="md:text-4xl text-xl font-semibold text-center">Upgrade</p>
       </div>
       <div className="flex flex-wrap gap-5 justify-center mt-10 lg:pb-52">
         <div className="text-left md:hidden">
@@ -110,7 +109,6 @@ function ChoosePlan() {
             to={"/pay/make-payment"}
             className={"w-full mt-2 lg:hidden"}
             onClick={() => {
-              // setSelected(() => basicPlanFeatures);
               submitUserPlan('basic');
             }}
           />
@@ -126,7 +124,6 @@ function ChoosePlan() {
             to={"/pay/make-payment"}
             className={"w-full mt-2 lg:hidden"}
             onClick={() => {
-              // setSelected(() => premiumPlanFeatures);
               submitUserPlan('premium');
             }}
           />
@@ -166,4 +163,4 @@ function ChoosePlan() {
   );
 }
 
-export default ChoosePlan;
+export default Upgrade;

@@ -90,7 +90,7 @@ function Report() {
   return (
     <div className=" relative w-full p-20">
       <div className="">
-        <span className="text-xl font-semibold">
+        <span className="text-2xl font-semibold">
           Report
         </span>
       </div>

@@ -10,27 +10,30 @@ import { TermsContextProvider } from "../contexts/TermsContext.jsx";
 import { SectionsContextProvider } from "../contexts/admin/SectionsContext.jsx";
 import { PlanContextProvider } from "../contexts/PlanContext.jsx";
 import { InvoicesContextProvider } from "../contexts/InvoicesContext.jsx";
+import { DashboardContextProvider } from "../contexts/DashboardContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-      <UserContextProvider>
-    <TermsContextProvider>
-        <InvoicesContextProvider>
-          <SubjectsContextProvider>
-            <PlanContextProvider>
-              <SectionsContextProvider>
-                <ConfirmContextProvider>
-                  <ModalContextProvider>
-                    <LoadingContextProvider>
-                      <App />
-                    </LoadingContextProvider>
-                  </ModalContextProvider>
-                </ConfirmContextProvider>
-              </SectionsContextProvider>
-            </PlanContextProvider>
-          </SubjectsContextProvider>
-        </InvoicesContextProvider>
-    </TermsContextProvider>
-      </UserContextProvider>
+    <UserContextProvider>
+      <DashboardContextProvider>
+        <TermsContextProvider>
+          <InvoicesContextProvider>
+            <SubjectsContextProvider>
+              <PlanContextProvider>
+                <SectionsContextProvider>
+                  <ConfirmContextProvider>
+                    <ModalContextProvider>
+                      <LoadingContextProvider>
+                        <App />
+                      </LoadingContextProvider>
+                    </ModalContextProvider>
+                  </ConfirmContextProvider>
+                </SectionsContextProvider>
+              </PlanContextProvider>
+            </SubjectsContextProvider>
+          </InvoicesContextProvider>
+        </TermsContextProvider>
+      </DashboardContextProvider>
+    </UserContextProvider>
   </StrictMode>
 );

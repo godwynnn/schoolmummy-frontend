@@ -12,7 +12,9 @@ function Login() {
   const { user, setUser } = useUserContext();
   document.title = "Login - SchoolMummy";
   useEffect(() => {
-    if (user) navigate("/");
+    if (user){
+      navigate("/");
+    } 
   }, [user]);
   const [loginForm, setLoginForm] = useState({
     password: "",
@@ -24,18 +26,18 @@ function Login() {
     e.preventDefault();
     POST({ url: "/auth/token", body: loginForm })
       .then((response) => {
+        setIsLoading(() => false);
         if (response.status == "success") {
-          localStorage.setItem("user", JSON.stringify(response.user));
+          // localStorage.setItem("user", JSON.stringify(response.user));
           setUser(() => response.user);
           toastMessage("success", "Logged in successfully");
           navigate("/");
           setIsLoading(() => false);
         } else if (response.in_active) {
-          setIsLoading(() => false);
           navigate("/auth/verify-email", { state: response.user });
         } else if (response.error) {
-          toastMessage("error", response.error);
-          setIsLoading(() => false);
+          // toastMessage("error", response.error);
+          // setIsLoading(() => false);
         }
       })
       .catch((error) => {
@@ -50,7 +52,7 @@ function Login() {
         Sign in
       </h2>
 
-      <div className="mt-10 mx-auto w-full max-w-sm">
+      <div className="mt-10 mx-auto w-full md:max-w-sm">
         <form onSubmit={submitLogin} method="POST" className="space-y-3">
           <div>
             <Input

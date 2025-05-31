@@ -1,45 +1,70 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import StudentItem from "./StudentItem";
 import LinkButton from "../LinkButton";
+import UpgradeWrapper from "../UpgradeWrapper";
+import SearchInput from "../SearchInput";
 
 function Students({ students, campus }) {
+  const [filteredStudents, setFilteredStudents] = useState(students.map((student, _) =>({...student,...student.user})));
+
   return (
     <div className="w-full">
-      {students?.length > 0 ? (
-        <div className="w-full md:w-xl p-4 bg-white sm:p-8  ">
-          <div className="flex items-center mb-4">
-            {
-              campus &&
-          <LinkButton
-            text={'Add Student'}
-              to={`/admin/add-student/${campus?.school}/${campus?.id}`}
-              className=""
-            />
+      {campus && (
+        <div className="mt-5">
+          <UpgradeWrapper
+            used={students?.length}
+            text={"Upgrade now to add more students"}
+            limits={[
+              { plan: "free", limit: 1 },
+              { plan: "basic", limit: -1 },
+            ]}
+            element={
+              <LinkButton
+                text={"Add Student"}
+                to={`/admin/add-student/${campus?.school}/${campus?.id}`}
+                className="bg-blue-500 rounded-3xl hover:bg-blue-600 text-white p-2 text-sm px-5 shadow-lg"
+              />
             }
-      
-          </div>
-          <div className="flex flex-col gap-3">
-            {students.map((student, _) => (
-              <StudentItem student={student} key={student.id} />
+          />
+        </div>
+      )}
+      {students?.length > 0 ? (
+        <div className="flex flex-col md:gap-1 gap-1 w-md mt-10">
+          <SearchInput
+              data={students.map((student, _) =>({...student,...student.user}))}
+            setter={setFilteredStudents}
+            attributes={["first_name", "last_name"]}
+            placeholder={"Enter Student name to search"}
+          />
+          <div className="mt-10">
+            {filteredStudents.map((student, _) => (
+              <StudentItem student={student} key={student.id} campus={campus} />
             ))}
           </div>
         </div>
       ) : (
         <>
           <div>No student found</div>
-          {
-            campus && 
-          <div className="flex items-center justify-end mt-5">
-            <LinkButton
-            text={'Add Student'}
-              to={`/admin/add-student/${campus?.school}/${campus?.id}`}
-              className="bg-blue-500 rounded-3xl hover:bg-blue-600 text-white p-2 text-sm px-5 shadow-lg"
-            />
-              
-          
-          </div>
-          }
+          {campus && (
+            <div className="mt-5">
+              <UpgradeWrapper
+                used={students?.length}
+                text={"Upgrade now to add more students"}
+                limits={[
+                  { plan: "free", limit: 1 },
+                  { plan: "basic", limit: -1 },
+                ]}
+                element={
+                  <LinkButton
+                    text={"Add Student"}
+                    to={`/admin/add-student/${campus?.school}/${campus?.id}`}
+                    className="bg-blue-500 rounded-3xl hover:bg-blue-600 text-white p-2 text-sm px-5 shadow-lg"
+                  />
+                }
+              />
+            </div>
+          )}
         </>
       )}
     </div>

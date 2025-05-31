@@ -2,21 +2,37 @@ import React, { useEffect } from "react";
 import { useUserContext } from "../contexts/UserContext";
 import { useNavigate } from "react-router-dom";
 import { useLoadingContext } from "../contexts/LoadingContext";
+import SplashScreen from "../pages/SplashScreen";
+import Spinner from "../components/Spinner";
 
-function Authenticator({ Element }) {
-  const { isLoading, setIsLoading } = useLoadingContext();
-
+function Authenticator({ element }) {
+  const { setIsLoading } = useLoadingContext();
   const { user } = useUserContext();
   const navigate = useNavigate();
+  const { isLoading } = useLoadingContext();
+  // setIsLoading(() => true);
+
   useEffect(() => {
-    setIsLoading(() => true);
-    if (!user) {
+    if (user == null) setIsLoading(() => true);
+    else if (!user) {
+      setIsLoading(() => false);
       navigate("/auth/login");
+    } else {
       setIsLoading(() => false);
     }
-    setIsLoading(() => false);
-  }, []);
-  return Element;
+  }, [user]);
+  return user ? (
+    element
+  ) : (
+    <>
+      <Spinner
+        loading={isLoading}
+        // width={headerWidth}
+        className={""}
+      />
+      <SplashScreen />{" "}
+    </>
+  );
 }
 
 export default Authenticator;

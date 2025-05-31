@@ -12,7 +12,6 @@ function LinkButton({
 }) {
   
   return (
-    <div className={`${className} inline-block`}>
       <Link
       replace={replace}
         to={to}
@@ -21,7 +20,6 @@ function LinkButton({
       >
         <span className="capitalize"> {text}</span> {icon && <span className="ml-2">{icon}</span>}
       </Link>
-    </div>
   );
 }
 

@@ -5,18 +5,15 @@ import { useUserContext } from "./UserContext";
 const PlanContext = createContext();
 export const usePlanContext = () => useContext(PlanContext);
 export const PlanContextProvider = ({ children }) => {
-  const [plan, setPlan] = useState(
-    JSON.parse(localStorage.getItem("plan")) || null
-  );
+  const [plan, setPlan] = useState(null);
   const { user } = useUserContext();
   const getPlan = () => {
     GET({ url: "/account/plan" })
       .then((response) => {
         if (response.status == "success") {
-          if (response.plan) {
-            setPlan(() => response.plan);
-            localStorage.setItem("plan", JSON.stringify(response.plan));
-          }
+            setPlan(() => response.plan || {name:'free'});
+            // localStorage.setItem("plan", JSON.stringify(response.plan));
+          
         } else if (response.error) {
           toastMessage("error", response.error);
         }

@@ -5,7 +5,7 @@ function Billing() {
   return (
     <section className="">
       <div className="container">
-        <span className="text-xl font-semibold">Billing</span>
+        <span className="text-2xl font-semibold">Billing</span>
       </div>
       <div className="mt-10">
         <Invoices></Invoices>

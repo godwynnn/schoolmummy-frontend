@@ -18,7 +18,7 @@ function Plan({ name, price, features }) {
   const paymentData = {
     amount: 5000,
     purpose: "Premium Subscription",
-    user: user.id,
+    user: user?.user,
   };
 
   const setAdminPlan = () => {

@@ -12,13 +12,13 @@ import ProfileLayout from "../layouts/ProfileLayout";
 // import ProfileSetNewEmail from "../pages/profile/ProfileSetNewEmail";
 // import PageNotFound from "../pages/PageNotFound";
 // import UploadProfilePicture from "../pages/profile/UploadProfilePicture";
-// import ChoosePlan from "../pages/account/ChoosePlan";
+// import Upgrade from "../pages/account/Upgrade";
 
 const ProfileRoutes = (
   <Route
     path="/profile"
     element={
-      <SplashScreen Element={<Authenticator Element={<ProfileLayout />} />} />
+      <SplashScreen element={<Authenticator element={<ProfileLayout />} />} />
     }
   >
     {/* <Route index element={<Profile />} />

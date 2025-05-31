@@ -42,7 +42,7 @@ function Attendance() {
   useEffect(() => {
     if (schoolProfiles?.campus_profiles) {
       setCampuses(() =>
-        schoolProfiles.campus_profiles.map((profile, _) => profile.campus)
+        schoolProfiles.campus_profiles.filter((profile,_)=>profile.campus.latitude && profile.campus.longitude).map((profile, _) => profile.campus)
       );
     }
   }, [schoolProfiles]);
@@ -181,7 +181,7 @@ function Attendance() {
   return (
     <section className="relative">
       <div className="container">
-        <span className="text-xl font-semibold">
+        <span className="text-2xl font-semibold">
           Attendance
         </span>
       </div>

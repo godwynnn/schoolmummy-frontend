@@ -3,15 +3,16 @@ import { useUserContext } from "../contexts/UserContext";
 import { useLoadingContext } from "../contexts/LoadingContext";
 import goToDashboard from "../utils/goToDashboard";
 import { useNavigate } from "react-router-dom";
+import SplashScreen from "./SplashScreen";
 
 function OnBoard() {
   const navigate = useNavigate();
   const { user, setUser } = useUserContext();
   const { setIsLoading } = useLoadingContext();
-
+  setIsLoading(() => true);
   useEffect(() => {
-    setIsLoading(() => true);
     if (user) {
+      setIsLoading(() => false);
       if (!user.is_active) navigate("/verify_email");
       else if (user.is_student) navigate("/student/dashboard");
       else if (user.is_teacher) navigate("/teacher/dashboard");
@@ -21,16 +22,16 @@ function OnBoard() {
         navigate("auth/choose-profile");
       }
     } else {
-      setIsLoading(() => false);
-
-      if (!user) navigate("auth/login");
+        setIsLoading(() => false);
+      if (user != null && !user) {
+        setIsLoading(() => false);
+        navigate("/auth/login");
+      }
     }
-  }, []);
+  }, [user]);
 
   return (
-    <div className="flex flex-col h-screen items-center w-screen justify-center bg-white p-10">
-    <img src="/images/logo-full-h.png" className="w-40 md:w-60" alt="" />
-  </div>
+    <SplashScreen />
   );
 }
 

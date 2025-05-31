@@ -15,7 +15,7 @@ function AdminProfile() {
   return (
     <div className="relative container" ref={ref}>
       <div className="">
-        <span className="text-xl font-semibold">My Profile</span>
+        <span className="text-2xl font-semibold">My Profile</span>
       </div>
 
       {user ? (

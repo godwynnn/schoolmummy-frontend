@@ -163,7 +163,7 @@ function StudentReport() {
   return (
     <div className=" relative w-full">
       <div className="">
-        <span className="text-xl rounded-full font-semibold">
+        <span className="text-2xl rounded-full font-semibold">
           Student Report
         </span>
 

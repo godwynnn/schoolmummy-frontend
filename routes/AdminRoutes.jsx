@@ -33,7 +33,7 @@ import InviteTeacher from "../pages/admin/InviteTeacher";
 const AdminRoutes =
   <Route
     path="/admin"
-    element={ <SplashScreen Element = {<Authenticator Element={<AdminLayoutWrapper />} />} />}
+    element={<Authenticator element={<AdminLayoutWrapper />} />}
   >
     <Route index element={<Dashboard />} />
     <Route path="dashboard" element={<Dashboard />} />

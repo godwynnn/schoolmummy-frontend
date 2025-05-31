@@ -17,7 +17,7 @@ const StudentRoutes = (
   <Route
     path="/student"
     element={
-      <SplashScreen Element={<Authenticator Element={<StudentLayout />} />} />
+      <SplashScreen element={<Authenticator element={<StudentLayout />} />} />
     }
   >
     <Route path="reports" element={<Reports />} />

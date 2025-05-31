@@ -84,7 +84,6 @@ function EditStudent() {
       }));
     }
   }, [student]);
-  console.log(EditStudentForm);
   useEffect(() => {
     GET({ url: "/academy/classes" })
       .then((response) => {
@@ -138,7 +137,6 @@ function EditStudent() {
       "passport_photograph",
       EditStudentForm.passport_photograph
     );
-    console.log(EditStudentFormData);
     PUT({
       url: "/admin/students",
       body: EditStudentFormData,

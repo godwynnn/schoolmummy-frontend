@@ -36,8 +36,8 @@ function Signup() {
     POST({ url: "/auth/signup", body: signupForm })
       .then((response) => {
         if (response.status == "success") {
-          toastMessage("success", "Account created successfully");
           navigate("/auth/verify-email", { state: signupForm });
+          toastMessage("success", "Account created successfully");
         } else if (response.error) {
           toastMessage("error", response.error);
         }

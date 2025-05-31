@@ -13,7 +13,7 @@ function Plan({children, plan, selected, setSelected }) {
     <div
       className={`${
         selected?.name ==plan.name ? "lg:border-2 lg:border-blue-500" : ""
-      } w-full md:w-[48%]  lg:w-[40%] p-7 bg-gray-50 rounded-3xl hover:cursor-pointer relative`}
+      } w-full md:w-[48%]  lg:w-[30%] xl:w-[25%] p-7 bg-gray-50 rounded-3xl hover:cursor-pointer relative`}
       onClick={() => {
         setSelected(() => plan);
       }}

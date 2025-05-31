@@ -7,6 +7,8 @@ import { useUserContext } from "../../contexts/UserContext";
 import CircularLoading from "../../components/CircularLoading";
 import OverviewCard from "../../components/OverviewCard";
 import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
+import { useDashboardContext } from "../../contexts/DashboardContext";
+import InvitationCard from "../../components/teacher/InvitationCard";
 
 function Dashboard() {
   const { teacherProfiles } = useTeacherProfilesContext();
@@ -14,7 +16,7 @@ document.title = 'Dashboard - SchoolMummy'
   return (
     <div className="">
       <div className="">
-        <span className="text-xl font-semibold">
+        <span className="text-2xl font-semibold">
           Dashboard
         </span>
       </div>
@@ -32,6 +34,23 @@ document.title = 'Dashboard - SchoolMummy'
         <CircularLoading />
       )}
       </div>
+            <div className="border p-5 mt-10 border-neutral-200 rounded-xl ">
+              <div className=" flex justify-between">
+                <span className="text-lg rounded-full p-1 text-sm bg-blue-50 px-3 font-semibold">
+                  For You
+                </span>
+                <Link to={"/teacher/for-you"} className="text-black hover:bg-gray-100 px-2 rounded-full text-sm p-1">
+                  See all
+                </Link>
+              </div>
+              <div className="mt-10 flex flex-col items-center">
+                <div className="flex flex-col gap-2 w-full items-center">
+                  {teacherProfiles?.invitations?.slice(0,4).map((invitation, _) => (
+                    <InvitationCard invitation={invitation} />
+                  ))}
+                </div>
+              </div>
+            </div>
     </div>
   );
 }

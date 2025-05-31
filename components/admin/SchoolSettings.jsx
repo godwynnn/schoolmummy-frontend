@@ -8,6 +8,7 @@ import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { PUT } from "../../utils/request";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import toastMessage from "../../utils/toast";
+import FeatureUpgradeWrapper from "../FeatureUpgradeWrapper";
 
 function SchoolSettings({ school }) {
   const { schools, setSchools } = useSchoolsContext();
@@ -17,7 +18,10 @@ function SchoolSettings({ school }) {
     setIsLoading(() => true);
     PUT({
       url: "/admin/schools",
-      body: {require_report_pin:!school.require_report_pin,school_id:school.id},
+      body: {
+        require_report_pin: !school.require_report_pin,
+        school_id: school.id,
+      },
     })
       .then((response) => {
         setIsLoading(() => false);
@@ -94,20 +98,31 @@ function SchoolSettings({ school }) {
           </p>
         </div>
         <div className="w-full">
-          <div className="flex gap-5 justify-between items-center bg-gray-50 p-5 py-2 rounded-xl">
-            <div>
-              <p className="font-semibold">Require Report PIn</p> 
-              <p className="text-xs">Turn on to prompt students to enter Report PIN before viewing or downloading their Reports</p>
-            </div>
-            <p>
-              {" "}
-              <Switch
-                checked={school.require_report_pin}
-                onChange={toggleReportPinRequired}
-                defaultChecked={school.require_report_pin}
-              />
-            </p>
-          </div>
+          <FeatureUpgradeWrapper
+            limits={[
+              { plan: "free", is_enabled: false },
+              { plan: "basic", is_enabled: true },
+            ]}
+            element={
+              <div className="flex gap-5 justify-between items-center bg-gray-50 p-5 py-2 rounded-xl">
+                <div>
+                  <p className="font-semibold">Require Report PIn</p>
+                  <p className="text-xs">
+                    Turn on to prompt students to enter Report PIN before
+                    viewing or downloading their Reports
+                  </p>
+                </div>
+                <p>
+                  {" "}
+                  <Switch
+                    checked={school.require_report_pin}
+                    onChange={toggleReportPinRequired}
+                    defaultChecked={school.require_report_pin}
+                  />
+                </p>
+              </div>
+            }
+          />
         </div>
       </div>
     </section>

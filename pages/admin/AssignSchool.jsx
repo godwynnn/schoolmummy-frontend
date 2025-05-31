@@ -106,8 +106,6 @@ function AssignSchool() {
     }
   }, [schools]);
 
-  console.log(school)
-
   useEffect(() => {
     if (teacher) {
       setAssignSchoolForm((current) => ({

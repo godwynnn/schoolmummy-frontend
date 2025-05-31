@@ -20,40 +20,41 @@ function LayoutContainer({
   const { isLoading } = useLoadingContext();
 
   return (
-    <div className="flex flex-row">
-      <Spinner loading={isLoading} width={headerWidth} className={'lg:ml-40'} />
+    <div className="flex justify-center">
+      <div className="lg:w-[1200px] w-full ">
+        <Spinner
+          loading={isLoading}
+          width={headerWidth}
+          className={"lg:ml-40"}
+        />
 
-      <div
-        className={`${
-          hideSideBar ? "hidden" : "hidden lg:block w-40"
-        } fixed z-20`}
-      >
-        <SideNav menuItems={menuItems}></SideNav>
-      </div>
-
-      <div
-        className=" relative flex-1 lg:ml-40"
-        ref={headerWidthRef}
-      >
         <div
-          className="fixed z-10"
-          style={{
-            width: headerWidth,
-          }}
+          className={`${
+            hideSideBar ? "hidden" : "hidden lg:block w-40"
+          } fixed z-20`}
         >
-          <Header
-            menuItems={menuItems}
-            userAccountMenuItems={userAccountMenuItems}
-          />
+          <SideNav menuItems={menuItems}></SideNav>
         </div>
-        <div className="mt-16 p-5" ref={ref}>
+
           <div
-            className={`bg-white pb-32`}
+            className="fixed z-10  lg:ml-40"
+            style={{
+              width: headerWidth,
+            }}
           >
-            <Outlet></Outlet>
+            <Header
+              menuItems={menuItems}
+              userAccountMenuItems={userAccountMenuItems}
+            />
           </div>
+        <div className=" relative flex-1 lg:ml-40" ref={headerWidthRef}>
+          <div className="mt-16 p-5" ref={ref}>
+            <div className={`pb-32`}>
+              <Outlet></Outlet>
+            </div>
+          </div>
+          {/* <Footer></Footer> */}
         </div>
-        {/* <Footer></Footer> */}
       </div>
     </div>
   );

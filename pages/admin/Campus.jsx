@@ -14,6 +14,7 @@ function Campus() {
   const { schools } = useSchoolsContext();
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(false);
+  const [teachers, setTeachers] = useState(false);
   const params = useParams();
   const schoolId = params.sid;
   const campusId = params.cid;
@@ -21,17 +22,31 @@ function Campus() {
   useEffect(() => {
     if (schools) {
       setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);
+    }
+  }, [schools]);
+
+  useEffect(() => {
+    if (school) {
       setCampus(
         (_) => school.campuses?.filter((campus) => campus.id == campusId)[0]
       );
     }
-  }, [schools, school,campusId]);
+  }, [school]);
+
+  useEffect(() => {
+    if (school) {
+      setTeachers(
+        (_) => school.teachers?.filter((teacher) => teacher.campus_profiles.filter((profile,_)=>profile.campus.id == campusId)[0])
+      );
+    }
+  }, [school]);
+
   const [activeTab, setActiveTab] = useState(0);
 
   return (
     <div className="relative container" ref={ref}>
           <div className="">
-            <p className="text-xl">
+            <p className="text-2xl font-semibold">
               <span className="font-semibold">{campus?.name}</span> -{" "}
               {school.name}
             </p>
@@ -50,7 +65,7 @@ function Campus() {
           // }}
         >
           <TabList
-            className={`flex gap-1 w-full bg-white overflow-x-auto`}
+            className={`flex gap-1 w-full flex-wrap bg-white overflow-x-auto`}
           >
             <Tab>
               <button
@@ -90,7 +105,7 @@ function Campus() {
                   activeTab == 3 ? "bg-black text-white" : ""
                 } cursor-pointer inline-flex flex-col items-center w-max text-sm py-1 rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
               >
-                Report Pins
+                PINS
               </button>
             </Tab>
 
@@ -109,7 +124,7 @@ function Campus() {
         {school && (
           <div className="p-2 pt-10">
             <TabPanel>
-              <AdminOverview />
+              <AdminOverview students_count={campus?.students?.length} teachers_count={teachers?.length} />
             </TabPanel>
             {campus && (
               <>
@@ -118,7 +133,7 @@ function Campus() {
               </TabPanel>
            
             <TabPanel>
-              <Teachers teachers={campus.teachers} school={school}/>
+              <Teachers teachers={teachers} school={school}/>
             </TabPanel>
             <TabPanel>
             <ReportPins campus={campus} />

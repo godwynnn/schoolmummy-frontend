@@ -55,7 +55,7 @@ function UploadSchoolLogo() {
   return (
     <section className="">
       <div className="">
-        <span className="text-xl font-semibold">
+        <span className="text-2xl font-semibold">
           Upload School Logo
         </span>
       </div>

@@ -36,7 +36,6 @@ function AssignClass() {
     school_id: '',
   });
 
-console.log(campusesList)
     useEffect(() => {
       if (campuses) {
         let campusesList = [];
@@ -49,14 +48,6 @@ console.log(campusesList)
       }
     }, [teacher,campuses]);
   
-    
-    // useEffect(() => {
-    //   if (campuses && teacher) {
-    //     setTeacherCampuses(
-    //       (_) =>({options:campuses.filter((campus) => teacher?.campus_profiles.includes(campus.id)).map((campus)=>({value:campus.id,title:campus.name}))})
-    //     );
-    //   }
-    // }, [teacher]);
 
   useEffect(() => {
     if (schools && teacher) {
@@ -64,23 +55,12 @@ console.log(campusesList)
     }
   }, [schools, teacher]);
 
-  // console.log(teacherCampuses)
-
   useEffect(() => {
     if (school) {
       setAssignCampusForm((current) => ({ ...current, school_id: school.id }));
     }
   }, [school]);
 
-  console.log(assignCampusForm)
-
-
-  // useEffect(() => {
-  //   setAssignCampusForm((current) => ({
-  //     ...current,
-  //     class_ids: classesList.value,
-  //   }));
-  // }, [classesList.value]);
 
   useEffect(() => {
     if (classes.length > 0) {
@@ -119,6 +99,8 @@ console.log(campusesList)
       }
     }
   }, [teacher]);
+
+  
 
   const navigate = useNavigate();
 

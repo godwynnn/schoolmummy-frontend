@@ -52,7 +52,6 @@ function Teacher() {
   //   }
   // }, [teacher, campuses]);
 
-
   useEffect(() => {
     if (schools && teacher) {
       setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);
@@ -61,17 +60,24 @@ function Teacher() {
   const { ref, width, height } = useResizeObserver();
   const [activeTab, setActiveTab] = useState(0);
 
-
-
-
   return (
     <div className="relative container" ref={ref}>
-          <div className="">
-            <p className="text-xl">
-            Teacher
-            </p>
-          </div>
-      <Tabs
+      <div className="">
+        <p className="text-2xl font-semibold">Teacher</p>
+      </div>
+      {teacher ? (
+        <div className="my-10 bg-white rounded-lg p-5">
+          <TeacherProfile
+            teacher={teacher}
+            teacherCampuses={teacherCampuses}
+            school={school}
+            schools={schools}
+          />
+        </div>
+      ) : (
+        <CircularLoading />
+      )}
+      {/* <Tabs
         onSelect={(index) => setActiveTab(() => index)}
         className={`flex flex-col relative`}
       >
@@ -110,22 +116,11 @@ function Teacher() {
             <TabPanel></TabPanel>
 
             <TabPanel>
-              {teacher ? (
-                <div className="my-10 bg-white rounded-lg p-5">
-                  <TeacherProfile
-                    teacher={teacher}
-                    teacherCampuses={teacherCampuses}
-                    school={school}
-                    schools={schools}
-                  />
-                </div>
-              ) : (
-                <CircularLoading />
-              )}
+
             </TabPanel>
           </div>
         )}
-      </Tabs>
+      </Tabs> */}
     </div>
   );
 }

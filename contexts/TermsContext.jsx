@@ -14,7 +14,7 @@ export const TermsContextProvider = ({ children }) => {
       }
     });
   };
-  const [terms, setTerms] = useState([]);
+  const [terms, setTerms] = useState(null);
 
   useEffect(() => {
     if (user) {

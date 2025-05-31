@@ -8,7 +8,6 @@ import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
 
 function InviteTeacher({ school, campus }) {
-  console.log(campus)
   const {
     setModalStatus,
   } = useModalContext();
@@ -17,8 +16,6 @@ function InviteTeacher({ school, campus }) {
     campus_id:campus?.id,
     teacher_email: '',
   });
-
-  console.log(inviteTeacherForm)
 
   const [btnDisabled, setBtnDisabled] = useState(false);
   const { isLoading, setIsLoading } = useLoadingContext();

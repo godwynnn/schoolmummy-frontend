@@ -13,7 +13,7 @@ function TeacherProfile() {
   return (
     <div className="relative" ref={ref}>
       <div className="">
-        <span className="text-xl font-semibold">
+        <span className="text-2xl font-semibold">
           My Profile
         </span>
       </div>

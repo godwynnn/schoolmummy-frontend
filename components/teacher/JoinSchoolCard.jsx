@@ -17,7 +17,7 @@ function JoinSchoolCard({ school }) {
   const [hovered, setHovered] = useState(false);
   const [joinSchoolForm , setJoinSchoolForm] = useState({
     school:school.id,
-    user:user.id
+    user:user?.user
   })
   const submitJoinSchoolForm = () => {
     setIsLoading(() => true);

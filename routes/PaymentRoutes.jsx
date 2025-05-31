@@ -11,7 +11,7 @@ const PaymentRoutes = (
   <Route
     path="/pay"
     element={
-      <SplashScreen Element={<Authenticator Element={<PaymentLayout />} />} />
+      <SplashScreen element={<Authenticator element={<PaymentLayout />} />} />
     }
   >
     <Route path="make-payment/:id" element={<MakePayment />} />

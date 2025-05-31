@@ -15,7 +15,7 @@ function Student() {
   const campusId = params.cid;
   const studentId = params.id;
   const [reports, setReports] = useState("");
-  document.title = `${student?.first_name || ''} ${student?.last_name || ''} - SchoolMummy`
+  document.title = `${student?.user?.first_name || ''} ${student?.user?.last_name || ''} - SchoolMummy`
 
   useEffect(() => {
     if (campusProfile) {
@@ -50,13 +50,13 @@ function Student() {
   return (
     <section className="">
       <div className="container pb-3">
-        <span className="text-xl font-semibold">
+        <span className="text-2xl font-semibold">
           Student Profile
         </span>
 
         <p className="md:text-2xl">
           <span className="font-semibold">
-            {student.user.first_name} {student.user.last_name}
+            {student?.user?.first_name} {student?.user?.last_name}
           </span>{" "}
           - {student.current_class?.section.name} {student.current_class?.index}
         </p>

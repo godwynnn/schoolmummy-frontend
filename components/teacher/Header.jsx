@@ -23,7 +23,7 @@ export default function Header({ menuItems, userAccountMenuItems }) {
                 <span className="text-black px-3 rounded-full p-2 ">Free</span>
                 <Link
                   className="text-black bg-amber-200 p-2 hover:bg-amber-300 px-5 font-bold rounded-full "
-                  to={"/teacher/choose-plan"}
+                  to={"/teacher/upgrade"}
                 >
                   Upgrade
                 </Link>

@@ -10,7 +10,7 @@ import {
   UserGroupIcon,
 } from "@heroicons/react/24/outline";
 import LayoutContainer from "../components/LayoutContainer";
-import { AssessmentOutlined, CastForEducationOutlined, Gamepad, PersonOutline, SmartToyOutlined } from "@mui/icons-material";
+import { AssessmentOutlined, CastForEducationOutlined, GamepadOutlined, PersonOutline, SmartToyOutlined } from "@mui/icons-material";
 import { ReportsContextProvider } from "../contexts/student/ReportContext";
 
 function StudentLayout() {
@@ -26,7 +26,7 @@ function StudentLayout() {
     { title: "Dashboard", icon: HomeIcon, to: "/student/dashboard" },
     { title: "Reports", icon: AssessmentOutlined, to: "/student/reports" },
     { title: "CBT", icon: ComputerDesktopIcon, to: "/student/comingsoon" },
-    { title: "Game", icon: Gamepad, to: "/student/comingsoon" },
+    { title: "Game", icon: GamepadOutlined, to: "/games" },
     { title: "Community", icon: UserGroupIcon, to: "/student/comingsoon" },
     { title: "E-Classroom", icon: CastForEducationOutlined, to: "/student/comingsoon" },
     { title: "AI", icon: SmartToyOutlined, to: "/student/comingsoon" },

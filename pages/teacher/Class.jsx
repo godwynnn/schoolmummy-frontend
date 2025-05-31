@@ -2,13 +2,12 @@ import React, { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
-import Students from "../../components/teacher/Students";
-import CampusSettings from "../../components/teacher/CampusSettings";
 import { useSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesContext";
 import CircularLoading from "../../components/CircularLoading";
 import Report from "../../components/teacher/Reports";
 import OverviewCard from "../../components/OverviewCard";
 import { School } from "@mui/icons-material";
+import StudentsList from "../../components/admin/StudentsList";
 
 function Class() {
   const { ref, width, height } = useResizeObserver();
@@ -70,7 +69,7 @@ function Class() {
   return (
     <div className="relative" ref={ref}>
       <div className="container pb-3">
-        <span className="text-xl font-semibold">
+        <span className="text-2xl font-semibold">
           Class
         </span>
         <p className="md:text-2xl">
@@ -86,7 +85,7 @@ function Class() {
         className={`flex flex-col relative`}
       >
         <TabList
-          className={`flex flex-wrap md:gap-1 gap-1 w-full bg-white mt-5 sm:text-sm text-xs font-semibold`}
+          className={`flex flex-wrap md:gap-1 gap-1 w-full bg-white mt-5 sm:text-sm text-xs`}
         >
           <Tab>
             <button
@@ -133,10 +132,10 @@ function Class() {
             </TabPanel>
             <TabPanel>
               {campusProfile && (
-                <Students
+                <StudentsList
                   students={classStudents}
                   campus={campusProfile.campus}
-                ></Students>
+                ></StudentsList>
               )}
             </TabPanel>
 

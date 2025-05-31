@@ -86,11 +86,8 @@ function AddSchool() {
     sections:'',
     mode: "",
     gender: "",
-    user: user?.id,
+    user: user?.user,
   });
-
-  console.log(user)
-
 
   const payment = { status: "success" };
   const { isLoading, setIsLoading } = useLoadingContext();
@@ -109,7 +106,6 @@ function AddSchool() {
         if (response["status"] == "success") {
           toastMessage("success", "School created successfully");
           setSchools((_) => response.schools);
-          console.log(response.school)
           navigate(`/admin/school/upload-logo/${response.school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

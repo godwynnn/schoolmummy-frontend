@@ -20,7 +20,6 @@ export default function JoinRequest() {
 
     GET({ url: `/admin/join-request`, params: { id: requestId } })
       .then((response) => {
-        console.log(response.request);
         setIsLoading(() => false);
         setRequest(() => response.request);
       })

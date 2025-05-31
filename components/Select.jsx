@@ -24,8 +24,8 @@ function Select({
   searchable,
   searchPlaceholder,
 }) {
-  const [allOptions, setAllOptions] = useState(options.options);
-  const [selectOptions, setSelectOptions] = useState(options.options);
+  const [allOptions, setAllOptions] = useState(options?.options);
+  const [selectOptions, setSelectOptions] = useState(options?.options);
 
   const [selectedOptionsList, setSelectedOptionsList] = useState([]);
 
@@ -49,7 +49,6 @@ function Select({
     }
     setSelectOptions(() => unSelectedOptions);
   }, []);
-
   useEffect(() => {
     if (multiple) {
       let unSelectedOptions = selectOptions;
@@ -93,10 +92,10 @@ function Select({
 
   useEffect(() => {
     setSelectedOptionsList(() => []);
-    setSelectOptions(() => options.options);
-    setAllOptions(() => options.options);
+    setSelectOptions(() => options?.options);
+    setAllOptions(() => options?.options);
     setSelectedOption(()=>[])
-  }, [options.options]);
+  }, [options?.options]);
 
   // useEffect(() => {
   // }, [options.options]);

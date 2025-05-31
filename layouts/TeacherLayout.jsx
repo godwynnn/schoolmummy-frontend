@@ -23,13 +23,9 @@ function TeacherLayout({ title }) {
   const { plan, setPlan } = UseTeacherPlanContext();
   const navigate = useNavigate();
   useEffect(() => {
-    if (!user) {
-      navigate("/auth/login");
-    } else {
       if (!user.is_teacher) {
         navigate("/auth/login");
         toastMessage("error", "You cannot access the requested page");
-      }
     }
   }, [user]);
 
@@ -38,7 +34,7 @@ function TeacherLayout({ title }) {
   //     .then((response) => {
   //       if (response.status == "success") {
   //         if (!response.plan) {
-  //           navigate("/teacher/choose-plan");
+  //           navigate("/teacher/upgrade");
   //         }
   //         setPlan(() => response.plan);
   //         // localStorage.setItem("plan", JSON.stringify(response.plan));
@@ -55,7 +51,7 @@ function TeacherLayout({ title }) {
   const menuItems = [
     { title: "Dashboard", icon: HomeIcon, to: "/teacher/dashboard" },
     { title: "Schools", icon: BuildingOfficeIcon, to: "/teacher/schools" },
-      { title: "Game", icon: GamepadOutlined, to: "/teacher/comingsoon" },
+      { title: "Game", icon: GamepadOutlined, to: "/games" },
     { title: "Community", icon: UserGroupIcon, to: "/teacher/comingsoon" },
     { title: "Attendance", icon: ClockIcon, to: "/teacher/attendance" },
     { title: "Jobs", icon: BriefcaseIcon, to: "/teacher/comingsoon" },

@@ -82,7 +82,7 @@ function MakePayment() {
   return (
     <section className="bg-white py-8 antialiased  md:py-16 p-10">
       <div className="container border-b border-b-gray-200 pb-3 mb-10">
-        <p className="text-xl">Make Payment</p>
+        <p className="text-2xl font-semibold">Make Payment</p>
       </div>
       <div className="mx-auto max-w-screen-xl px-4 2xl:px-0">
         <div className="flex flex-col items-center">

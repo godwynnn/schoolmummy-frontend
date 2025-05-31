@@ -27,7 +27,7 @@ function School() {
   return (
     <div className="relative" ref={ref}>
       <div className="">
-        <span className="text-xl font-semibold">School</span>
+        <span className="text-2xl font-semibold">School</span>
       </div>
       <div className="container pb-3 ">
         <p className="text-lg">{school.name}</p>
@@ -40,7 +40,7 @@ function School() {
         // }}
       >
         <div
-          className={`flex flex-col justify-center rounded-t-4xl z-10 bg-white border-b-gray-200`}
+          className={`flex flex-col justify-center rounded-t-4xl bg-white border-b-gray-200`}
           // style={{
           //   width: width,
           // }}

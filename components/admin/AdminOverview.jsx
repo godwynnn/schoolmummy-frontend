@@ -1,51 +1,44 @@
-import { BriefcaseIcon, BuildingOfficeIcon, UsersIcon } from '@heroicons/react/24/outline'
-import React from 'react'
-import { Link } from 'react-router-dom'
+import {
+  BriefcaseIcon,
+  BuildingOfficeIcon,
+  UserIcon,
+  UsersIcon,
+} from "@heroicons/react/24/outline";
+import React from "react";
+import { Link } from "react-router-dom";
+import OverviewCard from "../OverviewCard";
+import { School } from "@mui/icons-material";
 
-function AdminOverview() {
+function AdminOverview({ students_count, teachers_count }) {
   return (
     <section className="">
-    <div className="flex flex-wrap justify-center gap-10 mt-10">
-      <div className="shadow-lg rounded-xl xl:p-6 p-4 w-full md:flex-[30%] bg-white relative ">
-        <p className="text-base leading-4 text-gray-600">Students</p>
-        <div className="flex flex-row justify-between gap-10 justify-items-center xl:mt-4 mt-2">
-          <p className="text-3xl font-semibold text-gray-800">15K</p>
-          <UsersIcon className="text-green-400" width={20} />
-        </div>
-        <div className="mt-10">
-          <Link to={"/admin/students"} className="text-black">
-            See all
-          </Link>
-        </div>
+      <div className="flex flex-wrap flex-row justify-between gap-2 w-full">
+        <OverviewCard
+          number={
+            students_count > 999 ? students_count / 1000 + "K" : students_count
+          }
+          title={"Student Count"}
+          Icon={School}
+        />
+        <OverviewCard
+          number={
+            teachers_count > 999 ? teachers_count / 1000 + "K" : teachers_count
+          }
+          title={"Teachers Count"}
+          Icon={UserIcon}
+        />
+        {/* <OverviewCard
+                number={
+                  dashboard?.schools?.length > 999
+                    ? dashboard?.schools?.length / 1000 + "K"
+                    : dashboard?.schools?.length
+                }
+                title={"Schools"}
+                Icon={BuildingOfficeIcon}
+              /> */}
       </div>
-      <div className="shadow-lg rounded-xl xl:p-6 p-4 w-full md:flex-[30%] bg-white relative ">
-        <p className="text-base leading-4 text-gray-600">Teachers</p>
-        <div className="flex flex-row justify-between gap-10 justify-items-center xl:mt-4 mt-2">
-          <p className="text-3xl font-semibold text-gray-800">15K</p>
-          <BriefcaseIcon className="text-blue-400" width={20} />
-        </div>
-        <div className="mt-10">
-          <Link to={"/admin/teachers"} className="text-black">
-            See all
-          </Link>
-        </div>
-      </div>
-      <div className="shadow-lg rounded-xl xl:p-6 p-4 w-full md:flex-[30%] bg-white relative ">
-        <p className="text-base leading-4 text-gray-600">Campuses</p>
-        <div className="flex flex-row justify-between gap-10 justify-items-center xl:mt-4 mt-2">
-          <p className="text-3xl font-semibold text-gray-800">15K</p>
-          <BuildingOfficeIcon className="text-red-400" width={20} />
-        </div>
-        <div className="mt-10">
-          <Link to={"/admin/teachers"} className="text-black">
-            See all
-          </Link>
-        </div>
-      </div>
-    </div>
-  </section>
-  
-  )
+    </section>
+  );
 }
 
-export default AdminOverview
+export default AdminOverview;

@@ -12,15 +12,15 @@ function Schools() {
   return (
     <div className="">
       <div className="container pb-3 ">
-        <span className="text-xl font-semibold">Schools</span>
+        <span className="text-2xl font-semibold">Schools</span>
       </div>
       <div className="mt-10">
         <div className="mt-10 w-full">
           {teacherProfiles != null ? (
             teacherProfiles && teacherProfiles?.school_profiles.length > 0 ? (
-              <div className="w-full flex flex-row flex-1 flex-wrap gap-2 justify-between">
+              <div className="w-full flex flex-row flex-1 flex-wrap gap-2">
                 {teacherProfiles?.school_profiles.map((profile, index) => (
-                  <SchoolCard school={profile.school} />
+                  <SchoolCard school={profile.school} key={profile.school.id} />
                 ))}
               </div>
             ) : (

@@ -14,21 +14,15 @@ import ProfileConfirmCode from "../pages/account/security/ProfileConfirmCode";
 import ProfileSetNewPassword from "../pages/account/security/ProfileSetNewPassword";
 import ProfileSetNewEmail from "../pages/account/security/ProfileSetNewEmail";
 import Profile from "../pages/account/profile/Profile";
-import ChoosePlan from "../pages/account/ChoosePlan";
+import Upgrade from "../pages/account/Upgrade";
 
 const AccountRoutes = (
   <Route
     path="/account"
-    element={
-      <SplashScreen
-      Element={<Authenticator Element={<AccountLayoutWrapper />} />}
-      />
-    }
-    >
-      <Route path="choose-plan" element={<ChoosePlan />} />
-    <Route
-      path="profile"
-    >
+    element={<Authenticator element={<AccountLayoutWrapper />} />}
+  >
+    {/* <Route path="upgrade" element={<Upgrade />} /> */}
+    <Route path="profile">
       <Route index element={<Profile />} />
       <Route path="edit" element={<EditProfile />} />
       <Route path="password/change" element={<ChangePassword />} />
@@ -38,8 +32,8 @@ const AccountRoutes = (
       <Route path="password/set" element={<ProfileSetNewPassword />} />
       <Route path="email/set" element={<ProfileSetNewEmail />} />
     </Route>
-      <Route path="billing" element={<Billing />} />
-      <Route path="comingsoon" element={<ComingSoon />} />
+    <Route path="billing" element={<Billing />} />
+    <Route path="comingsoon" element={<ComingSoon />} />
     <Route path="*" element={<PageNotFound />} />
   </Route>
 );

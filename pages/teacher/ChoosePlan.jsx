@@ -1,7 +1,7 @@
 import React from "react";
 import Plan from "../../components/Plan";
 
-function ChoosePlan() {
+function Upgrade() {
   const freePlanFeatures = [
     ["Upload reports", "Add 1 Campus", "Student Cesult Checking","Enroll 100 Students"],
     ["Report Checking with PIN", "Accept Admission", "Attendance Marking"],
@@ -21,7 +21,7 @@ function ChoosePlan() {
   return (
     <section>
               <div className="container border-b border-b-gray-200 pb-3 mb-10">
-        <p className="text-xl">Choose Plan</p>
+        <p className="text-2xl font-semibold">Choose Plan</p>
       </div>
     <div className="flex flex-wrap gap-5 justify-center">
 
@@ -36,4 +36,4 @@ function ChoosePlan() {
   );
 }
 
-export default ChoosePlan;
+export default Upgrade;

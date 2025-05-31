@@ -52,7 +52,7 @@ export default function SchoolInvitation() {
               action == "accept" ? "accepted" : "rejected"
             }  successfully`
           );
-          setTeacherProfiles(() => response.profiles);
+          setTeacherProfiles(() => response.profiles)
           if(response.is_accepted) navigate(`/teacher/school/${invitation.school.id}`)
           else  navigate(`/teacher/dashboard`)
         } else if (response["error"]) {
@@ -69,7 +69,7 @@ export default function SchoolInvitation() {
     <>
       <div className="">
         <div className="">
-          <span className="text-xl font-semibold">Invitation</span>
+          <span className="text-2xl font-semibold">Invitation</span>
         </div>
         <div className="mt-10 text-center">
         <h1 className="mt-4 text-3xl font-semibold tracking-tight text-balance text-gray-900 sm:text-5xl">

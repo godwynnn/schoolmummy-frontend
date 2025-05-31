@@ -23,7 +23,7 @@ aria-labelledby="nav-participants-tab">
     </div>
 
     {% for participant in participants %}
-    {% if participant.user.id == request.user.id %}
+    {% if participant.user?.user == request.user?.user %}
     
     <div className="">
         <div className="p-2 bg-light rounded-4 mb-1">
@@ -39,7 +39,7 @@ aria-labelledby="nav-participants-tab">
 
             </button>
             <span>participant.user.get_full_name
-                {% if participant.user.id == request.user.id %}
+                {% if participant.user?.user == request.user?.user %}
                 <span className="text-gray"> (You)</span>  </span>
         </div>
     </div>

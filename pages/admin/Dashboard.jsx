@@ -5,10 +5,11 @@ import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { useDashboardContext } from "../../contexts/admin/DashboardContext";
 import CircularLoading from "../../components/CircularLoading";
-import CardContainer from "../../components/OverviewCard";
 import OverviewCard from "../../components/OverviewCard";
 import { School } from "@mui/icons-material";
 import RequestCard from "../../components/RequestCard";
+import Button from "../../components/Button";
+import LinkButton from "../../components/LinkButton";
 
 function Dashboard() {
   document.title = 'Dashboard - SchoolMummy'
@@ -20,14 +21,21 @@ function Dashboard() {
   return (
     <div className="">
       <div className="">
-        <span className="text-xl font-semibold">
+        <span className="text-2xl font-semibold">
           Dashboard
         </span>
       </div>
       <div className="mt-10">
+        <div className="p-5">
+          <div className="p-3 border border-neutral-300 rounded-xl">
+              <p className="font-semibold text-xl">Upgrade to Premium</p>
+              <p className="text-sm mt-3">Subscribe to unlock new features</p>
+              <LinkButton text={'Upgrade'} to={'/upgrade'}  className={'mt-3'}/>
+          </div>
+        </div>
         {schools ? (
           schools.length > 0 ? (
-            <div className="flex flex-wrap flex-row justify-between gap-5 w-full">
+            <div className="flex flex-wrap flex-row justify-between gap-2 w-full">
               <OverviewCard
                 number={
                   dashboard?.teachers?.length > 999

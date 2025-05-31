@@ -19,7 +19,7 @@ function StudentItem({ student, campus }) {
         </div>
         <div className="flex-1 min-w-0 ms-4">
           <p className="text-sm font-medium text-gray-900 truncate ">
-            {student.user.first_name}  {student.user.last_name}
+            {student.first_name}  {student.last_name}
           </p>
           <p className="text-sm text-gray-500 truncate ">
            {student.current_class.section.name} {student.current_class.index}

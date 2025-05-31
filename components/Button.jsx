@@ -3,14 +3,13 @@ function Button({
   backgroundColor,
   hoverBackgroundColor,
   textColor,
-  icon,
+  Icon,
   className,
   onClick,
   disabled,
   type,
 }) {
   return (
-    <div className={`${className} inline-block`}>
       <button
         type={type}
         disabled={disabled}
@@ -21,14 +20,13 @@ function Button({
             : `${
                 backgroundColor || "bg-blue-500"
               }   hover:bg-blue-600 cursor-pointer `
-        }  hover:${hoverBackgroundColor} font-semibold text-sm flex flex-row items-center justify-center gap-2
+        }  hover:${hoverBackgroundColor} font-semibold text-sm
       
     py-2 px-5 rounded-full `}
       >
         <span className="capitalize">{text}</span>
-        {icon && <span className="">{icon}</span>}
+        {Icon &&<Icon width={20} className="inline ml-2" />}
       </button>
-    </div>
   );
 }
 

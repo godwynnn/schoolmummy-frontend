@@ -30,7 +30,7 @@ function UserAccountMenu({ menuItems }) {
     <div className="flex justify-end flex-1 flex-row">
       <Popover className={""}>
         <PopoverButton className="cursor-pointer hover:text-gray-900 rounded-md text-sm flex items-center justify-items-center outline-0">
-          <p className="">
+          <div className="">
             {user.avatar ? (
               <img
                 className="md:w-10 md:h-10 h-10 w-10 rounded-full border-3 border-gray-100"
@@ -42,7 +42,7 @@ function UserAccountMenu({ menuItems }) {
                 <span className="text-2xl">{user?.first_name[0]}</span>
               </div>
             )}
-          </p>
+          </div>
         </PopoverButton>
         <PopoverPanel
           transition
@@ -80,7 +80,7 @@ function UserAccountMenu({ menuItems }) {
               )}
               {
                 <div className="flex justify-center text-xs">
-                  <span className="text-blue-500 border-blue-500 px-2  border rounded-md">
+                  <span className="text-blue-500 bg-blue-50 px-2  rounded-md">
                     {user.is_student
                       ? "Student"
                       : user.is_teacher

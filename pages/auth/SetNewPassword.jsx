@@ -17,7 +17,6 @@ function SetNewPassword() {
     email: state.email,
   });
   const { setIsLoading } = useLoadingContext();
-  console.log(confirmCodeForm);
   const submitNewPassword = (e) => {
     e.preventDefault();
     setIsLoading(true);

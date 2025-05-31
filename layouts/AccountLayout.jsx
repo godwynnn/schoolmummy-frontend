@@ -15,31 +15,29 @@ import {
 } from "@heroicons/react/24/outline";
 import { CreditCard, DiamondOutlined, PersonOutline } from "@mui/icons-material";
 
-function AdminLayout({ title }) {
+function AccountLayout() {
   const { user } = useUserContext();
   const { plan, setPlan } = usePlanContext();
   const navigate = useNavigate();
-  useEffect(() => {
-    if (!user) {
-      navigate("/auth/login");
-    } else {
-      if (!user.is_admin) {
-        navigate("/auth/login");
-        toastMessage("error", "You cannot access the requested page");
-      }
-    }
-  }, [user]);
+  // useEffect(() => {
+
+  //     if (!user.is_admin) {
+  //       navigate("/auth/login");
+  //       toastMessage("error", "You cannot access the requested page");
+  //     }
+
+  // }, [user]);
 
   // useEffect(() => {
   //   if (user && !plan) {
-  //     navigate("/account/choose-plan");
+  //     navigate("/upgrade");
   //   }
   // },);
 
   const menuItems = [
     { title: "Profile", icon: PersonOutline, to: "/account/profile" },
     { title: "Billing", icon: CreditCard, to: "/account/billing" },
-    { title: "Plan", icon: DiamondOutlined, to: "/account/choose-plan" },
+    { title: "Plan", icon: DiamondOutlined, to: "/upgrade" },
   ];
 
   const userAccountMenuItems = [
@@ -53,10 +51,10 @@ function AdminLayout({ title }) {
         menuItems={menuItems}
         Header={Header}
         userAccountMenuItems={userAccountMenuItems}
-        hideSideBar = {false}
+        // hideSideBar = {false}
       />
     </>
   );
 }
 
-export default AdminLayout;
+export default AccountLayout;

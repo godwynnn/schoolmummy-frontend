@@ -27,7 +27,7 @@ function StudentProfile({ student }) {
 
           <h2 className="sm:text-xl font-semibold">
             {" "}
-            {student.user.first_name} {student.user.last_name}
+            {student?.user?.first_name} {student?.user?.last_name}
           </h2>
           <p className="text-gray-600">
             {student.current_class?.section.name} {student.current_class?.index}

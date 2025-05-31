@@ -5,10 +5,10 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function TeacherItem({ teacher, school }) {
   return (
-    <div className="py-3 sm:py-4 border p-3 border-gray-200 rounded-xl hover:bg-gray-100">
+    <div className="border-b border-gray-200 w-full">
       <Link
-        className="text-sm"
-        to={`/admin/teacher/profile/${school.id}/${teacher.id}`}
+        className="text-sm hover:bg-gray-100 block py-2 p-3"
+        to={`/teacher/teacher/profile/${school.id}/${teacher.id}`}
       >
         <div className="flex items-center">
           <div className="shrink-0">
@@ -16,17 +16,17 @@ function TeacherItem({ teacher, school }) {
               <img
                 className="w-8 h-8 rounded-full"
                 src={ENDPOINT + teacher.avatar}
-                alt={teacher?.user?.first_name}
+                alt={teacher?.first_name}
               />
             ) : (
               <div className="w-8 h-8 rounded-full bg-green-200 items-center justify-center flex">
-                {teacher?.user.first_name[0]}
+                {teacher?.first_name[0]}
               </div>
             )}
           </div>
           <div className="flex-1 min-w-0 ms-4">
             <p className="text-sm font-medium text-gray-900 truncate ">
-              {teacher.user.first_name} {teacher.user.last_name}
+              {teacher.first_name} {teacher.last_name}
             </p>
             <p className="text-sm text-gray-500 truncate ">
               {/* {teacher.current_class.section.name} {teacher.current_class.index} */}

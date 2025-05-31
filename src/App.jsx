@@ -20,24 +20,26 @@ import GeneralLayout from "../layouts/GeneralLayout";
 import Terms from "../pages/Terms";
 import AccountRoutes from "../routes/AccountRoutes";
 import useResizeObserver from "use-resize-observer";
+import GameRoutes from "../routes/GameRoutes";
+import Upgrade from "../pages/account/Upgrade";
 
 function App() {
   const { ref, width, height } = useResizeObserver();
 
   return (
-    <div className="md:flex md:justify-center">
-      <div className="lg:w-[1200px] w-full ">
+    <div className="">
+      <div className="">
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Onboarding />}>
               <Route index element={<OnBoard />} />
               <Route path="comingsoon" element={<ComingSoon />} />
+              <Route path="upgrade" element={<Upgrade />} />
               <Route
                 path="*"
                 element={
                   <GeneralLayout>
-                    {" "}
-                    <PageNotFound />{" "}
+                    <PageNotFound />
                   </GeneralLayout>
                 }
               />
@@ -47,10 +49,11 @@ function App() {
               <Route path="terms" element={<Terms />} />
             </Route>
 
-            {AdminRoutes}
             {AccountRoutes}
+            {AdminRoutes}
+            {GameRoutes}
             {TeacherRoutes}
-            {ProfileRoutes}
+            {/* {ProfileRoutes} */}
             {AuthRoutes}
             {PaymentRoutes}
             {StudentRoutes}

@@ -7,7 +7,7 @@ const refreshToken = async () => {
     .post(ENDPOINT + "/auth/token/refresh", {}, { withCredentials: true })
     .catch((error) => {
       localStorage.clear();
-      window.location = "/";
+      // window.location = "/auth/login";
     });
   return response;
 };
@@ -35,7 +35,8 @@ export const GET = async ({ url, params }) => {
             });
         } else {
           localStorage.clear();
-          window.location = "/";
+          // window.location = "/auth/login";
+          return error.response;
         }
       } else if (error.response.status == 404) {
         toastMessage("error", error.response.data.error);
@@ -81,7 +82,7 @@ export const POST = async ({
             });
         } else {
           localStorage.clear();
-          window.location = "/";
+          // window.location = "/auth/login";
 
           return error.response.data;
         }
@@ -126,7 +127,7 @@ export const PUT = async ({
             });
         } else {
           localStorage.clear();
-          window.location = "/";
+          // window.location = "/auth/login";
 
           return error.response.data;
         }
@@ -172,7 +173,7 @@ export const DELETE = async ({
             });
         } else {
           localStorage.clear();
-          window.location = "/";
+          // window.location = "/auth/login";
 
           return error.response.data;
         }
