@@ -25,7 +25,7 @@ function Button({
     py-2 px-5 rounded-full `}
       >
         <span className="capitalize">{text}</span>
-        {Icon &&<Icon width={20} className="inline ml-2" />}
+        {Icon &&<Icon width={20} className="inline ml-2 mb-1" />}
       </button>
   );
 }

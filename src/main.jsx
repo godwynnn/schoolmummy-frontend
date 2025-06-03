@@ -5,33 +5,38 @@ import LoadingContextProvider from "../contexts/LoadingContext.jsx";
 import { ModalContextProvider } from "../contexts/ModalContext.jsx";
 import { UserContextProvider } from "../contexts/UserContext.jsx";
 import { ConfirmContextProvider } from "../contexts/ConfirmDialogContext.jsx";
-import { SubjectsContextProvider } from "../contexts/admin/SubjectsContext.jsx";
+import { SubjectsContextProvider } from "../contexts/SubjectsContext.jsx";
 import { TermsContextProvider } from "../contexts/TermsContext.jsx";
 import { SectionsContextProvider } from "../contexts/admin/SectionsContext.jsx";
 import { PlanContextProvider } from "../contexts/PlanContext.jsx";
 import { InvoicesContextProvider } from "../contexts/InvoicesContext.jsx";
 import { DashboardContextProvider } from "../contexts/DashboardContext.jsx";
+import { ClassesContextProvider } from "../contexts/ClassesContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <UserContextProvider>
       <DashboardContextProvider>
         <TermsContextProvider>
-          <InvoicesContextProvider>
-            <SubjectsContextProvider>
-              <PlanContextProvider>
-                <SectionsContextProvider>
-                  <ConfirmContextProvider>
-                    <ModalContextProvider>
-                      <LoadingContextProvider>
-                        <App />
-                      </LoadingContextProvider>
-                    </ModalContextProvider>
-                  </ConfirmContextProvider>
-                </SectionsContextProvider>
-              </PlanContextProvider>
-            </SubjectsContextProvider>
-          </InvoicesContextProvider>
+          <SubjectsContextProvider>
+            <ClassesContextProvider>
+              <InvoicesContextProvider>
+                <SubjectsContextProvider>
+                  <PlanContextProvider>
+                    <SectionsContextProvider>
+                      <ConfirmContextProvider>
+                        <ModalContextProvider>
+                          <LoadingContextProvider>
+                            <App />
+                          </LoadingContextProvider>
+                        </ModalContextProvider>
+                      </ConfirmContextProvider>
+                    </SectionsContextProvider>
+                  </PlanContextProvider>
+                </SubjectsContextProvider>
+              </InvoicesContextProvider>
+            </ClassesContextProvider>
+          </SubjectsContextProvider>
         </TermsContextProvider>
       </DashboardContextProvider>
     </UserContextProvider>

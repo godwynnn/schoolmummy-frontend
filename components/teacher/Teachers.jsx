@@ -10,9 +10,8 @@ import { UserPlusIcon } from "@heroicons/react/24/outline";
 function Teachers({ teachers, campus, school }) {
   const { setModalStatus } = useModalContext();
   const [filteredTeachers, setFilteredTeachers] = useState(
-    teachers.map((teacher, _) => ({ ...teacher, ...teacher.user }))
+    teachers.map((teacher, _) => ({ ...teacher.user , ...teacher }))
   );
-
   return (
     <div className="w-full">
       <div className="flex items-center  mb-4">
@@ -33,8 +32,8 @@ function Teachers({ teachers, campus, school }) {
         <div className="flex flex-col md:gap-1 gap-1 w-md mt-10">
           <SearchInput
             data={teachers.map((teacher, _) => ({
-              ...teacher,
               ...teacher.user,
+              ...teacher,
             }))}
             setter={setFilteredTeachers}
             attributes={["first_name", "last_name"]}
@@ -42,7 +41,7 @@ function Teachers({ teachers, campus, school }) {
           />
           <div className="mt-10">
             {filteredTeachers.map((teacher, _) => (
-              <TeacherItem teacher={teacher} key={teacher.id} school={school} />
+              <TeacherItem teacher={teacher} key={teacher.id} campus={campus} />
             ))}
           </div>
         </div>

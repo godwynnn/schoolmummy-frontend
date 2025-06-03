@@ -12,7 +12,7 @@ import { UseClassesContext } from "../../contexts/admin/ClassesContext";
 import CircularLoading from "../../components/CircularLoading";
 import { ENDPOINT } from "../../utils/env";
 import { UseCampusesContext } from "../../contexts/admin/CampusesContext";
-import { useSubjectsContext } from "../../contexts/admin/SubjectsContext";
+import { useSubjectsContext } from "../../contexts/SubjectsContext";
 
 function AssignSubject() {
   const { user, setUser } = useUserContext();
@@ -42,9 +42,9 @@ function AssignSubject() {
 
   useEffect(() => {
     if (teacher && campuses) {
-      let campusesList = teacher?.campus_profiles.map((campus, _) => ({
-        value: campus.campus.id,
-        title: campus.campus.name,
+      let campusesList = campuses?.map((campus, _) => ({
+        value: campus.id,
+        title: campus.name,
       }));
       setCampusesList(() => ({ options: campusesList }));
     }
@@ -109,7 +109,7 @@ function AssignSubject() {
   useEffect(() => {
     if (teachers) {
       setTeacher(
-        () => teachers.filter((teacher, _) => teacher.id == teacherId)[0]
+        () => teachers.filter((teacher, _) => teacher.teacher == teacherId)[0]
       );
     }
   }, [teachers]);
@@ -118,7 +118,7 @@ function AssignSubject() {
     if (teacher) {
       setAssignSubjectForm((current) => ({
         ...current,
-        teacher_id: teacher.id,
+        teacher_id: teacher.teacher,
       }));
       if (teacher.classes.length > 0) {
         let classesList = [];
@@ -185,7 +185,7 @@ function AssignSubject() {
         if (response["status"] == "success") {
           toastMessage("success", "Subjects assigned successfully");
           setSchools((current) => response.schools);
-          navigate(`/admin/teacher/profile/${school.id}/${teacher.id}`);
+          navigate(`/admin/teacher/profile/${school.id}/${teacher.teacher}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

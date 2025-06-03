@@ -105,7 +105,7 @@ function School() {
               </TabList>
               <div className="pt-10">
                 <TabPanel>
-                  <AdminOverview />
+                  <AdminOverview students_count={school?.students.length} teachers_count={school?.teachers.length}/>
                 </TabPanel>
                 <TabPanel>
                   <Students students={school.students}></Students>

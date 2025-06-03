@@ -27,7 +27,7 @@ function AssignCampus() {
   const [teacherCampuses, setTeacherCampuses] = useState([]);
   const [assignCampusForm, setAssignCampusForm] = useState({
     campus_ids: "",
-    teacher_id: '',
+    teacher_id:teacherId,
     school_id: schoolId,
   });
 
@@ -53,11 +53,11 @@ function AssignCampus() {
     }
   }, [teacher]);
 
-  useEffect(() => {
-    if (teacher) {
-      setAssignCampusForm((current) => ({ ...current, teacher_id: teacher.id }));
-    }
-  }, [teacher]);
+  // useEffect(() => {
+  //   if (teacher) {
+  //     setAssignCampusForm((current) => ({ ...current, teacher_id: teacher.teacher }));
+  //   }
+  // }, [teacher]);
 
   useEffect(() => {
     if (campuses) {
@@ -76,7 +76,7 @@ function AssignCampus() {
   useEffect(() => {
     if (teachers) {
       setTeacher(
-        () => teachers.filter((teacher, _) => teacher.id == teacherId)[0]
+        () => teachers.filter((teacher, _) => teacher.teacher == teacherId)[0]
       );
     }
   }, [teachers]);
@@ -114,7 +114,7 @@ function AssignCampus() {
         if (response["status"] == "success") {
           toastMessage("success", "Campus assigned successfully");
           setSchools((current) => response.schools);
-          navigate(`/admin/assign/class/${teacher.id}`);
+          navigate(`/admin/assign/class/${teacher.teacher}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

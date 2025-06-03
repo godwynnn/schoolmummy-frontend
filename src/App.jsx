@@ -22,6 +22,7 @@ import AccountRoutes from "../routes/AccountRoutes";
 import useResizeObserver from "use-resize-observer";
 import GameRoutes from "../routes/GameRoutes";
 import Upgrade from "../pages/account/Upgrade";
+import TeacherJobRoutes from "../routes/TeacherJobRoutes";
 
 function App() {
   const { ref, width, height } = useResizeObserver();
@@ -53,6 +54,7 @@ function App() {
             {AdminRoutes}
             {GameRoutes}
             {TeacherRoutes}
+            {TeacherJobRoutes}
             {/* {ProfileRoutes} */}
             {AuthRoutes}
             {PaymentRoutes}

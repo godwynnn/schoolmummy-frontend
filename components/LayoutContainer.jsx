@@ -10,6 +10,7 @@ function LayoutContainer({
   userAccountMenuItems,
   Header,
   hideSideBar,
+  className
 }) {
   const { ref, width, height } = useResizeObserver();
   const {
@@ -20,7 +21,7 @@ function LayoutContainer({
   const { isLoading } = useLoadingContext();
 
   return (
-    <div className="flex justify-center">
+    <div className={`flex justify-center ${className}`}>
       <div className="lg:w-[1200px] w-full ">
         <Spinner
           loading={isLoading}
@@ -48,7 +49,7 @@ function LayoutContainer({
             />
           </div>
         <div className=" relative flex-1 lg:ml-40" ref={headerWidthRef}>
-          <div className="mt-16 p-5" ref={ref}>
+          <div className="mt-16" ref={ref}>
             <div className={`pb-32`}>
               <Outlet></Outlet>
             </div>

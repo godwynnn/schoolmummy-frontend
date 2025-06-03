@@ -1,8 +1,13 @@
-import { BriefcaseIcon, BuildingOfficeIcon, UsersIcon } from "@heroicons/react/24/outline";
+import {
+  BriefcaseIcon,
+  BuildingOfficeIcon,
+  UsersIcon,
+} from "@heroicons/react/24/outline";
 import React from "react";
 import { Link } from "react-router-dom";
 import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useUserContext } from "../../contexts/UserContext";
+import { usePlanContext } from "../../contexts/PlanContext";
 import { useDashboardContext } from "../../contexts/admin/DashboardContext";
 import CircularLoading from "../../components/CircularLoading";
 import OverviewCard from "../../components/OverviewCard";
@@ -12,8 +17,9 @@ import Button from "../../components/Button";
 import LinkButton from "../../components/LinkButton";
 
 function Dashboard() {
-  document.title = 'Dashboard - SchoolMummy'
+  document.title = "Dashboard - SchoolMummy";
 
+  const { plan } = usePlanContext();
   const { schools } = useSchoolsContext();
   const { user } = useUserContext();
   const { dashboard } = useDashboardContext();
@@ -21,18 +27,18 @@ function Dashboard() {
   return (
     <div className="">
       <div className="">
-        <span className="text-2xl font-semibold">
-          Dashboard
-        </span>
+        <span className="text-2xl font-semibold">Dashboard</span>
       </div>
       <div className="mt-10">
-        <div className="p-5">
-          <div className="p-3 border border-neutral-300 rounded-xl">
+        {plan?.name.toLowerCase() != "premium" && (
+          <div className="p-5">
+            <div className="p-3 border border-neutral-300 rounded-xl">
               <p className="font-semibold text-xl">Upgrade to Premium</p>
               <p className="text-sm mt-3">Subscribe to unlock new features</p>
-              <LinkButton text={'Upgrade'} to={'/upgrade'}  className={'mt-3'}/>
+              <LinkButton text={"Upgrade"} to={"/upgrade"} className={"mt-3"} />
+            </div>
           </div>
-        </div>
+        )}
         {schools ? (
           schools.length > 0 ? (
             <div className="flex flex-wrap flex-row justify-between gap-2 w-full">
@@ -93,13 +99,16 @@ function Dashboard() {
           <span className="text-lg rounded-full p-1 text-sm bg-blue-50 px-3 font-semibold">
             For You
           </span>
-          <Link to={"/admin/for-you"} className="text-black hover:bg-gray-100 px-2 rounded-full text-sm p-1">
+          <Link
+            to={"/admin/for-you"}
+            className="text-black hover:bg-gray-100 px-2 rounded-full text-sm p-1"
+          >
             See all
           </Link>
         </div>
         <div className="mt-10 flex flex-col items-center">
           <div className="flex flex-col gap-2 w-full items-center">
-            {dashboard?.teacher_join_requests?.slice(0,4).map((request, _) => (
+            {dashboard?.teacher_join_requests?.slice(0, 4).map((request, _) => (
               <RequestCard request={request} />
             ))}
           </div>

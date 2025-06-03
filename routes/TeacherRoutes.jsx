@@ -13,7 +13,6 @@ import TeacherProfile from "../pages/teacher/TeacherProfile";
 import ComingSoon from "../pages/ComingSoon";
 import Dashboard from "../pages/teacher/Dashboard";
 import JoinSchool from "../pages/teacher/JoinSchool";
-import AssignClass from "../pages/admin/AssignClass";
 import Class from "../pages/teacher/Class";
 import PageNotFound from "../pages/PageNotFound";
 import Teacher from "../pages/teacher/Teacher";
@@ -22,11 +21,14 @@ import Attendance from "../pages/teacher/Attendance";
 import StudentReport from "../pages/teacher/StudentReport";
 import SchoolInvitation from "../pages/teacher/schoolInvitation";
 import ForYou from "../pages/teacher/ForYou";
+import AssignClass from "../pages/teacher/AssignClass";
+import AssignSubject from "../pages/teacher/AssignSubject";
+import Job from "../pages/teacher/Job";
 
-const TeacherRoutes =
+const TeacherRoutes = (
   <Route
     path="/teacher"
-    element={ <Authenticator element={<TeacherLayoutWrapper />} />}
+    element={<Authenticator element={<TeacherLayoutWrapper />} />}
   >
     <Route index element={<Dashboard />} />
     <Route path="dashboard" element={<Dashboard />} />
@@ -40,19 +42,19 @@ const TeacherRoutes =
     <Route path="class/:spid/:cpid/:cid" element={<Class />} />
     <Route path="join-school/" element={<JoinSchool />} />
     <Route path="student/profile/:cid/:id" element={<Student />} />
-    <Route path="teacher/profile/:id" element={<Teacher />} />
-    {/* <Route path="teacher/profile/:sid/:id" element={<Teacher />} /> */}
+    <Route path="view/teacher/:cid/:id" element={<Teacher />} />
     <Route path="campus/:sid/:cid" element={<Campus />} />
     <Route path="campus/edit/:sid/:cid" element={<EditCampus />} />
-    <Route path="assign/class/:tid" element={<AssignClass />} />
+    <Route path="assign/class/:cid/:tid" element={<AssignClass />} />
+    <Route path="assign/subject/:cid/:tid" element={<AssignSubject />} />
     <Route path="invite/:iid" element={<SchoolInvitation />} />
     <Route path="add-student/:sid/:cid" element={<AddStudent />} />
     <Route path="student/profile/edit/:id" element={<EditStudent />} />
     <Route path="profile" element={<TeacherProfile />} />
+    <Route path="job" element={<Job />} />
     <Route path="comingsoon" element={<ComingSoon />} />
     <Route path="*" element={<PageNotFound />} />
-
   </Route>
-
+);
 
 export default TeacherRoutes;

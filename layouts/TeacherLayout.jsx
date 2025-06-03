@@ -54,7 +54,7 @@ function TeacherLayout({ title }) {
       { title: "Game", icon: GamepadOutlined, to: "/games" },
     { title: "Community", icon: UserGroupIcon, to: "/teacher/comingsoon" },
     { title: "Attendance", icon: ClockIcon, to: "/teacher/attendance" },
-    { title: "Jobs", icon: BriefcaseIcon, to: "/teacher/comingsoon" },
+    { title: "Jobs", icon: BriefcaseIcon, to: "/job/teacher" },
     { title: "AI", icon: SmartToyOutlined, to: "/teacher/comingsoon" },
   ];
 
@@ -65,7 +65,7 @@ function TeacherLayout({ title }) {
 
   return (
     <>
-    <LayoutContainer menuItems={menuItems} Header={Header} userAccountMenuItems={userAccountMenuItems} />
+    <LayoutContainer className={'p-5'} menuItems={menuItems} Header={Header} userAccountMenuItems={userAccountMenuItems} />
     </>
   );
 }

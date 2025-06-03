@@ -8,7 +8,7 @@ function TeacherItem({ teacher, school }) {
     <div className="border-b border-gray-200 w-full">
       <Link
         className="text-sm hover:bg-gray-100 block py-2 p-3"
-        to={`/admin/teacher/profile/${school.id}/${teacher.id}`}
+        to={`/admin/teacher/profile/${school.id}/${teacher.teacher}`}
       >
         <div className="flex items-center">
           <div className="shrink-0">

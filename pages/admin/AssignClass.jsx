@@ -17,9 +17,9 @@ function AssignClass() {
   const { user, setUser } = useUserContext();
   const { campuses } = UseCampusesContext();
   const { schools, setSchools } = useSchoolsContext();
-  const [school, setSchool] = useState(false);
-  const [campus, setCampus] = useState(false);
-  const [teacher, setTeacher] = useState(false);
+  const [school, setSchool] = useState(null);
+  const [campus, setCampus] = useState(null);
+  const [teacher, setTeacher] = useState(null);
   const { teachers } = UseTeachersContext();
   const params = useParams();
   const teacherId = params.tid;
@@ -27,9 +27,9 @@ function AssignClass() {
   const [classesList, setClassesList] = useState("");
   const [campusesList, setCampusesList] = useState("");
   const { classes } = UseClassesContext();
-  const [teacherClasses, setTeacherClasses] = useState([]);
-  const [teacherCampuses, setTeacherCampuses] = useState([]);
-  const [assignCampusForm, setAssignCampusForm] = useState({
+  const [teacherClasses, setTeacherClasses] = useState(null);
+  const [teacherCampuses, setTeacherCampuses] = useState(null);
+  const [assignClassForm, setAssignClassForm] = useState({
     campus_id: "",
     class_ids: "",
     teacher_id: teacherId,
@@ -40,7 +40,7 @@ function AssignClass() {
       if (campuses) {
         let campusesList = [];
         campuses
-          .filter((campus, _) => campus.school == teacher.school)
+          .filter((campus, _) => campus.school == teacher?.school)
           .map((campus, _) =>
             campusesList.push({ value: campus.id, title: campus.name })
           );
@@ -57,7 +57,7 @@ function AssignClass() {
 
   useEffect(() => {
     if (school) {
-      setAssignCampusForm((current) => ({ ...current, school_id: school.id }));
+      setAssignClassForm((current) => ({ ...current, school_id: school.id }));
     }
   }, [school]);
 
@@ -78,7 +78,7 @@ function AssignClass() {
   useEffect(() => {
     if (teachers) {
       setTeacher(
-        () => teachers.filter((teacher, _) => teacher.id == teacherId)[0]
+        () => teachers.filter((teacher, _) => teacher.teacher == teacherId)[0]
       );
     }
   }, [teachers]);
@@ -86,7 +86,7 @@ function AssignClass() {
 
   useEffect(() => {
     if (teacher) {
-      setAssignCampusForm((current) => ({ ...current, teacher_id: teacher.id }));
+      // setAssignClassForm((current) => ({ ...current, teacher_id: teacher.teacher }));
       if (teacher.classes.length > 0) {
         let classesList = [];
         for (let i = 0; i < teacher.classes.length; i++) {
@@ -109,7 +109,7 @@ function AssignClass() {
 
   useEffect(() => {
     let emptyFields = 0;
-    Object.entries(assignCampusForm).forEach((entry) => {
+    Object.entries(assignClassForm).forEach((entry) => {
       const [key, value] = entry;
       if (!value) {
         emptyFields++;
@@ -118,23 +118,23 @@ function AssignClass() {
 
     if (emptyFields) setSubmitBtnStatus(() => true);
     else setSubmitBtnStatus(() => false);
-  }, [assignCampusForm]);
+  }, [assignClassForm]);
 
-  const submitAssignCampusForm = async (e) => {
+  const submitAssignClassForm = async (e) => {
     setIsLoading(() => true);
 
     e.preventDefault();
 
     POST({
       url: "/admin/teacher/assign-class",
-      body: assignCampusForm,
+      body: assignClassForm,
     })
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-          toastMessage("success", "Campus assigned successfully");
+          toastMessage("success", "class assigned successfully");
           setSchools((current) => response.schools);
-          navigate(`/admin/assign/subject/${teacher.id}`);
+          navigate(`/admin/assign/subject/${teacher.teacher}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -168,7 +168,7 @@ function AssignClass() {
                   id="application-form"
                   encType="multipart/form-data"
                   className="register"
-                  onSubmit={submitAssignCampusForm}
+                  onSubmit={submitAssignClassForm}
                 >
                   <div className="">
                     <div className="w-full">
@@ -202,7 +202,7 @@ function AssignClass() {
                         options={campusesList}
                         selected={teacherCampuses}
                         onChange={(value) =>
-                          setAssignCampusForm((current) => ({
+                          setAssignClassForm((current) => ({
                             ...current,
                             campus_id: value,
                           }))
@@ -220,7 +220,7 @@ function AssignClass() {
                         options={classesList}
                         selected={teacherClasses}
                         onChange={(value) =>
-                          setAssignCampusForm((current) => ({
+                          setAssignClassForm((current) => ({
                             ...current,
                             class_ids: value,
                           }))

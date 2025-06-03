@@ -4,7 +4,7 @@ import { GET } from "../../utils/request";
 const TeacherPlanContext = createContext();
 export const UseTeacherPlanContext = () => useContext(TeacherPlanContext);
 export const TeacherPlanContextProvider = ({ children }) => {
-  const [plan, setPlan] = useState(false);
+  const [plan, setPlan] = useState(null);
 
   // useEffect(() => {
   //   // if (!plan) {

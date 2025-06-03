@@ -5,14 +5,14 @@ import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import Students from "../../components/teacher/Students";
 import AdminOverview from "../../components/admin/AdminOverview";
 import CampusSettings from "../../components/admin/CampusSettings";
-import { useSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesContext";
 import ClassCard from "../../components/teacher/ClassCard";
 import CircularLoading from "../../components/CircularLoading";
 import Teachers from "../../components/teacher/Teachers";
+import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
 
 function Campus() {
   const { ref, width, height } = useResizeObserver();
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { teacherProfiles } = useTeacherProfilesContext();
   const [schoolProfile, setSchoolProfile] = useState(null);
   const [campusProfile, setCampusProfile] = useState(null);
   const params = useParams();
@@ -20,15 +20,15 @@ function Campus() {
   const campusId = params.cid;
   document.title = `${campusProfile?.campus?.name || ""} Campus - SchoolMummy`;
   useEffect(() => {
-    if (schoolProfiles) {
+    if (teacherProfiles) {
       setSchoolProfile(
         (_) =>
-          schoolProfiles.school_profiles.filter(
+          teacherProfiles.school_profiles.filter(
             (schoolProfile) => schoolProfile.school.id == schoolId
           )[0]
       );
     }
-  }, [schoolProfiles]);
+  }, [teacherProfiles]);
 
   useEffect(() => {
     if (schoolProfile) {
@@ -132,7 +132,7 @@ function Campus() {
                 <>
                   <TabPanel>
                     <Students
-                      students={campusProfile.campus.students}
+                      students={campusProfile.students}
                       campus={campusProfile.campus}
                       schoolProfile={schoolProfile}
                     ></Students>
@@ -140,7 +140,7 @@ function Campus() {
 
                   <TabPanel>
                     <Teachers
-                      teachers={campusProfile?.campus?.teachers}
+                      teachers={campusProfile?.teachers}
                       campus={campusProfile?.campus}
                       school={schoolProfile?.school}
                     />
