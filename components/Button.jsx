@@ -19,10 +19,10 @@ function Button({
             ? "bg-gray-300"
             : `${
                 backgroundColor || "bg-blue-500"
-              }   hover:bg-blue-600 cursor-pointer `
-        }  hover:${hoverBackgroundColor} font-semibold text-sm
+              } ${hoverBackgroundColor || 'hover:bg-blue-600'} cursor-pointer `
+        } font-semibold text-sm
       
-    py-2 px-5 rounded-full `}
+    pt-2 pb-1 px-5 rounded-full `}
       >
         <span className="capitalize">{text}</span>
         {Icon &&<Icon width={20} className="inline ml-2 mb-1" />}

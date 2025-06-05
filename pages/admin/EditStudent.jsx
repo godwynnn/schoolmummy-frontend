@@ -13,6 +13,7 @@ import { useLoadingContext } from "../../contexts/LoadingContext";
 import CircularLoading from "../../components/CircularLoading";
 import { UseCampusesContext } from "../../contexts/admin/CampusesContext";
 import { UseStudentsContext } from "../../contexts/admin/StudentsContext";
+import { UseClassesContext } from "../../contexts/ClassesContext";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function EditStudent() {
@@ -25,10 +26,38 @@ function EditStudent() {
   const { user, setUser } = useUserContext();
   const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState(false);
-  const [gender, setGenders] = useState(["male", "female"]);
-  const [classes, setClasses] = useState([]);
-  const [allClasses, setAllClasses] = useState([]);
-  const [modes, setModes] = useState(["day", "boarding"]);
+  const [classesList, setClassesList] = useState(null);
+  const {classes } = UseClassesContext();
+
+  const [gender, setGenders] = useState({
+    options: [
+      {
+        value: "male",
+        title: "Male",
+      },
+      {
+        value: "female",
+        title: "Female",
+      },
+    ],
+  });
+
+  const [modes, setModes] = useState({
+    options: [
+      {
+        value: "day",
+        title: "Day",
+      },
+      {
+        value: "boarding",
+        title: "Boarding",
+      },
+      {
+        value: "both",
+        title: "Both",
+      },
+    ],
+  });
   useEffect(() => {
     if (students) {
       setStudent(
@@ -51,14 +80,6 @@ function EditStudent() {
   } = useModalContext();
 
   const [EditStudentForm, setEditStudentForm] = useState({
-    first_name: student.user.first_name,
-    last_name: student.user.last_name,
-    current_class:
-      student.current_class?.section.name + " " + student.current_class?.index,
-    mode: student.mode,
-    gender: student.gender,
-    passport_photograph: "",
-    campus: student.campus,
   });
 
   useEffect(() => {
@@ -79,33 +100,25 @@ function EditStudent() {
         gender: student.gender,
         passport_photograph: "",
         campus: student.campus,
-        user: student.user,
-        id: student.user,
+        user: student.user.id,
+        id: student.user.id,
       }));
     }
   }, [student]);
-  useEffect(() => {
-    GET({ url: "/academy/classes" })
-      .then((response) => {
-        if (response.status == "success") {
-          setAllClasses(() => response.classes);
-          let classes = [];
 
-          for (let i = 0; i < response.classes.length; i++) {
-            classes.push(
-              `${response.classes[i].section.name} ${response.classes[i].index}`
-            );
-          }
-          if (classes.length > 0) setClasses(() => classes);
-        } else if (response.error) {
-          toastMessage("error", response.error);
+
+    useEffect(() => {
+      if (classes) {
+        let classesList = [];
+        for (let i = 0; i < classes.length; i++) {
+          classesList.push({
+            value: classes[i].id,
+            title: `${classes[i].section.name} ${classes[i].index}`,
+          });
         }
-      })
-      .catch((error) => {
-        toastMessage("error", error);
-      });
-  }, []);
-
+        setClassesList((current) => ({ options: classesList }));
+      }
+    }, [classes]);
   const navigate = useNavigate();
 
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
@@ -178,7 +191,7 @@ function EditStudent() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {campus && classes ? (
+              {campus && classesList ? (
                 <form
                   method="post"
                   id="application-form"
@@ -246,20 +259,18 @@ function EditStudent() {
                         name={"class"}
                         id={"class"}
                         title={"Select Class"}
-                        selected={`${student.current_class?.section.name} ${student.current_class?.index}`}
-                        options={classes}
+                        // selected={`${student.current_class?.section.name} ${student.current_class?.index}`}
+                        options={classesList}
                         onChange={(value) => {
-                          let chosenClass = value?.split(" ");
-                          let currentClass = allClasses.filter(
-                            (selectedClass, _) =>
-                              selectedClass.index == chosenClass[1] &&
-                              selectedClass.section.name == chosenClass[0]
-                          )[0];
-                          if (currentClass)
-                            setEditStudentForm((current) => ({
+                          setEditStudentForm((current) => ({
                               ...current,
-                              current_class: currentClass.id,
+                              current_class: value,
                             }));
+                          // if (currentClass)
+                          //   setEditStudentForm((current) => ({
+                          //     ...current,
+                          //     current_class: currentClass.id,
+                          //   }));
                         }}
                       ></Select>
                     </div>
@@ -273,7 +284,7 @@ function EditStudent() {
                         title={"Select Mode"}
                         options={modes}
                         setOptions={setModes}
-                        selected={EditStudentForm.mode}
+                        // selected={EditStudentForm.mode}
                         value={EditStudentForm.mode}
                         onChange={(value) => {
                           setEditStudentForm((current) => ({
@@ -292,7 +303,7 @@ function EditStudent() {
                         options={gender}
                         setOptions={setGenders}
                         value={EditStudentForm.gender}
-                        selected={EditStudentForm.gender}
+                        // selected={EditStudentForm.gender}
                         onChange={(value) => {
                           setEditStudentForm((current) => ({
                             ...current,

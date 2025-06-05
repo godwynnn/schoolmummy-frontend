@@ -18,7 +18,7 @@ import LayoutContainer from "../components/LayoutContainer";
 import { GamepadOutlined, PersonOutline, SmartToyOutlined } from "@mui/icons-material";
 import { UseTeacherPlanContext } from "../contexts/teacher/TeacherPlanContext";
 
-function TeacherJobLayout({ title }) {
+function TeacherJobLayoutWrapper({ title }) {
   const { user } = useUserContext();
   const { plan, setPlan } = UseTeacherPlanContext()
   const navigate = useNavigate();
@@ -70,4 +70,4 @@ function TeacherJobLayout({ title }) {
   );
 }
 
-export default TeacherJobLayout;
+export default TeacherJobLayoutWrapper;

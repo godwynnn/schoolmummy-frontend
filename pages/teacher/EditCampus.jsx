@@ -168,7 +168,7 @@ function EditCampus() {
       });
   };
   return (
-    <section className="">
+    <section className="md:p-5 p-3">
       <div className="container border-b border-b-gray-200 pb-3 mb-10 w-full">
         <p className="text-lg">Edit Campus</p>
       </div>

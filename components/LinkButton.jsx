@@ -16,7 +16,7 @@ function LinkButton({
       replace={replace}
         to={to}
         className={`py-2 px-5 ${className} ${backgroundColor} hover:${hoverBackgroundColor} bg-blue-500 capitalize  hover:bg-blue-600 
-    ${textColor} text-white rounded-full items-center text-sm flex flex-row justify-center font-semibold w-max`}
+    ${textColor} text-white rounded-full text-sm font-semibold`}
       >
         <span className="capitalize"> {text}</span> {icon && <span className="ml-2">{icon}</span>}
       </Link>

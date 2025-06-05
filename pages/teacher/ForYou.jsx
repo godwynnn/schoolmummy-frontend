@@ -6,7 +6,7 @@ function ForYou() {
   const { teacherProfiles } = useTeacherProfilesContext();
 
   return (
-    <div className="">
+    <div className="md:p-5 p-3">
       <div className="">
         <span className="text-2xl font-semibold">
           For You

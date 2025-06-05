@@ -67,7 +67,7 @@ function Class() {
   const [activeTab, setActiveTab] = useState(0);
 
   return (
-    <div className="relative" ref={ref}>
+    <div className="relative md:p-5 p-3" ref={ref}>
       <div className="container pb-3">
         <span className="text-2xl font-semibold">
           Class

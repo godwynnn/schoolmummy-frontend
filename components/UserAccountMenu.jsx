@@ -8,10 +8,14 @@ import { logout } from "../utils/auth";
 import { useUserContext } from "../contexts/UserContext";
 import toastMessage from "../utils/toast";
 import { ENDPOINT } from "../utils/env";
+import { useModalContext } from "../contexts/ModalContext";
+import UploadProfilePicture from "./UploadProfilePicture";
+import LinkButton from "./LinkButton";
 
 function UserAccountMenu({ menuItems }) {
   const { user, setUser } = useUserContext();
   const navigate = useNavigate();
+  const { setModalStatus } = useModalContext();
   const logOutUser = async () => {
     logout()
       .then((response) => {
@@ -28,6 +32,8 @@ function UserAccountMenu({ menuItems }) {
 
   return (
     <div className="flex justify-end flex-1 flex-row">
+      {
+        user ?
       <Popover className={""}>
         <PopoverButton className="cursor-pointer hover:text-gray-900 rounded-md text-sm flex items-center justify-items-center outline-0">
           <div className="">
@@ -50,46 +56,73 @@ function UserAccountMenu({ menuItems }) {
         >
           {({ close }) => (
             <div className="">
-              <div className="pt-5 flex justify-center">
-                <p className="relative h-15 w-15">
-                  {user.avatar ? (
-                    <img
-                      className="md:w-15 md:h-15 h-15 w-15 mx-auto rounded-full"
-                      src={ENDPOINT + user.avatar}
-                      alt={user.first_name[0]}
-                    />
-                  ) : (
-                    <div className="md:w-15 md:h-15 h-15 w-15 rounded-full mx-auto bg-blue-50 items-center justify-center flex relative">
-                      <span className="text-3xl">{user?.first_name[0]}</span>
-                    </div>
-                  )}
-                  <Link
-                    to={"/account/profile/upload-avatar"}
-                    className="h-6 w-6 rounded-full bg-white absolute bottom-0 hover:bg-gray-100 -right-1 flex items-center justify-center border border-neutral-300"
-                  >
-                    <PencilIcon width={14} className="" />
-                  </Link>
-                </p>
-              </div>
-              {user && (
-                <p className="text-center">
-                  <span className="font-semibold text-gray-600">
-                    {user.first_name} {user.last_name}
-                  </span>
-                </p>
-              )}
-              {
-                <div className="flex justify-center text-xs">
-                  <span className="text-blue-500 bg-blue-50 px-2  rounded-md">
-                    {user.is_student
-                      ? "Student"
+              <div className="p-2">
+                <Link
+                onClick={close}
+                  className="p-2 block hover:bg-gray-100 rounded-2xl"
+                  to={
+                    user.is_student
+                      ? "/account/profile"
                       : user.is_teacher
-                      ? "Teacher"
-                      : "Admin"}
-                  </span>
-                </div>
-              }
-              <div className="mt-5">
+                      ? "/teacher/profile"
+                      : "/account/profile"
+                  }
+                >
+                  <div className="flex flex-row items-center gap-3">
+                    <div className="relative">
+                      {user.avatar ? (
+                        <img
+                          className="md:w-11 md:h-11 h-11 w-11 mx-auto rounded-full"
+                          src={ENDPOINT + user.avatar}
+                          alt={user.first_name[0]}
+                        />
+                      ) : (
+                        <div className="md:w-11 md:h-11 h-11 w-11 rounded-full mx-auto bg-blue-50 items-center justify-center flex relative">
+                          <span className="text-2xl">
+                            {user?.first_name[0]}
+                          </span>
+                        </div>
+                      )}
+                      <button
+                        onClick={() =>
+                          setModalStatus(() => ({
+                            isOpen: true,
+                            content: (
+                              <UploadProfilePicture
+                              // teacherProfiles={teacherProfiles}
+                              // setTeacherProfiles={setTeacherProfiles}
+                              />
+                            ),
+                            title: "Upload Introduction Video",
+                          }))
+                        }
+                        className="h-5 w-5 rounded-full bg-white absolute bottom-0 hover:bg-gray-200 -right-1 flex items-center justify-center border border-neutral-300"
+                      >
+                        <PencilIcon width={11} className="" />
+                      </button>
+                    </div>
+                    <div className="">
+                      {user && (
+                        <p className="font-semibold text-gray-600 leading-none">
+                          {user.first_name} {user.last_name}
+                        </p>
+                      )}
+                      {
+                        <div className="text-xs">
+                          <span className="text-blue-500">
+                            {user.is_student
+                              ? "Student"
+                              : user.is_teacher
+                              ? "Teacher"
+                              : "Admin"}
+                          </span>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                </Link>
+              </div>
+              <div className="">
                 <ul>
                   {menuItems.map((item, index) => (
                     <li key={index}>
@@ -139,6 +172,9 @@ function UserAccountMenu({ menuItems }) {
           )}
         </PopoverPanel>
       </Popover>
+      :
+      <LinkButton to={'/auth/login'} text={'Login'}/>
+      }
     </div>
   );
 }

@@ -5,7 +5,7 @@ function CircularLoading({className}) {
   return (
     <div className={`flex justify-center ${className}`}>
 
-      <CircularProgress />
+      <CircularProgress className='' />
     </div>
     
   )

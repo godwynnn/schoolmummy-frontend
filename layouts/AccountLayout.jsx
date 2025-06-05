@@ -48,6 +48,7 @@ function AccountLayout() {
   return (
     <>
       <LayoutContainer
+      className={'p-5'}
         menuItems={menuItems}
         Header={Header}
         userAccountMenuItems={userAccountMenuItems}

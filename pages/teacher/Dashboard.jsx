@@ -14,7 +14,7 @@ function Dashboard() {
   const { teacherProfiles } = useTeacherProfilesContext();
 document.title = 'Dashboard - SchoolMummy'
   return (
-    <div className="">
+    <div className="md:p-5 p-3">
       <div className="">
         <span className="text-2xl font-semibold">
           Dashboard

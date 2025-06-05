@@ -135,7 +135,7 @@ function AssignSubject() {
   const navigate = useNavigate();
 
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
-  const { isLoading, setIsLoading } = useLoadingContext();
+  const { setIsLoading } = useLoadingContext();
 
   useEffect(() => {
     let emptyFields = 0;
@@ -174,7 +174,7 @@ function AssignSubject() {
       });
   };
   return (
-    <section className="">
+    <section className="md:p-5 p-3">
       <div className="">
         <p className="text-2xl font-semibold">Assign Subjects</p>
       </div>

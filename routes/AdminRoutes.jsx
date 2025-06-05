@@ -29,6 +29,7 @@ import SetCampusLocation from "../pages/admin/SetCampusLocation";
 import PageNotFound from "../pages/PageNotFound";
 import ForYou from "../pages/admin/ForYou";
 import InviteTeacher from "../pages/admin/InviteTeacher";
+import Jobs from "../pages/admin/Job";
 
 const AdminRoutes =
   <Route
@@ -39,6 +40,7 @@ const AdminRoutes =
     <Route path="dashboard" element={<Dashboard />} />
     <Route path="for-you" element={<ForYou />} />
     <Route path="schools" element={<Schools />} />
+    <Route path="jobs" element={<Jobs />} />
     <Route path="school/upload-logo/:sid" element={<UploadSchoolLogo />} />
     <Route path="campus/upload-photo" element={<UploadCampusPhoto />} />
     {/* <Route path="set-plan/:name" element={<School />} /> */}

@@ -24,6 +24,7 @@ import ForYou from "../pages/teacher/ForYou";
 import AssignClass from "../pages/teacher/AssignClass";
 import AssignSubject from "../pages/teacher/AssignSubject";
 import Job from "../pages/teacher/Job";
+import EditProfessionalProfile from "../pages/teacher/EditProfessionalProfile";
 
 const TeacherRoutes = (
   <Route
@@ -51,6 +52,7 @@ const TeacherRoutes = (
     <Route path="add-student/:sid/:cid" element={<AddStudent />} />
     <Route path="student/profile/edit/:id" element={<EditStudent />} />
     <Route path="profile" element={<TeacherProfile />} />
+    <Route path="profile/edit" element={<EditProfessionalProfile />} />
     <Route path="job" element={<Job />} />
     <Route path="comingsoon" element={<ComingSoon />} />
     <Route path="*" element={<PageNotFound />} />

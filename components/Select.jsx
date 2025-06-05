@@ -106,7 +106,7 @@ function Select({
         <div className="relative">
           {
             label &&
-          <label className="block mb-2 text-sm font-medium text-gray-900 ">
+          <label className="block font-medium text-gray-900 ">
             {label}
           </label>
           }

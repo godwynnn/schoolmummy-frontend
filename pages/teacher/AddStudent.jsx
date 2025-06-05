@@ -98,7 +98,7 @@ function AddStudent() {
               `${response.classes[i].section.name} ${response.classes[i].index} `
             );
           }
-          if (classes.length > 0) setClasses(() => classes);
+          if (classes.length > 0) setAllClasses(() => classes);
         } else if (response.error) {
           toastMessage("error", response.error);
         }
@@ -175,7 +175,7 @@ function AddStudent() {
       });
   };
   return (
-    <section className="">
+    <section className="md:p-5 p-3">
       <div className="">
         <p className="text-2xl font-semibold">Add Student</p>
       </div>

@@ -23,10 +23,17 @@ import useResizeObserver from "use-resize-observer";
 import GameRoutes from "../routes/GameRoutes";
 import Upgrade from "../pages/account/Upgrade";
 import TeacherJobRoutes from "../routes/TeacherJobRoutes";
+import AdminJobRoutes from "../routes/AdminJobRoute";
+import TeacherProfile from "../pages/job/TeacherProfile";
+import { useUserContext } from "../contexts/UserContext";
+import Authenticator from "../layouts/Authenticator";
+import AdminLayoutWrapper from "../layouts/AdminLayoutWrapper";
+import TeacherLayoutWrapper from "../layouts/TeacherLayoutWrapper";
+import JobRoutes from "../routes/JobRoutes";
 
 function App() {
   const { ref, width, height } = useResizeObserver();
-
+  const { user } = useUserContext();
   return (
     <div className="">
       <div className="">
@@ -45,6 +52,24 @@ function App() {
                 }
               />
             </Route>
+            {user != null && (
+              <Route
+                path="/"
+                element={
+                  <Authenticator
+                    element={
+                      user.is_admin ? (
+                        <AdminLayoutWrapper />
+                      ) : (
+                        <TeacherLayoutWrapper />
+                      )
+                    }
+                  />
+                }
+              >
+                <Route path=":username" element={<TeacherProfile />} />
+              </Route>
+            )}
             <Route path="/" element={<GeneralLayout />}>
               <Route path="privacy" element={<Privacy />} />
               <Route path="terms" element={<Terms />} />
@@ -52,7 +77,9 @@ function App() {
 
             {AccountRoutes}
             {AdminRoutes}
-            {GameRoutes}
+            {AdminJobRoutes}
+            {AdminJobRoutes}
+            {JobRoutes}
             {TeacherRoutes}
             {TeacherJobRoutes}
             {/* {ProfileRoutes} */}

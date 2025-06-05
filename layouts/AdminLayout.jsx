@@ -39,7 +39,7 @@ function AdminLayout({ title }) {
       { title: "Game", icon: GamepadOutlined, to: "/games" },
 
     { title: "Community", icon: UserGroupIcon, to: "/admin/comingsoon" },
-    { title: "Jobs", icon: BriefcaseIcon, to: "/admin/comingsoon" },
+    { title: "Jobs", icon: BriefcaseIcon, to: "/job/admin" },
   ];
 
   const userAccountMenuItems = [

@@ -152,10 +152,10 @@ function AssignCampus() {
                 >
                   <div className="">
                     <div className="w-full">
-                      {teacher.avatar ? (
+                      {teacher.user.avatar ? (
                         <img
                           className="md:w-24 md:h-24 h-20 w-20 mx-auto rounded-full"
-                          src={ENDPOINT + teacher.avatar}
+                          src={ENDPOINT + teacher.user.avatar}
                           alt={teacher.user.first_name}
                         />
                       ) : (

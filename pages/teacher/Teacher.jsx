@@ -28,7 +28,7 @@ function Teacher() {
 
 
   return (
-    <div className="relative container">
+    <div className="relative container md:p-5 p-3">
       <div className="">
         <p className="text-2xl font-semibold">Teacher</p>
       </div>

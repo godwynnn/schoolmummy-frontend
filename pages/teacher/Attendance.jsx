@@ -179,7 +179,7 @@ function Attendance() {
     }));
   };
   return (
-    <section className="relative">
+    <section className="relative md:p-5 p-3">
       <div className="container">
         <span className="text-2xl font-semibold">
           Attendance

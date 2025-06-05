@@ -5,6 +5,7 @@ import Button from "../Button";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function StudentProfile({ student }) {
+
   return (
     <>
       <div className="w-full">

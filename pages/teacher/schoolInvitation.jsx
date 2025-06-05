@@ -67,7 +67,7 @@ export default function SchoolInvitation() {
 
   return (
     <>
-      <div className="">
+      <div className="md:p-5 p-3">
         <div className="">
           <span className="text-2xl font-semibold">Invitation</span>
         </div>

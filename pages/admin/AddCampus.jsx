@@ -133,7 +133,7 @@ function AddCampus() {
   return (
     <section className="">
       <div className="container border-b border-b-gray-200 pb-3 mb-10">
-        <p className="text-lg">Add School</p>
+        <p className="text-lg">Add Campus</p>
       </div>
       <div className="mt-5">
         <div className="flex items-center flex-col">
