@@ -77,7 +77,7 @@ function TeacherProfile() {
             <div>
               <div>
                 <p className="text-xl font-bold leading-none">
-                  {user.first_name} {user.last_name}
+                  {teacherProfile.user.first_name} {teacherProfile.user.last_name}
                 </p>
                 {teacherProfile.user.username && (
                   <p className="text-gray-600">
