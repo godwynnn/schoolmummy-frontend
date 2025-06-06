@@ -22,7 +22,7 @@ function Button({
               } ${hoverBackgroundColor || 'hover:bg-blue-600'} cursor-pointer `
         } font-semibold text-sm
       
-    pt-2 pb-1 px-5 rounded-full `}
+    p-2 px-5 rounded-full `}
       >
         <span className="capitalize">{text}</span>
         {Icon &&<Icon width={20} className="inline ml-2 mb-1" />}

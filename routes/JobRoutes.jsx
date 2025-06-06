@@ -3,9 +3,12 @@ import { Route } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
 import ComingSoon from "../pages/ComingSoon";
 import PageNotFound from "../pages/PageNotFound";
-import Job from "../pages/admin/Job";
+import Job from "../pages/job/Job";
 import JobDetails from "../pages/job/JobDetails";
 import JobLayoutWrapper from "../layouts/JobLayoutWrapper";
+import List from "../pages/job/List";
+import HireTeachers from "../pages/job/HireTeachers";
+import My from "../pages/job/My";
 
 const JobRoutes = (
   <Route
@@ -14,7 +17,9 @@ const JobRoutes = (
   >
     <Route index element={<Job />} />
     <Route path="detail/:id" element={<JobDetails />} />
-    
+    <Route path="list" element={<List />} />
+    <Route path="hire" element={<HireTeachers />} />
+    <Route path="my" element={<My />} />
     <Route path="comingsoon" element={<ComingSoon />} />
     <Route path="*" element={<PageNotFound />} />
   </Route>

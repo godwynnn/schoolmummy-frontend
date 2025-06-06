@@ -4,7 +4,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { useUserContext } from "../contexts/UserContext";
 import toastMessage from "../utils/toast";
 import { GET } from "../utils/request";
-import Header from "../components/teacher/Header";
+import Header from "../components/Header";
 import {
   BriefcaseIcon,
   BuildingOfficeIcon,
@@ -12,6 +12,7 @@ import {
   ComputerDesktopIcon,
   HomeIcon,
   UserGroupIcon,
+  UserPlusIcon,
 } from "@heroicons/react/24/outline";
 import SideNav from "../components/Sidenav";
 import LayoutContainer from "../components/LayoutContainer";
@@ -21,26 +22,22 @@ import { UseTeacherPlanContext } from "../contexts/teacher/TeacherPlanContext";
 function JobLayout({ title }) {
   const { user } = useUserContext();
   const { plan, setPlan } = UseTeacherPlanContext()
-  const navigate = useNavigate();
 
-  const menuItems = [
-    { title: "Dashboard", icon: HomeIcon, to: "/teacher/dashboard" },
-    { title: "Schools", icon: BuildingOfficeIcon, to: "/teacher/schools" },
-      { title: "Game", icon: GamepadOutlined, to: "/games" },
-    { title: "Community", icon: UserGroupIcon, to: "/teacher/comingsoon" },
-    { title: "Attendance", icon: ClockIcon, to: "/teacher/attendance" },
-    { title: "Jobs", icon: BriefcaseIcon, to: "/teacher/job" },
-    { title: "AI", icon: SmartToyOutlined, to: "/teacher/comingsoon" },
+  const teacherMenuItems = [
+    { title: "Listings", icon: BriefcaseIcon, to: "/job/list" },
+  ];
+  const adminMenuItems = [
+     { title: "My Jobs", icon: BriefcaseIcon, to: "/job/my" },
+        { title: "Hire", icon: UserPlusIcon, to: "/job/hire" },
   ];
 
 
   const userAccountMenuItems = [
-    { title: "Profile", icon: PersonOutline, to: "/teacher/profile" },
+    { title: "Profile", icon: PersonOutline, to: "/account/profile" },
   ];
-console.log(user)
   return (
     <>
-    <LayoutContainer className={''} hideSideBar={user?false:true} menuItems={menuItems} Header={Header} userAccountMenuItems={userAccountMenuItems} />
+    <LayoutContainer className={''} hideSideBar={user?false:true} menuItems={user ? user?.is_admin?adminMenuItems:user?.is_teacher ? teacherMenuItems : '':''} Header={Header} userAccountMenuItems={userAccountMenuItems} />
     </>
   );
 }

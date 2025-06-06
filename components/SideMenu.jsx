@@ -5,7 +5,7 @@ function SideMenu({ menuItems }) {
   const [activeTab, setActiveTab] = useState(0);
   const { pathname } = useLocation();
   useEffect(() => {
-    if (pathname) {
+    if (pathname && menuItems) {
       setActiveTab(() =>
         menuItems.indexOf(
           menuItems.filter((item, index) => pathname.includes(item.to))[0]
@@ -16,7 +16,7 @@ function SideMenu({ menuItems }) {
   return (
     <>
       <ul className="flex-col gap-5 flex p-0  w-max">
-        {menuItems.map((item, index) => (
+        {menuItems && menuItems.map((item, index) => (
           <li key={index} className="">
             <Link
               onClick={() => setActiveTab(() => index)}

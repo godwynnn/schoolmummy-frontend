@@ -57,7 +57,7 @@ function TeacherLayout({ title }) {
     { title: "Game", icon: GamepadOutlined, to: "/games" },
     { title: "Community", icon: UserGroupIcon, to: "/teacher/comingsoon" },
     { title: "Attendance", icon: ClockIcon, to: "/teacher/attendance" },
-    { title: "Jobs", icon: BriefcaseIcon, to: "/job/teacher" },
+    { title: "Jobs", icon: BriefcaseIcon, to: "/job/list" },
     { title: "AI", icon: SmartToyOutlined, to: "/teacher/comingsoon" },
   ];
 

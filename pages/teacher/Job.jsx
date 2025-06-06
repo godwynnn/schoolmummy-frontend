@@ -8,7 +8,7 @@ import Button from '../../components/Button';
 import ProfessionalProfile from './EditProfessionalProfile';
 import { GET } from '../../utils/request';
 import { useEffect, useState } from 'react';
-import JobCard from '../../components/teacher/JobCard';
+import JobCard from '../../components/job/JobCard';
 import toastMessage from '../../utils/toast';
 import CircularLoading from '../../components/CircularLoading';
 

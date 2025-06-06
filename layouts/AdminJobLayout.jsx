@@ -12,6 +12,7 @@ import {
   BuildingOfficeIcon,
   HomeIcon,
   UserGroupIcon,
+  UserPlusIcon,
 } from "@heroicons/react/24/outline";
 import { CreditCard, GamepadOutlined, PersonOutline } from "@mui/icons-material";
 
@@ -34,12 +35,8 @@ function AdminJobLayout() {
   // },[plan]);
 
   const menuItems = [
-    { title: "Dashboard", icon: HomeIcon, to: "/admin/dashboard" },
-    { title: "Schools", icon: BuildingOfficeIcon, to: "/admin/schools" },
-      { title: "Game", icon: GamepadOutlined, to: "/games" },
-
-    { title: "Community", icon: UserGroupIcon, to: "/admin/comingsoon" },
-    { title: "Jobs", icon: BriefcaseIcon, to: "/admin/comingsoon" },
+    { title: "My Jobs", icon: BriefcaseIcon, to: "/job/my" },
+    { title: "Hire", icon: UserPlusIcon, to: "/job/hire" },
   ];
 
   const userAccountMenuItems = [

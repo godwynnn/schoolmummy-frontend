@@ -68,6 +68,7 @@ function CreateJob() {
     campus: "",
     school: "",
     description: "",
+    requirements:'',
     title: "",
     subjects: "",
     type: "",
@@ -289,6 +290,21 @@ function CreateJob() {
                     setCreateJobForm((current) => ({
                       ...current,
                       description: value,
+                    }))
+                  }
+                />
+              </div>
+              <div className="mt-4">
+                <Input
+                  label={"Job Requirements"}
+                  placeholder={"Enter Job Requirements"}
+                  max_char={999}
+                  type={"textarea"}
+                  value={createJobForm?.requirements}
+                  onChange={(value) =>
+                    setCreateJobForm((current) => ({
+                      ...current,
+                      requirements: value,
                     }))
                   }
                 />

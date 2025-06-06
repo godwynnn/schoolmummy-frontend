@@ -12,7 +12,7 @@ import {
   HomeIcon,
 } from "@heroicons/react/24/outline";
 
-export default function Header({ menuItems, userAccountMenuItems }) {
+export default function Header({ menuItems, userAccountMenuItems, hideSideBar, rightComponent }) {
   const { user, setUser } = useUserContext();
   const { plan } = usePlanContext();
 
@@ -22,8 +22,10 @@ export default function Header({ menuItems, userAccountMenuItems }) {
       className={`p-3 text-black justify-between items-center flex-row border-b-1 border-b-gray-200 flex bg-white flex-1 w-full z-10 h-16`}
     >
       <div className="flex-row w-full flex justify-between relative items-center">
-        <MobileSideBar menuItems={menuItems}></MobileSideBar>
-
+       {!hideSideBar && <MobileSideBar menuItems={menuItems}></MobileSideBar>} 
+        {
+          rightComponent && <div className="text-xs  flex items-center ml-10 md:ml-0">{rightComponent}</div>
+        }
         {/* <div className="text-xs  flex items-center ml-10 md:ml-0">
           {plan ? (
             plan.name.toLowerCase() == "free" ? (

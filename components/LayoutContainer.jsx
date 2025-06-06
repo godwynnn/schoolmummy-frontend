@@ -4,6 +4,7 @@ import SideNav from "./Sidenav";
 import useResizeObserver from "use-resize-observer";
 import Spinner from "./Spinner";
 import { useLoadingContext } from "../contexts/LoadingContext";
+import { useUserContext } from "../contexts/UserContext";
 
 function LayoutContainer({
   menuItems,
@@ -12,6 +13,8 @@ function LayoutContainer({
   hideSideBar,
   className
 }) {
+    const { user } = useUserContext();
+  
   const { ref, width, height } = useResizeObserver();
   const {
     ref: headerWidthRef,
@@ -46,6 +49,7 @@ function LayoutContainer({
             <Header
               menuItems={menuItems}
               userAccountMenuItems={userAccountMenuItems}
+              hideSideBar = {hideSideBar}
             />
           </div>
         <div className=" relative flex-1 lg:ml-40" ref={headerWidthRef}>
