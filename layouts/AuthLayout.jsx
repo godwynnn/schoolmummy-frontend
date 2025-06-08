@@ -1,13 +1,20 @@
-import React from "react";
-import { Link, Outlet } from "react-router-dom";
+import React, { useEffect } from "react";
+import { Link, Outlet, useLocation } from "react-router-dom";
 import Spinner from "../components/Spinner";
 import { useLoadingContext } from "../contexts/LoadingContext";
 import useResizeObserver from "use-resize-observer";
+import { useNavContext } from "../contexts/NavContext";
 
 function AuthLayout() {
   const { isLoading } = useLoadingContext();
+  const { navProp, setNavProp } = useNavContext();
   const { ref, width, height } = useResizeObserver();
-
+  const { search } = useLocation();
+  const URLObject = new URLSearchParams(search);
+  const next = URLObject.get("next");
+  useEffect(() => {
+    if (next) setNavProp(() => ({ next: next }));
+  }, []);
   return (
     <div className="h-full py-12" ref={ref}>
       <Spinner loading={isLoading} width={width} />

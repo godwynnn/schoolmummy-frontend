@@ -9,17 +9,20 @@ function LinkButton({
   className,
   to,
   replace,
+  size,
 }) {
-  
   return (
-      <Link
+    <Link
       replace={replace}
-        to={to}
-        className={`py-2 px-5 ${className} ${backgroundColor} hover:${hoverBackgroundColor} bg-blue-500 capitalize  hover:bg-blue-600 
-    ${textColor} text-white rounded-full text-sm font-semibold`}
-      >
-        <span className="capitalize"> {text}</span> {icon && <span className="ml-2">{icon}</span>}
-      </Link>
+      to={to}
+      className={`inline-block ${className} ${backgroundColor} hover:${hoverBackgroundColor} bg-teal-500 capitalize  hover:bg-teal-600 
+    ${textColor} text-white rounded-full ${
+        size == "small" ? "text-xs py-2 px-3" : "text-sm py-2 px-5"
+      } font-semibold `}
+    >
+      <span className="capitalize"> {text}</span>{" "}
+      {icon && <span className="ml-1">{icon}</span>}
+    </Link>
   );
 }
 

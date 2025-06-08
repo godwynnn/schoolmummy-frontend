@@ -4,25 +4,38 @@ import { useLoadingContext } from "../contexts/LoadingContext";
 import goToDashboard from "../utils/goToDashboard";
 import { useNavigate } from "react-router-dom";
 import SplashScreen from "./SplashScreen";
+import { useNavContext } from "../contexts/NavContext";
 
 function OnBoard() {
   const navigate = useNavigate();
   const { user, setUser } = useUserContext();
   const { setIsLoading } = useLoadingContext();
-  setIsLoading(() => true);
+  const { navProp, setNavProp } = useNavContext();
+
   useEffect(() => {
+    setIsLoading(() => true);
+    if (user == null) {
+    } else if (!user) {
+      setIsLoading(() => false);
+      navigate("auth/login");
+    }
     if (user) {
       setIsLoading(() => false);
       if (!user.is_active) navigate("/verify_email");
-      else if (user.is_student) navigate("/student/dashboard");
-      else if (user.is_teacher) navigate("/teacher/dashboard");
-      else if (user.is_admin) navigate("/admin/dashboard");
       else {
-        setIsLoading(() => false);
-        navigate("auth/choose-profile");
+        if (navProp?.next) {
+          navigate(navProp.next);
+          setNavProp(() => null);
+        } else if (user.is_student) navigate("/student/dashboard");
+        else if (user.is_teacher) navigate("/teacher/dashboard");
+        else if (user.is_admin) navigate("/admin/dashboard");
+        else {
+          setIsLoading(() => false);
+          navigate("auth/choose-profile");
+        }
       }
     } else {
-        setIsLoading(() => false);
+      setIsLoading(() => false);
       if (user != null && !user) {
         setIsLoading(() => false);
         navigate("/auth/login");
@@ -30,9 +43,7 @@ function OnBoard() {
     }
   }, [user]);
 
-  return (
-    <SplashScreen />
-  );
+  return <SplashScreen />;
 }
 
 export default OnBoard;

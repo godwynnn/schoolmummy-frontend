@@ -39,12 +39,14 @@ export const GET = async ({ url, params }) => {
           return error.response;
         }
       } else if (error.response.status == 404) {
-        toastMessage("error", error.response.data.error);
-
+        error.response.data.error
+          ? toastMessage("error", error.response.data.error)
+          : toastMessage("error", "Resource not found");
         return error.response.data;
       } else if (error.response.status == 400) {
-        toastMessage("error", error.response.data.error);
-
+        error.response.data.error
+          ? toastMessage("error", error.response.data.error)
+          : toastMessage("error", "Bad Request");
         return error.response.data;
       } else {
         toastMessage("error", "An Error occured. Try again later");
@@ -82,16 +84,17 @@ export const POST = async ({
             });
         } else {
           localStorage.clear();
-          // window.location = "/auth/login";
-
           return error.response.data;
         }
       } else if (error.response.status == 404) {
-        toastMessage("error", error.response.data.error);
-
+        error.response.data.error
+          ? toastMessage("error", error.response.data.error)
+          : toastMessage("error", "Resource not found");
         return error.response.data;
       } else if (error.response.status == 400) {
-        toastMessage("error", error.response.data.error);
+        error.response.data.error
+          ? toastMessage("error", error.response.data.error)
+          : toastMessage("error", "Bad Request");
         return error.response.data;
       } else {
         toastMessage("error", "An Error occured. Try again later");
@@ -132,12 +135,14 @@ export const PUT = async ({
           return error.response.data;
         }
       } else if (error.response.status == 404) {
-        toastMessage("error", error.response.data.error);
-
+        error.response.data.error
+          ? toastMessage("error", error.response.data.error)
+          : toastMessage("error", "Resource not found");
         return error.response.data;
       } else if (error.response.status == 400) {
-        toastMessage("error", error.response.data.error);
-
+        error.response.data.error
+          ? toastMessage("error", error.response.data.error)
+          : toastMessage("error", "Bad Request");
         return error.response.data;
       } else {
         toastMessage("error", "An Error occured. Try again later");
@@ -178,12 +183,14 @@ export const DELETE = async ({
           return error.response.data;
         }
       } else if (error.response.status == 404) {
-        toastMessage("error", error.response.data.error);
-
+        error.response.data.error
+          ? toastMessage("error", error.response.data.error)
+          : toastMessage("error", "Resource not found");
         return error.response.data;
       } else if (error.response.status == 400) {
-        toastMessage("error", error.response.data.error);
-
+        error.response.data.error
+          ? toastMessage("error", error.response.data.error)
+          : toastMessage("error", "Bad Request");
         return error.response.data;
       } else {
         toastMessage("error", "An Error occured. Try again later");

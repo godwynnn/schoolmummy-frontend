@@ -6,21 +6,23 @@ import toastMessage from "../../utils/toast";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useUserContext } from "../../contexts/UserContext";
 import Button from "../../components/Button";
+import { useNavContext } from "../../contexts/NavContext";
 
 function Login() {
   const { isLoading, setIsLoading } = useLoadingContext();
   const { user, setUser } = useUserContext();
   document.title = "Login - SchoolMummy";
   useEffect(() => {
-    if (user){
+    if (user) {
       navigate("/");
-    } 
+    }
   }, [user]);
   const [loginForm, setLoginForm] = useState({
     password: "",
     email: "",
   });
   const navigate = useNavigate();
+  const { navProp,setNavProp } = useNavContext();
   const submitLogin = async (e) => {
     setIsLoading(() => true);
     e.preventDefault();
@@ -31,7 +33,7 @@ function Login() {
           // localStorage.setItem("user", JSON.stringify(response.user));
           setUser(() => response.user);
           toastMessage("success", "Logged in successfully");
-          navigate("/");
+           navigate("/");
           setIsLoading(() => false);
         } else if (response.in_active) {
           navigate("/auth/verify-email", { state: response.user });
@@ -96,7 +98,7 @@ function Login() {
           </div>
 
           <div>
-          <Button text={'Sign In'} className={'w-full'} />
+            <Button text={"Sign In"} className={"w-full"} />
           </div>
         </form>
 

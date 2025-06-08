@@ -18,8 +18,8 @@ function Button({
           disabled
             ? "bg-gray-300"
             : `${
-                backgroundColor || "bg-blue-500"
-              } ${hoverBackgroundColor || 'hover:bg-blue-600'} cursor-pointer `
+                backgroundColor || "bg-teal-500"
+              } ${hoverBackgroundColor || 'hover:bg-teal-600'} cursor-pointer `
         } font-semibold text-sm
       
     p-2 px-5 rounded-full `}

@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import "react-toastify/dist/ReactToastify.css";
 import { SchoolsContextProvider } from "../contexts/teacher/SchoolsContext";
-import { InvoicesContextProvider } from "../contexts/teacher/InvoicesContext";
 import { StudentsContextProvider } from "../contexts/teacher/StudentsContext";
 import { CampusesContextProvider } from "../contexts/teacher/CampusesContext";
 import { TeacherPlanContextProvider } from "../contexts/teacher/TeacherPlanContext";
@@ -12,7 +11,6 @@ import { TeacherProfilesContextProvider } from "../contexts/teacher/TeacherProfi
 function TeacherLayoutWrapper() {
   return (
     <>
-      <InvoicesContextProvider>
         <TeacherPlanContextProvider>
           <SchoolProfilesContextProvider>
             <SchoolsContextProvider>
@@ -26,7 +24,6 @@ function TeacherLayoutWrapper() {
             </SchoolsContextProvider>
           </SchoolProfilesContextProvider>
         </TeacherPlanContextProvider>
-      </InvoicesContextProvider>
     </>
   );
 }

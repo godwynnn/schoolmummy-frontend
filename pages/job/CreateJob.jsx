@@ -151,7 +151,7 @@ function CreateJob() {
       });
   };
   return (
-    <div className="md:p-5 p-2">
+    <div className="md:p-5 p-3">
       <div className="">
         <p className="text-2xl font-semibold">Create Job</p>
       </div>

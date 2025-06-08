@@ -12,6 +12,7 @@ import { PlanContextProvider } from "../contexts/PlanContext.jsx";
 import { InvoicesContextProvider } from "../contexts/InvoicesContext.jsx";
 import { DashboardContextProvider } from "../contexts/DashboardContext.jsx";
 import { ClassesContextProvider } from "../contexts/ClassesContext.jsx";
+import { NavContextProvider } from "../contexts/NavContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -27,7 +28,9 @@ createRoot(document.getElementById("root")).render(
                       <ConfirmContextProvider>
                         <ModalContextProvider>
                           <LoadingContextProvider>
-                            <App />
+                            <NavContextProvider>
+                              <App />
+                            </NavContextProvider>
                           </LoadingContextProvider>
                         </ModalContextProvider>
                       </ConfirmContextProvider>

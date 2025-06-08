@@ -5,6 +5,7 @@ import toastMessage from "../../utils/toast";
 import CircularLoading from "../../components/CircularLoading";
 import formatCurrency from "../../utils/formatCurrency";
 import {
+  CheckOutlined,
   DateRangeOutlined,
   HomeOutlined,
   MoneyRounded,
@@ -14,11 +15,16 @@ import {
 import Button from "../../components/Button";
 import { useUserContext } from "../../contexts/UserContext";
 import LinkButton from "../../components/LinkButton";
+import { UseTeacherJobApplicationsContext } from "../../contexts/teacher/TeacherJobApplicationsContext";
+import OwnerJobDetails from "../../components/OwnerJobDetails";
+import JobInfo from "../../components/JobInfo";
 
 function JobDetails() {
   const [job, setJob] = useState(null);
-  const {user} = useUserContext()
+  const { user } = useUserContext();
   const param = useParams();
+  const [jobApplication, setJobApplication] = useState(null);
+  const [jobApplications, setJobApplications] = useState(null);
 
   useEffect(() => {
     GET({ url: "/job/detail", params: { job_id: param.id } })
@@ -33,85 +39,30 @@ function JobDetails() {
         toastMessage("error", error);
       });
   }, []);
+
+  useEffect(() => {
+    if (job) {
+      if (user) {
+        setJobApplication(
+          () =>
+            job.applications.filter(
+              (application, _) => application.teacher?.user?.id == user?.id
+            )[0]
+        );
+        setJobApplications(() => job.applications);
+      }
+    }
+  }, [job, user]);
+
   return (
-    <div className="md:p-5 p-3">
+    <div className="">
       {job != null ? (
         <>
-          <div className="">
-            <p className="text-2xl font-semibold">Job Details</p>
-          </div>
-          <div className="mt-10">
-            <div className="flex-1 flex-row flex-wrap flex gap-1">
-              <div className="flex-1 flex-col flex gap-1">
-                <p className="font-semibold  text-gray-900 leading-none md:text-xl text-lg">
-                  {job.title}
-                </p>
-                <p className=" text-gray-400 leading-none text-sm">
-                  {job.location}
-                </p>
-                <div className="flex flex-row flex-wrap gap-2 leading-none">
-                  {job.subjects.slice(0, 3).map((subject) => (
-                    <span className="text-xs leading-none text-white rounded-md bg-teal-400 p-1 leading-none flex items-center">
-                      {subject}
-                    </span>
-                  ))}
-
-                  {job.subjects.length ? (
-                    <span>
-                      {" "}
-                      {job.subjects.length - 3 > 0 &&
-                        `+${job.subjects.length - 3}`}{" "}
-                    </span>
-                  ) : (
-                    ""
-                  )}
-                </div>
-              </div>
-              <div>
-                <Button text={`${
-                user?'Apply':'Login to Apply' }`} />
-              
-              </div>
-            </div>
-
-            <div className="flex flex-col md:flex-row flex-wrap gap-2 mt-2 capitalize text-xs">
-              <p className="text-gray-500  leading-none flex flex-row items-center">
-                <PersonOutline fontSize={"small"} className="text-gray-600" />{" "}
-                {job.gender}
-              </p>
-              <p className="text-gray-500  leading-none flex flex-row items-center">
-                <HomeOutlined fontSize={"small"} className="text-gray-600" />{" "}
-                {job.mode}
-              </p>
-              <p className="text-gray-500  leading-none flex flex-row items-center">
-                <WorkOutline fontSize={"small"} className="text-gray-600" />{" "}
-                {job.type}
-              </p>
-              <p className="text-gray-500  leading-none flex flex-row items-center">
-                <MoneyRounded fontSize={"small"} className="text-gray-600" />{" "}
-                {formatCurrency(job.salary, "NGN")}
-              </p>
-              <p className="text-gray-500  leading-none flex flex-row items-center">
-                <DateRangeOutlined
-                  fontSize={"small"}
-                  className="text-gray-600"
-                />{" "}
-                {new Date(job.date_time_added).toLocaleDateString()}
-              </p>
-            </div>
-            <div className="mt-5">
-              <p className="font-semibold">Job Description</p>
-              <p className="text-sm" style={{ whiteSpace: "pre-wrap" }}>
-                {job.description}
-              </p>
-            </div>
-            <div className="mt-5">
-              <p className="font-semibold">Job Requirements</p>
-              <p className="text-sm" style={{ whiteSpace: "pre-wrap" }}>
-                {job.requirements}
-              </p>
-            </div>
-          </div>
+          {job.user.user == user?.user ? (
+            <OwnerJobDetails job={job} applications={jobApplications} />
+          ) : (
+            <JobInfo job={job} jobApplication={jobApplication} />
+          )}
         </>
       ) : (
         <CircularLoading />

@@ -100,7 +100,7 @@ function Campus() {
                     <button
                       type="button"
                       className={`${
-                        activeTab == 4 ? "bg-black text-white" : ""
+                        activeTab == 3 ? "bg-black text-white" : ""
                       } cursor-pointer inline-flex flex-col items-center w-max  rounded-full justify-center md:px-3 px-2 py-1 hover:bg-gray-100 hover:text-black group text-black`}
                     >
                       Settings

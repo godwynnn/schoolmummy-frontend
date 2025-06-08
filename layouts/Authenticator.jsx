@@ -11,12 +11,13 @@ function Authenticator({ element }) {
   const navigate = useNavigate();
   const { isLoading } = useLoadingContext();
   // setIsLoading(() => true);
-
+  const path = window.location.pathname
   useEffect(() => {
     if (user == null) setIsLoading(() => true);
     else if (!user) {
       setIsLoading(() => false);
-      navigate("/auth/login");
+      if (path.includes('/auth/login'))  navigate('/auth/login');
+      else navigate(`/auth/login?next=${path}`);
     } else {
       setIsLoading(() => false);
     }

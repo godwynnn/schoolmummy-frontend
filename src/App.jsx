@@ -30,6 +30,7 @@ import Authenticator from "../layouts/Authenticator";
 import AdminLayoutWrapper from "../layouts/AdminLayoutWrapper";
 import TeacherLayoutWrapper from "../layouts/TeacherLayoutWrapper";
 import JobRoutes from "../routes/JobRoutes";
+import AllUserLayout from "../layouts/AllUserLayout";
 
 function App() {
   const { ref, width, height } = useResizeObserver();
@@ -52,7 +53,7 @@ function App() {
                 }
               />
             </Route>
-            {user != null && (
+            {/* {user != null && (
               <Route
                 path="/"
                 element={
@@ -69,7 +70,21 @@ function App() {
               >
                 <Route path=":username" element={<TeacherProfile />} />
               </Route>
-            )}
+            )} */}
+            <Route
+              path="/"
+              element={
+                user? user?.is_admin ? (
+                  <AdminLayoutWrapper />
+                ) : (
+                  <TeacherLayoutWrapper />
+                )
+                :
+                <AllUserLayout />
+              }
+            >
+              <Route path=":username" element={<TeacherProfile />} />
+            </Route>
             <Route path="/" element={<GeneralLayout />}>
               <Route path="privacy" element={<Privacy />} />
               <Route path="terms" element={<Terms />} />
