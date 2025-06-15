@@ -97,7 +97,7 @@ function App() {
             {JobRoutes}
             {TeacherRoutes}
             {TeacherJobRoutes}
-            {/* {ProfileRoutes} */}
+            {GameRoutes}
             {AuthRoutes}
             {PaymentRoutes}
             {StudentRoutes}

@@ -7,7 +7,7 @@ import toastMessage from "../../utils/toast";
 import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { UseTeachersContext } from "../../contexts/admin/TeachersContext";
+import { useTeacherSchoolProfilesContext } from "../../contexts/admin/TeachersContext";
 import { UseClassesContext } from "../../contexts/admin/ClassesContext";
 import CircularLoading from "../../components/CircularLoading";
 import { ENDPOINT } from "../../utils/env";
@@ -20,7 +20,7 @@ function AssignClass() {
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(false);
   const [teacher, setTeacher] = useState(false);
-  const { teachers } = UseTeachersContext();
+  const { teachers } = useTeacherSchoolProfilesContext();
   const params = useParams();
   const teacherId = params.tid;
   const [classesList, setClassesList] = useState('');
@@ -135,7 +135,7 @@ function AssignClass() {
         if (response["status"] == "success") {
           toastMessage("success", "Class assigned successfully");
           setSchools((current) => response.schools);
-          navigate(`/admin/teacher/profile/${school.id}/${teacher.id}`);
+          navigate(`/sms/admin/teacher/profile/${school.id}/${teacher.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

@@ -6,11 +6,11 @@ import RequestCard from "../../components/RequestCard";
 function ForYou() {
   const { dashboard } = useDashboardContext();
   return (
-    <div className="">
+    <div className="md:p-5 p-3">
       <div className="container pb-3 ">
-        <span className="text-lg rounded-full p-1 bg-gray-200 px-3 font-semibold">
-          /For You
-        </span>
+        <p className="text-xl font-semibold">
+          For You
+        </p>
       </div>
       <div className="mt-10 flex flex-col items-center">
         <div className="flex flex-col gap-2 w-full items-center">

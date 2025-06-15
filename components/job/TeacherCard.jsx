@@ -37,7 +37,7 @@ function TeacherCard({ teacher }) {
                 </p>
               </div>
 
-              <div className="flex flex-row flex-wrap gap-2 leading-none">
+              <div className="flex flex-row flex-wrap gap-1 leading-none">
                 {teacher.subjects.slice(0, 3).map((subject) => (
                   <span className="text-xs leading-none text-white rounded-full bg-teal-400 px-2 py-1 leading-none flex items-center">
                     {subject}

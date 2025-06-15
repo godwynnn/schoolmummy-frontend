@@ -7,7 +7,7 @@ import toastMessage from "../../utils/toast";
 import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { UseTeachersContext } from "../../contexts/admin/TeachersContext";
+import { useTeacherSchoolProfilesContext } from "../../contexts/admin/TeacherSchoolProfilesContext";
 import { UseClassesContext } from "../../contexts/admin/ClassesContext";
 import CircularLoading from "../../components/CircularLoading";
 import { ENDPOINT } from "../../utils/env";
@@ -21,10 +21,11 @@ function AssignSubject() {
   const { subjects, setSubjects } = useSubjectsContext();
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(false);
-  const [teacher, setTeacher] = useState(false);
-  const { teachers } = UseTeachersContext();
+  const [teacherSchoolProfile, setTeacherSchoolProfile] = useState(null);
+  const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   const params = useParams();
   const teacherId = params.tid;
+  const schoolId = params.sid;
   const [classesList, setClassesList] = useState("");
   const [subjectsList, setSubjectsList] = useState("");
   const [campusesList, setCampusesList] = useState("");
@@ -41,31 +42,34 @@ function AssignSubject() {
   });
 
   useEffect(() => {
-    if (teacher && campuses) {
-      let campusesList = campuses?.map((campus, _) => ({
-        value: campus.id,
-        title: campus.name,
+    if (teacherSchoolProfile) {
+      setCampusesList(() => ({
+        options: teacherSchoolProfile.campus_profiles.map((campus) => ({
+          value: campus.campus.id,
+          title: campus.campus.name,
+        })),
       }));
-      setCampusesList(() => ({ options: campusesList }));
     }
-  }, [teacher, campuses]);
+  }, [teacherSchoolProfile, campuses]);
 
   // useEffect(() => {
-  //   if (campuses && teacher) {
+  //   if (campuses && teacherSchoolProfile) {
   //     setTeacherCampuses(
-  //       (_) =>({options:campuses.filter((campus) => teacher?.campus_profiles.includes(campus.id)).map((campus)=>({value:campus.id,title:campus.name}))})
+  //       (_) =>({options:campuses.filter((campus) => teacherSchoolProfile?.campus_profiles.includes(campus.id)).map((campus)=>({value:campus.id,title:campus.name}))})
   //     );
   //   }
-  // }, [teacher]);
+  // }, [teacherSchoolProfile]);
 
   useEffect(() => {
-    if (schools && teacher) {
+    if (schools && teacherSchoolProfile) {
       setSchool(
-        () => schools.filter((school, _) => school.id == teacher.school)[0]
+        () =>
+          schools.filter(
+            (school, _) => school.id == teacherSchoolProfile.school
+          )[0]
       );
     }
-  }, [schools, teacher]);
-
+  }, [schools, teacherSchoolProfile]);
 
   useEffect(() => {
     if (school) {
@@ -81,17 +85,17 @@ function AssignSubject() {
   // }, [classesList.value]);
 
   useEffect(() => {
-    if (teacher) {
+    if (teacherSchoolProfile) {
       let classesList = [];
-      for (let i = 0; i < teacher.classes.length; i++) {
+      for (let i = 0; i < teacherSchoolProfile.class_profiles.length; i++) {
         classesList.push({
-          value: teacher.classes[i].class.id,
-          title: `${teacher.classes[i].class.section.name} ${teacher.classes[i].class.index}`,
+          value: teacherSchoolProfile.class_profiles[i].class.id,
+          title: `${teacherSchoolProfile.class_profiles[i].class.section.name} ${teacherSchoolProfile.class_profiles[i].class.index}`,
         });
       }
       setClassesList((current) => ({ options: classesList }));
     }
-  }, [teacher]);
+  }, [teacherSchoolProfile]);
 
   useEffect(() => {
     if (subjects.length > 0) {
@@ -104,42 +108,47 @@ function AssignSubject() {
       }
       setSubjectsList((current) => ({ options: subjectsList }));
     }
-  }, [teacher]);
+  }, [teacherSchoolProfile]);
 
   useEffect(() => {
-    if (teachers) {
-      setTeacher(
-        () => teachers.filter((teacher, _) => teacher.teacher == teacherId)[0]
+    if (teacherSchoolProfiles) {
+      setTeacherSchoolProfile(
+        () =>
+          teacherSchoolProfiles.filter(
+            (teacherSchoolProfile, _) =>
+              teacherSchoolProfile.teacher.id == teacherId &&
+              teacherSchoolProfile.school == schoolId
+          )[0]
       );
     }
-  }, [teachers]);
+  }, [teacherSchoolProfiles]);
 
   useEffect(() => {
-    if (teacher) {
+    if (teacherSchoolProfile) {
       setAssignSubjectForm((current) => ({
         ...current,
-        teacher_id: teacher.teacher,
+        teacher_id: teacherSchoolProfile.teacher.id,
       }));
-      if (teacher.classes.length > 0) {
+      if (teacherSchoolProfile.class_profiles.length > 0) {
         let classesList = [];
-        for (let i = 0; i < teacher.classes.length; i++) {
+        for (let i = 0; i < teacherSchoolProfile.class_profiles.length; i++) {
           classesList.push({
-            value: teacher.classes[i].id,
-            title: `${teacher.classes[i].name}`,
+            value: teacherSchoolProfile.class_profiles[i].id,
+            title: `${teacherSchoolProfile.class_profiles[i].name}`,
           });
         }
         setTeacherClasses((current) => ({ options: classesList }));
       }
     }
-  }, [teacher]);
+  }, [teacherSchoolProfile]);
 
   useEffect(() => {
-    if (teacher) {
-      setAssignSubjectForm((current) => ({ ...current, subject_ids: "" }))
-      setTeacherSubjects((current) => ([]));
+    if (teacherSchoolProfile) {
+      setAssignSubjectForm((current) => ({ ...current, subject_ids: "" }));
+      setTeacherSubjects((current) => []);
 
-      if (teacher.classes.length > 0) {
-        let subjectsList = teacher.classes
+      if (teacherSchoolProfile.class_profiles.length > 0) {
+        let subjectsList = teacherSchoolProfile.class_profiles
           .filter(
             (classProfile, _) =>
               classProfile.class.id == assignSubjectForm.class_id
@@ -148,7 +157,7 @@ function AssignSubject() {
             value: subject.id,
             title: subject.name,
           }));
-          setTeacherSubjects((current) => ({ options: subjectsList }));
+        setTeacherSubjects((current) => ({ options: subjectsList }));
       }
     }
   }, [assignSubjectForm.class_id]);
@@ -185,7 +194,9 @@ function AssignSubject() {
         if (response["status"] == "success") {
           toastMessage("success", "Subjects assigned successfully");
           setSchools((current) => response.schools);
-          navigate(`/admin/teacher/profile/${school.id}/${teacher.teacher}`);
+          navigate(
+            `/sms/admin/teacher/profile/${school.id}/${teacherSchoolProfile.teacher.id}`
+          );
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -213,7 +224,7 @@ function AssignSubject() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {teacher && classesList && campusesList ? (
+              {teacherSchoolProfile && classesList && campusesList ? (
                 <form
                   method="post"
                   id="application-form"
@@ -223,23 +234,24 @@ function AssignSubject() {
                 >
                   <div className="">
                     <div className="w-full">
-                      {teacher.avatar ? (
+                      {teacherSchoolProfile.user.avatar ? (
                         <img
                           className="md:w-24 md:h-24 h-20 w-20 mx-auto rounded-full"
-                          src={ENDPOINT + teacher.avatar}
-                          alt={teacher.user.first_name}
+                          src={ENDPOINT + teacherSchoolProfile.user.avatar}
+                          alt={teacherSchoolProfile.user.first_name}
                         />
                       ) : (
                         <div className="md:w-20 md:h-20 h-16 w-16 rounded-full mx-auto bg-green-200 items-center justify-center flex">
                           <span className="text-4xl">
-                            {teacher?.user?.first_name[0]}
+                            {teacherSchoolProfile?.user?.first_name[0]}
                           </span>
                         </div>
                       )}
 
                       <h2 className="text-center sm:text-2xl font-semibold mt-3">
                         {" "}
-                        {teacher.user.first_name} {teacher.user.last_name}
+                        {teacherSchoolProfile.user.first_name}{" "}
+                        {teacherSchoolProfile.user.last_name}
                       </h2>
                     </div>
 

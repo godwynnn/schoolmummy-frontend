@@ -158,7 +158,7 @@ function Apply() {
                       <Input
                         label={"Cover Letter"}
                         placeholder={"Tell employer more about you"}
-                        max_char={999}
+                        max_char={500}
                         type={"textarea"}
                         value={applicationForm?.cover_letter}
                         onChange={(value) =>

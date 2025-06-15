@@ -22,7 +22,7 @@ function Students({ students, campus }) {
             element={
               <LinkButton
                 text={"Add Student"}
-                to={`/admin/add-student/${campus?.school}/${campus?.id}`}
+                to={`/sms/admin/add-student/${campus?.school}/${campus?.id}`}
                 className="bg-blue-500 rounded-3xl hover:bg-blue-600 text-white p-2 text-sm px-5 shadow-lg"
               />
             }
@@ -58,7 +58,7 @@ function Students({ students, campus }) {
                 element={
                   <LinkButton
                     text={"Add Student"}
-                    to={`/admin/add-student/${campus?.school}/${campus?.id}`}
+                    to={`/sms/admin/add-student/${campus?.school}/${campus?.id}`}
                     className="bg-blue-500 rounded-3xl hover:bg-blue-600 text-white p-2 text-sm px-5 shadow-lg"
                   />
                 }

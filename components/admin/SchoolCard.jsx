@@ -7,10 +7,10 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 function SchoolCard({ school }) {
   return (
     <div
-      className="border rounded-xl relative lg:w-[33%] md:w-[48%] sm:w-[45%] w-[100%]
+      className="border rounded-xl relative lg:w-[48%] md:w-[48%] sm:w-[45%] w-[100%]
       border-neutral-200 bg-white hover:bg-gray-50"
     >
-      <Link className="p-5 block" to={`/admin/school/${school.id}`}>
+      <Link className="p-5 block" to={`/sms/admin/school/${school.id}`}>
         <p className="font-display mb-2 text-gray-700 font-semibold">{school.name}</p>{" "}
         <div className="flex flex-row items-center gap-3">
           <div className="rounded-full w-10 h-10 border-gray-200 border">
@@ -26,7 +26,7 @@ function SchoolCard({ school }) {
           </div>
 
           <div className="sm:w-auto flex flex-col">
-            <div className="mb-4 md:text-lg text-gray-400 flex flex-col">
+            <div className="md:text-lg text-gray-400 flex flex-col">
               <div className="flex flex-row gap-2 items-center">
                 <UsersIcon width={15} color="black" />
                 <div className="capitalize  text-sm">{school.gender}</div>

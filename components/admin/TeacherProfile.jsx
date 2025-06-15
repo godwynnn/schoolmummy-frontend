@@ -10,50 +10,74 @@ import ConfirmDialog from "../ConfirmDialog";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { useNavigate } from "react-router-dom";
 import CircularLoading from "../CircularLoading";
+import { ArrowForwardOutlined, ArrowRightOutlined } from "@mui/icons-material";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
-function TeacherProfile({ teacher, teacherCampuses, school }) {
-  const { isLoading, setIsLoading } = useLoadingContext();
-  const { schools, setSchools } = useSchoolsContext();
-  const [teacherClasses, setTeacherClasses] = useState([]);
-  const [teacherSubjects, setTeacherSubjects] = useState([]);
-  const [teacherAdminCampuses, setTeacherAdminCampuses] = useState([]);
+function TeacherProfile({ teacherSchoolProfile, school }) {
+  const { setIsLoading } = useLoadingContext();
+  const { setSchools } = useSchoolsContext();
+  const [teacher, setTeacher] = useState(null);
+  const [teacherSubjects, setTeacherSubjects] = useState(null);
+  const [teacherAdminCampuses, setTeacherAdminCampuses] = useState(null);
+  const [schoolCampusProfiles, setSchoolCampusProfiles] = useState(null);
+  const [schoolClassProfiles, setSchoolClassProfiles] = useState(null);
   const { confirmStatus, setConfirmStatus } = useConfirmContext();
   const navigate = useNavigate();
+  // useEffect(() => {
+  //   if (teacher) {
+  //     if (teacher.class_profiles.length > 0) {
+  //       let classesList = [];
+  //       for (let i = 0; i < teacher.class_profiles.length; i++) {
+  //         classesList.push(
+  //           `${teacher.class_profiles[i].class.section.name} ${teacher.class_profiles[i].class.index}`
+  //         );
+  //       }
+  //       setTeacherClasses((current) => classesList);
+  //     }
+  //   }
+  // }, [teacher]);
 
   useEffect(() => {
-    if (teacher) {
-      if (teacher.classes.length > 0) {
-        let classesList = [];
-        for (let i = 0; i < teacher.classes.length; i++) {
-          classesList.push(
-            `${teacher.classes[i].class.section.name} ${teacher.classes[i].class.index}`
-          );
-        }
-        setTeacherClasses((current) => classesList);
+    if (teacherSchoolProfile) {
+      setTeacher((current) => teacherSchoolProfile.teacher);
+    }
+  }, [teacherSchoolProfile]);
+
+  useEffect(() => {
+    if (teacherSchoolProfile) {
+      if (teacherSchoolProfile.campus_profiles.length > 0) {
+        setSchoolCampusProfiles(
+          (current) => teacherSchoolProfile.campus_profiles
+        );
       }
     }
-  }, [teacher]);
+  }, [teacherSchoolProfile]);
 
   useEffect(() => {
-    if (teacher) {
-      if (teacher.subjects?.length > 0) {
-        let subjectsList = [];
-        for (let i = 0; i < teacher.subjects?.length; i++) {
-          subjectsList.push(`${teacher.subjects[i]}`);
-        }
-        setTeacherSubjects((current) => subjectsList);
+    if (teacherSchoolProfile) {
+      if (teacherSchoolProfile.class_profiles.length > 0) {
+        setSchoolClassProfiles(
+          (current) => teacherSchoolProfile.class_profiles
+        );
       }
     }
-  }, [teacher]);
+  }, [teacherSchoolProfile]);
 
   useEffect(() => {
-    if (teacher) {
+    if (teacherSchoolProfile) {
+      if (teacherSchoolProfile.subjects?.length > 0) {
+        setTeacherSubjects((current) => teacherSchoolProfile.subjects);
+      }
+    }
+  }, [teacherSchoolProfile]);
+
+  useEffect(() => {
+    if (teacherSchoolProfile) {
       setTeacherAdminCampuses((_) =>
-        teacher.campus_profiles.filter((campus) => campus.is_admin)
+        teacherSchoolProfile.campus_profiles.filter((campus) => campus.is_admin)
       );
     }
-  }, [teacher]);
+  }, [teacherSchoolProfile]);
 
   const removeTeacherFromSchool = () => {
     setIsLoading(() => true);
@@ -66,7 +90,7 @@ function TeacherProfile({ teacher, teacherCampuses, school }) {
         if (response["status"] == "success") {
           toastMessage("success", "Teacher removed successfully");
           setSchools((current) => response.schools);
-          navigate(`/admin/school/${school.id}`);
+          navigate(`/sms/admin/school/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -78,12 +102,13 @@ function TeacherProfile({ teacher, teacherCampuses, school }) {
   };
   return (
     <>
-      {teacher && teacherCampuses && school ? (
+      {teacher && school ? (
         <div className="w-full text-xs">
-          {teacher.avatar ? (
+          <div>
+          {teacher.user.avatar ? (
             <img
               className="md:w-20 md:h-20 h-16 w-16 mx-auto rounded-full"
-              src={ENDPOINT + teacher.avatar}
+              src={ENDPOINT + teacher.user.avatar}
               alt={teacher.user.first_name}
             />
           ) : (
@@ -92,75 +117,71 @@ function TeacherProfile({ teacher, teacherCampuses, school }) {
             </div>
           )}
 
-          <h2 className="text-center sm:text-2xl font-semibold mt-3">
+          <p className="text-center text-lg md:text-2xl font-semibold mt-3">
             {" "}
             {teacher.user.first_name} {teacher.user.last_name}
-          </h2>
-          <p className="text-center text-gray-600 mt-1">
-            {" "}
-            {teacher.current_class?.section.name} {teacher.current_class?.index}
           </p>
+          <div className="text-center">
+            <LinkButton text={'View Professional Profile'} to={`/${teacher.user.username}`} />
+          </div>
+          </div>
           <div className=" flex flex-col gap-3 capitalize mt-5">
             <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
-              <p className="font-semibold bg-blue-50 text-sm rounded-md p-1 px-2">
-                Personal Information
-              </p>
+              <p className="font-semibold md:text-lg">Personal Information</p>
             </div>
             <div className="p-2">
               <div className="flex flex-wrap gap-5">
                 <p className="font-semibold">Gender:</p>{" "}
-                <p>{teacher?.gender}</p>
+                <p>{teacher?.user.gender}</p>
               </div>
-              <div className="flex flex-wrap gap-5">
+              {/* <div className="flex flex-wrap gap-5">
                 <p className="font-semibold">Email address:</p>{" "}
                 <p className=" normal-case">{teacher?.email}</p>
-              </div>
-              {/* <LinkButton to={`/admin/teacher/profile/edit/${teacher.teacher}`} text={"Edit Teacher Profile"} /> */}
+              </div> */}
+              {/* <LinkButton to={`/sms/admin/teacher/profile/edit/${teacher.teacher}`} text={"Edit Teacher Profile"} /> */}
             </div>
           </div>
 
           <div className="flex flex-col gap-3 capitalize mt-5">
             <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
-              <p className="font-semibold bg-blue-50 text-sm rounded-md p-1 px-2">
-                School Profile
-              </p>
+              <p className="font-semibold md:text-lg">School Profile</p>
             </div>
 
-            <div className="border-b border-neutral-200 bg-gray-100 p-3 rounded-lg">
+            {/* <div className="border-b border-neutral-200 bg-gray-100 p-3 rounded-lg">
               <div className="flex flex-wrap gap-5">
                 <span className="font-semibold"> School:</span>
                 <span>{teacher ? school?.name : "Not assigned"}</span>
               </div>
               {schools.length > 1 && (
                 <LinkButton
-                  icon={<ArrowRightIcon width={18} />}
-                  to={`/admin/assign/school/${teacher.teacher}`}
+                  icon={<ArrowForwardOutlined />}
+                  to={`/sms/admin/assign/school/${teacher.id}`}
                   text={`${
                     school ? "Transfer to another School" : "Assign School"
                   }`}
                   className={"py-1 mt-5"}
                 />
               )}
-            </div>
+            </div> */}
             <div className=" bg-gray-100 p-3 rounded-lg">
               <div className="flex flex-wrap gap-5">
                 <span className="font-semibold">
                   {" "}
-                  {teacherCampuses?.length > 1 ? "Campuses" : "Campus"} :
+                  {schoolCampusProfiles?.length > 1 ? "Campuses" : "Campus"} :
                 </span>{" "}
                 <span>
-                  {teacherCampuses?.length > 0
-                    ? teacherCampuses
+                  {schoolCampusProfiles?.length > 0
+                    ? schoolCampusProfiles
                         .map((campus) => campus.campus.name)
                         .join(", ")
                     : "Not assigned"}
                 </span>
               </div>
               <LinkButton
-                to={`/admin/assign/campus/${school?.id}/${teacher.teacher}`}
+                to={`/sms/admin/assign/campus/${school?.id}/${teacher.id}`}
                 text={`${
-                  teacherCampuses?.length > 0
-                    ? "Change Campus"
+                  schoolCampusProfiles?.length > 0
+                    ? "Transfer Teacher"
                     : "Assign Campus"
                 }`}
                 className={"py-1 mt-5"}
@@ -170,16 +191,23 @@ function TeacherProfile({ teacher, teacherCampuses, school }) {
               <div className="flex flex-wrap gap-5">
                 <span className="font-semibold"> Classes:</span>{" "}
                 <span>
-                  {teacher?.classes.length
-                    ? teacherClasses.join(", ")
+                  {teacherSchoolProfile.campus_profiles?.length
+                    ? teacherSchoolProfile.class_profiles
+                        .map(
+                          (class_profile, _) =>
+                            `${class_profile.class.section.name} ${class_profile.class.index}`
+                        )
+                        .join(", ")
                     : "Not assigned"}
                 </span>
               </div>
-              {teacher?.campus_profiles.length > 0 ? (
+              {teacherSchoolProfile.campus_profiles?.length > 0 ? (
                 <LinkButton
-                  to={`/admin/assign/class/${teacher.teacher}`}
+                  to={`/sms/admin/assign/class/${school.id}/${teacher.id}`}
                   text={
-                    teacher.classes.length ? "Change Classes" : "Assign Classes"
+                    teacherSchoolProfile.campus_profiles?.length
+                      ? "Change Classes"
+                      : "Assign Classes"
                   }
                   className={"py-1 mt-5"}
                 />
@@ -195,16 +223,16 @@ function TeacherProfile({ teacher, teacherCampuses, school }) {
               <div className="flex flex-wrap gap-5">
                 <span className="font-semibold"> Subjects:</span>{" "}
                 <span>
-                  {teacher?.subjects?.length
+                  {teacherSubjects?.length
                     ? teacherSubjects.join(", ")
                     : "Not assigned"}
                 </span>
               </div>
 
               <LinkButton
-                to={`/admin/assign/subject/${teacher.teacher}`}
+                to={`/sms/admin/assign/subject/${school.id}/${teacher.id}`}
                 text={
-                  teacher?.subjects?.length
+                  teacherSubjects?.length
                     ? "Change Subjects"
                     : "Assign Subjects"
                 }
@@ -214,35 +242,35 @@ function TeacherProfile({ teacher, teacherCampuses, school }) {
           </div>
           <div className="rounded-3xl flex flex-col gap-3 mt-5">
             <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
-              <p className="font-semibold bg-blue-50 text-sm rounded-md p-1 px-2">
-                Access and Privileges
-              </p>
+              <p className="font-semibold md:text-lg">Access and Privileges</p>
             </div>
             <div className="border-b border-neutral-200 bg-gray-100 p-3 rounded-lg">
               <div className="flex flex-wrap gap-5">
                 <span className="font-semibold"> Administrator</span>
               </div>
-              {teacherAdminCampuses.length > 0 ? (
+              {teacherAdminCampuses?.length > 0 ? (
                 <>
                   <p>
                     This Teacher is an Administrator for the following
                     campus(es)
                   </p>
 
-                  <p>
-                    {teacherAdminCampuses
-                      .map((campus, _) => campus.campus.name)
-                      .join(", ")}
-                  </p>
+                  <div className="flex flex-row flex-wrap gap-1 leading-none">
+                    {teacherAdminCampuses.map((campus, _) => (
+                      <span className="text-xs leading-none text-white rounded-full bg-black px-2 py-1 leading-none flex items-center">
+                        {campus.campus.name}
+                      </span>
+                    ))}
+                  </div>
                 </>
               ) : (
                 <p>This Teacher does not have any Administrator privilege</p>
               )}
               {
                 <LinkButton
-                  to={`/admin/make-campus-admin/${school.id}/${teacher.teacher}`}
+                  to={`/sms/admin/make-campus-admin/${school.id}/${teacher.id}`}
                   text={`${
-                    teacherAdminCampuses.length > 0
+                    teacherAdminCampuses?.length > 0
                       ? "Change Admin privilege"
                       : "Add Admin privilege"
                   }`}

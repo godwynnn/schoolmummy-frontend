@@ -1,5 +1,3 @@
-import { UserIcon } from "@heroicons/react/20/solid";
-import { BriefcaseIcon } from "@heroicons/react/24/outline";
 import {
   DateRangeOutlined,
   HomeOutlined,
@@ -7,7 +5,6 @@ import {
   PersonOutline,
   WorkOutline,
 } from "@mui/icons-material";
-import React from "react";
 import { Link } from "react-router-dom";
 import formatCurrency from "../../utils/formatCurrency";
 
@@ -18,7 +15,7 @@ function JobCard({ job }) {
     <div className="border-t border-gray-200 w-full text-sm">
       <div className="flex flex-col flex-1 w-full">
         <Link
-          className="hover:bg-gray-100 block md:p-5 p-3 flex flex-row gap-2 flex-wrap items-start"
+          className="hover:bg-gray-100 block md:p-3 p-2 flex flex-row gap-2 flex-wrap items-start"
           to={`/job/detail/${job.id}`}
         >
           <div className="flex-1 flex-col flex gap-1">

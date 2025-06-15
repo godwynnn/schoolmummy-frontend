@@ -29,7 +29,7 @@ export default function ConfirmDialog() {
       >
         <DialogTitle
           id="alert-dialog-title"
-          className={`${confirmStatus.status == "danger" && "text-red-500"}`}
+          className={`${confirmStatus.status == "danger"? "text-red-500":'text-teal-600'}`}
         >
           {confirmStatus.title}
         </DialogTitle>

@@ -15,6 +15,8 @@ import { School } from "@mui/icons-material";
 import RequestCard from "../../components/RequestCard";
 import Button from "../../components/Button";
 import LinkButton from "../../components/LinkButton";
+import { UseStudentsContext } from "../../contexts/admin/StudentsContext";
+import { useTeacherSchoolProfilesContext } from "../../contexts/admin/TeacherSchoolProfilesContext";
 
 function Dashboard() {
   document.title = "Dashboard - SchoolMummy";
@@ -23,9 +25,11 @@ function Dashboard() {
   const { schools } = useSchoolsContext();
   const { user } = useUserContext();
   const { dashboard } = useDashboardContext();
+  const { students } = UseStudentsContext();
+  const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   // const schools = '';
   return (
-    <div className="">
+    <div className="md:p-5 p-3">
       <div className="">
         <span className="text-2xl font-semibold">Dashboard</span>
       </div>
@@ -44,27 +48,27 @@ function Dashboard() {
             <div className="flex flex-wrap flex-row justify-between gap-2 w-full">
               <OverviewCard
                 number={
-                  dashboard?.teachers?.length > 999
-                    ? dashboard?.teachers?.length / 1000 + "K"
-                    : dashboard?.teachers?.length
+                  teacherSchoolProfiles?.length > 999
+                    ? teacherSchoolProfiles?.length / 1000 + "K"
+                    : teacherSchoolProfiles?.length
                 }
                 title={"Teachers"}
                 Icon={UsersIcon}
               />
               <OverviewCard
                 number={
-                  dashboard?.students?.length > 999
-                    ? dashboard?.students?.length / 1000 + "K"
-                    : dashboard?.students?.length
+                  students?.length > 999
+                    ? students?.length / 1000 + "K"
+                    : students?.length
                 }
                 title={"Students"}
                 Icon={School}
               />
               <OverviewCard
                 number={
-                  dashboard?.schools?.length > 999
-                    ? dashboard?.schools?.length / 1000 + "K"
-                    : dashboard?.schools?.length
+                  schools?.length > 999
+                    ? schools?.length / 1000 + "K"
+                    : schools?.length
                 }
                 title={"Schools"}
                 Icon={BuildingOfficeIcon}
@@ -100,7 +104,7 @@ function Dashboard() {
             For You
           </span>
           <Link
-            to={"/admin/for-you"}
+            to={"sms/admin/for-you"}
             className="text-black hover:bg-gray-100 px-2 rounded-full text-sm p-1"
           >
             See all

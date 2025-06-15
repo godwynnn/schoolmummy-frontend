@@ -47,10 +47,13 @@ function StudentProfile({ student }) {
           <div className="flex flex-wrap gap-5">
             <p className="font-semibold">Mode:</p> <p>{student?.mode}</p>
           </div>
+          <div>
+
           <LinkButton
-            to={`/admin/student/profile/edit/${student.id}`}
+            to={`/sms/admin/student/profile/edit/${student.id}`}
             text={"Edit Student Profile"}
           />
+          </div>
         </div>
         <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize mt-5 bg-gray-50">
           <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">

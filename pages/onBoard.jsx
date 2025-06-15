@@ -28,7 +28,7 @@ function OnBoard() {
           setNavProp(() => null);
         } else if (user.is_student) navigate("/student/dashboard");
         else if (user.is_teacher) navigate("/teacher/dashboard");
-        else if (user.is_admin) navigate("/admin/dashboard");
+        else if (user.is_admin) navigate("sms/admin/dashboard");
         else {
           setIsLoading(() => false);
           navigate("auth/choose-profile");

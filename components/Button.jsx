@@ -19,8 +19,8 @@ function Button({
             ? "bg-gray-300"
             : `${
                 backgroundColor || "bg-teal-500"
-              } ${hoverBackgroundColor || 'hover:bg-teal-600'} cursor-pointer `
-        } font-semibold text-sm
+              } ${hoverBackgroundColor || 'hover:bg-teal-400'} cursor-pointer `
+        } font-semibold text-xs md:text-sm
       
     p-2 px-5 rounded-full `}
       >

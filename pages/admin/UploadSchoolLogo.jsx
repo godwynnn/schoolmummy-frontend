@@ -41,7 +41,7 @@ function UploadSchoolLogo() {
         if (response["status"] == "success") {
           toastMessage("success", "Logo uploaded successfully");
           setSchools((current) => response.schools);
-          navigate(`/admin/school/${schoolId}`);
+          navigate(`/sms/admin/school/${schoolId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

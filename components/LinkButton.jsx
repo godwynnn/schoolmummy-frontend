@@ -15,9 +15,9 @@ function LinkButton({
     <Link
       replace={replace}
       to={to}
-      className={`inline-block ${className} ${backgroundColor} hover:${hoverBackgroundColor} bg-teal-500 capitalize  hover:bg-teal-600 
+      className={`inline-block ${className} ${backgroundColor} hover:${hoverBackgroundColor} bg-teal-500 capitalize  hover:bg-teal-400 
     ${textColor} text-white rounded-full ${
-        size == "small" ? "text-xs py-2 px-3" : "text-sm py-2 px-5"
+        size == "small" ? "text-xs py-2 px-3" : "text-xs md:text-sm py-2 px-5"
       } font-semibold `}
     >
       <span className="capitalize"> {text}</span>{" "}

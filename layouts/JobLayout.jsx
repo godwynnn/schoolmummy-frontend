@@ -17,6 +17,7 @@ import {
 import SideNav from "../components/Sidenav";
 import LayoutContainer from "../components/LayoutContainer";
 import {
+  FileOpenOutlined,
   GamepadOutlined,
   PersonOutline,
   SmartToyOutlined,
@@ -29,6 +30,7 @@ function JobLayout({ title }) {
 
   const teacherMenuItems = [
     { title: "Listings", icon: BriefcaseIcon, to: "/job/list" },
+    { title: "Applications", icon: FileOpenOutlined, to: "/job/me" },
   ];
   const adminMenuItems = [
     { title: "My Jobs", icon: BriefcaseIcon, to: "/job/my" },

@@ -8,13 +8,13 @@ function Menu() {
   return (
     <>
       <li className="">
-      <Link to={'/admin/dashboard'} className="flex-col flex justify-items-center items-center hover:bg-teal-100 rounded-2xl p-3" href="">
+      <Link to={'sms/admin/dashboard'} className="flex-col flex justify-items-center items-center hover:bg-teal-100 rounded-2xl p-3" href="">
           <HomeIcon width={20} color="black" />
           <span className="text-sm">Dashboard</span>{" "}
         </Link>
       </li>
       <li className="">
-        <Link to={'/admin/schools'} className="flex-col flex justify-items-center items-center hover:bg-teal-100 rounded-2xl p-3" href="">
+        <Link to={'sms/admin/schools'} className="flex-col flex justify-items-center items-center hover:bg-teal-100 rounded-2xl p-3" href="">
           <BuildingOfficeIcon width={20} color="black"></BuildingOfficeIcon>
           <span className="text-sm">Schools</span>{" "}
         </Link>

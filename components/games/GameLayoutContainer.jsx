@@ -20,7 +20,6 @@ function GameLayoutContainer({
   } = useResizeObserver();
   const { isLoading } = useLoadingContext();
   const { theme } = useThemeContext();
-
   return (
     <div
       className="flex flex-row h-screen"

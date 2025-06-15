@@ -19,6 +19,7 @@ function Campus() {
   const schoolId = params.sid;
   const campusId = params.cid;
   document.title = `${campus?.name} - SchoolMummy`
+  console.log(campus)
   useEffect(() => {
     if (schools) {
       setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);
@@ -36,7 +37,7 @@ function Campus() {
   useEffect(() => {
     if (school) {
       setTeachers(
-        (_) => school.teachers?.filter((teacher) => teacher.campus_profiles.filter((profile,_)=>profile.campus.id == campusId)[0])
+        (_) => school.teacherProfiles?.filter((teacher) => teacher.campus_profiles.filter((profile,_)=>profile.campus.id == campusId)[0])
       );
     }
   }, [school]);
@@ -44,7 +45,7 @@ function Campus() {
   const [activeTab, setActiveTab] = useState(0);
 
   return (
-    <div className="relative container" ref={ref}>
+    <div className="md:p-5 p-2" ref={ref}>
           <div className="">
             <p className="text-2xl font-semibold">
               <span className="font-semibold">{campus?.name}</span> -{" "}
@@ -129,7 +130,7 @@ function Campus() {
             {campus && (
               <>
               <TabPanel>
-                <Students students={campus.students} campus={campus}></Students>
+                <Students students={campus?.students} campus={campus}></Students>
               </TabPanel>
            
             <TabPanel>

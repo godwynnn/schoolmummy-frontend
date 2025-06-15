@@ -8,10 +8,11 @@ function CampusSettings({ campus, school }) {
       <div className="p-5 capitalize">
         <div>
 
-        <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
+        <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-1">
           <p className="font-semibold text-lg">Profile</p>
         </div>
-        <div className="flex flex-wrap gap-5">
+
+        <div className="flex flex-wrap gap-5 mt-3">
           <p className="font-semibold">Name:</p> <p>{campus?.name}</p>
         </div>
         <div className="flex flex-wrap gap-5">
@@ -27,16 +28,16 @@ function CampusSettings({ campus, school }) {
         </div>
         <div className="mt-3">
           <LinkButton
-            to={`/admin/campus/edit/${school.id}/${campus.id}`}
+            to={`/sms/admin/campus/edit/${school.id}/${campus.id}`}
             text={"Edit Profile"}
           />
         </div>
       </div>
       <div className="mt-5 p-5">
-        <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
+        <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-1">
           <p className="font-semibold text-lg">Location</p>
         </div>
-        <div className="">
+        <div className="mt-3">
           <p>
             This Camus is located at{" "}
             <strong>
@@ -48,7 +49,7 @@ function CampusSettings({ campus, school }) {
         <div className="mt-3">
 
         <LinkButton
-          to={`/admin/campus/set-location/${school.id}/${campus.id}`}
+          to={`/sms/admin/campus/set-location/${school.id}/${campus.id}`}
           text={"Update Location"}
         />
         </div>

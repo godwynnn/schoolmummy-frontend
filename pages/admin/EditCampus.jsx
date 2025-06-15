@@ -137,7 +137,7 @@ function EditCampus() {
         if (response["status"] == "success") {
           toastMessage("success", "Campus edited successfully");
           setSchools((current) => response.schools);
-          navigate(`/admin/campus/${schoolId}/${campusId}`)
+          navigate(`/sms/admin/campus/${schoolId}/${campusId}`)
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -148,11 +148,11 @@ function EditCampus() {
       });
   };
   return (
-    <section className="">
-      <div className="container border-b border-b-gray-200 pb-3 mb-10 w-full">
-        <p className="text-lg">Edit Campus</p>
+    <section className="md:p-5 p-2">
+      <div className="">
+        <p className="text-xl font-semibold">Edit Campus</p>
       </div>
-      <div className="mt-5">
+      <div className="mt-10">
         <div className="flex items-center flex-col">
           <div
             className="border-gray-300 border p-4 w-full rounded-2xl flex-col flex items-center flex-1"

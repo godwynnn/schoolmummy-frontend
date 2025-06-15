@@ -11,10 +11,10 @@ import { useGeolocated } from "react-geolocated";
 import { useModalContext } from "../../contexts/ModalContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { CircularProgress } from "@mui/material";
-import { UseTeachersContext } from "../../contexts/admin/TeachersContext";
 import { UseClassesContext } from "../../contexts/admin/ClassesContext";
 import CircularLoading from "../../components/CircularLoading";
 import { ENDPOINT } from "../../utils/env";
+import { useTeacherSchoolProfilesContext } from "../../contexts/admin/TeacherSchoolProfilesContext";
 
 function AssignSchool() {
   const {
@@ -27,7 +27,7 @@ function AssignSchool() {
   const [school, setSchool] = useState('');
   const [campus, setCampus] = useState(false);
   const [teacher, setTeacher] = useState(false);
-  const { teachers } = UseTeachersContext();
+  const { teachers } = useTeacherSchoolProfilesContext();
   const params = useParams();
   const teacherId = params.tid;
   const [classesList, setClassesList] = useState({ value: "" });
@@ -147,7 +147,7 @@ function AssignSchool() {
         if (response["status"] == "success") {
           toastMessage("success", "School assigned successfully");
           setSchools((current) => response.schools);
-          navigate(`/admin/assign/campus/${school.id}/${teacher.id}`,{replace:true});
+          navigate(`/sms/admin/assign/campus/${school.id}/${teacher.id}`,{replace:true});
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

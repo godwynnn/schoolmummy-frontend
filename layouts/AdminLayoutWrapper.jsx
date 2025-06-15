@@ -4,7 +4,7 @@ import { SchoolsContextProvider } from "../contexts/admin/SchoolsContext";
 import AdminLayout from "./AdminLayout";
 import { StudentsContextProvider } from "../contexts/admin/StudentsContext";
 import { CampusesContextProvider } from "../contexts/admin/CampusesContext";
-import { TeachersContextProvider } from "../contexts/admin/TeachersContext";
+import { TeachersContextProvider } from "../contexts/admin/TeacherSchoolProfilesContext";
 import { ClassesContextProvider } from "../contexts/admin/ClassesContext";
 import { DashboardContextProvider } from "../contexts/admin/DashboardContext";
 

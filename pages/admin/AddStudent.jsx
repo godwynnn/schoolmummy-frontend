@@ -156,7 +156,7 @@ function AddStudent() {
         if (response["status"] == "success") {
           toastMessage("success", "Student added successfully");
           setSchools((current) => response.schools);
-          navigate(`/admin/campus/${campus?.school}/${campus?.id}`);
+          navigate(`/sms/admin/campus/${campus?.school}/${campus?.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

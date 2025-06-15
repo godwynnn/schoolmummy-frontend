@@ -3,17 +3,17 @@ import "react-toastify/dist/ReactToastify.css";
 import { TeacherPlanContextProvider } from "../contexts/teacher/TeacherPlanContext";
 import JobLayout from "./JobLayout";
 import { InvoicesContextProvider } from "../contexts/InvoicesContext";
-import { TeacherJobApplicationsContextProvider } from "../contexts/teacher/TeacherJobApplicationsContext";
+import { ApplicationsContextProvider } from "../contexts/job/ApplicationsContext";
 
 function JobLayoutWrapper() {
   return (
     <>
       <InvoicesContextProvider>
-        <TeacherJobApplicationsContextProvider>
+        <ApplicationsContextProvider>
           <TeacherPlanContextProvider>
             <JobLayout />
           </TeacherPlanContextProvider>
-        </TeacherJobApplicationsContextProvider>
+        </ApplicationsContextProvider>
       </InvoicesContextProvider>
     </>
   );

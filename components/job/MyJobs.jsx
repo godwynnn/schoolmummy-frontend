@@ -30,7 +30,7 @@ function MyJobs() {
         <LinkButton
           to={"/job/admin/create"}
           text={"Create Job"}
-          icon={<AddOutlined fontSize="small" />}
+          // icon={<AddOutlined fontSize="small" />}
         />
       </div>
       {jobs != null ? (

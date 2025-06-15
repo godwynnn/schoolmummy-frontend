@@ -1,6 +1,4 @@
-import {
-  CheckOutlined,
-} from "@mui/icons-material";
+import { CheckOutlined } from "@mui/icons-material";
 import React from "react";
 import LinkButton from "./LinkButton";
 import formatCurrency from "../utils/formatCurrency";
@@ -18,6 +16,11 @@ function JobInfo({ job, jobApplication }) {
             <p className="font-semibold  text-gray-900 leading-none md:text-xl text-lg">
               {job.title}
             </p>
+            {job.school && job.campus && (
+              <p className="leading-none">
+                {job.campus.name}, {job.school.name}
+              </p>
+            )}
             <p className=" text-gray-400 leading-none text-sm">
               {job.location}
             </p>

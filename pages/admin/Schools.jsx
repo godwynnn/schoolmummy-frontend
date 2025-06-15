@@ -6,14 +6,15 @@ import { MapPinIcon } from "@heroicons/react/24/outline";
 import { PlusCircleIcon } from "@heroicons/react/20/solid";
 import SchoolCard from "../../components/admin/SchoolCard";
 import UpgradeWrapper from "../../components/UpgradeWrapper";
+import { Add } from "@mui/icons-material";
 
 function Schools() {
   const { user } = useUserContext();
   const { schools } = useSchoolsContext();
   return (
-    <div className="flex flex-col">
+    <div className="md:p-5 p-3">
       <div className="">
-        <span className="text-2xl font-semibold">My Schools</span>
+        <p className="text-xl font-semibold">My Schools</p>
       </div>
 
       <div className="w-max mt-10">
@@ -23,9 +24,8 @@ function Schools() {
           limits={[{plan:'free',limit:1},{plan:'basic',limit:1}]}
           element={
             <Link
-              to={"/admin/add-school"}
+              to={"sms/admin/add-school"}
               text={"Add School"}
-              icon={<PlusCircleIcon width={22} />}
             />
           }
         />
@@ -46,7 +46,7 @@ function Schools() {
 
             <p className="mt-10">
               <Link
-                to={"/admin/add-school"}
+                to={"sms/admin/add-school"}
                 text={"Add School"}
                 icon={<PlusCircleIcon width={22} />}
               />

@@ -15,8 +15,22 @@ function CreatePins({ campus, setPins }) {
     number: "",
   });
 
-  const [btnDisabled, setBtnDisabled] = useState(false);
+
+  const [btnDisabled, setBtnDisabled] = useState(true);
   const { isLoading, setIsLoading } = useLoadingContext();
+
+    useEffect(() => {
+      let emptyFields = 0;
+      Object.entries(createPinsForm).forEach((entry) => {
+        const [key, value] = entry;
+        if (!value) {
+          emptyFields++;
+        }
+      });
+  
+      if (emptyFields) setBtnDisabled(() => true);
+      else setBtnDisabled(() => false);
+    }, [createPinsForm]);
 
   const submitCreatePinsForm = (e) => {
     e.preventDefault();
@@ -47,7 +61,7 @@ function CreatePins({ campus, setPins }) {
       onSubmit={submitCreatePinsForm}
       className="relative bg-white rounded-lg "
     >
-      <div className="grid grid-cols-3 gap-3 mt-3">
+      <div className="mt-3">
         <div className="">
           <label
             for="ca"
@@ -57,10 +71,11 @@ function CreatePins({ campus, setPins }) {
             Number of PINS
           </label>
           <Input
+          placeholder={'E.g 100'}
             type={"number"}
             value={createPinsForm?.number}
             onChange={(value) =>
-              setCreatePinsForm((current) => ({ ...current, number: value }))
+              setCreatePinsForm((current) => ({ ...current, number: Number(value) }))
             }
           />
         </div>

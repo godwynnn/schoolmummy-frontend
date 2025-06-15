@@ -19,18 +19,6 @@ import GameHeader from "../components/games/GameHeader";
 function GameLayout() {
   const { user } = useUserContext();
   const navigate = useNavigate();
-  useEffect(() => {
-    if (!user) {
-      navigate("/auth/login");
-    }
-  }, [user]);
-
-  // useEffect(() => {
-  //   if (user && !plan) {
-  //     navigate("/upgrade");
-  //   }
-  // },);
-
   const menuItems = [
     { title: "Basic", icon: GamepadOutlined, to: "/games" },
     { title: "Settings", icon: Settings, to: "/games/settings" },

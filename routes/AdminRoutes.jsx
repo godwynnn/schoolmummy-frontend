@@ -33,7 +33,7 @@ import Jobs from "../pages/admin/Job";
 
 const AdminRoutes =
   <Route
-    path="/admin"
+    path="/sms/admin"
     element={<Authenticator element={<AdminLayoutWrapper />} />}
   >
     <Route index element={<Dashboard />} />
@@ -54,8 +54,8 @@ const AdminRoutes =
     <Route path="campus/set-location/:sid/:cid" element={<SetCampusLocation />} />
     <Route path="campus/edit/:sid/:cid" element={<EditCampus />} />
     <Route path="assign/school/:tid" element={<AssignSchool />} />
-    <Route path="assign/class/:tid" element={<AssignClass />} />
-      <Route path="assign/subject/:tid" element={<AssignSubject />} />
+    <Route path="assign/class/:sid/:tid" element={<AssignClass />} />
+      <Route path="assign/subject/:sid/:tid" element={<AssignSubject />} />
       <Route path="invite-teacher" element={<InviteTeacher />} />
   
     <Route path="make-campus-admin/:sid/:tid" element={<MakeCampusAdmin />} />

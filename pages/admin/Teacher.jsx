@@ -5,39 +5,42 @@ import Button from "../../components/Button";
 import { TrashIcon } from "@heroicons/react/20/solid";
 import LinkButton from "../../components/LinkButton";
 import TeacherProfile from "../../components/admin/TeacherProfile";
-import { UseTeachersContext } from "../../contexts/admin/TeachersContext";
 import CircularLoading from "../../components/CircularLoading";
 import { UseCampusesContext } from "../../contexts/admin/CampusesContext";
 import { Tab, TabList, TabPanel, Tabs } from "react-tabs";
 import useResizeObserver from "use-resize-observer";
+import { useTeacherSchoolProfilesContext } from "../../contexts/admin/TeacherSchoolProfilesContext";
 
 function Teacher() {
   const { schools } = useSchoolsContext();
   const { campuses } = UseCampusesContext();
-  const { teachers } = UseTeachersContext();
+  const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   const [school, setSchool] = useState(null);
   const [teacherCampuses, setTeacherCampuses] = useState(null);
+  const [teacherSchoolProfile, setTeacherSchoolProfile] = useState(null);
   const [teacherClasses, setTeacherClasses] = useState(null);
-  const [teacher, setTeacher] = useState(null);
+  const [teacherProfiles, setTeacherProfiles] = useState(null);
   const params = useParams();
   const teacherId = params.id;
   const schoolId = params.sid;
-
+document.title = `${teacherSchoolProfile?.teacher.user.first_name} ${teacherSchoolProfile?.teacher.user.first_name} - SchoolMummy`
   useEffect(() => {
-    if (teachers) {
-      setTeacher(
-        (_) => teachers.filter((teacher) => teacher.teacher == teacherId)[0]
+    if (teacherSchoolProfiles) {
+      setTeacherSchoolProfile(
+        (_) => teacherSchoolProfiles.filter((profile) => profile.teacher.id == teacherId && profile.school == schoolId)[0]
       );
     }
-  }, [schools, school, teacherId]);
+  }, [teacherSchoolProfiles,schools,schoolId, teacherId]);
 
-  useEffect(() => {
-    if (teacher) {
-      setTeacherCampuses((_) =>
-        teacher?.campus_profiles.map((campus) => campus)
-      );
-    }
-  }, [teacher, campuses]);
+  // useEffect(() => {
+  //   if (teacher) {
+  //     setTeacherCampuses((_) =>
+  //       teacher?.campus_profiles.filter((campus) => campus.school == schoolId)
+  //     );
+  //   }
+  // }, [teacher, campuses]);
+
+  console.log(teacherSchoolProfile)
 
   // useEffect(() => {
   //   if (campuses && teacher) {
@@ -53,22 +56,23 @@ function Teacher() {
   // }, [teacher, campuses]);
 
   useEffect(() => {
-    if (schools && teacher) {
+    if (schools) {
       setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);
     }
-  }, [schools, teacher]);
+  }, [schools]);
+
   const { ref, width, height } = useResizeObserver();
   const [activeTab, setActiveTab] = useState(0);
 
   return (
-    <div className="relative container" ref={ref}>
+    <div className="relative  md:p-5 p-3" ref={ref}>
       <div className="">
         <p className="text-2xl font-semibold">Teacher</p>
       </div>
-      {teacher ? (
-        <div className="my-10 bg-white rounded-lg p-5">
+      {teacherSchoolProfiles && school && schools ? (
+        <div className="">
           <TeacherProfile
-            teacher={teacher}
+            teacherSchoolProfile={teacherSchoolProfile}
             teacherCampuses={teacherCampuses}
             school={school}
             schools={schools}

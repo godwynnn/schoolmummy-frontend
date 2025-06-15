@@ -1,31 +1,9 @@
-import Box from "@mui/material/Box";
-import Tab from "@mui/material/Tab";
-import TabContext from "@mui/lab/TabContext";
-import TabList from "@mui/lab/TabList";
-import TabPanel from "@mui/lab/TabPanel";
-import { GET } from "../utils/request";
-import { useEffect, useState } from "react";
 import CircularLoading from "./CircularLoading";
 import JobParameters from "./JobParameters";
 import CustomTab from "./MUI/CustomTab";
 import ApplicationCard from "./job/ApplicationCard";
-import { Badge } from "@mui/material";
 
 export default function OwnerJobDetails({ job, applications }) {
-  // useEffect(() => {
-  //   GET({ url: "/job/teachers" })
-  //     .then((response) => {
-  //       if (response.status == "success") {
-  //         setTeachers(() => response.teachers);
-  //       } else if (response.error) {
-  //         toastMessage("error", response.error);
-  //       }
-  //     })
-  //     .catch((error) => {
-  //       toastMessage("error", error);
-  //     });
-  // }, []);
-
   const panelContents = [
     <>
       {job != null ? (
@@ -35,6 +13,11 @@ export default function OwnerJobDetails({ job, applications }) {
               <p className="font-semibold  text-gray-900 leading-none md:text-xl text-lg">
                 {job.title}
               </p>
+              {job.school && job.campus && (
+                <p className="leading-none">
+                 {job.campus.name},  {job.school.name} 
+                </p>
+              )}
               <p className=" text-gray-400 leading-none text-sm">
                 {job.location}
               </p>
@@ -63,9 +46,11 @@ export default function OwnerJobDetails({ job, applications }) {
         <CircularLoading />
       )}
     </>,
-    applications?.map((application, i) => (
-      <ApplicationCard application={application} key={i} />
-    )),
+    <>
+      {applications?.map((application, i) => (
+        <ApplicationCard application={application} key={i} />
+      ))}
+    </>,
   ];
 
   return (
@@ -74,7 +59,9 @@ export default function OwnerJobDetails({ job, applications }) {
         "Details",
         <div className="flex flex-row gap-2 items-center">
           <p>Applications</p>
-          <p className="h-5 w-5 bg-blue-500 text-white items-center flex flex row justify-center rounded-full text-xs">{applications?.length}</p>
+          <p className="h-5 w-5 bg-blue-500 text-white items-center flex flex row justify-center rounded-full text-xs">
+            {applications?.length}
+          </p>
         </div>,
       ]}
       PanelContents={panelContents}

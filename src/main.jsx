@@ -13,35 +13,38 @@ import { InvoicesContextProvider } from "../contexts/InvoicesContext.jsx";
 import { DashboardContextProvider } from "../contexts/DashboardContext.jsx";
 import { ClassesContextProvider } from "../contexts/ClassesContext.jsx";
 import { NavContextProvider } from "../contexts/NavContext.jsx";
+import { JobsContextProvider } from "../contexts/job/JobsContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <UserContextProvider>
-      <DashboardContextProvider>
-        <TermsContextProvider>
-          <SubjectsContextProvider>
-            <ClassesContextProvider>
-              <InvoicesContextProvider>
-                <SubjectsContextProvider>
-                  <PlanContextProvider>
-                    <SectionsContextProvider>
-                      <ConfirmContextProvider>
-                        <ModalContextProvider>
-                          <LoadingContextProvider>
-                            <NavContextProvider>
-                              <App />
-                            </NavContextProvider>
-                          </LoadingContextProvider>
-                        </ModalContextProvider>
-                      </ConfirmContextProvider>
-                    </SectionsContextProvider>
-                  </PlanContextProvider>
-                </SubjectsContextProvider>
-              </InvoicesContextProvider>
-            </ClassesContextProvider>
-          </SubjectsContextProvider>
-        </TermsContextProvider>
-      </DashboardContextProvider>
+      <JobsContextProvider>
+        <DashboardContextProvider>
+          <TermsContextProvider>
+            <SubjectsContextProvider>
+              <ClassesContextProvider>
+                <InvoicesContextProvider>
+                  <SubjectsContextProvider>
+                    <PlanContextProvider>
+                      <SectionsContextProvider>
+                        <ConfirmContextProvider>
+                          <ModalContextProvider>
+                            <LoadingContextProvider>
+                              <NavContextProvider>
+                                <App />
+                              </NavContextProvider>
+                            </LoadingContextProvider>
+                          </ModalContextProvider>
+                        </ConfirmContextProvider>
+                      </SectionsContextProvider>
+                    </PlanContextProvider>
+                  </SubjectsContextProvider>
+                </InvoicesContextProvider>
+              </ClassesContextProvider>
+            </SubjectsContextProvider>
+          </TermsContextProvider>
+        </DashboardContextProvider>
+      </JobsContextProvider>
     </UserContextProvider>
   </StrictMode>
 );

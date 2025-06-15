@@ -17,7 +17,7 @@ function SetCampusLocation() {
   const { setModalStatus } = useModalContext();
   const params = useParams();
   const schoolId = params.sid;
-  const campusId = params.sid;
+  const campusId = params.cid;
   const { setSchools } = useSchoolsContext();
 
   const [setCampusLocationForm, setSetCampusLocationForm] = useState({
@@ -27,6 +27,8 @@ function SetCampusLocation() {
     campus_id: campusId,
   });
 
+  console.log(setCampusLocationForm)
+  
   const { coords, isGeolocationAvailable, isGeolocationEnabled, getPosition } =
     useGeolocated({
       positionOptions: {
@@ -118,7 +120,7 @@ function SetCampusLocation() {
         if (response["status"] == "success") {
           toastMessage("success", "Campus Location updated successfully");
           setSchools((current) => response.schools);
-          navigate(`/admin/campus/${schoolId}/${campusId}`);
+          navigate(`/sms/admin/campus/${schoolId}/${campusId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

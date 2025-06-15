@@ -22,7 +22,7 @@ function Student() {
 
 
   return (
-    <section className="">
+    <section className="md:p-5 p-2">
       <div className="">
         <p className="text-xl font-semibold">Student Profile</p>
       </div>

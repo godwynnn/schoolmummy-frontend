@@ -7,7 +7,7 @@ import toastMessage from "../../utils/toast";
 import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { UseTeachersContext } from "../../contexts/admin/TeachersContext";
+import { useTeacherSchoolProfilesContext } from "../../contexts/admin/TeacherSchoolProfilesContext";
 import CircularLoading from "../../components/CircularLoading";
 import { ENDPOINT } from "../../utils/env";
 import { UseCampusesContext } from "../../contexts/admin/CampusesContext";
@@ -18,8 +18,8 @@ function MakeCampusAdmin() {
   const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(false);
-  const [teacher, setTeacher] = useState(false);
-  const { teachers } = UseTeachersContext();
+  const [teacherSchoolProfile, setTeacherSchoolProfile] = useState(null);
+  const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   const params = useParams();
   const teacherId = params.tid;
   const schoolId = params.sid;
@@ -32,16 +32,19 @@ function MakeCampusAdmin() {
   });
 
   useEffect(() => {
-    if (teacher) {
+    if (teacherSchoolProfile) {
       setTeacherAdminCampuses((_) => ({
-        options: teacher?.campus_profiles?.filter((profile) => profile.is_admin)
-          .map((campus) => ({ value: campus.campus.id, title: campus.campus.name })),
+        options: teacherSchoolProfile?.campus_profiles
+          ?.filter((profile) => profile.is_admin)
+          .map((campus) => ({
+            value: campus.campus.id,
+            title: campus.campus.name,
+          })),
       }));
     }
-  }, [teacher]);
-  
+  }, [teacherSchoolProfile]);
 
-  // console.log(teacher);
+  // console.log(teacherSchoolProfile);
   useEffect(() => {
     if (schools) {
       setSchool(() => schools.filter((school, _) => school.id == schoolId)[0]);
@@ -59,30 +62,38 @@ function MakeCampusAdmin() {
     }
   }, [school]);
   useEffect(() => {
-    if (teacher) {
+    if (teacherSchoolProfile) {
       setMakeCampusAdminForm((current) => ({
         ...current,
-        teacher_id: teacher.id,
+        teacher_id: teacherSchoolProfile.id,
       }));
     }
-  }, [teacher]);
+  }, [teacherSchoolProfile]);
 
   useEffect(() => {
-    if (teacher) {
+    if (teacherSchoolProfile) {
       setCampusesList(() => ({
-        options: teacher?.campus_profiles?.filter((campus, _) => campus.school == schoolId)
-          .map((campus, _) => ({ value: campus.campus.id, title: campus.campus.name })),
+        options: teacherSchoolProfile.campus_profiles.map((campus) => ({
+          value: campus.campus.id,
+          title: campus.campus.name,
+        })),
       }));
     }
-  }, [teacher]);
+  }, [teacherSchoolProfile]);
 
   useEffect(() => {
-    if (teachers) {
-      setTeacher(
-        () => teachers.filter((teacher, _) => teacher.id == teacherId)[0]
+    if (teacherSchoolProfiles) {
+      setTeacherSchoolProfile(
+        () =>
+          teacherSchoolProfiles.filter(
+            (teacherSchoolProfile, _) =>
+              teacherSchoolProfile.teacher.id == teacherId &&
+              teacherSchoolProfile.school == schoolId
+          )[0]
       );
     }
-  }, [teachers]);
+  }, [teacherSchoolProfiles]);
+  console.log(teacherSchoolProfile)
 
   const navigate = useNavigate();
 
@@ -116,7 +127,9 @@ function MakeCampusAdmin() {
         if (response["status"] == "success") {
           toastMessage("success", "Admin Privilege changed successfully");
           setSchools((current) => response.schools);
-          navigate(`/admin/teacher/profile/${school.id}/${teacher.id}`);
+          navigate(
+            `/sms/admin/teacher/profile/${school.id}/${teacherSchoolProfile.teacher.id}`
+          );
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -127,9 +140,9 @@ function MakeCampusAdmin() {
       });
   };
   return (
-    <section className="">
-      <div className="border-b border-b-gray-200 pb-3 mb-10 w-full">
-        <p className="text-lg">Assign Campus</p>
+    <section className="md:p-5 p-3">
+      <div className="">
+        <p className="text-xl font-semibold">Set Administrator Privilege</p>
       </div>
       <div className="mt-5">
         <div className="flex items-center flex-col">
@@ -144,7 +157,7 @@ function MakeCampusAdmin() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {teacher && campusesList ? (
+              {teacherSchoolProfile && campusesList ? (
                 <form
                   method="post"
                   id="application-form"
@@ -154,23 +167,24 @@ function MakeCampusAdmin() {
                 >
                   <div className="">
                     <div className="w-full">
-                      {teacher.avatar ? (
+                      {teacherSchoolProfile.avatar ? (
                         <img
                           className="md:w-24 md:h-24 h-20 w-20 mx-auto rounded-full"
-                          src={ENDPOINT + teacher.avatar}
-                          alt={teacher.user.first_name}
+                          src={ENDPOINT + teacherSchoolProfile.avatar}
+                          alt={teacherSchoolProfile.user.first_name}
                         />
                       ) : (
                         <div className="md:w-20 md:h-20 h-16 w-16 rounded-full mx-auto bg-green-200 items-center justify-center flex">
                           <span className="text-4xl">
-                            {teacher?.user?.first_name[0]}
+                            {teacherSchoolProfile?.user?.first_name[0]}
                           </span>
                         </div>
                       )}
 
                       <h2 className="text-center sm:text-2xl font-semibold mt-3">
                         {" "}
-                        {teacher.user.first_name} {teacher.user.last_name}
+                        {teacherSchoolProfile.user.first_name}{" "}
+                        {teacherSchoolProfile.user.last_name}
                       </h2>
                     </div>
 

@@ -25,7 +25,7 @@ function Teachers({ teachers, campus, school }) {
               }))
             }
             className=""
-            Icon={UserPlusIcon}
+            // Icon={UserPlusIcon}
             text={"Invite Teacher"}
           />
         </div>
