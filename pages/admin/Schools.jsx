@@ -11,6 +11,7 @@ import { Add } from "@mui/icons-material";
 function Schools() {
   const { user } = useUserContext();
   const { schools } = useSchoolsContext();
+  document.title = 'Schools - SchoolMummy'
   return (
     <div className="md:p-5 p-3">
       <div className="">
@@ -24,7 +25,7 @@ function Schools() {
           limits={[{plan:'free',limit:1},{plan:'basic',limit:1}]}
           element={
             <Link
-              to={"sms/admin/add-school"}
+              to={"/sms/admin/add-school"}
               text={"Add School"}
             />
           }
@@ -46,7 +47,7 @@ function Schools() {
 
             <p className="mt-10">
               <Link
-                to={"sms/admin/add-school"}
+                to={"/sms/admin/add-school"}
                 text={"Add School"}
                 icon={<PlusCircleIcon width={22} />}
               />

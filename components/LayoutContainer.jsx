@@ -25,23 +25,23 @@ function LayoutContainer({
 
   return (
     <div className={`flex justify-center`}>
-      <div className="lg:w-[1000px] w-full ">
+      <div className="lg:w-[1300px] w-full ">
         <Spinner
           loading={isLoading}
           width={headerWidth}
-          className={"lg:ml-40"}
+          className={"lg:ml-78"}
         />
 
         <div
           className={`${
-            hideSideBar ? "hidden" : "hidden lg:block w-40"
+            hideSideBar ? "hidden" : "hidden lg:block w-78 min-h-screen  md:border-r md:border-r-neutral-200 "
           } fixed z-20`}
         >
           <SideNav menuItems={menuItems}></SideNav>
         </div>
 
           <div
-            className="fixed z-10  lg:ml-40"
+            className="fixed z-10  lg:ml-78"
             style={{
               width: headerWidth,
             }}
@@ -52,7 +52,7 @@ function LayoutContainer({
               hideSideBar = {hideSideBar}
             />
           </div>
-        <div className=" relative flex-1 lg:ml-40" ref={headerWidthRef}>
+        <div className=" relative flex-1 lg:ml-78" ref={headerWidthRef}>
           <div className="mt-16" ref={ref}>
             <div className={`pb-32  ${className}`}>
               <Outlet></Outlet>

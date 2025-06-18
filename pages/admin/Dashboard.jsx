@@ -104,7 +104,7 @@ function Dashboard() {
             For You
           </span>
           <Link
-            to={"sms/admin/for-you"}
+            to={"/sms/admin/for-you"}
             className="text-black hover:bg-gray-100 px-2 rounded-full text-sm p-1"
           >
             See all

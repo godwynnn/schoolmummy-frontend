@@ -53,8 +53,8 @@ export default function SchoolInvitation() {
             }  successfully`
           );
           setTeacherProfiles(() => response.profiles)
-          if(response.is_accepted) navigate(`/teacher/school/${invitation.school.id}`)
-          else  navigate(`/teacher/dashboard`)
+          if(response.is_accepted) navigate(`/sms/teacher/school/${invitation.school.id}`)
+          else  navigate(`/sms/teacher/dashboard`)
         } else if (response["error"]) {
           toastMessage("error", response["error"]);
         }

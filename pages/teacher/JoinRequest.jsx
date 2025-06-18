@@ -42,7 +42,7 @@ export default function JoinRequest() {
           if (response["status"] == "success") {
             toastMessage("success", `Request ${action == 'accept'?'accepted':'rejected'}  successfully`);
             setSchools(()=>response.schools)
-            navigate("sms/admin/dashboard");
+            navigate("/sms/admin/dashboard");
           } else if (response["error"]) {
             toastMessage("error", response["error"]);
           }

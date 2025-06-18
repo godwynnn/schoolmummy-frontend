@@ -1,4 +1,5 @@
 import { EyeIcon, EyeSlashIcon } from "@heroicons/react/20/solid";
+import { TextField } from "@mui/material";
 import { useState } from "react";
 
 function Input({
@@ -38,17 +39,20 @@ function Input({
 
   return (
     <>
-      <label htmlFor={id} className="block font-medium text-gray-900">
+      {/* <label htmlFor={id} className="block font-medium text-gray-900">
         {label}
-      </label>
+      </label> */}
       <div className="relative">
         {type == "textarea" ? (
-          <textarea
-            value={value}
+          <TextField
+          fullWidth
+            multiline
+            maxRows={10}
+            label={label}
+            defaultValue={value}
             maxLength={max_char}
-            style={{resize:'none'}}
             disabled={disabled}
-            placeholder={placeholder}
+            // placeholder={placeholder}
             onChange={(e) => {
               onChange(type != "file" ? e.target.value : e.target.files[0]);
               if (type != "file") {
@@ -59,41 +63,74 @@ function Input({
             name={name}
             required={required}
             autoComplete={autoComplete}
-            className={`${className} ${
-              disabled ? "bg-gray-200" : "bg-white"
-            } block w-full rounded-xl h-50 md:px-3 px-2 py-1.5 text-base text-gray-900 
-                      border-1 -border-offset-1 border-solid
-                      border-gray-300 placeholder:text-gray-400 focus:border-1 
-                      focus:-border-offset-2 focus:border-indigo-400 sm:text-sm/6`}
+            rows={5}
+            
           />
         ) : (
-          <input
-            value={value}
-            max={max_value}
-            maxLength={max_char}
-            disabled={disabled}
-            placeholder={placeholder}
+          // <textarea
+          //   value={value}
+          //   maxLength={max_char}
+          //   style={{ resize: "none" }}
+          //   disabled={disabled}
+          //   placeholder={placeholder}
+          //   onChange={(e) => {
+          //     onChange(type != "file" ? e.target.value : e.target.files[0]);
+          //     if (type != "file") {
+          //       handleChange(e);
+          //     }
+          //   }}
+          //   id={id}
+          //   name={name}
+          //   required={required}
+          //   autoComplete={autoComplete}
+          //   className={`${className} ${
+          //     disabled ? "bg-gray-200" : "bg-white"
+          //   } block w-full rounded-xl h-50 md:px-3 px-2 py-1.5 text-base text-gray-900
+          //             border-1 -border-offset-1 border-solid
+          //             border-gray-300 placeholder:text-gray-400 focus:border-1
+          //             focus:-border-offset-2 focus:border-indigo-400 sm:text-sm/6`}
+          // />
+          <TextField
             onChange={(e) =>
               onChange(type != "file" ? e.target.value : e.target.files[0])
             }
-            id={id}
             name={name}
+            id={id}
+            disabled={disabled}
+            defaultValue={value}
             type={currentType || "text"}
-            required={required}
-            autoComplete={autoComplete}
-            className={`${className} ${
-              disabled ? "bg-gray-200" : "bg-white"
-            } block w-full rounded-md  md:px-3 px-2 py-1.5 text-base text-gray-900 
-                      border-1 -border-offset-1 border-solid
-                      border-gray-300 placeholder:text-gray-400 focus:border-1
-                      focus:-border-offset-2 focus:border-indigo-400 sm:text-sm/6`}
+            // placeholder={placeholder}
+            label={label}
+            variant="outlined"
+            fullWidth
           />
+          // <input
+          //   value={value}
+          //   max={max_value}
+          //   maxLength={max_char}
+          //   disabled={disabled}
+          //   placeholder={placeholder}
+          //   onChange={(e) =>
+          //     onChange(type != "file" ? e.target.value : e.target.files[0])
+          //   }
+          //   id={id}
+          //   name={name}
+          //   type={currentType || "text"}
+          //   required={required}
+          //   autoComplete={autoComplete}
+          //   className={`${className} ${
+          //     disabled ? "bg-gray-200" : "bg-white"
+          //   } block w-full rounded-md  md:px-3 px-2 py-1.5 text-base text-gray-900
+          //             border-1 -border-offset-1 border-solid
+          //             border-gray-300 placeholder:text-gray-400 focus:border-1
+          //             focus:-border-offset-2 focus:border-indigo-400 sm:text-sm/6`}
+          // />
         )}
         {originalType == "password" ? (
           currentType == "password" ? (
             <EyeIcon
               width={17}
-              className="absolute top-2.5 right-3"
+              className="absolute top-5 right-3"
               onClick={() => {
                 setCurrentType(() => "text");
               }}
@@ -101,7 +138,7 @@ function Input({
           ) : (
             <EyeSlashIcon
               width={17}
-              className="absolute top-2.5 right-3"
+              className="absolute top-5 right-3"
               onClick={() => {
                 setCurrentType(() => "password");
               }}
@@ -113,9 +150,12 @@ function Input({
         {max_char && text.length > 450 && (
           <>
             <div className="mt-2 absolute bottom-1 right-3">
-              <p className={`text-[10px] text-right text-white ${isLimitReached?'bg-red-500':'bg-teal-500'} px-1 py-1 rounded-full leading-none`}>
-                  {charCount}
-                / {max_char}
+              <p
+                className={`text-[10px] text-right text-white ${
+                  isLimitReached ? "bg-red-500" : "bg-teal-500"
+                } px-1 py-1 rounded-full leading-none`}
+              >
+                {charCount}/ {max_char}
               </p>
             </div>
           </>

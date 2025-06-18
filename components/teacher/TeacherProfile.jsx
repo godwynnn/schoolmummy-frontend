@@ -57,7 +57,7 @@ function TeacherProfile({ teacher, school,campus_id }) {
         if (response["status"] == "success") {
           toastMessage("success", "Teacher removed successfully");
           setTeacherProfiles((current) => response.profiles);
-          navigate(`/teacher/campus/${school.id}/${campus_id}`);
+          navigate(`/sms/teacher/campus/${school.id}/${campus_id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -123,7 +123,7 @@ function TeacherProfile({ teacher, school,campus_id }) {
               </span>
             </div>
             <LinkButton
-              to={`/teacher/assign/class/${campus_id}/${teacher.teacher}`}
+              to={`/sms/teacher/assign/class/${campus_id}/${teacher.teacher}`}
               text={
                 teacher.class_profiles?.length
                   ? "Change Classes"
@@ -143,7 +143,7 @@ function TeacherProfile({ teacher, school,campus_id }) {
             </div>
 
             <LinkButton
-              to={`/teacher/assign/subject/${campus_id}/${teacher.teacher}`}
+              to={`/sms/teacher/assign/subject/${campus_id}/${teacher.teacher}`}
               text={
                 teacherSubjects?.length ? "Change Subjects" : "Assign Subjects"
               }

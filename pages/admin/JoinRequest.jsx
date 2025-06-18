@@ -54,7 +54,7 @@ export default function JoinRequest() {
           );
           setSchools(() => response.schools);
           reload();
-          navigate("sms/admin/dashboard");
+          navigate("/sms/admin/dashboard");
         } else if (response["error"]) {
           toastMessage("error", response["error"]);
         }

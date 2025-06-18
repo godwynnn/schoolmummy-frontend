@@ -122,7 +122,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
             {teacher.user.first_name} {teacher.user.last_name}
           </p>
           <div className="text-center">
-            <LinkButton text={'View Professional Profile'} to={`/${teacher.user.username}`} />
+            <LinkButton text={'Professional Profile'} to={`/${teacher.user.username}`} />
           </div>
           </div>
           <div className=" flex flex-col gap-3 capitalize mt-5">

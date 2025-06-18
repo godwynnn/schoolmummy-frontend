@@ -19,6 +19,7 @@ import LayoutContainer from "../components/LayoutContainer";
 import {
   GamepadOutlined,
   PersonOutline,
+  SchoolOutlined,
   SmartToyOutlined,
 } from "@mui/icons-material";
 
@@ -34,11 +35,11 @@ function TeacherLayout({ title }) {
   }, [user]);
 
   // useEffect(() => {
-  //   GET({ url: "/teacher/plan" })
+  //   GET({ url: "/sms/teacher/plan" })
   //     .then((response) => {
   //       if (response.status == "success") {
   //         if (!response.plan) {
-  //           navigate("/teacher/upgrade");
+  //           navigate("/sms/teacher/upgrade");
   //         }
   //         setPlan(() => response.plan);
   //         // localStorage.setItem("plan", JSON.stringify(response.plan));
@@ -52,13 +53,13 @@ function TeacherLayout({ title }) {
   // }, []);
 
   const menuItems = [
-    { title: "Dashboard", icon: HomeIcon, to: "/teacher/dashboard" },
-    { title: "Schools", icon: BuildingOfficeIcon, to: "/teacher/schools" },
+    { title: "Dashboard", icon: HomeIcon, to: "/sms/teacher/dashboard" },
+    { title: "SMS", icon: SchoolOutlined, to: "/sms/teacher/schools" },
     { title: "Game", icon: GamepadOutlined, to: "/games" },
-    { title: "Community", icon: UserGroupIcon, to: "/teacher/comingsoon" },
-    { title: "Attendance", icon: ClockIcon, to: "/teacher/attendance" },
+    { title: "Community", icon: UserGroupIcon, to: "/community" },
+    { title: "Attendance", icon: ClockIcon, to: "/sms/teacher/attendance" },
     { title: "Jobs", icon: BriefcaseIcon, to: "/job/list" },
-    { title: "AI", icon: SmartToyOutlined, to: "/teacher/comingsoon" },
+    { title: "AI", icon: SmartToyOutlined, to: "/sms/teacher/comingsoon" },
   ];
 
   const userAccountMenuItems = [

@@ -39,7 +39,7 @@ document.title = 'Dashboard - SchoolMummy'
                 <span className="text-lg rounded-full p-1 text-sm bg-blue-50 px-3 font-semibold">
                   For You
                 </span>
-                <Link to={"/teacher/for-you"} className="text-black hover:bg-gray-100 px-2 rounded-full text-sm p-1">
+                <Link to={"/sms/teacher/for-you"} className="text-black hover:bg-gray-100 px-2 rounded-full text-sm p-1">
                   See all
                 </Link>
               </div>

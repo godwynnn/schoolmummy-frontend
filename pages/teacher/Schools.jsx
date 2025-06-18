@@ -10,7 +10,7 @@ function Schools() {
 
   document.title = "Schools - SchoolMummy";
   return (
-    <div className="">
+    <div className="md:p-5 p-2">
       <div className="container pb-3 ">
         <span className="text-2xl font-semibold">Schools</span>
       </div>

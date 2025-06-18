@@ -12,7 +12,7 @@ function OverviewCard({ children, title, Icon, number }) {
         <Icon className="text-blue-400" width={20} />
       </div>
       {/* <div className="mt-10">
-                  <Link to={"sms/admin/teachers"} className="text-black">
+                  <Link to={"/sms/admin/teachers"} className="text-black">
                     See all
                   </Link>
                 </div> */}

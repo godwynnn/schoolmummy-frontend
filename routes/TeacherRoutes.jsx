@@ -28,7 +28,7 @@ import EditProfessionalProfile from "../pages/teacher/EditProfessionalProfile";
 
 const TeacherRoutes = (
   <Route
-    path="/teacher"
+    path="/sms/teacher"
     element={<Authenticator element={<TeacherLayoutWrapper />} />}
   >
     <Route index element={<Dashboard />} />

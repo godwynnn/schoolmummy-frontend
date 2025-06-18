@@ -118,12 +118,12 @@ function AddSchool() {
   };
 
   return (
-    <section className="">
-      <div className="container pb-3 ">
-        <span className="text-lg rounded-full p-1 text-xs bg-gray-200 px-3 font-semibold">
-          /Add School
-        </span>
-      </div>
+    <section className="md:p-5 p-2">
+      {/* <div className="container pb-3 ">
+        <p className="text-xl font-semibold">
+          Add School
+        </p>
+      </div> */}
       {payment?.status == "success" ? (
         <div className="mt-5">
           <div className="flex items-center flex-col">

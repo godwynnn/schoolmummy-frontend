@@ -31,6 +31,7 @@ import AdminLayoutWrapper from "../layouts/AdminLayoutWrapper";
 import TeacherLayoutWrapper from "../layouts/TeacherLayoutWrapper";
 import JobRoutes from "../routes/JobRoutes";
 import AllUserLayout from "../layouts/AllUserLayout";
+import CommunityRoutes from "../routes/CommunityRoutes";
 
 function App() {
   const { ref, width, height } = useResizeObserver();
@@ -95,6 +96,7 @@ function App() {
             {AdminJobRoutes}
             {AdminJobRoutes}
             {JobRoutes}
+            {CommunityRoutes}
             {TeacherRoutes}
             {TeacherJobRoutes}
             {GameRoutes}

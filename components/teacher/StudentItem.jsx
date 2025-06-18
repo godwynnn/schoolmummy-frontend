@@ -8,7 +8,7 @@ function StudentItem({ student, campus }) {
   return (
     
     <div className="border-b border-gray-200 w-full">
-      <Link className="text-sm hover:bg-gray-100 block py-2 p-3 " to={`/teacher/student/profile/${campus.id}/${student.id}`}>
+      <Link className="text-sm hover:bg-gray-100 block py-2 p-3 " to={`/sms/teacher/student/profile/${campus.id}/${student.id}`}>
       <div className="flex items-center">
         <div className="shrink-0">
           <img

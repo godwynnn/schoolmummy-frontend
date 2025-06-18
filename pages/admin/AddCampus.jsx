@@ -117,7 +117,7 @@ function AddCampus() {
           toastMessage("success", "Campus created successfully");
           setSchools((current) => response.schools);
 
-          navigate("sms/admin/campus/upload-photo", {
+          navigate("/sms/admin/campus/upload-photo", {
             state: { school_id: schoolId, campus_id: response.campus.id },
           });
         } else if (response["status"] == "error") {
@@ -131,10 +131,10 @@ function AddCampus() {
   };
 
   return (
-    <section className="">
-      <div className="container border-b border-b-gray-200 pb-3 mb-10">
+    <section className="md:p-5 p-2">
+      {/* <div className="container border-b border-b-gray-200 pb-3 mb-10">
         <p className="text-lg">Add Campus</p>
-      </div>
+      </div> */}
       <div className="mt-5">
         <div className="flex items-center flex-col">
           <div

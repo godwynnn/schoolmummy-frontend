@@ -31,7 +31,7 @@ export default function Header({ menuItems, userAccountMenuItems }) {
                 <span className="text-black px-3 rounded-full p-2 ">Free</span>
                 <Link
                   className="text-black bg-amber-200 p-2 hover:bg-amber-300 px-5 font-bold rounded-full "
-                  to={"sms/admin/upgrade"}
+                  to={"/sms/admin/upgrade"}
                 >
                   Upgrade
                 </Link>
@@ -44,7 +44,7 @@ export default function Header({ menuItems, userAccountMenuItems }) {
                       <Ping></Ping>
                       <Link
                         className="text-black px-3 rounded-full p-1 bg-amber-200 hover:bg-amber-300 "
-                        to={"sms/admin/profile/billing"}
+                        to={"/sms/admin/profile/billing"}
                       >
                         Premium
                       </Link>

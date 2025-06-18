@@ -167,10 +167,10 @@ function AddStudent() {
       });
   };
   return (
-    <section className="">
-      <div className="container border-b border-b-gray-200 pb-3 mb-10 w-full">
+    <section className="md:p-5 p-2">
+      {/* <div className="container border-b border-b-gray-200 pb-3 mb-10 w-full">
         <p className="text-lg">Add Student</p>
-      </div>
+      </div> */}
       <div className="mt-5">
         <div className="flex items-center flex-col">
           <div

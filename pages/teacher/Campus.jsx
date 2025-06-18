@@ -18,7 +18,7 @@ function Campus() {
   const params = useParams();
   const schoolId = params.sid;
   const campusId = params.cid;
-  document.title = `${campusProfile?.campus?.name || ""} Campus - SchoolMummy`;
+  document.title = `${campusProfile?.campus?.name || ""} - SchoolMummy`;
   useEffect(() => {
     if (teacherProfiles) {
       setSchoolProfile(

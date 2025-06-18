@@ -19,7 +19,7 @@ export default function Header({ menuItems, userAccountMenuItems, hideSideBar, r
 
   return (
     <div
-      className={`p-3 text-black justify-between items-center flex-row border-b-1 border-b-gray-200 flex bg-white flex-1 w-full z-10 h-16`}
+      className={`p-3 text-black justify-between items-center flex-row border-b-1 border-b-gray-100 flex bg-white flex-1 w-full z-10 h-16`}
     >
       <div className="flex-row w-full flex justify-between relative items-center">
        {!hideSideBar && <MobileSideBar menuItems={menuItems}></MobileSideBar>} 
@@ -33,7 +33,7 @@ export default function Header({ menuItems, userAccountMenuItems, hideSideBar, r
                 <span className="text-black px-3 rounded-full p-2 ">Free</span>
                 <Link
                   className="text-black bg-amber-200 p-2 hover:bg-amber-300 px-5 font-bold rounded-full "
-                  to={"sms/admin/upgrade"}
+                  to={"/sms/admin/upgrade"}
                 >
                   Upgrade
                 </Link>
@@ -46,7 +46,7 @@ export default function Header({ menuItems, userAccountMenuItems, hideSideBar, r
                       <Ping></Ping>
                       <Link
                         className="text-black px-3 rounded-full p-1 bg-amber-200 hover:bg-amber-300 "
-                        to={"sms/admin/profile/billing"}
+                        to={"/sms/admin/profile/billing"}
                       >
                         Premium
                       </Link>

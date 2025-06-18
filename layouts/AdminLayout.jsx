@@ -38,7 +38,7 @@ function AdminLayout({ title }) {
     { title: "SMS", icon: SchoolOutlined, to: "/sms/admin/schools" },
       { title: "Game", icon: GamepadOutlined, to: "/games" },
 
-    { title: "Community", icon: UserGroupIcon, to: "/sms/admin/comingsoon" },
+    { title: "Community", icon: UserGroupIcon, to: "/community" },
     { title: "Jobs", icon: BriefcaseIcon, to: "/job/my" },
   ];
 

@@ -131,9 +131,9 @@ function AssignCampus() {
   };
   return (
     <section className=" md:p-5 p-3">
-      <div className="">
+      {/* <div className="">
         <p className="text-xl font-semibold">Assign Campus</p>
-      </div>
+      </div> */}
       <div className="mt-5">
         <div className="flex items-center flex-col">
           <div

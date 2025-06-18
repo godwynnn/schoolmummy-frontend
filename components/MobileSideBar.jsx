@@ -26,7 +26,7 @@ export default function MobileSideBar({ menuItems }) {
 
   const list = (anchor) => (
     <Box
-      sx={{ width: anchor === "top" || anchor === "bottom" ? "auto" : 150 }}
+      sx={{ width: anchor === "top" || anchor === "bottom" ? "auto" : 250 }}
       role="presentation"
       onClick={toggleDrawer(anchor, false)}
       onKeyDown={toggleDrawer(anchor, false)}
@@ -36,7 +36,7 @@ export default function MobileSideBar({ menuItems }) {
   );
 
   return (
-    <div>
+    <div className="">
       <React.Fragment key={"left"}>
         <Bars3Icon
           onClick={toggleDrawer("left", true)}

@@ -83,7 +83,7 @@ function TeacherProfile() {
                 </div>
                 <div>
                   <LinkButton
-                    to={"/teacher/profile/edit"}
+                    to={"/sms/teacher/profile/edit"}
                     text={"Invite"}
                     icon={<PersonAddOutlined fontSize="small" className="" />}
                   />
@@ -106,7 +106,7 @@ function TeacherProfile() {
                 )}
               </div>
               <div>
-                <p className="mt-3">
+                <div className="mt-3">
                   <span
                     className={`text-sm text-gray-800 ${
                       showMoreAbout ? "hidden" : "line-clamp-2"
@@ -137,7 +137,7 @@ function TeacherProfile() {
                       {showMoreAbout ? "See less" : "See more"}
                     </button>
                   </p>
-                </p>
+                </div>
               </div>
               {teacherProfile.intro_video ? (
                 <div className="mt-5">

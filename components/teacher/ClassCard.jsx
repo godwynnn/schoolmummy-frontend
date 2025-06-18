@@ -12,7 +12,7 @@ function ClassCard({ schoolProfile, classProfile, campusProfile }) {
   return (
     <div className="shadow-lg rounded-xl relative lg:w-[25%] md:w-[33%] sm:w-[100%] w-[100%]
     border-neutral-100 border bg-white ">
-      <Link to={`/teacher/class/${schoolProfile.id}/${campusProfile?.id}/${classProfile?.class?.id}`} className="text-black block lg:p-6 p-5 ">
+      <Link to={`/sms/teacher/class/${schoolProfile.id}/${campusProfile?.id}/${classProfile?.class?.id}`} className="text-black block lg:p-6 p-5 ">
         <div className="flex flex-row gap-5 justify-items-center justify-between">
           <p className="text-lg text-gray-800">{classProfile.students.length}</p>
           <UsersIcon className="text-green-400" width={20} />

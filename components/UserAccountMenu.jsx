@@ -64,7 +64,7 @@ function UserAccountMenu({ menuItems }) {
                     user.is_student
                       ? "/account/profile"
                       : user.is_teacher
-                      ? "/teacher/profile"
+                      ? "/sms/teacher/profile"
                       : "/account/profile"
                   }
                 >
