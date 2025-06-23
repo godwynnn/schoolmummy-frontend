@@ -8,7 +8,7 @@ import LinkButton from "../LinkButton";
 
 function Students({ students, campus, schoolProfile }) {
   const [filteredStudents, setFilteredStudents] = useState(
-    students.map((student, _) => ({ ...student, ...student.user }))
+    students.map((student, _) => ({ ...student.user , ...student,}))
   );
   return (
     <div className="w-full">

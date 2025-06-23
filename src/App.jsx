@@ -32,6 +32,7 @@ import TeacherLayoutWrapper from "../layouts/TeacherLayoutWrapper";
 import JobRoutes from "../routes/JobRoutes";
 import AllUserLayout from "../layouts/AllUserLayout";
 import CommunityRoutes from "../routes/CommunityRoutes";
+import CustomSnackBar from "../components/CustomSnackBar";
 
 function App() {
   const { ref, width, height } = useResizeObserver();
@@ -108,6 +109,7 @@ function App() {
           <ToastContainer />
 
           <ModalDialog />
+          <CustomSnackBar />
         </BrowserRouter>
       </div>
     </div>

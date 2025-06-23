@@ -3,7 +3,7 @@ import Button from "../Button";
 import { PlusIcon } from "@heroicons/react/20/solid";
 import { useModalContext } from "../../contexts/ModalContext";
 import AddScore from "./AddScore";
-import Select from "../Select";
+import CustomSelect from "../CustomSelect";
 import { GET } from "../../utils/request";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useTermsContext } from "../../contexts/TermsContext";
@@ -67,7 +67,7 @@ function Report({ students, subjects, campusClass }) {
         <div className="flex items-center justify-between flex-column flex-wrap md:flex-row gap-2">
           {/* <SelectButtonDropdown label={"Select Subject"} items={subjects} /> */}
           <div>
-            <Select
+            <CustomSelect
               options={subjectsList}
               onChange={(value) => {
                 setSelectedSubject(() => value);

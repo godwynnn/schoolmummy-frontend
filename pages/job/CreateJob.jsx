@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import Select from "../../components/Select";
+import CustomSelect from "../../components/CustomSelect";
 import { UseCampusesContext } from "../../contexts/admin/CampusesContext";
 import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import Input from "../../components/Input";
@@ -183,7 +183,7 @@ function CreateJob() {
               />
             </div>
               <div className="mt-4 ">
-                <Select
+                <CustomSelect
                   label={"School"}
                   name={"school"}
                   multiple={0}
@@ -196,10 +196,10 @@ function CreateJob() {
                       school: value,
                     }))
                   }
-                ></Select>
+                ></CustomSelect>
               </div>
               <div className="mt-4 ">
-                <Select
+                <CustomSelect
                   label={"Campus"}
                   name={"campus"}
                   multiple={0}
@@ -212,10 +212,10 @@ function CreateJob() {
                       campus: value,
                     }))
                   }
-                ></Select>
+                ></CustomSelect>
               </div>
               <div className="mt-4 ">
-                <Select
+                <CustomSelect
                   label={"Subjects"}
                   name={"subjects"}
                   multiple={1}
@@ -228,10 +228,10 @@ function CreateJob() {
                       subjects: value,
                     }))
                   }
-                ></Select>
+                ></CustomSelect>
               </div>
               <div className="mt-4 ">
-                <Select
+                <CustomSelect
                   label={"Gender"}
                   name={"gender"}
                   multiple={0}
@@ -244,10 +244,10 @@ function CreateJob() {
                       gender: value,
                     }))
                   }
-                ></Select>
+                ></CustomSelect>
               </div>
               <div className="mt-4 ">
-                <Select
+                <CustomSelect
                   label={"Job Type"}
                   name={"job-type"}
                   multiple={0}
@@ -260,10 +260,10 @@ function CreateJob() {
                       type: value,
                     }))
                   }
-                ></Select>
+                ></CustomSelect>
               </div>
               <div className="mt-4 ">
-                <Select
+                <CustomSelect
                   label={"Job Mode"}
                   name={"job-mode"}
                   multiple={0}
@@ -276,7 +276,7 @@ function CreateJob() {
                       mode: value,
                     }))
                   }
-                ></Select>
+                ></CustomSelect>
               </div>
 
               <div className="mt-4">

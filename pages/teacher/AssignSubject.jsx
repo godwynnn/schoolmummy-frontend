@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useUserContext } from "../../contexts/UserContext";
 import Button from "../../components/Button";
-import Select from "../../components/Select";
+import CustomSelect from "../../components/CustomSelect";
 import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useNavigate, useParams } from "react-router-dom";
@@ -222,7 +222,7 @@ function AssignSubject() {
                     </div>
 
                     <div className="mt-4 ">
-                      <Select
+                      <CustomSelect
                         label={"Class"}
                         name={"class"}
                         // selected={campus.sections.split("|")}
@@ -236,10 +236,10 @@ function AssignSubject() {
                             class_id: value,
                           }))
                         }
-                      ></Select>
+                      ></CustomSelect>
                     </div>
                     <div className="mt-4 ">
-                      <Select
+                      <CustomSelect
                         multiple={1}
                         label={"Subjects (Select all that applies) *"}
                         name={"subjects"}
@@ -254,7 +254,7 @@ function AssignSubject() {
                             subject_ids: value,
                           }))
                         }
-                      ></Select>
+                      ></CustomSelect>
                     </div>
                   </div>
 

@@ -14,6 +14,7 @@ import { DashboardContextProvider } from "../contexts/DashboardContext.jsx";
 import { ClassesContextProvider } from "../contexts/ClassesContext.jsx";
 import { NavContextProvider } from "../contexts/NavContext.jsx";
 import { JobsContextProvider } from "../contexts/job/JobsContext.jsx";
+import { SnackBarContextProvider } from "../contexts/SnackBarContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -28,13 +29,15 @@ createRoot(document.getElementById("root")).render(
                     <PlanContextProvider>
                       <SectionsContextProvider>
                         <ConfirmContextProvider>
-                          <ModalContextProvider>
-                            <LoadingContextProvider>
-                              <NavContextProvider>
-                                <App />
-                              </NavContextProvider>
-                            </LoadingContextProvider>
-                          </ModalContextProvider>
+                          <SnackBarContextProvider>
+                            <ModalContextProvider>
+                              <LoadingContextProvider>
+                                <NavContextProvider>
+                                  <App />
+                                </NavContextProvider>
+                              </LoadingContextProvider>
+                            </ModalContextProvider>
+                          </SnackBarContextProvider>
                         </ConfirmContextProvider>
                       </SectionsContextProvider>
                     </PlanContextProvider>

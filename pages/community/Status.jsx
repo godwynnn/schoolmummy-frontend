@@ -13,17 +13,21 @@ import { useLoadingContext } from "../../contexts/LoadingContext";
 import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import CommentCard from "../../components/community/CommentCard";
-
-const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
+import CommentView from "../../components/community/CommentView";
+import { ENDPOINT } from "../../utils/env";
+import { useSnackBarContext } from "../../contexts/SnackBarContext";
+import LoginCard from "../../components/LoginCard";
 
 function Status() {
   const [status, setStatus] = useState(null);
   const [comments, setComments] = useState(null);
+  const [activeComment, setActiveComment] = useState(null);
   const navigate = useNavigate();
   const params = useParams();
   const statusId = params.id;
   const { statuses, setStatuses } = UseStatusesContext();
   const { user } = useUserContext();
+
   document.title = `${status?.user.username} - ${status?.comment.slice(
     0,
     10
@@ -31,9 +35,11 @@ function Status() {
   const [replyForm, setReplyForm] = useState({
     text: "",
     user: user?.user,
-    status: status?.id,
+    status: "",
   });
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
+  const { setSnackBarContext } = useSnackBarContext();
+
   useEffect(() => {
     let emptyFields = 0;
     Object.entries(replyForm).forEach((entry) => {
@@ -63,23 +69,7 @@ function Status() {
     }
   }, [status]);
 
-  useEffect(() => {
-    if (user) {
-      setReplyForm((current) => ({
-        ...current,
-        user: user.user,
-      }));
-    }
-  }, [user]);
-
-  // useEffect(() => {
-  //   if (status) {
-  //     setComments((current) => (}));
-  //   }
-  // }, [status]);
-
   const { setIsLoading } = useLoadingContext();
-
   const submitReplyForm = () => {
     setIsLoading(() => true);
 
@@ -90,12 +80,16 @@ function Status() {
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
+          setSnackBarContext(() => ({
+            isOpen: true,
+            message: "Reply posted",
+          }));
           setReplyForm((current) => ({
             ...current,
             text: "",
           }));
           setComments(() => response.comments);
-          toastMessage("success", "Reply posted successfully");
+          // toastMessage("success", "Reply posted successfully");
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -124,6 +118,20 @@ function Status() {
           toastMessage("error", error);
           setIsLoading(() => false);
         });
+
+      POST({
+        url: "/community/view",
+        body: { status_id: status.id, content_type: "status" },
+      })
+        .then((response) => {
+          if (response["status"] == "success") {
+          } else if (response["status"] == "error") {
+          }
+        })
+        .catch((error) => {
+          toastMessage("error", error);
+          setIsLoading(() => false);
+        });
     }
   }, [status]);
 
@@ -133,7 +141,12 @@ function Status() {
     <div className="w-full" ref={ref}>
       {status ? (
         <>
-          <div className={`fixed bg-white z-30`} style={{ width: width }}>
+          <LoginCard
+            headerText={"Login now to join our Community"}
+            subText={"Share your thoughts with our community"}
+          />
+
+          <div className={`fixed bg-white z-10`} style={{ width: width }}>
             <div className="border-b border-neutral-100 p-3 flex justify-between items-center">
               <div>
                 <Link
@@ -145,15 +158,17 @@ function Status() {
                   <ArrowBackOutlined />
                 </Link>
               </div>
-              <Button
-                text={"Reply"}
-                className={"bg-white  text-black border border-gray-300"}
-                hoverBackgroundColor={"bg-gray-100"}
-                textColor={"text-black"}
-              />
+              {user && (
+                <Button
+                  text={"Reply"}
+                  className={"bg-white  text-black border border-gray-300"}
+                  hoverBackgroundColor={"bg-gray-100"}
+                  textColor={"text-black"}
+                />
+              )}
             </div>
           </div>
-          <div className="pt-15">
+          <div className="pt-15 relative">
             <div className="md:p-3 p-2">
               <div
                 className="flex flex-row gap-2 flex-wrap items-center relative z-0 cursor-pointer"
@@ -183,69 +198,91 @@ function Status() {
                   </div>
                 </div>
               </div>
-              <div className="mt-3 text-base">
+              <div className="mt-3 text-base px-3">
                 <p className="" style={{ whiteSpace: "pre-wrap" }}>
                   {status.comment}
                 </p>
               </div>
               <div className="mt-5">
                 <StatusInsightBar
-                  likes={status.likes}
-                  views={status.views}
-                  replies={status.comments.length}
+                  likes={status.liked_by.length}
+                  views={status.viewed_by.length}
+                  replies={status.comments_count}
+                  link={`${document.location.host}/community/${status.user.username}/status/${status.uuid}`}
+                  content={status}
+                  status_id={status.id}
+                  content_type={"status"}
                 />
               </div>
             </div>
-            <section class="bg-white dark:bg-gray-900 antialiased">
-              <div className="md:p-4 p-2 border-b border-neutral-100 pt-22">
-                <div className="flex flex-row gap-2 ">
-                  <div className="">
-                    {user?.avatar ? (
-                      <img
-                        className="md:w-10 md:h-10 w-10 h-10 rounded-full"
-                        src={ENDPOINT + user.avatar}
-                      />
-                    ) : (
-                      <div className="md:w-10 md:h-10 w-10 h-10 rounded-full bg-green-200 text-3xl items-center justify-center flex">
-                        {user?.first_name[0]}
-                      </div>
-                    )}
-                  </div>
+            <section className="bg-white antialiased">
+              {activeComment && (
+                <CommentView
+                  status={status}
+                  commentId={activeComment.uuid}
+                  width={width}
+                  comments={comments}
+                  setActiveComment={setActiveComment}
+                  setComments={setComments}
+                />
+              )}
+              {user && (
+                <div className="md:p-4 p-2 border-b border-neutral-100 pt-22">
+                  <div className="flex flex-row gap-2 ">
+                    <div className="">
+                      {user?.avatar ? (
+                        <img
+                          className="md:w-10 md:h-10 w-10 h-10 rounded-full"
+                          src={ENDPOINT + user.avatar}
+                        />
+                      ) : (
+                        <div className="md:w-10 md:h-10 w-10 h-10 rounded-full bg-green-200 text-3xl items-center justify-center flex">
+                          {user?.first_name[0]}
+                        </div>
+                      )}
+                    </div>
 
-                  <div className="flex-1">
-                    <div className="border-b border-neutral-100">
-                      <InputBase
-                        value={replyForm.text}
-                        style={{ paddingTop: "10px", ...styles }}
-                        multiline
-                        onChange={(event) => {
-                          setReplyForm((current) => ({
-                            ...current,
-                            text: event.target.value,
-                          }));
-                        }}
-                        maxRows={7}
-                        placeholder="Reply"
-                        fullWidth
-                      />
+                    <div className="flex-1">
+                      <div className="border-b border-neutral-100">
+                        <InputBase
+                          value={replyForm.text}
+                          style={{ paddingTop: "10px", ...styles }}
+                          multiline
+                          onChange={(event) => {
+                            setReplyForm((current) => ({
+                              ...current,
+                              text: event.target.value,
+                            }));
+                          }}
+                          maxRows={7}
+                          placeholder="Reply"
+                          fullWidth
+                        />
+                      </div>
                     </div>
                   </div>
+                  <div className="flex justify-end mt-3">
+                    <Button
+                      text={"Reply"}
+                      type={"button"}
+                      onClick={submitReplyForm}
+                      disabled={submitBtnDisabled}
+                    />
+                  </div>
                 </div>
-                <div className="flex justify-end mt-3">
-                  <Button
-                    text={"Reply"}
-                    type={"button"}
-                    onClick={submitReplyForm}
-                    disabled={submitBtnDisabled}
-                  />
-                </div>
-              </div>
-              <div class="max-w-2xl">
+              )}
+              <div className="max-w-2xl">
                 {comments != null ? (
                   comments.length ? (
-                    comments.map((comment) => <CommentCard comment={comment} />)
+                    comments.map((comment) => (
+                      <CommentCard
+                        key={comment.id}
+                        comment={comment}
+                        setActiveComment={setActiveComment}
+                      />
+                    ))
                   ) : (
-                    <p>No comment</p>
+                    <p className="text-center py-10">No comment</p>
                   )
                 ) : (
                   <CircularLoading />

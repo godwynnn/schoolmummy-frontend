@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useUserContext } from "../../contexts/UserContext";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
-import Select from "../../components/Select";
+import CustomSelect from "../../components/CustomSelect";
 import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useNavigate, useParams } from "react-router-dom";
@@ -91,14 +91,14 @@ function AddStudent() {
       .then((response) => {
         if (response.status == "success") {
           setAllClasses(() => response.classes);
-          let classes = [];
+          // let classes = [];
 
-          for (let i = 0; i < response.classes.length; i++) {
-            classes.push(
-              `${response.classes[i].section.name} ${response.classes[i].index} `
-            );
-          }
-          if (classes.length > 0) setAllClasses(() => classes);
+          // for (let i = 0; i < response.classes.length; i++) {
+          //   classes.push(
+          //     `${response.classes[i].section.name} ${response.classes[i].index} `
+          //   );
+          // }
+          // if (classes.length > 0) setAllClasses(() => classes);
         } else if (response.error) {
           toastMessage("error", response.error);
         }
@@ -108,12 +108,14 @@ function AddStudent() {
       });
   }, []);
 
+  console.log(allClasses)
+
   useEffect(() => {
     if (allClasses.length > 0) {
       setClassesList(() => ({
         options: allClasses.map((_class, _) => ({
           value: _class.id,
-          title: `${_class.section.name} ${_class.index}`,
+          title: `${_class?.section.name} ${_class.index}`,
         })),
       }));
     }
@@ -164,7 +166,7 @@ function AddStudent() {
         if (response["status"] == "success") {
           toastMessage("success", "Student added successfully");
           setTeacherProfiles((current) => response.profiles);
-          navigate(`/sms/teacher/campus/${campus?.school}/${campus?.id}`);
+          navigate(`/sms/teacher/campus/${campus?.school.id}/${campus?.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -254,7 +256,7 @@ function AddStudent() {
                     </div>
 
                     <div className="col-xl-12 mt-4 ">
-                      <Select
+                      <CustomSelect
                         multiple={0}
                         label={"Class *"}
                         name={"class"}
@@ -274,11 +276,11 @@ function AddStudent() {
                             current_class: value,
                           }));
                         }}
-                      ></Select>
+                      ></CustomSelect>
                     </div>
 
                     <div className="mt-4 ">
-                      <Select
+                      <CustomSelect
                         required
                         label={"Mode *"}
                         name={"mode"}
@@ -293,10 +295,10 @@ function AddStudent() {
                             mode: value,
                           }));
                         }}
-                      ></Select>
+                      ></CustomSelect>
                     </div>
                     <div className="mt-4 ">
-                      <Select
+                      <CustomSelect
                         label={"Gender *"}
                         name={"gender-accepted"}
                         id={"gender-accepted"}
@@ -310,7 +312,7 @@ function AddStudent() {
                             gender: value,
                           }));
                         }}
-                      ></Select>
+                      ></CustomSelect>
                     </div>
                     <div className="mt-4 ">
                       <Input

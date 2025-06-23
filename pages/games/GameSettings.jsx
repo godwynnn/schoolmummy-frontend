@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import Select from '../../components/Select'
+import CustomSelect from '../../components/CustomSelect'
 import { useGameContext } from '../../contexts/game/GameContex';
 import { VolumeUp } from '@mui/icons-material';
 
@@ -24,7 +24,7 @@ function GameSettings() {
 
                 <div className='bg-gray-100 p-5 rounded-md'>
 
-                <Select options={musicOptions}  onChange={(value)=>{
+                <CustomSelect options={musicOptions}  onChange={(value)=>{
                     setGame((current)=>({...current,audio:value}))
                 }} placeholder={'Select Music'} title={'Select Music'} label={'Music'} />
                 </div>

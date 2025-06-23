@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useUserContext } from "../../contexts/UserContext";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
-import Select from "../../components/Select";
+import CustomSelect from "../../components/CustomSelect";
 import { POST, PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
@@ -193,7 +193,7 @@ function EditCampus() {
 
                     <div className="col-xl-12 mt-4 ">
                      
-                        <Select
+                        <CustomSelect
                           multiple={1}
                           label={"Sections (Select all that applies) *"}
                           name={"sections"}
@@ -207,11 +207,11 @@ function EditCampus() {
                               sections: value,
                             }));
                           }}
-                        ></Select>
+                        ></CustomSelect>
                       
                     </div>
                     <div className="mt-4 ">
-                      <Select
+                      <CustomSelect
                         required
                         label={"Mode *"}
                         name={"mode"}
@@ -227,10 +227,10 @@ function EditCampus() {
                             mode: value,
                           }));
                         }}
-                      ></Select>
+                      ></CustomSelect>
                     </div>
                     <div className="mt-4 ">
-                      <Select
+                      <CustomSelect
                         label={"Gender accepted *"}
                         name={"gender-accepted"}
                         id={"gender-accepted"}
@@ -245,7 +245,7 @@ function EditCampus() {
                             gender: value,
                           }));
                         }}
-                      ></Select>
+                      ></CustomSelect>
                     </div>
 
                   </div>

@@ -20,7 +20,7 @@ function CampusCard({ campus }) {
                 src={ENDPOINT + campus.photo}
               />
               :
-              <span className="text-3xl">{school.name[0]}</span>
+              <span className="text-3xl">{campus.name[0]}</span>
             }
           </div>
 

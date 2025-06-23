@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Input from "../Input";
 import Button from "../Button";
-import Select from "../Select";
+import CustomSelect from "../CustomSelect";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useLoadingContext } from "../../contexts/LoadingContext";

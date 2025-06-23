@@ -48,18 +48,18 @@ function Student() {
   const [activeTab, setActiveTab] = useState(0);
 
   return (
-    <section className="">
+    <section className="md:p-3 p-2">
       <div className="container pb-3">
-        <span className="text-2xl font-semibold">
+        <span className="text-xl font-semibold">
           Student Profile
         </span>
 
-        <p className="md:text-2xl">
+        {/* <p className="md:text-2xl">
           <span className="font-semibold">
             {student?.user?.first_name} {student?.user?.last_name}
           </span>{" "}
           - {student.current_class?.section.name} {student.current_class?.index}
-        </p>
+        </p> */}
       </div>
       <Tabs
         onSelect={(index) => setActiveTab(() => index)}

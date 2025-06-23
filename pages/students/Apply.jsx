@@ -3,7 +3,7 @@ import { useUserContext } from "../../contexts/UserContext";
 import Link from "../../components/LinkButton";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
-import Select from "../../components/Select";
+import CustomSelect from "../../components/CustomSelect";
 import { useSchoolsContext } from "../../contexts/student/SchoolsContext";
 import { useParams } from "react-router-dom";
 
@@ -75,7 +75,7 @@ function Apply() {
                       </div>
                     </div>
                     <div className="col-xl-12 mt-4 ">
-                      <Select
+                      <CustomSelect
                         label={"Campus"}
                         name={"campus"}
                         id={"campus"}
@@ -86,10 +86,10 @@ function Apply() {
                             campus: value,
                           }));
                         }}
-                      ></Select>
+                      ></CustomSelect>
                     </div>
                     <div className="col-xl-12 mt-4 ">
-                      <Select
+                      <CustomSelect
                         label={"Class applied for"}
                         name={"class"}
                         id={"class"}
@@ -100,7 +100,7 @@ function Apply() {
                             class: value,
                           }));
                         }}
-                      ></Select>
+                      ></CustomSelect>
                     </div>
                     <div className="col-xl-12 mt-4 ">
                       <Input

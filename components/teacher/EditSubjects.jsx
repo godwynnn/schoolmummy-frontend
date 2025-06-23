@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Input from "../Input";
 import Button from "../Button";
-import Select from "../Select";
+import CustomSelect from "../CustomSelect";
 import { POST, PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useLoadingContext } from "../../contexts/LoadingContext";
@@ -83,7 +83,7 @@ function EditSubjects({ teacherProfiles, setTeacherProfiles }) {
       <div className="mt-3">
         <div className="">
           <div className="mt-4 ">
-            <Select
+            <CustomSelect
               multiple={1}
               label={"Subjects (Select all that applies) *"}
               name={"subjects"}
@@ -97,7 +97,7 @@ function EditSubjects({ teacherProfiles, setTeacherProfiles }) {
                   subjects: value,
                 }))
               }
-            ></Select>
+            ></CustomSelect>
           </div>
           {/* <Input
           max_char={999}

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
-import Select from "../../components/Select";
+import CustomSelect from "../../components/CustomSelect";
 import { PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
@@ -158,7 +158,7 @@ function EditSchool() {
 
                     <div className="col-xl-12 mt-4 ">
                       {school.sections.split("|").length > 0 ? (
-                        <Select
+                        <CustomSelect
                           multiple={1}
                           label={"Sections (Select all that applies) *"}
                           name={"sections"}
@@ -167,9 +167,9 @@ function EditSchool() {
                           title={"Select Section"}
                           options={sections}
                           setOptions={setSections}
-                        ></Select>
+                        ></CustomSelect>
                       ) : (
-                        <Select
+                        <CustomSelect
                           multiple={1}
                           label={"Sections (Select all that applies) *"}
                           name={"sections"}
@@ -177,11 +177,11 @@ function EditSchool() {
                           title={"Select Section"}
                           options={sections}
                           setOptions={setSections}
-                        ></Select>
+                        ></CustomSelect>
                       )}
                     </div>
                     <div className="mt-4 ">
-                      <Select
+                      <CustomSelect
                         required
                         label={"Mode *"}
                         name={"mode"}
@@ -197,10 +197,10 @@ function EditSchool() {
                             mode: value,
                           }));
                         }}
-                      ></Select>
+                      ></CustomSelect>
                     </div>
                     <div className="mt-4 ">
-                      <Select
+                      <CustomSelect
                         label={"Gender accepted *"}
                         name={"gender-accepted"}
                         id={"gender-accepted"}
@@ -215,7 +215,7 @@ function EditSchool() {
                             gender: value,
                           }));
                         }}
-                      ></Select>
+                      ></CustomSelect>
                     </div>
                     <div className="mt-4 ">
                       <Input

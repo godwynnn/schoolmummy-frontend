@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useUserContext } from "../../contexts/UserContext";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
-import Select from "../../components/Select";
+import CustomSelect from "../../components/CustomSelect";
 import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
@@ -246,7 +246,7 @@ function AddStudent() {
                     </div>
 
                     <div className="col-xl-12 mt-4 ">
-                      <Select
+                      <CustomSelect
                         multiple={0}
                         label={"Class *"}
                         name={"class"}
@@ -266,11 +266,11 @@ function AddStudent() {
                             current_class: value,
                           }));
                         }}
-                      ></Select>
+                      ></CustomSelect>
                     </div>
 
                     <div className="mt-4 ">
-                      <Select
+                      <CustomSelect
                         required
                         label={"Mode *"}
                         name={"mode"}
@@ -285,10 +285,10 @@ function AddStudent() {
                             mode: value,
                           }));
                         }}
-                      ></Select>
+                      ></CustomSelect>
                     </div>
                     <div className="mt-4 ">
-                      <Select
+                      <CustomSelect
                         label={"Gender *"}
                         name={"gender-accepted"}
                         id={"gender-accepted"}
@@ -302,7 +302,7 @@ function AddStudent() {
                             gender: value,
                           }));
                         }}
-                      ></Select>
+                      ></CustomSelect>
                     </div>
                     <div className="mt-4 ">
                       <Input

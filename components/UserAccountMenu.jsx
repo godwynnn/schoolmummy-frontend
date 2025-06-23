@@ -33,7 +33,7 @@ function UserAccountMenu({ menuItems }) {
   return (
     <div className="flex justify-end flex-1 flex-row">
       {
-        user ?
+        user != null ? user ?
       <Popover className={""}>
         <PopoverButton className="cursor-pointer hover:text-gray-900 rounded-md text-sm flex items-center justify-items-center outline-0">
           <div className="">
@@ -174,7 +174,7 @@ function UserAccountMenu({ menuItems }) {
       </Popover>
       :
       <LinkButton to={'/auth/login'} text={'Login'}/>
-      }
+      :''}
     </div>
   );
 }

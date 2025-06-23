@@ -44,9 +44,9 @@ export const GET = async ({ url, params }) => {
           : toastMessage("error", "Resource not found");
         return error.response.data;
       } else if (error.response.status == 400) {
-        error.response.data.error
-          ? toastMessage("error", error.response.data.error)
-          : toastMessage("error", "Bad Request");
+        // error.response.data.error
+        //   ? toastMessage("error", error.response.data.error)
+        //   : toastMessage("error", "Bad Request");
         return error.response.data;
       } else {
         toastMessage("error", "An Error occured. Try again later");
@@ -92,9 +92,9 @@ export const POST = async ({
           : toastMessage("error", "Resource not found");
         return error.response.data;
       } else if (error.response.status == 400) {
-        error.response.data.error
-          ? toastMessage("error", error.response.data.error)
-          : toastMessage("error", "Bad Request");
+        // error.response.data.error
+        //   ? toastMessage("error", error.response.data.error)
+        //   : toastMessage("error", "Bad Request");
         return error.response.data;
       } else {
         toastMessage("error", "An Error occured. Try again later");
@@ -140,9 +140,9 @@ export const PUT = async ({
           : toastMessage("error", "Resource not found");
         return error.response.data;
       } else if (error.response.status == 400) {
-        error.response.data.error
-          ? toastMessage("error", error.response.data.error)
-          : toastMessage("error", "Bad Request");
+        // error.response.data.error
+        //   ? toastMessage("error", error.response.data.error)
+        //   : toastMessage("error", "Bad Request");
         return error.response.data;
       } else {
         toastMessage("error", "An Error occured. Try again later");
@@ -188,9 +188,9 @@ export const DELETE = async ({
           : toastMessage("error", "Resource not found");
         return error.response.data;
       } else if (error.response.status == 400) {
-        error.response.data.error
-          ? toastMessage("error", error.response.data.error)
-          : toastMessage("error", "Bad Request");
+        // error.response.data.error
+        //   ? toastMessage("error", error.response.data.error)
+        //   : toastMessage("error", "Bad Request");
         return error.response.data;
       } else {
         toastMessage("error", "An Error occured. Try again later");

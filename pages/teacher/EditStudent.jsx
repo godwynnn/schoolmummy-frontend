@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useUserContext } from "../../contexts/UserContext";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
-import Select from "../../components/Select";
+import CustomSelect from "../../components/CustomSelect";
 import { GET, POST, PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
@@ -240,7 +240,7 @@ function EditStudent() {
                     </div>
 
                     <div className="col-xl-12 mt-4 ">
-                      <Select
+                      <CustomSelect
                         multiple={0}
                         label={"Class *"}
                         name={"class"}
@@ -261,11 +261,11 @@ function EditStudent() {
                               current_class: currentClass.id,
                             }));
                         }}
-                      ></Select>
+                      ></CustomSelect>
                     </div>
 
                     <div className="mt-4 ">
-                      <Select
+                      <CustomSelect
                         required
                         label={"Mode *"}
                         name={"mode"}
@@ -281,10 +281,10 @@ function EditStudent() {
                             mode: value,
                           }));
                         }}
-                      ></Select>
+                      ></CustomSelect>
                     </div>
                     <div className="mt-4 ">
-                      <Select
+                      <CustomSelect
                         label={"Gender *"}
                         name={"gender-accepted"}
                         id={"gender-accepted"}
@@ -299,7 +299,7 @@ function EditStudent() {
                             gender: value,
                           }));
                         }}
-                      ></Select>
+                      ></CustomSelect>
                     </div>
                     <div className="mt-4 ">
                       {student.passport_photograph && (

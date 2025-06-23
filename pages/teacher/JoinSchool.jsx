@@ -3,7 +3,7 @@ import { useUserContext } from "../../contexts/UserContext";
 import Link from "../../components/LinkButton";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
-import Select from "../../components/Select";
+import CustomSelect from "../../components/CustomSelect";
 import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useSchoolsContext } from "../../contexts/teacher/SchoolsContext";

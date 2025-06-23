@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useUserContext } from "../../contexts/UserContext";
 import Button from "../../components/Button";
-import Select from "../../components/Select";
+import CustomSelect from "../../components/CustomSelect";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
@@ -26,9 +26,9 @@ function AssignSubject() {
   const params = useParams();
   const teacherId = params.tid;
   const schoolId = params.sid;
-  const [classesList, setClassesList] = useState("");
-  const [subjectsList, setSubjectsList] = useState("");
-  const [campusesList, setCampusesList] = useState("");
+  const [classesList, setClassesList] = useState([]);
+  const [subjectsList, setSubjectsList] = useState([]);
+  const [campusesList, setCampusesList] = useState([]);
   const { classes } = UseClassesContext();
   const [teacherClasses, setTeacherClasses] = useState([]);
   const [teacherSubjects, setTeacherSubjects] = useState([]);
@@ -40,6 +40,8 @@ function AssignSubject() {
     school_id: "",
     subject_ids: "",
   });
+
+  console.log(assignSubjectForm)
 
   useEffect(() => {
     if (teacherSchoolProfile) {
@@ -232,6 +234,7 @@ function AssignSubject() {
                   className="register"
                   onSubmit={submitAssignSubjectForm}
                 >
+                  
                   <div className="">
                     <div className="w-full">
                       {teacherSchoolProfile.user.avatar ? (
@@ -256,7 +259,7 @@ function AssignSubject() {
                     </div>
 
                     <div className="col-xl-12 mt-4 ">
-                      <Select
+                      <CustomSelect
                         label={"Select Campus"}
                         name={"campus"}
                         id={"campus"}
@@ -269,10 +272,10 @@ function AssignSubject() {
                             campus_id: value,
                           }))
                         }
-                      ></Select>
+                      ></CustomSelect>
                     </div>
                     <div className="mt-4 ">
-                      <Select
+                      <CustomSelect
                         label={"Class"}
                         name={"class"}
                         // selected={campus.sections.split("|")}
@@ -286,10 +289,10 @@ function AssignSubject() {
                             class_id: value,
                           }))
                         }
-                      ></Select>
+                      ></CustomSelect>
                     </div>
                     <div className="mt-4 ">
-                      <Select
+                      <CustomSelect
                         multiple={1}
                         label={"Subjects (Select all that applies) *"}
                         name={"subjects"}
@@ -304,7 +307,7 @@ function AssignSubject() {
                             subject_ids: value,
                           }))
                         }
-                      ></Select>
+                      ></CustomSelect>
                     </div>
                   </div>
 

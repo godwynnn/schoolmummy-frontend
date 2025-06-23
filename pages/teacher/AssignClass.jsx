@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Button from "../../components/Button";
-import Select from "../../components/Select";
+import CustomSelect from "../../components/CustomSelect";
 import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useNavigate, useParams } from "react-router-dom";
@@ -174,7 +174,7 @@ function AssignClass() {
                       </h2>
                     </div>
                     <div className="mt-4 ">
-                      <Select
+                      <CustomSelect
                         multiple={1}
                         label={"Classes (Select all that applies) *"}
                         name={"classes"}
@@ -189,7 +189,7 @@ function AssignClass() {
                             class_ids: value,
                           }))
                         }
-                      ></Select>
+                      ></CustomSelect>
                     </div>
                   </div>
 

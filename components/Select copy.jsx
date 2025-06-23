@@ -193,7 +193,7 @@ function Select({
               />
             </>
           ) : (
-            <select
+            <CustomSelect
               onChange={(e) => onChange(e.target.value)}
               required={required}
               defaultValue={selected}
@@ -212,7 +212,7 @@ function Select({
                   {option.title}
                 </option>
               ))}
-            </select>
+            </CustomSelect>
           )}
         </div>
       )}

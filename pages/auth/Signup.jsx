@@ -4,7 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import Select from "../../components/Select";
+import CustomSelect from "../../components/CustomSelect";
 import Button from "../../components/Button";
 
 function Signup() {
@@ -109,7 +109,7 @@ function Signup() {
           ></Input>
         </div>
         <div className="mt-4 ">
-          <Select
+          <CustomSelect
             label={"Gender *"}
             name={"gender-accepted"}
             id={"gender-accepted"}
@@ -123,7 +123,7 @@ function Signup() {
                 gender: value,
               }));
             }}
-          ></Select>
+          ></CustomSelect>
         </div>
         <div>
           <Input

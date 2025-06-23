@@ -36,7 +36,7 @@ function LayoutContainer({
           className={"lg:ml-78"}
         />
         <div
-          className="fixed z-10  lg:ml-78"
+          className="fixed z-20  lg:ml-78"
           style={{
             width: headerWidth,
           }}
@@ -49,11 +49,14 @@ function LayoutContainer({
         </div>
         <div className="flex-row flex">
           <div
-            className={`${
-              hideSideBar ? "hidden" : "hidden lg:block w-78"
-            } fixed z-20`}
+            className={`w-78 fixed z-10 hidden lg:block`}
           >
+            <div className={`${
+              hideSideBar ? "hidden" : ""
+            }`}>
+
             <SideNav menuItems={menuItems}></SideNav>
+            </div>
           </div>
           <div
             className=" relative flex-1 lg:ml-78 border-r min-h-screen border-neutral-100"
@@ -61,38 +64,18 @@ function LayoutContainer({
           >
             <div className="mt-16" ref={ref}>
               <div className={`pb-32  ${className}`}>
-                {user != null && !user && (
-                  <div className="p-5">
-                    <div className="p-4 border border-neutral-300 rounded-2xl w-full ">
-                      <p className="font-bold text-2xl">
-                        Login now to Join our Community
-                      </p>
-
-                      <p className="text-sm mt-3">
-                        Share your thoughts with our community
-                      </p>
-
-                      <LinkButton
-                        text={"Login"}
-                        to={"/auth/login"}
-                        className={"mt-3"}
-                      />
-                    </div>
-                  </div>
-                )}
                 <Outlet></Outlet>
               </div>
             </div>
             {/* <Footer></Footer> */}
           </div>
           <div>
-            <div
-              className={`${
-                hideSideBar
-                  ? "hidden"
-                  : "hidden lg:block w-78 min-h-screen relative"
-              } z-20`}
-            >
+          <div
+            className={`w-78 z-20 hidden lg:block`}
+          >
+            <div className={`${
+              hideSideBar ? "hidden" : ""
+            }`}>
               <div className={`fixed bg-white z-10 w-78 `}>
                 <div className=" p-3">
                   <InputBase
@@ -108,6 +91,7 @@ function LayoutContainer({
                     }
                   />
                 </div>
+              </div>
               </div>
             </div>
           </div>

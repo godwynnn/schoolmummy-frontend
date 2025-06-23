@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Input from "../Input";
 import Button from "../Button";
-import Select from "../Select";
+import CustomSelect from "../CustomSelect";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useLoadingContext } from "../../contexts/LoadingContext";
@@ -108,7 +108,7 @@ function AddScore({ students, setScores, campusClass, subjects }) {
     >
       <div className="w-full items-center justify-center">
         <div className="w-full">
-          <Select
+          <CustomSelect
             // searchable = {true}
             multiple={0}
             title={"Select Subject"}
@@ -122,7 +122,7 @@ function AddScore({ students, setScores, campusClass, subjects }) {
           />
         </div>
         <div className="w-full mt-3">
-          <Select
+          <CustomSelect
             searchable={true}
             multiple={0}
             title={"Search Students"}

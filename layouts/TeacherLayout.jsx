@@ -17,6 +17,7 @@ import {
 import SideNav from "../components/Sidenav";
 import LayoutContainer from "../components/LayoutContainer";
 import {
+  ChatOutlined,
   GamepadOutlined,
   PersonOutline,
   SchoolOutlined,
@@ -56,7 +57,7 @@ function TeacherLayout({ title }) {
     { title: "Dashboard", icon: HomeIcon, to: "/sms/teacher/dashboard" },
     { title: "SMS", icon: SchoolOutlined, to: "/sms/teacher/schools" },
     { title: "Game", icon: GamepadOutlined, to: "/games" },
-    { title: "Community", icon: UserGroupIcon, to: "/community" },
+    { title: "Community", icon: ChatOutlined, to: "/community" },
     { title: "Attendance", icon: ClockIcon, to: "/sms/teacher/attendance" },
     { title: "Jobs", icon: BriefcaseIcon, to: "/job/list" },
     { title: "AI", icon: SmartToyOutlined, to: "/sms/teacher/comingsoon" },

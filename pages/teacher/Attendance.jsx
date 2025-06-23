@@ -9,7 +9,7 @@ import {
 import React, { useEffect, useState } from "react";
 import { useGeolocated } from "react-geolocated";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
-import Select from "../../components/Select";
+import CustomSelect from "../../components/CustomSelect";
 import { useSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesContext";
 import { getDistance, getPreciseDistance } from "geolib";
 import CircularLoading from "../../components/CircularLoading";
@@ -187,7 +187,7 @@ function Attendance() {
       </div>
       <div>
         <div className="w-max">
-          <Select
+          <CustomSelect
             options={campusesList}
             onChange={(value) => {
               setMarkAttendanceForm((current) => ({

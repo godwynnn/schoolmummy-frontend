@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useUserContext } from "../../contexts/UserContext";
 import Button from "../../components/Button";
-import Select from "../../components/Select";
+import CustomSelect from "../../components/CustomSelect";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
@@ -195,7 +195,7 @@ function AssignClass() {
                     </div>
 
                     <div className="col-xl-12 mt-4 ">
-                      <Select
+                      <CustomSelect
                         label={"Select Campus"}
                         name={"campus"}
                         id={"campus"}
@@ -208,10 +208,10 @@ function AssignClass() {
                             campus_id: value,
                           }))
                         }
-                      ></Select>
+                      ></CustomSelect>
                     </div>
                     <div className="mt-4 ">
-                      <Select
+                      <CustomSelect
                         multiple={1}
                         label={"Classes (Select all that applies) *"}
                         name={"classes"}
@@ -226,7 +226,7 @@ function AssignClass() {
                             class_ids: value,
                           }))
                         }
-                      ></Select>
+                      ></CustomSelect>
                     </div>
                   </div>
 

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useUserContext } from "../../contexts/UserContext";
 import Button from "../../components/Button";
-import Select from "../../components/Select";
+import CustomSelect from "../../components/CustomSelect";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
@@ -189,7 +189,7 @@ function MakeCampusAdmin() {
                     </div>
 
                     <div className="col-xl-12 mt-4 ">
-                      <Select
+                      <CustomSelect
                         label={"Select Campus"}
                         name={"campus"}
                         multiple={true}
@@ -203,7 +203,7 @@ function MakeCampusAdmin() {
                             campus_ids: value,
                           }))
                         }
-                      ></Select>
+                      ></CustomSelect>
                     </div>
                   </div>
 
