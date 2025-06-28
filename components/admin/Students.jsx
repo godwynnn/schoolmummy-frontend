@@ -6,7 +6,7 @@ import UpgradeWrapper from "../UpgradeWrapper";
 import SearchInput from "../SearchInput";
 
 function Students({ students, campus }) {
-  const [filteredStudents, setFilteredStudents] = useState(students.map((student, _) =>({...student.user,...student,})));
+  const [filteredStudents, setFilteredStudents] = useState(students?.map((student, _) =>({...student.user,...student,})));
   return (
     <div className="w-full">
 
@@ -40,7 +40,7 @@ function Students({ students, campus }) {
             placeholder={"Enter Student name to search"}
           />
           <div className="mt-10">
-            {filteredStudents.map((student, _) => (
+            {filteredStudents?.map((student, _) => (
               <StudentItem student={student} key={student.id} campus={campus} />
             ))}
           </div>

@@ -19,7 +19,7 @@ function OnBoard() {
       setIsLoading(() => false);
       navigate("auth/login");
     }
-    if (user) {
+    else {
       setIsLoading(() => false);
       if (!user.is_active) navigate("/verify_email");
       else {
@@ -34,13 +34,14 @@ function OnBoard() {
           navigate("auth/choose-profile");
         }
       }
-    } else {
-      setIsLoading(() => false);
-      if (user != null && !user) {
-        setIsLoading(() => false);
-        navigate("/auth/login");
-      }
-    }
+    } 
+    // else {
+    //   setIsLoading(() => false);
+    //   if (user != null && !user) {
+    //     setIsLoading(() => false);
+    //     navigate("/auth/login");
+    //   }
+    // }
   }, [user]);
 
   return <SplashScreen />;

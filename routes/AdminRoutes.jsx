@@ -30,13 +30,14 @@ import PageNotFound from "../pages/PageNotFound";
 import ForYou from "../pages/admin/ForYou";
 import InviteTeacher from "../pages/admin/InviteTeacher";
 import Jobs from "../pages/admin/Job";
+import { SMS } from "../pages/admin/SMS";
 
 const AdminRoutes =
   <Route
     path="/sms/admin"
     element={<Authenticator element={<AdminLayoutWrapper />} />}
   >
-    <Route index element={<Dashboard />} />
+    <Route index element={<SMS />} />
     <Route path="dashboard" element={<Dashboard />} />
     <Route path="for-you" element={<ForYou />} />
     <Route path="schools" element={<Schools />} />

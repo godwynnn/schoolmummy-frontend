@@ -1,13 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useParams } from "react-router-dom";
-import Button from "../../components/Button";
-import { TrashIcon } from "@heroicons/react/20/solid";
-import LinkButton from "../../components/LinkButton";
 import TeacherProfile from "../../components/admin/TeacherProfile";
 import CircularLoading from "../../components/CircularLoading";
 import { UseCampusesContext } from "../../contexts/admin/CampusesContext";
-import { Tab, TabList, TabPanel, Tabs } from "react-tabs";
 import useResizeObserver from "use-resize-observer";
 import { useTeacherSchoolProfilesContext } from "../../contexts/admin/TeacherSchoolProfilesContext";
 

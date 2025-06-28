@@ -10,6 +10,7 @@ import {
   Select,
   useTheme,
 } from "@mui/material";
+import { select } from "@material-tailwind/react";
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -22,13 +23,13 @@ const MenuProps = {
   },
 };
 
-function getStyles(title, optionTitles, theme) {
-  return {
-    fontWeight: optionTitles.includes(title)
-      ? theme.typography.fontWeightMedium
-      : theme.typography.fontWeightRegular,
-  };
-}
+// function getStyles(title, optionTitles, theme) {
+//   return {
+//     fontWeight: optionTitles.includes(title)
+//       ? theme.typography.fontWeightMedium
+//       : theme.typography.fontWeightRegular,
+//   };
+// }
 
 function CustomSelect({
   label,
@@ -66,6 +67,19 @@ function CustomSelect({
   useEffect(() => {
     setAllOptions(() => options?.options);
   }, [options?.options]);
+
+  useEffect(() => {
+    if (selected) {
+      if (multiple) {
+        if (selected?.options) {
+          setOptionTitles(() =>
+            selected?.options?.map((option) => option.value)
+          );
+        } 
+      }
+      else setSelectedOption(() => selected.title);
+    }
+  }, [selected]);
 
   // useEffect(() => {
   // }, [options.options]);
@@ -108,9 +122,9 @@ function CustomSelect({
                     key={option.value}
                     value={option.value}
                     sx={{
-                      fontFamily:'poppins'
+                      fontFamily: "poppins",
                     }}
-                    style={getStyles(option.title, optionTitles, theme)}
+                    // style={getStyles(option.title, optionTitles, theme)}
                   >
                     {option.title}
                   </MenuItem>

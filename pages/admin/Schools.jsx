@@ -14,11 +14,11 @@ function Schools() {
   document.title = 'Schools - SchoolMummy'
   return (
     <div className="md:p-5 p-3">
-      <div className="">
+      {/* <div className="">
         <p className="text-xl font-semibold">My Schools</p>
-      </div>
+      </div> */}
 
-      <div className="w-max mt-10">
+      <div className="w-max">
         <UpgradeWrapper
           used = {schools?.length}
           text={'Upgrade now to add more schools'}

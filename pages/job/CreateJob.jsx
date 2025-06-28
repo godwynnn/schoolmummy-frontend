@@ -10,6 +10,7 @@ import toastMessage from "../../utils/toast";
 import { POST } from "../../utils/request";
 import { useUserContext } from "../../contexts/UserContext";
 import { useNavigate } from "react-router-dom";
+import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
 
 function CreateJob() {
   const { campuses } = UseCampusesContext();
@@ -151,6 +152,8 @@ function CreateJob() {
       });
   };
   return (
+    <PageUpgradeWrapper
+      element={
     <div className="md:p-5 p-3">
       <div className="">
         <p className="text-2xl font-semibold">Create Job</p>
@@ -354,6 +357,14 @@ function CreateJob() {
         </div>
       </div>
     </div>
+      }
+      text={"Upgrade now to create jobs"}
+      plans={[
+        { name: "free", limit: 0 },
+        { name: "basic", limit: 0 },
+        { name: "premium", limit: -1 },
+      ]}
+      />
   );
 }
 

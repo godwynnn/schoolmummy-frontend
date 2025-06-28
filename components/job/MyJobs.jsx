@@ -26,15 +26,39 @@ function MyJobs() {
 
   return (
     <div>
-      <div className="md:p-5 p-3">
-        <LinkButton
-          to={"/job/admin/create"}
-          text={"Create Job"}
-          // icon={<AddOutlined fontSize="small" />}
-        />
+      <div className="md:p-3 p-2">
+        <p className="text-2xl font-semibold">
+          <span className="font-semibold">My Jobs</span>
+        </p>
+
+        {jobs != null && !jobs?.length && (
+          <div className="mt-5 p-10 rounded-2xl border border-gray-200 text-center w-full">
+            <p>No jobs added.</p>
+            <div className="mt-4">
+              <LinkButton
+                to={"/job/admin/create"}
+                text={"Create Job"}
+                // icon={<AddOutlined fontSize="small" />}
+              />
+            </div>
+          </div>
+        )}
       </div>
       {jobs != null ? (
-        jobs.map((job) => <JobCard job={job} key={job.id} />)
+        jobs?.length > 0 && (
+          <div>
+            <div>
+              <LinkButton
+                to={"/job/admin/create"}
+                text={"Create Job"}
+                // icon={<AddOutlined fontSize="small" />}
+              />
+            </div>
+            {jobs.map((job) => (
+              <JobCard job={job} key={job.id} />
+            ))}
+          </div>
+        )
       ) : (
         <CircularLoading />
       )}

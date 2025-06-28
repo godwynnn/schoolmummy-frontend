@@ -109,8 +109,7 @@ function AddSchool() {
     else setBtnStatus(() => false);
   }, [addSchoolForm]);
 
-  const payment = { status: "success" };
-  const { isLoading, setIsLoading } = useLoadingContext();
+  const { setIsLoading } = useLoadingContext();
 
   const submitAddSchoolForm = async (e) => {
     e.preventDefault();
@@ -141,14 +140,11 @@ function AddSchool() {
     <PageUpgradeWrapper
       element={
         <section className="md:p-5 p-2">
-          {payment?.status == "success" ? (
+
             <div className="mt-5">
               <div className="flex items-center flex-col">
                 <div
-                  className="border-gray-300 border p-4 rounded-2xl"
-                  style={{
-                    maxWidth: "550px",
-                  }}
+                  className="border-gray-300 border p-4 rounded-2xl md:w-lg"
                 >
                   <p className="text-center text-2xl font-semibold mt-5">
                     Add School
@@ -173,7 +169,7 @@ function AddSchool() {
                         <div className="col-xl-12 mt-4 ">
                           <Input
                             type="text"
-                            label={"School Name *"}
+                            label={"School Name"}
                             className=""
                             name="school-name"
                             required
@@ -189,7 +185,7 @@ function AddSchool() {
                           <CustomSelect
                             required
                             multiple={1}
-                            label={"Sections (Select all that applies) *"}
+                            label={"Sections"}
                             name={"sections"}
                             id={"sections"}
                             title={"Select Section"}
@@ -253,26 +249,7 @@ function AddSchool() {
                 </div>
               </div>
             </div>
-          ) : (
-            <div className="rounded-2xl border p-10 text-center">
-              <p className="uk-text-large uk-text-bold">
-                Hi <b>{user.first_name}</b>,
-              </p>
-              <p className="">
-                You can proceed to make payment of
-                <b>₦payment.amount|floatformat:2|intcomma </b> for{" "}
-                <b>payment.purpose</b>
-              </p>
-
-              <div className="text-center mt-10">
-                <Link
-                  to={"/make-payment"}
-                  className={"w-max"}
-                  text={"Proceed"}
-                ></Link>
-              </div>
-            </div>
-          )}
+          
         </section>
       }
       text={"Upgrade now to add more schools"}

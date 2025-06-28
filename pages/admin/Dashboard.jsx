@@ -16,6 +16,7 @@ import RequestCard from "../../components/RequestCard";
 import LinkButton from "../../components/LinkButton";
 import { UseStudentsContext } from "../../contexts/admin/StudentsContext";
 import { useTeacherSchoolProfilesContext } from "../../contexts/admin/TeacherSchoolProfilesContext";
+import UpgradeButton from "../../components/UpgradeButton";
 
 function Dashboard() {
   document.title = "Dashboard - SchoolMummy";
@@ -29,22 +30,18 @@ function Dashboard() {
   // const schools = '';
   return (
     <div className="md:p-5 p-3">
-      <div className="">
+      {/* <div className="">
         <span className="text-2xl font-semibold">Dashboard</span>
-      </div>
-      <div className="mt-10">
+      </div> */}
+      <div className="">
         {plan?.name.toLowerCase() != "premium" && (
-          <div className="p-5">
-            <div className="p-3 border border-neutral-300 rounded-xl">
-              <p className="font-semibold text-xl">Upgrade to Premium</p>
-              <p className="text-sm mt-3">Subscribe to unlock new features</p>
-              <LinkButton text={"Upgrade"} to={"/upgrade"} className={"mt-3"} />
-            </div>
+      <div className="w-max">
+            <UpgradeButton  />
           </div>
         )}
         {schools ? (
           schools.length > 0 ? (
-            <div className="flex flex-wrap flex-row justify-between gap-2 w-full">
+            <div className="flex flex-wrap flex-row justify-between gap-2 w-full mt-10">
               <OverviewCard
                 number={
                   teacherSchoolProfiles?.length > 999

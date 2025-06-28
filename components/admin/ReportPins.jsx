@@ -10,6 +10,7 @@ import { PDFViewer, usePDF, pdf } from "@react-pdf/renderer";
 import PINDoc from "./PINDoc";
 import LinkButton from "../LinkButton";
 import CircularLoading from "../CircularLoading";
+import PageUpgradeWrapper from "../PageUpgradeWrapper";
 
 function ReportPins({ campus }) {
   const [pins, setPins] = useState("");
@@ -64,6 +65,8 @@ function ReportPins({ campus }) {
     document: <PINDoc pins={pins} />,
   });
   return (
+     <PageUpgradeWrapper
+      element={
     <section>
       <div className="flex flex-row gap-5">
         <Button
@@ -147,6 +150,14 @@ function ReportPins({ campus }) {
         )}
       </div>
     </section>
+      }
+        plans={[
+        { name: "free", limit: 0 },
+        { name: "basic", limit: -1 },
+        { name: "premium", limit: -1 },
+      ]}
+      // used={1}
+      />
   );
 }
 

@@ -5,25 +5,32 @@ import UpgradeCard from "./UpgradeCard";
 
 function PageUpgradeWrapper({ element, plans, used, text }) {
   const { plan } = usePlanContext();
-  const [planObj, setPlanObj] = useState(null);
+    const [planObj, setPlanObj] = useState(null);
 
   useEffect(() => {
-    setPlanObj(
-      () =>
-        plans.filter(
-          (planObj, _) =>
-            planObj?.name.toLowerCase() == plan.name?.toLowerCase()
-        )[0]
-    );
+    if (plan) {
+      setPlanObj(
+        () =>
+          plans?.filter(
+            (planObj, _) =>
+              planObj?.name.toLowerCase() == plan?.name?.toLowerCase()
+          )[0]
+      );
+    }
   }, [plan]);
   return (
-    <div className="md:p-3 p-2 px-10">
+    <div className="md:p-3 p-2">
       {planObj != null ? (
         used < planObj.limit ? (
           element
         ) : (
           <>
-            <UpgradeCard element={element} text={text || 'Upgrade now to use more features'} />
+            <div className="md:px-10 px-5">
+              <UpgradeCard
+                element={element}
+                text={text || "Upgrade now to use more features"}
+              />
+            </div>
           </>
         )
       ) : (

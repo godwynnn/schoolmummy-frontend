@@ -57,9 +57,9 @@ function SetCampusLocation() {
             To ensure accurate and secure location-based{" "}
             <strong>clock in and clock out </strong>
             for students and staff at your school, you are required to{" "}
-            <strong>grant location permission</strong> on this web application.
+            <strong>grant location permission</strong> on this application.
             This enhances accountability and prevents misuse. For best accuracy,{" "}
-            <strong>this action must be performed using a mobile phone</strong>,
+            <strong>this action must be performed using a mobile phone (Android or iOS)</strong>,
             not a laptop.
           </p>
           <div className="mt-5 text-center">
@@ -132,16 +132,16 @@ function SetCampusLocation() {
   };
 
   return (
-    <section className="">
-      <div className="">
+    <section className="md:p-3 p-2">
+      {/* <div className="">
         <span className="text-2xl font-semibold">
           Set Campus Location
         </span>
-      </div>
+      </div> */}
       <div className="mt-10">
         <div className="flex items-center flex-col">
           <div className="border-gray-300 border p-10 rounded-2xl md:w-lg text-center">
-            <p className=" text-2xl font-semibold mt-5">Campus Location</p>
+            <p className=" text-2xl font-semibold mt-5">Set Campus Location</p>
             <p className="mt-10 font-semibold">Obtained Location</p>
             <p className="mt-5">
               Longitude:{" "}

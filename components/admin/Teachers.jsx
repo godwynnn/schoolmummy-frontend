@@ -10,12 +10,15 @@ import { UserPlusIcon } from "@heroicons/react/24/outline";
 function Teachers({ teachers, campus, school }) {
   const { setModalStatus } = useModalContext();
   const [filteredTeachers, setFilteredTeachers] = useState(
-    teachers.map((teacher, _) => ({ ...teacher, ...teacher.user }))
+    teachers?.map((teacher, _) => ({ ...teacher, ...teacher.user }))
   );
   return (
     <div className="w-full">
+
+      {teachers?.length > 0 ? (
       <div className="w-full md:w-xl  bg-white ">
-        <div className="flex items-center mb-4">
+        <div className="flex flex-col md:gap-1 gap-1 w-md mt-10">
+        <div className="mb-4">
           <Button
             onClick={() =>
               setModalStatus(() => ({
@@ -29,9 +32,6 @@ function Teachers({ teachers, campus, school }) {
             text={"Invite Teacher"}
           />
         </div>
-
-      {teachers?.length > 0 ? (
-        <div className="flex flex-col md:gap-1 gap-1 w-md mt-10">
           <SearchInput
             data={teachers.map((teacher, _) => ({
               ...teacher,
@@ -47,13 +47,29 @@ function Teachers({ teachers, campus, school }) {
             ))}
           </div>
         </div>
+        </div>
       ) : (
         <>
-          <div>No Teacher added yet.</div>
+         <div className="mt-5 p-10 rounded-2xl border border-gray-200 text-center w-full">
+            <p>No teachers added.</p>
+                    <div className="mt-4">
+          <Button
+            onClick={() =>
+              setModalStatus(() => ({
+                isOpen: true,
+                content: <InviteTeacher school={school} />,
+                title: "Invite Teacher",
+              }))
+            }
+            className=""
+            text={"Invite Teacher"}
+          />
+        </div>
+         </div>
         </>
       )}
     </div>
-    </div>
+ 
   );
 }
 
