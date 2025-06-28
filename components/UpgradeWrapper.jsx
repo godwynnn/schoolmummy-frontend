@@ -1,6 +1,6 @@
 import React from "react";
 import { usePlanContext } from "../contexts/PlanContext";
-import UpgradeCard from "./UpgradeCard";
+import UpgradeButton from "./UpgradeButton";
 
 function UpgradeWrapper({ defaultPlan, element, used, limits, text }) {
   const { plan } = usePlanContext();
@@ -22,7 +22,7 @@ function UpgradeWrapper({ defaultPlan, element, used, limits, text }) {
         element
       ) : (
         <>
-          <UpgradeCard element={element} text={text} />
+          <UpgradeButton element={element} text={text} />
         </>
       )}
     </div>

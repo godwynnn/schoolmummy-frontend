@@ -9,6 +9,9 @@ function Students({ students, campus }) {
   const [filteredStudents, setFilteredStudents] = useState(students.map((student, _) =>({...student.user,...student,})));
   return (
     <div className="w-full">
+
+      {students?.length > 0 ? (
+        <div className="flex flex-col md:gap-1 gap-1 md:w-md">
       {campus && (
         <div className="mt-5">
           <UpgradeWrapper
@@ -28,8 +31,8 @@ function Students({ students, campus }) {
           />
         </div>
       )}
-      {students?.length > 0 ? (
-        <div className="flex flex-col md:gap-1 gap-1 w-md mt-10">
+      <div className="mt-5">
+
           <SearchInput
               data={students.map((student, _) =>({...student,...student.user}))}
             setter={setFilteredStudents}
@@ -41,12 +44,16 @@ function Students({ students, campus }) {
               <StudentItem student={student} key={student.id} campus={campus} />
             ))}
           </div>
+      </div>
         </div>
       ) : (
         <>
-          <div>No student found</div>
+          <div className="mt-5 p-10 rounded-2xl border border-gray-200 text-center w-full">
+            <p>No students found</p>
+          {!campus && <p className="font-semibold">Students are added through campuses</p>}  
           {campus && (
             <div className="mt-5">
+        
               <UpgradeWrapper
                 used={students?.length}
                 text={"Upgrade now to add more students"}
@@ -57,13 +64,13 @@ function Students({ students, campus }) {
                 element={
                   <LinkButton
                     text={"Add Student"}
-                    to={`/sms/admin/add-student/${campus?.school}/${campus?.id}`}
-                    className="bg-blue-500 rounded-3xl hover:bg-blue-600 text-white p-2 text-sm px-5 shadow-lg"
-                  />
+                    to={`/sms/admin/add-student/${campus?.school}/${campus?.id}`}                  />
                 }
               />
             </div>
           )}
+            
+            </div>
         </>
       )}
     </div>

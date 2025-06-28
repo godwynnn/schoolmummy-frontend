@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import StudentProfile from "../../components/admin/StudentProfile";
+import StudentProfile from "../../components/teacher/StudentProfile";
 import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
 import CircularLoading from "../../components/CircularLoading";
 import { Tab, TabList, TabPanel, Tabs } from "react-tabs";

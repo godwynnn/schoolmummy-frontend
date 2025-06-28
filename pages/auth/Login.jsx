@@ -5,8 +5,8 @@ import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useUserContext } from "../../contexts/UserContext";
-import Button from "../../components/Button";
 import { useNavContext } from "../../contexts/NavContext";
+import Button from "../../components/Button";
 
 function Login() {
   const { isLoading, setIsLoading } = useLoadingContext();
@@ -22,7 +22,7 @@ function Login() {
     email: "",
   });
   const navigate = useNavigate();
-  const { navProp,setNavProp } = useNavContext();
+  const { navProp, setNavProp } = useNavContext();
   const submitLogin = async (e) => {
     setIsLoading(() => true);
     e.preventDefault();
@@ -33,7 +33,7 @@ function Login() {
           // localStorage.setItem("user", JSON.stringify(response.user));
           setUser(() => response.user);
           toastMessage("success", "Logged in successfully");
-           navigate("/");
+          navigate("/");
           setIsLoading(() => false);
         } else if (response.in_active) {
           navigate("/auth/verify-email", { state: response.user });
@@ -88,29 +88,38 @@ function Login() {
               }}
             ></Input>
           </div>
-          <div className="text-right">
+
+          <div className="">
             <Link
               to={"/auth/forgot-password"}
-              className="text-blue-900 hover:text-blue-950"
+              className="text-teal-900 font-semibold text-sm hover:text-blue-950"
             >
               Forgot password
             </Link>
           </div>
-
-          <div>
-            <Button text={"Sign In"} className={"w-full"} />
+          <div className="flex justify-between flex-wrap">
+            <div>
+              <Button
+                onClick={() => navigate("/auth/signup")}
+                variant="text"
+                text={"Create account"}
+              />
+            </div>
+            <div>
+              <Button type={"submit"} text={"Sign In"} />
+            </div>
           </div>
         </form>
-
+        {/* 
         <p className="mt-10 text-center text-sm/6 text-gray-500">
           Don't have an account?{" "}
           <Link
-            to="/auth/signup"
+            to=""
             className="font-semibold text-indigo-600 hover:text-indigo-500"
           >
             Sign Up
           </Link>
-        </p>
+        </p> */}
       </div>
     </>
   );

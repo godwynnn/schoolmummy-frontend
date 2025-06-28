@@ -118,34 +118,16 @@ function School() {
                     <Students students={school.students}></Students>
                   </TabPanel>
                   <TabPanel>
-                    <Teachers teachers={teacherSchoolProfiles.filter((teacherSchoolProfile,_)=>teacherSchoolProfile.school == schoolId)} school={school} />
+                    <Teachers
+                      teachers={teacherSchoolProfiles.filter(
+                        (teacherSchoolProfile, _) =>
+                          teacherSchoolProfile.school == schoolId
+                      )}
+                      school={school}
+                    />
                   </TabPanel>
                   <TabPanel>
-                    {school.campuses?.length > 0 ? (
-                      <>
-                        <div className="w-full">
-                          <LinkButton
-                            text={"Add campus"}
-                            to={`/sms/admin/school/add-campus/${school?.id}`}
-                          />
-                        </div>
-                        <div className="mt-5">
-                          {" "}
-                          <Campuses campuses={school.campuses}></Campuses>
-                        </div>
-                      </>
-                    ) : (
-                      <>
-                        <div className="flex flex-col items-center">
-                          <div>No campus added</div>
-                          <LinkButton
-                            text={"Add campus"}
-                            to={`/sms/admin/school/add-campus/${school.id}`}
-                            className={"mt-5"}
-                          />
-                        </div>
-                      </>
-                    )}
+                      <Campuses school={school}/>
                   </TabPanel>
                   <TabPanel>
                     <SchoolSettings school={school} />

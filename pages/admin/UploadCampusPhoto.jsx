@@ -7,12 +7,13 @@ import toastMessage from "../../utils/toast";
 import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
+import InputFileUpload from "../../components/InputFileUpload";
 
 function UploadCampusPhoto() {
   const { user, setUser } = useUserContext();
   const { setSchools } = useSchoolsContext();
   const navigate = useNavigate();
-  const {state} = useLocation()  
+  const { state } = useLocation();
 
   const [uploadCampusPhotoForm, setUploadCampusPhotoForm] = useState({
     photo: "",
@@ -53,47 +54,52 @@ function UploadCampusPhoto() {
   return (
     <section className="">
       <div className="">
-        <span className="text-2xl font-semibold">
-          Upload Campus Photo
-        </span>
+        <span className="text-2xl font-semibold">Upload Campus Photo</span>
       </div>
 
-        <div className="mt-10">
-          <div className="flex items-center flex-col">
-            <div
-              className="border-gray-300 border p-4 rounded-2xl"
-              style={{
-                maxWidth: "550px",
-              }}
-            >
-              <p className="text-center text-2xl font-semibold mt-5">
-                Upload Campus Photo
+      <div className="mt-10">
+        <div className="flex items-center flex-col">
+          <div
+            className="border-gray-300 border p-4 rounded-2xl"
+            style={{
+              maxWidth: "550px",
+            }}
+          >
+            <p className="text-center text-2xl font-semibold mt-5">
+              Upload Campus Photo
+            </p>
+
+            <div className="mt-2 rounded-5">
+              <p className="mt-1 text-center">
+                Add your Campus's Photo to standout.
               </p>
+            </div>
 
-              <div className="mt-2 rounded-5">
-                <p className="mt-1 text-center">
-                  Add your Campus's Photo to standout.
-                </p>
-              </div>
-
-              <div className="mt-4 p-3">
-                <form
-                  method="post"
-                  id="application-form"
-                  encType="multipart/form-data"
-                  className="register"
-                  onSubmit={submitUploadCampusPhotoForm}
-                >
-                  <div className="">
+            <div className="mt-4 p-3">
+              <form
+                method="post"
+                id="application-form"
+                encType="multipart/form-data"
+                className="register"
+                onSubmit={submitUploadCampusPhotoForm}
+              >
+                <div className="">
+                  <div className="flex flex-col items-center justify-center mt-10">
+                    {uploadCampusPhotoForm.photo && (
+                      <img
+                        className="h-50"
+                        src={`${
+                          uploadCampusPhotoForm.photo
+                            ? URL.createObjectURL(uploadCampusPhotoForm.photo)
+                            : ENDPOINT + uploadCampusPhotoForm.photo
+                        }`}
+                      />
+                    )}
 
                     <div className="mt-4 ">
-                      <Input
-                        type="file"
-                        label={"Upload Campus Photo *"}
-                        className=""
-                        name="campus-photo"
-                        required
-                        value={uploadCampusPhotoForm.photo?.fileName}
+                      <InputFileUpload
+                        placeholder="Select Picture"
+                        accept={".jpg,.png"}
                         onChange={(file) =>
                           setUploadCampusPhotoForm((current) => ({
                             ...current,
@@ -103,21 +109,21 @@ function UploadCampusPhoto() {
                       />
                     </div>
                   </div>
+                </div>
 
-                  <p className=" mt-10 text-center">
-                    <Button
-                      className=""
-                      name="register"
-                      value="Register"
-                      text={"Upload Photo"}
-                    />
-                  </p>
-                </form>
-              </div>
+                <p className=" mt-10 text-center">
+                  <Button
+                    className=""
+                    name="register"
+                    value="Register"
+                    text={"Upload Photo"}
+                  />
+                </p>
+              </form>
             </div>
           </div>
         </div>
-
+      </div>
     </section>
   );
 }

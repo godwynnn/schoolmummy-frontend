@@ -112,6 +112,7 @@ function VerifyEmail() {
 
           <div>
             <Button
+            type={'submit'}
               text={"Confirm code"}
               className={"w-full"}
               textColor={"text-white"}

@@ -67,34 +67,13 @@ function Input({
             
           />
         ) : (
-          // <textarea
-          //   value={value}
-          //   maxLength={max_char}
-          //   style={{ resize: "none" }}
-          //   disabled={disabled}
-          //   placeholder={placeholder}
-          //   onChange={(e) => {
-          //     onChange(type != "file" ? e.target.value : e.target.files[0]);
-          //     if (type != "file") {
-          //       handleChange(e);
-          //     }
-          //   }}
-          //   id={id}
-          //   name={name}
-          //   required={required}
-          //   autoComplete={autoComplete}
-          //   className={`${className} ${
-          //     disabled ? "bg-gray-200" : "bg-white"
-          //   } block w-full rounded-xl h-50 md:px-3 px-2 py-1.5 text-base text-gray-900
-          //             border-1 -border-offset-1 border-solid
-          //             border-gray-300 placeholder:text-gray-400 focus:border-1
-          //             focus:-border-offset-2 focus:border-indigo-400 sm:text-sm/6`}
-          // />
+          
           <TextField
             onChange={(e) =>
               onChange(type != "file" ? e.target.value : e.target.files[0])
             }
             name={name}
+            required={required}
             id={id}
             disabled={disabled}
             defaultValue={value}
@@ -104,27 +83,7 @@ function Input({
             variant="outlined"
             fullWidth
           />
-          // <input
-          //   value={value}
-          //   max={max_value}
-          //   maxLength={max_char}
-          //   disabled={disabled}
-          //   placeholder={placeholder}
-          //   onChange={(e) =>
-          //     onChange(type != "file" ? e.target.value : e.target.files[0])
-          //   }
-          //   id={id}
-          //   name={name}
-          //   type={currentType || "text"}
-          //   required={required}
-          //   autoComplete={autoComplete}
-          //   className={`${className} ${
-          //     disabled ? "bg-gray-200" : "bg-white"
-          //   } block w-full rounded-md  md:px-3 px-2 py-1.5 text-base text-gray-900
-          //             border-1 -border-offset-1 border-solid
-          //             border-gray-300 placeholder:text-gray-400 focus:border-1
-          //             focus:-border-offset-2 focus:border-indigo-400 sm:text-sm/6`}
-          // />
+       
         )}
         {originalType == "password" ? (
           currentType == "password" ? (

@@ -1,28 +1,34 @@
-import { Link } from "react-router-dom";
+import { Button as MUIButton } from "@mui/material";
+import { Button as TWButton } from "@material-tailwind/react";
+import { useNavigate } from "react-router-dom";
+
 
 function LinkButton({
   text,
   backgroundColor,
   hoverBackgroundColor,
   textColor,
-  icon,
+  Icon,
+  variant,
   className,
-  to,
+  onClick,
+  disabled,
+  type,
   replace,
-  size,
+  to,
 }) {
+
+  const navigate = useNavigate()
   return (
-    <Link
-      replace={replace}
-      to={to}
-      className={`inline-block ${className} ${backgroundColor} hover:${hoverBackgroundColor} bg-teal-500 capitalize  hover:bg-teal-400 
-    ${textColor} text-white rounded-full ${
-        size == "small" ? "text-xs py-2 px-3" : "text-xs md:text-sm py-2 px-5"
-      } font-semibold `}
+    <TWButton
+      disabled={disabled}
+      onClick={() => to ? navigate(to,{replace:replace}):false}
+      className="normal-case disabled:bg-teal-200 disabled:hover:[bg-teal-200] disabled:cursor-default cursor-pointer font-semibold"
+      type={type}
+      variant={variant || "filled"}
     >
-      <span className="capitalize"> {text}</span>{" "}
-      {icon && <span className="ml-1">{icon}</span>}
-    </Link>
+      {text}
+    </TWButton>
   );
 }
 

@@ -10,10 +10,12 @@ import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useNavigate } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSectionsContext } from "../../contexts/admin/SectionsContext";
+import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
+import CircularLoading from "../../components/CircularLoading";
 
 function AddSchool() {
   const { user, setUser } = useUserContext();
-  const { setSchools } = useSchoolsContext();
+  const { schools, setSchools } = useSchoolsContext();
   const navigate = useNavigate();
   const { sections } = useSectionsContext();
   const [sectionsList, setSectionsList] = useState([
@@ -51,43 +53,61 @@ function AddSchool() {
     }
   }, [sections]);
 
-  const [gender, setGenders] = useState({options:[
-    {
-      value: "male",
-      title: "Male",
-    },
-    {
-      value: "female",
-      title: "Female",
-    },
-    {
-      value: "mixed",
-      title: "Mixed",
-    },
-  ]});
+  const [gender, setGenders] = useState({
+    options: [
+      {
+        value: "male",
+        title: "Male",
+      },
+      {
+        value: "female",
+        title: "Female",
+      },
+      {
+        value: "mixed",
+        title: "Mixed",
+      },
+    ],
+  });
 
-  const [modes, setModes] = useState({options:[
-    {
-      value: "day",
-      title: "Day",
-    },
-    {
-      value: "boarding",
-      title: "Boarding",
-    },
-    {
-      value: "both",
-      title: "Both",
-    },
-  ]});
+  const [modes, setModes] = useState({
+    options: [
+      {
+        value: "day",
+        title: "Day",
+      },
+      {
+        value: "boarding",
+        title: "Boarding",
+      },
+      {
+        value: "both",
+        title: "Both",
+      },
+    ],
+  });
 
   const [addSchoolForm, setAddSchoolForm] = useState({
     name: "",
-    sections:'',
+    sections: "",
     mode: "",
     gender: "",
     user: user?.user,
   });
+  const [btnDisabled, setBtnStatus] = useState(true);
+
+  useEffect(() => {
+    let emptyFields = 0;
+    Object.entries(addSchoolForm).forEach((entry) => {
+      const [key, value] = entry;
+      if (!value) {
+        emptyFields++;
+      }
+    });
+
+    if (emptyFields) setBtnStatus(() => true);
+    else setBtnStatus(() => false);
+  }, [addSchoolForm]);
 
   const payment = { status: "success" };
   const { isLoading, setIsLoading } = useLoadingContext();
@@ -98,7 +118,6 @@ function AddSchool() {
     POST({
       url: "/admin/schools",
       body: addSchoolForm,
-     
     })
       .then((response) => {
         setIsLoading(() => false);
@@ -118,142 +137,154 @@ function AddSchool() {
   };
 
   return (
-    <section className="md:p-5 p-2">
-      {/* <div className="container pb-3 ">
-        <p className="text-xl font-semibold">
-          Add School
-        </p>
-      </div> */}
-      {payment?.status == "success" ? (
-        <div className="mt-5">
-          <div className="flex items-center flex-col">
-            <div
-              className="border-gray-300 border p-4 rounded-2xl"
-              style={{
-                maxWidth: "550px",
-              }}
-            >
-              <p className="text-center text-2xl font-semibold mt-5">
-                Add School
-              </p>
-
-              <div className="mt-2 rounded-5">
-                <p className="mt-1 text-center">
-                  Setup your school so that students, parents and teachers can
-                  find it.
-                </p>
-              </div>
-
-              <div className="mt-4 p-3">
-                <form
-                  method="post"
-                  id="application-form"
-                  encType="multipart/form-data"
-                  className="register"
-                  onSubmit={submitAddSchoolForm}
+    schools != null ?
+    <PageUpgradeWrapper
+      element={
+        <section className="md:p-5 p-2">
+          {payment?.status == "success" ? (
+            <div className="mt-5">
+              <div className="flex items-center flex-col">
+                <div
+                  className="border-gray-300 border p-4 rounded-2xl"
+                  style={{
+                    maxWidth: "550px",
+                  }}
                 >
-                  <div className="">
-                    <div className="col-xl-12 mt-4 ">
-                      <Input
-                        type="text"
-                        label={"School Name *"}
-                        className=""
-                        name="school-name"
-                        required
-                        onChange={(value) => {
-                          setAddSchoolForm((current) => ({
-                            ...current,
-                            name: value,
-                          }));
-                        }}
-                      />
-                    </div>
-                    <div className="col-xl-12 mt-4 ">
-                      <CustomSelect
-                        multiple={1}
-                        label={"Sections (Select all that applies) *"}
-                        name={"sections"}
-                        id={"sections"}
-                        title={"Select Section"}
-                        options={sectionsList}
-                        onChange={(value)=>{
-                          setAddSchoolForm((current)=>(
-                            {...current,sections:value}
-                          ))
-                        }}
-                      ></CustomSelect>
-                    </div>
-                    <div className="mt-4 ">
-                      <CustomSelect
-                        required
-                        label={"Mode *"}
-                        name={"mode"}
-                        id={"mode"}
-                        title={"Select Mode"}
-                        options={modes}
-                        setOptions={setModes}
-                        value={addSchoolForm.mode}
-                        onChange={(value) => {
-                          setAddSchoolForm((current) => ({
-                            ...current,
-                            mode: value,
-                          }));
-                        }}
-                      ></CustomSelect>
-                    </div>
-                    <div className="mt-4 ">
-                      <CustomSelect
-                        label={"Gender accepted *"}
-                        name={"gender-accepted"}
-                        id={"gender-accepted"}
-                        title={"Select accepted gender(s)"}
-                        options={gender}
-                        setOptions={setGenders}
-                        value={addSchoolForm.gender}
-                        onChange={(value) => {
-                          setAddSchoolForm((current) => ({
-                            ...current,
-                            gender: value,
-                          }));
-                        }}
-                      ></CustomSelect>
-                    </div>
+                  <p className="text-center text-2xl font-semibold mt-5">
+                    Add School
+                  </p>
+
+                  <div className="mt-2 rounded-5">
+                    <p className="mt-1 text-center">
+                      Setup your school so that students, parents and teachers
+                      can find it.
+                    </p>
                   </div>
 
-                  <p className=" mt-10 text-center">
-                    <Button
-                      className=""
-                      name="register"
-                      value="Register"
-                      text={"Submit"}
-                    />
-                  </p>
-                </form>
+                  <div className="mt-4 p-3">
+                    <form
+                      method="post"
+                      id="application-form"
+                      encType="multipart/form-data"
+                      className="register"
+                      onSubmit={submitAddSchoolForm}
+                    >
+                      <div className="">
+                        <div className="col-xl-12 mt-4 ">
+                          <Input
+                            type="text"
+                            label={"School Name *"}
+                            className=""
+                            name="school-name"
+                            required
+                            onChange={(value) => {
+                              setAddSchoolForm((current) => ({
+                                ...current,
+                                name: value,
+                              }));
+                            }}
+                          />
+                        </div>
+                        <div className="col-xl-12 mt-4 ">
+                          <CustomSelect
+                            required
+                            multiple={1}
+                            label={"Sections (Select all that applies) *"}
+                            name={"sections"}
+                            id={"sections"}
+                            title={"Select Section"}
+                            options={sectionsList}
+                            onChange={(value) => {
+                              setAddSchoolForm((current) => ({
+                                ...current,
+                                sections: value,
+                              }));
+                            }}
+                          ></CustomSelect>
+                        </div>
+                        <div className="mt-4 ">
+                          <CustomSelect
+                            required
+                            label={"Mode *"}
+                            name={"mode"}
+                            id={"mode"}
+                            title={"Select Mode"}
+                            options={modes}
+                            setOptions={setModes}
+                            value={addSchoolForm.mode}
+                            onChange={(value) => {
+                              setAddSchoolForm((current) => ({
+                                ...current,
+                                mode: value,
+                              }));
+                            }}
+                          ></CustomSelect>
+                        </div>
+                        <div className="mt-4 ">
+                          <CustomSelect
+                            required
+                            label={"Gender accepted *"}
+                            name={"gender-accepted"}
+                            id={"gender-accepted"}
+                            title={"Select accepted gender(s)"}
+                            options={gender}
+                            setOptions={setGenders}
+                            value={addSchoolForm.gender}
+                            onChange={(value) => {
+                              setAddSchoolForm((current) => ({
+                                ...current,
+                                gender: value,
+                              }));
+                            }}
+                          ></CustomSelect>
+                        </div>
+                      </div>
+
+                      <p className=" mt-10 text-center">
+                        <Button
+                          // className=""
+                          disabled={btnDisabled}
+                          variant={"filled"}
+                          text={"Submit"}
+                        />
+                      </p>
+                    </form>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      ) : (
-        <div className="rounded-2xl border p-10 text-center">
-          <p className="uk-text-large uk-text-bold">
-            Hi <b>{user.first_name}</b>,
-          </p>
-          <p className="">
-            You can proceed to make payment of
-            <b>₦payment.amount|floatformat:2|intcomma </b> for{" "}
-            <b>payment.purpose</b>
-          </p>
+          ) : (
+            <div className="rounded-2xl border p-10 text-center">
+              <p className="uk-text-large uk-text-bold">
+                Hi <b>{user.first_name}</b>,
+              </p>
+              <p className="">
+                You can proceed to make payment of
+                <b>₦payment.amount|floatformat:2|intcomma </b> for{" "}
+                <b>payment.purpose</b>
+              </p>
 
-          <div className="text-center mt-10">
-            <Link
-              to={"/make-payment"}
-              className={"w-max"}
-              text={"Proceed"}
-            ></Link>
-          </div>
-        </div>
-      )}
-    </section>
+              <div className="text-center mt-10">
+                <Link
+                  to={"/make-payment"}
+                  className={"w-max"}
+                  text={"Proceed"}
+                ></Link>
+              </div>
+            </div>
+          )}
+        </section>
+      }
+      text={"Upgrade now to add more schools"}
+      plans={[
+        { name: "free", limit: 1 },
+        { name: "basic", limit: -1 },
+        { name: "premium", limit: -1 },
+      ]}
+      used={schools?.length}
+    />
+    :
+    <CircularLoading />
   );
 }
 

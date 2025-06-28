@@ -86,10 +86,13 @@ function SchoolSettings({ school }) {
             )}
           </p>
         </div>
+        <div>
+
         <LinkButton
           to={`/sms/admin/school/edit/${school.id}`}
           text={"Edit Profile"}
         />
+        </div>
       </div>
       <div className="border-gray-100  border rounded-3xl p-5 flex flex-col gap-3 mt-5">
         <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">

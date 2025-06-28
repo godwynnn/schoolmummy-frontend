@@ -13,7 +13,6 @@ import CircularLoading from "../../components/CircularLoading";
 import OverviewCard from "../../components/OverviewCard";
 import { School } from "@mui/icons-material";
 import RequestCard from "../../components/RequestCard";
-import Button from "../../components/Button";
 import LinkButton from "../../components/LinkButton";
 import { UseStudentsContext } from "../../contexts/admin/StudentsContext";
 import { useTeacherSchoolProfilesContext } from "../../contexts/admin/TeacherSchoolProfilesContext";
@@ -75,7 +74,7 @@ function Dashboard() {
               />
             </div>
           ) : (
-            <div className="mt-5 p-10 rounded-2xl border border-gray-200 text-center w-fit">
+            <div className="mt-5 p-10 rounded-2xl border border-gray-200 text-center w-full">
               <h2 className="text-3xl">
                 Welcome <b>{user.first_name}</b>
               </h2>
@@ -85,12 +84,12 @@ function Dashboard() {
               </p>
 
               <p className="mt-10">
-                <Link
-                  to="/admin/add-school"
+                <LinkButton
+                  to="/sms/admin/add-school"
                   className="bg-blue-500 rounded-3xl hover:bg-blue-600 text-white p-3 px-10 shadow-lg"
-                >
-                  Add School
-                </Link>
+                  text={'Add School'}
+                />
+               
               </p>
             </div>
           )
@@ -100,7 +99,7 @@ function Dashboard() {
       </div>
       <div className="border p-5 mt-10 border-neutral-200 rounded-xl ">
         <div className=" flex justify-between">
-          <span className="text-lg rounded-full p-1 text-sm bg-blue-50 px-3 font-semibold">
+          <span className="text-lg rounded-full p-1 bg-blue-50 px-3 font-semibold">
             For You
           </span>
           <Link

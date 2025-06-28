@@ -1,9 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
-import SelectedOptions from "./SelectedOptions";
-import { ArrowDropDown, ChevronLeft } from "@mui/icons-material";
-import { ChevronDownIcon } from "@heroicons/react/24/outline";
-import { ChevronUpDownIcon } from "@heroicons/react/20/solid";
 import SearchInput from "./SearchInput";
 import {
   Box,
@@ -56,14 +51,14 @@ function CustomSelect({
 }) {
   const theme = useTheme();
   const [optionTitles, setOptionTitles] = useState([]);
-  const [selectedOption, setSelectedOption] = useState('');
+  const [selectedOption, setSelectedOption] = useState("");
   const handleChange = (event) => {
     onChange(event.target.value);
     const {
       target: { value },
     } = event;
     setOptionTitles(typeof value === "string" ? value.split(",") : value);
-    setSelectedOption(()=>value)
+    setSelectedOption(() => value);
   };
 
   const [allOptions, setAllOptions] = useState(options?.options);
@@ -83,7 +78,7 @@ function CustomSelect({
             <InputLabel id={name + "label"}>{label}</InputLabel>
             {multiple ? (
               <Select
-                // labelId="demo-multiple-chip-label"
+                required={required}
                 fullWidth
                 labelId={name + "label"}
                 id={name}
@@ -112,6 +107,9 @@ function CustomSelect({
                   <MenuItem
                     key={option.value}
                     value={option.value}
+                    sx={{
+                      fontFamily:'poppins'
+                    }}
                     style={getStyles(option.title, optionTitles, theme)}
                   >
                     {option.title}
@@ -121,6 +119,7 @@ function CustomSelect({
             ) : (
               <>
                 <Select
+                  required={required}
                   fullWidth
                   labelId={name + "label"}
                   id={name}

@@ -18,7 +18,7 @@ export const DashboardContextProvider = ({ children }) => {
   
   useEffect(() => {
     if (user) {
-      getDashboard();
+      if(user.is_teacher || user.is_admin) getDashboard();
     }
   }, [user]);
 

@@ -19,7 +19,7 @@ export const SchoolProfilesContextProvider = ({ children }) => {
     }
 
     useEffect(() => {
-        if (user) {
+        if (user && user.is_teacher) {
             getSchoolProfiles()
         }
     }, [user])

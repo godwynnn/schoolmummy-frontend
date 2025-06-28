@@ -1,36 +1,21 @@
-module.exports = {
-  purge: [],
-  darkMode: false, // or 'media' or 'class'
+import withMT from "@material-tailwind/react/utils/withMT";
+
+export default withMT({
+  content: [
+    "./components/**/*.{js,jsx,ts,tsx}",
+    "./pages/**/*.{js,jsx,ts,tsx}",
+    "./layouts/**/*.{js,jsx,ts,tsx}",
+    "./src/**/*.{js,jsx,ts,tsx}",
+    "./node_modules/@material-tailwind/react/components/**/*.{js,ts,jsx,tsx}",
+    "./node_modules/@material-tailwind/react/theme/components/**/*.{js,ts,jsx,tsx}",
+  ],
   theme: {
     extend: {
-      gridTemplateRows: {
-        '[auto,auto,1fr]': 'auto auto 1fr',
+     fontFamily: {
+        sans: ["sans-serif"],
+        poppins: ["Poppins",],
       },
     },
   },
-  variants: {
-    extend: {},
-  },
-  plugins: [],
-}
-
-
-/** @type {import('tailwindcss').Config} */
-module.exports = {
-  // NOTE: Update this to include the paths to all of your component files.
-  content: ["./app/**/*.{js,jsx,ts,tsx}","./components/**/*.{js,jsx,ts,tsx}"],
-  presets: [require("nativewind/preset")],
-  theme: {
-    extend: {
-      fontFamily: {
-        'poppins-regular': ['Poppins_400Regular'],
-        'poppins-medium': ['Poppins_500Medium'],
-        'poppins-semibold': ['Poppins_600SemiBold'],
-        'poppins-bold': ['Poppins_700Bold'],
-        'poppins-extrabold': ['Poppins_800ExtraBold'],
-        'poppins-black': ['Poppins_900Black'],
-      },
-    },
-  },
-  plugins: [require('@tailwindcss/line-clamp'),],
-}
+  plugins: [require("@tailwindcss/line-clamp")],
+});

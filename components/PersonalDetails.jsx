@@ -39,30 +39,29 @@ function PersonalDetails() {
   return (
     <section className="text-sm">
       <div className="p-3 flex flex-col gap-3 capitalize">
-          <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
-            <p className="font-semibold">
-              Personal Information
-            </p>
-          </div>
+        <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
+          <p className="font-semibold">Personal Information</p>
+        </div>
         <div className="flex flex-wrap gap-5">
           <p className="font-semibold">First Name:</p> <p>{user?.first_name}</p>
         </div>
         <div className="flex flex-wrap gap-5">
           <p className="font-semibold">Last Name:</p> <p>{user?.last_name}</p>
         </div>
-        {/* <div className="flex flex-wrap gap-5">
+        <div className="flex flex-wrap gap-5">
           <p className="font-semibold">Phone Number:</p>
           {user?.phone_number}
-        </div> */}
+        </div>
+        <div>
+
         <LinkButton to={`/account/profile/edit`} text={"Edit Profile"} />
+        </div>
       </div>
       <SecurityProfile user={user} />
       <div className="p-3 flex flex-col gap-3 capitalize mt-5">
-          <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
-            <p className="font-semibold">
-            Account
-            </p>
-          </div>
+        <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
+          <p className="font-semibold">Account</p>
+        </div>
 
         <div className="flex flex-wrap mt-10">
           <Button
@@ -73,7 +72,8 @@ function PersonalDetails() {
                 title: "Are you sure you want to delete your account?",
                 message: (
                   <p>
-                    Your account will be <strong>deleted</strong> from our system. This action cannot be undone.
+                    Your account will be <strong>deleted</strong> from our
+                    system. This action cannot be undone.
                   </p>
                 ),
                 status: "danger",

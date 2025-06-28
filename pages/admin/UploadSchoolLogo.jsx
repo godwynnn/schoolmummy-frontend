@@ -7,14 +7,15 @@ import toastMessage from "../../utils/toast";
 import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
+import InputFileUpload from "../../components/InputFileUpload";
 
 function UploadSchoolLogo() {
-  document.title = 'Upload Logo - SchoolMummy'
+  document.title = "Upload Logo - SchoolMummy";
   const { user, setUser } = useUserContext();
   const { setSchools } = useSchoolsContext();
   const navigate = useNavigate();
-  const param = useParams() 
-  const schoolId = param.sid
+  const param = useParams();
+  const schoolId = param.sid;
 
   const [uploadSchoolLogoForm, setUploadSchoolLogoForm] = useState({
     logo: "",
@@ -53,49 +54,54 @@ function UploadSchoolLogo() {
   };
 
   return (
-    <section className="">
+    <section className="md:p-3 p-2">
       <div className="">
-        <span className="text-2xl font-semibold">
-          Upload School Logo
-        </span>
+        <span className="text-2xl font-semibold">Upload School Logo</span>
       </div>
 
-        <div className="mt-10">
-          <div className="flex items-center flex-col">
-            <div
-              className="border-gray-300 border p-4 rounded-2xl"
-              style={{
-                maxWidth: "550px",
-              }}
-            >
-              <p className="text-center text-2xl font-semibold mt-5">
-                Upload School Logo
+      <div className="mt-10">
+        <div className="flex items-center flex-col">
+          <div
+            className="border-gray-300 border p-4 rounded-2xl"
+            style={{
+              maxWidth: "550px",
+            }}
+          >
+            <p className="text-center text-2xl font-semibold mt-5">
+              Upload School Logo
+            </p>
+
+            <div className="mt-2 rounded-5">
+              <p className="mt-1 text-center">
+                Add your School's Logo to standout.
               </p>
+            </div>
 
-              <div className="mt-2 rounded-5">
-                <p className="mt-1 text-center">
-                  Add your School's Logo to standout.
-                </p>
-              </div>
-
-              <div className="mt-4 p-3">
-                <form
-                  method="post"
-                  id="application-form"
-                  encType="multipart/form-data"
-                  className="register"
-                  onSubmit={submitUploadSchoolLogoForm}
-                >
-                  <div className="">
+            <div className="mt-4 p-3">
+              <form
+                method="post"
+                id="application-form"
+                encType="multipart/form-data"
+                className="register"
+                onSubmit={submitUploadSchoolLogoForm}
+              >
+                <div className="">
+                  <div className="flex flex-col items-center justify-center mt-10">
+                    {uploadSchoolLogoForm.logo && (
+                      <img
+                        className="h-50"
+                        src={`${
+                          uploadSchoolLogoForm.logo
+                            ? URL.createObjectURL(uploadSchoolLogoForm.logo)
+                            : ENDPOINT + uploadSchoolLogoForm.logo
+                        }`}
+                      />
+                    )}
 
                     <div className="mt-4 ">
-                      <Input
-                        type="file"
-                        label={"Upload School Logo *"}
-                        className=""
-                        name="school-logo"
-                        required
-                        value={uploadSchoolLogoForm.logo?.fileName}
+                      <InputFileUpload
+                        placeholder="Select Picture"
+                        accept={".jpg,.png"}
                         onChange={(file) =>
                           setUploadSchoolLogoForm((current) => ({
                             ...current,
@@ -105,21 +111,21 @@ function UploadSchoolLogo() {
                       />
                     </div>
                   </div>
+                </div>
 
-                  <p className=" mt-10 text-center">
-                    <Button
-                      className=""
-                      name="register"
-                      value="Register"
-                      text={"Upload Logo"}
-                    />
-                  </p>
-                </form>
-              </div>
+                <p className=" mt-10 text-center">
+                  <Button
+                    className=""
+                    name="register"
+                    value="Register"
+                    text={"Upload Logo"}
+                  />
+                </p>
+              </form>
             </div>
           </div>
         </div>
-
+      </div>
     </section>
   );
 }

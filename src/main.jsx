@@ -15,6 +15,11 @@ import { ClassesContextProvider } from "../contexts/ClassesContext.jsx";
 import { NavContextProvider } from "../contexts/NavContext.jsx";
 import { JobsContextProvider } from "../contexts/job/JobsContext.jsx";
 import { SnackBarContextProvider } from "../contexts/SnackBarContext.jsx";
+import { ThemeProvider as MTThemeProvider } from "@material-tailwind/react";
+import { customTheme } from "../components/CustomMUITheme";
+import { ThemeProvider } from "@mui/material";
+import { customMTTheme } from "../components/CustomMTTheme.js";
+
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -33,7 +38,11 @@ createRoot(document.getElementById("root")).render(
                             <ModalContextProvider>
                               <LoadingContextProvider>
                                 <NavContextProvider>
-                                  <App />
+                                  <MTThemeProvider value={customMTTheme}>
+                                  <ThemeProvider theme={customTheme}>
+                                    <App />
+                                  </ThemeProvider>
+                                  </MTThemeProvider>
                                 </NavContextProvider>
                               </LoadingContextProvider>
                             </ModalContextProvider>

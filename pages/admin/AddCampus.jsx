@@ -11,6 +11,8 @@ import { useModalContext } from "../../contexts/ModalContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSectionsContext } from "../../contexts/admin/SectionsContext";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
+import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
+import CircularLoading from "../../components/CircularLoading";
 
 function AddCampus() {
 
@@ -129,8 +131,10 @@ function AddCampus() {
         setIsLoading(() => false);
       });
   };
-
   return (
+    school ?
+        <PageUpgradeWrapper
+      element={
     <section className="md:p-5 p-2">
       {/* <div className="container border-b border-b-gray-200 pb-3 mb-10">
         <p className="text-lg">Add Campus</p>
@@ -166,7 +170,7 @@ function AddCampus() {
                   <div className="col-xl-12 mt-4 ">
                     <Input
                       type="text"
-                      label={"Campus Name *"}
+                      label={"Campus Name"}
                       className=""
                       name="campus-name"
                       required
@@ -245,7 +249,14 @@ function AddCampus() {
           </div>
         </div>
       </div>
-    </section>
+    </section>}
+          text={'Upgrade now to add more campuses'}
+      plans={[{ name: "free", limit: 1 },{ name: "basic", limit: -1 },{ name: "premium", limit: -1 }]}
+      used={school.campuses.length}
+    />
+    :
+    <CircularLoading />
+  
   );
 }
 

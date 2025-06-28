@@ -12,7 +12,6 @@ function TeacherLayoutWrapper() {
   return (
     <>
         <TeacherPlanContextProvider>
-          <SchoolProfilesContextProvider>
             <SchoolsContextProvider>
               <StudentsContextProvider>
                 <CampusesContextProvider>
@@ -22,7 +21,6 @@ function TeacherLayoutWrapper() {
                 </CampusesContextProvider>
               </StudentsContextProvider>
             </SchoolsContextProvider>
-          </SchoolProfilesContextProvider>
         </TeacherPlanContextProvider>
     </>
   );

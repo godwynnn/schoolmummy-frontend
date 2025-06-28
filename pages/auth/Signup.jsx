@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Input from "../../components/Input";
 import { Link, useNavigate } from "react-router-dom";
 import { POST } from "../../utils/request";
@@ -9,7 +9,7 @@ import Button from "../../components/Button";
 
 function Signup() {
   const { isLoading, setIsLoading } = useLoadingContext();
-  document.title = 'SignUp - SchoolMummy'
+  document.title = "SignUp - SchoolMummy";
 
   const [signupForm, setSignupForm] = useState({
     first_name: "",
@@ -18,7 +18,7 @@ function Signup() {
     email: "",
     gender: "",
   });
- const [gender, setGenders] = useState({
+  const [gender, setGenders] = useState({
     options: [
       {
         value: "male",
@@ -29,7 +29,24 @@ function Signup() {
         title: "Female",
       },
     ],
-  });  const navigate = useNavigate();
+  });
+
+  const [btnDisabled, setBtnStatus] = useState(true);
+
+  useEffect(() => {
+    let emptyFields = 0;
+    Object.entries(signupForm).forEach((entry) => {
+      const [key, value] = entry;
+      if (!value) {
+        emptyFields++;
+      }
+    });
+
+    if (emptyFields) setBtnStatus(() => true);
+    else setBtnStatus(() => false);
+  }, [signupForm]);
+
+  const navigate = useNavigate();
   const submitSignupForm = async (e) => {
     setIsLoading(() => true);
     e.preventDefault();
@@ -55,7 +72,7 @@ function Signup() {
       <form
         onSubmit={submitSignupForm}
         method="POST"
-        className="space-y-2 mt-10"
+        className="space-y-4 mt-10"
       >
         <div>
           <Input
@@ -108,7 +125,7 @@ function Signup() {
             }}
           ></Input>
         </div>
-        <div className="mt-4 ">
+        <div className="">
           <CustomSelect
             label={"Gender *"}
             name={"gender-accepted"}
@@ -144,14 +161,15 @@ function Signup() {
         </div>
         <div className="text-center">
           <Button
+            disabled={btnDisabled}
             text={"Sign up"}
             type="submit"
-            className={'w-full'}
+            className={"w-full"}
           />
         </div>
       </form>
 
-      <p className="mt-10 text-center text-sm/6 text-gray-500">
+      {/* <p className="mt-10 text-center text-sm/6 text-gray-500">
         Already have an account?{" "}
         <Link
           to="/auth/login"
@@ -159,7 +177,7 @@ function Signup() {
         >
           Login
         </Link>
-      </p>
+      </p> */}
     </>
   );
 }
