@@ -22,7 +22,7 @@ function StatusCard({ status }) {
       <div
         className="hover:bg-gray-50 md:p-3 md:pb-0 pb-0 p-2 flex flex-row flex-wrap items-start relative z-0 cursor-pointer"
         onClick={() =>
-          navigate(`/community/${status.user.username}/status/${status.uuid}`)
+          navigate(`/community/${status.user.username}/status/${status.id}`)
         }
       >
         <div className="">
@@ -76,7 +76,7 @@ function StatusCard({ status }) {
               likes={status.liked_by.length}
               views={status.viewed_by.length}
               replies={status.comments_count}
-              link={`${document.location.host}/community/${status.user.username}/status/${status.uuid}`}
+              link={`${document.location.host}/community/${status.user.username}/status/${status.id}`}
               content={status}
               status_id={status.id}
               content_type={"status"}

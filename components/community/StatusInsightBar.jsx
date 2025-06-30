@@ -43,7 +43,7 @@ function StatusInsightBar({
       url: "/community/react",
       body: {
         content_type: content_type,
-        content_id: content.uuid,
+        content_id: content.id,
         action: action,
         status_id: status_id,
       },

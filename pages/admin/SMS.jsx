@@ -6,7 +6,7 @@ import {
   Tab,
   TabPanel,
 } from "@material-tailwind/react";
-import { Dashboard } from "./Dashboard";
+import { Dashboard } from "./SMSDashboard";
 import Schools from "./Schools";
  
 export function SMS() {
@@ -26,7 +26,7 @@ export function SMS() {
   return (
     <Tabs value={activeTab}>
       <TabsHeader
-        className="rounded-none border-b border-neutral-200 bg-transparent p-0"
+          className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-5"
         indicatorProps={{
           className:
             "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
@@ -37,7 +37,7 @@ export function SMS() {
             key={value}
             value={value}
             onClick={() => setActiveTab(value)}
-            className={activeTab === value ? "text-teal-700" : ""}
+              className={`${activeTab === value ? "text-teal-700" : ""} w-max text-sm p-2`}
           >
             {label}
           </Tab>

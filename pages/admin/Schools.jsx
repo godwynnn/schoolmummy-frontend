@@ -11,32 +11,35 @@ import { Add } from "@mui/icons-material";
 function Schools() {
   const { user } = useUserContext();
   const { schools } = useSchoolsContext();
-  document.title = 'Schools - SchoolMummy'
+  document.title = "Schools - SchoolMummy";
   return (
     <div className="md:p-5 p-3">
       {/* <div className="">
         <p className="text-xl font-semibold">My Schools</p>
       </div> */}
 
-      <div className="w-max">
-        <UpgradeWrapper
-          used = {schools?.length}
-          text={'Upgrade now to add more schools'}
-          limits={[{plan:'free',limit:1},{plan:'basic',limit:1}]}
-          element={
-            <Link
-              to={"/sms/admin/add-school"}
-              text={"Add School"}
-            />
-          }
-        />
-      </div>
       <div className="mt-10 w-full">
         {schools?.length > 0 ? (
-          <div className="w-full flex flex-wrap gap-5">
-            {schools.map((school, index) => (
-              <SchoolCard school={school} key={school.id} />
-            ))}
+          <div>
+            <div className="w-max">
+              <UpgradeWrapper
+                used={schools?.length}
+                text={"Upgrade now to add more schools"}
+                limits={[
+                  { plan: "free", limit: 1 },
+                  { plan: "basic", limit: 1 },
+                ]}
+                element={
+                  <Link to={"/admin/sms/add-school"} text={"Add School"} />
+                }
+              />
+            </div>
+
+            <div className="w-full flex flex-wrap gap-5 mt-5">
+              {schools.map((school, index) => (
+                <SchoolCard school={school} key={school.id} />
+              ))}
+            </div>
           </div>
         ) : (
           <div className="mt-5 p-10 rounded-2xl border text-center w-fit">
@@ -47,7 +50,7 @@ function Schools() {
 
             <p className="mt-10">
               <Link
-                to={"/sms/admin/add-school"}
+                to={"/admin/sms/add-school"}
                 text={"Add School"}
                 icon={<PlusCircleIcon width={22} />}
               />

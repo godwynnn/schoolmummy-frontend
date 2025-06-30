@@ -128,7 +128,7 @@ function MakeCampusAdmin() {
           toastMessage("success", "Admin Privilege changed successfully");
           setSchools((current) => response.schools);
           navigate(
-            `/sms/admin/teacher/profile/${school.id}/${teacherSchoolProfile.teacher.id}`
+            `/admin/sms/teacher/profile/${school.id}/${teacherSchoolProfile.teacher.id}`
           );
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

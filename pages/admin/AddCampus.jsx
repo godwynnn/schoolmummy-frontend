@@ -119,7 +119,7 @@ function AddCampus() {
           toastMessage("success", "Campus created successfully");
           setSchools((current) => response.schools);
 
-          navigate("/sms/admin/campus/upload-photo", {
+          navigate("/admin/sms/campus/upload-photo", {
             state: { school_id: schoolId, campus_id: response.campus.id },
           });
         } else if (response["status"] == "error") {

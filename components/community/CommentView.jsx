@@ -37,7 +37,7 @@ function CommentView({
     if (comments) {
       setComment(
         (current) =>
-          comments.filter((comment, _) => comment.uuid == commentId)[0]
+          comments.filter((comment, _) => comment.id == commentId)[0]
       );
     }
   }, [comments]);
@@ -114,7 +114,7 @@ function CommentView({
         body: {
           status_id: status.id,
           content_type: "comment",
-          content_id: comment?.uuid,
+          content_id: comment?.id,
         },
       })
         .then((response) => {

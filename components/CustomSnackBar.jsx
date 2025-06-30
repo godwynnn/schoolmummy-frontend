@@ -24,14 +24,14 @@ export default function CustomSnackBar() {
   return (
     <div>
       {/* <Button onClick={handleClick}>Open Snackbar</Button> */}
-      <Snackbar open={isOpen} anchorOrigin={{vertical:'bottom',horizontal:'center'}} autoHideDuration={2000} onClose={handleClose}>
+      <Snackbar open={isOpen} anchorOrigin={{vertical:'top',horizontal:'center'}} autoHideDuration={2000} onClose={handleClose}>
         <Alert
           // onClose={handleClose}
           icon={false}
           severity={`${status || "success"}`}
           variant="filled"
-          
-          sx={{ width: "100%" }}
+          className="bg-gray-700"
+          sx={{ width: "100%",backgroundColor: '#364153'}}
         >
           {message}
         </Alert>

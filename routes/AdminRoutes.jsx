@@ -16,7 +16,7 @@ import AddStudent from "../pages/admin/AddStudent";
 import EditStudent from "../pages/admin/EditStudent";
 import AdminProfile from "../pages/admin/AdminProfile";
 import ComingSoon from "../pages/ComingSoon";
-import { Dashboard } from "../pages/admin/Dashboard";
+import { Dashboard } from "../pages/admin/SMSDashboard";
 import AssignSchool from "../pages/admin/AssignSchool";
 import AssignCampus from "../pages/admin/AssignCampus";
 import AssignClass from "../pages/admin/AssignClass";
@@ -31,45 +31,51 @@ import ForYou from "../pages/admin/ForYou";
 import InviteTeacher from "../pages/admin/InviteTeacher";
 import Jobs from "../pages/admin/Job";
 import { SMS } from "../pages/admin/SMS";
+import Home from "../pages/admin/Home";
 
-const AdminRoutes =
+const AdminRoutes = (
   <Route
-    path="/sms/admin"
+    path="admin"
     element={<Authenticator element={<AdminLayoutWrapper />} />}
   >
-    <Route index element={<SMS />} />
-    <Route path="dashboard" element={<Dashboard />} />
+    <Route index element={<Home />} />
     <Route path="for-you" element={<ForYou />} />
-    <Route path="schools" element={<Schools />} />
-    <Route path="jobs" element={<Jobs />} />
-    <Route path="school/upload-logo/:sid" element={<UploadSchoolLogo />} />
-    <Route path="campus/upload-photo" element={<UploadCampusPhoto />} />
     {/* <Route path="set-plan/:name" element={<School />} /> */}
-    <Route path="school/:id" element={<School />} />
-    <Route path="join-request/:id" element={<JoinRequest />} />
-    <Route path="school/edit/:id" element={<EditSchool />} />
-    <Route path="student/profile/:id" element={<Student />} />
-    <Route path="teacher/profile/:id" element={<Teacher />} />
-    <Route path="teacher/profile/:sid/:id" element={<Teacher />} />
-    <Route path="campus/:sid/:cid" element={<Campus />} />
-    <Route path="campus/set-location/:sid/:cid" element={<SetCampusLocation />} />
-    <Route path="campus/edit/:sid/:cid" element={<EditCampus />} />
-    <Route path="assign/school/:tid" element={<AssignSchool />} />
-    <Route path="assign/class/:sid/:tid" element={<AssignClass />} />
+    <Route path="sms">
+    <Route index element={<SMS />} />
+      <Route path="dashboard" element={<SMS />} />
+      <Route path="schools" element={<Schools />} />
+      <Route path="jobs" element={<Jobs />} />
+      <Route path="school/upload-logo/:sid" element={<UploadSchoolLogo />} />
+      <Route path="campus/upload-photo" element={<UploadCampusPhoto />} />
+      <Route path="school/:id" element={<School />} />
+      <Route path="join-request/:id" element={<JoinRequest />} />
+      <Route path="school/edit/:id" element={<EditSchool />} />
+      <Route path="student/profile/:id" element={<Student />} />
+      <Route path="teacher/profile/:id" element={<Teacher />} />
+      <Route path="teacher/profile/:sid/:id" element={<Teacher />} />
+      <Route path="campus/:sid/:cid" element={<Campus />} />
+      <Route
+        path="campus/set-location/:sid/:cid"
+        element={<SetCampusLocation />}
+      />
+      <Route path="campus/edit/:sid/:cid" element={<EditCampus />} />
+      <Route path="assign/school/:tid" element={<AssignSchool />} />
+      <Route path="assign/class/:sid/:tid" element={<AssignClass />} />
       <Route path="assign/subject/:sid/:tid" element={<AssignSubject />} />
       <Route path="invite-teacher" element={<InviteTeacher />} />
-  
-    <Route path="make-campus-admin/:sid/:tid" element={<MakeCampusAdmin />} />
-    <Route path="assign/campus/:sid/:tid" element={<AssignCampus />} />
-    <Route path="school/add-campus/:id" element={<AddCampus />} />
-    <Route path="add-school/" element={<AddSchool />} />
-    <Route path="add-student/:sid/:cid" element={<AddStudent />} />
-    <Route path="student/profile/edit/:id" element={<EditStudent />} />
+
+      <Route path="make-campus-admin/:sid/:tid" element={<MakeCampusAdmin />} />
+      <Route path="assign/campus/:sid/:tid" element={<AssignCampus />} />
+      <Route path="school/add-campus/:id" element={<AddCampus />} />
+      <Route path="add-school/" element={<AddSchool />} />
+      <Route path="add-student/:sid/:cid" element={<AddStudent />} />
+      <Route path="student/profile/edit/:id" element={<EditStudent />} />
+    </Route>
     <Route path="profile" element={<AdminProfile />} />
     <Route path="comingsoon" element={<ComingSoon />} />
     <Route path="*" element={<PageNotFound />} />
-
   </Route>
-
+);
 
 export default AdminRoutes;

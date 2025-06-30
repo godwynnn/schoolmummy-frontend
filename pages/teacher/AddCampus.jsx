@@ -174,7 +174,7 @@ function AddCampus() {
         toastMessage("success", "Campus created successfully");
         setSchools((current) => response.schools);
 
-        navigate("/sms/admin/schools");
+        navigate("/admin/sms/schools");
       } else if (response["status"] == "error") {
 
         toastMessage("error", response["error"]);

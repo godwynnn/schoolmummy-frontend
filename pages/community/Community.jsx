@@ -15,6 +15,7 @@ import { useLoadingContext } from "../../contexts/LoadingContext";
 import { UseStatusesContext } from "../../contexts/community/StatusesContext";
 import CircularLoading from "../../components/CircularLoading";
 import StatusCard from "../../components/community/StatusCard";
+import { useSnackBarContext } from "../../contexts/SnackBarContext";
 
 function Community() {
   const { user } = useUserContext();
@@ -25,6 +26,7 @@ function Community() {
   });
   const { statuses, setStatuses } = UseStatusesContext();
   document.title = "Community - SchoolMummy";
+  const { setSnackBarContext } = useSnackBarContext();
 
   useEffect(() => {
     GET({ url: "/community/all-status" })
@@ -80,7 +82,10 @@ function Community() {
             ...current,
             comment: "",
           }));
-          toastMessage("success", "Status posted successfully");
+          setSnackBarContext(() => ({
+            isOpen: true,
+            message: "Status posted",
+          }));
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

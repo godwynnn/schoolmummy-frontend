@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 function RequestCard({ request }) {
   return (
     <div className="rounded-lg border border-neutral-200 md:w-xl w-full">
-      <Link to={`/sms/admin/join-request/${request.id}`} className="p-3 block">
+      <Link to={`/admin/sms/join-request/${request.id}`} className="p-3 block">
         <div className="flex justify-between">
           <p className="text-gray-600 text-xs">Join Request</p>
           <p className="text-gray-400 text-xs">

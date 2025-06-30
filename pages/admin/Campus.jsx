@@ -101,7 +101,7 @@ function Campus() {
       {
         data ?
         <>
-      <div className="md:p-2">
+      <div className="md:p-2 p-2">
         <p className="text-2xl font-semibold">
           <span className="font-semibold">{campus?.name}</span> - {school?.name}
         </p>
@@ -109,7 +109,7 @@ function Campus() {
       <Tabs value={activeTab} >
         <TabsHeader
         
-          className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-5"
+          className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-3"
           indicatorProps={{
             className:
               "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
@@ -120,7 +120,7 @@ function Campus() {
               key={value}
               value={value}
               onClick={() => setActiveTab(value)}
-              className={`${activeTab === value ? "text-teal-700" : ""} w-max text-sm`}
+              className={`${activeTab === value ? "text-teal-700" : ""} w-max text-sm  p-2`}
             >
               {label}
             </Tab>

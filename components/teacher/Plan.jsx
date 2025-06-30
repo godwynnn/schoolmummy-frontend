@@ -34,7 +34,7 @@ function Plan({ name, price, features }) {
                 if (response.plan) {
                   setPlan(() => response.plan);
                   localStorage.setItem("plan", JSON.stringify(response.plan));
-                  navigate("/sms/admin/dashboard");
+                  navigate("/admin/sms/dashboard");
                 }
               } else if (response.error) {
                 toastMessage("error", response.error);

@@ -13,7 +13,7 @@ import {
   HomeIcon,
   UserGroupIcon,
 } from "@heroicons/react/24/outline";
-import { ChatOutlined, CreditCard, GamepadOutlined, PersonOutline, SchoolOutlined } from "@mui/icons-material";
+import { ChatOutlined, CreditCard, GamepadOutlined, GamepadRounded, Home, HomeOutlined, HomeRounded, PersonOutline, SchoolOutlined, SchoolRounded } from "@mui/icons-material";
 
 function AdminLayout({ title }) {
   const { user } = useUserContext();
@@ -34,9 +34,9 @@ function AdminLayout({ title }) {
   // },[plan]);
 
   const menuItems = [
-    { title: "Home", icon: HomeIcon, to: "/sms/admin/dashboard" },
-    { title: "SMS", icon: SchoolOutlined, to: "/sms/admin" },
-      { title: "Game", icon: GamepadOutlined, to: "/games" },
+    { title: "Home", icon1: HomeRounded,icon2:HomeOutlined,  to: "/admin" },
+    { title: "SMS", icon1: SchoolRounded,icon2:SchoolOutlined, to: "/admin/sms" },
+      { title: "Game",icon1:GamepadRounded, icon2: GamepadOutlined, to: "/games" },
 
     { title: "Community", icon: ChatOutlined, to: "/community" },
     { title: "Jobs", icon: BriefcaseIcon, to: "/job/my" },

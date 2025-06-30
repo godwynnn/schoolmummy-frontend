@@ -124,7 +124,7 @@ function AddSchool() {
         if (response["status"] == "success") {
           toastMessage("success", "School created successfully");
           setSchools((_) => response.schools);
-          navigate(`/sms/admin/school/upload-logo/${response.school.id}`);
+          navigate(`/admin/sms/school/upload-logo/${response.school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

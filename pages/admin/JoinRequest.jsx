@@ -20,7 +20,7 @@ export default function JoinRequest() {
   useEffect(() => {
     setIsLoading(() => true);
 
-    GET({ url: `/sms/admin/join-request`, params: { id: requestId } })
+    GET({ url: `/admin/sms/join-request`, params: { id: requestId } })
       .then((response) => {
         if (response.status == "success") {
           setRequest(() => response.request);
@@ -54,7 +54,7 @@ export default function JoinRequest() {
           );
           setSchools(() => response.schools);
           reload();
-          navigate("/sms/admin/dashboard");
+          navigate("/admin/sms/dashboard");
         } else if (response["error"]) {
           toastMessage("error", response["error"]);
         }

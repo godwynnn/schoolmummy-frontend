@@ -150,7 +150,7 @@ function EditStudent() {
         if (response["status"] == "success") {
           toastMessage("success", "Student's Profile edited successfully");
           setSchools((current) => response.schools);
-          navigate(`/sms/admin/student/profile/${student.id}`);
+          navigate(`/admin/sms/student/profile/${student.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

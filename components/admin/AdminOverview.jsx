@@ -7,7 +7,7 @@ import {
 import React from "react";
 import { Link } from "react-router-dom";
 import OverviewCard from "../OverviewCard";
-import { School } from "@mui/icons-material";
+import { PersonOutline, School } from "@mui/icons-material";
 
 function AdminOverview({ students_count, teachers_count }) {
   return (
@@ -25,7 +25,7 @@ function AdminOverview({ students_count, teachers_count }) {
             teachers_count > 999 ? teachers_count / 1000 + "K" : teachers_count
           }
           title={"Teachers Count"}
-          Icon={UserIcon}
+          Icon={PersonOutline}
         />
         {/* <OverviewCard
                 number={

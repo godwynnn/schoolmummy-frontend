@@ -11,7 +11,7 @@ import { usePlanContext } from "../../contexts/PlanContext";
 import { useDashboardContext } from "../../contexts/admin/DashboardContext";
 import CircularLoading from "../../components/CircularLoading";
 import OverviewCard from "../../components/OverviewCard";
-import { School } from "@mui/icons-material";
+import { PersonOutline, School } from "@mui/icons-material";
 import RequestCard from "../../components/RequestCard";
 import LinkButton from "../../components/LinkButton";
 import { UseStudentsContext } from "../../contexts/admin/StudentsContext";
@@ -24,7 +24,6 @@ function Dashboard() {
   const { plan } = usePlanContext();
   const { schools } = useSchoolsContext();
   const { user } = useUserContext();
-  const { dashboard } = useDashboardContext();
   const { students } = UseStudentsContext();
   const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   // const schools = '';
@@ -49,7 +48,7 @@ function Dashboard() {
                     : teacherSchoolProfiles?.length
                 }
                 title={"Teachers"}
-                Icon={UsersIcon}
+                Icon={PersonOutline}
               />
               <OverviewCard
                 number={
@@ -82,7 +81,7 @@ function Dashboard() {
 
               <p className="mt-10">
                 <LinkButton
-                  to="/sms/admin/add-school"
+                  to="/admin/sms/add-school"
                   className="bg-blue-500 rounded-3xl hover:bg-blue-600 text-white p-3 px-10 shadow-lg"
                   text={'Add School'}
                 />
@@ -94,26 +93,7 @@ function Dashboard() {
           <CircularLoading />
         )}
       </div>
-      <div className="border p-5 mt-10 border-neutral-200 rounded-xl ">
-        <div className=" flex justify-between">
-          <span className="text-lg rounded-full p-1 bg-blue-50 px-3 font-semibold">
-            For You
-          </span>
-          <Link
-            to={"/sms/admin/for-you"}
-            className="text-black hover:bg-gray-100 px-2 rounded-full text-sm p-1"
-          >
-            See all
-          </Link>
-        </div>
-        <div className="mt-10 flex flex-col items-center">
-          <div className="flex flex-col gap-2 w-full items-center">
-            {dashboard?.teacher_join_requests?.slice(0, 4).map((request, _) => (
-              <RequestCard request={request} />
-            ))}
-          </div>
-        </div>
-      </div>
+
     </div>
   );
 }

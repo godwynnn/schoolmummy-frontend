@@ -31,7 +31,7 @@ function StudentProfile({student}) {
         <div className="flex flex-wrap gap-5">
           <p className="font-semibold">Mode:</p> <p>{student?.mode}</p>
         </div>
-        <LinkButton to={`/sms/admin/student/profile/edit/${student.id}`} text={"Edit Student Profile"} />
+        <LinkButton to={`/admin/sms/student/profile/edit/${student.id}`} text={"Edit Student Profile"} />
       </div>
     </div>
     </>

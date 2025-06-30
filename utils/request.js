@@ -2,6 +2,25 @@ import axios from "axios";
 import toastMessage from "./toast";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
+
+function getCookie(name) {
+  let cookieValue = null;
+  if (document.cookie && document.cookie !== '') {
+    const cookies = document.cookie.split(';');
+    for (let cookie of cookies) {
+      cookie = cookie.trim();
+      if (cookie.startsWith(name + '=')) {
+        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+        break;
+      }
+    }
+  }
+  return cookieValue;
+}
+
+const csrftoken = getCookie('csrftoken');
+
+
 const refreshToken = async () => {
   const response = await axios
     .post(ENDPOINT + "/auth/token/refresh", {}, { withCredentials: true })
@@ -26,7 +45,7 @@ export const GET = async ({ url, params }) => {
         const refresh_reponse = await refreshToken();
         if (refresh_reponse?.data["refreshed"] == true) {
           return await axios
-            .get(url, { withCredentials: true, headers: headers })
+            .get(url, { withCredentials: true, headers:  {...headers, 'X-CSRFToken': csrftoken,}  })
             .then((response) => {
               return response.data;
             })
@@ -66,7 +85,7 @@ export const POST = async ({
   url = ENDPOINT + url;
   let headers = { ...headersObj };
   const response = await axios
-    .post(url, body, { withCredentials: true, headers: headers })
+    .post(url, body, { withCredentials: true, headers: {...headers, 'X-CSRFToken': csrftoken,} })
     .then((response) => {
       return response.data;
     })
@@ -75,7 +94,7 @@ export const POST = async ({
         const refresh_reponse = await refreshToken();
         if (refresh_reponse?.data["refreshed"] == true) {
           return await axios
-            .post(url, body, { withCredentials: true, headers: headers })
+            .post(url, body, { withCredentials: true, headers:  {...headers, 'X-CSRFToken': csrftoken,}  })
             .then((response) => {
               return response.data;
             })
@@ -112,7 +131,7 @@ export const PUT = async ({
   url = ENDPOINT + url;
   let headers = { ...headersObj };
   const response = await axios
-    .put(url, body, { withCredentials: true, headers: headers })
+    .put(url, body, { withCredentials: true, headers:  {...headers, 'X-CSRFToken': csrftoken,}  })
     .then((response) => {
       return response.data;
     })
@@ -121,7 +140,7 @@ export const PUT = async ({
         const refresh_reponse = await refreshToken();
         if (refresh_reponse?.data["refreshed"] == true) {
           return await axios
-            .put(url, body, { withCredentials: true, headers: headers })
+            .put(url, body, { withCredentials: true, headers:  {...headers, 'X-CSRFToken': csrftoken,}  })
             .then((response) => {
               return response.data;
             })

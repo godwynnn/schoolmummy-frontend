@@ -102,7 +102,7 @@ function EditSchool() {
         if (response["status"] == "success") {
           toastMessage("success", "School edited successfully");
           setSchools((current) => response.schools);
-          navigate("/sms/admin/schools");
+          navigate("/admin/sms/schools");
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

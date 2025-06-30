@@ -8,11 +8,12 @@ function SideMenu({ menuItems }) {
     if (pathname && menuItems) {
       setActiveTab(() =>
         menuItems.indexOf(
-          menuItems.filter((item, index) => pathname.includes(item.to))[0]
+          menuItems.filter((item, index) => item.to.includes(pathname.split('/').slice(1,3).join('/')))[0]
         )
       );
     }
-  }, [pathname]);
+  }, []);
+
   return (
     <>
       <ul className="flex-col gap-2 flex p-0  w-max">
