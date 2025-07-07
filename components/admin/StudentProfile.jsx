@@ -70,19 +70,28 @@ function StudentProfile({ student }) {
               /> */}
             </p>
           </div>
-          {student?.email?.startsWith(student?.username) && (
+          
+            <div className="mt-5">
+              <p className="flex flex-col gap-2">
+                <span className="font-semibold"> SIDN:</span>
+                <span className="lowercase"> {student?.sidn}</span>
+               
+              </p>
+            </div>
+          
+          {/* {student?.user.email?.startsWith(student?.user.username) && (
             <div className="mt-5">
               <p className="flex flex-col gap-2">
                 <span className="font-semibold"> Email:</span>
-                <span className="lowercase"> {student?.email}</span>
-                {/* <LinkButton
+                <span className="lowercase"> {student?.user.email}</span>
+                <LinkButton
                 to={`/profile/email/change`}
                 text={"Change Email"}
                 className={"py-1"}
-              /> */}
+              /> 
               </p>
             </div>
-          )}
+          )} */}
         </div>
 
         <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize mt-5 bg-gray-50">

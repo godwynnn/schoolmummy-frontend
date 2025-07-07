@@ -1,8 +1,9 @@
 import React from 'react'
+import Reports from './Reports'
 
 function StudentDashboard() {
   return (
-    <div>Dashboard</div>
+    <Reports />
   )
 }
 

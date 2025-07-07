@@ -20,6 +20,7 @@ function Student() {
       );
     }
   }, [schools, school, studentId]);
+  console.log(student)
 
   return (
     <section className="md:p-5 p-2">

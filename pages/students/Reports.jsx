@@ -12,12 +12,8 @@ function Reports() {
   },[reports])
   return (
     <>
-      {" "}
-      <div className="flex flex-col items-center">
-        <div className="container border-b border-b-gray-200 pb-3 flex flex-wrap items-center justify-between">
-          <p className="text-lg">My Reports</p>
-        </div>
-      </div>
+      <div className="md:p-2 p-2">
+        <p className="text-2xl font-semibold">Reports </p>
       <div className="mt-10 w-md">
         <SearchInput  placeholder={'Search Reports'} data={reports} attributes={['id','str']} setter={setFilteredReports} />
         <div className="mt-10">
@@ -28,6 +24,7 @@ function Reports() {
             ))
           : ""}
         </div>
+      </div>
       </div>
     </>
   );
