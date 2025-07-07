@@ -32,7 +32,10 @@ function Login() {
         if (response.status == "success") {
           // localStorage.setItem("user", JSON.stringify(response.user));
           setUser(() => response.user);
-          GET({url:'/auth/set-csrf'})
+          GET({url:'/auth/set-csrf'}).then((response)=>{
+           
+            if (response.csrftoken) localStorage.setItem('csrfToken',response.csrftoken)
+          })
           toastMessage("success", "Logged in successfully");
           navigate("/");
           setIsLoading(() => false);

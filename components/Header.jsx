@@ -19,7 +19,7 @@ export default function Header({ menuItems, userAccountMenuItems, hideSideBar, r
 
   return (
     <div
-      className={`p-3 text-black justify-between items-center flex-row border-b-1 border-b-gray-100 flex bg-white flex-1 w-full z-20 h-16`}
+      className={`p-3 text-black justify-between items-center flex-row border-b-1 border-b-gray-100 flex bg-white flex-1 w-full relative h-16`}
     >
       <div className="flex-row w-full flex justify-between relative items-center">
        {!hideSideBar && <MobileSideBar menuItems={menuItems}></MobileSideBar>} 

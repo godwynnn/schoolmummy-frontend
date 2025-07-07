@@ -2,7 +2,7 @@ import axios from "axios";
 import toastMessage from "./toast";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
-function getCookie(name) {
+function getCSRFToken(name) {
   // alert("ALL COOKIES: " + document.cookie);
   let cookieValue = null;
   if (document.cookie && document.cookie !== "") {
@@ -32,7 +32,7 @@ export const GET = async ({ url, params }) => {
   url = ENDPOINT + url;
   const headers = { "Content-Type": "application/json" };
   // token ? (headers["Authorization"] = "Token " + token) : false;
-  const csrftoken = getCookie("csrftoken");
+  const csrftoken = localStorage.getItem("csrfToken");
 
   const response = await axios
     .get(url, { withCredentials: true, params: params })
@@ -63,6 +63,7 @@ export const GET = async ({ url, params }) => {
 };
 
 export const POST = async ({
+
   url,
   body = {},
   token = "",
@@ -71,7 +72,7 @@ export const POST = async ({
 }) => {
   url = ENDPOINT + url;
   let headers = { ...headersObj };
-  const csrftoken = getCookie("csrftoken");
+  const csrftoken = localStorage.getItem("csrfToken");
   const response = await axios
     .post(url, body, {
       withCredentials: true,
@@ -112,7 +113,7 @@ export const PUT = async ({
 }) => {
   url = ENDPOINT + url;
   let headers = { ...headersObj };
-  const csrftoken = getCookie("csrftoken");
+  const csrftoken = localStorage.getItem("csrfToken");
 
   const response = await axios
     .put(url, body, {
@@ -151,7 +152,7 @@ export const DELETE = async ({
   body = {},
   headersObj = { "Content-Type": "application/json" },
 }) => {
-  const csrftoken = getCookie("csrftoken");
+  const csrftoken = localStorage.getItem("csrfToken");
 
   url = ENDPOINT + url;
   let headers = { ...headersObj };

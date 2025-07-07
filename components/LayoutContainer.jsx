@@ -35,13 +35,13 @@ function LayoutContainer({
         <div
           className={`${
             hideSideBar ? "hidden" : "hidden lg:block w-78 min-h-screen  md:border-r md:border-r-neutral-200 "
-          } fixed z-20`}
+          } fixed z-50`}
         >
           <SideNav menuItems={menuItems}></SideNav>
         </div>
 
           <div
-            className="fixed z-10  lg:ml-78"
+            className="fixed z-50  lg:ml-78"
             style={{
               width: headerWidth,
             }}
