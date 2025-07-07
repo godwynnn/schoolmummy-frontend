@@ -33,10 +33,19 @@ import JobRoutes from "../routes/JobRoutes";
 import AllUserLayout from "../layouts/AllUserLayout";
 import CommunityRoutes from "../routes/CommunityRoutes";
 import CustomSnackBar from "../components/CustomSnackBar";
+import { useEffect } from "react";
+import { GET } from "../utils/request";
 
 function App() {
-  const { ref, width, height } = useResizeObserver();
   const { user } = useUserContext();
+  setInterval(() => {
+    GET({ url: "/auth/set-csrf" });
+  }, 10 * 60 * 1000);
+
+  
+  useEffect(() => {
+    GET({ url: "/auth/set-csrf" });
+  }, []);
   return (
     <div className="">
       <div className="">
@@ -76,13 +85,15 @@ function App() {
             <Route
               path="/"
               element={
-                user? user?.is_admin ? (
-                  <AdminLayoutWrapper />
+                user ? (
+                  user?.is_admin ? (
+                    <AdminLayoutWrapper />
+                  ) : (
+                    <TeacherLayoutWrapper />
+                  )
                 ) : (
-                  <TeacherLayoutWrapper />
+                  <AllUserLayout />
                 )
-                :
-                <AllUserLayout />
               }
             >
               <Route path=":username" element={<TeacherProfile />} />

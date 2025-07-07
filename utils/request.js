@@ -2,14 +2,14 @@ import axios from "axios";
 import toastMessage from "./toast";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
-
 function getCookie(name) {
+  // alert("ALL COOKIES: " + document.cookie);
   let cookieValue = null;
-  if (document.cookie && document.cookie !== '') {
-    const cookies = document.cookie.split(';');
+  if (document.cookie && document.cookie !== "") {
+    const cookies = document.cookie.split(";");
     for (let cookie of cookies) {
       cookie = cookie.trim();
-      if (cookie.startsWith(name + '=')) {
+      if (cookie.startsWith(name + "=")) {
         cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
         break;
       }
@@ -17,9 +17,6 @@ function getCookie(name) {
   }
   return cookieValue;
 }
-
-const csrftoken = getCookie('csrftoken');
-
 
 const refreshToken = async () => {
   const response = await axios
@@ -35,28 +32,18 @@ export const GET = async ({ url, params }) => {
   url = ENDPOINT + url;
   const headers = { "Content-Type": "application/json" };
   // token ? (headers["Authorization"] = "Token " + token) : false;
+  const csrftoken = getCookie("csrftoken");
+
   const response = await axios
     .get(url, { withCredentials: true, params: params })
     .then((response) => {
       return response.data;
     })
     .catch(async (error) => {
-      if (error.response.status == 401) {
-        const refresh_reponse = await refreshToken();
-        if (refresh_reponse?.data["refreshed"] == true) {
-          return await axios
-            .get(url, { withCredentials: true, headers:  {...headers, 'X-CSRFToken': csrftoken,}  })
-            .then((response) => {
-              return response.data;
-            })
-            .catch((error) => {
-              return { error: error, status: "error" };
-            });
-        } else {
-          localStorage.clear();
-          // window.location = "/auth/login";
-          return error.response;
-        }
+      if (error.response.status == 401 || error.response.status == 403) {
+        localStorage.clear();
+        // window.location = "/auth/login";
+        return error.response;
       } else if (error.response.status == 404) {
         error.response.data.error
           ? toastMessage("error", error.response.data.error)
@@ -84,27 +71,22 @@ export const POST = async ({
 }) => {
   url = ENDPOINT + url;
   let headers = { ...headersObj };
+  const csrftoken = getCookie("csrftoken");
   const response = await axios
-    .post(url, body, { withCredentials: true, headers: {...headers, 'X-CSRFToken': csrftoken,} })
+    .post(url, body, {
+      withCredentials: true,
+      headers: {
+        ...headers,
+        "X-CSRFToken": csrftoken,
+      },
+    })
     .then((response) => {
       return response.data;
     })
     .catch(async (error) => {
-      if (error.response.status == 401) {
-        const refresh_reponse = await refreshToken();
-        if (refresh_reponse?.data["refreshed"] == true) {
-          return await axios
-            .post(url, body, { withCredentials: true, headers:  {...headers, 'X-CSRFToken': csrftoken,}  })
-            .then((response) => {
-              return response.data;
-            })
-            .catch((error) => {
-              return { error: error, status: "error" };
-            });
-        } else {
-          localStorage.clear();
-          return error.response.data;
-        }
+      if (error.response.status == 401 || error.response.status == 403) {
+        localStorage.clear();
+        return error.response.data;
       } else if (error.response.status == 404) {
         error.response.data.error
           ? toastMessage("error", error.response.data.error)
@@ -130,29 +112,22 @@ export const PUT = async ({
 }) => {
   url = ENDPOINT + url;
   let headers = { ...headersObj };
+  const csrftoken = getCookie("csrftoken");
+
   const response = await axios
-    .put(url, body, { withCredentials: true, headers:  {...headers, 'X-CSRFToken': csrftoken,}  })
+    .put(url, body, {
+      withCredentials: true,
+      headers: { ...headers, "X-CSRFToken": csrftoken },
+    })
     .then((response) => {
       return response.data;
     })
     .catch(async (error) => {
-      if (error.response.status == 401) {
-        const refresh_reponse = await refreshToken();
-        if (refresh_reponse?.data["refreshed"] == true) {
-          return await axios
-            .put(url, body, { withCredentials: true, headers:  {...headers, 'X-CSRFToken': csrftoken,}  })
-            .then((response) => {
-              return response.data;
-            })
-            .catch((error) => {
-              return { error: error, status: "error" };
-            });
-        } else {
-          localStorage.clear();
-          // window.location = "/auth/login";
+      if (error.response.status == 401 || error.response.status == 403) {
+        localStorage.clear();
+        // window.location = "/auth/login";
 
-          return error.response.data;
-        }
+        return error.response.data;
       } else if (error.response.status == 404) {
         error.response.data.error
           ? toastMessage("error", error.response.data.error)
@@ -176,6 +151,8 @@ export const DELETE = async ({
   body = {},
   headersObj = { "Content-Type": "application/json" },
 }) => {
+  const csrftoken = getCookie("csrftoken");
+
   url = ENDPOINT + url;
   let headers = { ...headersObj };
   const response = await axios
@@ -184,23 +161,11 @@ export const DELETE = async ({
       return response.data;
     })
     .catch(async (error) => {
-      if (error.response.status == 401) {
-        const refresh_reponse = await refreshToken();
-        if (refresh_reponse?.data["refreshed"] == true) {
-          return await axios
-            .delete(url, { withCredentials: true, data: body })
-            .then((response) => {
-              return response.data;
-            })
-            .catch((error) => {
-              return { error: error, status: "error" };
-            });
-        } else {
-          localStorage.clear();
-          // window.location = "/auth/login";
+      if (error.response.status == 401 || error.response.status == 403) {
+        localStorage.clear();
+        // window.location = "/auth/login";
 
-          return error.response.data;
-        }
+        return error.response.data;
       } else if (error.response.status == 404) {
         error.response.data.error
           ? toastMessage("error", error.response.data.error)

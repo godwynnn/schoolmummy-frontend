@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Input from "../../components/Input";
 import { Link, useNavigate } from "react-router-dom";
-import { POST } from "../../utils/request";
+import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useUserContext } from "../../contexts/UserContext";
@@ -32,6 +32,7 @@ function Login() {
         if (response.status == "success") {
           // localStorage.setItem("user", JSON.stringify(response.user));
           setUser(() => response.user);
+          GET({url:'/auth/set-csrf'})
           toastMessage("success", "Logged in successfully");
           navigate("/");
           setIsLoading(() => false);
