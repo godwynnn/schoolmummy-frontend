@@ -1,27 +1,33 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
-import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
+import {
+  Tabs,
+  TabsHeader,
+  TabsBody,
+  Tab,
+  TabPanel,
+} from "@material-tailwind/react";
 import { useSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesContext";
 import CircularLoading from "../../components/CircularLoading";
 import Report from "../../components/teacher/Reports";
 import OverviewCard from "../../components/OverviewCard";
 import { School } from "@mui/icons-material";
-import StudentsList from "../../components/admin/StudentsList";
+import StudentsList from "../../components/teacher/StudentsList";
 
 function Class() {
   const { ref, width, height } = useResizeObserver();
   const { schoolProfiles } = useSchoolProfilesContext();
-  const [schoolProfile, setSchoolProfile] = useState(false);
-  const [campusProfile, setCampusProfile] = useState(false);
-  const [campusClass, setCampusClass] = useState(false);
+  const [schoolProfile, setSchoolProfile] = useState(null);
+  const [campusProfile, setCampusProfile] = useState(null);
+  const [classProfile, setClassProfile] = useState(null);
   const [classStudents, setClassStudents] = useState(false);
   const params = useParams();
   const schoolProfileId = params.spid;
   const campusProfileId = params.cpid;
   const classId = params.cid;
 
-  document.title = `${campusClass?.class?.section?.name} ${campusClass?.class?.index} - SchoolMummy`
+  document.title = `${classProfile?.class?.section?.name} ${classProfile?.class?.index} - SchoolMummy`;
   useEffect(() => {
     if (schoolProfiles) {
       setSchoolProfile(
@@ -32,15 +38,16 @@ function Class() {
       );
     }
   }, [schoolProfiles]);
+
   useEffect(() => {
-    if (campusProfile) {
+    if (classProfile) {
       setClassStudents((_) =>
-        campusProfile.students.filter(
+        classProfile.students.filter(
           (student) => student.current_class.id == classId
         )
       );
     }
-  }, [campusProfile]);
+  }, [classProfile]);
 
   useEffect(() => {
     if (schoolProfile) {
@@ -55,7 +62,7 @@ function Class() {
 
   useEffect(() => {
     if (campusProfile) {
-      setCampusClass(
+      setClassProfile(
         (_) =>
           campusProfile.class_profiles?.filter(
             (classProfile) => classProfile.class.id == classId
@@ -64,91 +71,96 @@ function Class() {
     }
   }, [campusProfile]);
 
-  const [activeTab, setActiveTab] = useState(0);
-
+  const [activeTab, setActiveTab] = React.useState("overview");
+  const data = [
+    {
+      label: "Overview",
+      value: "overview",
+      content: (
+        <div className="w-full flex flex-wrap flex-row gap-5">
+          {classProfile ? (
+            <>
+              <OverviewCard
+                title={"Students"}
+                Icon={School}
+                number={classStudents.length}
+              />
+            </>
+          ) : (
+            <CircularLoading />
+          )}
+        </div>
+      ),
+    },
+    {
+      label: "Students",
+      value: "students",
+      content: campusProfile && classStudents ? (
+        <StudentsList
+          students={classStudents}
+          campus={campusProfile.campus}
+        ></StudentsList>
+      ):<CircularLoading />,
+    },
+    {
+      label: "Reports",
+      value: "reports",
+      content: classProfile && classStudents ? (
+        <Report
+          students={classStudents}
+          subjects={classProfile?.subjects}
+          classProfile={classProfile}
+        />
+      ): <CircularLoading />,
+    },
+  ];
   return (
     <div className="relative md:p-5 p-3" ref={ref}>
       <div className="container pb-3">
-        <span className="text-2xl font-semibold">
-          Class
-        </span>
+        <span className="text-2xl font-semibold">Class</span>
         <p className="md:text-2xl">
           <span className="font-semibold">
-            {campusClass?.class?.section?.name} {campusClass?.class?.index}
+            {classProfile?.class?.section?.name} {classProfile?.class?.index}
           </span>{" "}
           - {campusProfile?.campus?.name}
         </p>
         <p className="text-sm"> {schoolProfile?.school?.name}</p>
       </div>
-      <Tabs
-        onSelect={(index) => setActiveTab(() => index)}
-        className={`flex flex-col relative`}
-      >
-        <TabList
-          className={`flex flex-wrap md:gap-1 gap-1 w-full bg-white mt-5 sm:text-sm text-xs`}
+      {
+        schoolProfile ?
+      <Tabs value={activeTab}>
+        <TabsHeader
+          className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-5"
+          indicatorProps={{
+            className:
+              "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
+          }}
         >
-          <Tab>
-            <button
-              type="button"
+          {data.map(({ label, value }) => (
+            <Tab
+              key={value}
+              value={value}
+              onClick={() => setActiveTab(value)}
               className={`${
-                activeTab == 0 ? "bg-black text-white" : ""
-              } cursor-pointer inline-flex flex-col items-center w-max  rounded-full justify-center md:px-3 px-2 py-1 hover:bg-gray-100 hover:text-black group text-black`}
+                activeTab === value ? "text-teal-700" : ""
+              } w-max text-sm p-2`}
             >
-              Overview
-            </button>
-          </Tab>
-          <Tab>
-            <button
-              type="button"
-              className={`${
-                activeTab == 1 ? "bg-black text-white" : ""
-              } cursor-pointer inline-flex flex-col items-center w-max  rounded-full justify-center md:px-3 px-2 py-1 hover:bg-gray-100 hover:text-black group text-black`}
-            >
-              Students
-            </button>
-          </Tab>
+              {label}
+            </Tab>
+          ))}
+        </TabsHeader>
 
-          <Tab>
-            <button
-              type="button"
-              className={`${
-                activeTab == 2 ? "bg-black text-white" : ""
-              } cursor-pointer inline-flex flex-col items-center w-max  rounded-full justify-center md:px-3 px-2 py-1 hover:bg-gray-100 hover:text-black group text-black`}
-            >
-              Report
-            </button>
-          </Tab>
-        </TabList>
-
-        {schoolProfile && (
-          <div className="p-5 mt-10 sm:mt-10 md:mt-10 lg:mt-10">
-            <TabPanel>
-              <div className="w-full flex flex-wrap flex-row gap-5">
-                
-                {campusClass ? 
-                <>
-                <OverviewCard title={"Students"} Icon={School} number={classStudents.length} /></> : <CircularLoading />}
-              </div>
+        <TabsBody>
+          {data.map(({ value, content }) => (
+            <TabPanel key={value} value={value}>
+              {content}
             </TabPanel>
-            <TabPanel>
-              {campusProfile && (
-                <StudentsList
-                  students={classStudents}
-                  campus={campusProfile.campus}
-                ></StudentsList>
-              )}
-            </TabPanel>
-
-            <TabPanel>
-              <Report
-                students={classStudents}
-                subjects={campusClass.subjects}
-                campusClass={campusClass}
-              />
-            </TabPanel>
-          </div>
-        )}
+          ))}
+        </TabsBody>
       </Tabs>
+      :
+      <CircularLoading />
+      }
     </div>
   );
 }

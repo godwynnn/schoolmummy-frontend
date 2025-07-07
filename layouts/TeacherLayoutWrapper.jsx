@@ -11,6 +11,8 @@ import { TeacherProfilesContextProvider } from "../contexts/teacher/TeacherProfi
 function TeacherLayoutWrapper() {
   return (
     <>
+    <SchoolProfilesContextProvider>
+
         <TeacherPlanContextProvider>
             <SchoolsContextProvider>
               <StudentsContextProvider>
@@ -22,6 +24,7 @@ function TeacherLayoutWrapper() {
               </StudentsContextProvider>
             </SchoolsContextProvider>
         </TeacherPlanContextProvider>
+    </SchoolProfilesContextProvider>
     </>
   );
 }

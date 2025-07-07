@@ -6,21 +6,23 @@ const termsContext = createContext();
 export const useTermsContext = () => useContext(termsContext);
 export const TermsContextProvider = ({ children }) => {
   const { user } = useUserContext();
+  const [terms, setTerms] = useState(null);
 
-  const getTerms = async () => {
+  const getTerms = () => {
     GET({ url: "/academy/terms" }).then((response) => {
       if (response.status == "success") {
         setTerms(response.terms);
       }
     });
   };
-  const [terms, setTerms] = useState(null);
 
   useEffect(() => {
     if (user) {
       getTerms();
     }
-  }, []);
+    else{
+    }
+  }, [user]);
 
   return (
     <termsContext.Provider value={{ terms, setTerms }}>

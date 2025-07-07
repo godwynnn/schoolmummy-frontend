@@ -32,10 +32,10 @@ function Login() {
         if (response.status == "success") {
           // localStorage.setItem("user", JSON.stringify(response.user));
           setUser(() => response.user);
-          GET({url:'/auth/set-csrf'}).then((response)=>{
-           
-            if (response.csrftoken) localStorage.setItem('csrfToken',response.csrftoken)
-          })
+          GET({ url: "/auth/set-csrf" }).then((response) => {
+            if (response.csrftoken)
+              localStorage.setItem("csrfToken", response.csrftoken);
+          });
           toastMessage("success", "Logged in successfully");
           navigate("/");
           setIsLoading(() => false);
@@ -104,6 +104,7 @@ function Login() {
           <div className="flex justify-between flex-wrap">
             <div>
               <Button
+                type={"button"}
                 onClick={() => navigate("/auth/signup")}
                 variant="text"
                 text={"Create account"}

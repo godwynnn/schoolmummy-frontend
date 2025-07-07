@@ -10,7 +10,7 @@ import { useTermsContext } from "../../contexts/TermsContext";
 import ScoreItem from "./ScoreItem";
 import SearchInput from "../SearchInput";
 
-function Report({ students, subjects, campusClass }) {
+function Report({ students, subjects, classProfile }) {
   const [subjectsList, setSubjectsList] = useState("");
   const [selectedSubject, setSelectedSubject] = useState("");
   const [subjectScores, setSubjectScores] = useState("");
@@ -40,7 +40,7 @@ function Report({ students, subjects, campusClass }) {
       params: {
         term_id: terms?.filter((term, _) => term.is_current)[0].id,
         subject_id: selectedSubject,
-        class_id: campusClass?.class?.id,
+        class_id: classProfile?.class?.id,
       },
     }).then((response) => {
       setIsLoading(() => false);
@@ -64,15 +64,16 @@ function Report({ students, subjects, campusClass }) {
   return (
     <div>
       <div className="flex items-center justify-between gap-5 flex-column flex-wrap md:flex-row space-y-4 md:space-y-0 pb-4 bg-white ">
-        <div className="flex items-center justify-between flex-column flex-wrap md:flex-row gap-2">
+        <div className="flex flex-1 items-center flex-column flex-wrap md:flex-row gap-2">
           {/* <SelectButtonDropdown label={"Select Subject"} items={subjects} /> */}
-          <div>
+          <div className="w-[200px]">
             <CustomSelect
+            
               options={subjectsList}
               onChange={(value) => {
                 setSelectedSubject(() => value);
               }}
-              title={"Select Subject"}
+              label={"Select Subject"}
               searchPlaceholder="Search Subjects"
             />
           </div>
@@ -86,7 +87,7 @@ function Report({ students, subjects, campusClass }) {
                   <AddScore
                     students={students}
                     setScores={setScores}
-                    campusClass={campusClass}
+                    classProfile={classProfile}
                     subjects={subjects}
                   />
                 ),
@@ -150,7 +151,7 @@ function Report({ students, subjects, campusClass }) {
             <tbody>
               {filteredSubjectScores?.length > 0 ? (
                 filteredSubjectScores.map((score, _) => (
-                  <ScoreItem score={score} setScores={setScores} />
+                  <ScoreItem score={score} key={score.id} setScores={setScores} />
                 ))
               ) : (
                 <tr

@@ -9,24 +9,38 @@ import StudentReports from "../../components/teacher/StudentReports";
 
 function Student() {
   const { teacherProfiles } = useTeacherProfilesContext();
-  const [student, setStudent] = useState(false);
+  const [student, setStudent] = useState(null);
   const params = useParams();
-  const [campusProfile, setcampusProfile] = useState(false);
-  const campusId = params.cid;
-  const studentId = params.id;
+  const [campusProfile, setcampusProfile] = useState(null);
+  const campusId = params.caid;
+  // const classId = params.clid;
+  const studentId = params.stid;
   const [reports, setReports] = useState("");
-  document.title = `${student?.user?.first_name || ''} ${student?.user?.last_name || ''} - SchoolMummy`
+  const [classProfile, setClassProfile] = useState(null);
+
+  document.title = `${student?.user?.first_name || ''} ${student?.user?.last_name || 'Student'} - SchoolMummy`
 
   useEffect(() => {
-    if (campusProfile) {
+    if (classProfile) {
       setStudent(
         (_) =>
-          campusProfile.students.filter((student) => student.id == studentId)[0]
+          classProfile.students.filter((student) => student.id == studentId)[0]
       );
     }
-  }, [campusProfile]);
+  }, [classProfile]);
 
-  useEffect(() => {
+    useEffect(() => {
+      if (campusProfile) {
+        setClassProfile(
+          (_) =>
+            campusProfile.class_profiles?.filter(
+              (classProfile) => classProfile.students.filter((student,_)=>student.id ==studentId)
+            )[0]
+        );
+      }
+    }, [campusProfile]);
+
+    useEffect(() => {
     if (teacherProfiles) {
       setReports((_) =>
         teacherProfiles.reports.filter((report) => report.student == studentId)

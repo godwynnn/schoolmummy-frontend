@@ -1,6 +1,6 @@
 import { EyeIcon, EyeSlashIcon } from "@heroicons/react/20/solid";
 import { TextField } from "@mui/material";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function Input({
   label,
@@ -32,6 +32,11 @@ function Input({
       setText(inputText.substring(0, max_char));
     }
   };
+  const [defaultValue, setDefaultValue] = useState(value || '')
+
+  useEffect(()=>{
+    setDefaultValue(()=>value)
+  },[value])
 
   const charCount = text.length;
   const charsRemaining = Math.max(max_char - charCount, 0);
@@ -75,8 +80,9 @@ function Input({
             name={name}
             required={required}
             id={id}
+            value={defaultValue}
             disabled={disabled}
-            defaultValue={value}
+            defaultValue={defaultValue}
             type={currentType || "text"}
             // placeholder={placeholder}
             label={label}

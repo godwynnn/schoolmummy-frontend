@@ -3,7 +3,7 @@ import Input from "../../components/Input";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Button from "../../components/Button";
 import toastMessage from "../../utils/toast";
-import { POST } from "../../utils/request";
+import { GET, POST } from "../../utils/request";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useUserContext } from "../../contexts/UserContext";
 
@@ -38,6 +38,10 @@ function VerifyEmail() {
           .then((response) => {
             if (response.status == "success") {
               setUser(() => response.user);
+              GET({ url: "/auth/set-csrf" }).then((response) => {
+                if (response.csrftoken)
+                  localStorage.setItem("csrfToken", response.csrftoken);
+              });
               localStorage.setItem("user", JSON.stringify(response.user));
               toastMessage("success", "Logged in successfully");
               setIsLoading(() => false);
@@ -112,7 +116,7 @@ function VerifyEmail() {
 
           <div>
             <Button
-            type={'submit'}
+              type={"submit"}
               text={"Confirm code"}
               className={"w-full"}
               textColor={"text-white"}

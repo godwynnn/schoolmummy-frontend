@@ -7,7 +7,7 @@ import toastMessage from "../../utils/toast";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useTermsContext } from "../../contexts/TermsContext";
 
-function AddScore({ students, setScores, campusClass, subjects }) {
+function AddScore({ students, setScores, classProfile, subjects }) {
   const { terms } = useTermsContext();
 
   const [studentsList, setStudentsList] = useState("");
@@ -20,12 +20,11 @@ function AddScore({ students, setScores, campusClass, subjects }) {
     final_exam: 0,
     student: 0,
     subject: 0,
-    student_class: campusClass?.class.id,
+    student_class: classProfile?.class.id,
     term: terms?.filter((term, _) => term.is_current)[0].id,
   });
-
   const [btnDisabled, setBtnDisabled] = useState(false);
-  const { isLoading, setIsLoading } = useLoadingContext();
+  const { setIsLoading } = useLoadingContext();
 
   useEffect(() => {
     if (
@@ -36,7 +35,9 @@ function AddScore({ students, setScores, campusClass, subjects }) {
         addScoreForm.mid_term_project ==
         0 ||
       !addScoreForm.subject ||
-      !addScoreForm.student
+      !addScoreForm.student ||
+      !addScoreForm.student_class ||
+      !addScoreForm.term
     )
       setBtnDisabled(() => true);
     else setBtnDisabled(() => false);
@@ -53,7 +54,6 @@ function AddScore({ students, setScores, campusClass, subjects }) {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Score added successfully");
-          setScores((_) => response.scores);
           setAddScoreForm((current) => ({
             ...current,
             ca: 0,
@@ -62,6 +62,7 @@ function AddScore({ students, setScores, campusClass, subjects }) {
             mid_term_exam: 0,
             final_exam: 0,
           }));
+          setScores((_) => response.scores);
           setSelectedStudent(() => []);
           setStudentsList(() => ({
             options: students.map((student) => ({
@@ -69,7 +70,7 @@ function AddScore({ students, setScores, campusClass, subjects }) {
               title: `${student.user.first_name} ${student.user.last_name}`,
             })),
           }));
-        } else if (response.error == "error") {
+        } else if (response.error ) {
           toastMessage("error", response["error"]);
         }
       })
@@ -111,7 +112,7 @@ function AddScore({ students, setScores, campusClass, subjects }) {
           <CustomSelect
             // searchable = {true}
             multiple={0}
-            title={"Select Subject"}
+            label={"Select Subject"}
             options={subjectsList}
             onChange={(value) => {
               setAddScoreForm((current) => ({
@@ -125,7 +126,7 @@ function AddScore({ students, setScores, campusClass, subjects }) {
           <CustomSelect
             searchable={true}
             multiple={0}
-            title={"Search Students"}
+            label={"Search Students"}
             options={studentsList}
             onChange={(value) => {
               setAddScoreForm((current) => ({
@@ -148,6 +149,7 @@ function AddScore({ students, setScores, campusClass, subjects }) {
           <Input
             type={"number"}
             value={addScoreForm?.ca}
+            
             onChange={(value) =>
               setAddScoreForm((current) => ({ ...current, ca: Number(value) }))
             }

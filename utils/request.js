@@ -37,26 +37,26 @@ export const GET = async ({ url, params }) => {
   const response = await axios
     .get(url, { withCredentials: true, params: params })
     .then((response) => {
-      return response.data;
+      return response?.data;
     })
     .catch(async (error) => {
-      if (error.response.status == 401 || error.response.status == 403) {
+      if (error.response?.status == 401 || error.response?.status == 403) {
         localStorage.clear();
         // window.location = "/auth/login";
         return error.response;
-      } else if (error.response.status == 404) {
-        error.response.data.error
-          ? toastMessage("error", error.response.data.error)
+      } else if (error.response?.status == 404) {
+        error.response?.data.error
+          ? toastMessage("error", error.response?.data.error)
           : toastMessage("error", "Resource not found");
-        return error.response.data;
-      } else if (error.response.status == 400) {
-        // error.response.data.error
-        //   ? toastMessage("error", error.response.data.error)
+        return error.response?.data;
+      } else if (error.response?.status == 400) {
+        // error.response?.data.error
+        //   ? toastMessage("error", error.response?.data.error)
         //   : toastMessage("error", "Bad Request");
-        return error.response.data;
+        return error.response?.data;
       } else {
         toastMessage("error", "An Error occured. Try again later");
-        return error.response.data;
+        return error.response?.data;
       }
     });
   return response;
@@ -82,25 +82,25 @@ export const POST = async ({
       },
     })
     .then((response) => {
-      return response.data;
+      return response?.data;
     })
     .catch(async (error) => {
-      if (error.response.status == 401 || error.response.status == 403) {
+      if (error.response?.status == 401 || error.response?.status == 403) {
         localStorage.clear();
-        return error.response.data;
-      } else if (error.response.status == 404) {
-        error.response.data.error
-          ? toastMessage("error", error.response.data.error)
+        return error.response?.data;
+      } else if (error.response?.status == 404) {
+        error.response?.data.error
+          ? toastMessage("error", error.response?.data.error)
           : toastMessage("error", "Resource not found");
-        return error.response.data;
-      } else if (error.response.status == 400) {
-        // error.response.data.error
-        //   ? toastMessage("error", error.response.data.error)
+        return error.response?.data;
+      } else if (error.response?.status == 400) {
+        // error.response?.data.error
+        //   ? toastMessage("error", error.response?.data.error)
         //   : toastMessage("error", "Bad Request");
-        return error.response.data;
+        return error.response?.data;
       } else {
         toastMessage("error", "An Error occured. Try again later");
-        return error.response.data;
+        return error.response?.data;
       }
     });
   return response;
@@ -121,27 +121,27 @@ export const PUT = async ({
       headers: { ...headers, "X-CSRFToken": csrftoken },
     })
     .then((response) => {
-      return response.data;
+      return response?.data;
     })
     .catch(async (error) => {
-      if (error.response.status == 401 || error.response.status == 403) {
+      if (error.response?.status == 401 || error.response?.status == 403) {
         localStorage.clear();
         // window.location = "/auth/login";
 
-        return error.response.data;
-      } else if (error.response.status == 404) {
-        error.response.data.error
-          ? toastMessage("error", error.response.data.error)
+        return error.response?.data;
+      } else if (error.response?.status == 404) {
+        error.response?.data.error
+          ? toastMessage("error", error.response?.data.error)
           : toastMessage("error", "Resource not found");
-        return error.response.data;
-      } else if (error.response.status == 400) {
-        // error.response.data.error
-        //   ? toastMessage("error", error.response.data.error)
+        return error.response?.data;
+      } else if (error.response?.status == 400) {
+        // error.response?.data.error
+        //   ? toastMessage("error", error.response?.data.error)
         //   : toastMessage("error", "Bad Request");
-        return error.response.data;
+        return error.response?.data;
       } else {
         toastMessage("error", "An Error occured. Try again later");
-        return error.response.data;
+        return error.response?.data;
       }
     });
   return response;
@@ -159,27 +159,27 @@ export const DELETE = async ({
   const response = await axios
     .delete(url, { withCredentials: true, data: body })
     .then((response) => {
-      return response.data;
+      return response?.data;
     })
     .catch(async (error) => {
-      if (error.response.status == 401 || error.response.status == 403) {
+      if (error.response?.status == 401 || error.response?.status == 403) {
         localStorage.clear();
         // window.location = "/auth/login";
 
-        return error.response.data;
-      } else if (error.response.status == 404) {
-        error.response.data.error
-          ? toastMessage("error", error.response.data.error)
+        return error.response?.data;
+      } else if (error.response?.status == 404) {
+        error.response?.data.error
+          ? toastMessage("error", error.response?.data.error)
           : toastMessage("error", "Resource not found");
-        return error.response.data;
-      } else if (error.response.status == 400) {
-        // error.response.data.error
-        //   ? toastMessage("error", error.response.data.error)
+        return error.response?.data;
+      } else if (error.response?.status == 400) {
+        // error.response?.data.error
+        //   ? toastMessage("error", error.response?.data.error)
         //   : toastMessage("error", "Bad Request");
-        return error.response.data;
+        return error.response?.data;
       } else {
         toastMessage("error", "An Error occured. Try again later");
-        return error.response.data;
+        return error.response?.data;
       }
     });
   return response;
