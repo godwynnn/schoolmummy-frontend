@@ -7,7 +7,7 @@ function Spinner({ loading,width,className }) {
   };
   return (
     <>
-      <div className={`fixed z-30 justify-center top-0 items-center flex self-center ${className}`
+      <div className={`fixed z-50 justify-center top-0 items-center flex self-center ${className}`
        
       } style={{width:width || '100%'}}>
         <BarLoader

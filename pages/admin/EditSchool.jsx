@@ -87,7 +87,7 @@ function EditSchool() {
     sections: '',
     mode: "",
     gender: "",
-    id: "",
+    school_id: "",
   });
 
   useEffect(() => {
@@ -103,7 +103,7 @@ function EditSchool() {
         name: school?.name,
         mode: school?.mode,
         gender: school?.gender,
-        id: school?.id,
+        school_id: school?.id,
       }));
     }
   }, [school]);

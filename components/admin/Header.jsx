@@ -1,16 +1,7 @@
-import { CreditCard, PersonOutline } from "@mui/icons-material";
-import { Link } from "react-router-dom";
-
 import { useUserContext } from "../../contexts/UserContext";
 import { usePlanContext } from "../../contexts/PlanContext";
-import Ping from "../Ping";
 import MobileSideBar from "../MobileSideBar";
 import UserAccountMenu from "../UserAccountMenu";
-import {
-  BuildingOfficeIcon,
-  ComputerDesktopIcon,
-  HomeIcon,
-} from "@heroicons/react/24/outline";
 
 export default function Header({ menuItems, userAccountMenuItems }) {
   const { user, setUser } = useUserContext();
@@ -19,7 +10,7 @@ export default function Header({ menuItems, userAccountMenuItems }) {
 
   return (
     <div
-      className={`p-3 text-black justify-between items-center flex-row border-b-1 border-b-gray-200 flex bg-white flex-1 w-full z-10 h-16`}
+      className={`p-3 text-black justify-between items-center flex-row border-b-1 border-b-gray-200 flex bg-white flex-1 w-full h-16`}
     >
       <div className="flex-row w-full flex justify-between relative items-center">
         <MobileSideBar menuItems={menuItems}></MobileSideBar>

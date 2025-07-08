@@ -21,9 +21,13 @@ function PageUpgradeWrapper({ element, plans, used, text }) {
   return (
     <div className="md:p-3 p-2">
       {planObj != null ? (
-        used < planObj.limit ? (
-          element
-        ) : (
+        planObj?.name.toLowerCase() == "premium" ||
+      planObj.limit == -1 ? (
+        element
+      ) : used <
+        planObj.limit ? (
+        element
+      ) : (
           <>
             <div className="md:px-10 px-5">
               <UpgradeCard

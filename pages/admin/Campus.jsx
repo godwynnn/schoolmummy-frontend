@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
-// import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import Students from "../../components/admin/Students";
 import AdminOverview from "../../components/admin/AdminOverview";
 import CampusSettings from "../../components/admin/CampusSettings";
