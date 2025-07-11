@@ -2,17 +2,19 @@ import React, { useEffect, useState } from "react";
 import ReportScore from "./ReportScore";
 import ReportAttendance from "./ReportAttendance";
 import { ENDPOINT } from "../utils/env";
+import { PersonOutline } from "@mui/icons-material";
 
 function ReportTemplate({ report, student, campus, school }) {
   const [imageUrl, setImageUrl] = useState();
   const [base64, setBase64] = useState("");
+  const [passPortBase64, setPassportBase64] = useState("");
   const [error, setError] = useState("");
 
-  const handleConvert = async () => {
+  const handleConvert = async (imageUrl) => {
     setError("");
     try {
       const result = await convertToBase64(imageUrl);
-      setBase64(result);
+      return result;
     } catch (err) {
       setError(err.toString());
     }
@@ -20,10 +22,23 @@ function ReportTemplate({ report, student, campus, school }) {
 
   useEffect(() => {
     if (school.logo) {
-      setImageUrl(() => `${ENDPOINT + school.logo}`);
-      handleConvert(imageUrl);
+      handleConvert(`${ENDPOINT + school.logo}`).then((result) => {
+        setBase64(() => result);
+      });
     }
   }, [school]);
+
+  console.log(base64);
+
+  useEffect(() => {
+    if (student?.user.passport_photograph) {
+      handleConvert(`${ENDPOINT + student?.user.passport_photograph}`).then(
+        (result) => {
+          setPassportBase64(() => result);
+        }
+      );
+    }
+  }, [student]);
 
   const convertToBase64 = (url) => {
     return new Promise((resolve, reject) => {
@@ -45,26 +60,49 @@ function ReportTemplate({ report, student, campus, school }) {
     });
   };
   return (
-    <div className="relative h-full">
-      <img
-        src="/images/report-background.jpg"
-        alt=""
-        className=" rounded-2xl absolute top-0 right-0 left-0 bottom-0 opacity-5  w-full h-full"
-      />
-      <div className="z-10 relative p-5">
-        <div className="flex flex-col items-center">
-          <img src={`${base64}`} alt="" style={{ width: "40px" }} />
-          <p className="text-gray text-4xl font-semibold">{school.name}</p>
-          <p className="text-gray text-xl font-semibold">{campus.name}</p>
-          <p className="text-sm">(school.motto)</p>
-          <p className="text-xs">school.location</p>
+    <div className="relative h-full p-3">
+      <div className="flex flex-row justify-around items-center">
+        <div className="flex-1">
+          <div>
+            {student?.user?.passport_photograph ? (
+              <img
+                className="mx-auto w-32"
+                src={passPortBase64}
+                alt={student?.user?.first_name[0]}
+              />
+            ) : (
+              <div className="mx-auto w-32 bg-blue-50 items-center justify-center flex relative">
+                <PersonOutline
+                  className="text-gray-400"
+                  style={{ fontSize: "150px" }}
+                />
+              </div>
+            )}
+          </div>
         </div>
-        <div className="mt-5">
-          <p className="text-center font-semibold text-3xl">
-            {report.term.name} {report.term.session.start_year}/
-            {report.term.session.end_year}
-          </p>
+        <div className="flex-2">
+          <img
+            src="/images/report-background.jpg"
+            alt=""
+            className=" rounded-2xl absolute top-0 right-0 left-0 bottom-0 opacity-5  w-full h-full"
+          />
+          <div className="flex flex-col items-center">
+            <img src={`${base64}`} alt="" style={{ width: "80px" }} />
+            <p className="text-gray text-4xl font-semibold">{school.name}</p>
+            <p className="text-gray text-xl font-semibold">{campus.name}</p>
+            <p className="text-sm">(school.motto)</p>
+            <p className="text-xs">school.location</p>
+          </div>
+          <div className="mt-5">
+            <p className="text-center font-semibold text-3xl">
+              {report.term.name} {report.term.session.start_year}/
+              {report.term.session.end_year}
+            </p>
+          </div>
         </div>
+        <div className="flex-1"></div>
+      </div>
+      <div className="z-10 relative">
         <div className="p-5">
           <div className="px-5 mt-5 flex flex-row w-full">
             <div className="w-[50%]">
@@ -90,48 +128,105 @@ function ReportTemplate({ report, student, campus, school }) {
             </div>
           </div>
 
-          <div className="w-full">
-            <div className="w-full m-0 bg-gray-100  mt-5">
-              <table className="text-gray-800 p-1 text-center border w-full text-xs">
-                <thead className="text-gray-800 bg-gray-200 p-1">
-                  <tr>
-                    {" "}
-                    <th className="p-1 border">SUBJECT</th>
-                    <th className="p-1 border">CA</th>
-                    <th className="p-1 border">TEST</th>
-                    <th className="p-1 border">MT-P</th>
-                    <th className="p-1 border">MT-E</th>
-                    <th className="p-1 border">EXAM</th>
-                    <th className="p-1 border">TOTAL</th>
-                    <th className="p-1 border">GRADE</th>
-                  </tr>
-                </thead>
-                <tbody className="">
-                  {report?.scores?.map((score, index) => (
-                    <ReportScore score={score} />
-                  ))}
-                  {report?.scores?.map((score, index) => (
-                    <ReportScore score={score} />
-                  ))}
-                </tbody>
-              </table>
+          <div className="w-full flex gap-4">
+            <div className="m-0   mt-5 flex-1">
+              <div>
+                <table className="text-gray-800 p-1 text-center border w-full text-xs">
+                  <thead className="text-gray-800 bg-gray-200 p-1">
+                    <tr>
+                      {" "}
+                      <th className="p-1 border">SUBJECT</th>
+                      <th className="p-1 border">CA</th>
+                      <th className="p-1 border">TEST</th>
+                      <th className="p-1 border">MT-P</th>
+                      <th className="p-1 border">MT-E</th>
+                      <th className="p-1 border">EXAM</th>
+                      <th className="p-1 border">TOTAL</th>
+                      <th className="p-1 border">GRADE</th>
+                    </tr>
+                  </thead>
+                  <tbody className="">
+                    {report?.scores?.map((score, index) => (
+                      <ReportScore score={score} />
+                    ))}
+                    {report?.scores?.map((score, index) => (
+                      <ReportScore score={score} />
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div className="w-full mt-5">
+                <div className="flex flex-row justify-between">
+                  <ReportAttendance report={report} />
+                </div>
+              </div>
+            </div>
+            <div className="w-62">
+              <div>
+                <table class="min-w-full border border-gray-200 text-xs">
+                  <thead class="bg-gray-50">
+                    <tr>
+                      <th class="px-4 py-2 text-left text-sm font-semibold text-gray-700 border-b">
+                        Grade
+                      </th>
+                      <th class="px-4 py-2 text-left text-sm font-semibold text-gray-700 border-b">
+                        Score Range
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-200">
+                    <tr class="">
+                      <td class="px-4 py-2 text-gray-800 font-medium">A1</td>
+                      <td class="px-4 py-2 text-gray-700">75 – 100</td>
+                    </tr>
+                    <tr class="">
+                      <td class="px-4 py-2 text-gray-800 font-medium">B2</td>
+                      <td class="px-4 py-2 text-gray-700">70 – 74</td>
+                    </tr>
+                    <tr class="">
+                      <td class="px-4 py-2 text-gray-800 font-medium">B3</td>
+                      <td class="px-4 py-2 text-gray-700">65 – 69</td>
+                    </tr>
+                    <tr class="">
+                      <td class="px-4 py-2 text-gray-800 font-medium">C4</td>
+                      <td class="px-4 py-2 text-gray-700">60 – 64</td>
+                    </tr>
+                    <tr class="">
+                      <td class="px-4 py-2 text-gray-800 font-medium">C5</td>
+                      <td class="px-4 py-2 text-gray-700">55 – 59</td>
+                    </tr>
+                    <tr class="">
+                      <td class="px-4 py-2 text-gray-800 font-medium">C6</td>
+                      <td class="px-4 py-2 text-gray-700">50 – 54</td>
+                    </tr>
+                    <tr class="">
+                      <td class="px-4 py-2 text-gray-800 font-medium">D7</td>
+                      <td class="px-4 py-2 text-gray-700">45 – 49</td>
+                    </tr>
+                    <tr class="">
+                      <td class="px-4 py-2 text-gray-800 font-medium">E8</td>
+                      <td class="px-4 py-2 text-gray-700">40 – 44</td>
+                    </tr>
+                    <tr class="">
+                      <td class="px-4 py-2 text-gray-800 font-medium">F9</td>
+                      <td class="px-4 py-2 text-gray-700">0 – 39</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div>
+                {report.comment && (
+                  <div className="mt-2 bg-gray-50 p-2 border h-24 overflow-hidden">
+                    <p className="font-semibold text-sm  ">Teacher's Comment</p>
+                    <div className=" rounded-md w-full">
+                      <p className="text-xs">{report.comment}</p>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
 
-          <div className="w-full mt-5">
-            <div className="flex flex-row justify-between">
-              {report.days_present && <ReportAttendance report={report} />}
-              {
-                report.comment && 
-              <div className="mt-2 bg-gray-50 p-2 border h-24 overflow-hidden w-sm">
-                <p className="font-semibold font-sm-14  ">Teacher's Comment</p>
-                <div className="bg-white rounded-md w-full">
-                  <p className="text-xs">{report.comment}</p>
-                </div>
-              </div>
-              }
-            </div>
-          </div>
           <div className="flex flex-col items-center mt-10">
             <div className="flex flex-col items-center w-xs">
               <img

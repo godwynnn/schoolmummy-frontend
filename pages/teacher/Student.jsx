@@ -114,7 +114,7 @@ function Student() {
           </div>
         </TabPanel>
         <TabPanel>
-          <StudentReports reports={reports} campus={campusProfile} />
+          <StudentReports reports={reports} campusProfile={campusProfile} />
         </TabPanel>
       </Tabs>
     </section>
