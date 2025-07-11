@@ -90,8 +90,8 @@ function ReportTemplate({ report, student, campus, school }) {
             <img src={`${base64}`} alt="" style={{ width: "80px" }} />
             <p className="text-gray text-4xl font-semibold">{school.name}</p>
             <p className="text-gray text-xl font-semibold">{campus.name}</p>
-            <p className="text-sm">(school.motto)</p>
-            <p className="text-xs">school.location</p>
+            <p className="text-xs font-semibold">{school.motto}</p>
+            <p className="text-xs">{school.location}</p>
           </div>
           <div className="mt-5">
             <p className="text-center font-semibold text-3xl">
@@ -128,8 +128,8 @@ function ReportTemplate({ report, student, campus, school }) {
             </div>
           </div>
 
-          <div className="w-full flex gap-4">
-            <div className="m-0   mt-5 flex-1">
+          <div className="w-full flex gap-4 pt-5">
+            <div className="m-0 flex-1">
               <div>
                 <table className="text-gray-800 p-1 text-center border w-full text-xs">
                   <thead className="text-gray-800 bg-gray-200 p-1">

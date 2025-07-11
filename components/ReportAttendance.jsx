@@ -2,10 +2,14 @@ import React from "react";
 
 function ReportAttendance({ report }) {
   return (
-    <div className="mt-2 bg-gray-50 p-2 border h-24 overflow-hidden w-sm">
-      <p className="font-semibold font-sm-14  ">Attendance</p>{" "}
+    <div className="mt-2 bg-gray-50 w-sm">
       <table className="text-gray-800 p-1 text-center border w-full text-xs">
         <thead className="text-gray-800 bg-gray-200 p-1">
+          <tr>
+            {" "}
+            <th colSpan={3} className="p-1 border">Attendance</th>
+  
+          </tr>
           <tr>
             {" "}
             <th className="p-1 border">TOTAL</th>

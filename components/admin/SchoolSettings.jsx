@@ -51,7 +51,13 @@ function SchoolSettings({ school }) {
           <p className="font-semibold">Name:</p> <p>{school?.name}</p>
         </div>
         <div className="flex flex-wrap gap-5">
-          <p className="font-semibold">Gender:</p> <p>{school?.gender}</p>
+          <p className="font-semibold">Motto:</p> <p>{school?.motto}</p>
+        </div>
+        <div className="flex flex-wrap gap-5">
+          <p className="font-semibold">Location:</p> <p>{school?.location}</p>
+        </div>
+        <div className="flex flex-wrap gap-5">
+          <p className="font-semibold">Gender Accepted:</p> <p>{school?.gender}</p>
         </div>
         <div className="flex flex-wrap gap-5 ">
           <p className="font-semibold ">Mode:</p> <p>{school?.mode}</p>

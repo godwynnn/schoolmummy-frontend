@@ -23,11 +23,11 @@ function Report() {
     pin: "",
     report_id: reportId,
   });
-  
+
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
   const { setIsLoading } = useLoadingContext();
-  
-  document.title = `${report?.class?.section?.name} ${report?.class?.index} Report - SchoolMummy`
+
+  document.title = `${report?.class?.section?.name} ${report?.class?.index} Report - SchoolMummy`;
   useEffect(() => {
     let emptyFields = 0;
     Object.entries(attachPinForm).forEach((entry) => {
@@ -86,18 +86,15 @@ function Report() {
     reportPdf.save("report.pdf");
   };
 
-
   return (
-    <div className=" relative w-full p-20">
+    <div className="md:p-3 p-2">
       <div className="">
-        <span className="text-2xl font-semibold">
-          Report
-        </span>
+        <span className="text-2xl font-semibold">Report</span>
       </div>
-      <div className="flex flex-col items-center">
+      <div className="mt-5">
         {!report?.campus?.school.require_report_pin || report?.pin ? (
           <>
-            <div className="absolute right-5 top-5 z-20 ">
+            <div className=" ">
               <Button
                 onClick={() => downloadPDF()}
                 text={"Download"}
@@ -108,19 +105,14 @@ function Report() {
               ></Button>
             </div>
             <div
-              className="p-10 relative w-[900px] h-[1260px] mt-10"
+              className="relative w-[900px] h-[1260px] mt-10"
               ref={reportRef}
             >
-              <img
-                src="/images/report-background.jpg"
-                alt=""
-                className=" rounded-2xl absolute z-0 top-0 right-0 left-0 bottom-0 opacity-15  w-full h-full"
-              />
               {report && user && report?.school ? (
                 <ReportTemplate
-                campus={report.campus}
+                  campus={report.campus}
                   report={report}
-                  student={user}
+                  student={{ user: user }}
                   school={report.school}
                 />
               ) : (

@@ -85,8 +85,10 @@ function EditSchool() {
   const [editSchoolForm, setEditSchoolForm] = useState({
     name: "",
     sections: '',
-    mode: "",
+    motto: "",
     gender: "",
+    mode: "",
+    location: "",
     school_id: "",
   });
 
@@ -103,6 +105,8 @@ function EditSchool() {
         name: school?.name,
         mode: school?.mode,
         gender: school?.gender,
+        location: school?.location,
+        motto: school?.motto,
         school_id: school?.id,
       }));
     }
@@ -180,7 +184,7 @@ function EditSchool() {
                     <div className="col-xl-12 mt-4 ">
                       <Input
                         type="text"
-                        label={"School Name *"}
+                        label={"School Name"}
                         value={editSchoolForm.name}
                         className=""
                         name="school-name"
@@ -193,11 +197,43 @@ function EditSchool() {
                         }}
                       />
                     </div>
+                    <div className="col-xl-12 mt-4 ">
+                      <Input
+                        type="text"
+                        label={"School Motto"}
+                        value={editSchoolForm.motto}
+                        className=""
+                        name="school-motto"
+                        required
+                        onChange={(value) => {
+                          setEditSchoolForm((current) => ({
+                            ...current,
+                            motto: value,
+                          }));
+                        }}
+                      />
+                    </div>
+                    <div className="col-xl-12 mt-4 ">
+                      <Input
+                        type="text"
+                        label={"School Location"}
+                        value={editSchoolForm.location}
+                        className=""
+                        name="school-location"
+                        required
+                        onChange={(value) => {
+                          setEditSchoolForm((current) => ({
+                            ...current,
+                            location: value,
+                          }));
+                        }}
+                      />
+                    </div>
 
                     <div className="col-xl-12 mt-4 ">
                     <CustomSelect
                         multiple={1}
-                        label={"Sections (Select all that applies) *"}
+                        label={"Sections (Select all that applies)"}
                         name={"sections"}
                         id={"sections"}
                         title={"Select Section"}
@@ -212,7 +248,7 @@ function EditSchool() {
                     <div className="mt-4 ">
                       <CustomSelect
                         required
-                        label={"Mode *"}
+                        label={"Mode"}
                         name={"mode"}
                         id={"mode"}
                         title={"Select Mode"}
@@ -230,7 +266,7 @@ function EditSchool() {
                     </div>
                     <div className="mt-4 ">
                       <CustomSelect
-                        label={"Gender accepted *"}
+                        label={"Gender accepted"}
                         name={"gender-accepted"}
                         id={"gender-accepted"}
                         title={"Select accepted gender(s)"}
