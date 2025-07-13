@@ -40,7 +40,7 @@ function UploadCampusPhoto() {
         if (response["status"] == "success") {
           toastMessage("success", "Photo uploaded successfully");
           setSchools((_) => response.schools);
-          navigate(`/admin/sms/campus/${state.school_id}/${state.campus_id}`);
+          navigate(`/sms/admin/campus/${state.school_id}/${state.campus_id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

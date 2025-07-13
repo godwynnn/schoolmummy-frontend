@@ -110,10 +110,8 @@ function Report() {
             >
               {report && user && report?.school ? (
                 <ReportTemplate
-                  campus={report.campus}
                   report={report}
-                  student={{ user: user }}
-                  school={report.school}
+                  student={report.student}
                 />
               ) : (
                 <p>No report found</p>

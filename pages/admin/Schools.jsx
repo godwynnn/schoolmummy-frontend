@@ -30,7 +30,7 @@ function Schools() {
                   { plan: "basic", limit: 1 },
                 ]}
                 element={
-                  <Link to={"/admin/sms/add-school"} text={"Add School"} />
+                  <Link to={"/sms/admin/add-school"} text={"Add School"} />
                 }
               />
             </div>
@@ -50,7 +50,7 @@ function Schools() {
 
             <p className="mt-10">
               <Link
-                to={"/admin/sms/add-school"}
+                to={"/sms/admin/add-school"}
                 text={"Add School"}
                 icon={<PlusCircleIcon width={22} />}
               />

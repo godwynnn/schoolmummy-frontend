@@ -151,7 +151,7 @@ function EditCampus() {
         if (response["status"] == "success") {
           toastMessage("success", "Campus edited successfully");
           setSchools((current) => response.schools);
-          navigate(`/admin/sms/campus/${schoolId}/${campusId}`);
+          navigate(`/sms/admin/campus/${schoolId}/${campusId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

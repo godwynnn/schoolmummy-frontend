@@ -49,7 +49,7 @@ function StudentProfile({ student }) {
           <div>
 
           <LinkButton
-            to={`/admin/sms/student/profile/edit/${student.id}`}
+            to={`/sms/admin/student/profile/edit/${student.id}`}
             text={"Edit Student Profile"}
           />
           </div>

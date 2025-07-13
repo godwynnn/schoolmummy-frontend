@@ -13,7 +13,7 @@ function AdminOverview() {
           <UsersIcon className="text-green-400" width={20} />
         </div>
         <div className="mt-10">
-          <Link to={"/admin/sms/students"} className="text-black">
+          <Link to={"/sms/admin/students"} className="text-black">
             See all
           </Link>
         </div>
@@ -25,7 +25,7 @@ function AdminOverview() {
           <BriefcaseIcon className="text-blue-400" width={20} />
         </div>
         <div className="mt-10">
-          <Link to={"/admin/sms/teachers"} className="text-black">
+          <Link to={"/sms/admin/teachers"} className="text-black">
             See all
           </Link>
         </div>
@@ -37,7 +37,7 @@ function AdminOverview() {
           <BuildingOfficeIcon className="text-red-400" width={20} />
         </div>
         <div className="mt-10">
-          <Link to={"/admin/sms/teachers"} className="text-black">
+          <Link to={"/sms/admin/teachers"} className="text-black">
             See all
           </Link>
         </div>

@@ -39,7 +39,7 @@ const TeacherRoutes = (
     <Route path="add-student/:sid/:cid" element={<AddStudent />} />
     <Route path="school/:id" element={<School />} />
     <Route path="for-you" element={<ForYou />} />
-    <Route path="student/report/:cid/:id" element={<StudentReport />} />
+    <Route path="student/report/:sid/:rid" element={<StudentReport />} />
     <Route path="class/:spid/:cpid/:cid" element={<Class />} />
     <Route path="join-school/" element={<JoinSchool />} />
     <Route path="student/profile/:caid/:stid" element={<Student />} />

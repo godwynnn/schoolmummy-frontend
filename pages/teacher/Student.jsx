@@ -3,9 +3,15 @@ import { useParams } from "react-router-dom";
 import StudentProfile from "../../components/teacher/StudentProfile";
 import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
 import CircularLoading from "../../components/CircularLoading";
-import { Tab, TabList, TabPanel, Tabs } from "react-tabs";
-import { useLoadingContext } from "../../contexts/LoadingContext";
+import {
+  Tabs,
+  TabsHeader,
+  TabsBody,
+  Tab,
+  TabPanel,
+} from "@material-tailwind/react";
 import StudentReports from "../../components/teacher/StudentReports";
+import { GET } from "../../utils/request";
 
 function Student() {
   const { teacherProfiles } = useTeacherProfilesContext();
@@ -40,13 +46,14 @@ function Student() {
       }
     }, [campusProfile]);
 
-    useEffect(() => {
-    if (teacherProfiles) {
-      setReports((_) =>
-        teacherProfiles.reports.filter((report) => report.student == studentId)
-      );
+  useEffect(()=>{
+    if(student){
+      GET({url:'/teacher/student/reports',params:{student_id:student.id}}).then((response)=>{
+        if(response.reports) setReports((response.reports))
+        else if(response.error) toastMessage('error',response.error)
+      })
     }
-  }, [teacherProfiles]);
+  },[student])
 
   useEffect(() => {
     if (teacherProfiles) {
@@ -59,65 +66,54 @@ function Student() {
     }
   }, [teacherProfiles]);
 
-  const [activeTab, setActiveTab] = useState(0);
+  const [activeTab, setActiveTab] = useState('profile');
+  const data = [
+    {
+      label: "Profile",
+      value: "profile",
+      content: student ? (
+        <StudentProfile student={student} />
+      ) : (
+        <CircularLoading />
+      ),
+    },
+    {
+      label: "Reports",
+      value: "reports",
+      content: reports != null ? reports.length ? <StudentReports reports={reports}/> :<p>No reports to show</p> : <CircularLoading />,
+    },
+  ];
 
   return (
-    <section className="md:p-3 p-2">
-      <div className="container pb-3">
-        <span className="text-xl font-semibold">
-          Student Profile
-        </span>
-
-        {/* <p className="md:text-2xl">
-          <span className="font-semibold">
-            {student?.user?.first_name} {student?.user?.last_name}
-          </span>{" "}
-          - {student.current_class?.section.name} {student.current_class?.index}
-        </p> */}
-      </div>
-      <Tabs
-        onSelect={(index) => setActiveTab(() => index)}
-        className={`flex flex-col relative`}
+    <Tabs value={activeTab}>
+      <TabsHeader
+        className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-5"
+        indicatorProps={{
+          className:
+            "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
+        }}
       >
-        <TabList
-          className={`flex flex-wrap md:gap-1 gap-1 w-full bg-white mt-5 sm:text-sm text-xs font-semibold mb-10`}
-        >
-          <Tab>
-            <button
-              type="button"
-              className={`${
-                activeTab == 0 ? "bg-black text-white" : ""
-              } cursor-pointer inline-flex flex-col items-center w-max  rounded-full justify-center md:px-3 px-2 py-1 hover:bg-gray-100 hover:text-black group text-black`}
-            >
-              Personal
-            </button>
+        {data.map(({ label, value }) => (
+          <Tab
+            key={value}
+            value={value}
+            onClick={() => setActiveTab(value)}
+            className={`${
+              activeTab === value ? "text-teal-700" : ""
+            } w-max text-sm p-2`}
+          >
+            {label}
           </Tab>
-          <Tab>
-            <button
-              type="button"
-              className={`${
-                activeTab == 1 ? "bg-black text-white" : ""
-              } cursor-pointer inline-flex flex-col items-center w-max  rounded-full justify-center md:px-3 px-2 py-1 hover:bg-gray-100 hover:text-black group text-black`}
-            >
-              Reports
-            </button>
-          </Tab>
-        </TabList>
-
-        <TabPanel>
-          <div className="">
-            {student ? (
-              <StudentProfile student={student} />
-            ) : (
-              <CircularLoading />
-            )}
-          </div>
-        </TabPanel>
-        <TabPanel>
-          <StudentReports reports={reports} campusProfile={campusProfile} />
-        </TabPanel>
-      </Tabs>
-    </section>
+        ))}
+      </TabsHeader>
+      <TabsBody>
+        {data.map(({ value, content }) => (
+          <TabPanel key={value} value={value} className="">
+            {content}
+          </TabPanel>
+        ))}
+      </TabsBody>
+    </Tabs>
   );
 }
 

@@ -35,7 +35,7 @@ function AdminLayout({ title }) {
 
   const menuItems = [
     { title: "Home", icon1: HomeRounded,icon2:HomeOutlined,  to: "/admin" },
-    { title: "SMS", icon1: SchoolRounded,icon2:SchoolOutlined, to: "/admin/sms" },
+    { title: "SMS", icon1: SchoolRounded,icon2:SchoolOutlined, to: "/sms/admin" },
       { title: "Game",icon1:GamepadRounded, icon2: GamepadOutlined, to: "/games" },
 
     { title: "Community", icon: ChatOutlined, to: "/community" },

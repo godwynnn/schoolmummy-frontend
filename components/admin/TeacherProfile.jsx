@@ -90,7 +90,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
         if (response["status"] == "success") {
           toastMessage("success", "Teacher removed successfully");
           setSchools((current) => response.schools);
-          navigate(`/admin/sms/school/${school.id}`);
+          navigate(`/sms/admin/school/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -138,7 +138,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                 <p className="font-semibold">Email address:</p>{" "}
                 <p className=" normal-case">{teacher?.email}</p>
               </div> */}
-              {/* <LinkButton to={`/admin/sms/teacher/profile/edit/${teacher.teacher}`} text={"Edit Teacher Profile"} /> */}
+              {/* <LinkButton to={`/sms/admin/teacher/profile/edit/${teacher.teacher}`} text={"Edit Teacher Profile"} /> */}
             </div>
           </div>
 
@@ -155,7 +155,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               {schools.length > 1 && (
                 <LinkButton
                   icon={<ArrowForwardOutlined />}
-                  to={`/admin/sms/assign/school/${teacher.id}`}
+                  to={`/sms/admin/assign/school/${teacher.id}`}
                   text={`${
                     school ? "Transfer to another School" : "Assign School"
                   }`}
@@ -178,7 +178,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                 </span>
               </div>
               <LinkButton
-                to={`/admin/sms/assign/campus/${school?.id}/${teacher.id}`}
+                to={`/sms/admin/assign/campus/${school?.id}/${teacher.id}`}
                 text={`${
                   schoolCampusProfiles?.length > 0
                     ? "Transfer Teacher"
@@ -203,7 +203,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               </div>
               {teacherSchoolProfile.campus_profiles?.length > 0 ? (
                 <LinkButton
-                  to={`/admin/sms/assign/class/${school.id}/${teacher.id}`}
+                  to={`/sms/admin/assign/class/${school.id}/${teacher.id}`}
                   text={
                     teacherSchoolProfile.campus_profiles?.length
                       ? "Change Classes"
@@ -230,7 +230,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               </div>
 
               <LinkButton
-                to={`/admin/sms/assign/subject/${school.id}/${teacher.id}`}
+                to={`/sms/admin/assign/subject/${school.id}/${teacher.id}`}
                 text={
                   teacherSubjects?.length
                     ? "Change Subjects"
@@ -268,7 +268,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               )}
               {
                 <LinkButton
-                  to={`/admin/sms/make-campus-admin/${school.id}/${teacher.id}`}
+                  to={`/sms/admin/make-campus-admin/${school.id}/${teacher.id}`}
                   text={`${
                     teacherAdminCampuses?.length > 0
                       ? "Change Admin privilege"

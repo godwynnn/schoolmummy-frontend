@@ -59,7 +59,7 @@ function Students({ students, campus, schoolProfile }) {
             <div>No student found</div>
             <p className="mt-10">
               <Link
-                to={`/admin/sms/add-student/${campus.school}/${campus.id}`}
+                to={`/sms/admin/add-student/${campus.school}/${campus.id}`}
                 className="bg-blue-500 rounded-3xl hover:bg-blue-600 text-white p-3 px-10 shadow-lg"
               >
                 Add Student

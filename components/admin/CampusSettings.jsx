@@ -28,7 +28,7 @@ function CampusSettings({ campus, school }) {
         </div>
         <div className="mt-3">
           <LinkButton
-            to={`/admin/sms/campus/edit/${school?.id}/${campus?.id}`}
+            to={`/sms/admin/campus/edit/${school?.id}/${campus?.id}`}
             text={"Edit Profile"}
           />
         </div>
@@ -49,7 +49,7 @@ function CampusSettings({ campus, school }) {
         <div className="mt-3">
 
         <LinkButton
-          to={`/admin/sms/campus/set-location/${school?.id}/${campus?.id}`}
+          to={`/sms/admin/campus/set-location/${school?.id}/${campus?.id}`}
           text={"Update Location"}
         />
         </div>

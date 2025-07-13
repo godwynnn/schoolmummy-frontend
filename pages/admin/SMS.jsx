@@ -45,7 +45,7 @@ export function SMS() {
       </TabsHeader>
       <TabsBody>
         {data.map(({ value, content }) => (
-          <TabPanel key={value} value={value}>
+          <TabPanel key={value} value={value} className="p-0">
             {content}
           </TabPanel>
         ))}

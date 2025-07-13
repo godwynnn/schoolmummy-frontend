@@ -4,7 +4,7 @@ import ReportAttendance from "./ReportAttendance";
 import { ENDPOINT } from "../utils/env";
 import { PersonOutline } from "@mui/icons-material";
 
-function ReportTemplate({ report, student, campus, school }) {
+function ReportTemplate({ report, student}) {
   const [imageUrl, setImageUrl] = useState();
   const [base64, setBase64] = useState("");
   const [passPortBase64, setPassportBase64] = useState("");
@@ -21,14 +21,13 @@ function ReportTemplate({ report, student, campus, school }) {
   };
 
   useEffect(() => {
-    if (school.logo) {
-      handleConvert(`${ENDPOINT + school.logo}`).then((result) => {
+    if (report.school.logo) {
+      handleConvert(`${ENDPOINT + report.school.logo}`).then((result) => {
         setBase64(() => result);
       });
     }
-  }, [school]);
+  }, []);
 
-  console.log(base64);
 
   useEffect(() => {
     if (student?.user.passport_photograph) {
@@ -88,10 +87,10 @@ function ReportTemplate({ report, student, campus, school }) {
           />
           <div className="flex flex-col items-center">
             <img src={`${base64}`} alt="" style={{ width: "80px" }} />
-            <p className="text-gray text-4xl font-semibold">{school.name}</p>
-            <p className="text-gray text-xl font-semibold">{campus.name}</p>
-            <p className="text-xs font-semibold">{school.motto}</p>
-            <p className="text-xs">{school.location}</p>
+            <p className="text-gray text-4xl font-semibold">{report.school.name}</p>
+            <p className="text-gray text-xl font-semibold">{report.campus.name}</p>
+            <p className="text-xs font-semibold">{report.school.motto}</p>
+            <p className="text-xs">{report.school.location}</p>
           </div>
           <div className="mt-5">
             <p className="text-center font-semibold text-3xl">
@@ -146,9 +145,6 @@ function ReportTemplate({ report, student, campus, school }) {
                     </tr>
                   </thead>
                   <tbody className="">
-                    {report?.scores?.map((score, index) => (
-                      <ReportScore score={score} />
-                    ))}
                     {report?.scores?.map((score, index) => (
                       <ReportScore score={score} />
                     ))}
@@ -236,7 +232,7 @@ function ReportTemplate({ report, student, campus, school }) {
               />
               <hr className="border border-gray-900 w-full" />
               <p className="font-semibold">
-                {school.user.first_name} {school.user.last_name}
+                {report.school.user.first_name} {report.school.user.last_name}
               </p>
               <p className="m-0">
                 {" "}

@@ -16,33 +16,32 @@ import AddStudent from "../pages/admin/AddStudent";
 import EditStudent from "../pages/admin/EditStudent";
 import AdminProfile from "../pages/admin/AdminProfile";
 import ComingSoon from "../pages/ComingSoon";
-import { Dashboard } from "../pages/admin/SMSDashboard";
 import AssignSchool from "../pages/admin/AssignSchool";
 import AssignCampus from "../pages/admin/AssignCampus";
 import AssignClass from "../pages/admin/AssignClass";
 import MakeCampusAdmin from "../pages/admin/MakeCampusAdmin";
 import AssignSubject from "../pages/admin/AssignSubject";
 import UploadSchoolLogo from "../pages/admin/UploadSchoolLogo";
-import SplashScreen from "../pages/SplashScreen";
 import UploadCampusPhoto from "../pages/admin/UploadCampusPhoto";
 import SetCampusLocation from "../pages/admin/SetCampusLocation";
 import PageNotFound from "../pages/PageNotFound";
 import ForYou from "../pages/admin/ForYou";
 import InviteTeacher from "../pages/admin/InviteTeacher";
 import Jobs from "../pages/admin/Job";
-import { SMS } from "../pages/admin/SMS";
+import { SMS } from "../pages/admin/sms";
 import Home from "../pages/admin/Home";
+import StudentReport from "../pages/admin/StudentReport";
 
 const AdminRoutes = (
   <Route
-    path="admin"
+    path="sms"
     element={<Authenticator element={<AdminLayoutWrapper />} />}
   >
     <Route index element={<Home />} />
     <Route path="for-you" element={<ForYou />} />
     {/* <Route path="set-plan/:name" element={<School />} /> */}
-    <Route path="sms">
-    <Route index element={<SMS />} />
+    <Route path="admin">
+      <Route index element={<SMS />} />
       <Route path="dashboard" element={<SMS />} />
       <Route path="schools" element={<Schools />} />
       <Route path="jobs" element={<Jobs />} />
@@ -71,6 +70,7 @@ const AdminRoutes = (
       <Route path="add-school/" element={<AddSchool />} />
       <Route path="add-student/:sid/:cid" element={<AddStudent />} />
       <Route path="student/profile/edit/:id" element={<EditStudent />} />
+      <Route path="student/report/:sid/:rid" element={<StudentReport />} />
     </Route>
     <Route path="profile" element={<AdminProfile />} />
     <Route path="comingsoon" element={<ComingSoon />} />

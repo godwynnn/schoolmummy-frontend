@@ -6,7 +6,6 @@ import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import Students from "../../components/admin/Students";
 import AdminOverview from "../../components/admin/AdminOverview";
 import Campuses from "../../components/admin/Campuses";
-import LinkButton from "../../components/LinkButton";
 import SchoolSettings from "../../components/admin/SchoolSettings";
 import Teachers from "../../components/admin/Teachers";
 import CircularLoading from "../../components/CircularLoading";

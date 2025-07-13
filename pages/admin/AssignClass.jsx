@@ -136,7 +136,7 @@ function AssignClass() {
         if (response["status"] == "success") {
           toastMessage("success", "Class assigned successfully");
           setSchools((current) => response.schools);
-          navigate(`/admin/sms/assign/subject/${schoolId}/${teacherSchoolProfile.teacher.id}`);
+          navigate(`/sms/admin/assign/subject/${schoolId}/${teacherSchoolProfile.teacher.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
