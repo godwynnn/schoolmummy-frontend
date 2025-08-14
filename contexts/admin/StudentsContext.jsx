@@ -6,12 +6,12 @@ export const UseStudentsContext = () => useContext(StudentsContext);
 export const StudentsContextProvider = ({ children }) => {
   const [studentsProfiles, setStudentsProfiles] = useState(null);
   const { schools } = useSchoolsContext();
-
+  
   useEffect(() => {
     if (schools) {
       let profiles = [];
       for (let i = 0; i < schools.length; i++) {
-            profiles.push(schools[i].students);        
+            profiles.push(...schools[i].students);        
       }
       setStudentsProfiles(()=>profiles)
     }

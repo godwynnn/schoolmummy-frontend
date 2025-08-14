@@ -118,7 +118,7 @@ function ReportTemplate({ report, student}) {
             </div>
             <div className="w-[50%]">
               <p className="font-semibold">Student IDN: </p>
-              <p className="font-18">{student.sidn}</p>
+              <p className="font-18">{student.student.sidn}</p>
             </div>
 
             <div className="w-[50%]">

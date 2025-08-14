@@ -22,22 +22,32 @@ import {
 function StudentReport() {
   const params = useParams();
   const [report, setReport] = useState(null);
+  const { teacherProfiles } = useTeacherProfilesContext();
   const reportId = params.rid;
-  const studentId = params.sid;
+  const studentId = params.stid;
+  const schoolId = params.scid;
   const [student, setStudent] = useState(null);
   document.title = `${student?.user?.first_name || ""} ${
     student?.user?.last_name || ""
   } Report - SchoolMummy`;
 
   useEffect(() => {
-    if (report) setStudent(() => report.student);
-  }, [report]);
+    if (teacherProfiles) {
+      setStudent(() =>
+        teacherProfiles.campus_profiles
+          .filter((profile) => profile.school.id == schoolId)[0]
+          .students.filter((student) => (student.id = studentId))[0]
+      );
+    }
+  }, [teacherProfiles]);
+
+
 
   useEffect(() => {
     if (reportId) {
       GET({
         url: "/teacher/student/reports",
-        params: { student_id: studentId },
+        params: { student_id: studentId, school_id: schoolId },
       }).then((response) => {
         if (response.reports) {
           setReport(
@@ -84,7 +94,7 @@ function StudentReport() {
         days_present: report?.days_present,
         days_absent: report?.days_absent,
         term_days: report.term_days,
-        student_id: report?.student,
+        student_id: report?.student.id,
         comment: report?.comment,
       }));
     }

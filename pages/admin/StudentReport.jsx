@@ -15,7 +15,7 @@ import { UseStudentsContext } from "../../contexts/admin/StudentsContext";
 
 function StudentReport() {
   const params = useParams();
-  const { students } = UseStudentsContext();
+  const { studentsProfiles } = UseStudentsContext();
   const studentId = params.sid;
   const [report, setReport] = useState(null);
   const reportId = params.rid;
@@ -40,12 +40,12 @@ function StudentReport() {
   }, [student]);
 
   useEffect(() => {
-    if (students) {
+    if (studentsProfiles) {
       setStudent(
-        (_) => students.filter((student) => student.id == studentId)[0]
+        (_) => studentsProfiles.filter((profile)=>profile.id == studentId)[0]
       );
     }
-  }, [students]);
+  }, [studentsProfiles]);
 
 
   const [attachPinForm, setAttachPinForm] = useState({

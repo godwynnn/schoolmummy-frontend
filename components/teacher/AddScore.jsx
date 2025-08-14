@@ -9,7 +9,7 @@ import { useTermsContext } from "../../contexts/TermsContext";
 
 function AddScore({ students, setScores, classProfile, subjects, school, campus }) {
   const { terms } = useTermsContext();
-
+  console.log("classProfile", classProfile);
   const [studentsList, setStudentsList] = useState("");
   const [subjectsList, setSubjectsList] = useState("");
   const [addScoreForm, setAddScoreForm] = useState({
@@ -17,8 +17,8 @@ function AddScore({ students, setScores, classProfile, subjects, school, campus 
     ca: 0,
     mid_term_project: 0,
     mid_term_exam: 0,
-    campus_id:campus.id,
-    school_id: school.id,
+    campus_id:classProfile.campus,
+    school_id: classProfile.school,
     final_exam: 0,
     student: 0,
     subject: 0,
@@ -27,7 +27,7 @@ function AddScore({ students, setScores, classProfile, subjects, school, campus 
   });
   const [btnDisabled, setBtnDisabled] = useState(false);
   const { setIsLoading } = useLoadingContext();
-
+  console.log(studentsList)
   useEffect(() => {
     if (
       addScoreForm.test +
@@ -37,7 +37,7 @@ function AddScore({ students, setScores, classProfile, subjects, school, campus 
         addScoreForm.mid_term_project ==
         0 ||
       !addScoreForm.subject ||
-      !addScoreForm.student ||
+      !addScoreForm.student_school_profile_id ||
       !addScoreForm.student_class ||
       !addScoreForm.term
     )
@@ -133,7 +133,7 @@ function AddScore({ students, setScores, classProfile, subjects, school, campus 
             onChange={(value) => {
               setAddScoreForm((current) => ({
                 ...current,
-                student: value,
+                student_school_profile_id: value,
               }));
             }}
           />

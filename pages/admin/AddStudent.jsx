@@ -361,7 +361,7 @@ function AddStudent() {
         </section>
       }
       text={'Upgrade now to add more students'}
-      plans={[{ name: "free", limit: 1 },{ name: "basic", limit: -1 },{ name: "premium", limit: -1 }]}
+      plans={[{ name: "free", limit: 100 },{ name: "basic", limit: -1 },{ name: "premium", limit: -1 }]}
       used={campus.students.length}
     />
   ) : (

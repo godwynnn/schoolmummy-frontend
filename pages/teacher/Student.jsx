@@ -69,7 +69,6 @@ function Student() {
     }
   }, [teacherProfiles]);
 
-  console.log("campusProfile", campusProfile);
   const [activeTab, setActiveTab] = useState('profile');
   const data = [
     {
@@ -84,7 +83,7 @@ function Student() {
     {
       label: "Reports",
       value: "reports",
-      content: reports != null ? reports.length ? <StudentReports reports={reports}/> :<p>No reports to show</p> : <CircularLoading />,
+      content: reports != null ? reports.length ? <StudentReports reports={reports} studentProfile={student}/> :<p>No reports to show</p> : <CircularLoading />,
     },
   ];
 

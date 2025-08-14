@@ -89,7 +89,6 @@ function Report({ students, subjects, classProfile }) {
                     setScores={setScores}
                     classProfile={classProfile}
                     subjects={subjects}
-                    school={classProfile?.class?.school}
                    
                   />
                 ),

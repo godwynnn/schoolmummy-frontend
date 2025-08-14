@@ -3,7 +3,6 @@ import { useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import Students from "../../components/teacher/Students";
-import AdminOverview from "../../components/admin/AdminOverview";
 import CampusSettings from "../../components/admin/CampusSettings";
 import ClassCard from "../../components/teacher/ClassCard";
 import CircularLoading from "../../components/CircularLoading";
