@@ -17,20 +17,29 @@ import toastMessage from "../../utils/toast";
 
 function Student() {
   const { schools } = useSchoolsContext();
-  const { students } = UseStudentsContext();
+  const { studentsProfiles } = UseStudentsContext();
   const [school, setSchool] = useState(false);
-  const [campus, setCampus] = useState(false);
-  const [student, setStudent] = useState(null);
+  const [studentProfile, setStudentProfile] = useState(null);
   const [reports, setReports] = useState(null);
   const params = useParams();
-  const studentId = params.id;
+  const studentId = params.stid;
+  const schoolId = params.scid;
+  document.title = `${studentProfile?.student?.user?.first_name} ${studentProfile?.student.user?.last_name} - SchoolMummy`;
   useEffect(() => {
-    if (students) {
-      setStudent(
-        (_) => students.filter((student) => student.id == studentId)[0]
+    if (school) {
+      setStudentProfile(
+        (_) =>school.students.filter((studentProfile) => studentProfile.id == studentId)[0]
       );
     }
-  }, [schools, school, studentId]);
+  }, [school, studentId]);
+  
+  useEffect(() => {
+    if (schools) {
+      setSchool(
+        (_) => schools.filter((school) => school.id == schoolId)[0]
+      );
+    }
+  }, [schools, studentId]);
 
   const [activeTab, setActiveTab] = React.useState("profile");
 
@@ -38,8 +47,8 @@ function Student() {
     {
       label: "Profile",
       value: "profile",
-      content: student ? (
-        <StudentProfile student={student} />
+      content: studentProfile ? (
+        <StudentProfile studentProfile={studentProfile} school={school} />
       ) : (
         <CircularLoading />
       ),
@@ -47,19 +56,19 @@ function Student() {
     {
       label: "Reports",
       value: "reports",
-      content: reports != null ? reports.length ? <StudentReports reports={reports} student={student} /> :<p>No reports to show</p> : <CircularLoading />,
+      content: reports != null ? reports.length ? <StudentReports reports={reports} studentProfile={studentProfile} /> :<p>No reports to show</p> : <CircularLoading />,
     },
   ];
 
 
   useEffect(()=>{
-    if(student){
-      GET({url:'/admin/student/reports',params:{student_id:student.id}}).then((response)=>{
+    if(studentProfile){
+      GET({url:'/admin/student/reports',params:{student_id:studentProfile.id}}).then((response)=>{
         if(response.reports) setReports((response.reports))
         else if(response.error) toastMessage('error',response.error)
       })
     }
-  },[student])
+  },[studentProfile])
 
   return (
     <Tabs value={activeTab}>

@@ -50,7 +50,7 @@ const AdminRoutes = (
       <Route path="school/:id" element={<School />} />
       <Route path="join-request/:id" element={<JoinRequest />} />
       <Route path="school/edit/:id" element={<EditSchool />} />
-      <Route path="student/profile/:id" element={<Student />} />
+      <Route path="student/profile/:scid/:stid" element={<Student />} />
       <Route path="teacher/profile/:id" element={<Teacher />} />
       <Route path="teacher/profile/:sid/:id" element={<Teacher />} />
       <Route path="campus/:sid/:cid" element={<Campus />} />
@@ -69,7 +69,7 @@ const AdminRoutes = (
       <Route path="school/add-campus/:id" element={<AddCampus />} />
       <Route path="add-school/" element={<AddSchool />} />
       <Route path="add-student/:sid/:cid" element={<AddStudent />} />
-      <Route path="student/profile/edit/:id" element={<EditStudent />} />
+      <Route path="student/profile/edit/:scid/:stid" element={<EditStudent />} />
       <Route path="student/report/:sid/:rid" element={<StudentReport />} />
     </Route>
     <Route path="profile" element={<AdminProfile />} />

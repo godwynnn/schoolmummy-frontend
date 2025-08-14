@@ -50,7 +50,7 @@ const TeacherRoutes = (
     <Route path="assign/subject/:cid/:tid" element={<AssignSubject />} />
     <Route path="invite/:iid" element={<SchoolInvitation />} />
     <Route path="add-student/:sid/:cid" element={<AddStudent />} />
-    <Route path="student/profile/edit/:id" element={<EditStudent />} />
+      <Route path="student/profile/edit/:scid/:stid" element={<EditStudent />} />
     <Route path="profile" element={<TeacherProfile />} />
     <Route path="profile/edit" element={<EditProfessionalProfile />} />
     <Route path="job" element={<Job />} />

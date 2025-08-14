@@ -77,9 +77,9 @@ function CustomSelect({
           );
         } 
       }
-      else setSelectedOption(() => selected.title);
+      else setSelectedOption(() => selected.value);
     }
-  }, [selected]);
+  }, []);
 
   // useEffect(() => {
   // }, [options.options]);

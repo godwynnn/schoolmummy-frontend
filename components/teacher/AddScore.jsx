@@ -7,7 +7,7 @@ import toastMessage from "../../utils/toast";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useTermsContext } from "../../contexts/TermsContext";
 
-function AddScore({ students, setScores, classProfile, subjects }) {
+function AddScore({ students, setScores, classProfile, subjects, school, campus }) {
   const { terms } = useTermsContext();
 
   const [studentsList, setStudentsList] = useState("");
@@ -17,6 +17,8 @@ function AddScore({ students, setScores, classProfile, subjects }) {
     ca: 0,
     mid_term_project: 0,
     mid_term_exam: 0,
+    campus_id:campus.id,
+    school_id: school.id,
     final_exam: 0,
     student: 0,
     subject: 0,

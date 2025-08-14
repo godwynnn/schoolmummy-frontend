@@ -40,8 +40,8 @@ function Students({ students, campus }) {
             placeholder={"Enter Student name to search"}
           />
           <div className="mt-10">
-            {filteredStudents?.map((student, _) => (
-              <StudentItem student={student} key={student.id} campus={campus} />
+            {filteredStudents?.map((studentProfile, _) => (
+              <StudentItem studentProfile={studentProfile} key={studentProfile.id} campus={campus} />
             ))}
           </div>
       </div>

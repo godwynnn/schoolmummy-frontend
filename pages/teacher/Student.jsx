@@ -12,6 +12,7 @@ import {
 } from "@material-tailwind/react";
 import StudentReports from "../../components/teacher/StudentReports";
 import { GET } from "../../utils/request";
+import toastMessage from "../../utils/toast";
 
 function Student() {
   const { teacherProfiles } = useTeacherProfilesContext();
@@ -23,6 +24,7 @@ function Student() {
   const studentId = params.stid;
   const [reports, setReports] = useState("");
   const [classProfile, setClassProfile] = useState(null);
+  const [school, setSchool] = useState(null);
 
   document.title = `${student?.user?.first_name || ''} ${student?.user?.last_name || 'Student'} - SchoolMummy`
 
@@ -37,6 +39,7 @@ function Student() {
 
     useEffect(() => {
       if (campusProfile) {
+        setSchool(()=>campusProfile.school)
         setClassProfile(
           (_) =>
             campusProfile.class_profiles?.filter(
@@ -48,7 +51,7 @@ function Student() {
 
   useEffect(()=>{
     if(student){
-      GET({url:'/teacher/student/reports',params:{student_id:student.id}}).then((response)=>{
+      GET({url:'/teacher/student/reports',params:{student_id:student.id, school_id:school.id}}).then((response)=>{
         if(response.reports) setReports((response.reports))
         else if(response.error) toastMessage('error',response.error)
       })
@@ -66,13 +69,14 @@ function Student() {
     }
   }, [teacherProfiles]);
 
+  console.log("campusProfile", campusProfile);
   const [activeTab, setActiveTab] = useState('profile');
   const data = [
     {
       label: "Profile",
       value: "profile",
       content: student ? (
-        <StudentProfile student={student} />
+        <StudentProfile studentProfile={student} school={school} teacher_is_admin = {campusProfile.is_admin} />
       ) : (
         <CircularLoading />
       ),

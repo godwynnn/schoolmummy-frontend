@@ -17,7 +17,7 @@ function Report({ students, subjects, classProfile }) {
   const [filteredSubjectScores, setFilteredSubjectScores] = useState([]);
   const { setIsLoading } = useLoadingContext();
   const { terms } = useTermsContext();
-
+  console.log(classProfile)
   const {
     setModalStatus,
   } = useModalContext();
@@ -89,6 +89,8 @@ function Report({ students, subjects, classProfile }) {
                     setScores={setScores}
                     classProfile={classProfile}
                     subjects={subjects}
+                    school={classProfile?.class?.school}
+                   
                   />
                 ),
                 title: "Add Score",
