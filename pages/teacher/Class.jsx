@@ -98,7 +98,7 @@ function Class() {
       content: campusProfile && classStudents ? (
         <StudentsList
           students={classStudents}
-          campus={campusProfile.campus}
+          campusProfile={campusProfile}
         ></StudentsList>
       ):<CircularLoading />,
     },

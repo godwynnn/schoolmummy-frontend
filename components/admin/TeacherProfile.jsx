@@ -10,12 +10,12 @@ import ConfirmDialog from "../ConfirmDialog";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { useNavigate } from "react-router-dom";
 import CircularLoading from "../CircularLoading";
-import { ArrowForwardOutlined, ArrowRightOutlined } from "@mui/icons-material";
+import { ArrowForwardOutlined, ArrowRightOutlined, InfoOutline } from "@mui/icons-material";
+import InfoCard from "../InfoCard";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function TeacherProfile({ teacherSchoolProfile, school }) {
   const { setIsLoading } = useLoadingContext();
-  const { setSchools } = useSchoolsContext();
   const [teacher, setTeacher] = useState(null);
   const [teacherSubjects, setTeacherSubjects] = useState(null);
   const [teacherAdminCampuses, setTeacherAdminCampuses] = useState(null);
@@ -23,19 +23,6 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
   const [schoolClassProfiles, setSchoolClassProfiles] = useState(null);
   const { confirmStatus, setConfirmStatus } = useConfirmContext();
   const navigate = useNavigate();
-  // useEffect(() => {
-  //   if (teacher) {
-  //     if (teacher.class_profiles.length > 0) {
-  //       let classesList = [];
-  //       for (let i = 0; i < teacher.class_profiles.length; i++) {
-  //         classesList.push(
-  //           `${teacher.class_profiles[i].class.section.name} ${teacher.class_profiles[i].class.index}`
-  //         );
-  //       }
-  //       setTeacherClasses((current) => classesList);
-  //     }
-  //   }
-  // }, [teacher]);
 
   useEffect(() => {
     if (teacherSchoolProfile) {
@@ -105,27 +92,30 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
       {teacher && school ? (
         <div className="w-full text-xs">
           <div>
-          {teacher.user.avatar ? (
-            <img
-              className="md:w-20 md:h-20 h-16 w-16 mx-auto rounded-full"
-              src={ENDPOINT + teacher.user.avatar}
-              alt={teacher.user.first_name}
-            />
-          ) : (
-            <div className="md:w-16 md:h-16 h-16 w-16 rounded-full mx-auto bg-green-200 items-center justify-center flex">
-              <span className="text-4xl">{teacher?.user?.first_name[0]}</span>
-            </div>
-          )}
+            {teacher.user.avatar ? (
+              <img
+                className="md:w-20 md:h-20 h-16 w-16 mx-auto rounded-full"
+                src={ENDPOINT + teacher.user.avatar}
+                alt={teacher.user.first_name}
+              />
+            ) : (
+              <div className="md:w-16 md:h-16 h-16 w-16 rounded-full mx-auto bg-green-200 items-center justify-center flex">
+                <span className="text-4xl">{teacher?.user?.first_name[0]}</span>
+              </div>
+            )}
 
-          <p className="text-center text-lg md:text-2xl font-semibold mt-3">
-            {" "}
-            {teacher.user.first_name} {teacher.user.last_name}
-          </p>
-          <div className="text-center">
-            <LinkButton text={'Professional Profile'} to={`/${teacher.user.username}`} />
+            <p className="text-center text-lg md:text-2xl font-semibold mt-3">
+              {" "}
+              {teacher.user.first_name} {teacher.user.last_name}
+            </p>
+            <div className="text-center">
+              <LinkButton
+                text={"Professional Profile"}
+                to={`/${teacher.user.username}`}
+              />
+            </div>
           </div>
-          </div>
-          <div className=" flex flex-col gap-3 capitalize mt-5">
+          <div className=" flex flex-col gap-3 mt-5">
             <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
               <p className="font-semibold md:text-lg">Personal Information</p>
             </div>
@@ -142,7 +132,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 capitalize mt-5">
+          <div className="flex flex-col gap-3 mt-5">
             <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
               <p className="font-semibold md:text-lg">School Profile</p>
             </div>
@@ -177,20 +167,22 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                     : "Not assigned"}
                 </span>
               </div>
-              <LinkButton
-                to={`/sms/admin/assign/campus/${school?.id}/${teacher.id}`}
-                text={`${
-                  schoolCampusProfiles?.length > 0
-                    ? "Transfer Teacher"
-                    : "Assign Campus"
-                }`}
-                className={"py-1 mt-5"}
-              />
+              <div className={"py-1 mt-5"}>
+                <LinkButton
+                  to={`/sms/admin/assign/campus/${school?.id}/${teacher.id}`}
+                  text={`${
+                    schoolCampusProfiles?.length > 0
+                      ? "Transfer Teacher"
+                      : "Assign Campus"
+                  }`}
+                  className={"py-1 mt-5"}
+                />
+              </div>
             </div>
             <div className="border-b border-neutral-200 bg-gray-100 p-3 rounded-lg">
-              <div className="flex flex-wrap gap-5">
-                <span className="font-semibold"> Classes:</span>{" "}
-                <span>
+              <div className="">
+                <p className="font-semibold"> Classes:</p>{" "}
+                <p>
                   {teacherSchoolProfile.campus_profiles?.length
                     ? teacherSchoolProfile.class_profiles
                         .map(
@@ -199,23 +191,28 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                         )
                         .join(", ")
                     : "Not assigned"}
-                </span>
+                </p>
               </div>
               {teacherSchoolProfile.campus_profiles?.length > 0 ? (
-                <LinkButton
-                  to={`/sms/admin/assign/class/${school.id}/${teacher.id}`}
-                  text={
-                    teacherSchoolProfile.campus_profiles?.length
-                      ? "Change Classes"
-                      : "Assign Classes"
-                  }
-                  className={"py-1 mt-5"}
-                />
+                <div className={"py-1 mt-5"}>
+                  <LinkButton
+                    to={`/sms/admin/assign/class/${school.id}/${teacher.id}`}
+                    text={
+                      teacherSchoolProfile.campus_profiles?.length
+                        ? "Change Classes"
+                        : "Assign Classes"
+                    }
+                    className={"py-1 mt-5"}
+                  />
+                </div>
               ) : (
-                <div>
-                  <p className="p-2 bg-amber-400 text-sm">
-                    To assign class, use the button above to assign campus first
-                  </p>
+                <div className="mt-5">
+                  <InfoCard
+                  status={'warning'}
+                    message={
+                      "This Teacher is not assigned to any class. Assign a campus to this teacher first."
+                    }
+                  />
                 </div>
               )}
             </div>
@@ -228,16 +225,17 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                     : "Not assigned"}
                 </span>
               </div>
-
-              <LinkButton
-                to={`/sms/admin/assign/subject/${school.id}/${teacher.id}`}
-                text={
-                  teacherSubjects?.length
-                    ? "Change Subjects"
-                    : "Assign Subjects"
-                }
-                className={"py-1 mt-5"}
-              />
+              <div className={"py-1 mt-5"}>
+                <LinkButton
+                  to={`/sms/admin/assign/subject/${school.id}/${teacher.id}`}
+                  text={
+                    teacherSubjects?.length
+                      ? "Change Subjects"
+                      : "Assign Subjects"
+                  }
+                  className={"py-1 mt-5"}
+                />
+              </div>
             </div>
           </div>
           <div className="rounded-3xl flex flex-col gap-3 mt-5">
@@ -257,9 +255,11 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
 
                   <div className="flex flex-row flex-wrap gap-1 leading-none">
                     {teacherAdminCampuses.map((campus, _) => (
-                      <span className="text-xs leading-none text-white rounded-full bg-black px-2 py-1 leading-none flex items-center">
-                        {campus.campus.name}
-                      </span>
+                      <div key={campus.campus.id} className="items-center">
+                        <span className="text-xs text-white rounded-full bg-black px-2 py-1 leading-none flex items-center">
+                          {campus.campus.name}
+                        </span>
+                      </div>
                     ))}
                   </div>
                 </>
@@ -267,28 +267,28 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                 <p>This Teacher does not have any Administrator privilege</p>
               )}
               {
-                <LinkButton
-                  to={`/sms/admin/make-campus-admin/${school.id}/${teacher.id}`}
-                  text={`${
-                    teacherAdminCampuses?.length > 0
-                      ? "Change Admin privilege"
-                      : "Add Admin privilege"
-                  }`}
-                  className={"py-1 mt-5"}
-                />
+                <div className={"py-1 mt-5"}>
+                  <LinkButton
+                    to={`/sms/admin/make-campus-admin/${school.id}/${teacher.id}`}
+                    text={`${
+                      teacherAdminCampuses?.length > 0
+                        ? "Change Admin privilege"
+                        : "Add Admin privilege"
+                    }`}
+                  />
+                </div>
               }
             </div>
             <div className="border-b border-neutral-200 bg-gray-100 p-3 rounded-lg">
-              <div className="flex flex-wrap gap-5">
+              <div className="">
                 <span className="font-semibold text-red-600">
                   {" "}
                   Remove Teacher From School
                 </span>
               </div>
-              <p className="p-1 bg-amber-300 px-2 text-sm mt-2">
-                Removing this Teacher will remove his/her profile from your
-                school and campuses
-              </p>
+              <div className="mt-5">
+              <InfoCard status={'warning'} message={"Removing this Teacher will permanently remove his/her profile from your school and campuses. This action cannot be undone."} />
+              </div>
               <div className="flex flex-wrap mt-5">
                 <Button
                   onClick={() =>

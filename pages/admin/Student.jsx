@@ -18,7 +18,7 @@ import toastMessage from "../../utils/toast";
 function Student() {
   const { schools } = useSchoolsContext();
   const { studentsProfiles } = UseStudentsContext();
-  const [school, setSchool] = useState(false);
+  const [school, setSchool] = useState(null);
   const [studentProfile, setStudentProfile] = useState(null);
   const [reports, setReports] = useState(null);
   const params = useParams();
@@ -56,7 +56,7 @@ function Student() {
     {
       label: "Reports",
       value: "reports",
-      content: reports != null ? reports.length ? <StudentReports reports={reports} studentProfile={studentProfile} /> :<p>No reports to show</p> : <CircularLoading />,
+      content: reports != null ? reports.length ? <StudentReports reports={reports} studentProfile={studentProfile} schoolId={schoolId} /> :<p>No reports to show</p> : <CircularLoading />,
     },
   ];
 

@@ -8,12 +8,14 @@ import ClassCard from "../../components/teacher/ClassCard";
 import CircularLoading from "../../components/CircularLoading";
 import Teachers from "../../components/teacher/Teachers";
 import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
+import { GET } from "../../utils/request";
 
 function Campus() {
   const { ref, width, height } = useResizeObserver();
   const { teacherProfiles } = useTeacherProfilesContext();
   const [schoolProfile, setSchoolProfile] = useState(null);
   const [campusProfile, setCampusProfile] = useState(null);
+  const [campusTeachers, setCampusTeachers] = useState(null);
   const params = useParams();
   const schoolId = params.sid;
   const campusId = params.cid;
@@ -39,6 +41,20 @@ function Campus() {
       );
     }
   }, [schoolProfile]);
+
+  useEffect(() => {
+    if (campusId) {
+      GET({
+        url: "/teacher/campus-teachers",
+        params: { campus_id: campusId, school_id: schoolId },
+      }).then((response) => {
+        if (response.teachers) {
+          setCampusTeachers(() => response.teachers);
+        } else if (response.error) toastMessage("error", response.error);
+      });
+    }
+  }, [campusId]);
+
 
   const [activeTab, setActiveTab] = useState(0);
 
@@ -139,7 +155,7 @@ function Campus() {
 
                   <TabPanel>
                     <Teachers
-                      teachers={campusProfile?.teachers}
+                      teachers={campusTeachers}
                       campus={campusProfile?.campus}
                       school={schoolProfile?.school}
                     />

@@ -92,7 +92,7 @@ function AddStudent() {
               `${response.classes[i].section.name} ${response.classes[i].index} `
             );
           }
-          if (classes.length > 0) setClasses(() => classes);
+          if (classes.length > 0) setAllClasses(() => classes);
         } else if (response.error) {
           toastMessage("error", response.error);
         }

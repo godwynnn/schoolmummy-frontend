@@ -70,7 +70,7 @@ const AdminRoutes = (
       <Route path="add-school/" element={<AddSchool />} />
       <Route path="add-student/:sid/:cid" element={<AddStudent />} />
       <Route path="student/profile/edit/:scid/:stid" element={<EditStudent />} />
-      <Route path="student/report/:sid/:rid" element={<StudentReport />} />
+      <Route path="student/report/:scid/:stid/:rid" element={<StudentReport />} />
     </Route>
     <Route path="profile" element={<AdminProfile />} />
     <Route path="comingsoon" element={<ComingSoon />} />

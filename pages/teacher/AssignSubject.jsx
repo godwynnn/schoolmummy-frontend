@@ -34,6 +34,7 @@ function AssignSubject() {
     subject_ids: "",
   });
 
+  console.log(teacher)
   useEffect(() => {
     GET({
       url: "/teacher/teacher-profile",
@@ -44,6 +45,7 @@ function AssignSubject() {
           setTeacher(() => response.profile);
         } else if (response.error) {
           toastMessage("error", response.error);
+          alert('New')
         }
       })
       .catch((error) => {
@@ -95,6 +97,9 @@ function AssignSubject() {
         }
         setTeacherClasses((current) => ({ options: classesList }));
       }
+    }
+    else {
+      setTeacherClasses(() => []);
     }
   }, [teacher]);
 
@@ -191,7 +196,7 @@ function AssignSubject() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {teacher && classesList ? (
+              {teacher && classesList && teacherClasses ? (
                 <form
                   method="post"
                   id="application-form"
@@ -228,8 +233,8 @@ function AssignSubject() {
                         // selected={campus.sections.split("|")}
                         id={"class"}
                         title={"Select Class"}
-                        options={classesList}
-                        selected={teacherClasses}
+                        options={teacherClasses}
+                        // selected={teacherClasses}
                         onChange={(value) =>
                           setAssignSubjectForm((current) => ({
                             ...current,

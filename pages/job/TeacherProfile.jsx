@@ -1,5 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
-import useResizeObserver from "use-resize-observer";
+import React, { useEffect, useState } from "react";
 import { useUserContext } from "../../contexts/UserContext";
 import {
   AddLinkOutlined,
@@ -11,28 +10,31 @@ import {
 import { useModalContext } from "../../contexts/ModalContext";
 import { ENDPOINT } from "../../utils/env";
 import CircularLoading from "../../components/CircularLoading";
-import LinkButton from "../../components/LinkButton";
 import { GET } from "../../utils/request";
+import toastMessage from "../../utils/toast";
 import { useParams } from "react-router-dom";
 import AutoPlayVideo from "../../components/AutoPlayVideo";
+import NotFound from "../../components/NotFound";
+
 
 function TeacherProfile() {
-  const { user } = useUserContext();
   const [teacherProfile, setTeacherProfile] = useState(null);
-  const [activeTab, setActiveTab] = useState(0);
-  const { setModalStatus } = useModalContext();
   const [showMoreAbout, setShowMoreAbout] = useState(false);
   const params = useParams();
   const username = params.username;
-  document.title = `${teacherProfile?.user.first_name} ${teacherProfile?.user.last_name} - SchoolMummy`;
 
   useEffect(() => {
     GET({ url: "/job/teacher", params: { username: username } })
       .then((response) => {
         if (response.status == "success") {
           setTeacherProfile(() => response.teacher);
+            document.title = `${teacherProfile?.user?.first_name} ${teacherProfile?.user?.last_name} - SchoolMummy`;
+
         } else if (response.error) {
-          toastMessage("error", response.error);
+          setTeacherProfile(()=>false)
+            document.title = `Not found - SchoolMummy`;
+
+          // toastMessage("error", response.error);
         }
       })
       .catch((error) => {
@@ -42,7 +44,7 @@ function TeacherProfile() {
 
   return (
     <div className="relative">
-      {teacherProfile != null ? (
+      {teacherProfile != null ? teacherProfile ? (
         <>
           <div className="relative ">
             <div>
@@ -192,7 +194,7 @@ function TeacherProfile() {
             </div>
           </div>
         </>
-      ) : (
+      ): <NotFound></NotFound> : (
         <div className="p-5">
           <CircularLoading className={""} />
         </div>

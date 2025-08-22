@@ -44,12 +44,14 @@ export const GET = async ({ url, params }) => {
         localStorage.clear();
         // window.location = "/auth/login";
         return error.response;
-      } else if (error.response?.status == 404) {
-        error.response?.data.error
-          ? toastMessage("error", error.response?.data.error)
-          : toastMessage("error", "Resource not found");
+      }
+       else if (error.response?.status == 404) {
+        // error.response?.data.error
+        //   ? toastMessage("error", error.response?.data.error)
+        //   : toastMessage("error", "Resource not found");
         return error.response?.data;
-      } else if (error.response?.status == 400) {
+      }
+       else if (error.response?.status == 400) {
         // error.response?.data.error
         //   ? toastMessage("error", error.response?.data.error)
         //   : toastMessage("error", "Bad Request");

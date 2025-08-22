@@ -8,7 +8,8 @@ import useResizeObserver from "use-resize-observer";
 import { useTeacherSchoolProfilesContext } from "../../contexts/admin/TeacherSchoolProfilesContext";
 
 function Teacher() {
-  const { schools } = useSchoolsContext();
+  
+  const { schools, setSchools} = useSchoolsContext();
   const { campuses } = UseCampusesContext();
   const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   const [school, setSchool] = useState(null);

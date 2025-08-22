@@ -5,39 +5,44 @@ import CircularLoading from "../../components/CircularLoading";
 import useResizeObserver from "use-resize-observer";
 import { GET } from "../../utils/request";
 import toastMessage from "../../utils/toast";
+import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
 
 function Teacher() {
-  const [teacher, setTeacher] = useState(null);
+  const { teacherProfiles } = useTeacherProfilesContext();
+  const [teacherCampusProfile, setTeacherCampusProfile] = useState(null);
   const params = useParams();
   const teacherId = params.id;
   const campusId = params.cid;
-
-    useEffect(() => {
-      GET({ url: "/teacher/teacher-profile",params:{campus_id:campusId,teacher_id:teacherId}})
-        .then((response) => {
-          if (response.status == "success") {
-            setTeacher(() => response.profile);
-          } else if (response.error) {
-            toastMessage("error", response.error);
-          }
-        })
-        .catch((error) => {
-          toastMessage("error", error);
-        });
-    }, []);
-
+  document.title = `${teacherCampusProfile?.teacher.user?.first_name} ${teacherCampusProfile?.teacher.user?.last_name} - SchoolMummy`
+  useEffect(() => {
+    GET({
+      url: "/teacher/teacher-profile",
+      params: { campus_id: campusId, teacher_id: teacherId },
+    })
+      .then((response) => {
+        if (response.status == "success") {
+          setTeacherCampusProfile(() => response.profile);
+        } else if (response.error) {
+          toastMessage("error", response.error);
+        }
+      })
+      .catch((error) => {
+        toastMessage("error", error);
+      });
+  }, []);
 
   return (
     <div className="relative container md:p-5 p-3">
       <div className="">
         <p className="text-2xl font-semibold">Teacher</p>
       </div>
-      {teacher ? (
+      {teacherCampusProfile ? (
         <div className="my-10 bg-white rounded-lg p-5">
           <TeacherProfile
-            teacher={teacher}
-            school={teacher.school}
-            campus_id={campusId}
+            teacherCampusProfile={teacherCampusProfile}
+            teacherCampuses={null}
+            school={teacherCampusProfile.school}
+            schools={null}
           />
         </div>
       ) : (

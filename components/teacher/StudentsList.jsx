@@ -5,7 +5,7 @@ import LinkButton from "../LinkButton";
 import UpgradeWrapper from "../UpgradeWrapper";
 import SearchInput from "../SearchInput";
 
-function StudentsList({ students, campus }) {
+function StudentsList({ students, campusProfile }) {
   const [filteredStudents, setFilteredStudents] = useState(students.map((student, _) =>({...student.user,...student,})));
 
   return (
@@ -21,14 +21,14 @@ function StudentsList({ students, campus }) {
           />
           <div className="mt-10">
             {filteredStudents.map((student, _) => (
-              <StudentItem student={student} key={student.id} campus={campus} />
+              <StudentItem student={student} key={student.id} campus={campusProfile.campus} />
             ))}
           </div>
         </div>
       ) : (
         <>
           <div>No student found</div>
-          {campus && (
+          {campusProfile.campus && campusProfile.is_admin && (
             <div className="mt-5">
               <UpgradeWrapper
                 used={students?.length}
@@ -40,7 +40,7 @@ function StudentsList({ students, campus }) {
                 element={
                   <LinkButton
                     text={"Add Student"}
-                    to={`/sms/teacher/add-student/${campus?.school}/${campus?.id}`}
+                    to={`/sms/teacher/add-student/${campusProfile.campus?.school}/${campusProfile.campus?.id}`}
                     className="bg-blue-500 rounded-3xl hover:bg-blue-600 text-white p-2 text-sm px-5 shadow-lg"
                   />
                 }

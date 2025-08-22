@@ -82,6 +82,9 @@ function AssignClass() {
         }
         setTeacherClasses((current) => ({ options: classesList }));
       }
+      else{
+        setTeacherClasses(() => []);
+      }
     }
   }, [teacher]);
 
@@ -144,7 +147,7 @@ function AssignClass() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {teacher && classesList ? (
+              {teacher && classesList && teacherClasses ? (
                 <form
                   method="post"
                   id="application-form"
@@ -183,11 +186,12 @@ function AssignClass() {
                         title={"Select classes"}
                         options={classesList}
                         selected={teacherClasses}
-                        onChange={(value) =>
+                        onChange={(value) =>{
                           setAssignClassForm((current) => ({
                             ...current,
                             class_ids: value,
                           }))
+                        }
                         }
                       ></CustomSelect>
                     </div>
