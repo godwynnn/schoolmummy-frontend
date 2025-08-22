@@ -22,6 +22,7 @@ function TeacherProfile({ teacherCampusProfile, school }) {
   const [teacherClassProfiles, setTeacherClassProfiles] = useState(null);
   const { confirmStatus, setConfirmStatus } = useConfirmContext();
   const navigate = useNavigate();
+  console.log(teacher)
 
   useEffect(() => {
     if (teacherCampusProfile) {
@@ -46,7 +47,7 @@ function TeacherProfile({ teacherCampusProfile, school }) {
       if (classProfile.subjects) {
         for (let j = 0; j < classProfile.subjects.length; j++) {
           const subject = classProfile.subjects[j];
-          teacherClassSubjects.push(subject.name);
+          if (!teacherClassSubjects.find((classSubjet)=>classSubjet == subject.name)) teacherClassSubjects.push(subject.name);
         }
       }
     }
@@ -58,15 +59,14 @@ function TeacherProfile({ teacherCampusProfile, school }) {
   const removeTeacherFromSchool = () => {
     setIsLoading(() => true);
     POST({
-      url: "/admin/teacher/remove",
-      body: { teacher_id: teacher.teacher, school_id: school.id },
+      url: "/teacher/remove",
+      body: { teacher_id: teacher.id, school_id: school.id, campus_id:teacherCampusProfile.campus.id },
     })
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Teacher removed successfully");
-          setSchools((current) => response.schools);
-          navigate(`/sms/admin/school/${school.id}`);
+          navigate(`/sms/teacher/campus/${school.id}/${teacherCampusProfile.campus.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

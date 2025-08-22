@@ -186,7 +186,7 @@ function Attendance() {
         </span>
       </div>
       <div>
-        <div className="w-max">
+        <div className="md:w-md">
           <CustomSelect
             options={campusesList}
             onChange={(value) => {
@@ -195,7 +195,7 @@ function Attendance() {
                 campus_id: value,
               }));
             }}
-            title={"Select Campus"}
+            label={"Select Campus"}
             searchPlaceholder="Search Campus"
           />
         </div>

@@ -33,7 +33,7 @@ function InviteTeacher({ school, campus }) {
         if (response["status"] == "success") {
           toastMessage("success", "Invitation sent successfully");
           setModalStatus(()=>({isOpen:false}))
-        } else if (response.error == "error") {
+        } else if (response.error) {
           toastMessage("error", response["error"]);
         }
       })
