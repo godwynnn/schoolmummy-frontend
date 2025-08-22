@@ -29,7 +29,7 @@ function Status() {
   const { user } = useUserContext();
 
   document.title = `${
-    status ? user.username + status?.comment.slice(0, 10) : "Status"
+    status ? status?.user.username + ' ' +  status?.comment.slice(0, 10) : "Status"
   } - SchoolMummy Community`;
 
   useEffect(() => {
@@ -80,14 +80,14 @@ function Status() {
                     <ArrowBackOutlined />
                   </Link>
                 </div>
-                {user && (
+                {/* {user && (
                   <Button
                     text={"Reply"}
                     className={"bg-white  text-black border border-gray-300"}
                     hoverBackgroundColor={"bg-gray-100"}
                     textColor={"text-black"}
                   />
-                )}
+                )} */}
               </div>
             </div>
             <div className="pt-15 relative">

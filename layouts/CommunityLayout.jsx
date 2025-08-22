@@ -16,7 +16,7 @@ function CommunityLayout({ title }) {
 
   const MenuItems = [
     { title: "Home",icon1:Home, icon2: HomeOutlined, to: "/community" },
-    { title: "Timeline",icon1:Forum, icon2: ForumOutlined, to: "/community" },
+    // { title: "Timeline",icon1:Forum, icon2: ForumOutlined, to: "/community" },
   ];
 
   const userAccountMenuItems = [

@@ -38,7 +38,7 @@ function UploadCoverPhoto({ teacherProfiles, setTeacherProfiles }) {
         setIsLoading(() => false);
 
         if (response["status"] == "success") {
-          toastMessage("success", "Intro Video uploaded successfully");
+          toastMessage("success", "Cover Photo uploaded successfully");
           setTeacherProfiles((_) => response.profiles);
           setModalStatus(() => ({ isOpen: false }));
         } else if (response["status"] == "error") {

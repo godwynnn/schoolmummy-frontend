@@ -10,12 +10,15 @@ import { useLoadingContext } from "../../contexts/LoadingContext";
 import { GET, POST } from "../../utils/request";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
 import { styles } from "../../utils/styles";
+import useResizeObserver from "use-resize-observer";
 
 function CommentSection({ status }) {
   const { user } = useUserContext();
   const [comments, setComments] = useState(null);
   const [activeComment, setActiveComment] = useState(null);
   const { setSnackBarContext } = useSnackBarContext();
+  const { ref, width, height } = useResizeObserver();
+
 
   useEffect(() => {
     if (status) {
@@ -120,8 +123,10 @@ function CommentSection({ status }) {
       });
   };
 
+  
+
   return (
-    <section className="bg-white antialiased">
+    <section className="bg-white antialiased" ref={ref}>
       {activeComment && (
         <CommentView
           status={status}
