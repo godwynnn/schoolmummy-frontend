@@ -91,9 +91,9 @@ export const POST = async ({
         localStorage.clear();
         return error.response?.data;
       } else if (error.response?.status == 404) {
-        error.response?.data.error
-          ? toastMessage("error", error.response?.data.error)
-          : toastMessage("error", "Resource not found");
+        // error.response?.data.error
+        //   ? toastMessage("error", error.response?.data.error)
+        //   : toastMessage("error", "Resource not found");
         return error.response?.data;
       } else if (error.response?.status == 400) {
         // error.response?.data.error
@@ -132,9 +132,9 @@ export const PUT = async ({
 
         return error.response?.data;
       } else if (error.response?.status == 404) {
-        error.response?.data.error
-          ? toastMessage("error", error.response?.data.error)
-          : toastMessage("error", "Resource not found");
+        // error.response?.data.error
+        //   ? toastMessage("error", error.response?.data.error)
+        //   : toastMessage("error", "Resource not found");
         return error.response?.data;
       } else if (error.response?.status == 400) {
         // error.response?.data.error

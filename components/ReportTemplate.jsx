@@ -9,6 +9,7 @@ function ReportTemplate({ report, student}) {
   const [base64, setBase64] = useState("");
   const [passPortBase64, setPassportBase64] = useState("");
   const [error, setError] = useState("");
+  console.log(student)
 
   const handleConvert = async (imageUrl) => {
     setError("");
@@ -118,7 +119,7 @@ function ReportTemplate({ report, student}) {
             </div>
             <div className="w-[50%]">
               <p className="font-semibold">Student IDN: </p>
-              <p className="font-18">{student.student.sidn}</p>
+              <p className="font-18">{student.sidn}</p>
             </div>
 
             <div className="w-[50%]">

@@ -4,8 +4,6 @@ import { Link } from "react-router-dom";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function StudentItem({ studentProfile }) {
-
-  console.log(studentProfile)
   return (
 
     <div className="border-b border-gray-200 w-full">

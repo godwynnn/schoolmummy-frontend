@@ -23,7 +23,7 @@ function SetCampusLocation() {
   const [setCampusLocationForm, setSetCampusLocationForm] = useState({
     longitude: "",
     latitude: "",
-    school: schoolId,
+    school_id: schoolId,
     campus_id: campusId,
   });
 

@@ -25,6 +25,7 @@ import AssignClass from "../pages/teacher/AssignClass";
 import AssignSubject from "../pages/teacher/AssignSubject";
 import Job from "../pages/teacher/Job";
 import EditProfessionalProfile from "../pages/teacher/EditProfessionalProfile";
+import SetCampusLocation from "../pages/teacher/SetCampusLocation";
 
 const TeacherRoutes = (
   <Route
@@ -45,12 +46,16 @@ const TeacherRoutes = (
     <Route path="student/profile/:caid/:stid" element={<Student />} />
     <Route path="view/teacher/:cid/:id" element={<Teacher />} />
     <Route path="campus/:sid/:cid" element={<Campus />} />
+    <Route
+      path="campus/set-location/:sid/:cid"
+      element={<SetCampusLocation />}
+    />
     <Route path="campus/edit/:sid/:cid" element={<EditCampus />} />
     <Route path="assign/class/:cid/:tid" element={<AssignClass />} />
     <Route path="assign/subject/:cid/:tid" element={<AssignSubject />} />
     <Route path="invite/:iid" element={<SchoolInvitation />} />
     <Route path="add-student/:sid/:cid" element={<AddStudent />} />
-      <Route path="student/profile/edit/:scid/:stid" element={<EditStudent />} />
+    <Route path="student/profile/edit/:scid/:stid" element={<EditStudent />} />
     <Route path="profile" element={<TeacherProfile />} />
     <Route path="profile/edit" element={<EditProfessionalProfile />} />
     <Route path="job" element={<Job />} />

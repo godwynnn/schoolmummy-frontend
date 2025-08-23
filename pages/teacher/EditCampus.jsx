@@ -5,12 +5,14 @@ import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import { POST, PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGeolocated } from "react-geolocated";
 import { useModalContext } from "../../contexts/ModalContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { CircularProgress } from "@mui/material";
+import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
+import InputFileUpload from "../../components/InputFileUpload";
+import { useSectionsContext } from "../../contexts/admin/SectionsContext";
 
 function EditCampus() {
   const {
@@ -19,98 +21,119 @@ function EditCampus() {
   } = useModalContext();
 
   const { user, setUser } = useUserContext();
-  const { schools, setSchools } = useSchoolsContext();
+  const { teacherProfiles, setReloadTeacherProfiles } =
+    useTeacherProfilesContext();
+  const [schools, setSchools] = useState(null);
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(false);
   const params = useParams();
   const schoolId = params.sid;
   const campusId = params.cid;
+  const [campusSections, setCampusSections] = useState(null);
+  const { sections } = useSectionsContext();
+  const [sectionsList, setSectionsList] = useState("");
+  const [gender, setGenders] = useState({
+    options: [
+      {
+        value: "male",
+        title: "Male",
+      },
+      {
+        value: "female",
+        title: "Female",
+      },
+      {
+        value: "mixed",
+        title: "Mixed",
+      },
+    ],
+  });
 
-  const [sections, setSections] = useState(["creche", "day care", "nursery", "primary", "secondary"]);
+  const [modes, setModes] = useState({
+    options: [
+      {
+        value: "day",
+        title: "Day",
+      },
+      {
+        value: "boarding",
+        title: "Boarding",
+      },
+      {
+        value: "both",
+        title: "Both",
+      },
+    ],
+  });
 
-  const [gender, setGenders] = useState(["male", "female", "mixed"]);
-
-  const [modes, setModes] = useState(["day", "boarding", , "both"]);
   const [EditCampusForm, setEditCampusForm] = useState({
     name: "",
-    sections: sections,
     mode: "",
     gender: "",
-    photo: "",
-    longitude: "",
-    latitude: "",
-    school: schoolId,
-    id: "",
+    school_id: schoolId,
   });
+
+  useEffect(() => {
+    if (sections) {
+      let sectionsList = [];
+      sections.map((section, _) =>
+        sectionsList.push({ value: section.id, title: section.name })
+      );
+      setSectionsList(() => ({ options: sectionsList }));
+    }
+  }, [sections]);
+
+  useEffect(() => {
+    if (campus) {
+      let sectionsList = [];
+      campus.sections.map((section, _) =>
+        sectionsList.push({ value: section.id, title: section.name })
+      );
+      setCampusSections(() => ({ options: sectionsList }));
+
+      setEditCampusForm((current) => ({
+        ...current,
+        name: campus?.name,
+        mode: campus.mode,
+        gender: campus.gender,
+        campus_id: campus.id,
+        school_id: schoolId,
+        sections: campus.sections.map((section) => section.id),
+      }));
+    }
+  }, [campus]);
+
+  useEffect(() => {
+    if (teacherProfiles) {
+      setSchools(() =>
+        teacherProfiles.school_profiles.map((profile) => profile.school)
+      );
+      setSchool(
+        (_) =>
+          teacherProfiles.school_profiles.filter(
+            (schoolProfile) => schoolProfile.school.id == schoolId
+          )[0]
+      );
+    }
+  }, [teacherProfiles]);
 
   useEffect(() => {
     if (schools) {
       setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);
-      if (campus) {
-        setEditCampusForm((current) => ({
-          ...current,
-          name: campus?.name,
-          mode: campus.mode,
-          sections: campus.sections,
-          gender: campus.gender,
-          id: campus.id,
-        }));
-      }
     }
-  }, [school, schools]);
+  }, [schools]);
 
   useEffect(() => {
-    if (school) {
+    if (teacherProfiles) {
       setCampus(
-        (_) => school.campuses?.filter((campus) => campus.id == campusId)[0]
+        (_) =>
+          teacherProfiles.school_profiles
+            .filter((schoolProfile) => schoolProfile.school.id == schoolId)[0]
+            .campuses?.filter((campus) => campus.campus.id == campusId)[0]
+            .campus
       );
-      setEditCampusForm((current) => ({
-        ...current,
-        name: campus?.name,
-        mode: campus?.mode,
-        sections: campus?.sections,
-        gender: campus?.gender,
-        id: campus?.id,
-      }));
     }
-  }, [school, schools,campus]);
-
-  const { coords, isGeolocationAvailable, isGeolocationEnabled } =
-    useGeolocated({
-      positionOptions: {
-        enableHighAccuracy: true,
-      },
-      userDecisionTimeout: 5000,
-    });
-
-  useEffect(() => {
-    setModalStatus((current) => ({
-      ...current,
-      isOpen: true,
-      title: "Location Permision Needed",
-      content: (
-        <>
-          <div>
-            <p>
-              We need your Permision to access to your location. This is
-              required to continue with this action.
-            </p>
-          </div>
-        </>
-      ),
-    }));
-  }, []);
-
-  useEffect(() => {
-    // alert(coords.longitude);
-    if (coords?.longitude && coords?.latitude) {
-      setEditCampusForm((current) => ({
-        ...current,
-        longitude: coords?.longitude,
-        latitude: coords?.latitude,
-      }));
-    }
-  }, [coords]);
+  }, [teacherProfiles]);
 
   const navigate = useNavigate();
 
@@ -138,27 +161,18 @@ function EditCampus() {
     setIsLoading(() => true);
 
     e.preventDefault();
-    const editCampusFormData = new FormData();
-    Object.entries(EditCampusForm).forEach((entry) => {
-      const [key, value] = entry;
-      editCampusFormData.append(key, value);
-    });
-    editCampusFormData.append("photo", EditCampusForm.logo);
     PUT({
       url: "/admin/campuses",
-      body: editCampusFormData,
-      headersObj: {
-        Accept: "application/json",
-        "content-type": "multipart/form-data",
-      },
+      body: EditCampusForm,
     })
       .then((response) => {
         setIsLoading(() => false);
-        if (response["status"] == "success") {
+
+        if (response.status == "success") {
           toastMessage("success", "Campus edited successfully");
-          setSchools((current) => response.schools);
-          navigate("/sms/admin/schools");
-        } else if (response["status"] == "error") {
+          setReloadTeacherProfiles((current) => !current);
+          navigate(`/sms/teacher/campus/${schoolId}/${campusId}`);
+        } else if (response.error) {
           toastMessage("error", response["error"]);
         }
       })
@@ -167,6 +181,7 @@ function EditCampus() {
         setIsLoading(() => false);
       });
   };
+
   return (
     <section className="md:p-5 p-3">
       <div className="container border-b border-b-gray-200 pb-3 mb-10 w-full">
@@ -185,7 +200,7 @@ function EditCampus() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {campus ? (
+              {campus && campusSections != null ? (
                 <form
                   method="post"
                   id="application-form"
@@ -212,28 +227,24 @@ function EditCampus() {
                     </div>
 
                     <div className="col-xl-12 mt-4 ">
-                      {campus.sections.split("|").length > 0 ? (
+                     
                         <CustomSelect
                           multiple={1}
-                          label={"Sections (Select all that applies) *"}
+                          label={"Sections"}
+                          required
                           name={"sections"}
-                          selected={campus.sections.split("|")}
+                          selected={campusSections.options.length? campusSections: false}
                           id={"sections"}
                           title={"Select Section"}
-                          options={sections}
-                          setOptions={setSections}
+                          options={sectionsList}
+                          onChange={(value) => {
+                            setEditCampusForm((current) => ({
+                              ...current,
+                              sections: value,
+                            }));
+                          }}
                         ></CustomSelect>
-                      ) : (
-                        <CustomSelect
-                          multiple={1}
-                          label={"Sections (Select all that applies) *"}
-                          name={"sections"}
-                          id={"sections"}
-                          title={"Select Section"}
-                          options={sections}
-                          setOptions={setSections}
-                        ></CustomSelect>
-                      )}
+                      
                     </div>
                     <div className="mt-4 ">
                       <CustomSelect
@@ -244,7 +255,7 @@ function EditCampus() {
                         title={"Select Mode"}
                         options={modes}
                         setOptions={setModes}
-                        selected={campus.mode}
+                        selected={{ value: campus.mode, title: campus.mode }}
                         value={EditCampusForm.mode}
                         onChange={(value) => {
                           setEditCampusForm((current) => ({
@@ -262,7 +273,10 @@ function EditCampus() {
                         title={"Select accepted gender(s)"}
                         options={gender}
                         setOptions={setGenders}
-                        selected={campus.gender}
+                        selected={{
+                          value: campus.gender,
+                          title: campus.gender,
+                        }}
                         value={EditCampusForm.gender}
                         onChange={(value) => {
                           setEditCampusForm((current) => ({
@@ -271,22 +285,6 @@ function EditCampus() {
                           }));
                         }}
                       ></CustomSelect>
-                    </div>
-                    <div className="mt-4 ">
-                      <Input
-                        type="file"
-                        label={"Upload Campus Photo *"}
-                        className=""
-                        name="campus-photo"
-                        required
-                        value={EditCampusForm.logo?.fileName}
-                        onChange={(file) =>
-                          setEditCampusForm((current) => ({
-                            ...current,
-                            photo: file,
-                          }))
-                        }
-                      />
                     </div>
                   </div>
 
@@ -301,7 +299,9 @@ function EditCampus() {
                   </p>
                 </form>
               ) : (
-                <CircularProgress />
+                <div className="text-center">
+                  <CircularProgress />
+                </div>
               )}
             </div>
           </div>

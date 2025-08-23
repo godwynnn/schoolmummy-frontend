@@ -50,6 +50,7 @@ function CustomSelect({
   searchable,
   searchPlaceholder,
 }) {
+  console.log(selected)
   const theme = useTheme();
   const [optionTitles, setOptionTitles] = useState([]);
   const [selectedOption, setSelectedOption] = useState("");

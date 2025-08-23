@@ -11,7 +11,7 @@ function FeatureUpgradeWrapper({ element, limits, text }) {
     <div>
       {plan?.name == "premium" ? (
         element
-      ) : limits?.filter((limit, _) => limit.plan == plan?.name)[0]
+      ) : limits?.filter((limit, _) => limit.plan.toLowerCase() == plan?.name.toLowerCase())[0]
           ?.is_enabled ? (
         <div>{element}</div>
       ) : (

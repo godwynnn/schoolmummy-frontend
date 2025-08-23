@@ -135,12 +135,15 @@ function Report() {
                     .map((nameWord, _) => nameWord[0])
                     .join("")}1234567890`}
                 />
+                <div className="mt-5">
+
                 <Button
                   onClick={attachReportToPin}
                   disabled={submitBtnDisabled}
                   text={"Submit"}
                   className={"mt-5"}
                 />
+                </div>
               </>
             ) : (
               <CircularLoading />
