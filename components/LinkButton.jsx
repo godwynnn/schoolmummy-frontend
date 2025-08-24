@@ -23,7 +23,7 @@ function LinkButton({
     <TWButton
       disabled={disabled}
       onClick={() => to ? navigate(to,{replace:replace}):false}
-      className="normal-case disabled:bg-teal-200 disabled:hover:[bg-teal-200] disabled:cursor-default cursor-pointer font-semibold"
+      className={`normal-case disabled:bg-teal-200 disabled:hover:[bg-teal-200] disabled:cursor-default cursor-pointer font-semibold ${className}`}
       type={type}
       variant={variant || "filled"}
     >

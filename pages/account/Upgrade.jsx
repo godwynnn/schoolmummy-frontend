@@ -13,43 +13,46 @@ function Upgrade() {
   document.title = "Choose Plan - SchoolMummy";
   const navigate = useNavigate();
   const { setIsLoading } = useLoadingContext();
-  const { setPlan } = usePlanContext();
   const { user } = useUserContext();
-  const premiumPlanFeatures = {
-    name: "Premium",
-    price: "7,000",
-    features: [
-      [
-        "Upload reports",
-        "Add Unlimited No. of Schools",
-        "Add Unlimited No. of Campuses",
-        "Report Checking",
-        "Unlimited No. of Students",
-        "Report Checking with PIN",
-        "Attendance Marking",
-        "Accept Admission",
-        "Job Market",
-        "E-Classroom",
+  const { setPlan, plan } = usePlanContext();
+
+  const plans = [
+    {
+      name: "Basic",
+      price: "4,000",
+      features: [
+        [
+          "Upload reports",
+          "Add 1 School",
+          "Add Unlimited Campuses",
+          "Report Checking",
+          "Unlimited No. of Students",
+          "Report Checking with PIN",
+        ],
+        ["Attendance Marking", "Accept Admission", "Job Market", "E-Classroom"],
       ],
-      [],
-    ],
-  };
-  const basicPlanFeatures = {
-    name: "Basic",
-    price: "4,000",
-    features: [
-      [
-        "Upload reports",
-        "Add 1 School",
-        "Add Unlimited Campuses",
-        "Report Checking",
-        "Unlimited No. of Students",
-        "Report Checking with PIN",
+    },
+    {
+      name: "Premium",
+      price: "7,000",
+      features: [
+        [
+          "Upload reports",
+          "Add Unlimited No. of Schools",
+          "Add Unlimited No. of Campuses",
+          "Report Checking",
+          "Unlimited No. of Students",
+          "Report Checking with PIN",
+          "Attendance Marking",
+          "Accept Admission",
+          "Job Market",
+          "E-Classroom",
+        ],
+        [],
       ],
-      ["Attendance Marking", "Accept Admission", "Job Market", "E-Classroom"],
-    ],
-  };
-  const [selected, setSelected] = useState(premiumPlanFeatures);
+    },
+  ];
+  const [selected, setSelected] = useState(plans[1]);
 
   const submitUserPlan = (plan) => {
     setIsLoading(() => true);
@@ -75,7 +78,6 @@ function Upgrade() {
       });
   };
   const { ref, width, height } = useResizeObserver();
-
   return (
     <section className="relative" ref={ref}>
       <div className="mt-10">
@@ -98,36 +100,25 @@ function Upgrade() {
           price={"Free Forever"}
           features={starterPlanFeatures}
         ></Plan> */}
-        <Plan
-          selected={selected}
-          setSelected={setSelected}
-          plan={basicPlanFeatures}
-        >
-          {" "}
-          <Button
-            text={"Subscribe Now"}
-            to={"/pay/make-payment"}
-            className={"w-full mt-2 lg:hidden"}
-            onClick={() => {
-              submitUserPlan('basic');
-            }}
-          />
-        </Plan>
-        <Plan
-          selected={selected}
-          setSelected={setSelected}
-          plan={premiumPlanFeatures}
-        >
-          {" "}
-          <Button
-            text={"Subscribe Now"}
-            to={"/pay/make-payment"}
-            className={"w-full mt-2 lg:hidden"}
-            onClick={() => {
-              submitUserPlan('premium');
-            }}
-          />
-        </Plan>
+        {plans.map((planProp) => (
+          <Plan
+            selected={selected}
+            setSelected={setSelected}
+            planProp={planProp}
+            key={planProp.name}
+          >
+            {!(plan?.name.toLowerCase() == planProp.name.toLowerCase()) && (
+              <Button
+                text={"Subscribe Now"}
+                to={"/pay/make-payment"}
+                className={"w-full mt-2 lg:hidden"}
+                onClick={() => {
+                  submitUserPlan(planProp.name);
+                }}
+              />
+            )}
+          </Plan>
+        ))}
       </div>
 
       <div

@@ -20,7 +20,6 @@ import { customTheme } from "../components/CustomMUITheme";
 import { ThemeProvider } from "@mui/material";
 import { customMTTheme } from "../components/CustomMTTheme.js";
 
-
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <UserContextProvider>
@@ -38,11 +37,13 @@ createRoot(document.getElementById("root")).render(
                             <ModalContextProvider>
                               <LoadingContextProvider>
                                 <NavContextProvider>
-                                  <MTThemeProvider value={customMTTheme}>
-                                  <ThemeProvider theme={customTheme}>
-                                    <App />
-                                  </ThemeProvider>
-                                  </MTThemeProvider>
+                                  <InvoicesContextProvider>
+                                    <MTThemeProvider value={customMTTheme}>
+                                      <ThemeProvider theme={customTheme}>
+                                        <App />
+                                      </ThemeProvider>
+                                    </MTThemeProvider>
+                                  </InvoicesContextProvider>
                                 </NavContextProvider>
                               </LoadingContextProvider>
                             </ModalContextProvider>

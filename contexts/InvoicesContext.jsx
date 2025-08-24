@@ -26,7 +26,7 @@ export const InvoicesContextProvider = ({ children }) => {
         });
       // }
     }
-  }, []);
+  }, [user]);
 
   return (
     <InvoicesContext.Provider value={{ invoices, setInvoices }}>

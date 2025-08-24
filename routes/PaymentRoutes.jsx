@@ -10,8 +10,8 @@ import PageNotFound from "../pages/PageNotFound";
 const PaymentRoutes = (
   <Route
     path="/pay"
-    element={
-      <SplashScreen element={<Authenticator element={<PaymentLayout />} />} />
+
+    element={<Authenticator element={<PaymentLayout />} />
     }
   >
     <Route path="make-payment/:id" element={<MakePayment />} />

@@ -11,6 +11,7 @@ function Button({
   onClick,
   disabled,
   type,
+  fullWidth
 }) {
   return (
     <TWButton
@@ -19,6 +20,7 @@ function Button({
       className="normal-case disabled:bg-teal-200 disabled:hover:bg-teal-200 disabled:shadow-none disabled:cursor-default cursor-pointer font-semibold"
       type={type || 'submit'}
       variant={variant || "filled"}
+      fullWidth={fullWidth}
     >
       {text}
     </TWButton>

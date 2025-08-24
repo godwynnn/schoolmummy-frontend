@@ -17,7 +17,7 @@ function MakePayment() {
   const { isLoading, setIsLoading } = useLoadingContext();
   const {user} = useUserContext()
   const navigate = useNavigate();
-
+  document.title = "Make Payment - SchoolMummy"
   useEffect(() => {
     setIsLoading(() => true);
     GET({ url: `/pay/payment?payment_id=${paymentId}` })
@@ -66,7 +66,7 @@ function MakePayment() {
   const PaystackHookExample = () => {
     const initializePayment = usePaystackPayment(config);
     return (
-      <div>
+      <div className="text-center mt-5">
         <Button
           onClick={() => {
             initializePayment({onSuccess:onSuccess,onClose:onClose});
@@ -74,6 +74,7 @@ function MakePayment() {
           text={"Pay now"}
           type="submit"
           className="w-full mt-10"
+          fullWidth
         />
       </div>
     );
@@ -130,21 +131,19 @@ function MakePayment() {
                       src="https://flowbite.s3.amazonaws.com/blocks/e-commerce/brand-logos/visa.svg"
                       alt=""
                     />
-                    <img
-                      className="hidden h-8 w-auto "
-                      src="https://flowbite.s3.amazonaws.com/blocks/e-commerce/brand-logos/visa-dark.svg"
-                      alt=""
-                    />
+
                     <img
                       className="h-8 w-auto "
                       src="https://flowbite.s3.amazonaws.com/blocks/e-commerce/brand-logos/mastercard.svg"
                       alt=""
                     />
+                   
                     <img
-                      className="hidden h-8 w-auto "
-                      src="https://flowbite.s3.amazonaws.com/blocks/e-commerce/brand-logos/mastercard-dark.svg"
+                      className="h-8 w-auto "
+                      src="/images/verve.png"
                       alt=""
                     />
+                   
                   </div>
                 </div>
               </div>

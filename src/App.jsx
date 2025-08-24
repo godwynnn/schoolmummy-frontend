@@ -35,13 +35,15 @@ function App() {
   const { user } = useUserContext();
   setInterval(() => {
     GET({ url: "/auth/set-csrf" }).then((response) => {
-      if (response.csrftoken) localStorage.setItem("csrfToken", response.csrftoken);
+      if (response.csrftoken)
+        localStorage.setItem("csrfToken", response.csrftoken);
     });
   }, 10 * 60 * 1000);
 
   useEffect(() => {
     GET({ url: "/auth/set-csrf" }).then((response) => {
-      if (response.csrftoken) localStorage.setItem("csrfToken", response.csrftoken);
+      if (response.csrftoken)
+        localStorage.setItem("csrfToken", response.csrftoken);
     });
   }, []);
   return (
@@ -62,24 +64,6 @@ function App() {
                 }
               />
             </Route>
-            {/* {user != null && (
-              <Route
-                path="/"
-                element={
-                  <Authenticator
-                    element={
-                      user.is_admin ? (
-                        <AdminLayoutWrapper />
-                      ) : (
-                        <TeacherLayoutWrapper />
-                      )
-                    }
-                  />
-                }
-              >
-                <Route path=":username" element={<TeacherProfile />} />
-              </Route>
-            )} */}
             <Route
               path="/"
               element={

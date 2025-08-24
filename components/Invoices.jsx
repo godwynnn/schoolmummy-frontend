@@ -16,7 +16,7 @@ function Invoices() {
           className="flex w-full flex-col items-start gap-6 rounded-md border border-solid border-neutral-border 
         px-6 py-6 shadow-sm mt-10"
         >
-          <div className="flex w-full flex-col items-start">
+          <div className="flex w-full flex-col items-start gap-2">
             {invoices ? (
               invoices?.map((invoice, _) => <Invoice invoice={invoice} />)
             ) : (
