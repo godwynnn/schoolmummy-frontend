@@ -57,7 +57,7 @@ export const GET = async ({ url, params }) => {
         //   : toastMessage("error", "Bad Request");
         return error.response?.data;
       } else {
-        toastMessage("error", "An Error occured. Try again later");
+        // toastMessage("error", "An Error occured. Try again later");
         return error.response?.data;
       }
     });

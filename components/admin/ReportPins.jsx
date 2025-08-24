@@ -4,22 +4,21 @@ import toastMessage from "../../utils/toast";
 import Button from "../Button";
 import { useModalContext } from "../../contexts/ModalContext";
 import CreatePins from "./CreatePins";
-import PinItem from "./PinItem";
 import domToPdf from "dom-to-pdf";
 import { PDFViewer, usePDF, pdf } from "@react-pdf/renderer";
 import PINDoc from "./PINDoc";
-import LinkButton from "../LinkButton";
 import CircularLoading from "../CircularLoading";
 import PageUpgradeWrapper from "../PageUpgradeWrapper";
 
-function ReportPins({ campus }) {
+function ReportPins({ campus, plan }) {
   const [pins, setPins] = useState("");
   const { setModalStatus } = useModalContext();
   useEffect(() => {
-    GET({ url: "/admin/pins", params: { campus_id: campus?.id } })
+    GET({ url: "/admin/pins", params: { campus_id: campus?.id, school_id:campus.school } })
       .then((response) => {
         if (response.status == "success") {
           setPins(() => response.pins);
+          console.log(response.pins);
         } else if (response.error) {
           toastMessage("error", response.error);
         }
@@ -66,6 +65,7 @@ function ReportPins({ campus }) {
   });
   return (
      <PageUpgradeWrapper
+     plan={plan}
       element={
     <section>
       <div className="flex flex-row gap-5">

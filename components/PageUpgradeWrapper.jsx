@@ -3,8 +3,7 @@ import { usePlanContext } from "../contexts/PlanContext";
 import CircularLoading from "./CircularLoading";
 import UpgradeCard from "./UpgradeCard";
 
-function PageUpgradeWrapper({ element, plans, used, text }) {
-  const { plan } = usePlanContext();
+function PageUpgradeWrapper({ element, plan, plans, used, text }) {
     const [planObj, setPlanObj] = useState(null);
 
   useEffect(() => {

@@ -10,7 +10,7 @@ function NotFound() {
           Not found
         </h3>
         <p className="text-gray-500 dark:text-gray-400 mt-2">
-          What you are looking for does not exist or has been deleted.
+          What you are looking for does not exist or has been removed.
         </p>
       </div>
     </div>

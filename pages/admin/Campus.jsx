@@ -29,7 +29,6 @@ function Campus() {
   const campusId = params.cid;
   document.title = `${campus?.name} - SchoolMummy`;
 
-  console.log(school);
   useEffect(() => {
     if (schools) {
       setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);
@@ -94,7 +93,7 @@ function Campus() {
             plan?.name.toLowerCase() != "free" &&
             school?.require_report_pin
           ),
-          content: <ReportPins campus={campus} />,
+          content: <ReportPins campus={campus} plan={plan} />,
         },
         {
           label: "Settings",

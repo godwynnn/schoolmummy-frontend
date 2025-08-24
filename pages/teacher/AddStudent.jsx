@@ -85,14 +85,6 @@ function AddStudent() {
       .then((response) => {
         if (response.status == "success") {
           setAllClasses(() => response.classes);
-          let classes = [];
-
-          for (let i = 0; i < response.classes.length; i++) {
-            classes.push(
-              `${response.classes[i].section.name} ${response.classes[i].index} `
-            );
-          }
-          if (classes.length > 0) setAllClasses(() => classes);
         } else if (response.error) {
           toastMessage("error", response.error);
         }
@@ -101,7 +93,6 @@ function AddStudent() {
         toastMessage("error", error);
       });
   }, []);
-
   useEffect(() => {
     if (allClasses.length > 0) {
       setClassesList(() => ({
