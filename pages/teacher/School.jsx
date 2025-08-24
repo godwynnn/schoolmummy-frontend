@@ -28,7 +28,7 @@ function School() {
   return (
     <div className="md:p-5 p-2">
       <div className="container pb-3 ">
-        <span className="text-2xl font-semibold">School</span>
+        <span className="text-md font-semibold">School</span>
         <p className="text-2xl">
           <span className="font-semibold">{school?.school?.name}</span>
         </p>

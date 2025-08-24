@@ -12,6 +12,7 @@ function CreatePins({ campus, setPins }) {
  
   const [createPinsForm, setCreatePinsForm] = useState({
     campus_id: campus?.id,
+    school_id:campus?.school,
     number: "",
   });
 

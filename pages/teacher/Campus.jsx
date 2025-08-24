@@ -136,7 +136,7 @@ function Campus() {
   return (
     <div className="relative container md:p-5 p-3">
       <div className="container pb-3">
-        <span className="text-2xl font-semibold">Campus</span>
+        <span className="text-md font-semibold">Campus</span>
         <p className="text-2xl">
           <span className="font-semibold">{campusProfile?.campus?.name}</span>
         </p>
