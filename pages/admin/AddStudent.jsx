@@ -11,9 +11,11 @@ import { useLoadingContext } from "../../contexts/LoadingContext";
 import CircularLoading from "../../components/CircularLoading";
 import InputFileUpload from "../../components/InputFileUpload";
 import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
+import { usePlanContext } from "../../contexts/PlanContext";
 
 function AddStudent() {
   const { schools, setSchools } = useSchoolsContext();
+  const {plan} = usePlanContext()
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(false);
   const params = useParams();
@@ -169,7 +171,6 @@ function AddStudent() {
   };
 
   document.title = `Add Student - SchoolMummy`;
-  
   return campus ? (
     <PageUpgradeWrapper
       element={
@@ -363,6 +364,7 @@ function AddStudent() {
       text={'Upgrade now to add more students'}
       plans={[{ name: "free", limit: 100 },{ name: "basic", limit: -1 },{ name: "premium", limit: -1 }]}
       used={campus.students.length}
+      plan={plan}
     />
   ) : (
     <CircularLoading />

@@ -4,8 +4,7 @@ import CircularLoading from "./CircularLoading";
 import UpgradeCard from "./UpgradeCard";
 
 function PageUpgradeWrapper({ element, plan, plans, used, text }) {
-    const [planObj, setPlanObj] = useState(null);
-
+  const [planObj, setPlanObj] = useState(null);
   useEffect(() => {
     if (plan) {
       setPlanObj(
@@ -20,13 +19,11 @@ function PageUpgradeWrapper({ element, plan, plans, used, text }) {
   return (
     <div className="md:p-3 p-2">
       {planObj != null ? (
-        planObj?.name.toLowerCase() == "premium" ||
-      planObj.limit == -1 ? (
-        element
-      ) : used <
-        planObj.limit ? (
-        element
-      ) : (
+        planObj?.name.toLowerCase() == "premium" || planObj.limit == -1 ? (
+          element
+        ) : used < planObj.limit ? (
+          element
+        ) : (
           <>
             <div className="md:px-10 px-5">
               <UpgradeCard

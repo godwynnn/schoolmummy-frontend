@@ -34,7 +34,7 @@ function AdminLayout({ title }) {
   // },[plan]);
 
   const menuItems = [
-    { title: "Home", icon1: HomeRounded,icon2:HomeOutlined,  to: "/admin" },
+    // { title: "Home", icon1: HomeRounded,icon2:HomeOutlined,  to: "/admin" },
     { title: "SMS", icon1: SchoolRounded,icon2:SchoolOutlined, to: "/sms/admin" },
       { title: "Game",icon1:GamepadRounded, icon2: GamepadOutlined, to: "/games" },
 
