@@ -14,6 +14,8 @@ import Report from "../../components/teacher/Reports";
 import OverviewCard from "../../components/OverviewCard";
 import { School } from "@mui/icons-material";
 import StudentsList from "../../components/teacher/StudentsList";
+import InfoCard from "../../components/InfoCard";
+import { GET } from "../../utils/request";
 
 function Class() {
   const { ref, width, height } = useResizeObserver();
@@ -28,16 +30,27 @@ function Class() {
   const classId = params.cid;
 
   document.title = `${classProfile?.class?.section?.name} ${classProfile?.class?.index} - SchoolMummy`;
+
   useEffect(() => {
-    if (schoolProfiles) {
-      setSchoolProfile(
-        (_) =>
-          schoolProfiles.school_profiles.filter(
-            (schoolProfile) => schoolProfile.id == schoolProfileId
-          )[0]
-      );
+    if (campusProfileId && schoolProfileId && classId) {
+      GET({
+        url: "/teacher/class-profile",
+        params: { campus_profile_id: campusProfileId, school_profile_id: schoolProfileId, class_id:classId },
+      }).then((response) => {
+        if (response.profiles) {
+          console.log(response.profiles)
+          setCampusProfile(() => response.profiles.campus_profile);
+          setSchoolProfile(() => response.profiles.school_profile);
+          setClassProfile(() => response.profiles.class_profile);
+        } else if (response.error) {
+          setCampusProfile(() => false);
+          setSchoolProfile(() => false);
+          setClassProfile(() => false)
+        }
+      });
     }
-  }, [schoolProfiles]);
+  }, [campusProfileId, schoolProfileId, classId]);
+
 
   useEffect(() => {
     if (classProfile) {
@@ -48,28 +61,6 @@ function Class() {
       );
     }
   }, [classProfile]);
-
-  useEffect(() => {
-    if (schoolProfile) {
-      setCampusProfile(
-        (_) =>
-          schoolProfile.campuses?.filter(
-            (campus) => campus.id == campusProfileId
-          )[0]
-      );
-    }
-  }, [schoolProfile]);
-
-  useEffect(() => {
-    if (campusProfile) {
-      setClassProfile(
-        (_) =>
-          campusProfile.class_profiles?.filter(
-            (classProfile) => classProfile.class.id == classId
-          )[0]
-      );
-    }
-  }, [campusProfile]);
 
   const [activeTab, setActiveTab] = React.useState("overview");
   const data = [
@@ -95,23 +86,29 @@ function Class() {
     {
       label: "Students",
       value: "students",
-      content: campusProfile && classStudents ? (
-        <StudentsList
-          students={classStudents}
-          campusProfile={campusProfile}
-        ></StudentsList>
-      ):<CircularLoading />,
+      content:
+        campusProfile && classStudents ? (
+          <StudentsList
+            students={classStudents}
+            campusProfile={campusProfile}
+          ></StudentsList>
+        ) : (
+          <CircularLoading />
+        ),
     },
     {
       label: "Reports",
       value: "reports",
-      content: classProfile && classStudents ? (
-        <Report
-          students={classStudents}
-          subjects={classProfile?.subjects}
-          classProfile={classProfile}
-        />
-      ): <CircularLoading />,
+      content:
+        classProfile && classStudents ? (
+          <Report
+            students={classStudents}
+            subjects={classProfile?.subjects}
+            classProfile={classProfile}
+          />
+        ) : (
+          <CircularLoading />
+        ),
     },
   ];
   return (
@@ -126,41 +123,49 @@ function Class() {
         </p>
         <p className="text-sm"> {schoolProfile?.school?.name}</p>
       </div>
-      {
-        schoolProfile ?
-      <Tabs value={activeTab}>
-        <TabsHeader
-          className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-5"
-          indicatorProps={{
-            className:
-              "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
-          }}
-        >
-          {data.map(({ label, value }) => (
-            <Tab
-              key={value}
-              value={value}
-              onClick={() => setActiveTab(value)}
-              className={`${
-                activeTab === value ? "text-teal-700" : ""
-              } w-max text-sm p-2`}
+      {schoolProfile ? (
+        !schoolProfile.school.unpaid_invoices ? (
+          <Tabs value={activeTab}>
+            <TabsHeader
+              className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-5"
+              indicatorProps={{
+                className:
+                  "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
+              }}
             >
-              {label}
-            </Tab>
-          ))}
-        </TabsHeader>
+              {data.map(({ label, value }) => (
+                <Tab
+                  key={value}
+                  value={value}
+                  onClick={() => setActiveTab(value)}
+                  className={`${
+                    activeTab === value ? "text-teal-700" : ""
+                  } w-max text-sm p-2`}
+                >
+                  {label}
+                </Tab>
+              ))}
+            </TabsHeader>
 
-        <TabsBody>
-          {data.map(({ value, content }) => (
-            <TabPanel key={value} value={value}>
-              {content}
-            </TabPanel>
-          ))}
-        </TabsBody>
-      </Tabs>
-      :
-      <CircularLoading />
-      }
+            <TabsBody>
+              {data.map(({ value, content }) => (
+                <TabPanel key={value} value={value}>
+                  {content}
+                </TabPanel>
+              ))}
+            </TabsBody>
+          </Tabs>
+        ) : (
+          <InfoCard
+            status={"warning"}
+            message={
+              "Hello there!, it seems this school's subscription has expired. Kindly check with an Administrator and try again."
+            }
+          />
+        )
+      ) : (
+        <CircularLoading />
+      )}
     </div>
   );
 }

@@ -18,6 +18,8 @@ import {
   TabPanel,
 } from "@material-tailwind/react";
 import ReportPins from "../../components/admin/ReportPins";
+import UnpaidBanner from "../../components/UnPaidBanner";
+import InfoCard from "../../components/InfoCard";
 
 function Campus() {
   const [schoolProfile, setSchoolProfile] = useState(null);
@@ -117,7 +119,12 @@ function Campus() {
             schoolProfile.school.plan?.name.toLowerCase() != "free" &&
             schoolProfile.school?.require_report_pin
           ),
-          content: <ReportPins campus={campusProfile.campus} plan={schoolProfile.school.plan} />,
+          content: (
+            <ReportPins
+              campus={campusProfile.campus}
+              plan={schoolProfile.school.plan}
+            />
+          ),
         },
         {
           label: "Settings",
@@ -133,69 +140,75 @@ function Campus() {
     }
   }, [campusProfile, campusTeachers, schoolProfile]);
 
-  return (
+  return schoolProfile != null && campusProfile != null ? (
     <div className="relative container md:p-5 p-3">
-      <div className="container pb-3">
-        <span className="text-md font-semibold">Campus</span>
-        <p className="text-2xl">
-          <span className="font-semibold">{campusProfile?.campus?.name}</span>
-        </p>
-        <p className="text-sm"> {schoolProfile?.school?.name}</p>
-      </div>
-      {schoolProfile != null && campusProfile != null ? (
-        schoolProfile && campusProfile ? (
-          <>
-            {data ? (
-              <Tabs
-                value={activeTab}
-                onChange={(value) => setActiveTab(value)}
-                className="w-full"
-              >
-                <TabsHeader
-                  className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-3"
-                  indicatorProps={{
-                    className:
-                      "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
-                  }}
+      {schoolProfile && campusProfile ? (
+        <>
+          <div className="container pb-3">
+            <span className="text-md font-semibold">Campus</span>
+            <p className="text-2xl">
+              <span className="font-semibold">
+                {campusProfile?.campus?.name}
+              </span>
+            </p>
+            <p className="text-sm"> {schoolProfile?.school?.name}</p>
+          </div>
+          {!campusProfile.school.unpaid_invoices ? (
+            <>
+              {data ? (
+                <Tabs
+                  value={activeTab}
+                  onChange={(value) => setActiveTab(value)}
+                  className="w-full"
                 >
-                  {data.map(
-                    ({ label, value, hide }) =>
-                      !hide && (
-                        <Tab
-                          key={value}
-                          value={value}
-                          onClick={() => setActiveTab(value)}
-                          className={`${
-                            activeTab === value ? "text-teal-700" : ""
-                          } w-max text-sm  p-2`}
-                        >
-                          {label}
-                        </Tab>
-                      )
-                  )}
-                </TabsHeader>
-                <TabsBody>
-                  {data.map(
-                    ({ value, content, hide }) =>
-                      !hide && (
-                        <TabPanel key={value} value={value}>
-                          {content}
-                        </TabPanel>
-                      )
-                  )}
-                </TabsBody>
-              </Tabs>
-            ) : (
-              <CircularLoading />
-            )}
-          </>
-        ) : (
-          <NotFound />
-        )
+                  <TabsHeader
+                    className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-3"
+                    indicatorProps={{
+                      className:
+                        "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
+                    }}
+                  >
+                    {data.map(
+                      ({ label, value, hide }) =>
+                        !hide && (
+                          <Tab
+                            key={value}
+                            value={value}
+                            onClick={() => setActiveTab(value)}
+                            className={`${
+                              activeTab === value ? "text-teal-700" : ""
+                            } w-max text-sm  p-2`}
+                          >
+                            {label}
+                          </Tab>
+                        )
+                    )}
+                  </TabsHeader>
+                  <TabsBody>
+                    {data.map(
+                      ({ value, content, hide }) =>
+                        !hide && (
+                          <TabPanel key={value} value={value}>
+                            {content}
+                          </TabPanel>
+                        )
+                    )}
+                  </TabsBody>
+                </Tabs>
+              ) : (
+                <CircularLoading />
+              )}
+            </>
+          ) : (
+            <InfoCard status={'warning'} message={"Hello there!, it seems this school's subscription has expired. Kindly check with an Administrator and try again."} />
+          )}
+        </>
       ) : (
-        <CircularLoading />
+        <NotFound />
       )}
     </div>
+  ) : (
+    <CircularLoading />
   );
 }
 

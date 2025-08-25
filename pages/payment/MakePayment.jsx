@@ -13,11 +13,11 @@ const PAYSTACK_PUBLIC_KEY = import.meta.env.VITE_APP_PAYSTACK_PUBLIC_KEY;
 function MakePayment() {
   const params = useParams();
   const paymentId = params.id;
-  const [payment, setPayment] = useState({});
+  const [payment, setPayment] = useState(null);
   const { isLoading, setIsLoading } = useLoadingContext();
-  const {user} = useUserContext()
+  const { user } = useUserContext();
   const navigate = useNavigate();
-  document.title = "Make Payment - SchoolMummy"
+  document.title = "Make Payment - SchoolMummy";
   useEffect(() => {
     setIsLoading(() => true);
     GET({ url: `/pay/payment?payment_id=${paymentId}` })
@@ -27,7 +27,7 @@ function MakePayment() {
             setPayment(() => response.payment);
           }
         } else if (response.not_found) {
-          setPayment(() => "not found");
+          setPayment(() => false);
         }
         setIsLoading(() => false);
       })
@@ -37,25 +37,30 @@ function MakePayment() {
         setIsLoading(() => false);
       });
   }, []);
-  const config = {
-    reference: payment.reference,
-    email: user.email,
-    amount: payment.amount*100, //Amount is in the country's lowest currency. E.g Kobo, so 20000 kobo = N200
-    publicKey: PAYSTACK_PUBLIC_KEY,
-  };
-  const onSuccess = (reference) => {
-    setIsLoading(()=>true)
-    POST({url:'/pay/confirm-payment',body:reference}).then((response)=>{
-      if (response.status == 'success'){
-        toastMessage('success','Your payment was successful')
-        navigate('/')
-      }
-      else if (response.error){
-        toastMessage('error',response.error)
-      }
-      setIsLoading(()=>false)
+  const [paymentConfig, setPaymentConfig] = useState();
 
-    })
+  useEffect(() => {
+    if (payment) {
+      setPaymentConfig(() => ({
+        reference: payment.reference,
+        email: user.email,
+        amount: payment.amount * 100, //Amount is in the country's lowest currency. E.g Kobo, so 20000 kobo = N200
+        publicKey: PAYSTACK_PUBLIC_KEY,
+      }));
+    }
+  }, [payment]);
+
+  const onSuccess = (reference) => {
+    setIsLoading(() => true);
+    POST({ url: "/pay/confirm-payment", body: reference }).then((response) => {
+      if (response.status == "success") {
+        toastMessage("success", "Your payment was successful");
+        navigate("/");
+      } else if (response.error) {
+        toastMessage("error", response.error);
+      }
+      setIsLoading(() => false);
+    });
   };
 
   // you can call this function anything
@@ -64,12 +69,12 @@ function MakePayment() {
   };
 
   const PaystackHookExample = () => {
-    const initializePayment = usePaystackPayment(config);
+    const initializePayment = usePaystackPayment(paymentConfig);
     return (
       <div className="text-center mt-5">
         <Button
           onClick={() => {
-            initializePayment({onSuccess:onSuccess,onClose:onClose});
+            initializePayment({ onSuccess: onSuccess, onClose: onClose });
           }}
           text={"Pay now"}
           type="submit"
@@ -87,72 +92,74 @@ function MakePayment() {
       </div>
       <div className="mx-auto max-w-screen-xl px-4 2xl:px-0">
         <div className="flex flex-col items-center">
-          {isLoading ? (
-            <CircularProgress />
-          ) : !payment ? (
-            <Error />
-          ) : payment == "not found" ? (
-            <div>Payment record not found</div>
-          ) : (
-            <div className="mx-auto max-w-2xl">
-              <h2 className="text-xl font-semibold text-gray-900  sm:text-2xl">
-                {payment.purpose}
-              </h2>
+          {payment != null ? (
+            payment ? (
+              !payment.is_paid ? (
+                <div className="mx-auto max-w-2xl">
+                  <h2 className="text-xl font-semibold text-gray-900  sm:text-2xl">
+                    {payment.purpose}
+                  </h2>
 
-              <div className="mt-6 sm:mt-8 lg:flex lg:items-start lg:gap-12">
-                <div className="mt-6 grow sm:mt-8 lg:mt-0">
-                  <div className="space-y-4 rounded-lg border border-gray-100 bg-gray-50 p-6  ">
-                    <div className="space-y-2">
-                      <dl className="flex items-center justify-between gap-4">
-                        <dt className="text-base font-normal text-gray-500 ">
-                          Amount
-                        </dt>
-                        <dd className="text-base font-medium text-gray-900 ">
-                          ₦{payment.amount}
-                        </dd>
-                      </dl>
-                    </div>
-                    {/* 
+                  <div className="mt-6 sm:mt-8 lg:flex lg:items-start lg:gap-12">
+                    <div className="mt-6 grow sm:mt-8 lg:mt-0">
+                      <div className="space-y-4 rounded-lg border border-gray-100 bg-gray-50 p-6  ">
+                        <div className="space-y-2">
+                          <dl className="flex items-center justify-between gap-4">
+                            <dt className="text-base font-normal text-gray-500 ">
+                              Amount
+                            </dt>
+                            <dd className="text-base font-medium text-gray-900 ">
+                              ₦{payment.amount}
+                            </dd>
+                          </dl>
+                        </div>
+                        {/* 
                     <dl className="flex items-center justify-between gap-4 border-t border-gray-200 pt-2 ">
-                      <dt className="text-base font-bold text-gray-900 ">
+                    <dt className="text-base font-bold text-gray-900 ">
                         Total
                       </dt>
                       <dd className="text-base font-bold text-gray-900 ">
                       ₦{payment.total}
                       </dd>
-                    </dl> */}
+                      </dl> */}
+                      </div>
+
+                      <PaystackHookExample />
+
+                      <div className="mt-6 flex items-center justify-center gap-8">
+                        <img
+                          className="h-8 w-auto "
+                          src="https://flowbite.s3.amazonaws.com/blocks/e-commerce/brand-logos/visa.svg"
+                          alt=""
+                        />
+
+                        <img
+                          className="h-8 w-auto "
+                          src="https://flowbite.s3.amazonaws.com/blocks/e-commerce/brand-logos/mastercard.svg"
+                          alt=""
+                        />
+
+                        <img
+                          className="h-8 w-auto "
+                          src="/images/verve.png"
+                          alt=""
+                        />
+                      </div>
+                    </div>
                   </div>
 
-                  <PaystackHookExample />
-
-                  <div className="mt-6 flex items-center justify-center gap-8">
-                    <img
-                      className="h-8 w-auto "
-                      src="https://flowbite.s3.amazonaws.com/blocks/e-commerce/brand-logos/visa.svg"
-                      alt=""
-                    />
-
-                    <img
-                      className="h-8 w-auto "
-                      src="https://flowbite.s3.amazonaws.com/blocks/e-commerce/brand-logos/mastercard.svg"
-                      alt=""
-                    />
-                   
-                    <img
-                      className="h-8 w-auto "
-                      src="/images/verve.png"
-                      alt=""
-                    />
-                   
-                  </div>
+                  <p className="mt-6 text-center text-gray-500  sm:mt-8">
+                    Payment processed by <strong>Paystack Limited</strong>
+                  </p>
                 </div>
-              </div>
-
-              <p className="mt-6 text-center text-gray-500  sm:mt-8">
-                Payment processed by{" "}
-               <strong>Paystack Limited</strong>
-              </p>
-            </div>
+              ) : (
+                <p>This payment has been settled</p>
+              )
+            ) : (
+              <div>Payment record not found</div>
+            )
+          ) : (
+            <CircularProgress />
           )}
         </div>
       </div>

@@ -5,6 +5,7 @@ import LinkButton from "../../components/LinkButton";
 import CampusCard from "../../components/teacher/CampusCard";
 import CircularLoading from "../../components/CircularLoading";
 import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
+import InfoCard from "../../components/InfoCard";
 
 function School() {
   const { teacherProfiles } = useTeacherProfilesContext();
@@ -23,7 +24,6 @@ function School() {
       );
     }
   }, [teacherProfiles]);
-  const [activeTab, setActiveTab] = useState(0);
 
   return (
     <div className="md:p-5 p-2">
@@ -35,11 +35,12 @@ function School() {
       </div>
 
       {school ? (
-        school.campuses?.length > 0 ? (
+        !school.school.unpaid_invoices ? (
+          school.campuses?.length > 0 ? (
             <div className="w-full flex flex-wrap gap-5 mt-10">
-           {school.campuses.map((campus) => (
-              <CampusCard key={campus.id} campus={campus.campus} />
-            ))}
+              {school.campuses.map((campus) => (
+                <CampusCard key={campus.id} campus={campus.campus} />
+              ))}
             </div>
           ) : (
             <>
@@ -49,8 +50,15 @@ function School() {
               </div>
             </>
           )
+        ) : (
+          <InfoCard
+            status={"warning"}
+            message={
+              "Hello there!, it seems this school's subscription has expired. Kindly check with an Administrator and try again."
+            }
+          />
         )
-       : (
+      ) : (
         <CircularLoading />
       )}
     </div>

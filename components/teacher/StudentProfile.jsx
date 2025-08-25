@@ -8,6 +8,7 @@ import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { useNavigate } from "react-router-dom";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
+import InfoCard from "../InfoCard";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
@@ -152,10 +153,8 @@ function StudentProfile({ studentProfile, school, teacher_is_admin }) {
                     Remove This Student From Your School
                   </span>
                 </div>
-                <p className="p-1 bg-amber-300 px-2 text-sm mt-2">
-                  Removing this Student will remove his/her profile from your
-                  school and campuses
-                </p>
+               <InfoCard status={'warning'} message={"Removing this Student will remove his/her profile from your school and campuses"} />
+        
                 <div className="flex flex-wrap mt-5">
                   <Button
                     onClick={() =>
