@@ -14,7 +14,7 @@ function UpgradeButton({ text, element }) {
       </p>
 <div className="mt-5">
 
-      <LinkButton text={"Upgrade"} to={"/upgrade"} className={"mt-3"} />
+      <LinkButton text={"Upgrade"} to={"/choose-plan"} className={"mt-3"} />
 </div>
     </div>
   );

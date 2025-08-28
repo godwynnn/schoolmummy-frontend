@@ -5,14 +5,6 @@ import Authenticator from "../layouts/Authenticator";
 // import EditProfile from "../pages/profile/EditProfile";
 import SplashScreen from "../pages/SplashScreen";
 import ProfileLayout from "../layouts/ProfileLayout";
-// import ChangePassword from "../pages/profile/ChangePassword";
-// import ChangeEmail from "../pages/profile/ChangeEmail";
-// import ProfileConfirmCode from "../pages/profile/ProfileConfirmCode";
-// import ProfileSetNewPassword from "../pages/profile/ProfileSetNewPassword";
-// import ProfileSetNewEmail from "../pages/profile/ProfileSetNewEmail";
-// import PageNotFound from "../pages/PageNotFound";
-// import UploadProfilePicture from "../pages/profile/UploadProfilePicture";
-// import Upgrade from "../pages/account/Upgrade";
 
 const ProfileRoutes = (
   <Route

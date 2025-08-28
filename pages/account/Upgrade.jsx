@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Plan from "../../components/Plan";
 import { useLoadingContext } from "../../contexts/LoadingContext";
@@ -13,8 +13,9 @@ function Upgrade() {
   document.title = "Choose Plan - SchoolMummy";
   const navigate = useNavigate();
   const { setIsLoading } = useLoadingContext();
-  const { user } = useUserContext();
   const { setPlan, plan } = usePlanContext();
+  const params = new URLSearchParams(window.location.search);
+  const planQueryName = params.get("name");
 
   const plans = [
     {
@@ -34,7 +35,7 @@ function Upgrade() {
     },
     {
       name: "Premium",
-      price: "7,000",
+      price: "6,000",
       features: [
         [
           "Upload reports",
@@ -52,7 +53,24 @@ function Upgrade() {
       ],
     },
   ];
+
   const [selected, setSelected] = useState(plans[1]);
+
+  useEffect(() => {
+    if (planQueryName){
+      if(planQueryName.toLowerCase()== 'free') {
+        navigate('/')
+      }
+      else{
+
+        setSelected(() =>
+          plans.filter(
+            (plan) => plan.name.toLowerCase() == planQueryName.toLowerCase()
+          )[0] || plans[1]
+        );
+      }
+    }
+  }, [planQueryName]);
 
   const submitUserPlan = (plan) => {
     setIsLoading(() => true);
@@ -81,7 +99,7 @@ function Upgrade() {
   return (
     <section className="relative" ref={ref}>
       <div className="mt-10">
-        <p className="md:text-4xl text-xl font-semibold text-center">Upgrade</p>
+        <p className="md:text-4xl text-xl font-semibold text-center">Choose Plan</p>
       </div>
       <div className="flex flex-wrap gap-5 justify-center mt-10 lg:pb-52">
         <div className="text-left md:hidden">

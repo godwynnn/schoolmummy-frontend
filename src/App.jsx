@@ -30,6 +30,7 @@ import CommunityRoutes from "../routes/CommunityRoutes";
 import CustomSnackBar from "../components/CustomSnackBar";
 import { useEffect } from "react";
 import { GET } from "../utils/request";
+import Authenticator from "../layouts/Authenticator";
 
 function App() {
   const { user } = useUserContext();
@@ -54,7 +55,10 @@ function App() {
             <Route path="/" element={<Onboarding />}>
               <Route index element={<OnBoard />} />
               <Route path="comingsoon" element={<ComingSoon />} />
-              <Route path="upgrade" element={<Upgrade />} />
+              <Route
+                path="choose-plan"
+                element={<Authenticator element={<Upgrade />} />}
+              />
               <Route
                 path="*"
                 element={

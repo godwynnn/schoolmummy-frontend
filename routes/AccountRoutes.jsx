@@ -1,8 +1,6 @@
-import React from "react";
 import { Route } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
 import ComingSoon from "../pages/ComingSoon";
-import SplashScreen from "../pages/SplashScreen";
 import PageNotFound from "../pages/PageNotFound";
 import AccountLayoutWrapper from "../layouts/AccountLayoutWrapper";
 import Billing from "../pages/account/billing/Billing";
@@ -14,14 +12,12 @@ import ProfileConfirmCode from "../pages/account/security/ProfileConfirmCode";
 import ProfileSetNewPassword from "../pages/account/security/ProfileSetNewPassword";
 import ProfileSetNewEmail from "../pages/account/security/ProfileSetNewEmail";
 import Profile from "../pages/account/profile/Profile";
-import Upgrade from "../pages/account/Upgrade";
 
 const AccountRoutes = (
   <Route
     path="/account"
     element={<Authenticator element={<AccountLayoutWrapper />} />}
   >
-    {/* <Route path="upgrade" element={<Upgrade />} /> */}
     <Route path="profile">
       <Route index element={<Profile />} />
       <Route path="edit" element={<EditProfile />} />

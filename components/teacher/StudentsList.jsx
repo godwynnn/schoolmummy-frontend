@@ -34,7 +34,7 @@ function StudentsList({ students, campusProfile }) {
                 used={students?.length}
                 text={"Upgrade now to add more students"}
                 limits={[
-                  { plan: "free", limit: 1 },
+                  { plan: "free", limit: 100 },
                   { plan: "basic", limit: -1 },
                 ]}
                 element={

@@ -1,12 +1,9 @@
-import React from "react";
 import { useUserContext } from "../../contexts/UserContext";
 import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 import Link from "../../components/LinkButton";
-import { MapPinIcon } from "@heroicons/react/24/outline";
 import { PlusCircleIcon } from "@heroicons/react/20/solid";
 import SchoolCard from "../../components/admin/SchoolCard";
 import UpgradeWrapper from "../../components/UpgradeWrapper";
-import { Add } from "@mui/icons-material";
 
 function Schools() {
   const { user } = useUserContext();
@@ -14,9 +11,6 @@ function Schools() {
   document.title = "Schools - SchoolMummy";
   return (
     <div className="md:p-5 p-3">
-      {/* <div className="">
-        <p className="text-xl font-semibold">My Schools</p>
-      </div> */}
 
       <div className="mt-10 w-full">
         {schools?.length > 0 ? (

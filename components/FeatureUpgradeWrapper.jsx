@@ -1,7 +1,5 @@
 import React from "react";
 import { usePlanContext } from "../contexts/PlanContext";
-import UpgradeButton from "./UpgradeButton";
-import LinkButton from "./LinkButton";
 import DiamondIcon from "@mui/icons-material/Diamond";
 import { Link } from "react-router-dom";
 function FeatureUpgradeWrapper({ element, limits, text }) {
@@ -18,7 +16,7 @@ function FeatureUpgradeWrapper({ element, limits, text }) {
         <>
           <div className="w-full">
             {/* <p className="font-semibold text-xl">Upgrade to Premium</p> */}
-            <Link to={"/upgrade"} className={"cursor-pointer"}>
+            <Link to={"/choose-plan"} className={"cursor-pointer"}>
               <div className="relative mt-5">
                 <div className="">
                   {element}

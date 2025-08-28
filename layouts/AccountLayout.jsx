@@ -1,43 +1,14 @@
-import React, { useEffect } from "react";
-import { Outlet, useNavigate } from "react-router-dom";
 import "react-toastify/dist/ReactToastify.css";
-import { useUserContext } from "../contexts/UserContext";
-import toastMessage from "../utils/toast";
-import { usePlanContext } from "../contexts/PlanContext";
 import Header from "../components/Header";
 import LayoutContainer from "../components/LayoutContainer";
-import {
-  BriefcaseIcon,
-  BuildingOfficeIcon,
-  HomeIcon,
-  UserGroupIcon,
-  UserIcon,
-} from "@heroicons/react/24/outline";
 import { CreditCard, DiamondOutlined, PersonOutline } from "@mui/icons-material";
 
 function AccountLayout() {
-  const { user } = useUserContext();
-  const { plan, setPlan } = usePlanContext();
-  const navigate = useNavigate();
-  // useEffect(() => {
-
-  //     if (!user.is_admin) {
-  //       navigate("/auth/login");
-  //       toastMessage("error", "You cannot access the requested page");
-  //     }
-
-  // }, [user]);
-
-  // useEffect(() => {
-  //   if (user && !plan) {
-  //     navigate("/upgrade");
-  //   }
-  // },);
 
   const menuItems = [
     { title: "Profile", icon: PersonOutline, to: "/account/profile" },
     { title: "Billing", icon: CreditCard, to: "/account/billing" },
-    { title: "Plan", icon: DiamondOutlined, to: "/upgrade" },
+    { title: "Plan", icon: DiamondOutlined, to: "/choose-plan" },
   ];
 
   const userAccountMenuItems = [
@@ -52,7 +23,6 @@ function AccountLayout() {
         menuItems={menuItems}
         Header={Header}
         userAccountMenuItems={userAccountMenuItems}
-        // hideSideBar = {false}
       />
     </>
   );
