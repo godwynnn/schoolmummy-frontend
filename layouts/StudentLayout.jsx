@@ -25,10 +25,10 @@ function StudentLayout() {
   const menuItems = [
     { title: "Dashboard", icon: HomeIcon, to: "/student/dashboard" },
     { title: "Reports", icon: AssessmentOutlined, to: "/student/reports" },
-    { title: "CBT", icon: ComputerDesktopIcon, to: "/student/comingsoon" },
     { title: "Game", icon: GamepadOutlined, to: "/games" },
-    { title: "Community", icon: UserGroupIcon, to: "/student/comingsoon" },
     { title: "E-Classroom", icon: CastForEducationOutlined, to: "/student/comingsoon" },
+    { title: "Community", icon: UserGroupIcon, to: "/community" },
+    { title: "CBT", icon: ComputerDesktopIcon, to: "/student/comingsoon" },
     { title: "AI", icon: SmartToyOutlined, to: "/student/comingsoon" },
   ]
 

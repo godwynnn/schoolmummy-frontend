@@ -1,10 +1,6 @@
 import {
-  ArrowLeft,
   Check,
-  CompareArrows,
   DirectionsWalk,
-  SubdirectoryArrowLeft,
-  SubdirectoryArrowRight,
 } from "@mui/icons-material";
 import React, { useEffect, useState } from "react";
 import { useGeolocated } from "react-geolocated";
@@ -12,12 +8,10 @@ import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import CustomSelect from "../../components/CustomSelect";
 import { useSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesContext";
 import { getDistance, getPreciseDistance } from "geolib";
-import CircularLoading from "../../components/CircularLoading";
 import toastMessage from "../../utils/toast";
 import { GET, POST } from "../../utils/request";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import AttendanceItem from "../../components/AttendanceItem";
-import { CheckIcon } from "@heroicons/react/24/outline";
 
 function Attendance() {
   const { setConfirmStatus } = useConfirmContext();

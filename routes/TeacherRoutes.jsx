@@ -26,6 +26,9 @@ import AssignSubject from "../pages/teacher/AssignSubject";
 import Job from "../pages/teacher/Job";
 import EditProfessionalProfile from "../pages/teacher/EditProfessionalProfile";
 import SetCampusLocation from "../pages/teacher/SetCampusLocation";
+import ReportPins from "../components/admin/ReportPins";
+import CampusSettings from "../components/teacher/CampusSettings";
+import CampusAttendance from "../pages/teacher/CampusAttendance";
 
 const TeacherRoutes = (
   <Route
@@ -46,6 +49,9 @@ const TeacherRoutes = (
     <Route path="student/profile/:caid/:stid" element={<Student />} />
     <Route path="view/teacher/:cid/:id" element={<Teacher />} />
     <Route path="campus/:sid/:cid" element={<Campus />} />
+    <Route path="campus/tools/pins/:sid/:cid" element={<ReportPins />} />
+    <Route path="campus/tools/settings/:sid/:cid" element={<CampusSettings />} />
+    <Route path="campus/tools/attendance/:sid/:cid" element={<CampusAttendance />} />
     <Route
       path="campus/set-location/:sid/:cid"
       element={<SetCampusLocation />}

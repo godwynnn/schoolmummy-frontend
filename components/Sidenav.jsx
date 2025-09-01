@@ -10,7 +10,7 @@ function SideNav({ menuItems }) {
         >
           <div className="mt-3">
             <Link to={menuItems && menuItems?.filter((item,_)=>item.title == 'Dashboard')[0]?.to || '/'} className="">
-              <img src="/images/logo-full-h.png"  className="w-40" alt="" />
+              <img src="/images/logo-full-h.png"  className="w-52 md:w-60" alt="" />
             </Link>
           </div>
 

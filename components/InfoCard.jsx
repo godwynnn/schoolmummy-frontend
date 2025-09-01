@@ -18,7 +18,7 @@ function InfoCard({ message, status }) {
         backgroundColor = "bg-blue-50";
     }
   return (
-    <div className={`${backgroundColor} text-xs text-black px-2 py-3 rounded-lg w-md flex gap-2`}>
+    <div className={`${backgroundColor} text-xs text-black px-2 py-3 rounded-lg md:w-md flex gap-2`}>
       <p>
         <InfoOutline fontSize="small" />{" "}
       </p>

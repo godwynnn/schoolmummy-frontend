@@ -17,7 +17,7 @@ function PageUpgradeWrapper({ element, plan, plans, used, text }) {
     }
   }, [plan]);
   return (
-    <div className="md:p-3 p-2">
+    <div className="">
       {planObj != null ? (
         planObj?.name.toLowerCase() == "premium" || planObj.limit == -1 ? (
           element

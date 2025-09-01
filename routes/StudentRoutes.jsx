@@ -12,6 +12,7 @@ import StudentDashboard from "../pages/students/SudentDashboard";
 import Reports from "../pages/students/Reports";
 import PageNotFound from "../pages/PageNotFound";
 import Report from "../pages/students/Report";
+import Classroom from "../pages/students/Classroom";
 
 const StudentRoutes = (
   <Route
@@ -28,6 +29,7 @@ const StudentRoutes = (
     <Route path="apply/:id" element={<Apply />} />
     <Route path="select-school" element={<SelectSchool />} />
     <Route path="profile" element={<StudentProfile />} />
+    {/* <Route path="classroom" element={<Classroom />} /> */}
     <Route path="comingsoon" element={<ComingSoon />} />
       <Route path="*" element={<PageNotFound />} />
   

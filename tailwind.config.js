@@ -1,4 +1,5 @@
 import withMT from "@material-tailwind/react/utils/withMT";
+import flowbite from "flowbite/plugin";
 
 export default withMT({
   content: [
@@ -8,14 +9,15 @@ export default withMT({
     "./src/**/*.{js,jsx,ts,tsx}",
     "./node_modules/@material-tailwind/react/components/**/*.{js,ts,jsx,tsx}",
     "./node_modules/@material-tailwind/react/theme/components/**/*.{js,ts,jsx,tsx}",
+    "./node_modules/flowbite/**/*.js",
   ],
   theme: {
     extend: {
-     fontFamily: {
+      fontFamily: {
         sans: ["sans-serif"],
-        poppins: ["Poppins",],
+        poppins: ["Poppins"],
       },
     },
   },
-  plugins: [require("@tailwindcss/line-clamp")],
+  plugins: [require("@tailwindcss/line-clamp", flowbite)],
 });

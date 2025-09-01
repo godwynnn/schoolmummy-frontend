@@ -2,14 +2,11 @@ import React, { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import Students from "../../components/teacher/Students";
-import CampusSettings from "../../components/teacher/CampusSettings";
 import ClassCard from "../../components/teacher/ClassCard";
 import CircularLoading from "../../components/CircularLoading";
 import Teachers from "../../components/teacher/Teachers";
-import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
 import { GET } from "../../utils/request";
 import NotFound from "../../components/NotFound";
-import toastMessage from "../../utils/toast";
 import {
   Tabs,
   TabsHeader,
@@ -17,9 +14,8 @@ import {
   Tab,
   TabPanel,
 } from "@material-tailwind/react";
-import ReportPins from "../../components/admin/ReportPins";
-import UnpaidBanner from "../../components/UnPaidBanner";
 import InfoCard from "../../components/InfoCard";
+import CampusTools from "../../components/teacher/CampusTools";
 
 function Campus() {
   const [schoolProfile, setSchoolProfile] = useState(null);
@@ -31,7 +27,7 @@ function Campus() {
   document.title = `${campusProfile?.campus?.name || ""} - SchoolMummy`;
 
   useEffect(() => {
-    if (campusId) {
+    if (campusId && schoolId) {
       GET({
         url: "/teacher/campus-teachers",
         params: { campus_id: campusId, school_id: schoolId },
@@ -43,7 +39,7 @@ function Campus() {
         }
       });
     }
-  }, [campusId]);
+  }, [campusId, schoolId]);
 
   useEffect(() => {
     if (campusId && schoolId) {
@@ -111,26 +107,36 @@ function Campus() {
             />
           ),
         },
+        // {
+        //   label: "PINS",
+        //   value: "pins",
+        //   hide: !(
+        //     schoolProfile.school.plan &&
+        //     schoolProfile.school.plan?.name.toLowerCase() != "free" &&
+        //     schoolProfile.school?.require_report_pin
+        //   ),
+        //   content: (
+        //     <ReportPins
+        //       campus={campusProfile.campus}
+        //       plan={schoolProfile.school.plan}
+        //     />
+        //   ),
+        // },
+        // {
+        //   label: "Settings",
+        //   value: "settings",
+        //   content: (
+        //     <CampusSettings
+        //       campus={campusProfile?.campus}
+        //       school={schoolProfile?.school}
+        //     />
+        //   ),
+        // },
         {
-          label: "PINS",
-          value: "pins",
-          hide: !(
-            schoolProfile.school.plan &&
-            schoolProfile.school.plan?.name.toLowerCase() != "free" &&
-            schoolProfile.school?.require_report_pin
-          ),
+          label: "Tools",
+          value: "tools",
           content: (
-            <ReportPins
-              campus={campusProfile.campus}
-              plan={schoolProfile.school.plan}
-            />
-          ),
-        },
-        {
-          label: "Settings",
-          value: "settings",
-          content: (
-            <CampusSettings
+            <CampusTools
               campus={campusProfile?.campus}
               school={schoolProfile?.school}
             />
