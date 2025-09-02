@@ -1,8 +1,7 @@
 import React from "react";
-import { Route } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
 import ComingSoon from "../pages/ComingSoon";
-import SplashScreen from "../pages/SplashScreen";
 import StudentLayout from "../layouts/StudentLayout";
 import StudentProfile from "../pages/students/StudentProfile";
 import SelectSchool from "../pages/students/SelectSchool";
@@ -13,8 +12,10 @@ import Reports from "../pages/students/Reports";
 import PageNotFound from "../pages/PageNotFound";
 import Report from "../pages/students/Report";
 import Classroom from "../pages/students/Classroom";
+import ClassRoomLayout from "../layouts/ClassRoomLayout";
 
 const StudentRoutes = (
+<>
   <Route
     path="/student"
     element={
@@ -29,11 +30,24 @@ const StudentRoutes = (
     <Route path="apply/:id" element={<Apply />} />
     <Route path="select-school" element={<SelectSchool />} />
     <Route path="profile" element={<StudentProfile />} />
-    {/* <Route path="classroom" element={<Classroom />} /> */}
     <Route path="comingsoon" element={<ComingSoon />} />
       <Route path="*" element={<PageNotFound />} />
   
   </Route>
+  <Route
+    path="/student"
+    element={
+      <Authenticator element={<ClassRoomLayout />} />
+    }
+  >
+   
+    <Route path="classroom" element={<Classroom />} />
+    <Route path="comingsoon" element={<ComingSoon />} />
+      <Route path="*" element={<PageNotFound />} />
+  
+  </Route>
+</>
+
 );
 
 export default StudentRoutes;

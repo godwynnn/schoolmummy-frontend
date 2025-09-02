@@ -9,21 +9,21 @@ function CampusSettings() {
   const params = useParams();
   const schoolId = params.sid;
   const campusId = params.cid;
-  const [schoolProfile, setSchoolProfile] = useState(null);
-  const [campusProfile, setCampusProfile] = useState(null);
+  const [school, setSchool] = useState(null);
+  const [campus, setCampus] = useState(null);
 
   useEffect(() => {
     if (campusId && schoolId) {
       GET({
-        url: "/teacher/campus-profile",
+        url: "/admin/campus-profile",
         params: { campus_id: campusId, school_id: schoolId },
       }).then((response) => {
         if (response.profile) {
-          setCampusProfile(() => response.profile);
-          setSchoolProfile(() => response.profile.school_profile);
+          setCampus(() => response.profile.campus);
+          setSchool(() => response.profile.school);
         } else if (response.error) {
-          setCampusProfile(() => false);
-          setSchoolProfile(() => false);
+          setCampus(() => false);
+          setSchool(() => false);
         }
       });
     }
@@ -31,39 +31,39 @@ function CampusSettings() {
 
   return (
     <section className="relative container md:p-5 p-3">
-      {campusProfile != null && schoolProfile != null ? (
+      {campus != null && school != null ? (
         <>
           <div className="container pb-3">
             <span className="text-md font-semibold">Campus Settings</span>
             <p className="text-2xl">
               <span className="font-semibold">
-                {campusProfile?.campus?.name}
+                {campus?.name}
               </span>
             </p>
-            <p className="text-sm"> {schoolProfile?.school?.name}</p>
+            <p className="text-sm"> {school?.name}</p>
           </div>
           <div className="capitalize">
             <div>
               <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-1">
-                <p className="font-semibold text-lg">Profile</p>
+                <p className="font-semibold text-lg"></p>
               </div>
 
               <div className="flex flex-wrap gap-5 mt-3">
                 <p className="font-semibold">Name:</p>{" "}
-                <p>{campusProfile?.campus?.name}</p>
+                <p>{campus?.name}</p>
               </div>
               <div className="flex flex-wrap gap-5">
                 <p className="font-semibold">Gender:</p>{" "}
-                <p>{campusProfile?.campus?.gender}</p>
+                <p>{campus?.gender}</p>
               </div>
               <div className="flex flex-wrap gap-5 ">
                 <p className="font-semibold ">Mode:</p>{" "}
-                <p>{campusProfile?.campus?.mode}</p>
+                <p>{campus?.mode}</p>
               </div>
               <div className="flex flex-wrap gap-5">
                 <p className="font-semibold">Sections:</p>{" "}
                 <p>
-                  {campusProfile?.campus?.sections
+                  {campus?.sections
                     ?.map((section) => section.name)
                     .join(", ")}
                 </p>
@@ -71,8 +71,8 @@ function CampusSettings() {
             </div>
             <div className="mt-3">
               <LinkButton
-                to={`/sms/teacher/campus/edit/${schoolProfile?.school?.id}/${campusProfile?.campus?.id}`}
-                text={"Edit Profile"}
+                to={`/sms/teacher/campus/edit/${school?.id}/${campus?.id}`}
+                text={"Edit "}
               />
             </div>
           </div>
@@ -84,15 +84,15 @@ function CampusSettings() {
               <p>
                 This Camus is located at{" "}
                 <strong>
-                  {campusProfile?.campus?.longitude}{" "}
-                  {campusProfile?.campus?.latitude}
+                  {campus?.longitude}{" "}
+                  {campus?.latitude}
                 </strong>
               </p>
               <p>Use the button below to update Campus location</p>
             </div>
             <div className="mt-3">
               <LinkButton
-                to={`/sms/teacher/campus/set-location/${schoolProfile?.school?.id}/${campusProfile?.campus?.id}`}
+                to={`/sms/teacher/campus/set-location/${school?.id}/${campus?.id}`}
                 text={"Update Location"}
               />
             </div>

@@ -10,7 +10,13 @@ import {
   UserGroupIcon,
 } from "@heroicons/react/24/outline";
 import LayoutContainer from "../components/LayoutContainer";
-import { AssessmentOutlined, CastForEducationOutlined, GamepadOutlined, PersonOutline, SmartToyOutlined } from "@mui/icons-material";
+import {
+  AssessmentOutlined,
+  CastForEducationOutlined,
+  GamepadOutlined,
+  PersonOutline,
+  SmartToyOutlined,
+} from "@mui/icons-material";
 import { ReportsContextProvider } from "../contexts/student/ReportContext";
 
 function StudentLayout() {
@@ -26,12 +32,15 @@ function StudentLayout() {
     { title: "Dashboard", icon: HomeIcon, to: "/student/dashboard" },
     { title: "Reports", icon: AssessmentOutlined, to: "/student/reports" },
     { title: "Game", icon: GamepadOutlined, to: "/games" },
-    { title: "E-Classroom", icon: CastForEducationOutlined, to: "/student/comingsoon" },
+    {
+      title: "E-Classroom",
+      icon: CastForEducationOutlined,
+      to: "/student/comingsoon",
+    },
     { title: "Community", icon: UserGroupIcon, to: "/community" },
     { title: "CBT", icon: ComputerDesktopIcon, to: "/student/comingsoon" },
     { title: "AI", icon: SmartToyOutlined, to: "/student/comingsoon" },
-  ]
-
+  ];
 
   const userAccountMenuItems = [
     { title: "Profile", icon: PersonOutline, to: "/student/profile" },
@@ -40,7 +49,11 @@ function StudentLayout() {
     <>
       <SchoolsContextProvider>
         <ReportsContextProvider>
-        <LayoutContainer menuItems={menuItems} Header={Header} userAccountMenuItems={userAccountMenuItems} /> 
+          <LayoutContainer
+            menuItems={menuItems}
+            Header={Header}
+            userAccountMenuItems={userAccountMenuItems}
+          />
         </ReportsContextProvider>
       </SchoolsContextProvider>
     </>

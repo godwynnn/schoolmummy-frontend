@@ -6,6 +6,7 @@ import {
   Close as CloseIcon,
   ArrowDownward as ArrowDownwardIcon,
 } from "@mui/icons-material";
+import useResizeObserver from "use-resize-observer";
 function Chat() {
   // === 20 sample messages with grouping ===
   const initial = [
@@ -172,9 +173,12 @@ function Chat() {
     setFile(null);
   };
 
-
+  const {
+    ref: chatUI,
+    width: chatUIWidth,
+  } = useResizeObserver();
   return (
-    <div>
+    <div className="h-screen overflow-y-scroll pt-32" ref={chatUI}>
       <div
         ref={chatRef}
         onScroll={(e) => {
@@ -274,7 +278,8 @@ function Chat() {
       )}
 
       {/* Input */}
-      <div className="border-t bg-white p-3 flex flex-col gap-2 sticky bottom-0">
+      <div className="border-t bg-white p-3 flex flex-col gap-2 fixed bottom-0"
+      style={{width:chatUIWidth}}>
         {file && (
           <div className="flex items-center gap-2 border rounded-lg p-2 bg-gray-50">
             {file.type.startsWith("image") ? (

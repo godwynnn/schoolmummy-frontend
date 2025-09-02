@@ -78,7 +78,7 @@ function SchoolSettings({ school }) {
                     src={ENDPOINT + school.logo}
                   />
                   <Link
-                    to={`/sms/admin/school/upload-logo/${school.id}`}
+                    to={`/sms/admin/school/change-logo/${school.id}`}
                     className={
                       "bg-transparent border border-blue-600 rounded-lg text-sm  p-2 text-blue-600 hover:bg-blue-50"
                     }
@@ -88,7 +88,14 @@ function SchoolSettings({ school }) {
                 </p>
               </>
             ) : (
-              <span className="text-3xl">{school.name[0]}</span>
+                <Link
+                    to={`/sms/admin/school/change-logo/${school.id}`}
+                    className={
+                      "bg-transparent border border-blue-600 rounded-lg text-sm  p-2 text-blue-600 hover:bg-blue-50"
+                    }
+                  >
+                    Upload Logo
+                  </Link>
             )}
           </p>
         </div>

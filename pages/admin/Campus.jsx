@@ -16,6 +16,7 @@ import {
 } from "@material-tailwind/react";
 import CircularLoading from "../../components/CircularLoading";
 import { usePlanContext } from "../../contexts/PlanContext";
+import CampusTools from "../../components/admin/CampusTools";
 
 function Campus() {
   const { ref, width, height } = useResizeObserver();
@@ -84,21 +85,10 @@ function Campus() {
             <Teachers campus={campus} school={school} teachers={teachers} />
           ),
         },
-
         {
-          label: "PINS",
-          value: "pins",
-          hide: !(
-            plan &&
-            plan?.name.toLowerCase() != "free" &&
-            school?.require_report_pin
-          ),
-          content: <ReportPins campus={campus} plan={plan} />,
-        },
-        {
-          label: "Settings",
-          value: "settings",
-          content: <CampusSettings campus={campus} school={school} />,
+          label: "Tools",
+          value: "tools",
+          content: <CampusTools campus={campus} school={school} />,
         },
       ]);
     }
@@ -141,7 +131,7 @@ function Campus() {
             <TabsBody>
               {data.map(
                 ({ value, content, hide }) =>
-                 !hide && (
+                  !hide && (
                     <TabPanel key={value} value={value}>
                       {content}
                     </TabPanel>

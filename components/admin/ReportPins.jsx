@@ -15,21 +15,22 @@ function ReportPins() {
   const params = useParams();
   const schoolId = params.sid;
   const campusId = params.cid;
-  const [schoolProfile, setSchoolProfile] = useState(null);
-  const [campusProfile, setCampusProfile] = useState(null);
+  const [school, setSchool] = useState(null);
+  const [campus, setCampus] = useState(null);
+document.title = `Report PINS - SchoolMummy`
 
   useEffect(() => {
     if (campusId && schoolId) {
       GET({
-        url: "/teacher/campus-profile",
+        url: "/admin/campus-profile",
         params: { campus_id: campusId, school_id: schoolId },
       }).then((response) => {
         if (response.profile) {
-          setCampusProfile(() => response.profile);
-          setSchoolProfile(() => response.profile.school_profile);
+          setCampus(() => response.profile.campus);
+          setSchool(() => response.profile.school);
         } else if (response.error) {
-          setCampusProfile(() => false);
-          setSchoolProfile(() => false);
+          setCampus(() => false);
+          setSchool(() => false);
         }
       });
     }
@@ -37,14 +38,14 @@ function ReportPins() {
 
   const [pins, setPins] = useState("");
   const { setModalStatus } = useModalContext();
-
+  console.log(school)
   useEffect(() => {
-    if (campusId && schoolId && campusProfile) {
+    if (campusId && schoolId && campus) {
       GET({
         url: "/admin/pins",
         params: {
-          campus_id: campusProfile?.campus?.id,
-          school_id: campusProfile?.campus.school,
+          campus_id: campusId,
+          school_id: schoolId,
         },
       })
         .then((response) => {
@@ -58,13 +59,13 @@ function ReportPins() {
           toastMessage("error", error);
         });
     }
-  }, [campusId, schoolId, campusProfile]);
+  }, [campusId, schoolId, campus]);
 
   const createPins = () => {
     useEffect(() => {
       PUT({
         url: "/admin/pins",
-        body: { campus_id: campusProfile?.campus?.id },
+        body: { campus_id: campusId },
       })
         .then((response) => {
           if (response.status == "success") {
@@ -103,12 +104,11 @@ function ReportPins() {
       <div className="container pb-3">
         <span className="text-md font-semibold">Report PINS</span>
         <p className="text-2xl">
-          <span className="font-semibold">{campusProfile?.campus?.name}</span>
+          <span className="font-semibold">{campus?.name}</span>
         </p>
-        <p className="text-sm"> {schoolProfile?.school?.name}</p>
+        <p className="text-sm"> {school?.name}</p>
       </div>
       <PageUpgradeWrapper
-        plan={schoolProfile?.school.plan}
         element={
           <section>
             <div className="flex flex-row gap-5">
@@ -118,10 +118,7 @@ function ReportPins() {
                   setModalStatus(() => ({
                     isOpen: true,
                     content: (
-                      <CreatePins
-                        campus={campusProfile?.campus}
-                        setPins={setPins}
-                      />
+                      <CreatePins campus={campus?.campus} setPins={setPins} />
                     ),
                     title: "Create Pins",
                   }))
@@ -133,11 +130,11 @@ function ReportPins() {
               {/* {instance.error
             ? instance.error
             : pins &&
-              instance.url && (
+            instance.url && (
                 <a
-                  className="text-white bg-blue-700
-               hover:bg-blue-800 cursor-pointer font-semibold  text-xs flex flex-row items-center justify-center py-2 px-5 rounded-lg"
-                  href={instance.url}
+                className="text-white bg-blue-700
+                hover:bg-blue-800 cursor-pointer font-semibold  text-xs flex flex-row items-center justify-center py-2 px-5 rounded-lg"
+                href={instance.url}
                   download={"pins.pdf"}
                 >
                   Download{" "}
@@ -155,25 +152,25 @@ function ReportPins() {
                     <div id="pins" className="">
                       {/* <table className="w-max text-sm text-left rtl:text-right text-gray-500">
                   <thead className="text-xs text-gray-700 uppercase bg-gray-50   text-center">
-                    <tr>
-                      <th scope="col" className="px-6 py-3">
-                        PIN
+                  <tr>
+                  <th scope="col" className="px-6 py-3">
+                  PIN
                       </th>
                       <th scope="col" className="px-6 py-3">
                         USED
-                      </th>
+                        </th>
                     </tr>
                   </thead>
                   <tbody>
-                    {pins?.length > 0 ? (
+                  {pins?.length > 0 ? (
                       pins?.map((pin, _) => <PinItem pin={pin} />)
                     ) : (
                       <tr className="">
-                        <td className="text-center p-5" colSpan={8}>
-                          No Pins here
-                        </td>
+                      <td className="text-center p-5" colSpan={8}>
+                      No Pins here
+                      </td>
                       </tr>
-                    )}
+                      )}
                   </tbody>
                 </table> */}
                       <div className="hidden md:block">
@@ -203,6 +200,7 @@ function ReportPins() {
             </div>
           </section>
         }
+        plan={school?.plan}
         plans={[
           { name: "free", limit: 0 },
           { name: "basic", limit: -1 },

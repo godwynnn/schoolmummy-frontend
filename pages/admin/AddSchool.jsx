@@ -288,7 +288,7 @@ function AddSchool() {
       plan={plan}
       plans={[
         { name: "free", limit: 1 },
-        { name: "basic", limit: -1 },
+        { name: "basic", limit: 1 },
         { name: "premium", limit: -1 },
       ]}
       used={schools?.length}

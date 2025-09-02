@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useUserContext } from "../../contexts/UserContext";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
@@ -50,13 +50,23 @@ function UploadCampusPhoto() {
         setIsLoading(() => false);
       });
   };
+  const [btnDisabled, setBtnStatus] = useState(true);
+
+  useEffect(() => {
+    let emptyFields = 0;
+    Object.entries(uploadCampusPhotoForm).forEach((entry) => {
+      const [key, value] = entry;
+      if (!value) {
+        emptyFields++;
+      }
+    });
+
+    if (emptyFields) setBtnStatus(() => true);
+    else setBtnStatus(() => false);
+  }, [uploadCampusPhotoForm]);
 
   return (
     <section className="">
-      <div className="">
-        <span className="text-2xl font-semibold">Upload Campus Photo</span>
-      </div>
-
       <div className="mt-10">
         <div className="flex items-center flex-col">
           <div
@@ -111,12 +121,24 @@ function UploadCampusPhoto() {
                   </div>
                 </div>
 
-                <p className=" mt-10 text-center">
+                <p className=" mt-10 text-center flex-col flex gap-2">
                   <Button
+                    disabled={btnDisabled}
                     className=""
                     name="register"
                     value="Register"
                     text={"Upload Photo"}
+                  />
+
+                  <Button
+                    onClick={() =>
+                      navigate(
+                        `/sms/admin/campus/${state.school_id}/${state.campus_id}`
+                      )
+                    }
+                    type={'button'}
+                    variant={"text"}
+                    text={"Skip"}
                   />
                 </p>
               </form>

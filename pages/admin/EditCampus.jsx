@@ -27,8 +27,8 @@ function EditCampus() {
   const schoolId = params.sid;
   const campusId = params.cid;
   const { sections } = useSectionsContext();
-  const [sectionsList, setSectionsList] = useState("");
-  const [campusSections, setCampusSections] = useState("");
+  const [sectionsList, setSectionsList] = useState(null);
+  const [campusSections, setCampusSections] = useState(null);
   const [gender, setGenders] = useState({
     options: [
       {
@@ -80,6 +80,16 @@ function EditCampus() {
         sectionsList.push({ value: section.id, title: section.name })
       );
       setCampusSections(() => ({ options: sectionsList }));
+
+      setEditCampusForm((current) => ({
+        ...current,
+        name: campus?.name,
+        mode: campus.mode,
+        gender: campus.gender,
+        campus_id: campus.id,
+        school_id: schoolId,
+        sections: campus.sections.map((section) => section.id),
+      }));
     }
   }, [campus]);
 
@@ -112,7 +122,7 @@ function EditCampus() {
         ...current,
         name: campus?.name,
         mode: campus.mode,
-        sections: campus.sections.map((section)=>section.id),
+        sections: campus.sections.map((section) => section.id),
         gender: campus.gender,
         campus_id: campus.id,
       }));
@@ -147,7 +157,7 @@ function EditCampus() {
     })
       .then((response) => {
         setIsLoading(() => false);
-        console.log(response)
+        console.log(response);
         if (response["status"] == "success") {
           toastMessage("success", "Campus edited successfully");
           setSchools((current) => response.schools);
@@ -181,7 +191,7 @@ function EditCampus() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {campus ? (
+              {campus && campusSections != null ? (
                 <form
                   method="post"
                   id="application-form"
@@ -194,7 +204,7 @@ function EditCampus() {
                       <Input
                         type="text"
                         label={"Campus Name"}
-                        value={campus.name}
+                        value={EditCampusForm.name}
                         className=""
                         name="campus-name"
                         required
@@ -213,7 +223,9 @@ function EditCampus() {
                         label={"Sections"}
                         required
                         name={"sections"}
-                        selected={campusSections}
+                        selected={
+                          campusSections.options.length ? campusSections : false
+                        }
                         id={"sections"}
                         title={"Select Section"}
                         options={sectionsList}

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useUserContext } from "../../contexts/UserContext";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
@@ -52,7 +52,20 @@ function UploadSchoolLogo() {
         setIsLoading(() => false);
       });
   };
+  const [btnDisabled, setBtnStatus] = useState(true);
 
+  useEffect(() => {
+    let emptyFields = 0;
+    Object.entries(uploadSchoolLogoForm).forEach((entry) => {
+      const [key, value] = entry;
+      if (!value) {
+        emptyFields++;
+      }
+    });
+
+    if (emptyFields) setBtnStatus(() => true);
+    else setBtnStatus(() => false);
+  }, [uploadSchoolLogoForm]);
   return (
     <section className="md:p-3 p-2">
       <div className="">
@@ -113,12 +126,20 @@ function UploadSchoolLogo() {
                   </div>
                 </div>
 
-                <p className=" mt-10 text-center">
+                <p className=" mt-10 text-center flex flex-col gap-2">
                   <Button
+                     disabled={btnDisabled}
                     className=""
                     name="register"
                     value="Register"
                     text={"Upload Logo"}
+                  />
+
+                  <Button
+                    onClick={() => navigate(`/sms/admin/school/${schoolId}`)}
+                    variant={"text"}
+                    text={"Skip"}
+                    type={'button'}
                   />
                 </p>
               </form>

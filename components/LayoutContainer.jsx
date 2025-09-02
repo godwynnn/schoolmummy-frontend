@@ -56,8 +56,8 @@ function LayoutContainer({
           />
         </div>
         <div className=" relative flex-1 lg:ml-78" ref={headerWidthRef}>
-          <div className="mt-16">
-            <div className={`pb-32  ${className}`}>
+          <div className="pt-16">
+            <div className={`${className}`}>
               <Outlet></Outlet>
             </div>
           </div>

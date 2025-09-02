@@ -12,6 +12,7 @@ import { useModalContext } from "../../contexts/ModalContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSectionsContext } from "../../contexts/admin/SectionsContext";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
+import InfoCard from "../../components/InfoCard";
 
 function SetCampusLocation() {
   const { setModalStatus } = useModalContext();
@@ -19,6 +20,15 @@ function SetCampusLocation() {
   const schoolId = params.sid;
   const campusId = params.cid;
   const { setSchools } = useSchoolsContext();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    // Check user agent for mobile devices
+    const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+    if (/android/i.test(userAgent) || /iPhone|iPad|iPod/i.test(userAgent)) {
+      setIsMobile(true);
+    }
+  }, []);
 
   const [setCampusLocationForm, setSetCampusLocationForm] = useState({
     longitude: "",
@@ -27,8 +37,6 @@ function SetCampusLocation() {
     campus_id: campusId,
   });
 
-  console.log(setCampusLocationForm)
-  
   const { coords, isGeolocationAvailable, isGeolocationEnabled, getPosition } =
     useGeolocated({
       positionOptions: {
@@ -39,43 +47,43 @@ function SetCampusLocation() {
       suppressLocationOnMount: true,
     });
 
-  // useEffect(() => {
-  //   if (schools) {
-  //     setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);
-  //   }
-  // }, [schools]);
-
   useEffect(() => {
-    setModalStatus(() => ({
-      onAccept: getPosition,
-      isOpen: true,
-      title:
-        "Important Notice: Location Permission Requirement for Clock In/Out",
-      content: (
-        <div>
-          <p>
-            To ensure accurate and secure location-based{" "}
-            <strong>clock in and clock out </strong>
-            for students and staff at your school, you are required to{" "}
-            <strong>grant location permission</strong> on this application.
-            This enhances accountability and prevents misuse. For best accuracy,{" "}
-            <strong>this action must be performed using a mobile phone (Android or iOS)</strong>,
-            not a laptop.
-          </p>
-          <div className="mt-5 text-center">
-            <Button
-              text={"Grant Permission"}
-              onClick={() => {
-                setModalStatus(() => ({ isOpen: false }));
-                getPosition();
-              }}
-            />
+    if(isMobile ){
+
+      setModalStatus(() => ({
+        onAccept: getPosition,
+        isOpen: true,
+        title:
+          "Important Notice: Location Permission Requirement for Clock In/Out",
+        content: (
+          <div>
+            <p>
+              To ensure accurate and secure location-based{" "}
+              <strong>clock in and clock out </strong>
+              for students and staff at your school, you are required to{" "}
+              <strong>grant location permission</strong> on this application. This
+              enhances accountability and prevents misuse. For best accuracy,{" "}
+              <strong>
+                this action must be performed using a mobile phone (Android or
+                iOS)
+              </strong>
+              , not a laptop.
+            </p>
+            <div className="mt-5 text-center">
+              <Button
+                text={"Grant Permission"}
+                onClick={() => {
+                  setModalStatus(() => ({ isOpen: false }));
+                  getPosition();
+                }}
+              />
+            </div>
           </div>
-        </div>
-      ),
-      status: "danger",
-    }));
-  }, []);
+        ),
+        status: "danger",
+      }));
+    }
+  }, [isMobile]);
 
   useEffect(() => {
     // alert(coords.longitude);
@@ -142,39 +150,46 @@ function SetCampusLocation() {
         <div className="flex items-center flex-col">
           <div className="border-gray-300 border p-10 rounded-2xl md:w-lg text-center">
             <p className=" text-2xl font-semibold mt-5">Set Campus Location</p>
-            <p className="mt-10 font-semibold">Obtained Location</p>
-            <p className="mt-5">
-              Longitude:{" "}
-              <span className="px-2 p-1 bg-blue-50 rounded-lg">
-                {setCampusLocationForm.longitude}
-              </span>{" "}
-            </p>
-            <p>
-              Latitude:{" "}
-              <span className="px-2 p-1 bg-blue-50 rounded-lg">
-                {setCampusLocationForm.latitude}
-              </span>
-            </p>
 
-            <div className="mt-4 p-3">
-              <form
-                method="post"
-                id="application-form"
-                encType="multipart/form-data"
-                className="register"
-                onSubmit={submitsetCampusLocationForm}
-              >
-                <p className=" mt-10 text-center">
-                  <Button
-                    disabled={submitBtnDisabled}
-                    className=""
-                    name="register"
-                    value="Register"
-                    text={"Submit"}
-                  />
+            {isMobile ? (
+              <>
+                <p className="mt-10 font-semibold">Obtained Location</p>
+                <p className="mt-5">
+                  Longitude:{" "}
+                  <span className="px-2 p-1 bg-blue-50 rounded-lg">
+                    {setCampusLocationForm.longitude}
+                  </span>{" "}
                 </p>
-              </form>
-            </div>
+                <p>
+                  Latitude:{" "}
+                  <span className="px-2 p-1 bg-blue-50 rounded-lg">
+                    {setCampusLocationForm.latitude}
+                  </span>
+                </p>
+
+                <div className="mt-4 p-3">
+                  <form
+                    method="post"
+                    id="application-form"
+                    encType="multipart/form-data"
+                    className="register"
+                    onSubmit={submitsetCampusLocationForm}
+                  >
+                    <p className=" mt-10 text-center">
+                      <Button
+                        disabled={submitBtnDisabled}
+                        className=""
+                        name="register"
+                        value="Register"
+                        text={"Submit"}
+                      />
+                    </p>
+                  </form>
+                </div>
+              </>
+            ) : (
+             <InfoCard status={'info'} message={"Location setting is only available on mobile devices."} />
+            )}
           </div>
         </div>
       </div>

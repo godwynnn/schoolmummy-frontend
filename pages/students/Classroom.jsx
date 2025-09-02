@@ -49,14 +49,13 @@ export default function VirtualClassroom() {
   const [data, setData] = useState(null);
 
   const {
-    ref: chatUI,
-    width: chatUIWidth,
-    height: headerHeight,
+    ref: classRoomUI,
+    width: classRoomUIWidth,
   } = useResizeObserver();
-  console.log(chatUIWidth)
+
   return (
 
-    <div className="h-screen flex flex-col bg-gray-900" ref={chatUI}>
+    <div className="h-screen flex flex-col bg-gray-900" ref={classRoomUI}>
       {/* Header */}
 
       {/* Tabs */}
@@ -70,7 +69,7 @@ export default function VirtualClassroom() {
           <div
             className="fixed text-white bg-gray-900 z-10
             "
-            style={{ width: chatUIWidth }}
+            style={{ width: classRoomUIWidth }}
           >
             <div className="border-b p-4 z-20">
               <div className="flex items-center gap-3">
@@ -107,11 +106,11 @@ export default function VirtualClassroom() {
               )}
             </TabsHeader>
           </div>
-          <TabsBody>
+          <TabsBody className="">
             {data.map(
               ({ value, content, hide }) =>
                 !hide && (
-                  <TabPanel key={value} value={value}>
+                  <TabPanel className="p-0" key={value} value={value}>
                     {content}
                   </TabPanel>
                 )

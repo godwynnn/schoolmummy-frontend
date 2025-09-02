@@ -13,6 +13,7 @@ import { useSectionsContext } from "../../contexts/admin/SectionsContext";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
 import CircularLoading from "../../components/CircularLoading";
+import { usePlanContext } from "../../contexts/PlanContext";
 
 function AddCampus() {
 
@@ -131,6 +132,8 @@ function AddCampus() {
         setIsLoading(() => false);
       });
   };
+
+  const {plan} = usePlanContext()
   return (
     school ?
         <PageUpgradeWrapper
@@ -250,6 +253,7 @@ function AddCampus() {
         </div>
       </div>
     </section>}
+    plan={plan}
           text={'Upgrade now to add more campuses'}
       plans={[{ name: "free", limit: 1 },{ name: "basic", limit: -1 },{ name: "premium", limit: -1 }]}
       used={school.campuses.length}

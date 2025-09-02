@@ -31,6 +31,10 @@ import Jobs from "../pages/admin/Job";
 import { SMS } from "../pages/admin/sms";
 import Home from "../pages/admin/Home";
 import StudentReport from "../pages/admin/StudentReport";
+import ChangeSchoolLogo from "../pages/admin/ChangeSchoolLogo";
+import CampusAttendance from "../pages/admin/CampusAttendance";
+import ReportPins from "../components/admin/ReportPins";
+import CampusSettings from "../pages/admin/CampusSettings";
 
 const AdminRoutes = (
   <Route
@@ -46,6 +50,7 @@ const AdminRoutes = (
       <Route path="schools" element={<Schools />} />
       <Route path="jobs" element={<Jobs />} />
       <Route path="school/upload-logo/:sid" element={<UploadSchoolLogo />} />
+      <Route path="school/change-logo/:sid" element={<ChangeSchoolLogo />} />
       <Route path="campus/upload-photo" element={<UploadCampusPhoto />} />
       <Route path="school/:id" element={<School />} />
       <Route path="join-request/:id" element={<JoinRequest />} />
@@ -54,6 +59,15 @@ const AdminRoutes = (
       <Route path="teacher/profile/:id" element={<Teacher />} />
       <Route path="teacher/profile/:sid/:id" element={<Teacher />} />
       <Route path="campus/:sid/:cid" element={<Campus />} />
+      <Route path="campus/tools/pins/:sid/:cid" element={<ReportPins />} />
+      <Route
+        path="campus/tools/settings/:sid/:cid"
+        element={<CampusSettings />}
+      />
+      <Route
+        path="campus/tools/attendance/:sid/:cid"
+        element={<CampusAttendance />}
+      />
       <Route
         path="campus/set-location/:sid/:cid"
         element={<SetCampusLocation />}
@@ -69,8 +83,14 @@ const AdminRoutes = (
       <Route path="school/add-campus/:id" element={<AddCampus />} />
       <Route path="add-school/" element={<AddSchool />} />
       <Route path="add-student/:sid/:cid" element={<AddStudent />} />
-      <Route path="student/profile/edit/:scid/:stid" element={<EditStudent />} />
-      <Route path="student/report/:scid/:stid/:rid" element={<StudentReport />} />
+      <Route
+        path="student/profile/edit/:scid/:stid"
+        element={<EditStudent />}
+      />
+      <Route
+        path="student/report/:scid/:stid/:rid"
+        element={<StudentReport />}
+      />
     </Route>
     <Route path="profile" element={<AdminProfile />} />
     <Route path="comingsoon" element={<ComingSoon />} />
