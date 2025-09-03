@@ -31,7 +31,7 @@ export default function VirtualClassroom() {
     width: classRoomUIWidth,
   } = useResizeObserver();
   const {studentProfile} = useStudentProfileContext()
-
+  document.title = `E-Classroom - SchoolMummy`
   useEffect(() => {
     if (studentProfile) {
       setData(() => [
