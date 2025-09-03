@@ -8,37 +8,39 @@ function CampusTools({ campus, school }) {
       title: "Report PINs",
       icon: <Pin className="text-green-600" />,
       url: `/sms/admin/campus/tools/pins/${school.id}/${campus.id}`,
-      // desc:""
+      desc:"Create, print or download Report PINs",
+      color:'border-green-200'
     },
     {
       title: "Attendance",
+      color: "border-purple-200",
       icon: <DirectionsWalk className="text-purple-600" />,
       url: `/sms/admin/campus/tools/attendance/${school.id}/${campus.id}`,
-      // desc:""
+      desc:"Manage campus attendance settings and records"
     },
     {
       title: "Settings",
       icon: <SettingsOutlined className="text-gray-600" />,
       url: `/sms/admin/campus/tools/settings/${school.id}/${campus.id}`,
-
-      // desc:""
+      color:'border-gray-200',
+      desc:"Change campus profile and other settings"
     },
   ];
   return (
     <div>
-      <div className="grid md:grid-cols-3 gap-10 max-w-7xl mx-auto">
+      <div className="grid md:grid-cols-3 gap-5 max-w-7xl mx-auto">
         {tools.map((tool, idx) => (
-          <Link
-            to={tool.url}
-            key={idx}
-            className="relative p-4 rounded-2xl shadow-md hover:scale-105 transition-transform duration-300"
-          >
-            <p className=""> {tool.icon}</p>
-            <h3 className="text-lg font-semibold text-gray-800 mb-2">
-              {tool.title}
-            </h3>
-            {/* <p className="text-gray-300 text-sm">{tool.desc}</p> */}
-          </Link>
+            <Link
+              to={tool.url}
+              key={idx}
+              className={`relative p-4 rounded-2xl hover:scale-101 transition-transform duration-300 border bg-neutral-50 hover:bg-neutral-100 ${tool.color ? tool.color : 'border-neutral-200'}`}
+            >
+              <p className=""> {tool.icon}</p>
+              <h3 className="text-lg font-semibold text-gray-800">
+                {tool.title}
+              </h3>
+              <p className="text-gray-600 text-xs">{tool.desc}</p>
+            </Link>
         ))}
       </div>
     </div>

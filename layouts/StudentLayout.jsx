@@ -35,7 +35,7 @@ function StudentLayout() {
     {
       title: "E-Classroom",
       icon: CastForEducationOutlined,
-      to: "/student/comingsoon",
+      to: "/student/classroom",
     },
     { title: "Community", icon: UserGroupIcon, to: "/community" },
     { title: "CBT", icon: ComputerDesktopIcon, to: "/student/comingsoon" },

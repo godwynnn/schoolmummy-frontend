@@ -19,39 +19,40 @@ import Chat from "./components/Chat";
 import Assignments from "./components/Assignments";
 import Participants from "./components/Participants";
 import useResizeObserver from "use-resize-observer";
+import { useStudentProfileContext } from "../../contexts/student/StudentContext";
+const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 export default function VirtualClassroom() {
-  const { user } = useUserContext();
-
-  useEffect(() => {
-    if (user) {
-      setData(() => [
-        {
-          label: "Chat",
-          value: "chat",
-          content: <Chat />,
-        },
-        {
-          label: "Assignments",
-          value: "assignments",
-          content: <Assignments />,
-        },
-        {
-          label: "Participants",
-          value: "participants",
-          content: <Participants />,
-        },
-      ]);
-    }
-  }, [user]);
-
   const [activeTab, setActiveTab] = useState("chat");
   const [data, setData] = useState(null);
-
+  
   const {
     ref: classRoomUI,
     width: classRoomUIWidth,
   } = useResizeObserver();
+  const {studentProfile} = useStudentProfileContext()
+
+  useEffect(() => {
+    if (studentProfile) {
+      setData(() => [
+        {
+          label: "Chat",
+          value: "chat",
+          content: studentProfile ? <Chat profile={studentProfile} /> : <CircularLoading />,
+        },
+        // {
+        //   label: "Assignments",
+        //   value: "assignments",
+        //   content: <Assignments />,
+        // },
+        // {
+        //   label: "Participants",
+        //   value: "participants",
+        //   content: <Participants />,
+        // },
+      ]);
+    }
+  }, [studentProfile]);
 
   return (
 
@@ -73,11 +74,11 @@ export default function VirtualClassroom() {
           >
             <div className="border-b p-4 z-20">
               <div className="flex items-center gap-3">
-                <Avatar img="https://i.pravatar.cc/100?img=10" rounded />
+                <Avatar img={ENDPOINT+studentProfile.student.passport_photograph} rounded />
                 <div>
-                  <div className="text-lg font-semibold">Virtual Classroom</div>
+                  <div className="text-lg font-semibold">{studentProfile.school.name}</div>
                   <div className="text-xs text-gray-500">
-                    React Basics • Week 3
+                    {studentProfile.class.section.name} {studentProfile.class.index}
                   </div>
                 </div>
               </div>

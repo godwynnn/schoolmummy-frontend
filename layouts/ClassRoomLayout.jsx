@@ -18,6 +18,7 @@ import {
 } from "@mui/icons-material";
 import { ReportsContextProvider } from "../contexts/student/ReportContext";
 import ClassRoomLayoutContainer from "../components/ClassRoomContainerContainer";
+import { StudentProfileContextProvider } from "../contexts/student/StudentContext";
 
 function ClassRoomLayout() {
   const { user } = useUserContext();
@@ -49,11 +50,13 @@ function ClassRoomLayout() {
     <>
       <SchoolsContextProvider>
         <ReportsContextProvider>
+          <StudentProfileContextProvider>
           <ClassRoomLayoutContainer
             menuItems={menuItems}
             Header={Header}
             userAccountMenuItems={userAccountMenuItems}
           />
+          </StudentProfileContextProvider>
         </ReportsContextProvider>
       </SchoolsContextProvider>
     </>

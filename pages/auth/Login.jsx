@@ -39,7 +39,9 @@ function Login() {
           toastMessage("success", "Logged in successfully");
           navigate("/");
           setIsLoading(() => false);
-        } else if (response.in_active) {
+        }
+        else if(response.error) toastMessage("error",response.error);
+        else if (response.in_active) {
           navigate("/auth/verify-email", { state: response.user });
         } else if (response.error) {
           // toastMessage("error", response.error);
