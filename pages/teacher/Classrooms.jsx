@@ -15,9 +15,9 @@ function Classrooms() {
             <div className="mt-10">
               <div className="mt-10 w-full">
                 {teacherProfiles != null ? (
-                  teacherProfiles && teacherProfiles?.class_profiles.length > 0 ? (
+                  teacherProfiles && teacherProfiles?.class_profiles?.length > 0 ? (
                     <div className="w-full flex flex-row flex-1 flex-wrap gap-2">
-                      {teacherProfiles?.class_profiles.map((profile, index) => (
+                      {teacherProfiles?.class_profiles?.map((profile, index) => (
                         <ClassroomCard classProfile={profile}  school={profile.school} campus={profile.campus} key={profile.school+profile.campus+profile.class.id} />
                       ))}
                     </div>
