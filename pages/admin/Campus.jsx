@@ -30,6 +30,7 @@ function Campus() {
   const campusId = params.cid;
   document.title = `${campus?.name} - SchoolMummy`;
 
+
   useEffect(() => {
     if (schools) {
       setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);

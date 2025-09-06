@@ -10,12 +10,24 @@ import useResizeObserver from "use-resize-observer";
 import { GET, POST } from "../../../utils/request";
 import CircularLoading from "../../../components/CircularLoading";
 import toastMessage from "../../../utils/toast";
+import {
+  FaFilePdf,
+  FaFileWord,
+  FaFilePowerpoint,
+  FaFileExcel,
+} from "react-icons/fa";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 const Chat = ({ profile }) => {
   const [messages, setMessages] = useState(null);
   const [file, setFile] = useState(null);
+  const fileRef = useRef(null);
+  const chatRef = useRef(null);
+
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [isAtBottom, setIsAtBottom] = useState(true);
+
   const [newMessage, setNewMessage] = useState({
     text: "",
     file: "",
@@ -24,15 +36,8 @@ const Chat = ({ profile }) => {
     classroom_class: profile.class.id,
     sender: profile.user.id,
   });
-  const chatRef = useRef(null);
-  const lastMessageRef = useRef(null);
-  const fileRef = useRef(null);
 
-  const [showScrollBtn, setShowScrollBtn] = useState(false);
-  const [unreadCount, setUnreadCount] = useState(0);
-  const [autoScroll, setAutoScroll] = useState(true);
-
-  // Polling every 5s
+  // Poll messages
   useEffect(() => {
     if (profile) {
       function fetchMessages() {
@@ -44,80 +49,55 @@ const Chat = ({ profile }) => {
             classroom_class: profile.class.id,
           },
         }).then((response) => {
-          const updateMessages = () => {
-            const sorted = [...response.messages].sort(
-              (a, b) =>
-                new Date(a.date_time_added) - new Date(b.date_time_added)
-            );
-            setMessages((prev) => {
-              if (chatRef.current) {
-                const { scrollTop, scrollHeight, clientHeight } =
-                  chatRef.current;
-                const atBottom = scrollHeight - (scrollTop + clientHeight) < 50;
-
-                if (!atBottom && prev && sorted.length > prev.length) {
-                  setUnreadCount((c) => c + (sorted.length - prev.length));
-                }
-              }
-              return sorted;
-            });
-          };
           if (response.messages) {
-            if (messages) {
-              if (messages.length != response.messages.length) {
-                updateMessages();
-              }
-            } else {
-              updateMessages();
+            // if new messages arrived
+            if (
+              messages &&
+              response.messages.length > messages.length &&
+              !isAtBottom
+            ) {
+              setUnreadCount(
+                (count) => count + (response.messages.length - messages.length)
+              );
             }
-          } else if (response.error) toastMessage("error", response.error);
+            setMessages(() => response.messages);
+          } else if (response.error) {
+            toastMessage("error", response.error);
+          }
         });
       }
-
-      fetchMessages(); // initial
+      fetchMessages();
       const interval = setInterval(fetchMessages, 5000);
       return () => clearInterval(interval);
     }
-  }, [profile]);
-
-  // Auto scroll
-  useEffect(() => {
-    if (messages && messages.length) {
-      if (autoScroll && lastMessageRef.current) {
-        lastMessageRef.current.scrollIntoView({ behavior: "smooth" });
-        setUnreadCount(0);
-      }
-    }
-  }, [messages, autoScroll]);
+  }, [profile, messages, isAtBottom]);
 
   const send = () => {
-    if (!newMessage.text.trim() && !file) return;
+    if (!newMessage.text.trim() && !newMessage.file) return;
 
+    const now = new Date();
     const newMsg = {
       id: Date.now(),
       user: profile.user,
       sender: profile.user,
       text: newMessage.text.trim(),
-      time: new Date().toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
-      date_time_added: new Date().toISOString(),
-      avatar: profile.user.avatar || null,
+      file: newMessage.file,
+      is_teacher: profile.user.is_teacher,
+      is_student: profile.user.is_student,
+      date_time_added: now.toISOString(),
     };
-
     setMessages((prev) => [...prev, newMsg]);
+
+    const newMessageFormData = new FormData();
+    Object.entries(newMessage).forEach(([key, value]) => {
+      newMessageFormData.append(key, value);
+    });
+    setNewMessage((curr) => ({ ...curr, text: "", file: "" }));
     setFile(null);
-
-    const formData = new FormData();
-    Object.entries(newMessage).forEach(([k, v]) => formData.append(k, v));
-    formData.append("file", newMessage.file);
-
-    setNewMessage((c) => ({ ...c, text: "", file: "" }));
 
     POST({
       url: "/classroom/classroom-messages",
-      body: formData,
+      body: newMessageFormData,
       headersObj: {
         Accept: "application/json",
         "content-type": "multipart/form-data",
@@ -125,27 +105,85 @@ const Chat = ({ profile }) => {
     })
       .then((response) => {
         if (response.status === "success") {
-          const sorted = [...response.messages].sort(
-            (a, b) => new Date(a.date_time_added) - new Date(b.date_time_added)
-          );
-          setMessages(sorted);
+          setMessages(response.messages);
         } else if (response.status === "error") {
           toastMessage("error", response.error);
         }
       })
-      .catch((err) => toastMessage("error", err));
+      .catch((error) => toastMessage("error", error));
   };
 
   const scrollToBottom = () => {
-    if (lastMessageRef.current) {
-      lastMessageRef.current.scrollIntoView({ behavior: "smooth" });
-    }
-    setAutoScroll(true);
-    setShowScrollBtn(false);
+    chatRef.current?.scrollTo({
+      top: chatRef.current.scrollHeight,
+      behavior: "smooth",
+    });
     setUnreadCount(0);
+    setIsAtBottom(true);
   };
 
-  // Date label formatter
+  const renderFilePreview = (msg) => {
+    if (!msg.file) return null;
+    if (msg.file.match(/\.(jpeg|jpg|png)$/i)) {
+      return (
+        <img
+          src={ENDPOINT + msg.file}
+          alt="attachment"
+          className="max-w-[200px] rounded-lg cursor-pointer"
+        />
+      );
+    } else if (msg.file.match(/\.pdf$/i)) {
+      return (
+        <a
+          href={ENDPOINT + msg.file}
+          download
+          className="flex items-center gap-2 text-red-500"
+        >
+          <FaFilePdf size={20} /> Download PDF
+        </a>
+      );
+    } else if (msg.file.match(/\.docx?$/i)) {
+      return (
+        <a
+          href={ENDPOINT + msg.file}
+          download
+          className="flex items-center gap-2 text-blue-500"
+        >
+          <FaFileWord size={20} /> Download Word
+        </a>
+      );
+    } else if (msg.file.match(/\.pptx?$/i)) {
+      return (
+        <a
+          href={ENDPOINT + msg.file}
+          download
+          className="flex items-center gap-2 text-orange-500"
+        >
+          <FaFilePowerpoint size={20} /> Download PowerPoint
+        </a>
+      );
+    } else if (msg.file.match(/\.xlsx?$/i)) {
+      return (
+        <a
+          href={ENDPOINT + msg.file}
+          download
+          className="flex items-center gap-2 text-green-500"
+        >
+          <FaFileExcel size={20} /> Download Excel
+        </a>
+      );
+    }
+    return (
+      <a
+        href={ENDPOINT + msg.file}
+        download
+        className="flex items-center gap-2 text-gray-500"
+      >
+        📎 Download File
+      </a>
+    );
+  };
+
   const formatDateHeader = (dateStr) => {
     const msgDate = new Date(dateStr);
     const today = new Date();
@@ -165,11 +203,11 @@ const Chat = ({ profile }) => {
         ref={chatRef}
         onScroll={(e) => {
           const { scrollTop, scrollHeight, clientHeight } = e.target;
-          const atBottom = scrollHeight - (scrollTop + clientHeight) < 50;
-          setAutoScroll(atBottom);
-          setShowScrollBtn(!atBottom);
+          const atBottom = scrollTop + clientHeight >= scrollHeight - 50;
+          setIsAtBottom(atBottom);
+          if (atBottom) setUnreadCount(0);
         }}
-        className="flex-1 overflow-y-auto p-4 space-y-3 pb-24"
+        className="flex-1 overflow-y-auto p-4 space-y-3 pb-32"
       >
         {messages != null ? (
           messages.length ? (
@@ -179,11 +217,15 @@ const Chat = ({ profile }) => {
                 const prev = messages[i - 1];
                 const isFirst = !prev || prev.sender.id !== msg.sender.id;
                 const alignRight = msg.sender.id === profile.user.id;
+
                 const msgDate = new Date(msg.date_time_added);
                 const msgDateStr = msgDate.toDateString();
-
                 const showDateHeader = lastDate !== msgDateStr;
                 lastDate = msgDateStr;
+
+                let bubbleClass = "bg-gray-100 text-gray-900"; // student default
+                if (alignRight) bubbleClass = "bg-green-500 text-white";
+                else if (msg.is_teacher) bubbleClass = "bg-blue-100 text-gray-900";
 
                 return (
                   <React.Fragment key={msg.id}>
@@ -198,12 +240,10 @@ const Chat = ({ profile }) => {
                       className={`flex ${
                         alignRight ? "justify-end" : "justify-start"
                       }`}
-                      ref={i === messages.length - 1 ? lastMessageRef : null}
                     >
-                      {/* Avatar */}
-                      {isFirst && msg.avatar && !alignRight ? (
+                      {isFirst && msg.sender.avatar && !alignRight ? (
                         <Avatar
-                          img={ENDPOINT + msg.avatar}
+                          img={ENDPOINT + msg.sender.avatar}
                           rounded
                           size="sm"
                           className="mr-2 mt-1"
@@ -217,42 +257,28 @@ const Chat = ({ profile }) => {
                           alignRight ? "items-end" : "items-start"
                         }`}
                       >
-                        {/* Sender name */}
                         {isFirst && !alignRight && (
                           <div className="text-xs font-medium text-gray-600 mb-1">
                             {msg.user.first_name} {msg.user.last_name}
                           </div>
                         )}
-
-                        {/* Bubble */}
-                        <div
-                          className={`${
-                            alignRight
-                              ? "bg-green-500 text-white"
-                              : "bg-gray-100 text-gray-900"
-                          } px-3 py-2 rounded-lg`}
-                        >
+                        <div className={`${bubbleClass} px-3 py-2 rounded-lg`}>
                           {msg.text && (
                             <div className="whitespace-pre-wrap text-sm">
                               {msg.text}
                             </div>
                           )}
+                          {renderFilePreview(msg)}
                         </div>
-
-                        {/* Time */}
                         <div
                           className={`text-xs text-gray-400 mt-1 ${
                             alignRight ? "text-right" : "text-left"
                           }`}
                         >
-                          {msg.time ||
-                            new Date(msg.date_time_added).toLocaleTimeString(
-                              [],
-                              {
-                                hour: "2-digit",
-                                minute: "2-digit",
-                              }
-                            )}
+                          {new Date(msg.date_time_added).toLocaleTimeString(
+                            [],
+                            { hour: "2-digit", minute: "2-digit" }
+                          )}
                         </div>
                       </div>
                     </div>
@@ -272,37 +298,30 @@ const Chat = ({ profile }) => {
         )}
       </div>
 
-      {/* Floating "scroll to bottom" button */}
-      {showScrollBtn && (
-        <div className="absolute bottom-20 right-5">
-          <Button
-            color="light"
-            pill
-            size="sm"
-            className="relative shadow-md animate-bounce"
-            onClick={scrollToBottom}
-          >
-            <ArrowDownwardIcon fontSize="small" />
-            {unreadCount > 0 && (
-              <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">
-                {unreadCount > 9 ? "9+" : unreadCount}
-              </span>
-            )}
-          </Button>
-        </div>
+      {/* Floating Scroll Button */}
+      {unreadCount > 0 && (
+        <Button
+          color="light"
+          pill
+          size="sm"
+          className="absolute bottom-56 right-5 shadow-md"
+          onClick={scrollToBottom}
+        >
+          <ArrowDownwardIcon fontSize="small" />
+          <span className="ml-1 text-xs">({unreadCount})</span>
+        </Button>
       )}
 
-      {/* Input */}
       <div
         className="border-t bg-gray-500 p-3 flex flex-col gap-2 fixed bottom-0 shadow-lg"
         style={{ width: chatUIWidth }}
       >
-        {newMessage.file && (
-          <div className="flex items-center gap-2 border rounded-lg p-2 bg-gray-50 w-32">
-            {newMessage.type.startsWith("image") ? (
-              <img src={newMessage.url} alt="preview" className="h-16 rounded" />
+        {file && (
+          <div className="flex items-center gap-2 border rounded-lg p-2 bg-gray-50">
+            {file.type.startsWith("image") ? (
+              <img src={file.url} alt="preview" className="h-16 rounded" />
             ) : (
-              <div className="text-sm">📎 {newMessage.name}</div>
+              <div className="text-sm">📎 {file.name}</div>
             )}
             <Button color="failure" size="xs" onClick={() => setFile(null)}>
               <CloseIcon fontSize="small" />
@@ -310,44 +329,39 @@ const Chat = ({ profile }) => {
           </div>
         )}
         <div className="flex items-center gap-2">
-          {/* <input
+          <input
             type="file"
             ref={fileRef}
             className="hidden"
+            accept=".png,.jpg,.jpeg,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx"
             onChange={(e) => {
               const f = e.target.files?.[0];
-              if (f)
-                setNewMessage((current) => ({
-                  ...current,
-                  file: f,
+              if (f) {
+                setFile({
                   name: f.name,
                   type: f.type,
                   url: URL.createObjectURL(f),
-                }));
+                });
+                setNewMessage((curr) => ({ ...curr, file: f }));
+              }
             }}
-          /> */}
-          {/* <Button
-            color="white"
-            size="sm"
-            onClick={() => fileRef.current?.click()}
-          >
+          />
+          <Button color="white" size="sm" onClick={() => fileRef.current?.click()}>
             <AttachFileIcon fontSize="small" />
-          </Button> */}
+          </Button>
           <TextInput
-            value={newMessage?.text}
+            value={newMessage.text}
             onChange={(e) =>
-              setNewMessage((c) => ({ ...c, text: e.target.value }))
+              setNewMessage((curr) => ({ ...curr, text: e.target.value }))
             }
             placeholder="Type a message…"
             onKeyDown={(e) =>
-              e.key === "Enter" && !e.shiftKey
-                ? (e.preventDefault(), send())
-                : null
+              e.key === "Enter" && !e.shiftKey ? (e.preventDefault(), send()) : null
             }
             style={{ backgroundColor: "#D1D5DB" }}
             className="flex-1"
           />
-          <Button onClick={send} color={"white"}>
+          <Button onClick={send} color="white">
             <SendIcon fontSize="small" />
           </Button>
         </div>
