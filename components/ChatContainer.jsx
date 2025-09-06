@@ -13,7 +13,7 @@ import { ENDPOINT } from "../utils/env";
 
 const ChatContainer = ({ profile }) => {
   const [messages, setMessages] = useState(null);
-  const [file, setFile] = useState(null)
+  const [file, setFile] = useState(null);
   const [newMessage, setNewMessage] = useState({
     text: "",
     file: "",
@@ -44,7 +44,7 @@ const ChatContainer = ({ profile }) => {
 
     // server string path
     if (typeof msg.file === "string") {
-      if (/\.(png|jpe?g|gif|webp)$/i.test(msg.file)) return  ENDPOINT + msg.file;
+      if (/\.(png|jpe?g|gif|webp)$/i.test(msg.file)) return ENDPOINT + msg.file;
       return null; // not an image
     }
 
@@ -66,16 +66,16 @@ const ChatContainer = ({ profile }) => {
   // Build slides (image sources) from current messages
   const buildImageSlidesFromMessages = (msgs) => {
     if (!msgs) return [];
-    const srcs = msgs
-      .map((m) => getMsgImageSrc(m))
-      .filter(Boolean);
+    const srcs = msgs.map((m) => getMsgImageSrc(m)).filter(Boolean);
     // dedupe while preserving order
     const seen = new Set();
-    const slides = srcs.filter((s) => {
-      if (seen.has(s)) return false;
-      seen.add(s);
-      return true;
-    }).map((s) => ({ src: s }));
+    const slides = srcs
+      .filter((s) => {
+        if (seen.has(s)) return false;
+        seen.add(s);
+        return true;
+      })
+      .map((s) => ({ src: s }));
     return slides;
   };
 
@@ -103,7 +103,9 @@ const ChatContainer = ({ profile }) => {
   useEffect(() => {
     return () => {
       createdBlobUrlsRef.current.forEach((b) => {
-        try { URL.revokeObjectURL(b); } catch (_) {}
+        try {
+          URL.revokeObjectURL(b);
+        } catch (_) {}
       });
       createdBlobUrlsRef.current.clear();
     };
@@ -124,9 +126,14 @@ const ChatContainer = ({ profile }) => {
       }).then((response) => {
         if (response.messages) {
           if (messages && !isAtBottom) {
-            setUnreadCount((c) => c + (response.messages.length - messages.length));
+            setUnreadCount(
+              (c) => c + (response.messages.length - messages.length)
+            );
           }
-          setMessages(response.messages);
+          if (messages) {
+            if (!messages.length >= response.messages)
+              setMessages(() => response.messages);
+          } else setMessages(() => response.messages);
         } else if (response.error) {
           toastMessage("error", response.error);
         }
@@ -158,21 +165,28 @@ const ChatContainer = ({ profile }) => {
     const formData = new FormData();
     Object.entries(newMessage).forEach(([k, v]) => formData.append(k, v));
     setNewMessage({ ...newMessage, text: "", file: "" });
-    setFile(null)
+    setFile(null);
     POST({
       url: "/classroom/classroom-messages",
       body: formData,
-      headersObj: { Accept: "application/json", "content-type": "multipart/form-data" },
+      headersObj: {
+        Accept: "application/json",
+        "content-type": "multipart/form-data",
+      },
     })
       .then((response) => {
         if (response.status === "success") setMessages(response.messages);
-        else if (response.status === "error") toastMessage("error", response.error);
+        else if (response.status === "error")
+          toastMessage("error", response.error);
       })
       .catch((err) => toastMessage("error", err));
   };
 
   const scrollToBottom = () => {
-    chatRef.current?.scrollTo({ top: chatRef.current.scrollHeight, behavior: "smooth" });
+    chatRef.current?.scrollTo({
+      top: chatRef.current.scrollHeight,
+      behavior: "smooth",
+    });
     setUnreadCount(0);
     setIsAtBottom(true);
   };
@@ -187,8 +201,8 @@ const ChatContainer = ({ profile }) => {
           setIsAtBottom(atBottom);
           if (atBottom) setUnreadCount(0);
         }}
-        className="flex-1 overflow-y-auto p-4 space-y-3 fixed bottom-16 top-28"
-        style={{width:chatUIWidth}}
+        className="flex-1 overflow-y-auto p-4 space-y-3 fixed bottom-16 top-24"
+        style={{ width: chatUIWidth }}
       >
         {messages ? (
           <ChatMessageList
@@ -197,18 +211,33 @@ const ChatContainer = ({ profile }) => {
             onImageClick={handleImageClick} // pass handler
           />
         ) : (
-          <div className="flex items-center justify-center"><CircularLoading /></div>
+          <div className="flex items-center justify-center">
+            <CircularLoading />
+          </div>
         )}
       </div>
 
       {unreadCount > 0 && (
-        <Button color="light" pill size="sm" className="absolute bottom-24 right-5 shadow-md" onClick={scrollToBottom}>
+        <Button
+          color="light"
+          pill
+          size="sm"
+          className="absolute bottom-24 right-5 shadow-md"
+          onClick={scrollToBottom}
+        >
           <ArrowDownwardIcon fontSize="small" />
           <span className="ml-1 text-xs">({unreadCount})</span>
         </Button>
       )}
 
-      <ChatInput newMessage={newMessage} setNewMessage={setNewMessage} sendMessage={sendMessage} file={file} setFile={setFile} chatUIWidth={chatUIWidth} />
+      <ChatInput
+        newMessage={newMessage}
+        setNewMessage={setNewMessage}
+        sendMessage={sendMessage}
+        file={file}
+        setFile={setFile}
+        chatUIWidth={chatUIWidth}
+      />
 
       {/* Lightbox with next/prev support */}
       <Lightbox

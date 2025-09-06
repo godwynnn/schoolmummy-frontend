@@ -29,8 +29,12 @@ import SetCampusLocation from "../pages/teacher/SetCampusLocation";
 import ReportPins from "../components/admin/ReportPins";
 import CampusSettings from "../components/teacher/CampusSettings";
 import CampusAttendance from "../pages/teacher/CampusAttendance";
+import ClassRoom from "../pages/teacher/Classroom";
+import Classrooms from "../pages/teacher/Classrooms";
+import TeacherClassRoomLayout from "../layouts/TeacherClassRoomLayout";
 
 const TeacherRoutes = (
+  <>
   <Route
     path="/sms/teacher"
     element={<Authenticator element={<TeacherLayoutWrapper />} />}
@@ -65,9 +69,23 @@ const TeacherRoutes = (
     <Route path="profile" element={<TeacherProfile />} />
     <Route path="profile/edit" element={<EditProfessionalProfile />} />
     <Route path="job" element={<Job />} />
+   <Route path="classrooms" element={<Classrooms />} />
     <Route path="comingsoon" element={<ComingSoon />} />
     <Route path="*" element={<PageNotFound />} />
   </Route>
+  <Route
+    path="sms/teacher"
+    element={
+      <Authenticator element={<TeacherClassRoomLayout />} />
+    }
+  >
+   
+    <Route path="classroom/:sid/:cpid/:clid" element={<ClassRoom />} />
+    <Route path="comingsoon" element={<ComingSoon />} />
+      <Route path="*" element={<PageNotFound />} />
+  
+  </Route>
+  </>
 );
 
 export default TeacherRoutes;

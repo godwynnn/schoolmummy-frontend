@@ -38,7 +38,6 @@ function Class() {
         params: { campus_profile_id: campusProfileId, school_profile_id: schoolProfileId, class_id:classId },
       }).then((response) => {
         if (response.profiles) {
-          console.log(response.profiles)
           setCampusProfile(() => response.profiles.campus_profile);
           setSchoolProfile(() => response.profiles.school_profile);
           setClassProfile(() => response.profiles.class_profile);
