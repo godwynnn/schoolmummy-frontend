@@ -18,11 +18,11 @@ export const SectionsContextProvider = ({ children }) => {
         }
     }
 
-    useEffect(() => {
-        if (user) {
-            getSections()
-        }
-    }, [user])
+    // useEffect(() => {
+    //     if (user) {
+    //         getSections()
+    //     }
+    // }, [user])
 
     return (
         <sectionsContext.Provider value=

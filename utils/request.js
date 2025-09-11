@@ -1,9 +1,10 @@
 import axios from "axios";
 import toastMessage from "./toast";
+
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
+// ----- UTILS -----
 function getCSRFToken(name) {
-  // alert("ALL COOKIES: " + document.cookie);
   let cookieValue = null;
   if (document.cookie && document.cookie !== "") {
     const cookies = document.cookie.split(";");
@@ -18,94 +19,109 @@ function getCSRFToken(name) {
   return cookieValue;
 }
 
-const refreshToken = async () => {
-  const response = await axios
-    .post(ENDPOINT + "/auth/token/refresh", {}, { withCredentials: true })
-    .catch((error) => {
-      localStorage.clear();
-      // window.location = "/auth/login";
-    });
-  return response;
+const handleSessionExpired = () => {
+  // Save current path for redirect after login
+  localStorage.setItem("redirectAfterLogin", window.location.pathname);
+
+  localStorage.clear();
+  // toastMessage("error", "Session expired. Please log in again.");
+
+  // Redirect to login page
+  // window.location.href = "/login";
 };
 
-export const GET = async ({ url, params }) => {
-  url = ENDPOINT + url;
-  const headers = { "Content-Type": "application/json" };
-  // token ? (headers["Authorization"] = "Token " + token) : false;
-  const csrftoken = localStorage.getItem("csrfToken");
+const refreshToken = async () => {
+  try {
+    const response = await axios.post(
+      ENDPOINT + "/auth/token/refresh",
+      {},
+      { withCredentials: true }
+    );
+    return response;
+  } catch (error) {
+    handleSessionExpired();
+    return null;
+  }
+};
 
-  const response = await axios
-    .get(url, { withCredentials: true, params: params })
-    .then((response) => {
-      return response?.data;
-    })
-    .catch(async (error) => {
-      if (error.response?.status == 401 || error.response?.status == 403) {
-        localStorage.clear();
-        // window.location = "/auth/login";
-        return error.response;
-      }
-       else if (error.response?.status == 404) {
-        // error.response?.data.error
-        //   ? toastMessage("error", error.response?.data.error)
-        //   : toastMessage("error", "Resource not found");
-        return error.response?.data;
-      }
-       else if (error.response?.status == 400) {
-        // error.response?.data.error
-        //   ? toastMessage("error", error.response?.data.error)
-        //   : toastMessage("error", "Bad Request");
-        return error.response?.data;
+const handleError = (error) => {
+  if (!error.response) {
+    toastMessage("error", "Network error. Please try again.");
+    return { error: "Network error" };
+  }
+
+  const status = error.response?.status;
+  const data = error.response?.data;
+
+  if (status === 401 || status === 403) {
+    return { refreshRequired: true, ...data };
+  } else if (status === 404) {
+    if (data?.error) {
+      toastMessage("error", data.error);
+    } else {
+      toastMessage("error", "Resource not found");
+    }
+    return data;
+  } else if (status === 400) {
+    return data;
+  } else {
+    toastMessage("error", "An error occurred. Try again later");
+    return data;
+  }
+};
+
+// ----- GENERIC REQUEST -----
+const requestWithRetry = async (axiosRequest) => {
+  try {
+    const response = await axiosRequest();
+    return response?.data;
+  } catch (error) {
+    const result = handleError(error);
+
+    if (result.refreshRequired) {
+      const refreshed = await refreshToken();
+      if (refreshed) {
+        try {
+          const retryResponse = await axiosRequest();
+          return retryResponse?.data;
+        } catch (retryError) {
+          return handleError(retryError);
+        }
       } else {
-        // toastMessage("error", "An Error occured. Try again later");
-        return error.response?.data;
+        return { error: "Session expired. Please log in again." };
       }
-    });
-  return response;
+    }
+
+    return result;
+  }
+};
+
+// ----- METHODS -----
+export const GET = async ({ url, params = {} }) => {
+  return requestWithRetry(() =>
+    axios.get(ENDPOINT + url, {
+      withCredentials: true,
+      params,
+    })
+  );
 };
 
 export const POST = async ({
-
   url,
   body = {},
-  token = "",
-  method = "POST",
   headersObj = { "Content-Type": "application/json" },
 }) => {
-  url = ENDPOINT + url;
-  let headers = { ...headersObj };
   const csrftoken = localStorage.getItem("csrfToken");
-  const response = await axios
-    .post(url, body, {
+
+  return requestWithRetry(() =>
+    axios.post(ENDPOINT + url, body, {
       withCredentials: true,
       headers: {
-        ...headers,
+        ...headersObj,
         "X-CSRFToken": csrftoken,
       },
     })
-    .then((response) => {
-      return response?.data;
-    })
-    .catch(async (error) => {
-      if (error.response?.status == 401 || error.response?.status == 403) {
-        localStorage.clear();
-        return error.response?.data;
-      } else if (error.response?.status == 404) {
-        // error.response?.data.error
-        //   ? toastMessage("error", error.response?.data.error)
-        //   : toastMessage("error", "Resource not found");
-        return error.response?.data;
-      } else if (error.response?.status == 400) {
-        // error.response?.data.error
-        //   ? toastMessage("error", error.response?.data.error)
-        //   : toastMessage("error", "Bad Request");
-        return error.response?.data;
-      } else {
-        toastMessage("error", "An Error occured. Try again later");
-        return error.response?.data;
-      }
-    });
-  return response;
+  );
 };
 
 export const PUT = async ({
@@ -113,40 +129,17 @@ export const PUT = async ({
   body = {},
   headersObj = { "Content-Type": "application/json" },
 }) => {
-  url = ENDPOINT + url;
-  let headers = { ...headersObj };
   const csrftoken = localStorage.getItem("csrfToken");
 
-  const response = await axios
-    .put(url, body, {
+  return requestWithRetry(() =>
+    axios.put(ENDPOINT + url, body, {
       withCredentials: true,
-      headers: { ...headers, "X-CSRFToken": csrftoken },
+      headers: {
+        ...headersObj,
+        "X-CSRFToken": csrftoken,
+      },
     })
-    .then((response) => {
-      return response?.data;
-    })
-    .catch(async (error) => {
-      if (error.response?.status == 401 || error.response?.status == 403) {
-        localStorage.clear();
-        // window.location = "/auth/login";
-
-        return error.response?.data;
-      } else if (error.response?.status == 404) {
-        // error.response?.data.error
-        //   ? toastMessage("error", error.response?.data.error)
-        //   : toastMessage("error", "Resource not found");
-        return error.response?.data;
-      } else if (error.response?.status == 400) {
-        // error.response?.data.error
-        //   ? toastMessage("error", error.response?.data.error)
-        //   : toastMessage("error", "Bad Request");
-        return error.response?.data;
-      } else {
-        toastMessage("error", "An Error occured. Try again later");
-        return error.response?.data;
-      }
-    });
-  return response;
+  );
 };
 
 export const DELETE = async ({
@@ -156,33 +149,14 @@ export const DELETE = async ({
 }) => {
   const csrftoken = localStorage.getItem("csrfToken");
 
-  url = ENDPOINT + url;
-  let headers = { ...headersObj };
-  const response = await axios
-    .delete(url, { withCredentials: true, data: body })
-    .then((response) => {
-      return response?.data;
+  return requestWithRetry(() =>
+    axios.delete(ENDPOINT + url, {
+      withCredentials: true,
+      headers: {
+        ...headersObj,
+        "X-CSRFToken": csrftoken,
+      },
+      data: body,
     })
-    .catch(async (error) => {
-      if (error.response?.status == 401 || error.response?.status == 403) {
-        localStorage.clear();
-        // window.location = "/auth/login";
-
-        return error.response?.data;
-      } else if (error.response?.status == 404) {
-        error.response?.data.error
-          ? toastMessage("error", error.response?.data.error)
-          : toastMessage("error", "Resource not found");
-        return error.response?.data;
-      } else if (error.response?.status == 400) {
-        // error.response?.data.error
-        //   ? toastMessage("error", error.response?.data.error)
-        //   : toastMessage("error", "Bad Request");
-        return error.response?.data;
-      } else {
-        toastMessage("error", "An Error occured. Try again later");
-        return error.response?.data;
-      }
-    });
-  return response;
+  );
 };

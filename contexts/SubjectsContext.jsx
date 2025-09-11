@@ -9,20 +9,21 @@ export const SubjectsContextProvider = ({ children }) => {
   const [subjects, setSubjects] = useState("");
 
   const getSubjects = async () => {
-    let response = await GET({ url: "/academy/subjects" });
-    if (response.status == "success") {
-      setSubjects(() => response.subjects);
-    }
+    GET({ url: "/academy/subjects" }).then((response) => {
+      if (response.status == "success") {
+        setSubjects(() => response.subjects);
+      }
+    });
   };
 
-  useEffect(() => {
-    if (user) {
-      getSubjects();
-    }
-  }, [user]);
+  // useEffect(() => {
+  //   if (user) {
+  //     getSubjects();
+  //   }
+  // }, [user]);
 
   return (
-    <SubjectsContext.Provider value={{ subjects, setSubjects }}>
+    <SubjectsContext.Provider value={{ subjects,getSubjects, setSubjects }}>
       {children}
     </SubjectsContext.Provider>
   );

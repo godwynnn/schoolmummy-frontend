@@ -21,11 +21,7 @@ function PaymentLayout() {
   return (
     <div className="h-full bg-white">
       <div className="p-5">
-        <img
-          src="/algoridm/algoridm-logo.png"
-          className="w-20 md:w-28"
-          alt=""
-        />
+       <img src="/images/logo-full-h.png"  className="w-52 md:w-60" alt="" />
       </div>
       <Outlet></Outlet>
     </div>

@@ -2,7 +2,11 @@ import * as React from "react";
 import { styled } from "@mui/material/styles";
 import Button from "@mui/material/Button";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
+import IconButton from "@mui/material/IconButton";
+import ClearIcon from "@mui/icons-material/Clear";
 import toastMessage from "../utils/toast";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
 
 const VisuallyHiddenInput = styled("input")({
   clip: "rect(0 0 0 0)",
@@ -17,39 +21,112 @@ const VisuallyHiddenInput = styled("input")({
 });
 
 export default function InputFileUpload({ onChange, placeholder, accept }) {
-   const MAX_FILE_SIZE = 50 * 1024 * 1024; // 5MB in bytes
+  const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB in bytes
+  const [file, setFile] = React.useState(null);
+  const [preview, setPreview] = React.useState(null);
+
   const handleChange = (event) => {
-    const file = event.target.files[0];
-    if (file) {
-      if (file.size > MAX_FILE_SIZE) {
+    const selectedFile = event.target.files[0];
+    if (selectedFile) {
+      if (selectedFile.size > MAX_FILE_SIZE) {
         toastMessage(
           "error",
           "File size exceeds 50MB. Please choose a smaller file."
         );
-        event.target.value = null; // Clear the file input
+        event.target.value = null;
         return;
       }
 
-      // Proceed with upload logic
-      onChange(event.target.files[0]);
+      setFile(selectedFile);
+
+      // Generate preview if image
+      if (selectedFile.type.startsWith("image/")) {
+        const reader = new FileReader();
+        reader.onloadend = () => setPreview(reader.result);
+        reader.readAsDataURL(selectedFile);
+      } else {
+        setPreview(null);
+      }
+
+      onChange(selectedFile);
     }
   };
+
+  const handleClear = () => {
+    setFile(null);
+    setPreview(null);
+    onChange(null);
+  };
+
   return (
-    <Button
-      component="label"
-      role={undefined}
-      variant="outlined"
-      tabIndex={-1}
-      startIcon={<CloudUploadIcon />}
-      classes={"bg-red-500"}
-    >
-      <span className="capitalize">{placeholder}</span>
-      <VisuallyHiddenInput
-        type="file"
-        accept={accept}
-        onChange={(event) => handleChange(event)}
-        multiple
-      />
-    </Button>
+    <Box>
+      {/* Upload button */}
+      <Button
+        component="label"
+        role={undefined}
+        variant="outlined"
+        tabIndex={-1}
+        startIcon={<CloudUploadIcon />}
+      >
+        <span className="capitalize">{placeholder}</span>
+        <VisuallyHiddenInput
+          type="file"
+          accept={accept}
+          onChange={handleChange}
+        />
+      </Button>      {/* Preview section */}
+      {file && (
+        <div className="mt-2">
+
+        <Box
+          display="flex"
+          alignItems="center"
+          justifyContent="space-between"
+          mb={2}
+          p={1}
+          border="1px solid #ccc"
+          borderRadius="8px"
+        >
+          {preview ? (
+            <Box display="flex" alignItems="center" gap={1}>
+              <img
+                src={preview}
+                alt="Preview"
+                style={{ width: 60, height: 60, objectFit: "cover", borderRadius: "4px" }}
+              />
+              <Typography
+                variant="body2"
+                sx={{
+                  maxWidth: "200px",
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+              >
+                {file.name}
+              </Typography>
+            </Box>
+          ) : (
+            <Typography
+              variant="body2"
+              sx={{
+                maxWidth: "250px",
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {file.name}
+            </Typography>
+          )}
+          <IconButton size="small" color="error" onClick={handleClear}>
+            <ClearIcon />
+          </IconButton>
+        </Box>
+        </div>
+      )}
+
+
+    </Box>
   );
 }

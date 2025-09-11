@@ -12,21 +12,23 @@ export const SchoolsContextProvider = ({ children }) => {
     const [schools, setSchools] = useState(null)
 
     const getSchools = async () => {
-        let response = await GET({ url: '/academy/schools' })
-        if (response.status == 'success') {
-            setSchools(() => response.schools)
-        }
+        GET({ url: '/academy/schools' }).then((response)=>{
+
+            if (response.status == 'success') {
+                setSchools(() => response.schools)
+            }
+        })
     }
 
-    useEffect(() => {
-        if (user) {
-            getSchools()
-        }
-    }, [user])
+    // useEffect(() => {
+    //     if (user) {
+    //         getSchools()
+    //     }
+    // }, [user])
 
     return (
         <SchoolsContext.Provider value=
-            {{ schools, setSchools }}
+            {{ schools,getSchools, setSchools }}
         >
             {children}
         </SchoolsContext.Provider>

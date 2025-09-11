@@ -16,13 +16,13 @@ export const TermsContextProvider = ({ children }) => {
     });
   };
 
-  useEffect(() => {
-    if (user) {
-      getTerms();
-    }
-    else{
-    }
-  }, [user]);
+  // useEffect(() => {
+  //   if (user) {
+  //     getTerms();
+  //   }
+  //   else{
+  //   }
+  // }, [user]);
 
   return (
     <termsContext.Provider value={{ terms, setTerms }}>

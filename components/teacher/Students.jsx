@@ -26,7 +26,6 @@ function Students({ students, campus, schoolProfile }) {
               <LinkButton
                 text={"Add Student"}
                 to={`/sms/teacher/add-student/${campus?.school}/${campus?.id}`}
-                className="bg-blue-500 rounded-3xl hover:bg-blue-600 text-white p-2 text-sm px-5 shadow-lg"
               />
             }
           />
@@ -34,7 +33,7 @@ function Students({ students, campus, schoolProfile }) {
       )}
       {students ? (
         students?.length > 0 ? (
-          <div className="flex flex-col md:gap-1 gap-1 w-md mt-10">
+          <div className="flex flex-col md:gap-1 gap-1 md:w-md mt-10">
             <SearchInput
               data={students.map((student, _) => ({
                 ...student,

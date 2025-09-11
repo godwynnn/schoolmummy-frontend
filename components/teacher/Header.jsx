@@ -8,7 +8,6 @@ import UserAccountMenu from "../UserAccountMenu";
 
 export default function Header({ menuItems, userAccountMenuItems }) {
   const { user, setUser } = useUserContext();
-  const { plan } = UseTeacherPlanContext();
   return (
     <div
       className={`p-3 text-black justify-between items-center flex-row border-b-1 border-b-gray-200 flex bg-white flex-1 w-full z-10 h-16`}
@@ -16,7 +15,7 @@ export default function Header({ menuItems, userAccountMenuItems }) {
 
       <MobileSideBar menuItems={menuItems} ></MobileSideBar>
       <div className="flex flex-1 items-center ">
-        <div className="text-xs  flex items-center flex-1">
+        {/* <div className="text-xs  flex items-center flex-1">
           {plan ? (
             plan.name.toLowerCase() == "free" ? (
               <div className="p-1 rounded-full bg-gray-200 flex flex-row gap-1 items-center">
@@ -52,7 +51,7 @@ export default function Header({ menuItems, userAccountMenuItems }) {
           ) : (
             false
           )}
-        </div>
+        </div> */}
        <UserAccountMenu menuItems={userAccountMenuItems} />
       </div>
     </div>

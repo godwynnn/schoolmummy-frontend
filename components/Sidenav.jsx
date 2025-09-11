@@ -4,21 +4,19 @@ import SideMenu from "./SideMenu";
 function SideNav({ menuItems }) {
   return (
     <>
-      <div className="w-full bg-white  md:border-r md:border-r-neutral-100 min-h-screen">
-        <div
-          className=" justify-items-center flex flex-col"
-        >
-          <div className="mt-3">
+      <div className="w-full from-white to-gray-100 bg-gradient-to-b  md:border-r px-2 md:border-r-neutral-100 h-screen justify-items-center flex flex-col">
+
+          <div className="md:mt-15 mt-5 px-3">
             <Link to={menuItems && menuItems?.filter((item,_)=>item.title == 'Dashboard')[0]?.to || '/'} className="">
-              <img src="/images/logo-full-h.png"  className="w-52 md:w-60" alt="" />
+              <img src="/images/logo-full-h.png"  className="w-40 md:w-40" alt="" />
             </Link>
           </div>
 
-          <div className="mt-5">
+          <div className="mt-2">
             <SideMenu menuItems={menuItems} />
           </div>
         </div>
-      </div>
+      
     </>
   );
 }

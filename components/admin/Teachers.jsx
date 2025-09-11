@@ -17,7 +17,7 @@ function Teachers({ teachers, campus, school }) {
 
       {teachers?.length > 0 ? (
       <div className="w-full md:w-xl  bg-white ">
-        <div className="flex flex-col md:gap-1 gap-1 w-md mt-10">
+        <div className="flex flex-col md:gap-1 gap-1 md:w-md mt-10">
         <div className="mb-4">
           <Button
             onClick={() =>

@@ -9,21 +9,24 @@ export const DashboardContextProvider = ({ children }) => {
   const [dashboard, setDashboard] = useState("");
 
   const getDashboard = async () => {
-    let response = await GET({ url: user.is_teacher? "/teacher/dashboard": user.is_admin? "/admin/dashboard":''});
-    if (response.status == "success") {
-      setDashboard(() => response.dashboard);
-    }
+    GET({
+      url: user.is_teacher
+        ? "/teacher/dashboard"
+        : user.is_admin
+        ? "/admin/dashboard"
+        : "",
+    }).then((response) => {
+      if (response.status == "success") {
+        setDashboard(() => response.dashboard);
+      }
+    });
   };
 
-  
-  useEffect(() => {
-    if (user) {
-      if(user.is_teacher || user.is_admin) getDashboard();
-    }
-  }, [user]);
 
   return (
-    <DashboardContext.Provider value={{ dashboard,reload:getDashboard, setDashboard }}>
+    <DashboardContext.Provider
+      value={{ dashboard, getDashboard, setDashboard }}
+    >
       {children}
     </DashboardContext.Provider>
   );

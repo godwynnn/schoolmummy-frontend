@@ -11,20 +11,18 @@ import { TeacherProfilesContextProvider } from "../contexts/teacher/TeacherProfi
 function TeacherLayoutWrapper() {
   return (
     <>
-    <SchoolProfilesContextProvider>
 
-        <TeacherPlanContextProvider>
+        {/* <TeacherPlanContextProvider> */}
             <SchoolsContextProvider>
-              <StudentsContextProvider>
-                <CampusesContextProvider>
+              {/* <StudentsContextProvider> */}
+                {/* <CampusesContextProvider> */}
                   <TeacherProfilesContextProvider>
                     <TeacherLayout></TeacherLayout>
                   </TeacherProfilesContextProvider>
-                </CampusesContextProvider>
-              </StudentsContextProvider>
+                {/* </CampusesContextProvider> */}
+              {/* </StudentsContextProvider> */}
             </SchoolsContextProvider>
-        </TeacherPlanContextProvider>
-    </SchoolProfilesContextProvider>
+        {/* </TeacherPlanContextProvider> */}
     </>
   );
 }

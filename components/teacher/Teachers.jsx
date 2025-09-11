@@ -29,7 +29,7 @@ function Teachers({ teachers, campus, school }) {
         />
       </div>
       {teachers?.length > 0 ? (
-        <div className="flex flex-col md:gap-1 gap-1 w-md mt-10">
+        <div className="flex flex-col md:gap-1 gap-1 md:w-md mt-10">
           <SearchInput
             data={teachers.map((teacher, _) => ({
               ...teacher.user,

@@ -8,7 +8,6 @@ import {
   Tab,
   TabPanel,
 } from "@material-tailwind/react";
-import { useSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesContext";
 import CircularLoading from "../../components/CircularLoading";
 import Report from "../../components/teacher/Reports";
 import OverviewCard from "../../components/OverviewCard";
@@ -19,7 +18,6 @@ import { GET } from "../../utils/request";
 
 function Class() {
   const { ref, width, height } = useResizeObserver();
-  const { schoolProfiles } = useSchoolProfilesContext();
   const [schoolProfile, setSchoolProfile] = useState(null);
   const [campusProfile, setCampusProfile] = useState(null);
   const [classProfile, setClassProfile] = useState(null);

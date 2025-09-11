@@ -18,6 +18,7 @@ import {
   SmartToyOutlined,
 } from "@mui/icons-material";
 import { ReportsContextProvider } from "../contexts/student/ReportContext";
+import { StudentProfileContextProvider } from "../contexts/student/StudentContext";
 
 function StudentLayout() {
   const { user } = useUserContext();
@@ -48,6 +49,7 @@ function StudentLayout() {
   return (
     <>
       <SchoolsContextProvider>
+        <StudentProfileContextProvider>
         <ReportsContextProvider>
           <LayoutContainer
             menuItems={menuItems}
@@ -55,6 +57,7 @@ function StudentLayout() {
             userAccountMenuItems={userAccountMenuItems}
           />
         </ReportsContextProvider>
+        </StudentProfileContextProvider>
       </SchoolsContextProvider>
     </>
   );

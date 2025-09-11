@@ -23,41 +23,31 @@ import { customMTTheme } from "../components/CustomMTTheme.js";
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <UserContextProvider>
-      <JobsContextProvider>
-        <DashboardContextProvider>
-          <TermsContextProvider>
-            <SubjectsContextProvider>
-              <ClassesContextProvider>
-                <InvoicesContextProvider>
-                  <SubjectsContextProvider>
-                    <PlanContextProvider>
-                      <SectionsContextProvider>
-                        <ConfirmContextProvider>
-                          <SnackBarContextProvider>
-                            <ModalContextProvider>
-                              <LoadingContextProvider>
-                                <NavContextProvider>
-                                  <InvoicesContextProvider>
-                                    <MTThemeProvider value={customMTTheme}>
-                                      <ThemeProvider theme={customTheme}>
-                                        <App />
-                                      </ThemeProvider>
-                                    </MTThemeProvider>
-                                  </InvoicesContextProvider>
-                                </NavContextProvider>
-                              </LoadingContextProvider>
-                            </ModalContextProvider>
-                          </SnackBarContextProvider>
-                        </ConfirmContextProvider>
-                      </SectionsContextProvider>
-                    </PlanContextProvider>
-                  </SubjectsContextProvider>
-                </InvoicesContextProvider>
-              </ClassesContextProvider>
-            </SubjectsContextProvider>
-          </TermsContextProvider>
-        </DashboardContextProvider>
-      </JobsContextProvider>
+      <DashboardContextProvider>
+        <TermsContextProvider>
+          <SubjectsContextProvider>
+            <ClassesContextProvider>
+              <SectionsContextProvider>
+                <ConfirmContextProvider>
+                  <SnackBarContextProvider>
+                    <ModalContextProvider>
+                      <LoadingContextProvider>
+                        <NavContextProvider>
+                          <MTThemeProvider value={customMTTheme}>
+                            <ThemeProvider theme={customTheme}>
+                              <App />
+                            </ThemeProvider>
+                          </MTThemeProvider>
+                        </NavContextProvider>
+                      </LoadingContextProvider>
+                    </ModalContextProvider>
+                  </SnackBarContextProvider>
+                </ConfirmContextProvider>
+              </SectionsContextProvider>
+            </ClassesContextProvider>
+          </SubjectsContextProvider>
+        </TermsContextProvider>
+      </DashboardContextProvider>
     </UserContextProvider>
   </StrictMode>
 );

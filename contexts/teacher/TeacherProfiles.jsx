@@ -10,21 +10,18 @@ export const TeacherProfilesContextProvider = ({ children }) => {
   const [teacherProfiles, setTeacherProfiles] = useState(null);
   const [reloadTeacherProfiles, setReloadTeacherProfiles] = useState(false);
   const getTeacherProfiles = async () => {
-    let response = await GET({ url: "/teacher/profiles" });
-    if (response.status == "success") {
-      setTeacherProfiles(() => response.profiles);
-    }
+    GET({ url: "/teacher/profiles" }).then((response) => {
+      if (response.status == "success") {
+        setTeacherProfiles(() => response.profiles);
+      }
+    });
   };
-
-  useEffect(() => {
-    getTeacherProfiles();
-  }, [reloadTeacherProfiles]);
 
   useEffect(() => {
     if (user) {
       getTeacherProfiles();
     }
-  }, [user]);
+  }, [reloadTeacherProfiles]);
 
   return (
     <TeacherProfilesContext.Provider

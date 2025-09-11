@@ -6,12 +6,12 @@ import React, { useEffect, useState } from "react";
 import { useGeolocated } from "react-geolocated";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import CustomSelect from "../../components/CustomSelect";
-import { useSchoolProfilesContext } from "../../contexts/teacher/SchoolProfilesContext";
 import { getDistance, getPreciseDistance } from "geolib";
 import toastMessage from "../../utils/toast";
 import { GET, POST } from "../../utils/request";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import AttendanceItem from "../../components/AttendanceItem";
+import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
 
 function Attendance() {
   const { setConfirmStatus } = useConfirmContext();
@@ -21,7 +21,7 @@ function Attendance() {
     campus_id: "",
   });
 
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { teacherProfiles } = useTeacherProfilesContext();
   const [campuses, setCampuses] = useState("");
   //   const [isLoading, setLoading] = useState(false);
   const [btnDisabled, setBtnDisabled] = useState(true);
@@ -34,12 +34,12 @@ function Attendance() {
   const { setIsLoading } = useLoadingContext();
 
   useEffect(() => {
-    if (schoolProfiles?.campus_profiles) {
+    if (teacherProfiles?.campus_profiles) {
       setCampuses(() =>
-        schoolProfiles.campus_profiles.filter((profile,_)=>profile.campus.latitude && profile.campus.longitude).map((profile, _) => profile.campus)
+        teacherProfiles.campus_profiles.filter((profile,_)=>profile.campus.latitude && profile.campus.longitude).map((profile, _) => profile.campus)
       );
     }
-  }, [schoolProfiles]);
+  }, [teacherProfiles]);
 
   useEffect(() => {
     if (campuses) {

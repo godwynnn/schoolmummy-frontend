@@ -96,53 +96,35 @@ function Campus() {
             ></Students>
           ),
         },
-        {
-          label: "Teachers",
-          value: "teachers",
-          content: (
-            <Teachers
-              teachers={campusTeachers}
-              campus={campusProfile?.campus}
-              school={schoolProfile?.school}
-            />
-          ),
-        },
-        // {
-        //   label: "PINS",
-        //   value: "pins",
-        //   hide: !(
-        //     schoolProfile.school.plan &&
-        //     schoolProfile.school.plan?.name.toLowerCase() != "free" &&
-        //     schoolProfile.school?.require_report_pin
-        //   ),
-        //   content: (
-        //     <ReportPins
-        //       campus={campusProfile.campus}
-        //       plan={schoolProfile.school.plan}
-        //     />
-        //   ),
-        // },
-        // {
-        //   label: "Settings",
-        //   value: "settings",
-        //   content: (
-        //     <CampusSettings
-        //       campus={campusProfile?.campus}
-        //       school={schoolProfile?.school}
-        //     />
-        //   ),
-        // },
-        {
-          label: "Tools",
-          value: "tools",
-          content: (
-            <CampusTools
-              campus={campusProfile?.campus}
-              school={schoolProfile?.school}
-            />
-          ),
-        },
       ]);
+      if (campusProfile.is_admin) {
+        setData((prev) => [
+          ...prev,
+          ...[
+            {
+              label: "Teachers",
+              value: "teachers",
+              content: (
+                <Teachers
+                  teachers={campusTeachers}
+                  campus={campusProfile?.campus}
+                  school={schoolProfile?.school}
+                />
+              ),
+            },
+            {
+              label: "Tools",
+              value: "tools",
+              content: (
+                <CampusTools
+                  campus={campusProfile?.campus}
+                  school={schoolProfile?.school}
+                />
+              ),
+            },
+          ],
+        ]);
+      }
     }
   }, [campusProfile, campusTeachers, schoolProfile]);
 
@@ -206,7 +188,12 @@ function Campus() {
               )}
             </>
           ) : (
-            <InfoCard status={'warning'} message={"Hello there!, it seems this school's subscription has expired. Kindly check with an Administrator and try again."} />
+            <InfoCard
+              status={"warning"}
+              message={
+                "Hello there!, it seems this school's subscription has expired. Kindly check with an Administrator and try again."
+              }
+            />
           )}
         </>
       ) : (

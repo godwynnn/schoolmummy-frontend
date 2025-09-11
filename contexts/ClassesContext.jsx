@@ -9,20 +9,23 @@ export const ClassesContextProvider = ({ children }) => {
   const [classes, setClasses] = useState("");
 
   const getClasses = async () => {
-    let response = await GET({ url: "/academy/classes" });
-    if (response.status == "success") {
-      setClasses(() => response.classes);
-    }
+    
+    GET({ url: "/academy/classes" }).then((response)=>{
+      
+      if (response.status == "success") {
+        setClasses(() => response.classes);
+      }
+    })
   };
 
-  useEffect(() => {
-    if (user) {
-      getClasses();
-    }
-  }, [user]);
+  // useEffect(() => {
+  //   if (user) {
+  //     getClasses();
+  //   }
+  // }, [user]);
 
   return (
-    <ClassesContext.Provider value={{ classes, setClasses }}>
+    <ClassesContext.Provider value={{ classes,getClasses, setClasses }}>
       {children}
     </ClassesContext.Provider>
   );

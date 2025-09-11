@@ -29,9 +29,15 @@ import SetCampusLocation from "../pages/teacher/SetCampusLocation";
 import ReportPins from "../components/admin/ReportPins";
 import CampusSettings from "../components/teacher/CampusSettings";
 import CampusAttendance from "../pages/teacher/CampusAttendance";
-import ClassRoom from "../pages/teacher/Classroom";
-import Classrooms from "../pages/teacher/Classrooms";
+import Classrooms from "../pages/teacher/classroom/Classrooms";
 import TeacherClassRoomLayout from "../layouts/TeacherClassRoomLayout";
+import Chat from "../pages/teacher/Chat";
+import Classroom from "../pages/teacher/classroom/Classroom";
+import TeacherAssignmentsList from "../pages/teacher/classroom/TeacherAssignmentsList";
+import CreateAssignment from "../pages/teacher/classroom/CreateAssignment";
+import EditAssignment from "../pages/teacher/classroom/EditAssignment";
+import TeacherAssignmentDetails from "../pages/teacher/classroom/TeacherAssignmentDetails";
+import AssignmentSubmissions from "../pages/teacher/classroom/AssignmentSubmissions";
 
 const TeacherRoutes = (
   <>
@@ -69,7 +75,13 @@ const TeacherRoutes = (
     <Route path="profile" element={<TeacherProfile />} />
     <Route path="profile/edit" element={<EditProfessionalProfile />} />
     <Route path="job" element={<Job />} />
-   <Route path="classrooms" element={<Classrooms />} />
+   <Route path="e-classrooms" element={<Classrooms />} />
+  <Route path="e-classroom/:sid/:cpid/:clid" element={<Classroom />} />
+  <Route path="e-classroom/assignments/:sid/:cpid/:clid" element={<TeacherAssignmentsList />} />
+  <Route path="e-classroom/assignments/create/:sid/:cpid/:clid" element={<CreateAssignment />} />
+  <Route path="e-classroom/assignment/:asid" element={<TeacherAssignmentDetails />} />
+  <Route path="e-classroom/assignment/edit/:sid/:cpid/:clid/:asid" element={<EditAssignment />} />
+  <Route path="e-classroom/assignment/submission/:asid/:stid" element={<AssignmentSubmissions />} />
     <Route path="comingsoon" element={<ComingSoon />} />
     <Route path="*" element={<PageNotFound />} />
   </Route>
@@ -80,7 +92,7 @@ const TeacherRoutes = (
     }
   >
    
-    <Route path="classroom/:sid/:cpid/:clid" element={<ClassRoom />} />
+    <Route path="e-classroom/chat/:sid/:cpid/:clid" element={<Chat />} />
     <Route path="comingsoon" element={<ComingSoon />} />
       <Route path="*" element={<PageNotFound />} />
   

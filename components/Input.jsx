@@ -1,11 +1,12 @@
-import { EyeIcon, EyeSlashIcon } from "@heroicons/react/20/solid";
-import { TextField } from "@mui/material";
+import { TextField, IconButton, InputAdornment } from "@mui/material";
+import Visibility from "@mui/icons-material/Visibility";
+import VisibilityOff from "@mui/icons-material/VisibilityOff";
+import Clear from "@mui/icons-material/Clear";
 import { useEffect, useState } from "react";
 
 function Input({
   label,
   value,
-  placeholder,
   disabled,
   onChange,
   id,
@@ -13,120 +14,200 @@ function Input({
   type,
   required,
   autoComplete,
-  className,
   max_char,
-  max_value,
+  accept,
 }) {
-  const [originalType, setOriginalType] = useState(type || "");
+  const [originalType] = useState(type || "");
   const [currentType, setCurrentType] = useState(type || "");
   const [text, setText] = useState("");
+  const [defaultValue, setDefaultValue] = useState(value || "");
+  const [filePreview, setFilePreview] = useState(null);
+  const [touched, setTouched] = useState(false);
+
+  useEffect(() => {
+    setDefaultValue(() => value);
+  }, [value]);
+
+  // Cleanup preview URL on unmount
+  useEffect(() => {
+    return () => {
+      if (filePreview?.url) {
+        URL.revokeObjectURL(filePreview.url);
+      }
+    };
+  }, [filePreview]);
 
   const handleChange = (event) => {
-    const inputText = event.target.value;
-
-    // Allow typing only up to max_char
-    if (inputText.length <= max_char) {
-      setText(inputText);
-    } else {
-      // If user tries to paste a large chunk of text, trim to max_char
-      setText(inputText.substring(0, max_char));
+    const inputValue = event.target.value;
+    if (max_char) {
+      if (inputValue.length <= max_char) {
+        setText(inputValue);
+      } else {
+        setText(inputValue.substring(0, max_char));
+      }
     }
   };
-  const [defaultValue, setDefaultValue] = useState(value || '')
-
-  useEffect(()=>{
-    setDefaultValue(()=>value)
-  },[value])
 
   const charCount = text.length;
-  const charsRemaining = Math.max(max_char - charCount, 0);
-  const isLimitReached = charCount >= max_char;
+  const isLimitReached = max_char && charCount >= max_char;
+
+  const shrinkTypes = ["date", "time", "file", "datetime-local"];
+  const InputLabelProps =
+    shrinkTypes.includes(type) ? { shrink: true } : undefined;
+
+  const handleFileChange = (file) => {
+    if (filePreview?.url) {
+      URL.revokeObjectURL(filePreview.url);
+    }
+
+    if (!file) {
+      setFilePreview(null);
+      onChange(null);
+      return;
+    }
+
+    if (file.type.startsWith("image/")) {
+      const previewUrl = URL.createObjectURL(file);
+      setFilePreview({ type: "image", url: previewUrl, name: file.name });
+    } else {
+      setFilePreview({ type: "file", name: file.name });
+    }
+
+    onChange(file);
+  };
+
+  const clearFile = () => {
+    if (filePreview?.url) {
+      URL.revokeObjectURL(filePreview.url);
+    }
+    setFilePreview(null);
+    onChange(null);
+  };
+
+  // Validation: show error only if required + touched + empty
+  const showError = required && touched && !value;
 
   return (
-    <>
-      {/* <label htmlFor={id} className="block font-medium text-gray-900">
-        {label}
-      </label> */}
-      <div className="relative">
-        {type == "textarea" ? (
-          <TextField
+    <div className="relative space-y-2">
+      {type === "textarea" ? (
+        <TextField
           fullWidth
-            multiline
-            maxRows={10}
-            label={label}
-            defaultValue={value}
-            maxLength={max_char}
-            disabled={disabled}
-            // placeholder={placeholder}
-            onChange={(e) => {
-              onChange(type != "file" ? e.target.value : e.target.files[0]);
-              if (type != "file") {
-                handleChange(e);
-              }
-            }}
-            id={id}
-            name={name}
-            required={required}
-            autoComplete={autoComplete}
-            rows={5}
-            
-          />
-        ) : (
-          
+          multiline
+          maxRows={10}
+          label={label}
+          value={value || ""}
+          disabled={disabled}
+          onChange={(e) => {
+            onChange(e.target.value);
+            handleChange(e);
+          }}
+          onBlur={() => setTouched(true)}
+          id={id}
+          name={name}
+          required={required}
+          autoComplete={autoComplete}
+          rows={5}
+          error={showError}
+          helperText={showError ? `${label} is required` : ""}
+          InputLabelProps={InputLabelProps}
+        />
+      ) : type === "file" ? (
+        <>
           <TextField
-            onChange={(e) =>
-              onChange(type != "file" ? e.target.value : e.target.files[0])
-            }
-            name={name}
-            required={required}
-            id={id}
-            value={defaultValue}
-            disabled={disabled}
-            defaultValue={defaultValue}
-            type={currentType || "text"}
-            // placeholder={placeholder}
+            type="file"
             label={label}
-            variant="outlined"
             fullWidth
+            disabled={disabled}
+            inputProps={{ accept }}
+            onBlur={() => setTouched(true)}
+            onChange={(e) => handleFileChange(e.target.files[0])}
+            error={showError}
+            helperText={showError ? `${label} is required` : ""}
+            InputLabelProps={InputLabelProps}
+            InputProps={{
+              endAdornment: filePreview && (
+                <InputAdornment position="end">
+                  <IconButton
+                    size="small"
+                    color="error"
+                    onClick={clearFile}
+                    className="cursor-pointer"
+                  >
+                    <Clear fontSize="small" />
+                  </IconButton>
+                </InputAdornment>
+              ),
+            }}
           />
-       
-        )}
-        {originalType == "password" ? (
-          currentType == "password" ? (
-            <EyeIcon
-              width={17}
-              className="absolute top-5 right-3"
-              onClick={() => {
-                setCurrentType(() => "text");
-              }}
-            />
-          ) : (
-            <EyeSlashIcon
-              width={17}
-              className="absolute top-5 right-3"
-              onClick={() => {
-                setCurrentType(() => "password");
-              }}
-            />
-          )
-        ) : (
-          ""
-        )}
-        {max_char && text.length > 450 && (
-          <>
-            <div className="mt-2 absolute bottom-1 right-3">
-              <p
-                className={`text-[10px] text-right text-white ${
-                  isLimitReached ? "bg-red-500" : "bg-teal-500"
-                } px-1 py-1 rounded-full leading-none`}
-              >
-                {charCount}/ {max_char}
-              </p>
+
+          {/* File preview */}
+          {filePreview && (
+            <div className="mt-2 flex items-center gap-2">
+              {filePreview.type === "image" ? (
+                <img
+                  src={filePreview.url}
+                  alt="preview"
+                  className="h-24 w-24 object-cover rounded-lg border border-gray-300"
+                />
+              ) : (
+                <p className="text-sm text-gray-700">{filePreview.name}</p>
+              )}
             </div>
-          </>
-        )}
-      </div>
-    </>
+          )}
+        </>
+      ) : (
+        <TextField
+          onChange={(e) => onChange(e.target.value)}
+          onBlur={() => setTouched(true)}
+          name={name}
+          required={required}
+          id={id}
+          value={value || ""}
+          disabled={disabled}
+          type={currentType || "text"}
+          label={label}
+          variant="outlined"
+          fullWidth
+          error={showError}
+          helperText={showError ? `${label} is required` : ""}
+          InputLabelProps={InputLabelProps}
+          InputProps={{
+            endAdornment: originalType === "password" && (
+              <InputAdornment position="end">
+                <IconButton
+                  size="small"
+                  onClick={() =>
+                    setCurrentType(
+                      currentType === "password" ? "text" : "password"
+                    )
+                  }
+                  className="cursor-pointer"
+                >
+                  {currentType === "password" ? (
+                    <Visibility fontSize="small" />
+                  ) : (
+                    <VisibilityOff fontSize="small" />
+                  )}
+                </IconButton>
+              </InputAdornment>
+            ),
+          }}
+        />
+      )}
+
+      {/* Character count */}
+      {max_char && text.length > 0 && (
+        <div className="absolute bottom-1 right-3">
+          <p
+            className={`text-[10px] text-right text-white ${
+              isLimitReached ? "bg-red-500" : "bg-teal-500"
+            } px-1 py-1 rounded-full leading-none`}
+          >
+            {charCount}/{max_char}
+          </p>
+        </div>
+      )}
+    </div>
   );
 }
 

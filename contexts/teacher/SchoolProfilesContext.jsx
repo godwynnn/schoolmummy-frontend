@@ -12,10 +12,12 @@ export const SchoolProfilesContextProvider = ({ children }) => {
     const [schoolProfiles, setSchoolProfiles] = useState(null)
 
     const getSchoolProfiles = async () => {
-        let response = await GET({ url: '/teacher/profiles' })
-        if (response.status == 'success') {
-            setSchoolProfiles(() => response.profiles)
-        }
+        GET({ url: '/teacher/profiles' }).then((response)=>{
+
+            if (response.status == 'success') {
+                setSchoolProfiles(() => response.profiles)
+            }
+        })
     }
 
     useEffect(() => {

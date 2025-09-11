@@ -26,6 +26,7 @@ const ChatContainer = ({ profile }) => {
   const chatRef = useRef(null);
   const [unreadCount, setUnreadCount] = useState(0);
   const [isAtBottom, setIsAtBottom] = useState(true);
+  const [hasScrolledInitially, setHasScrolledInitially] = useState(false);
 
   const { ref: chatUI, width: chatUIWidth } = useResizeObserver();
 
@@ -34,11 +35,9 @@ const ChatContainer = ({ profile }) => {
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const [lightboxSlides, setLightboxSlides] = useState([]); // [{ src }...]
 
-  // WeakMap + set to manage blob URLs for local File objects
-  const fileBlobMapRef = useRef(new WeakMap()); // map File -> blobUrl
-  const createdBlobUrlsRef = useRef(new Set()); // to revoke on unmount
+  const fileBlobMapRef = useRef(new WeakMap());
+  const createdBlobUrlsRef = useRef(new Set());
 
-  // Helper: return image src for a message (or null)
   const getMsgImageSrc = (msg) => {
     if (!msg?.file) return null;
 
@@ -63,11 +62,9 @@ const ChatContainer = ({ profile }) => {
     return null;
   };
 
-  // Build slides (image sources) from current messages
   const buildImageSlidesFromMessages = (msgs) => {
     if (!msgs) return [];
     const srcs = msgs.map((m) => getMsgImageSrc(m)).filter(Boolean);
-    // dedupe while preserving order
     const seen = new Set();
     const slides = srcs
       .filter((s) => {
@@ -79,29 +76,26 @@ const ChatContainer = ({ profile }) => {
     return slides;
   };
 
-  // on image click from child -> open lightbox with correct index
   const handleImageClick = (msg) => {
     const slides = buildImageSlidesFromMessages(messages || []);
-    // find index by message reference first (preferred)
     const imageMsgs = (messages || []).filter((m) => !!getMsgImageSrc(m));
     let idx = imageMsgs.findIndex((m) => m === msg);
 
-    // fallback: try to find by src equality
     if (idx === -1) {
       const src = getMsgImageSrc(msg);
       idx = slides.findIndex((s) => s.src === src);
     }
 
-    if (slides.length === 0) return; // nothing to show
+    if (slides.length === 0) return;
 
     setLightboxSlides(slides);
     setLightboxIndex(idx >= 0 ? idx : 0);
     setLightboxOpen(true);
   };
 
-  // revoke blob URLs when component unmounts
   useEffect(() => {
     return () => {
+      // revoke any created blob URLs
       createdBlobUrlsRef.current.forEach((b) => {
         try {
           URL.revokeObjectURL(b);
@@ -111,7 +105,7 @@ const ChatContainer = ({ profile }) => {
     };
   }, []);
 
-  // Poll messages (same as before)
+  // Poll messages
   useEffect(() => {
     if (!profile) return;
 
@@ -125,26 +119,57 @@ const ChatContainer = ({ profile }) => {
         },
       }).then((response) => {
         if (response.messages) {
+          // If we already have messages and user is not at bottom, compute delta
           if (messages && !isAtBottom) {
-            setUnreadCount(
-              (c) => c + (response.messages.length - messages.length)
-            );
+            const prevLen = Array.isArray(messages) ? messages.length : 0;
+            const newLen = Array.isArray(response.messages) ? response.messages.length : 0;
+            const delta = newLen - prevLen;
+            if (delta > 0) {
+              // Only increment unread when there are *additional* messages
+              setUnreadCount(() => delta);
+            }
           }
+
+          // === preserve your "length check before updating" behavior ===
+          // Only replace local messages when lengths differ (minimally invasive)
           if (messages) {
-            if (!messages.length >= response.messages)
+            const prevLen = Array.isArray(messages) ? messages.length : 0;
+            const newLen = Array.isArray(response.messages) ? response.messages.length : 0;
+            if (prevLen < newLen) {
               setMessages(() => response.messages);
-          } else setMessages(() => response.messages);
+            }
+            // if same length, we avoid replacing messages to preserve scroll/refs
+          } else {
+            setMessages(() => response.messages);
+          }
+
+          // Scroll to bottom only on first load
+          if (!hasScrolledInitially && response.messages.length > 0) {
+            setTimeout(() => {
+              chatRef.current?.scrollTo({
+                top: chatRef.current.scrollHeight,
+                behavior: "smooth",
+              });
+              setIsAtBottom(true);
+              setHasScrolledInitially(true);
+            }, 0);
+          }
         } else if (response.error) {
           toastMessage("error", response.error);
         }
+      }).catch((err) => {
+        toastMessage("error", err);
       });
     };
 
+    // initial fetch + polling
     fetchMessages();
     const interval = setInterval(fetchMessages, 5000);
     return () => clearInterval(interval);
-  }, [profile]);
+    // keep messages and isAtBottom in deps so we use latest values when fetchMessages runs
+  }, [profile, messages, isAtBottom, hasScrolledInitially]);
 
+  // Send message (text or file) — keep your original length behavior, but scroll after send
   const sendMessage = () => {
     if (!newMessage.text.trim() && !newMessage.file) return;
 
@@ -160,12 +185,24 @@ const ChatContainer = ({ profile }) => {
       date_time_added: now.toISOString(),
     };
 
+    // optimistic add locally
     setMessages((prev) => (prev ? [...prev, newMsg] : [newMsg]));
-    // POST as before...
+
+    // Scroll to bottom after YOU send (text or file)
+    setTimeout(() => {
+      chatRef.current?.scrollTo({
+        top: chatRef.current.scrollHeight,
+        behavior: "smooth",
+      });
+      setIsAtBottom(true);
+      setUnreadCount(0);
+    }, 0);
+
     const formData = new FormData();
     Object.entries(newMessage).forEach(([k, v]) => formData.append(k, v));
     setNewMessage({ ...newMessage, text: "", file: "" });
     setFile(null);
+
     POST({
       url: "/classroom/classroom-messages",
       body: formData,
@@ -175,9 +212,28 @@ const ChatContainer = ({ profile }) => {
       },
     })
       .then((response) => {
-        if (response.status === "success") setMessages(response.messages);
-        else if (response.status === "error")
+        if (response.status === "success") {
+          // update with server canonical list (keep your length-check idea: update when length differs)
+          if (messages) {
+            const prevLen = Array.isArray(messages) ? messages.length : 0;
+            const newLen = Array.isArray(response.messages) ? response.messages.length : 0;
+            if (prevLen !== newLen) setMessages(response.messages);
+          } else {
+            setMessages(response.messages);
+          }
+
+          // after server response ensure we're scrolled to bottom (in case server re-ordered)
+          setTimeout(() => {
+            chatRef.current?.scrollTo({
+              top: chatRef.current.scrollHeight,
+              behavior: "smooth",
+            });
+            setIsAtBottom(true);
+            setUnreadCount(0);
+          }, 0);
+        } else if (response.status === "error") {
           toastMessage("error", response.error);
+        }
       })
       .catch((err) => toastMessage("error", err));
   };
@@ -201,14 +257,14 @@ const ChatContainer = ({ profile }) => {
           setIsAtBottom(atBottom);
           if (atBottom) setUnreadCount(0);
         }}
-        className="flex-1 overflow-y-auto p-4 space-y-3 fixed bottom-16 top-24"
+        className="flex-1 overflow-y-auto p-4 space-y-3 fixed bottom-13 top-12"
         style={{ width: chatUIWidth }}
       >
         {messages ? (
           <ChatMessageList
             messages={messages}
             profile={profile}
-            onImageClick={handleImageClick} // pass handler
+            onImageClick={handleImageClick}
           />
         ) : (
           <div className="flex items-center justify-center">
@@ -222,7 +278,7 @@ const ChatContainer = ({ profile }) => {
           color="light"
           pill
           size="sm"
-          className="absolute bottom-24 right-5 shadow-md"
+          className="absolute bottom-24 right-5 shadow-md bg-lime-50"
           onClick={scrollToBottom}
         >
           <ArrowDownwardIcon fontSize="small" />
@@ -239,13 +295,11 @@ const ChatContainer = ({ profile }) => {
         chatUIWidth={chatUIWidth}
       />
 
-      {/* Lightbox with next/prev support */}
       <Lightbox
         open={lightboxOpen}
         close={() => setLightboxOpen(false)}
         slides={lightboxSlides}
         index={lightboxIndex}
-        // keep container index in sync when user navigates arrows or swipes
         onIndexChange={(idx) => setLightboxIndex(idx ?? 0)}
       />
     </div>
