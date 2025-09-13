@@ -12,6 +12,7 @@ import ProfileConfirmCode from "../pages/account/security/ProfileConfirmCode";
 import ProfileSetNewPassword from "../pages/account/security/ProfileSetNewPassword";
 import ProfileSetNewEmail from "../pages/account/security/ProfileSetNewEmail";
 import Profile from "../pages/account/profile/Profile";
+import Upgrade from "../pages/account/billing/Upgrade";
 
 const AccountRoutes = (
   <Route
@@ -28,6 +29,7 @@ const AccountRoutes = (
       <Route path="password/set" element={<ProfileSetNewPassword />} />
       <Route path="email/set" element={<ProfileSetNewEmail />} />
     </Route>
+      <Route path="choose-plan" element={<Upgrade />} />
     <Route path="billing" element={<Billing />} />
     <Route path="comingsoon" element={<ComingSoon />} />
     <Route path="*" element={<PageNotFound />} />

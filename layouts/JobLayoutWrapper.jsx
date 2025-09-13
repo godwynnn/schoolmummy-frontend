@@ -4,16 +4,19 @@ import { TeacherPlanContextProvider } from "../contexts/teacher/TeacherPlanConte
 import JobLayout from "./JobLayout";
 import { InvoicesContextProvider } from "../contexts/InvoicesContext";
 import { ApplicationsContextProvider } from "../contexts/job/ApplicationsContext";
+import { PlanContextProvider } from "../contexts/PlanContext";
 
 function JobLayoutWrapper() {
   return (
     <>
       <InvoicesContextProvider>
-        <ApplicationsContextProvider>
-          <TeacherPlanContextProvider>
-            <JobLayout />
-          </TeacherPlanContextProvider>
-        </ApplicationsContextProvider>
+        <PlanContextProvider>
+          <ApplicationsContextProvider>
+            <TeacherPlanContextProvider>
+              <JobLayout />
+            </TeacherPlanContextProvider>
+          </ApplicationsContextProvider>
+        </PlanContextProvider>
       </InvoicesContextProvider>
     </>
   );

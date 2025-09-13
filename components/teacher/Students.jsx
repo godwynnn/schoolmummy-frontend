@@ -14,7 +14,7 @@ function Students({ students, campus, schoolProfile }) {
     <div className="w-full">
       {campus && (
         <div className="mt-5">
-          <UpgradeWrapper
+          {/* <UpgradeWrapper
             defaultPlan={schoolProfile?.plan}
             used={students?.length}
             text={"Upgrade now to add more students"}
@@ -22,13 +22,13 @@ function Students({ students, campus, schoolProfile }) {
               { plan: "free", limit: 100 },
               { plan: "basic", limit: -1 },
             ]}
-            element={
-              <LinkButton
-                text={"Add Student"}
-                to={`/sms/teacher/add-student/${campus?.school}/${campus?.id}`}
-              />
-            }
+            element={ */}
+          <LinkButton
+            text={"Add Student"}
+            to={`/sms/teacher/add-student/${campus?.school}/${campus?.id}`}
           />
+
+          {/* /> */}
         </div>
       )}
       {students ? (

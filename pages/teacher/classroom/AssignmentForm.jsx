@@ -1,20 +1,20 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Input from "../../../components/Input";
 import CustomSelect from "../../../components/CustomSelect";
 import { Button } from "flowbite-react";
 import toastMessage from "../../../utils/toast";
 import { submitRequest } from "../../../utils/submitRequest";
 import { useNavigate } from "react-router-dom";
-import { useSubjectsContext } from "../../../contexts/SubjectsContext";
 import { ENDPOINT } from "../../../utils/env";
 
 export default function AssignmentForm({
   profile,
   initialValues = {},
   isEdit = false,
-  teacherSubjects = null, // ✅ optional prop
+  teacherSubjects = null,
 }) {
   const navigate = useNavigate();
+  const fileInputRef = useRef(null);
 
   const normalizeDateTime = (datetime) => {
     if (!datetime) return "";
@@ -26,31 +26,56 @@ export default function AssignmentForm({
     description: "",
     week: "",
     subject: null,
-    attachment: null,
     remove_attachment: false,
     ...initialValues,
+    attachment: null, // will only hold a new uploaded file
     due_date: normalizeDateTime(initialValues?.due_date),
   });
 
   const [previewUrl, setPreviewUrl] = useState(null);
+  const [previewFileName, setPreviewFileName] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Handle preview
+  // Setup preview on mount (for existing attachment)
   useEffect(() => {
-    if (form.attachment instanceof File) {
-      const url = URL.createObjectURL(form.attachment);
+    if (initialValues?.attachment) {
+      const url = initialValues.attachment.startsWith("http")
+        ? initialValues.attachment
+        : `${ENDPOINT}${initialValues.attachment}`;
       setPreviewUrl(url);
-      return () => URL.revokeObjectURL(url);
-    } else if (typeof form.attachment === "string") {
-      setPreviewUrl(
-        form.attachment.startsWith("http")
-          ? form.attachment
-          : `${ENDPOINT}${form.attachment}`
-      );
-    } else {
-      setPreviewUrl(null);
+      setPreviewFileName(initialValues.attachment.split("/").pop());
     }
-  }, [form.attachment]);
+  }, [initialValues]);
+
+  // Handle file select
+  const handleFileChange = (e) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const localUrl = URL.createObjectURL(file);
+      setForm((prev) => ({
+        ...prev,
+        attachment: file,
+        remove_attachment: false,
+      }));
+      setPreviewUrl(localUrl);
+      setPreviewFileName(file.name);
+    }
+  };
+
+  // Remove file
+  const handleRemoveFile = () => {
+    setForm((prev) => ({
+      ...prev,
+      attachment: null,
+      remove_attachment: true,
+    }));
+    setPreviewUrl(null);
+    setPreviewFileName(null);
+
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
 
   const handleChange = (field, value) => {
     setForm((prev) => ({
@@ -59,30 +84,10 @@ export default function AssignmentForm({
     }));
   };
 
-  const handleFileChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      setForm((prev) => ({
-        ...prev,
-        attachment: file,
-        remove_attachment: false,
-      }));
-    }
-  };
-
-  const handleRemoveFile = () => {
-    setForm((prev) => ({
-      ...prev,
-      attachment: "",
-      remove_attachment: true,
-    }));
-    setPreviewUrl(null);
-  };
-
+  // Submit
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-
     try {
       const response = await submitRequest({
         url: "/classroom/teacher/assignments",
@@ -99,8 +104,8 @@ export default function AssignmentForm({
         );
         navigate(
           isEdit
-            ? `/sms/teacher/e-classroom/assignment/${initialValues.school}/${initialValues.campus}/${initialValues.classroom_class}/${initialValues.id}`
-            : `/sms/teacher/e-classroom/assignment/${profile.school?.id}/${profile.campus?.id}/${profile.class?.id}/${response.assignment?.id}`
+            ? `/sms/teacher/e-classroom/assignment/${initialValues.id}`
+            : `/sms/teacher/e-classroom/assignment/${response.assignment?.id}`
         );
       } else {
         toastMessage("error", response.error || "Something went wrong");
@@ -116,10 +121,8 @@ export default function AssignmentForm({
     !form.title ||
     !form.description ||
     !form.due_date ||
-    // !form.week ||
     !form.subject ||
     isSubmitting;
-
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
@@ -130,7 +133,9 @@ export default function AssignmentForm({
         id="subject"
         title="Select subject"
         options={teacherSubjects}
-        selected={teacherSubjects?.options.filter((subject)=>subject.value == initialValues.subject)[0]}
+        selected={teacherSubjects?.options.find(
+          (subject) => subject.value == initialValues.subject
+        )}
         setOptions={() => {}}
         value={form.subject}
         onChange={(value) => handleChange("subject", value)}
@@ -160,7 +165,6 @@ export default function AssignmentForm({
         label="Week"
         type="number"
         value={form.week}
-        // required
         onChange={(val) => handleChange("week", val)}
       />
 
@@ -169,44 +173,28 @@ export default function AssignmentForm({
         <label className="block mb-2 text-sm font-medium">Attachment</label>
         {previewUrl ? (
           <div className="space-y-2">
-            {(() => {
-              let isImage = false;
-
-              if (form.attachment instanceof File) {
-                // New file from input
-                isImage = form.attachment.type.startsWith("image/");
-              } else if (typeof previewUrl === "string") {
-                // Existing file from backend
-                const ext = previewUrl.split(".").pop().toLowerCase();
-                isImage = ["jpg", "jpeg", "png", "gif", "webp"].includes(ext);
-              }
-
-              if (isImage) {
-                return (
-                  <div className="w-40 h-40 border rounded-md flex items-center justify-center bg-gray-50 overflow-hidden">
-                    <img
-                      src={previewUrl}
-                      alt="Attachment preview"
-                      className="max-w-full max-h-full object-contain"
-                    />
-                  </div>
-                );
-              }
-
-              return (
-                <a
-                  href={previewUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-600 underline"
-                >
-                  {form.attachment?.name || "View current file"}
-                </a>
-              );
-            })()}
+            {/\.(jpg|jpeg|png|gif|webp)$/i.test(previewFileName) ? (
+              <div className="w-40 h-40 border rounded-md flex items-center justify-center bg-gray-50 overflow-hidden">
+                <img
+                  src={previewUrl}
+                  alt="Attachment preview"
+                  className="max-w-full max-h-full object-contain"
+                />
+              </div>
+            ) : (
+              <a
+                href={previewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 underline"
+              >
+                {previewFileName || "View file"}
+              </a>
+            )}
 
             <div className="flex gap-2">
               <input
+                ref={fileInputRef}
                 type="file"
                 accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
                 onChange={handleFileChange}
@@ -230,6 +218,7 @@ export default function AssignmentForm({
           </div>
         ) : (
           <input
+            ref={fileInputRef}
             type="file"
             accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
             onChange={handleFileChange}
@@ -242,6 +231,7 @@ export default function AssignmentForm({
           />
         )}
       </div>
+
       <div className="flex justify-center">
         <Button
           size="sm"

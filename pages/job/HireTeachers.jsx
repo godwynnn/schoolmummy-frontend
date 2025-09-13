@@ -3,14 +3,13 @@ import { useEffect, useState } from "react";
 import Teachers from "../../components/job/Teachers";
 import CircularLoading from "../../components/CircularLoading";
 import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
+import { usePlanContext } from "../../contexts/PlanContext";
 
 export default function HireTeachers() {
-  const [value, setValue] = useState("1");
   const [teachers, setTeachers] = useState(null);
-  const handleChange = (event, newValue) => {
-    setValue(newValue);
-  };
+    const { plan, setPlan } = usePlanContext();
 
+document.title = 'Hire - SchoolMummy'
   useEffect(() => {
     GET({ url: "/job/teachers" })
       .then((response) => {
@@ -37,6 +36,7 @@ export default function HireTeachers() {
     </div>
       }
        text={"Upgrade now to hire Teachers"}
+       plan={plan}
       plans={[
         { name: "free", limit: 0 },
         { name: "basic", limit: 0 },

@@ -56,10 +56,6 @@ function App() {
               <Route index element={<OnBoard />} />
               <Route path="comingsoon" element={<ComingSoon />} />
               <Route
-                path="choose-plan"
-                element={<Authenticator element={<Upgrade />} />}
-              />
-              <Route
                 path="*"
                 element={
                   <GeneralLayout>

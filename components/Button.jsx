@@ -1,48 +1,64 @@
-import { Button as MUIButton } from "@mui/material";
-import { Button as TWButton } from "@material-tailwind/react";
+import { Button as FBButton } from "flowbite-react";
+import { Link } from "react-router-dom";
+
 function Button({
   text,
-  backgroundColor,
-  hoverBackgroundColor,
-  textColor,
-  Icon,
-  variant,
-  className,
+  color = "teal", // brand color
+  pill = true,
+  size = "sm",
   onClick,
   disabled,
-  type,
-  fullWidth
+  type = "submit",
+  className = "",
+  Icon,
+  variant = "filled", // "filled" | "outline" | "ghost"
+  to, // link path or url
+  target = "_self",
 }) {
+  const variantStyles = {
+    filled: `bg-${color}-500 hover:bg-${color}-600 text-white`,
+    outline: `border border-${color}-500 text-${color}-500 hover:bg-${color}-50`,
+    ghost: `text-${color}-500 hover:bg-${color}-50`,
+  };
+
+  let ComponentProps = {};
+  let asComponent = "button";
+
+  if (to) {
+    const isExternal = /^https?:\/\//.test(to);
+
+    if (isExternal) {
+      asComponent = "a";
+      ComponentProps = { href: to, target };
+    } else {
+      asComponent = Link;
+      ComponentProps = { to };
+    }
+  } else {
+    ComponentProps = {
+      type,
+      onClick: () => onClick?.(),
+    };
+  }
+
   return (
-    <TWButton
+    <FBButton
+      as={asComponent}
+      {...ComponentProps}
       disabled={disabled}
-      onClick={() => onClick?.()}
-      className="normal-case disabled:bg-teal-200 disabled:hover:bg-teal-200 disabled:shadow-none disabled:cursor-default cursor-pointer font-semibold"
-      type={type || 'submit'}
-      variant={variant || "filled"}
-      fullWidth={fullWidth}
+      pill={pill}
+      size={size}
+      // Force inline layout, like a regular <button>
+      className={`
+        inline-flex items-center justify-center max-w-max normal-case font-semibold cursor-pointer
+        disabled:bg-${color}-200 disabled:hover:bg-${color}-200 disabled:shadow-none disabled:cursor-default
+        ${variantStyles[variant]}
+        ${className}
+      `}
     >
+      {Icon && <Icon className="w-4 h-4 mr-2" />}
       {text}
-    </TWButton>
-
-    // <button
-    //   type={type}
-    //   disabled={disabled}
-    //   onClick={() => onClick?.()}
-    //   className={`${className} ${textColor ? textColor : "text-white"} ${
-    //     disabled
-    //       ? "bg-teal-200"
-    //       : `${backgroundColor || "bg-teal-500"} ${
-    //           hoverBackgroundColor? 'hover:'+ hoverBackgroundColor: "hover:bg-teal-400"
-    //         } cursor-pointer `
-    //   } font-semibold text-xs md:text-sm capitalize
-
-    // p-2 px-5 rounded-full `}
-    // >
-    //   {text}
-    //   {/* <span className="capitalize">{text}</span>
-    //     {Icon &&<Icon width={20} className="inline ml-2 mb-1" />} */}
-    // </button>
+    </FBButton>
   );
 }
 

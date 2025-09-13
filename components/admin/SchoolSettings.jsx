@@ -107,7 +107,7 @@ function SchoolSettings({ school }) {
         />
         </div>
       </div>
-      <div className="border-gray-100  border rounded-3xl p-5 flex flex-col gap-3 mt-5">
+      {/* <div className="border-gray-100  border rounded-3xl p-5 flex flex-col gap-3 mt-5">
         <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
           <p className="font-semibold text-sm bg-blue-50 p-1 px-2 rounded-lg">
             Enable Features
@@ -140,7 +140,7 @@ function SchoolSettings({ school }) {
             }
           />
         </div>
-      </div>
+      </div> */}
     </section>
   );
 }

@@ -16,7 +16,7 @@ function FeatureUpgradeWrapper({ element, limits, text }) {
         <>
           <div className="w-full">
             {/* <p className="font-semibold text-xl">Upgrade to Premium</p> */}
-            <Link to={"/choose-plan"} className={"cursor-pointer"}>
+            <Link to={"/account/choose-plan"} className={"cursor-pointer"}>
               <div className="relative mt-5">
                 <div className="">
                   {element}

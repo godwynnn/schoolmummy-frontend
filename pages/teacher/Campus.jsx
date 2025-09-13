@@ -1,6 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
-import useResizeObserver from "use-resize-observer";
+import React, { useEffect, useState } from "react";
+import { useParams, useLocation, useNavigate } from "react-router-dom";
 import Students from "../../components/teacher/Students";
 import ClassCard from "../../components/teacher/ClassCard";
 import CircularLoading from "../../components/CircularLoading";
@@ -22,8 +21,12 @@ function Campus() {
   const [campusProfile, setCampusProfile] = useState(null);
   const [campusTeachers, setCampusTeachers] = useState(null);
   const params = useParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+
   const schoolId = params.sid;
   const campusId = params.cid;
+
   document.title = `${campusProfile?.campus?.name || ""} - SchoolMummy`;
 
   useEffect(() => {
@@ -58,18 +61,18 @@ function Campus() {
     }
   }, [campusId, schoolId]);
 
-  const [activeTab, setActiveTab] = React.useState("classes");
+  const [activeTab, setActiveTab] = useState("classes");
   const [data, setData] = useState(null);
 
+  // Build tab data once profile is loaded
   useEffect(() => {
     if (campusProfile) {
-      setData(() => [
+      const baseTabs = [
         {
           label: "Classes",
           value: "classes",
           content: (
             <div className="w-full flex flex-wrap flex-row gap-5">
-              {" "}
               {campusProfile ? (
                 campusProfile.class_profiles.map((classProfile) => (
                   <ClassCard
@@ -93,40 +96,66 @@ function Campus() {
               students={campusProfile.students}
               campus={campusProfile?.campus}
               schoolProfile={schoolProfile}
-            ></Students>
+            />
           ),
         },
-      ]);
+      ];
+
       if (campusProfile.is_admin) {
-        setData((prev) => [
-          ...prev,
-          ...[
-            {
-              label: "Teachers",
-              value: "teachers",
-              content: (
-                <Teachers
-                  teachers={campusTeachers}
-                  campus={campusProfile?.campus}
-                  school={schoolProfile?.school}
-                />
-              ),
-            },
-            {
-              label: "Tools",
-              value: "tools",
-              content: (
-                <CampusTools
-                  campus={campusProfile?.campus}
-                  school={schoolProfile?.school}
-                />
-              ),
-            },
-          ],
-        ]);
+        baseTabs.push(
+          {
+            label: "Teachers",
+            value: "teachers",
+            content: (
+              <Teachers
+                teachers={campusTeachers}
+                campus={campusProfile?.campus}
+                school={schoolProfile?.school}
+              />
+            ),
+          },
+          {
+            label: "Tools",
+            value: "tools",
+            content: (
+              <CampusTools
+                campus={campusProfile?.campus}
+                school={schoolProfile?.school}
+              />
+            ),
+          }
+        );
       }
+
+      setData(baseTabs);
     }
   }, [campusProfile, campusTeachers, schoolProfile]);
+
+  // Sync activeTab with ?tab= in URL
+  useEffect(() => {
+    if (data && data.length > 0) {
+      const queryParams = new URLSearchParams(location.search);
+      let currentTab = queryParams.get("tab");
+
+      const validTabs = data.map((t) => t.value);
+
+      // If invalid or missing, fallback to first available
+      if (!currentTab || !validTabs.includes(currentTab)) {
+        currentTab = validTabs[0];
+        queryParams.set("tab", currentTab);
+        navigate({ search: queryParams.toString() }, { replace: true });
+      }
+
+      setActiveTab(currentTab);
+    }
+  }, [location.search, data, navigate]);
+
+  // Handle tab changes
+  const handleTabChange = (value) => {
+    const queryParams = new URLSearchParams(location.search);
+    queryParams.set("tab", value);
+    navigate({ search: queryParams.toString() });
+  };
 
   return schoolProfile != null && campusProfile != null ? (
     <div className="relative container md:p-5 p-3">
@@ -145,15 +174,16 @@ function Campus() {
             <>
               {data ? (
                 <Tabs
+                  key={activeTab}
                   value={activeTab}
-                  onChange={(value) => setActiveTab(value)}
+                  onChange={(value) => handleTabChange(value)}
                   className="w-full"
                 >
                   <TabsHeader
                     className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-3"
                     indicatorProps={{
                       className:
-                        "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
+                        "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none transition-all duration-300",
                     }}
                   >
                     {data.map(
@@ -162,10 +192,10 @@ function Campus() {
                           <Tab
                             key={value}
                             value={value}
-                            onClick={() => setActiveTab(value)}
+                            onClick={() => handleTabChange(value)}
                             className={`${
                               activeTab === value ? "text-teal-700" : ""
-                            } w-max text-sm  p-2`}
+                            } w-max text-sm p-2`}
                           >
                             {label}
                           </Tab>

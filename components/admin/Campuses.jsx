@@ -2,13 +2,16 @@ import React from "react";
 import CampusCard from "./CampusCard";
 import LinkButton from "../LinkButton";
 import UpgradeWrapper from "../UpgradeWrapper";
+import { usePlanContext } from "../../contexts/PlanContext";
 
 function Campuses({ school }) {
+  const {plan} = usePlanContext()
   return school.campuses?.length > 0 ? (
     <>
       <div className="flex flex-col">
         <div className="md:w-md">
           <UpgradeWrapper
+          defaultPlan={plan}
             used={school.campuses?.length}
             text={"Upgrade now to add more campuses"}
             limits={[

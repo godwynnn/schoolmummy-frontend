@@ -1,139 +1,145 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
-import { useParams } from "react-router-dom";
+import { useTeacherSchoolProfilesContext } from "../../contexts/admin/TeacherSchoolProfilesContext";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
-import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import Students from "../../components/admin/Students";
 import AdminOverview from "../../components/admin/AdminOverview";
 import Campuses from "../../components/admin/Campuses";
 import SchoolSettings from "../../components/admin/SchoolSettings";
 import Teachers from "../../components/admin/Teachers";
 import CircularLoading from "../../components/CircularLoading";
-import { useTeacherSchoolProfilesContext } from "../../contexts/admin/TeacherSchoolProfilesContext";
+import {
+  Tabs,
+  TabsHeader,
+  TabsBody,
+  Tab,
+  TabPanel,
+} from "@material-tailwind/react";
 
 function School() {
-  const { ref, width, height } = useResizeObserver();
+  const { ref } = useResizeObserver();
   const { schools } = useSchoolsContext();
   const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   const [school, setSchool] = useState(null);
+
   const params = useParams();
   const schoolId = params.id;
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  // 🔑 parse tab from query param
+  const queryParams = new URLSearchParams(location.search);
+  const initialTab = queryParams.get("tab") || "overview";
+  const [activeTab, setActiveTab] = useState(initialTab);
+
+  // 🔄 sync tab when URL changes (back/forward)
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    setActiveTab(q.get("tab") || "overview");
+  }, [location.search]);
+
+  // 🏫 load school
   useEffect(() => {
     if (schools) {
-      setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);
+      setSchool(() => schools.find((s) => s.id == schoolId));
     }
-  }, [schools]);
-  const [activeTab, setActiveTab] = useState(0);
+  }, [schools, schoolId]);
 
   document.title = `${school?.name || ""} - SchoolMummy`;
+
+  const data =
+    school && [
+      {
+        label: "Overview",
+        value: "overview",
+        content: (
+          <AdminOverview
+            students_count={school?.students?.length}
+            teachers_count={school?.teacherProfiles?.length}
+          />
+        ),
+      },
+      {
+        label: "Students",
+        value: "students",
+        content: <Students students={school?.students} />,
+      },
+      {
+        label: "Teachers",
+        value: "teachers",
+        content: (
+          <Teachers
+            teachers={teacherSchoolProfiles.filter(
+              (tsp) => tsp.school == schoolId
+            )}
+            school={school}
+          />
+        ),
+      },
+      {
+        label: "Campuses",
+        value: "campuses",
+        content: <Campuses school={school} />,
+      },
+      {
+        label: "Settings",
+        value: "settings",
+        content: <SchoolSettings school={school} />,
+      },
+    ];
+
+  const handleTabChange = (value) => {
+    setActiveTab(value);
+    navigate(`?tab=${value}`, { replace: false }); // 👈 push tab to URL
+  };
+
   return (
-    <div className="relative md:p-5 p-3">
+    <div className="relative" ref={ref}>
       {school ? (
         <>
-          <div className="">
+        <div className="p-2">
+
+          <div>
             <span className="text-2xl font-semibold">School</span>
           </div>
-          <div className="container pb-3 ">
-            <p className="text-lg">{school.name}</p>
+          <div className="container pb-3">
+            <p className="text-lg text-gray-500">{school.name}</p>
           </div>
-          <Tabs
-            onSelect={(index) => setActiveTab(() => index)}
-            className={`flex flex-col relative`}
-            // style={{
-            //   width: width,
-            // }}
-          >
-            <div
-              className={`flex flex-col justify-center rounded-t-4xl bg-white border-b-gray-200`}
-              // style={{
-              //   width: width,
-              // }}
+        </div>
+
+          <Tabs key={activeTab} value={activeTab}>
+            <TabsHeader
+              className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-3"
+              indicatorProps={{
+                className:
+                  "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none transition-all duration-300",
+              }}
             >
-              <>
-                <TabList
-                  className={`flex flex-wrap md:gap-2 gap-1 w-full bg-white`}
+              {data.map(({ label, value }) => (
+                <Tab
+                  key={value}
+                  value={value}
+                  onClick={() => handleTabChange(value)}
+                  className={`${
+                    activeTab === value ? "text-teal-700" : ""
+                  } w-max text-sm p-2`}
                 >
-                  <Tab>
-                    <button
-                      type="button"
-                      className={`${
-                        activeTab == 0 ? "bg-black text-white" : ""
-                      } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
-                    >
-                      Overview
-                    </button>
-                  </Tab>
-                  <Tab>
-                    <button
-                      type="button"
-                      className={`${
-                        activeTab == 1 ? "bg-black text-white" : ""
-                      } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
-                    >
-                      Students
-                    </button>
-                  </Tab>
+                  {label}
+                </Tab>
+              ))}
+            </TabsHeader>
 
-                  <Tab>
-                    <button
-                      type="button"
-                      className={`${
-                        activeTab == 2 ? "bg-black text-white" : ""
-                      } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
-                    >
-                      Teachers
-                    </button>
-                  </Tab>
+            <TabsBody>
+              {data.map(({ value, content }) => (
+                <TabPanel key={value} value={value} className="p-0">
+                  <div className="p-3">
 
-                  <Tab>
-                    <button
-                      type="button"
-                      className={`${
-                        activeTab == 3 ? "bg-black text-white" : ""
-                      } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
-                    >
-                      Campuses
-                    </button>
-                  </Tab>
-                  <Tab>
-                    <button
-                      type="button"
-                      className={`${
-                        activeTab == 4 ? "bg-black text-white" : ""
-                      } cursor-pointer inline-flex text-sm py-1 flex-col items-center rounded-full justify-center px-3 hover:bg-gray-100 hover:text-black group text-black`}
-                    >
-                      Settings
-                    </button>
-                  </Tab>
-                </TabList>
-                <div className="pt-10">
-                  <TabPanel>
-                    <AdminOverview
-                      students_count={school?.students?.length}
-                      teachers_count={school?.teacherProfiles?.length}
-                    />
-                  </TabPanel>
-                  <TabPanel>
-                    <Students students={school.students}></Students>
-                  </TabPanel>
-                  <TabPanel>
-                    <Teachers
-                      teachers={teacherSchoolProfiles.filter(
-                        (teacherSchoolProfile, _) =>
-                          teacherSchoolProfile.school == schoolId
-                      )}
-                      school={school}
-                    />
-                  </TabPanel>
-                  <TabPanel>
-                      <Campuses school={school}/>
-                  </TabPanel>
-                  <TabPanel>
-                    <SchoolSettings school={school} />
-                  </TabPanel>
-                </div>
-              </>
-            </div>
+                  {content}
+                  </div>
+                </TabPanel>
+              ))}
+            </TabsBody>
           </Tabs>
         </>
       ) : (

@@ -77,7 +77,7 @@ function LayoutContainer({
               hideSideBar ? "hidden" : ""
             }`}>
               <div className={`fixed bg-white z-10 w-78 `}>
-                <div className=" p-3">
+                {/* <div className=" p-3">
                   <InputBase
                     fullWidth
                     style={{ padding: "5px", ...styles }}
@@ -90,7 +90,7 @@ function LayoutContainer({
                       </InputAdornment>
                     }
                   />
-                </div>
+                </div> */}
               </div>
               </div>
             </div>

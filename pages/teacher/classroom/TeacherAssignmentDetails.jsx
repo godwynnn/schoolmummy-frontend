@@ -67,6 +67,7 @@ export default function TeacherAssignmentDetails() {
     fetchAssignment();
   }, [assignmentId]);
 
+    console.log(assignment)
   // Delete handler
   const handleDelete = async () => {
     setDeleting(true);
@@ -82,7 +83,7 @@ export default function TeacherAssignmentDetails() {
       if (res.status === "success") {
         toastMessage("success", "Assignment deleted successfully");
         navigate(
-          `/sms/teacher/e-classroom/assignments/${assignment.school.id}/${assignment.campus.id}/${assignment.classroom_class.id}`,
+          `/sms/teacher/e-classroom/assignments/${assignment.school.id}/${assignment.campus.id}/${assignment.class.id}`,
           { replace: true }
         );
       } else {

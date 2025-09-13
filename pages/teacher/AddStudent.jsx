@@ -163,8 +163,8 @@ function AddStudent() {
   document.title = `Add Student - SchoolMummy`;
   
   return campus ? (
-    <PageUpgradeWrapper
-      element={
+    // <PageUpgradeWrapper
+    //   element={
         <section className="md:p-5 p-2">
           <div className="mt-5">
             <div className="flex items-center flex-col">
@@ -344,12 +344,12 @@ function AddStudent() {
             </div>
           </div>
         </section>
-      }
-      text={'Upgrade now to add more students'}
-      plans={[{ name: "free", limit: 100 },{ name: "basic", limit: -1 },{ name: "premium", limit: -1 }]}
-      used={school.students?.length}
-      plan={school.plan}
-    />
+    //   }
+    //   text={'Upgrade now to add more students'}
+    //   plans={[{ name: "free", limit: 100 },{ name: "basic", limit: -1 },{ name: "premium", limit: -1 }]}
+    //   used={school.students?.length}
+    //   plan={school.plan}
+    // />
   ) : (
     <CircularLoading />
   );

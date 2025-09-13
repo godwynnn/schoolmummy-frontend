@@ -99,7 +99,7 @@ function Community() {
     <div className="relative " ref={ref}>
       {user && (
         <>
-          <div
+          {/* <div
             className={`fixed bg-white z-10 md:hidden`}
             style={{ width: width }}
           >
@@ -117,7 +117,7 @@ function Community() {
                 }
               />
             </div>
-          </div>
+          </div> */}
 
           <div className="md:p-4 p-2 border-b border-neutral-200 pt-22">
             <div className="flex flex-row gap-2 ">

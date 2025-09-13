@@ -33,7 +33,7 @@ function AccountLayout() {
           menuItems.push({
             title: "Plan",
             icon: DiamondOutlined,
-            to: "/choose-plan",
+            to: "/account/choose-plan",
           });
         }
 

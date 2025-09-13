@@ -4,13 +4,13 @@ import { Link } from "react-router-dom";
 
 function CampusTools({ campus, school }) {
   const tools = [
-    {
-      title: "Report PINs",
-      icon: <Pin className="text-green-600" />,
-      url: `/sms/admin/campus/tools/pins/${school.id}/${campus.id}`,
-      desc:"Create, print or download Report PINs",
-      color:'border-green-200'
-    },
+    // {
+    //   title: "Report PINs",
+    //   icon: <Pin className="text-green-600" />,
+    //   url: `/sms/admin/campus/tools/pins/${school.id}/${campus.id}`,
+    //   desc:"Create, print or download Report PINs",
+    //   color:'border-green-200'
+    // },
     {
       title: "Attendance",
       color: "border-purple-200",

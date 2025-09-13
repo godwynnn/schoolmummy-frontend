@@ -4,19 +4,22 @@ import Link from "../../components/LinkButton";
 import { PlusCircleIcon } from "@heroicons/react/20/solid";
 import SchoolCard from "../../components/admin/SchoolCard";
 import UpgradeWrapper from "../../components/UpgradeWrapper";
+import { usePlanContext } from "../../contexts/PlanContext";
 
 function Schools() {
   const { user } = useUserContext();
   const { schools } = useSchoolsContext();
+  const { plan } = usePlanContext();
+
   document.title = "Schools - SchoolMummy";
   return (
     <div className="md:p-5 p-3">
-
       <div className="mt-10 w-full">
         {schools?.length > 0 ? (
           <div>
             <div className="w-max">
               <UpgradeWrapper
+              defaultPlan={plan}
                 used={schools?.length}
                 text={"Upgrade now to add more schools"}
                 limits={[

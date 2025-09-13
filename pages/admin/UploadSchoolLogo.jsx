@@ -25,6 +25,7 @@ function UploadSchoolLogo() {
 
   const submitUploadSchoolLogoForm = async (e) => {
     e.preventDefault();
+    setIsLoading(true)
     const uploadSchoolLogoFormData = new FormData();
     uploadSchoolLogoFormData.append("logo", uploadSchoolLogoForm.logo);
     uploadSchoolLogoFormData.append("school_id", schoolId);
@@ -126,7 +127,7 @@ function UploadSchoolLogo() {
                   </div>
                 </div>
 
-                <p className=" mt-10 text-center flex flex-col gap-2">
+                <p className=" mt-10 items-center flex flex-col gap-2">
                   <Button
                      disabled={btnDisabled}
                     className=""
@@ -137,7 +138,7 @@ function UploadSchoolLogo() {
 
                   <Button
                     onClick={() => navigate(`/sms/admin/school/${schoolId}`)}
-                    variant={"text"}
+                    variant={"ghost"}
                     text={"Skip"}
                     type={'button'}
                   />

@@ -18,8 +18,8 @@ function AddSchool() {
   const { user, setUser } = useUserContext();
   const { schools, setSchools } = useSchoolsContext();
   const navigate = useNavigate();
-  const { sections } = useSectionsContext();
-  const [sectionsList, setSectionsList] = useState([
+  const { sections, getSections } = useSectionsContext();
+  const [sectionsList, setSectionsList,] = useState([
     {
       value: "creche",
       title: "Creche",
@@ -52,7 +52,11 @@ function AddSchool() {
       );
       setSectionsList(() => ({ options: sectionsList }));
     }
+    else{
+      getSections()
+    }
   }, [sections]);
+
 
   const [gender, setGenders] = useState({
     options: [
@@ -116,6 +120,7 @@ function AddSchool() {
 
   const submitAddSchoolForm = async (e) => {
     e.preventDefault();
+        setIsLoading(() => true);
 
     POST({
       url: "/admin/schools",
@@ -173,6 +178,7 @@ function AddSchool() {
                           className=""
                           name="school-name"
                           required
+                          value={addSchoolForm.name}
                           onChange={(value) => {
                             setAddSchoolForm((current) => ({
                               ...current,

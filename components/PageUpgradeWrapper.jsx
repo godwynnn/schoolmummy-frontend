@@ -4,6 +4,7 @@ import CircularLoading from "./CircularLoading";
 import UpgradeCard from "./UpgradeCard";
 
 function PageUpgradeWrapper({ element, plan, plans, used, text }) {
+  console.log(plan)
   const [planObj, setPlanObj] = useState(null);
   useEffect(() => {
     if (plan) {

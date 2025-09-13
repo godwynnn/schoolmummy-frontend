@@ -26,7 +26,7 @@ export const SectionsContextProvider = ({ children }) => {
 
     return (
         <sectionsContext.Provider value=
-            {{ sections, setSections }}
+            {{ sections, setSections, getSections }}
         >
             {children}
         </sectionsContext.Provider>

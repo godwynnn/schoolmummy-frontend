@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   Tabs,
   TabsHeader,
@@ -8,36 +9,66 @@ import {
 } from "@material-tailwind/react";
 import { Dashboard } from "./SMSDashboard";
 import Schools from "./Schools";
- 
+
 export function SMS() {
-  const [activeTab, setActiveTab] = React.useState("overview");
+  const location = useLocation();
+  const navigate = useNavigate();
+
   const data = [
     {
       label: "Overview",
       value: "overview",
-      content: <Dashboard />
+      content: <Dashboard />,
     },
     {
       label: "My Schools",
       value: "schools",
-      content:<Schools />
+      content: <Schools />,
     },
   ];
+
+  const [activeTab, setActiveTab] = useState(data[0].value);
+
+  // Sync tab with URL
+  useEffect(() => {
+    if (data && data.length > 0) {
+      const queryParams = new URLSearchParams(location.search);
+      let currentTab = queryParams.get("tab");
+      const validTabs = data.map((t) => t.value);
+
+      if (!currentTab || !validTabs.includes(currentTab)) {
+        currentTab = data[0].value;
+        queryParams.set("tab", currentTab);
+        navigate({ search: queryParams.toString() }, { replace: true });
+      }
+
+      setActiveTab(currentTab);
+    }
+  }, [location.search, data, navigate]);
+
+  const handleTabChange = (value) => {
+    const queryParams = new URLSearchParams(location.search);
+    queryParams.set("tab", value);
+    navigate({ search: queryParams.toString() });
+  };
+
   return (
-    <Tabs value={activeTab}>
+    <Tabs key={activeTab} value={activeTab} className="w-full">
       <TabsHeader
-          className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-5"
+        className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-3"
         indicatorProps={{
           className:
-            "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
+            "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none transition-all duration-300",
         }}
       >
         {data.map(({ label, value }) => (
           <Tab
             key={value}
             value={value}
-            onClick={() => setActiveTab(value)}
-              className={`${activeTab === value ? "text-teal-700" : ""} w-max text-sm p-2`}
+            onClick={() => handleTabChange(value)}
+            className={`${
+              activeTab === value ? "text-teal-700" : ""
+            } w-max text-sm p-2`}
           >
             {label}
           </Tab>
