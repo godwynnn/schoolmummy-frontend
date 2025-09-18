@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import { UseStudentsContext } from "../../contexts/admin/StudentsContext";
 import StudentProfile from "../../components/admin/StudentProfile";
 import CircularLoading from "../../components/CircularLoading";
@@ -21,27 +21,51 @@ function Student() {
   const [school, setSchool] = useState(null);
   const [studentProfile, setStudentProfile] = useState(null);
   const [reports, setReports] = useState(null);
+
   const params = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+
   const studentId = params.stid;
   const schoolId = params.scid;
-  document.title = `${studentProfile?.student?.user?.first_name} ${studentProfile?.student.user?.last_name} - SchoolMummy`;
+
+  // Get tab from URL or default to profile
+  const tabFromUrl = searchParams.get("tab") || "profile";
+  const [activeTab, setActiveTab] = useState(tabFromUrl || 'profile');
+
   useEffect(() => {
     if (school) {
       setStudentProfile(
-        (_) =>school.students.filter((studentProfile) => studentProfile.id == studentId)[0]
+        school.students.find((s) => s.id == studentId) || null
       );
     }
   }, [school, studentId]);
-  
+
   useEffect(() => {
     if (schools) {
-      setSchool(
-        (_) => schools.filter((school) => school.id == schoolId)[0]
-      );
+      setSchool(schools.find((s) => s.id == schoolId) || null);
     }
-  }, [schools, studentId]);
+  }, [schools, schoolId]);
 
-  const [activeTab, setActiveTab] = React.useState("profile");
+  useEffect(() => {
+    if (studentProfile) {
+      document.title = `${studentProfile?.student?.user?.first_name} ${studentProfile?.student?.user?.last_name} - SchoolMummy`;
+
+      GET({
+        url: "/admin/student/reports",
+        params: { student_id: studentProfile.id },
+      }).then((response) => {
+        if (response.reports) setReports(response.reports);
+        else if (response.error) toastMessage("error", response.error);
+      });
+    }
+  }, [studentProfile]);
+
+  // Keep tab in sync with URL
+  useEffect(() => {
+    if (activeTab !== tabFromUrl) {
+      setSearchParams({ tab: activeTab });
+    }
+  }, [activeTab, tabFromUrl, setSearchParams]);
 
   const data = [
     {
@@ -56,27 +80,30 @@ function Student() {
     {
       label: "Reports",
       value: "reports",
-      content: reports != null ? reports.length ? <StudentReports reports={reports} studentProfile={studentProfile} schoolId={schoolId} /> :<p>No reports to show</p> : <CircularLoading />,
+      content:
+        reports != null ? (
+          reports.length ? (
+            <StudentReports
+              reports={reports}
+              studentProfile={studentProfile}
+              schoolId={schoolId}
+            />
+          ) : (
+            <p>No reports to show</p>
+          )
+        ) : (
+          <CircularLoading />
+        ),
     },
   ];
 
-
-  useEffect(()=>{
-    if(studentProfile){
-      GET({url:'/admin/student/reports',params:{student_id:studentProfile.id}}).then((response)=>{
-        if(response.reports) setReports((response.reports))
-        else if(response.error) toastMessage('error',response.error)
-      })
-    }
-  },[studentProfile])
-
   return (
-    <Tabs value={activeTab}>
+    <Tabs value={activeTab} onChange={(val) => setActiveTab(val)}>
       <TabsHeader
         className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-5"
         indicatorProps={{
           className:
-            "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
+            "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none transition-all duration-300",
         }}
       >
         {data.map(({ label, value }) => (
@@ -84,17 +111,16 @@ function Student() {
             key={value}
             value={value}
             onClick={() => setActiveTab(value)}
-            className={`${
-              activeTab === value ? "text-teal-700" : ""
-            } w-max text-sm p-2`}
+            className={`${activeTab === value ? "text-teal-700" : ""} w-max text-sm p-2`}
           >
             {label}
           </Tab>
         ))}
       </TabsHeader>
+
       <TabsBody>
         {data.map(({ value, content }) => (
-          <TabPanel key={value} value={value} className="">
+          <TabPanel key={value} value={value}>
             {content}
           </TabPanel>
         ))}

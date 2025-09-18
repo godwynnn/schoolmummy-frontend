@@ -18,7 +18,7 @@ function Students({ students, campus }) {
             <div className="mt-5 flex">
               <Button
                 size="sm"
-                to={`/sms/admin/add-student/${campus?.school}/${campus?.id}`}
+                to={`/schools/add-student/${campus?.school}/${campus?.id}`}
                 text={"+ Add Student"}
               />
             </div>
@@ -53,24 +53,13 @@ function Students({ students, campus }) {
                 Students are added through campuses
               </p>
             )}
-            {campus && (
-              <div className="mt-5">
-                <UpgradeWrapper
-                  used={students?.length}
-                  text={"Upgrade now to add more students"}
-                  limits={[
-                    { plan: "free", limit: 100 },
-                    { plan: "basic", limit: -1 },
-                  ]}
-                  element={
-                    <LinkButton
-                      text={"Add Student"}
-                      to={`/sms/admin/add-student/${campus?.school}/${campus?.id}`}
-                    />
-                  }
-                />
-              </div>
-            )}
+
+            <div className="mt-5">
+              <Button
+                text={"Add Student"}
+                to={`/schools/add-student/${campus?.school}/${campus?.id}`}
+              />
+            </div>
           </div>
         </>
       )}

@@ -46,7 +46,7 @@ export default function Classroom() {
           {!profile.school.unpaid_invoices ? (
             <div className="grid md:grid-cols-3 gap-10 max-w-7xl mx-auto mt-10">
               <Link
-                to={`/sms/teacher/e-classroom/assignments/${profile?.school?.id}/${profile?.campus?.id}/${profile?.class?.id}`}
+                to={`/e-classroom/assignments/${profile?.school?.id}/${profile?.campus?.id}/${profile?.class?.id}`}
                 className={`relative p-4 rounded-2xl hover:scale-101 transition-transform duration-300 border bg-neutral-50 hover:bg-neutral-100 border-blue-200
             }`}
               >
@@ -60,7 +60,7 @@ export default function Classroom() {
                 <p className="text-gray-600 text-xs"></p>
               </Link>
               <Link
-                to={`/sms/teacher/e-classroom/chat/${profile?.school?.id}/${profile?.campus?.id}/${profile?.class?.id}`}
+                to={`/e-classroom/chat/${profile?.school?.id}/${profile?.campus?.id}/${profile?.class?.id}`}
                 className={`relative p-4 rounded-2xl hover:scale-101 transition-transform duration-300 border bg-neutral-50 hover:bg-neutral-100 border-green-200
             }`}
               >

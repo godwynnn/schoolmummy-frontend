@@ -7,19 +7,19 @@ function CampusTools({ campus, school }) {
     // {
     //   title: "Report PINs",
     //   icon: <Pin className="text-green-600" />,
-    //   url: `/sms/teacher/campus/tools/pins/${school.id}/${campus.id}`,
+    //   url: `/campus/tools/pins/${school.id}/${campus.id}`,
     //   // desc:""
     // },
     {
       title: "Attendance",
       icon: <DirectionsWalk className="text-purple-600" />,
-      url: `/sms/teacher/campus/tools/attendance/${school.id}/${campus.id}`,
+      url: `/campus/tools/attendance/${school.id}/${campus.id}`,
       // desc:""
     },
     {
       title: "Settings",
       icon: <SettingsOutlined className="text-gray-600" />,
-      url: `/sms/teacher/campus/tools/settings/${school.id}/${campus.id}`,
+      url: `/campus/tools/settings/${school.id}/${campus.id}`,
 
       // desc:""
     },

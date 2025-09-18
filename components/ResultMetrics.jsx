@@ -31,7 +31,6 @@ function ResultMetrics({report}) {
     else setBtnDisabled(() => false);
   }, [editReportForm]);
 
-  console.log(report)
   useEffect(() => {
     if (report) {
       setEditReportForm((current) => ({

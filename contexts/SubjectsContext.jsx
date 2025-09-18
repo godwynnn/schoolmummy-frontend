@@ -23,7 +23,7 @@ export const SubjectsContextProvider = ({ children }) => {
   // }, [user]);
 
   return (
-    <SubjectsContext.Provider value={{ subjects,getSubjects, setSubjects }}>
+    <SubjectsContext.Provider value={{ subjects, getSubjects, setSubjects }}>
       {children}
     </SubjectsContext.Provider>
   );

@@ -28,7 +28,7 @@ function SchoolSettings({ school }) {
         if (response["status"] == "success") {
           // toastMessage("success", "School edited successfully");
           setSchools((current) => response.schools);
-          // navigate(`/sms/admin/school/${school.id}`);
+          // navigate(`/school/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -78,7 +78,7 @@ function SchoolSettings({ school }) {
                     src={ENDPOINT + school.logo}
                   />
                   <Link
-                    to={`/sms/admin/school/change-logo/${school.id}`}
+                    to={`/schools/change-logo/${school.id}`}
                     className={
                       "bg-transparent border border-blue-600 rounded-lg text-sm  p-2 text-blue-600 hover:bg-blue-50"
                     }
@@ -89,7 +89,7 @@ function SchoolSettings({ school }) {
               </>
             ) : (
                 <Link
-                    to={`/sms/admin/school/change-logo/${school.id}`}
+                    to={`/school/change-logo/${school.id}`}
                     className={
                       "bg-transparent border border-blue-600 rounded-lg text-sm  p-2 text-blue-600 hover:bg-blue-50"
                     }
@@ -102,7 +102,7 @@ function SchoolSettings({ school }) {
         <div>
 
         <LinkButton
-          to={`/sms/admin/school/edit/${school.id}`}
+          to={`/schools/edit/${school.id}`}
           text={"Edit Profile"}
         />
         </div>

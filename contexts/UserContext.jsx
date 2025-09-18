@@ -26,15 +26,14 @@ export const UserContextProvider = ({ children }) => {
   // }, [user]);
 
   useEffect(() => {
-     GET({ url: "/auth/user" }).then((response) => {
-        if (response.status == "success") {
-          setUser(response.data)
-        }
-        else{
-          setUser('')
-        }
-      });
-        // localStorage.setItem("user", JSON.stringify(user));
+    GET({ url: "/auth/user" }).then((response) => {
+      if (response.status == "success") {
+        setUser(()=>response.data);
+      } else {
+        setUser("");
+      }
+    });
+    // localStorage.setItem("user", JSON.stringify(user));
   }, []);
 
   return (

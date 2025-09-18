@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
-import LinkButton from "../LinkButton";
-import { ArrowRightIcon, XMarkIcon } from "@heroicons/react/20/solid";
 import Button from "../Button";
+import { ArrowRightIcon, XMarkIcon } from "@heroicons/react/20/solid";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { POST } from "../../utils/request";
 import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
@@ -10,7 +9,11 @@ import ConfirmDialog from "../ConfirmDialog";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { useNavigate } from "react-router-dom";
 import CircularLoading from "../CircularLoading";
-import { ArrowForwardOutlined, ArrowRightOutlined, InfoOutline } from "@mui/icons-material";
+import {
+  ArrowForwardOutlined,
+  ArrowRightOutlined,
+  InfoOutline,
+} from "@mui/icons-material";
 import InfoCard from "../InfoCard";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
@@ -21,12 +24,14 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
   const [teacherAdminCampuses, setTeacherAdminCampuses] = useState(null);
   const [schoolCampusProfiles, setSchoolCampusProfiles] = useState(null);
   const [schoolClassProfiles, setSchoolClassProfiles] = useState(null);
+  const { schools, setSchools } = useSchoolsContext();
+
   const { confirmStatus, setConfirmStatus } = useConfirmContext();
   const navigate = useNavigate();
 
   useEffect(() => {
     if (teacherSchoolProfile) {
-      setTeacher((current) => teacherSchoolProfile.teacher);
+      setTeacher((current) => teacherSchoolProfile);
     }
   }, [teacherSchoolProfile]);
 
@@ -70,14 +75,14 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
     setIsLoading(() => true);
     POST({
       url: "/admin/teacher/remove",
-      body: { teacher_id: teacher.teacher, school_id: school.id },
+      body: { teacher_id: teacher.id, school_id: school.id },
     })
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Teacher removed successfully");
           setSchools((current) => response.schools);
-          navigate(`/sms/admin/school/${school.id}`);
+          navigate(`/schools/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -109,7 +114,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               {teacher.user.first_name} {teacher.user.last_name}
             </p>
             <div className="text-center">
-              <LinkButton
+              <Button
                 text={"Professional Profile"}
                 to={`/${teacher.user.username}`}
               />
@@ -128,7 +133,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                 <p className="font-semibold">Email address:</p>{" "}
                 <p className=" normal-case">{teacher?.email}</p>
               </div> */}
-              {/* <LinkButton to={`/sms/admin/teacher/profile/edit/${teacher.teacher}`} text={"Edit Teacher Profile"} /> */}
+              {/* <Button to={`/teacher/profile/edit/${teacher.teacher}`} text={"Edit Teacher Profile"} /> */}
             </div>
           </div>
 
@@ -143,9 +148,9 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                 <span>{teacher ? school?.name : "Not assigned"}</span>
               </div>
               {schools.length > 1 && (
-                <LinkButton
+                <Button
                   icon={<ArrowForwardOutlined />}
-                  to={`/sms/admin/assign/school/${teacher.id}`}
+                  to={`/assign/school/${teacher.id}`}
                   text={`${
                     school ? "Transfer to another School" : "Assign School"
                   }`}
@@ -168,8 +173,8 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                 </span>
               </div>
               <div className={"py-1 mt-5"}>
-                <LinkButton
-                  to={`/sms/admin/assign/campus/${school?.id}/${teacher.id}`}
+                <Button
+                  to={`/schools/assign/campus/${school?.id}/${teacher.id}`}
                   text={`${
                     schoolCampusProfiles?.length > 0
                       ? "Transfer Teacher"
@@ -195,8 +200,8 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               </div>
               {teacherSchoolProfile.campus_profiles?.length > 0 ? (
                 <div className={"py-1 mt-5"}>
-                  <LinkButton
-                    to={`/sms/admin/assign/class/${school.id}/${teacher.id}`}
+                  <Button
+                    to={`/schools/assign/class/${school.id}/${teacher.id}`}
                     text={
                       teacherSchoolProfile.campus_profiles?.length
                         ? "Change Classes"
@@ -208,10 +213,8 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               ) : (
                 <div className="mt-5">
                   <InfoCard
-                  status={'warning'}
-                    message={
-                      "This Teacher is not assigned to any class. Assign a campus to this teacher first."
-                    }
+                    status={"warning"}
+                    message={"Assign a campus first to perform this action"}
                   />
                 </div>
               )}
@@ -225,17 +228,26 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                     : "Not assigned"}
                 </span>
               </div>
-              <div className={"py-1 mt-5"}>
-                <LinkButton
-                  to={`/sms/admin/assign/subject/${school.id}/${teacher.id}`}
-                  text={
-                    teacherSubjects?.length
-                      ? "Change Subjects"
-                      : "Assign Subjects"
-                  }
-                  className={"py-1 mt-5"}
-                />
-              </div>
+              {teacherSchoolProfile.campus_profiles.length ? (
+                <div className={"py-1 mt-5"}>
+                  <Button
+                    to={`/schools/assign/subject/${school.id}/${teacher.id}`}
+                    text={
+                      teacherSubjects?.length
+                        ? "Change Subjects"
+                        : "Assign Subjects"
+                    }
+                    className={"py-1 mt-5"}
+                  />
+                </div>
+              ) : (
+                <div className="mt-5">
+                  <InfoCard
+                    status={"warning"}
+                    message={"Assign a campus first to perform this action"}
+                  />
+                </div>
+              )}
             </div>
           </div>
           <div className="rounded-3xl flex flex-col gap-3 mt-5">
@@ -266,10 +278,10 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               ) : (
                 <p>This Teacher does not have any Administrator privilege</p>
               )}
-              {
+              {teacherSchoolProfile.campus_profiles.length ? (
                 <div className={"py-1 mt-5"}>
-                  <LinkButton
-                    to={`/sms/admin/make-campus-admin/${school.id}/${teacher.id}`}
+                  <Button
+                    to={`/schools/make-campus-admin/${school.id}/${teacher.id}`}
                     text={`${
                       teacherAdminCampuses?.length > 0
                         ? "Change Admin privilege"
@@ -277,7 +289,14 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                     }`}
                   />
                 </div>
-              }
+              ) : (
+                <div className="mt-5">
+                  <InfoCard
+                    status={"warning"}
+                    message={"Assign a campus first to perform this action"}
+                  />
+                </div>
+              )}
             </div>
             <div className="border-b border-neutral-200 bg-gray-100 p-3 rounded-lg">
               <div className="">
@@ -287,7 +306,12 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                 </span>
               </div>
               <div className="mt-5">
-              <InfoCard status={'warning'} message={"Removing this Teacher will permanently remove his/her profile from your school and campuses. This action cannot be undone."} />
+                <InfoCard
+                  status={"warning"}
+                  message={
+                    "Removing this Teacher will permanently remove his/her profile from your school and campuses. This action cannot be undone."
+                  }
+                />
               </div>
               <div className="flex flex-wrap mt-5">
                 <Button
@@ -306,9 +330,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                     }))
                   }
                   icon={<XMarkIcon width={18} />}
-                  className={
-                    "hover:bg-red-500 bg-transparent text-red-500 border-2 border-red-500"
-                  }
+                  color="red"
                   textColor={"hover:text-white text-red-500"}
                   text={"Remove Teacher"}
                 ></Button>

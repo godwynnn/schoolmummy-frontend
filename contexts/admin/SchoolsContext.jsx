@@ -2,33 +2,30 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { GET } from "../../utils/request";
 import { useUserContext } from "../UserContext";
 
-
-
-
-const SchoolsContext = createContext()
-export const useSchoolsContext = () => useContext(SchoolsContext)
+const SchoolsContext = createContext();
+export const useSchoolsContext = () => useContext(SchoolsContext);
 export const SchoolsContextProvider = ({ children }) => {
-    const { user } = useUserContext()
-    const [schools, setSchools] = useState(null)
+  const { user } = useUserContext();
+  const [schools, setSchools] = useState(null);
 
-    const getSchools = async () => {
-        let response = await GET({ url: '/admin/schools' })
-        if (response.status == 'success') {
-            setSchools(() => response.schools)
-        }
+  const getSchools = async () => {
+    if (user) {
+      let response = await GET({ url: "/academy/user/schools" });
+      if (response.status == "success") {
+        setSchools(() => response.schools);
+      }
     }
+  };
 
-    useEffect(() => {
-        if (user) {
-            getSchools()
-        }
-    }, [user])
+  useEffect(() => {
+      if (user) {
+          getSchools()
+      }
+  }, [user])
 
-    return (
-        <SchoolsContext.Provider value=
-            {{ schools, setSchools }}
-        >
-            {children}
-        </SchoolsContext.Provider>
-    )
-}
+  return (
+    <SchoolsContext.Provider value={{ schools, setSchools, getSchools }}>
+      {children}
+    </SchoolsContext.Provider>
+  );
+};

@@ -1,7 +1,7 @@
 import {
   BuildingOfficeIcon,
 } from "@heroicons/react/24/outline";
-import React from "react";
+import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useUserContext } from "../../contexts/UserContext";
 import CircularLoading from "../../components/CircularLoading";
@@ -9,9 +9,14 @@ import OverviewCard from "../../components/OverviewCard";
 import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
 import { useDashboardContext } from "../../contexts/DashboardContext";
 import InvitationCard from "../../components/teacher/InvitationCard";
+import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
 
 function Dashboard() {
-  const { teacherProfiles } = useTeacherProfilesContext();
+  const { schools } = useSchoolsContext();
+
+  // useEffect(()=>{
+  //   getSchools()
+  // },[])
 document.title = 'Dashboard - SchoolMummy'
   return (
     <div className="md:p-5 p-3">
@@ -22,24 +27,24 @@ document.title = 'Dashboard - SchoolMummy'
       </div>
       <div className="mt-10">
 
-      {teacherProfiles ? (
+      {schools != null ? schools && (
             <div className="flex flex-wrap flex-row gap-5 w-full">
           <OverviewCard
             title={"Schools"}
             Icon={BuildingOfficeIcon}
-            number={teacherProfiles.school_profiles.length}
+            number={schools.length}
           />
         </div>
       ) : (
         <CircularLoading />
       )}
       </div>
-            <div className="border p-5 mt-10 border-neutral-200 rounded-xl ">
+            {/* <div className="border p-5 mt-10 border-neutral-200 rounded-xl ">
               <div className=" flex justify-between">
-                <span className="text-lg rounded-full p-1 text-sm bg-blue-50 px-3 font-semibold">
+                <span className="text-lg rounded-full p-1 bg-blue-50 px-3 font-semibold">
                   For You
                 </span>
-                <Link to={"/sms/teacher/for-you"} className="text-black hover:bg-gray-100 px-2 rounded-full text-sm p-1">
+                <Link to={"/for-you"} className="text-black hover:bg-gray-100 px-2 rounded-full text-sm p-1">
                   See all
                 </Link>
               </div>
@@ -50,7 +55,7 @@ document.title = 'Dashboard - SchoolMummy'
                   ))}
                 </div>
               </div>
-            </div>
+            </div> */}
     </div>
   );
 }

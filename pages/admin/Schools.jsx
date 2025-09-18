@@ -5,6 +5,7 @@ import { PlusCircleIcon } from "@heroicons/react/20/solid";
 import SchoolCard from "../../components/admin/SchoolCard";
 import UpgradeWrapper from "../../components/UpgradeWrapper";
 import { usePlanContext } from "../../contexts/PlanContext";
+import CircularLoading from "../../components/CircularLoading";
 
 function Schools() {
   const { user } = useUserContext();
@@ -15,7 +16,8 @@ function Schools() {
   return (
     <div className="md:p-5 p-3">
       <div className="mt-10 w-full">
-        {schools?.length > 0 ? (
+
+        {schools != null ? schools?.length > 0 ? (
           <div>
             <div className="w-max">
               <UpgradeWrapper
@@ -27,14 +29,14 @@ function Schools() {
                   { plan: "basic", limit: 1 },
                 ]}
                 element={
-                  <Link to={"/sms/admin/add-school"} text={"Add School"} />
+                  <Link to={"/schools/add-school"} text={"Add School"} />
                 }
               />
             </div>
 
             <div className="w-full flex flex-wrap gap-5 mt-5">
               {schools.map((school, index) => (
-                <SchoolCard school={school} key={school.id} />
+                <SchoolCard school={school} key={school.id} user={user} />
               ))}
             </div>
           </div>
@@ -47,13 +49,15 @@ function Schools() {
 
             <p className="mt-10">
               <Link
-                to={"/sms/admin/add-school"}
+                to={"/schools/add-school"}
                 text={"Add School"}
                 icon={<PlusCircleIcon width={22} />}
               />
             </p>
           </div>
-        )}
+        )
+      :
+      <CircularLoading />}
       </div>
     </div>
   );

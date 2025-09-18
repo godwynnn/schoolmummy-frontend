@@ -34,7 +34,7 @@ function JobApplicationView() {
   const jobId = param.jid;
   const applicationId = param.aid;
 
-  document.title = `Application - ${application?.teacher.user.first_name} ${application?.teacher.user.first_name} - SchoolMummy`;
+  document.title = `Application - ${application?.user.first_name} ${application?.user.first_name} - SchoolMummy`;
   useEffect(() => {
     if (jobs) {
       setJob(() => jobs.filter((job, _) => job.id == jobId)[0]);
@@ -163,26 +163,26 @@ function JobApplicationView() {
               <div className="mt-5 border-t border-neutral-300 ">
                 <p className="font-semibold mt-5">CV</p>
                 <div className="flex mt-5 w-full">
-                  {application.teacher.cv ? (
+                  {application.cv ? (
                     <div className="w-full">
                       <div className="relative w-full border-neutral-300">
                         <div className=" bg-gray-100 rounded-xl p-2">
                           <div className="relative h-[200px] overflow-y-auto w-full p-5">
                             <PDFURLViewer
-                              pdfUrl={`${ENDPOINT + application.teacher.cv}`}
+                              pdfUrl={`${ENDPOINT + application.cv}`}
                             />
                           </div>
                         </div>
                         <div className="mt-5">
                           <a
-                            href={`${ENDPOINT + application.teacher.cv}`}
+                            href={`${ENDPOINT + application.cv}`}
                             download
                             target="_blank"
                             rel="noopener noreferrer"
                             className="px-5 py-2 bg-teal-400 hover:bg-teal-500 cursor-pointer rounded-full text-sm text-white font-semibold"
                           >
                             <DownloadOutlined />{" "}
-                            {application.teacher.cv
+                            {application.cv
                               .split("/")
                               .at(-1)
                               .slice(0, 20) + ".pdf"}

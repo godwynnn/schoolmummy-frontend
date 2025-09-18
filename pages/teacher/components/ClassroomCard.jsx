@@ -7,7 +7,7 @@ function ClassroomCard({ school, classProfile, campus }) {
   return (
     <div className="rounded-xl relative
     border-neutral-100 border bg-white ">
-      <Link to={`/sms/teacher/e-classroom/${school?.id}/${campus?.id}/${classProfile?.class?.id}`} className="text-black block lg:p-6 p-5 ">
+      <Link to={`/e-classroom/${school?.id}/${campus?.id}/${classProfile?.class?.id}`} className="text-black block lg:p-6 p-5 ">
         <div className="flex flex-col gap-1">
           <p className="sm:text-xl text-lg lg:text-xl font-semibold">
             {classProfile?.class?.section?.name} {classProfile?.class?.index}

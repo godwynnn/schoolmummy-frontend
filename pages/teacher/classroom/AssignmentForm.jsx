@@ -104,8 +104,8 @@ export default function AssignmentForm({
         );
         navigate(
           isEdit
-            ? `/sms/teacher/e-classroom/assignment/${initialValues.id}`
-            : `/sms/teacher/e-classroom/assignment/${response.assignment?.id}`
+            ? `/e-classroom/assignment/${initialValues.id}`
+            : `/e-classroom/assignment/${response.assignment?.id}`
         );
       } else {
         toastMessage("error", response.error || "Something went wrong");

@@ -116,7 +116,7 @@ function SetCampusLocation() {
         if (response["status"] == "success") {
           toastMessage("success", "Campus Location updated successfully");
           setReloadTeacherProfiles((current) => !current);
-          navigate(`/sms/teacher/campus/${schoolId}/${campusId}`);
+          navigate(`/campus/${schoolId}/${campusId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

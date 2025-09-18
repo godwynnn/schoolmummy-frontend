@@ -42,7 +42,7 @@ import AssignmentSubmissions from "../pages/teacher/classroom/AssignmentSubmissi
 const TeacherRoutes = (
   <>
   <Route
-    path="/sms/teacher"
+    path=""
     element={<Authenticator element={<TeacherLayoutWrapper />} />}
   >
     <Route index element={<Dashboard />} />

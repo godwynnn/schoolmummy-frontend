@@ -66,7 +66,7 @@ export const submitRequest = async ({
         return attemptRequest(attempt + 1);
       }
 
-      toastMessage("error", error.message || "Request failed");
+      // toastMessage("error", error.message || "Request failed");
       onError?.(error);
       return null;
     } finally {

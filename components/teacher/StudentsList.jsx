@@ -40,7 +40,7 @@ function StudentsList({ students, campusProfile }) {
                 element={
                   <LinkButton
                     text={"Add Student"}
-                    to={`/sms/teacher/add-student/${campusProfile.campus?.school}/${campusProfile.campus?.id}`}
+                    to={`/add-student/${campusProfile.campus?.school}/${campusProfile.campus?.id}`}
                     className="bg-blue-500 rounded-3xl hover:bg-blue-600 text-white p-2 text-sm px-5 shadow-lg"
                   />
                 }

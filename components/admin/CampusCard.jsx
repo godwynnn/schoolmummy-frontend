@@ -9,7 +9,7 @@ function CampusCard({ campus }) {
       className="border rounded-xl relative lg:w-[48%] md:w-[48%] sm:w-[100%] w-[100%]
       border-neutral-200 bg-white hover:bg-gray-50"
     >
-      <Link className="p-5 block" to={`/sms/admin/campus/${campus?.school}/${campus?.id}`}>
+      <Link className="p-5 block" to={`/schools/campus/${campus?.school}/${campus?.id}`}>
         <p className="font-display mb-2 font-semibold text-gray-700">{campus.name}</p>{" "}
         <div className="flex flex-row justify-items-center items-center gap-3">
           <div className="flex rounded-full items-center justify-center border-gray-200 border">

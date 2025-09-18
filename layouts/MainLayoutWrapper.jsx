@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import "react-toastify/dist/ReactToastify.css";
 import { SchoolsContextProvider } from "../contexts/admin/SchoolsContext";
-import AdminLayout from "./AdminLayout";
 import { StudentsContextProvider } from "../contexts/admin/StudentsContext";
 import { CampusesContextProvider } from "../contexts/admin/CampusesContext";
 import { TeachersContextProvider } from "../contexts/admin/TeacherSchoolProfilesContext";
@@ -9,29 +8,33 @@ import { ClassesContextProvider } from "../contexts/admin/ClassesContext";
 import { DashboardContextProvider } from "../contexts/admin/DashboardContext";
 import { InvoicesContextProvider } from "../contexts/InvoicesContext";
 import { PlanContextProvider } from "../contexts/PlanContext";
+import MainLayout from "./MainLayout";
+import { TeacherProfilesContextProvider } from "../contexts/teacher/TeacherProfiles";
 
-function AdminLayoutWrapper() {
+function MainLayoutWrapper() {
   return (
     <>
-        <SchoolsContextProvider>
-          <StudentsContextProvider>
-            <ClassesContextProvider>
-              <TeachersContextProvider>
+      <SchoolsContextProvider>
+        <StudentsContextProvider>
+          <ClassesContextProvider>
+            <TeachersContextProvider>
+              <TeacherProfilesContextProvider>
                 <CampusesContextProvider>
                   <DashboardContextProvider>
                     <InvoicesContextProvider>
-                    <PlanContextProvider>
-                    <AdminLayout></AdminLayout>
-                    </PlanContextProvider>
+                      <PlanContextProvider>
+                        <MainLayout />
+                      </PlanContextProvider>
                     </InvoicesContextProvider>
                   </DashboardContextProvider>
                 </CampusesContextProvider>
-              </TeachersContextProvider>
-            </ClassesContextProvider>
-          </StudentsContextProvider>
-        </SchoolsContextProvider>
+              </TeacherProfilesContextProvider>
+            </TeachersContextProvider>
+          </ClassesContextProvider>
+        </StudentsContextProvider>
+      </SchoolsContextProvider>
     </>
   );
 }
 
-export default AdminLayoutWrapper;
+export default MainLayoutWrapper;

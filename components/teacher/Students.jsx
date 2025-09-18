@@ -25,7 +25,7 @@ function Students({ students, campus, schoolProfile }) {
             element={ */}
           <LinkButton
             text={"Add Student"}
-            to={`/sms/teacher/add-student/${campus?.school}/${campus?.id}`}
+            to={`/add-student/${campus?.school}/${campus?.id}`}
           />
 
           {/* /> */}

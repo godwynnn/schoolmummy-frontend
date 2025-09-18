@@ -89,7 +89,6 @@ export default function AssignmentDetails() {
   if (!assignment) return <CircularLoading />;
 
   const isDeadlinePast = new Date(assignment.due_date) < new Date();
-  console.log(assignment?.submissions);
   // helper to check if file is image
   const isImageFile = (url) => {
     const ext = url?.split(".").pop().toLowerCase();

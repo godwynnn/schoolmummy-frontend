@@ -43,7 +43,7 @@ function UploadSchoolLogo() {
         if (response["status"] == "success") {
           toastMessage("success", "Logo uploaded successfully");
           setSchools((current) => response.schools);
-          navigate(`/sms/admin/school/${schoolId}`);
+          navigate(`/schools/${schoolId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -137,7 +137,7 @@ function UploadSchoolLogo() {
                   />
 
                   <Button
-                    onClick={() => navigate(`/sms/admin/school/${schoolId}`)}
+                    onClick={() => navigate(`/school/${schoolId}`)}
                     variant={"ghost"}
                     text={"Skip"}
                     type={'button'}

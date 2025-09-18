@@ -1,6 +1,5 @@
 import React from "react";
 import Button from "../Button";
-import LinkButton from "../LinkButton";
 
 function CampusSettings({ campus, school }) {
   return (
@@ -27,8 +26,8 @@ function CampusSettings({ campus, school }) {
         </div>
         </div>
         <div className="mt-3">
-          <LinkButton
-            to={`/sms/admin/campus/edit/${school?.id}/${campus?.id}`}
+          <Button
+            to={`/schools/campus/edit/${school?.id}/${campus?.id}`}
             text={"Edit Profile"}
           />
         </div>
@@ -48,8 +47,8 @@ function CampusSettings({ campus, school }) {
         </div>
         <div className="mt-3">
 
-        <LinkButton
-          to={`/sms/admin/campus/set-location/${school?.id}/${campus?.id}`}
+        <Button
+          to={`/schools/campus/set-location/${school?.id}/${campus?.id}`}
           text={"Update Location"}
         />
         </div>

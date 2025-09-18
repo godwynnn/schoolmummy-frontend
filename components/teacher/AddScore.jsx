@@ -9,7 +9,6 @@ import { useTermsContext } from "../../contexts/TermsContext";
 
 function AddScore({ students, setScores, classProfile, subjects, school, campus }) {
   const { terms } = useTermsContext();
-  console.log("classProfile", classProfile);
   const [studentsList, setStudentsList] = useState("");
   const [subjectsList, setSubjectsList] = useState("");
   const [addScoreForm, setAddScoreForm] = useState({
@@ -27,7 +26,6 @@ function AddScore({ students, setScores, classProfile, subjects, school, campus 
   });
   const [btnDisabled, setBtnDisabled] = useState(false);
   const { setIsLoading } = useLoadingContext();
-  console.log(studentsList)
   useEffect(() => {
     if (
       addScoreForm.test +

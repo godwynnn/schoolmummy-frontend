@@ -31,7 +31,7 @@ function StudentProfile({ studentProfile, school, teacher_is_admin }) {
           toastMessage("success", "Student removed successfully");
           setTeacherProfiles(()=>response.profiles)
           navigate(
-            `/sms/teacher/campus/${school.id}/${studentProfile.campus.id}`
+            `/campus/${school.id}/${studentProfile.campus.id}`
           );
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
@@ -94,7 +94,7 @@ function StudentProfile({ studentProfile, school, teacher_is_admin }) {
               </div>
               <div>
                 <LinkButton
-                  to={`/sms/teacher/student/profile/edit/${school.id}/${studentProfile.id}`}
+                  to={`/student/profile/edit/${school.id}/${studentProfile.id}`}
                   text={"Edit Student Profile"}
                 />
               </div>

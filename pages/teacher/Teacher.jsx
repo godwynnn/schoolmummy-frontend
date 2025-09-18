@@ -13,7 +13,7 @@ function Teacher() {
   const params = useParams();
   const teacherId = params.id;
   const campusId = params.cid;
-  document.title = `${teacherCampusProfile?.teacher.user?.first_name} ${teacherCampusProfile?.teacher.user?.last_name} - SchoolMummy`
+  document.title = `${teacherCampusProfile?.user?.first_name} ${teacherCampusProfile?.user?.last_name} - SchoolMummy`
   useEffect(() => {
     GET({
       url: "/teacher/teacher-profile",

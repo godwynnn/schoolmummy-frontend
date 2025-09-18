@@ -3,13 +3,11 @@ import { Download } from "@mui/icons-material";
 import html2canvas from "html2canvas-pro";
 import jsPDF from "jspdf";
 import Button from "../../components/Button";
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
-import { useLoadingContext } from "../../contexts/LoadingContext";
 import Report from "../../components/ReportTemplate";
-import { Tab, TabList, TabPanel, Tabs } from "react-tabs";
-import Input from "../../components/Input";
-import { GET, POST, PUT } from "../../utils/request";
+import { Tabs, TabsHeader, TabsBody, Tab, TabPanel } from "@material-tailwind/react";
+import { GET } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import { UseStudentsContext } from "../../contexts/admin/StudentsContext";
 import ResultMetrics from "../../components/ResultMetrics";
@@ -18,164 +16,140 @@ function StudentReport() {
   const params = useParams();
   const { studentsProfiles } = UseStudentsContext();
   const studentId = params.stid;
-  const [report, setReport] = useState(null);
   const reportId = params.rid;
   const schoolId = params.scid;
+
   const [student, setStudent] = useState(null);
+  const [report, setReport] = useState(null);
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  const reportRef = useRef(null);
+
+  // Initialize activeTab from URL
+  const tabFromUrl = searchParams.get("tab") || "preview";
+  const [activeTab, setActiveTab] = useState(tabFromUrl);
+
   document.title = `${student?.user?.first_name || ""} ${
     student?.user?.last_name || ""
   } Report - SchoolMummy`;
 
-  useEffect(() => {
-    if (student) {
-      GET({
-        url: "/admin/student/reports",
-        params: { student_id: student.id },
-      }).then((response) => {
-        if (response.reports)
-          setReport(
-            response.reports.filter((report) => (report.id = reportId))[0]
-          );
-        else if (response.error) toastMessage("error", response.error);
-      });
-    }
-  }, [student]);
-
+  // Fetch student profile
   useEffect(() => {
     if (studentId) {
       GET({
         url: "/academy/student-profile",
         params: { student_profile_id: studentId, school_id: schoolId },
       }).then((response) => {
-        if (response.student_profile) {
-          setStudent(() => response.student_profile);
+        if (response.student_profile) setStudent(response.student_profile);
+        else if (response.error) toastMessage("error", response.error);
+      });
+    }
+  }, [studentId, schoolId]);
+
+  // Fetch report
+  useEffect(() => {
+    if (student) {
+      GET({
+        url: "/admin/student/reports",
+        params: { student_id: student.id },
+      }).then((response) => {
+        if (response.reports) {
+          setReport(response.reports.find((r) => r.id == reportId) || null);
         } else if (response.error) toastMessage("error", response.error);
       });
     }
-  }, [studentId]);
+  }, [student, reportId]);
 
-  const [attachPinForm, setAttachPinForm] = useState({
-    pin: "",
-    report_id: reportId,
-  });
+  // Sync tab changes to URL
+  useEffect(() => {
+    setSearchParams({ tab: activeTab }, { replace: false });
+  }, [activeTab, setSearchParams]);
 
-  const reportRef = useRef(null);
-  const [activeTab, setActiveTab] = useState(0);
+  // Sync URL changes (back/forward navigation) to activeTab
+  useEffect(() => {
+    const currentTab = searchParams.get("tab") || "preview";
+    if (currentTab !== activeTab) {
+      setActiveTab(currentTab);
+    }
+  }, [searchParams]);
 
   const downloadPDF = async () => {
     const element = reportRef.current;
-    if (!element) {
-      alert("No element found");
-    }
+    if (!element) return alert("No element found");
+
     const reportCanvas = await html2canvas(element);
     const reportData = reportCanvas.toDataURL("image/png");
-    const reportPdf = new jsPDF({
-      orientation: "portrait",
-      unit: "px",
-      format: "A4",
-    });
+    const reportPdf = new jsPDF({ orientation: "portrait", unit: "px", format: "A4" });
     reportPdf.addImage(reportData, "png", 0, 0, 450, 630);
     reportPdf.save(
       `${student.user.first_name}-${student.user.last_name}-${report.class.section.name}-${report.class.index}-${report.term.name}-report.pdf`
     );
   };
-  
+
+  const tabsData = [
+    {
+      label: "Preview",
+      value: "preview",
+      content: report ? (
+        <>
+          <Button onClick={downloadPDF} text="Download" icon={<Download />} />
+          <div className="p-5">
+            <div className="relative w-[900px] h-[1260px] mt-10" ref={reportRef}>
+              {report.scores.length && student ? <Report report={report} student={student} /> : <p>No report found</p>}
+            </div>
+          </div>
+        </>
+      ) : (
+        <CircularLoading />
+      ),
+    },
+    {
+      label: "Metrics",
+      value: "metrics",
+      content: report ? <ResultMetrics report={report} /> : <CircularLoading />,
+    },
+  ];
+
   return (
-    <div className="md:p-3 p-2">
-      {student != null && report != null ? (
-        student && report ? (
-          <>
-            <div className="">
-              <span className="text-2xl font-semibold">Student Report</span>
+    <div>
+      {student && report ? (
+        <>
+          <div className="md:p-3 p-2">
+            <span className="text-2xl font-semibold">Student Report</span>
+            <p className="md:text-sm">
+              <span className="font-semibold">{student?.user?.first_name} {student?.user?.last_name}</span>{" "}
+              {report && `- ${report?.class.section.name} ${report?.class.index} - ${report.term.name} ${report.term.session.start_year}/${report.term.session.end_year}`}
+            </p>
+          </div>
 
-              <p className="md:text-sm">
-                <span className="font-semibold">
-                  {student?.user?.first_name} {student?.user?.last_name}
-                </span>{" "}
-                {report &&
-                  `- ${report?.class.section.name} ${report?.class.index}`}
-              </p>
-            </div>
-            <div className="mt-10">
-              <Tabs
-                onSelect={(index) => setActiveTab(() => index)}
-                className={`flex flex-col relative`}
+          <div className="mt-5">
+            <Tabs key={activeTab} value={activeTab} className="w-full">
+              <TabsHeader
+                className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-5"
+                indicatorProps={{ className: "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none" }}
               >
-                <TabList
-                  className={`flex flex-wrap md:gap-1 gap-1 w-full bg-white mt-5 sm:text-sm text-xs font-semibold mb-10`}
-                >
-                  <Tab>
-                    <button
-                      type="button"
-                      className={`${
-                        activeTab == 0 ? "bg-black text-white" : ""
-                      } cursor-pointer inline-flex flex-col items-center w-max  rounded-full justify-center md:px-3 px-2 py-1 hover:bg-gray-100 hover:text-black group text-black`}
-                    >
-                      Preview
-                    </button>
+                {tabsData.map(({ label, value }) => (
+                  <Tab
+                    key={value}
+                    value={value}
+                    onClick={() => setActiveTab(value)}
+                    className={`${activeTab === value ? "text-teal-700" : ""} w-max text-sm p-2`}
+                  >
+                    {label}
                   </Tab>
-                  <Tab>
-                    <button
-                      type="button"
-                      className={`${
-                        activeTab == 1 ? "bg-black text-white" : ""
-                      } cursor-pointer inline-flex flex-col items-center w-max  rounded-full justify-center md:px-3 px-2 py-1 hover:bg-gray-100 hover:text-black group text-black`}
-                    >
-                      Metrics
-                    </button>
-                  </Tab>
-                </TabList>
+                ))}
+              </TabsHeader>
 
-                <TabPanel>
-                  {report ? (
-                    <>
-                      <div className="">
-                        <Button
-                          onClick={() => downloadPDF()}
-                          text={"Download"}
-                          icon={<Download />}
-                        ></Button>
-                      </div>
-                      <div className="p-5">
-                        <div
-                          className="relative w-[900px] h-[1260px] mt-10"
-                          ref={reportRef}
-                        >
-                          {report ? (
-                            report.scores.length &&
-                            student ? (
-                              <Report
-                                report={report}
-                                student={student}
-                              />
-                            ) : (
-                              <p>No report found</p>
-                            )
-                          ) : (
-                            <CircularLoading />
-                          )}
-                        </div>
-                      </div>
-                    </>
-                  ) : (
-                    <CircularLoading />
-                  )}
-                </TabPanel>
-                <TabPanel>
-                  {
-                      report != null ?
-                       <ResultMetrics report={report} />
-                       :
-                       <CircularLoading />
-                  }
-               
-                </TabPanel>
-              </Tabs>
-            </div>
-          </>
-        ) : (
-          <p className="text-center">Student not found</p>
-        )
+              <TabsBody>
+                {tabsData.map(({ value, content }) => (
+                  <TabPanel key={value} value={value} className="">
+                    {content}
+                  </TabPanel>
+                ))}
+              </TabsBody>
+            </Tabs>
+          </div>
+        </>
       ) : (
         <CircularLoading />
       )}

@@ -28,7 +28,7 @@ function EditStudent() {
   const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState(false);
   const [classesList, setClassesList] = useState(null);
-  const { classes } = UseClassesContext();
+  const { classes, getClasses } = UseClassesContext();
   const [gender, setGenders] = useState({
     options: [
       {
@@ -58,6 +58,10 @@ function EditStudent() {
       },
     ],
   });
+
+  useEffect(()=>{
+    getClasses()
+  },[])
   useEffect(() => {
     if (school) {
       setStudentProfle((_) => school.students.filter((studentProfile) => studentProfile.id == studentId)[0]);
@@ -168,7 +172,7 @@ function EditStudent() {
         if (response["status"] == "success") {
           toastMessage("success", "Student's Profile edited successfully");
           setSchools((current) => response.schools);
-          navigate(`/sms/admin/student/profile/${studentProfile.school}/${studentProfile.id}`);
+          navigate(`/schools/student/profile/${studentProfile.school}/${studentProfile.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

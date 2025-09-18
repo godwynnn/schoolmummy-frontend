@@ -85,7 +85,7 @@ function TeacherProfile() {
                 </div>
                 <div>
                   <LinkButton
-                    to={"/sms/teacher/profile/edit"}
+                    to={"/profile/edit"}
                     text={"Invite"}
                     icon={<PersonAddOutlined fontSize="small" className="" />}
                   />

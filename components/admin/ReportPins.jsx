@@ -38,7 +38,6 @@ document.title = `Report PINS - SchoolMummy`
 
   const [pins, setPins] = useState("");
   const { setModalStatus } = useModalContext();
-  console.log(school)
   useEffect(() => {
     if (campusId && schoolId && campus) {
       GET({

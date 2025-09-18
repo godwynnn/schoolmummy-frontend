@@ -1,5 +1,4 @@
   const filterData = (value, data, setter, attributes) => {
-    // console.log(data)
     if (value) {
       let filteredData = [];
       for (let i = 0; i < attributes.length; i++) {

@@ -7,7 +7,7 @@ function CampusTools({ campus, school }) {
     // {
     //   title: "Report PINs",
     //   icon: <Pin className="text-green-600" />,
-    //   url: `/sms/admin/campus/tools/pins/${school.id}/${campus.id}`,
+    //   url: `/campus/tools/pins/${school.id}/${campus.id}`,
     //   desc:"Create, print or download Report PINs",
     //   color:'border-green-200'
     // },
@@ -15,13 +15,13 @@ function CampusTools({ campus, school }) {
       title: "Attendance",
       color: "border-purple-200",
       icon: <DirectionsWalk className="text-purple-600" />,
-      url: `/sms/admin/campus/tools/attendance/${school.id}/${campus.id}`,
+      url: `/schools/campus/tools/attendance/${school.id}/${campus.id}`,
       desc:"Manage campus attendance settings and records"
     },
     {
       title: "Settings",
       icon: <SettingsOutlined className="text-gray-600" />,
-      url: `/sms/admin/campus/tools/settings/${school.id}/${campus.id}`,
+      url: `/schools/campus/tools/settings/${school.id}/${campus.id}`,
       color:'border-gray-200',
       desc:"Change campus profile and other settings"
     },

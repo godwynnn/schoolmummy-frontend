@@ -119,7 +119,7 @@ function AssignClass() {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Class assigned successfully");
-          navigate(`/sms/teacher/view/teacher/${campusId}/${teacherId}`);
+          navigate(`/view/teacher/${campusId}/${teacherId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

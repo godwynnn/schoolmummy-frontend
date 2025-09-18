@@ -1,7 +1,7 @@
-ServerName sms.com
-DocumentRoot /var/www/clients/client2/web4/web/dist
+ServerName lyronenergy.com
+DocumentRoot /var/www/clients/client3/web12/web/dist
 
-<Directory /var/www/clients/client2/web4/web/dist>
+<Directory /var/www/clients/client3/web12/web/dist>
     Options Indexes FollowSymLinks
     AllowOverride All
     Require all granted

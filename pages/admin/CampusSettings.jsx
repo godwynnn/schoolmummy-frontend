@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import LinkButton from "../../components/LinkButton";
+import Button from "../../components/Button";
 import { GET } from "../../utils/request";
 import { useParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
@@ -10,7 +10,7 @@ function CampusSettings() {
   const campusId = params.cid;
   const [school, setSchool] = useState(null);
   const [campus, setCampus] = useState(null);
-
+  document.title = 'Campus Settings - SchoolMummy'
   useEffect(() => {
 
     if (campusId && schoolId) {
@@ -64,9 +64,9 @@ function CampusSettings() {
               </div>
             </div>
             <div className="mt-3">
-              <LinkButton
-                to={`/sms/admin/campus/edit/${school?.id}/${campus?.id}`}
-                text={"Edit "}
+              <Button
+                to={`/schools/campus/edit/${school?.id}/${campus?.id}`}
+                text={"Edit Profile"}
               />
             </div>
           </div>
@@ -84,8 +84,8 @@ function CampusSettings() {
               <p>Use the button below to update Campus location</p>
             </div>
             <div className="mt-3">
-              <LinkButton
-                to={`/sms/admin/campus/set-location/${school?.id}/${campus?.id}`}
+              <Button
+                to={`/schools/campus/set-location/${school?.id}/${campus?.id}`}
                 text={"Update Location"}
               />
             </div>

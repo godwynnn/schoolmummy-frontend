@@ -3,7 +3,6 @@ import { Route, Routes, BrowserRouter } from "react-router-dom";
 import ComingSoon from "../pages/ComingSoon";
 import Onboarding from "../layouts/Onboarding";
 import { ToastContainer } from "react-toastify";
-import AdminRoutes from "../routes/AdminRoutes";
 import ConfirmDialog from "../components/ConfirmDialog";
 import TeacherRoutes from "../routes/TeacherRoutes";
 import ModalDialog from "../components/ModalDialog";
@@ -22,7 +21,6 @@ import TeacherJobRoutes from "../routes/TeacherJobRoutes";
 import AdminJobRoutes from "../routes/AdminJobRoute";
 import TeacherProfile from "../pages/job/TeacherProfile";
 import { useUserContext } from "../contexts/UserContext";
-import AdminLayoutWrapper from "../layouts/AdminLayoutWrapper";
 import TeacherLayoutWrapper from "../layouts/TeacherLayoutWrapper";
 import JobRoutes from "../routes/JobRoutes";
 import AllUserLayout from "../layouts/AllUserLayout";
@@ -31,6 +29,9 @@ import CustomSnackBar from "../components/CustomSnackBar";
 import { useEffect } from "react";
 import { GET } from "../utils/request";
 import Authenticator from "../layouts/Authenticator";
+import MainLayoutWrapper from "../layouts/MainLayoutWrapper";
+import StudentLayout from "../layouts/StudentLayout";
+import MainRoutes from "../routes/MainRoutes";
 
 function App() {
   const { user } = useUserContext();
@@ -68,10 +69,10 @@ function App() {
               path="/"
               element={
                 user ? (
-                  user?.is_admin ? (
-                    <AdminLayoutWrapper />
+                  !user?.is_student ? (
+                    <MainLayoutWrapper />
                   ) : (
-                    <TeacherLayoutWrapper />
+                    <StudentLayout />
                   )
                 ) : (
                   <AllUserLayout />
@@ -86,12 +87,12 @@ function App() {
             </Route>
 
             {AccountRoutes}
-            {AdminRoutes}
+            {MainRoutes}
             {AdminJobRoutes}
             {AdminJobRoutes}
             {JobRoutes}
             {CommunityRoutes}
-            {TeacherRoutes}
+            {/* {TeacherRoutes} */}
             {TeacherJobRoutes}
             {GameRoutes}
             {AuthRoutes}

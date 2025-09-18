@@ -4,7 +4,7 @@ import SearchInput from "../SearchInput";
 
 function Teachers({ teachers }) {
   const [filteredTeachers, setFilteredTeachers] = useState(
-    teachers.map((teacher, _) => ({ ...teacher.user, ...teacher }))
+    teachers.map((teacher, _) => ({ ...user, ...teacher }))
   );
   return (
     <>
@@ -12,7 +12,7 @@ function Teachers({ teachers }) {
         <div className="md:w-md w-full p-5">
           <SearchInput
             data={teachers.map((teacher, _) => ({
-              ...teacher.user,
+              ...user,
               ...teacher,
             }))}
             setter={setFilteredTeachers}

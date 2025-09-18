@@ -12,12 +12,14 @@ import { useModalContext } from "../../contexts/ModalContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { CircularProgress } from "@mui/material";
 import { useSectionsContext } from "../../contexts/admin/SectionsContext";
+import { useSnackBarContext } from "../../contexts/SnackBarContext";
 
 function EditCampus() {
   const {
     ModalStatus: { isOpen, onClose, content, title },
     setModalStatus,
   } = useModalContext();
+  const { setSnackBarContext } = useSnackBarContext();
 
   const { user, setUser } = useUserContext();
   const { schools, setSchools } = useSchoolsContext();
@@ -157,11 +159,14 @@ function EditCampus() {
     })
       .then((response) => {
         setIsLoading(() => false);
-        console.log(response);
         if (response["status"] == "success") {
-          toastMessage("success", "Campus edited successfully");
+          // toastMessage("success", "Campus edited successfully");
+          setSnackBarContext(() => ({
+            isOpen: true,
+            message: "Campus edited",
+          }));
           setSchools((current) => response.schools);
-          navigate(`/sms/admin/campus/${schoolId}/${campusId}`);
+          navigate(`/schools/campus/${schoolId}/${campusId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

@@ -18,7 +18,7 @@ function AssignSubject() {
   const { user, setUser } = useUserContext();
   const { campuses } = UseCampusesContext();
   const { schools, setSchools } = useSchoolsContext();
-  const { subjects, setSubjects } = useSubjectsContext();
+  const { subjects, getSubjects } = useSubjectsContext();
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(false);
   const [teacherSchoolProfile, setTeacherSchoolProfile] = useState(null);
@@ -41,7 +41,10 @@ function AssignSubject() {
     subject_ids: "",
   });
 
-  console.log(assignSubjectForm)
+
+  useEffect(() => {
+   getSubjects()
+  },);
 
   useEffect(() => {
     if (teacherSchoolProfile) {
@@ -118,7 +121,7 @@ function AssignSubject() {
         () =>
           teacherSchoolProfiles.filter(
             (teacherSchoolProfile, _) =>
-              teacherSchoolProfile.teacher.id == teacherId &&
+              teacherSchoolProfile.id == teacherId &&
               teacherSchoolProfile.school == schoolId
           )[0]
       );
@@ -129,7 +132,7 @@ function AssignSubject() {
     if (teacherSchoolProfile) {
       setAssignSubjectForm((current) => ({
         ...current,
-        teacher_id: teacherSchoolProfile.teacher.id,
+        teacher_id: teacherSchoolProfile.id,
       }));
       if (teacherSchoolProfile.class_profiles.length > 0) {
         let classesList = [];
@@ -197,7 +200,7 @@ function AssignSubject() {
           toastMessage("success", "Subjects assigned successfully");
           setSchools((current) => response.schools);
           navigate(
-            `/sms/admin/teacher/profile/${school.id}/${teacherSchoolProfile.teacher.id}`
+            `/schools/teacher/profile/${school.id}/${teacherSchoolProfile.id}`
           );
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
@@ -226,7 +229,7 @@ function AssignSubject() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {teacherSchoolProfile && classesList && campusesList ? (
+              {teacherSchoolProfile && classesList && campusesList  && subjects ? (
                 <form
                   method="post"
                   id="application-form"

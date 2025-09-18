@@ -13,15 +13,15 @@ function TeacherLayoutWrapper() {
     <>
 
         {/* <TeacherPlanContextProvider> */}
-            <SchoolsContextProvider>
               {/* <StudentsContextProvider> */}
                 {/* <CampusesContextProvider> */}
+            <SchoolsContextProvider>
                   <TeacherProfilesContextProvider>
                     <TeacherLayout></TeacherLayout>
                   </TeacherProfilesContextProvider>
+            </SchoolsContextProvider>
                 {/* </CampusesContextProvider> */}
               {/* </StudentsContextProvider> */}
-            </SchoolsContextProvider>
         {/* </TeacherPlanContextProvider> */}
     </>
   );

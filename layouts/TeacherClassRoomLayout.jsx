@@ -33,15 +33,15 @@ function TeacherClassRoomLayout() {
     }
   }, [user]);
   const menuItems = [
-        { title: "Dashboard", icon: HomeIcon, to: "/sms/teacher/dashboard" },
-        { title: "SMS", icon: BuildingOfficeIcon, to: "/sms/teacher/schools" },
+        { title: "Dashboard", icon: HomeIcon, to: "/dashboard" },
+        { title: "SMS", icon: BuildingOfficeIcon, to: "/schools" },
         { title: "Game", icon: GamepadOutlined, to: "/games" },
         { title: "Community", icon: ChatBubbleOutline, to: "/community" },
-        { title: "Attendance", icon: Timer10SelectOutlined, to: "/sms/teacher/attendance" },
+        { title: "Attendance", icon: Timer10SelectOutlined, to: "/attendance" },
         { title: "Jobs", icon: TaskOutlined, to: "/job/list" },
-        { title: "E-Classroom", icon: VideoCallOutlined, to: "/sms/teacher/classrooms" },
-        { title: "CBT", icon: ScoreOutlined, to: "/sms/teacher/comingsoon" },
-        { title: "AI", icon: SmartToyOutlined, to: "/sms/teacher/comingsoon" },
+        { title: "E-Classroom", icon: VideoCallOutlined, to: "/classrooms" },
+        { title: "CBT", icon: ScoreOutlined, to: "/comingsoon" },
+        { title: "AI", icon: SmartToyOutlined, to: "/comingsoon" },
   ];
   return (
     <>

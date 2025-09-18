@@ -1,39 +1,48 @@
 import React, { useEffect, useState } from "react";
-import { Outlet, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import "react-toastify/dist/ReactToastify.css";
 import { useUserContext } from "../contexts/UserContext";
 import toastMessage from "../utils/toast";
 import { usePlanContext } from "../contexts/PlanContext";
-import { GET } from "../utils/request";
 import Header from "../components/Header";
 import LayoutContainer from "../components/LayoutContainer";
 import {
-  BriefcaseIcon,
-  BuildingOfficeIcon,
-  HomeIcon,
-  UserGroupIcon,
-} from "@heroicons/react/24/outline";
-import {
-  ChatOutlined,
   CreditCard,
   GamepadOutlined,
   GamepadRounded,
-  Home,
-  HomeOutlined,
-  HomeRounded,
   PersonOutline,
   SchoolOutlined,
   SchoolRounded,
+  ChatOutlined,
+  ScoreOutlined,
+  SmartToyOutlined,
+  VideoCallOutlined,
+  AccessTimeOutlined,
+  ChatRounded,
+  VideoCallRounded,
+  ScoreRounded,
+  SmartToyRounded,
+  AccessTimeRounded,
+  EmojiEventsOutlined,
+  EmojiEventsRounded,
+  WorkOutline,
+  WorkRounded,
+  BusinessOutlined,
+  BusinessRounded,
+  ChatBubbleOutline,
+  ChatBubbleRounded,
+  DashboardOutlined,
+  DashboardRounded,
 } from "@mui/icons-material";
 import { UseInvoicesContext } from "../contexts/InvoicesContext";
 
-function AdminLayout({ title }) {
+function MainLayout({ title }) {
   const { user } = useUserContext();
   const { plan, setPlan } = usePlanContext();
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!user.is_admin) {
+    if (user.is_student) {
       navigate("/");
       toastMessage("error", "You cannot access the requested page");
     }
@@ -70,12 +79,40 @@ function AdminLayout({ title }) {
   // },[plan]);
 
   const menuItems = [
-    // { title: "Home", icon1: HomeRounded,icon2:HomeOutlined,  to: "/admin" },
+    { title: "Dashboard", icon1: DashboardOutlined,icon2:DashboardRounded,  to: "/dashboard" },
     {
-      title: "SMS",
-      icon1: SchoolRounded,
-      icon2: SchoolOutlined,
-      to: "/sms/admin",
+      title: "Schools",
+      icon1: BusinessOutlined,
+      icon2: BusinessRounded,
+      to: "/schools",
+    },
+
+    {
+      title: "Attendance",
+      icon: AccessTimeOutlined,
+      icon2: AccessTimeRounded,
+      to: "/schools/attendance",
+    },
+    {
+      title: "Community",
+      icon1: ChatOutlined,
+      icon2: ChatRounded,
+      to: "/community",
+    },
+    { title: "Jobs", icon: WorkOutline,icon2:WorkRounded, to: "/job/my" },
+    //  { title: "Dashboard", icon: HomeIcon, to: "/dashboard" },
+    // { title: "SMS", icon: SchoolOutlined, to: "/schools" },
+    {
+      title: "E-Classroom",
+      icon1: VideoCallOutlined,
+      icon2: VideoCallRounded,
+      to: "/schools/e-classrooms",
+    },
+    {
+      title: "CBT",
+      icon1: ScoreOutlined,
+      icon2: ScoreRounded,
+      to: "/comingsoon",
     },
     {
       title: "Game",
@@ -83,9 +120,24 @@ function AdminLayout({ title }) {
       icon2: GamepadOutlined,
       to: "/games",
     },
-
-    { title: "Community", icon: ChatOutlined, to: "/community" },
-    { title: "Jobs", icon: BriefcaseIcon, to: "/job/my" },
+    {
+      title: "Competitions",
+      icon1: EmojiEventsOutlined,
+      icon2: EmojiEventsRounded,
+      to: "/competition",
+    },
+    {
+      title: "AI",
+      icon1: SmartToyOutlined,
+      icon2: SmartToyRounded,
+      to: "/comingsoon",
+    },
+    {
+      title: "Feedback",
+      icon1: ChatBubbleOutline,
+      icon2: ChatBubbleRounded,
+      to: "/feedback",
+    },
   ];
 
   const userAccountMenuItems = [
@@ -104,4 +156,4 @@ function AdminLayout({ title }) {
   );
 }
 
-export default AdminLayout;
+export default MainLayout;

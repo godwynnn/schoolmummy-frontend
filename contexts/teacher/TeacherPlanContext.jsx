@@ -12,7 +12,7 @@ export const TeacherPlanContextProvider = ({ children }) => {
   //     // if (storedPlan) {
   //     //   setPlan(() => storedPlan);
   //     // } else {
-  //     GET({ url: "/sms/teacher/plan" })
+  //     GET({ url: "/plan" })
   //       .then((response) => {
   //         if (response.status == "success") {
   //           if (response.plan) {

@@ -22,7 +22,6 @@ function TeacherProfile({ teacherCampusProfile, school }) {
   const [teacherClassProfiles, setTeacherClassProfiles] = useState(null);
   const { confirmStatus, setConfirmStatus } = useConfirmContext();
   const navigate = useNavigate();
-  console.log(teacher)
 
   useEffect(() => {
     if (teacherCampusProfile) {
@@ -66,7 +65,7 @@ function TeacherProfile({ teacherCampusProfile, school }) {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Teacher removed successfully");
-          navigate(`/sms/teacher/campus/${school.id}/${teacherCampusProfile.campus.id}`);
+          navigate(`/campus/${school.id}/${teacherCampusProfile.campus.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -117,7 +116,7 @@ function TeacherProfile({ teacherCampusProfile, school }) {
                 <p className="font-semibold">Email address:</p>{" "}
                 <p className=" normal-case">{teacher?.email}</p>
               </div> */}
-              {/* <LinkButton to={`/sms/admin/teacher/profile/edit/${teacher.teacher}`} text={"Edit Teacher Profile"} /> */}
+              {/* <LinkButton to={`/teacher/profile/edit/${teacher.teacher}`} text={"Edit Teacher Profile"} /> */}
             </div>
           </div>
 
@@ -134,7 +133,7 @@ function TeacherProfile({ teacherCampusProfile, school }) {
               {schools.length > 1 && (
                 <LinkButton
                   icon={<ArrowForwardOutlined />}
-                  to={`/sms/admin/assign/school/${teacher.id}`}
+                  to={`/assign/school/${teacher.id}`}
                   text={`${
                     school ? "Transfer to another School" : "Assign School"
                   }`}
@@ -160,7 +159,7 @@ function TeacherProfile({ teacherCampusProfile, school }) {
               {teacherCampusProfile ? (
                 <div className={"py-1 mt-5"}>
                   <LinkButton
-                    to={`/sms/teacher/assign/class/${teacherCampusProfile.campus.id}/${teacher.id}`}
+                    to={`/assign/class/${teacherCampusProfile.campus.id}/${teacher.id}`}
                     text={
                       teacherCampusProfile.class_profiles?.length
                         ? "Change Classes"
@@ -191,7 +190,7 @@ function TeacherProfile({ teacherCampusProfile, school }) {
               </div>
               <div className={"py-1 mt-5"}>
                 <LinkButton
-                  to={`/sms/teacher/assign/subject/${teacherCampusProfile.campus.id}/${teacher.id}`}
+                  to={`/assign/subject/${teacherCampusProfile.campus.id}/${teacher.id}`}
                   text={
                     teacherSubjects?.length
                       ? "Change Subjects"
@@ -233,7 +232,7 @@ function TeacherProfile({ teacherCampusProfile, school }) {
               {
                 <div className={"py-1 mt-5"}>
                   <LinkButton
-                    to={`/sms/teacher/make-campus-admin/${school.id}/${teacher.id}`}
+                    to={`/make-campus-admin/${school.id}/${teacher.id}`}
                     text={`${
                       teacherAdminCampuses?.length > 0
                         ? "Change Admin privilege"

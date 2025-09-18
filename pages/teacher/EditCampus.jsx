@@ -171,7 +171,7 @@ function EditCampus() {
         if (response.status == "success") {
           toastMessage("success", "Campus edited successfully");
           setReloadTeacherProfiles((current) => !current);
-          navigate(`/sms/teacher/campus/${schoolId}/${campusId}`);
+          navigate(`/campus/${schoolId}/${campusId}`);
         } else if (response.error) {
           toastMessage("error", response["error"]);
         }

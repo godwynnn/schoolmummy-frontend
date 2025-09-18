@@ -82,7 +82,7 @@ function TeacherProfile() {
               )}
             </div>
             <div className="flex justify-end mt-3 md:pr-5 pr-3">
-              <LinkButton to={"/sms/teacher/profile/edit"} text={"Edit Profile"} />
+              <LinkButton to={"/profile/edit"} text={"Edit Profile"} />
             </div>
           </div>
 

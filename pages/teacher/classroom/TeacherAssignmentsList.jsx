@@ -80,7 +80,7 @@ export default function TeacherAssignmentsList() {
               className="cursor-pointer"
               onClick={() =>
                 navigate(
-                  `/sms/teacher/e-classroom/assignments/create/${profile?.school?.id}/${profile?.campus?.id}/${profile?.class?.id}`
+                  `/e-classroom/assignments/create/${profile?.school?.id}/${profile?.campus?.id}/${profile?.class?.id}`
                 )
               }
             >
@@ -97,7 +97,7 @@ export default function TeacherAssignmentsList() {
                     className="flex flex-col justify-between h-full cursor-pointer hover:shadow-lg transition"
                     onClick={() =>
                       navigate(
-                        `/sms/teacher/e-classroom/assignment/${a.id}`
+                        `/e-classroom/assignment/${a.id}`
                       )
                     }
                   >

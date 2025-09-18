@@ -144,7 +144,7 @@ function EditSchool() {
         if (response["status"] == "success") {
           toastMessage("success", "School edited successfully");
           setSchools((current) => response.schools);
-          navigate(`/sms/admin/school/${school.id}`);
+          navigate(`/schools/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

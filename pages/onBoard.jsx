@@ -27,12 +27,12 @@ function OnBoard() {
           navigate(navProp.next);
           setNavProp(() => null);
         } else if (user.is_student) navigate("/student/dashboard");
-        else if (user.is_teacher) navigate("/sms/teacher/dashboard");
-        else if (user.is_admin) navigate("/sms/admin/dashboard");
-        else {
-          setIsLoading(() => false);
-          navigate("auth/choose-profile");
-        }
+        else navigate("/dashboard");
+        // else if (user.is_admin) navigate("/dashboard");
+        // else {
+        //   setIsLoading(() => false);
+        //   navigate("auth/choose-profile");
+        // }
       }
     } 
     // else {

@@ -43,7 +43,7 @@ function ChangeSchoolLogo() {
         if (response["status"] == "success") {
           toastMessage("success", "Logo uploaded successfully");
           setSchools((current) => response.schools);
-          navigate(`/sms/admin/school/${schoolId}`);
+          navigate(`/schools/${schoolId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -82,12 +82,12 @@ function ChangeSchoolLogo() {
             }}
           >
             <p className="text-center text-2xl font-semibold mt-5">
-              Upload School Logo
+              Change School Logo
             </p>
 
             <div className="mt-2 rounded-5">
               <p className="mt-1 text-center">
-                Add your School's Logo to standout.
+                Upload a new School logo.
               </p>
             </div>
 
@@ -124,9 +124,6 @@ function ChangeSchoolLogo() {
                         }
                       />
                     </div>
-                  </div>
-                </div>
-
                 <p className=" mt-10 text-center flex flex-col gap-2">
                   <Button
                      disabled={btnDisabled}
@@ -136,6 +133,9 @@ function ChangeSchoolLogo() {
                     text={"Upload Logo"}
                   />
                 </p>
+                  </div>
+                </div>
+
               </form>
             </div>
           </div>

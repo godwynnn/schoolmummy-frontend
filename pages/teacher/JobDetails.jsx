@@ -15,7 +15,6 @@ import {
 function JobDetails() {
   const [job, setJob] = useState(null);
   const param = useParams();
-  console.log(job);
   useEffect(() => {
     GET({ url: "/job/detail", params: { job_id: param.id } })
       .then((response) => {

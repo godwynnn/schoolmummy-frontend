@@ -149,7 +149,7 @@ function AddStudent() {
         if (response["status"] == "success") {
           toastMessage("success", "Student added successfully");
           setTeacherProfiles((current) => response.profiles);
-          navigate(`/sms/teacher/campus/${campus?.school}/${campus?.id}`);
+          navigate(`/campus/${campus?.school}/${campus?.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

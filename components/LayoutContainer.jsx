@@ -4,9 +4,6 @@ import SideNav from "./Sidenav";
 import useResizeObserver from "use-resize-observer";
 import Spinner from "./Spinner";
 import { useLoadingContext } from "../contexts/LoadingContext";
-import { useUserContext } from "../contexts/UserContext";
-import { UseInvoicesContext } from "../contexts/InvoicesContext";
-import toastMessage from "../utils/toast";
 
 function LayoutContainer({
   menuItems,

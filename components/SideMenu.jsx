@@ -1,4 +1,4 @@
-import { Feedback, FeedbackOutlined } from "@mui/icons-material";
+import { ChatBubble, ChatBubbleOutline, ChatBubbleRounded, ChatOutlined, ChatRounded, Feedback, FeedbackOutlined } from "@mui/icons-material";
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
@@ -26,33 +26,31 @@ function SideMenu({ menuItems }) {
                 to={item.to}
                 className={`flex-row flex  gap-2 items-center hover:bg-teal-50 w-[200px] ${
                   activeTab == index ? "bg-teal-100" : ""
-                } rounded-full p-1 px-4`}
+                } rounded-full p-2 px-4`}
               >
                 {activeTab == index ? (
-                 item.icon1? <item.icon1  width={20} color="black" />: <item.icon width={20} color="black" />
+                 item.icon2? <item.icon2  fontSize="small" color="black" />: <item.icon fontSize="small" color="black" />
                 ) : (
-                 item.icon2 ? <item.icon2  width={20} color="black" />: <item.icon  width={20} color="black" />
+                 item.icon1 ? <item.icon1  fontSize="small" color="black" />: <item.icon  fontSize="small" color="black" />
                 )}
-                <span className={`mt-0 ${activeTab == index ? 'font-semibold':''} text-md`}>{item.title}</span>{" "}
+                <span className={`mt-0 ${activeTab == index ? 'font-semibold':''} text-sm`}>{item.title}</span>{" "}
               </Link>
             </li>
           ))}
-            <li key={'feedback'} className="">
+            {/* <li key={'feedback'} className="">
               <Link
                 onClick={() => setActiveTab(() => menuItems?.length ? menuItems.length: 0)}
-                to={"/comingsoon"}
+                to={"/feedback"}
                 className={`flex-row flex  gap-2 items-center hover:bg-teal-50 w-[200px] ${
                   activeTab ==  menuItems?.length ? menuItems.length: 0 ? "bg-teal-50" : ""
-                } rounded-full p-3 px-4`}
+                } rounded-full p-2 px-4`}
               >
-                {activeTab ==  menuItems?.length ? menuItems.length: 0 ? (
-                 <FeedbackOutlined  width={20} color="black" />
-                ) : (
-                <Feedback  width={20} color="black" />
-                )}
-                <span className={`mt-0 ${activeTab ==  menuItems?.length ? menuItems.length: 0 ? 'font-semibold':''} text-lg`}>Feedback</span>{" "}
+                {activeTab ==  menuItems?.length ?  <ChatBubbleRounded  fontSize="small" color="black" /> : (
+                 <ChatBubbleOutline  fontSize="small" color="black" />
+                ) }
+                <span className={`mt-0 ${activeTab ==  menuItems?.length ? menuItems.length: 0 ? 'font-semibold':''} text-sm`}>Feedback</span>{" "}
               </Link>
-            </li>
+            </li> */}
       </ul>
     </>
   );

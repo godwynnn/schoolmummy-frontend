@@ -65,7 +65,7 @@ function UserAccountMenu({ menuItems }) {
                         user.is_student
                           ? "/account/profile"
                           : user.is_teacher
-                          ? "/sms/teacher/profile"
+                          ? "/profile"
                           : "/account/profile"
                       }
                     >
@@ -108,7 +108,7 @@ function UserAccountMenu({ menuItems }) {
                               {user.first_name} {user.last_name}
                             </p>
                           )}
-                          {
+                          {/* {
                             <div className="text-xs">
                               <span className="text-blue-500">
                                 {user.is_student
@@ -118,7 +118,7 @@ function UserAccountMenu({ menuItems }) {
                                   : "Admin"}
                               </span>
                             </div>
-                          }
+                          } */}
                         </div>
                       </div>
                     </Link>

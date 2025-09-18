@@ -68,7 +68,6 @@ function EditStudent() {
     }
   }, [teacherProfiles]);
 
-  console.log(campusProfile)
 
   useEffect(() => {
     if (campusProfile) {
@@ -171,7 +170,7 @@ function EditStudent() {
         if (response["status"] == "success") {
           toastMessage("success", "Student's Profile edited successfully");
           setTeacherProfiles((current) => response.profiles);
-          navigate(`/sms/teacher/student/profile/${studentProfile.campus.id}/${studentProfile.id}`);
+          navigate(`/student/profile/${studentProfile.campus.id}/${studentProfile.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

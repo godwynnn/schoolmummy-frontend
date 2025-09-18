@@ -34,7 +34,6 @@ function AssignSubject() {
     subject_ids: "",
   });
 
-  console.log(teacher)
   useEffect(() => {
     GET({
       url: "/teacher/teacher-profile",
@@ -168,7 +167,7 @@ function AssignSubject() {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Subjects assigned successfully");
-          navigate(`/sms/teacher/view/teacher/${campusId}/${teacherId}`);
+          navigate(`/view/teacher/${campusId}/${teacherId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

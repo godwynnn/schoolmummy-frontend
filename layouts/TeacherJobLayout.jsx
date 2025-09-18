@@ -25,18 +25,18 @@ function TeacherJobLayoutWrapper({ title }) {
   }, [user]);
 
   const menuItems = [
-    { title: "Dashboard", icon: HomeIcon, to: "/sms/teacher/dashboard" },
-    { title: "Schools", icon: BuildingOfficeIcon, to: "/sms/teacher/schools" },
+    { title: "Dashboard", icon: HomeIcon, to: "/dashboard" },
+    { title: "Schools", icon: BuildingOfficeIcon, to: "/schools" },
       { title: "Game", icon: GamepadOutlined, to: "/games" },
-    { title: "Community", icon: UserGroupIcon, to: "/sms/teacher/comingsoon" },
-    { title: "Attendance", icon: ClockIcon, to: "/sms/teacher/attendance" },
-    { title: "Jobs", icon: BriefcaseIcon, to: "/sms/teacher/job" },
-    { title: "AI", icon: SmartToyOutlined, to: "/sms/teacher/comingsoon" },
+    { title: "Community", icon: UserGroupIcon, to: "/comingsoon" },
+    { title: "Attendance", icon: ClockIcon, to: "/attendance" },
+    { title: "Jobs", icon: BriefcaseIcon, to: "/job" },
+    { title: "AI", icon: SmartToyOutlined, to: "/comingsoon" },
   ];
 
 
   const userAccountMenuItems = [
-    { title: "Profile", icon: PersonOutline, to: "/sms/teacher/profile" },
+    { title: "Profile", icon: PersonOutline, to: "/profile" },
   ];
 
   return (

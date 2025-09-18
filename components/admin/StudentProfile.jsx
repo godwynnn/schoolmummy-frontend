@@ -7,6 +7,7 @@ import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { useNavigate } from "react-router-dom";
 import { XMarkIcon } from "@heroicons/react/24/outline";
+import InfoCard from "../InfoCard";
 
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
@@ -26,7 +27,7 @@ function StudentProfile({ studentProfile, school }) {
           setIsLoading(() => false);
           if (response["status"] == "success") {
             toastMessage("success", "Student removed successfully");
-            navigate(`/sms/admin/school/${school.id}`);
+            navigate(`/schools/${school.id}`);
           } else if (response["status"] == "error") {
             toastMessage("error", response["error"]);
           }
@@ -80,8 +81,8 @@ function StudentProfile({ studentProfile, school }) {
           </div>
           <div>
 
-          <LinkButton
-            to={`/sms/admin/student/profile/edit/${school.id}/${studentProfile.id}`}
+          <Button
+            to={`/schools/student/profile/edit/${school.id}/${studentProfile.id}`}
             text={"Edit Student Profile"}
           />
           </div>
@@ -138,10 +139,7 @@ function StudentProfile({ studentProfile, school }) {
                   Remove This Student From Your School
                 </span>
               </div>
-              <p className="p-1 bg-amber-300 px-2 text-sm mt-2">
-                Removing this Student will remove his/her profile from your
-                school and campuses
-              </p>
+              <InfoCard message={"Removing this Student will remove his/her profile from your school and campuses"} status={'warning'}/>
               <div className="flex flex-wrap mt-5">
                 <Button
                   onClick={() =>
@@ -158,10 +156,9 @@ function StudentProfile({ studentProfile, school }) {
                       status: "danger",
                     }))
                   }
+                  color="red"
                   icon={<XMarkIcon width={18} />}
-                  className={
-                    "hover:bg-red-500 bg-transparent text-red-500 border-2 border-red-500"
-                  }
+
                   textColor={"hover:text-white text-red-500"}
                   text={"Remove Student"}
                 ></Button>

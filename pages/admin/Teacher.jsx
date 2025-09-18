@@ -5,13 +5,11 @@ import TeacherProfile from "../../components/admin/TeacherProfile";
 import CircularLoading from "../../components/CircularLoading";
 import { UseCampusesContext } from "../../contexts/admin/CampusesContext";
 import useResizeObserver from "use-resize-observer";
-import { useTeacherSchoolProfilesContext } from "../../contexts/admin/TeacherSchoolProfilesContext";
 
 function Teacher() {
-  
-  const { schools, setSchools} = useSchoolsContext();
+  const { schools } = useSchoolsContext();
   const { campuses } = UseCampusesContext();
-  const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
+  // const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   const [school, setSchool] = useState(null);
   const [teacherCampuses, setTeacherCampuses] = useState(null);
   const [teacherSchoolProfile, setTeacherSchoolProfile] = useState(null);
@@ -20,37 +18,18 @@ function Teacher() {
   const params = useParams();
   const teacherId = params.id;
   const schoolId = params.sid;
-document.title = `${teacherSchoolProfile?.teacher.user.first_name} ${teacherSchoolProfile?.teacher.user.first_name} - SchoolMummy`
+  document.title = `${teacherSchoolProfile?.user.first_name} ${teacherSchoolProfile?.user.first_name} - SchoolMummy`;
   useEffect(() => {
-    if (teacherSchoolProfiles) {
+    if (school) {
       setTeacherSchoolProfile(
-        (_) => teacherSchoolProfiles.filter((profile) => profile.teacher.id == teacherId && profile.school == schoolId)[0]
+        (_) =>
+          school.teacherProfiles.filter(
+            (profile) => profile.id == teacherId && profile.school == schoolId
+          )[0]
       );
     }
-  }, [teacherSchoolProfiles,schools,schoolId, teacherId]);
+  }, [school, schoolId, teacherId]);
 
-  // useEffect(() => {
-  //   if (teacher) {
-  //     setTeacherCampuses((_) =>
-  //       teacher?.campus_profiles.filter((campus) => campus.school == schoolId)
-  //     );
-  //   }
-  // }, [teacher, campuses]);
-
-  console.log(teacherSchoolProfile)
-
-  // useEffect(() => {
-  //   if (campuses && teacher) {
-
-  //     setTeacherCampuses((_) =>
-  //       teacher?.campus_profiles.map(
-  //         (teacherCampus) => teacherCampus.is_admin ?
-  //        ({...campuses.filter((campus) => teacherCampus.campus == campus.id)[0],is_admin:true }) :
-  //        ({...campuses.filter((campus) => teacherCampus.campus == campus.id)[0],is_admin:false }) )
-
-  //     );
-  //   }
-  // }, [teacher, campuses]);
 
   useEffect(() => {
     if (schools) {
@@ -66,7 +45,7 @@ document.title = `${teacherSchoolProfile?.teacher.user.first_name} ${teacherScho
       <div className="">
         <p className="text-2xl font-semibold">Teacher</p>
       </div>
-      {teacherSchoolProfiles && school && schools ? (
+      {teacherSchoolProfile && school && schools ? (
         <div className="">
           <TeacherProfile
             teacherSchoolProfile={teacherSchoolProfile}

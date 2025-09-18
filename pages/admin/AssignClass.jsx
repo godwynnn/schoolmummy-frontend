@@ -37,21 +37,23 @@ function AssignClass() {
   });
 
   useEffect(() => {
-    if (campuses) {
+    if (teacherSchoolProfile) {
       let campusesList = [];
-      campuses
-        .filter((campus, _) => campus.school == teacherSchoolProfile?.school)
-        .map((campus, _) =>
-          campusesList.push({ value: campus.id, title: campus.name })
-        );
-      setCampusesList(() => ({ options: campusesList }));
+      teacherSchoolProfile.campus_profiles.forEach((campus) =>
+        campusesList.push({ value: campus.campus.id, title: campus.campus.name })
+      );
+
+      setTeacherCampuses(() => ({ options: campusesList }));
     }
-  }, [teacherSchoolProfile, campuses]);
+  }, [teacherSchoolProfile]);
 
   useEffect(() => {
     if (schools && teacherSchoolProfile) {
       setSchool(
-        () => schools.filter((school, _) => school.id == teacherSchoolProfile.school)[0]
+        () =>
+          schools.filter(
+            (school, _) => school.id == teacherSchoolProfile.school
+          )[0]
       );
     }
   }, [schools, teacherSchoolProfile]);
@@ -81,7 +83,7 @@ function AssignClass() {
         () =>
           teacherSchoolProfiles.filter(
             (teacherSchoolProfile, _) =>
-              teacherSchoolProfile.teacher.id == teacherId &&
+              teacherSchoolProfile.id == teacherId &&
               teacherSchoolProfile.school == schoolId
           )[0]
       );
@@ -136,7 +138,7 @@ function AssignClass() {
         if (response["status"] == "success") {
           toastMessage("success", "Class assigned successfully");
           setSchools((current) => response.schools);
-          navigate(`/sms/admin/assign/subject/${schoolId}/${teacherSchoolProfile.teacher.id}`);
+          navigate(`/schools/assign/subject/${schoolId}/${teacherSchoolProfile.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -164,7 +166,7 @@ function AssignClass() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {teacherSchoolProfile && classesList && campusesList ? (
+              {teacherSchoolProfile && classesList && teacherCampuses ? (
                 <form
                   method="post"
                   id="application-form"
@@ -190,7 +192,8 @@ function AssignClass() {
 
                       <h2 className="text-center sm:text-2xl font-semibold mt-3">
                         {" "}
-                        {teacherSchoolProfile.user.first_name} {teacherSchoolProfile.user.last_name}
+                        {teacherSchoolProfile.user.first_name}{" "}
+                        {teacherSchoolProfile.user.last_name}
                       </h2>
                     </div>
 
@@ -200,8 +203,8 @@ function AssignClass() {
                         name={"campus"}
                         id={"campus"}
                         title={"Select Campus"}
-                        options={campusesList}
-                        selected={teacherCampuses}
+                        options={teacherCampuses}
+                        // selected={teacherCampuses}
                         onChange={(value) =>
                           setAssignClassForm((current) => ({
                             ...current,

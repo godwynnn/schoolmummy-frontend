@@ -9,7 +9,6 @@ function ReportTemplate({ report, student}) {
   const [base64, setBase64] = useState("");
   const [passPortBase64, setPassportBase64] = useState("");
   const [error, setError] = useState("");
-  console.log(student)
 
   const handleConvert = async (imageUrl) => {
     setError("");

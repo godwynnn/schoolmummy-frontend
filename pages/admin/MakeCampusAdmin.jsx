@@ -44,14 +44,12 @@ function MakeCampusAdmin() {
     }
   }, [teacherSchoolProfile]);
 
-  // console.log(teacherSchoolProfile);
   useEffect(() => {
     if (schools) {
       setSchool(() => schools.filter((school, _) => school.id == schoolId)[0]);
     }
   }, [schools]);
 
-  // console.log(teacherAdminCampuses)
 
   useEffect(() => {
     if (school) {
@@ -87,13 +85,12 @@ function MakeCampusAdmin() {
         () =>
           teacherSchoolProfiles.filter(
             (teacherSchoolProfile, _) =>
-              teacherSchoolProfile.teacher.id == teacherId &&
+              teacherSchoolProfile.id == teacherId &&
               teacherSchoolProfile.school == schoolId
           )[0]
       );
     }
   }, [teacherSchoolProfiles]);
-  console.log(teacherSchoolProfile)
 
   const navigate = useNavigate();
 
@@ -128,7 +125,7 @@ function MakeCampusAdmin() {
           toastMessage("success", "Admin Privilege changed successfully");
           setSchools((current) => response.schools);
           navigate(
-            `/sms/admin/teacher/profile/${school.id}/${teacherSchoolProfile.teacher.id}`
+            `/schools/teacher/profile/${school.id}/${teacherSchoolProfile.id}`
           );
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
@@ -141,9 +138,6 @@ function MakeCampusAdmin() {
   };
   return (
     <section className="md:p-5 p-3">
-      <div className="">
-        <p className="text-xl font-semibold">Set Administrator Privilege</p>
-      </div>
       <div className="mt-5">
         <div className="flex items-center flex-col">
           <div

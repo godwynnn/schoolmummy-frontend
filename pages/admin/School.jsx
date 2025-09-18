@@ -16,30 +16,42 @@ import {
   Tab,
   TabPanel,
 } from "@material-tailwind/react";
+import InfoCard from "../../components/InfoCard";
+import CampusCard from "../../components/admin/CampusCard";
+import { useUserContext } from "../../contexts/UserContext";
 
 function School() {
   const { ref } = useResizeObserver();
   const { schools } = useSchoolsContext();
   const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   const [school, setSchool] = useState(null);
-
+  const { user } = useUserContext();
   const params = useParams();
   const schoolId = params.id;
   const navigate = useNavigate();
   const location = useLocation();
-
-  // 🔑 parse tab from query param
   const queryParams = new URLSearchParams(location.search);
   const initialTab = queryParams.get("tab") || "overview";
   const [activeTab, setActiveTab] = useState(initialTab);
+  const [teacherSchoolProfile, setTeacherSchoolProfile] = useState(null);
 
-  // 🔄 sync tab when URL changes (back/forward)
   useEffect(() => {
     const q = new URLSearchParams(location.search);
     setActiveTab(q.get("tab") || "overview");
   }, [location.search]);
 
-  // 🏫 load school
+
+    useEffect(() => {
+      if (school) {
+        setTeacherSchoolProfile(
+          () =>
+            school.teacherProfiles.filter(
+              (profile) => user.id == profile.user.id
+            )[0]
+        );
+      }
+    }, [school]);
+
   useEffect(() => {
     if (schools) {
       setSchool(() => schools.find((s) => s.id == schoolId));
@@ -48,46 +60,45 @@ function School() {
 
   document.title = `${school?.name || ""} - SchoolMummy`;
 
-  const data =
-    school && [
-      {
-        label: "Overview",
-        value: "overview",
-        content: (
-          <AdminOverview
-            students_count={school?.students?.length}
-            teachers_count={school?.teacherProfiles?.length}
-          />
-        ),
-      },
-      {
-        label: "Students",
-        value: "students",
-        content: <Students students={school?.students} />,
-      },
-      {
-        label: "Teachers",
-        value: "teachers",
-        content: (
-          <Teachers
-            teachers={teacherSchoolProfiles.filter(
-              (tsp) => tsp.school == schoolId
-            )}
-            school={school}
-          />
-        ),
-      },
-      {
-        label: "Campuses",
-        value: "campuses",
-        content: <Campuses school={school} />,
-      },
-      {
-        label: "Settings",
-        value: "settings",
-        content: <SchoolSettings school={school} />,
-      },
-    ];
+  const data = school && [
+    {
+      label: "Overview",
+      value: "overview",
+      content: (
+        <AdminOverview
+          students_count={school?.students?.length}
+          teachers_count={school?.teacherProfiles?.length}
+        />
+      ),
+    },
+    {
+      label: "Students",
+      value: "students",
+      content: <Students students={school?.students} />,
+    },
+    {
+      label: "Teachers",
+      value: "teachers",
+      content: (
+        <Teachers
+          teachers={teacherSchoolProfiles.filter(
+            (tsp) => tsp.school == schoolId
+          )}
+          school={school}
+        />
+      ),
+    },
+    {
+      label: "Campuses",
+      value: "campuses",
+      content: <Campuses school={school} />,
+    },
+    {
+      label: "Settings",
+      value: "settings",
+      content: <SchoolSettings school={school} />,
+    },
+  ];
 
   const handleTabChange = (value) => {
     setActiveTab(value);
@@ -98,49 +109,76 @@ function School() {
     <div className="relative" ref={ref}>
       {school ? (
         <>
-        <div className="p-2">
-
-          <div>
-            <span className="text-2xl font-semibold">School</span>
+          <div className="p-2">
+            <div>
+              <span className="text-gray-500">School</span>
+            </div>
+            <div className="container pb-3">
+              <p className="text-xl font-semibold ">{school.name}</p>
+            </div>
           </div>
-          <div className="container pb-3">
-            <p className="text-lg text-gray-500">{school.name}</p>
-          </div>
-        </div>
-
-          <Tabs key={activeTab} value={activeTab}>
-            <TabsHeader
-              className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-3"
-              indicatorProps={{
-                className:
-                  "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none transition-all duration-300",
-              }}
-            >
-              {data.map(({ label, value }) => (
-                <Tab
-                  key={value}
-                  value={value}
-                  onClick={() => handleTabChange(value)}
-                  className={`${
-                    activeTab === value ? "text-teal-700" : ""
-                  } w-max text-sm p-2`}
+          {school.user.id == user.id ? (
+            <>
+              <Tabs key={activeTab} value={activeTab}>
+                <TabsHeader
+                  className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-3"
+                  indicatorProps={{
+                    className:
+                      "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none transition-all duration-300",
+                  }}
                 >
-                  {label}
-                </Tab>
-              ))}
-            </TabsHeader>
+                  {data.map(({ label, value }) => (
+                    <Tab
+                      key={value}
+                      value={value}
+                      onClick={() => handleTabChange(value)}
+                      className={`${
+                        activeTab === value ? "text-teal-700" : ""
+                      } w-max text-sm p-2`}
+                    >
+                      {label}
+                    </Tab>
+                  ))}
+                </TabsHeader>
 
-            <TabsBody>
-              {data.map(({ value, content }) => (
-                <TabPanel key={value} value={value} className="p-0">
-                  <div className="p-3">
+                <TabsBody>
+                  {data.map(({ value, content }) => (
+                    <TabPanel key={value} value={value} className="p-0">
+                      <div className="p-3">{content}</div>
+                    </TabPanel>
+                  ))}
+                </TabsBody>
+              </Tabs>
+            </>
+          ) : (
+            <div className="p-2">
 
-                  {content}
+              {" "}
+              {teacherSchoolProfile && !school.unpaid_invoices ? (
+                teacherSchoolProfile.campus_profiles?.length > 0 ? (
+                  <div className="w-full flex flex-wrap gap-5 mt-10">
+                    {teacherSchoolProfile.campus_profiles.map((campus) => (
+                      <CampusCard key={campus.id} campus={campus.campus} />
+                    ))}
                   </div>
-                </TabPanel>
-              ))}
-            </TabsBody>
-          </Tabs>
+                ) : (
+                  <>
+                    <div className="text-center">
+                      <p>You have not been added to a campus yet.</p>
+                      <p>Contact School administrator</p>
+                    </div>
+                  </>
+                )
+              ) : (
+                <InfoCard
+                  status={"warning"}
+                  message={
+                    "Hello there!, it seems this school's subscription has expired. Kindly check with an Administrator and try again."
+                  }
+                />
+              )}
+            </div>
+          )}
         </>
       ) : (
         <CircularLoading />

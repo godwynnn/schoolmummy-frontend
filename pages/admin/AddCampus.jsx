@@ -21,7 +21,7 @@ function AddCampus() {
   const [school, setSchool] = useState(false);
   const params = useParams();
   const schoolId = params.id;
-  const { sections } = useSectionsContext();
+  const { sections, getSections } = useSectionsContext();
   const [sectionsList, setSectionsList] = useState("");
   const [gender, setGenders] = useState({
     options: [
@@ -64,6 +64,9 @@ function AddCampus() {
         sectionsList.push({ value: section.id, title: section.name })
       );
       setSectionsList(() => ({ options: sectionsList }));
+    }
+    else{
+      getSections()
     }
   }, [sections]);
 
@@ -120,7 +123,7 @@ function AddCampus() {
           toastMessage("success", "Campus created successfully");
           setSchools((current) => response.schools);
 
-          navigate("/sms/admin/campus/upload-photo", {
+          navigate("/schools/campus/upload-photo", {
             state: { school_id: schoolId, campus_id: response.campus.id },
           });
         } else if (response["status"] == "error") {
@@ -162,6 +165,9 @@ function AddCampus() {
             </div>
 
             <div className="mt-4 p-3">
+              {
+                sections ?
+
               <form
                 method="post"
                 id="application-form"
@@ -177,6 +183,7 @@ function AddCampus() {
                       className=""
                       name="campus-name"
                       required
+                      value={addCampusForm.name}
                       onChange={(value) => {
                         setAddCampusForm((current) => ({
                           ...current,
@@ -248,6 +255,9 @@ function AddCampus() {
                   />
                 </p>
               </form>
+              :
+              <CircularLoading />
+              }
             </div>
           </div>
         </div>

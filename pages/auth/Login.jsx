@@ -108,8 +108,9 @@ function Login() {
               <Button
                 type={"button"}
                 onClick={() => navigate("/auth/signup")}
-                variant="text"
+                variant="ghost"
                 text={"Create account"}
+
               />
             </div>
             <div>

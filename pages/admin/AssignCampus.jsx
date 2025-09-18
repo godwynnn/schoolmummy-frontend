@@ -48,7 +48,6 @@ function AssignCampus() {
     }
   }, [schools]);
 
-  // console.log(teacherCampuses)
 
   useEffect(() => {
     if (school) {
@@ -80,7 +79,7 @@ function AssignCampus() {
         () =>
           teacherSchoolProfiles.filter(
             (teacherSchoolProfile, _) =>
-              teacherSchoolProfile.teacher.id == teacherId &&
+              teacherSchoolProfile.id == teacherId &&
               teacherSchoolProfile.school == schoolId
           )[0]
       );
@@ -119,7 +118,7 @@ function AssignCampus() {
         if (response["status"] == "success") {
           toastMessage("success", "Campus assigned successfully");
           setSchools((current) => response.schools);
-          navigate(`/sms/admin/assign/class/${schoolId}/${teacherSchoolProfile.teacher.id}`);
+          navigate(`/schools/assign/class/${schoolId}/${teacherSchoolProfile.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
