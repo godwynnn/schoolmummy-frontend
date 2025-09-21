@@ -2,10 +2,12 @@ import React from "react";
 import { Avatar } from "flowbite-react";
 import ChatFileAttachment from "./ChatFileAttachment";
 import { ENDPOINT } from "../utils/env"; // or same BASE used above
+import { useUserContext } from "../contexts/UserContext";
 
 const ChatMessage = ({ msg, classroom, formatTime, isFirst, onImageClick }) => {
-  const isSender = msg.sender?.id === classroom.user.id;
-  const bubbleColor = msg.is_teacher
+  const {user} = useUserContext()
+  const isSender = msg.sender?.id === user.id;
+  const bubbleColor = msg.sender?.id === classroom.user.id
     ? "bg-blue-200"
     : isSender
     ? "bg-green-100"
