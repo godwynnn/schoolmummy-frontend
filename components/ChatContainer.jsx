@@ -253,7 +253,7 @@ const ChatContainer = ({ classroom }) => {
   };
 
   return (
-    <div className="h-screen" ref={chatUI}>
+    <div className="h-screen overflow-hidden" ref={chatUI}>
       <div
         ref={chatRef}
         onScroll={(e) => {
@@ -262,7 +262,7 @@ const ChatContainer = ({ classroom }) => {
           setIsAtBottom(atBottom);
           if (atBottom) setUnreadCount(0);
         }}
-        className="flex-1 overflow-y-auto p-4 space-y-3 fixed bottom-13 top-25"
+        className="flex-1 overflow-y-auto p-4 space-y-3 fixed bottom-17 top-[140px]"
         style={{ width: chatUIWidth }}
       >
         {messages ? (

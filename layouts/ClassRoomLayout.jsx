@@ -12,6 +12,7 @@ import {
   AssessmentOutlined,
   CastForEducationOutlined,
   ChatBubbleOutline,
+  CreditCardOutlined,
   GamepadOutlined,
   PersonOutline,
   ScoreOutlined,
@@ -23,6 +24,7 @@ import {
 import ClassRoomLayoutContainer from "../components/ClassRoomContainerContainer";
 import { TeacherProfilesContextProvider } from "../contexts/teacher/TeacherProfiles";
 import { menuItems } from "../utils/menuItems";
+import Header from "../components/Header";
 
 function ClassroomLayout() {
   const { user } = useUserContext();
@@ -34,13 +36,17 @@ function ClassroomLayout() {
     }
   }, [user]);
 
+  const userAccountMenuItems = [
+    { title: "Profile", icon: PersonOutline, to: "/account/profile" },
+    { title: "Billing", icon: CreditCardOutlined, to: "/account/billing" },
+  ];
   return (
     <>
           <TeacherProfilesContextProvider>
             <ClassRoomLayoutContainer
               menuItems={menuItems('main')}
-              // Header={Header}
-              // userAccountMenuItems={userAccountMenuItems}
+              Header={Header}
+              userAccountMenuItems={userAccountMenuItems}
             />
           </TeacherProfilesContextProvider>
     </>

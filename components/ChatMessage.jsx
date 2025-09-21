@@ -40,7 +40,7 @@ const ChatMessage = ({ msg, classroom, formatTime, isFirst, onImageClick }) => {
 
       <div className="flex flex-col max-w-xs md:max-w-md">
         <div
-          className={`p-2 rounded-2xl shadow ${bubbleColor} ${
+          className={`p-2 py-1 rounded-xl shadow leading-none ${bubbleColor} ${
             isSender ? "ml-auto" : "mr-auto"
           }`}
         >
@@ -51,7 +51,7 @@ const ChatMessage = ({ msg, classroom, formatTime, isFirst, onImageClick }) => {
 
           {
             /* text under file */
-            msg.text && <div className="text-sm mt-1">{msg.text}</div>
+            msg.text && <div className={`text-sm ${msg.file ?'mt-1':'mt-0'}`}>{msg.text}</div>
           }
         </div>
 

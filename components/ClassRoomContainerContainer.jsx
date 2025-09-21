@@ -43,7 +43,7 @@ function ClassRoomLayoutContainer({
           <SideNav menuItems={menuItems}></SideNav>
         </div>
 
-        {/* <div
+        <div
           className="fixed z-40  lg:ml-78"
           style={{
             width: headerWidth,
@@ -54,8 +54,8 @@ function ClassRoomLayoutContainer({
             userAccountMenuItems={userAccountMenuItems}
             hideSideBar={hideSideBar}
           />
-        </div> */}
-        <div className=" relative flex-1 lg:ml-78" ref={headerWidthRef}>
+        </div>
+        <div className=" flex-1 lg:ml-78 mt-16 h-screen overflow-hidden" ref={headerWidthRef}>
           <div className="">
             <div className={`${className}`}>
               <Outlet></Outlet>

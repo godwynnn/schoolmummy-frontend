@@ -60,7 +60,7 @@ function Participant({
           </div>
           <div className="">
             {participant && (
-              <p className="font-semibold text-gray-600 leading-none overflow-hidden text-ellipsis">
+              <p className="font-semibold text-gray-600 overflow-hidden text-ellipsis">
                 {participant.first_name} {participant.last_name}{" "}
                 {instructor && <CustomBadge text={"Admin"} />}
               </p>

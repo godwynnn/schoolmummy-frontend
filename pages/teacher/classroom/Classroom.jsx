@@ -189,7 +189,7 @@ export default function Classroom() {
       classroom.participants.find(
         (participant) => participant.id == user.id
       ) ? (
-        <section className="h-screen overflow-hidden" ref={chatUI}>
+        <section className="h-screen overflow-hidden bg-gray-900" ref={chatUI}>
           <>
             <div
               className="md:p-2 p-2 fixed z-10"
@@ -197,7 +197,7 @@ export default function Classroom() {
             >
               <div className="flex items-start justify-between">
                 <div>
-                  <div className="text-lg font-semibold">{classroom?.name}</div>
+                  <div className="text-lg font-semibold text-teal-200">{classroom?.name}</div>
                 </div>
                 {classroom.user.id == user.id && (
                   <div className="flex items-center gap-2">
@@ -273,7 +273,7 @@ export default function Classroom() {
                       value={value}
                       onClick={() => handleTabChange(value)}
                       className={`${
-                        activeTab === value ? "text-teal-700" : ""
+                        activeTab === value ? "text-teal-700" : "text-white"
                       } w-max text-sm p-2`}
                     >
                       {label}

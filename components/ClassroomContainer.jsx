@@ -16,7 +16,7 @@ export default function ClassroomContainer({ classroom }) {
   const { ref: classRoomUI, width: classRoomUIWidth } = useResizeObserver();
 
   return (
-    <div className="h-screen flex flex-col bg-gray-900" ref={classRoomUI}>
+    <div className="h-screen flex flex-col bg-gray-900 overflow-hidden" ref={classRoomUI}>
       <div>
         <ChatContainer classroom={classroom} />
       </div>

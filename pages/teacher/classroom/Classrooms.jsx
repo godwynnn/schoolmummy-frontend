@@ -36,7 +36,7 @@ function Classrooms() {
         <div className="mt-10 w-full">
           {classroooms != null ? (
            classroooms?.length > 0 ? (
-              <div className="grid md:grid-cols-3 gap-10 max-w-7xl mx-auto">
+              <div className="grid md:grid-cols-2 gap-2 max-w-7xl mx-auto">
                 {classroooms?.map((classroom, index) => (
                   <ClassroomCard classroom={classroom} key={classroom.id} />
                 ))}
