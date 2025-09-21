@@ -3,57 +3,35 @@ import { Button, Card } from "flowbite-react";
 import { useNavigate, useParams } from "react-router-dom";
 import { GET } from "../../../utils/request";
 import toastMessage from "../../../utils/toast";
-import { useTeacherProfilesContext } from "../../../contexts/teacher/TeacherProfiles";
 import CircularLoading from "../../../components/CircularLoading";
+import { submitRequest } from "../../../utils/submitRequest";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
 
 export default function TeacherAssignmentsList() {
   const [assignments, setAssignments] = useState(null);
-  const { teacherProfiles } = useTeacherProfilesContext();
   const params = useParams();
   const navigate = useNavigate();
-  const schoolId = params.sid;
-  const campusId = params.cpid;
   const classId = params.clid;
-  const [profile, setProfile] = useState(null);
+  const [classroom, setClassroom] = useState(null);
+  const { isLoading, setIsLoading } = useLoadingContext();
 
-  document.title = `${
-    profile ? profile?.class.section.name + " " + profile?.class.index : ""
-  } Assignments - SchoolMummy`;
-
-  useEffect(() => {
-    if (teacherProfiles) {
-      setProfile(
-        teacherProfiles.class_profiles.find(
-          (profile) =>
-            profile.class.id == classId &&
-            profile.school.id == schoolId &&
-            profile.campus.id == campusId
-        )
-      );
-    }
-  }, [teacherProfiles, classId, schoolId, campusId]);
+  document.title = `Assignments - ${classroom?.name} - SchoolMummy`;
 
   useEffect(() => {
-    if (profile) {
-      GET({
-        url: "/classroom/teacher/assignments",
-        params: {
-          school: profile.school.id,
-          campus: profile.campus.id,
-          classroom_class: profile.class.id,
-          teacher: profile.teacher,
-        },
-      })
-        .then((res) => {
-          if (res.status === "success") {
-            setAssignments(res.assignments);
-          } else {
-            toastMessage("error", res.error);
-          }
-        })
-        .catch((err) => toastMessage("error", err));
-    }
-  }, [profile]);
+    submitRequest({
+      url: "/classroom/assignments",
+      method: "GET",
+      params: { classroom_id: classId },
+      setIsLoading,
+      onSuccess: (response) => {
+        setClassroom(() => response.classroom);
+        setAssignments(() => response.assignments);
+      },
+      onError: (err) => {
+        toastMessage("error", err?.error || "Failed to load assignments");
+      },
+    });
+  }, []);
 
   return (
     <section className="md:p-5 p-2">
@@ -61,16 +39,16 @@ export default function TeacherAssignmentsList() {
         <span className="text-sm font-semibold">Assignments</span>
       </div>
 
-      {profile ? (
+      {classroom ? (
         <>
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
             <div>
-              <div className="text-lg font-semibold">
-                {profile?.class.section.name} {profile?.class.index}
-              </div>
-              <div className="text-xs text-gray-500">
-                {profile?.campus.name} - {profile?.school.name}
-              </div>
+              <div className="text-lg font-semibold">{classroom?.name}</div>
+              {classroom?.campus && (
+                <div className="text-xs text-gray-500">
+                  {classroom?.campus.name} - {classroom?.school.name}
+                </div>
+              )}
             </div>
 
             <Button
@@ -79,9 +57,7 @@ export default function TeacherAssignmentsList() {
               color="teal"
               className="cursor-pointer"
               onClick={() =>
-                navigate(
-                  `/e-classroom/assignments/create/${profile?.school?.id}/${profile?.campus?.id}/${profile?.class?.id}`
-                )
+                navigate(`/e-classrooms/assignment/create/${classroom?.id}`)
               }
             >
               + Create Assignment
@@ -89,17 +65,13 @@ export default function TeacherAssignmentsList() {
           </div>
 
           {assignments != null ? (
-            assignments.length ? (
+            assignments?.length ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
                 {assignments.map((a) => (
                   <Card
                     key={a.id}
                     className="flex flex-col justify-between h-full cursor-pointer hover:shadow-lg transition"
-                    onClick={() =>
-                      navigate(
-                        `/e-classroom/assignment/${a.id}`
-                      )
-                    }
+                    onClick={() => navigate(`/e-classroom/assignment/${a.id}`)}
                   >
                     <div>
                       <h3 className="font-medium">{a.title}</h3>

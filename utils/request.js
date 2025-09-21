@@ -46,7 +46,7 @@ const refreshToken = async () => {
 
 const handleError = (error) => {
   if (!error.response) {
-    toastMessage("error", "Network error. Please try again.");
+    // toastMessage("error", "Network error. Please try again.");
     return { error: "Network error" };
   }
 
@@ -57,15 +57,15 @@ const handleError = (error) => {
     return { refreshRequired: true, ...data };
   } else if (status === 404) {
     if (data?.error) {
-      toastMessage("error", data.error);
+      // toastMessage("error", data.error);
     } else {
-      toastMessage("error", "Resource not found");
+      // toastMessage("error", "Resource not found");
     }
     return data;
   } else if (status === 400) {
     return data;
   } else {
-    toastMessage("error", "An error occurred. Try again later");
+    // toastMessage("error", "An error occurred. Try again later");
     return data;
   }
 };

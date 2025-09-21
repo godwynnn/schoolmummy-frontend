@@ -6,7 +6,7 @@ import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useSchoolsContext } from "../../contexts/teacher/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/teacher/SchoolsContext";
 import { useNavigate } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import JoinSchoolCard from "../../components/teacher/JoinSchoolCard";
@@ -26,8 +26,8 @@ function JoinSchool() {
     GET({ url: "/academy/schools" })
       .then((response) => {
         setIsLoading(() => false);
-        setSchools(() => response.schools);
-        setFilteredSchools((current) => response.schools);
+        setSchools(() => response.profiles);
+        setFilteredSchools((current) => response.profiles);
       })
       .catch((error) => {
         toastMessage("error", error);

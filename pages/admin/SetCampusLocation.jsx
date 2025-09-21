@@ -5,7 +5,7 @@ import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import { POST, PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGeolocated } from "react-geolocated";
 import { useModalContext } from "../../contexts/ModalContext";
@@ -19,7 +19,7 @@ function SetCampusLocation() {
   const params = useParams();
   const schoolId = params.sid;
   const campusId = params.cid;
-  const { setSchools } = useSchoolsContext();
+  const { setSchoolProfiles } = useSchoolProfilesContext();
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -120,14 +120,14 @@ function SetCampusLocation() {
     e.preventDefault();
 
     PUT({
-      url: "/admin/campuses",
+      url: "/academy/campuses",
       body: setCampusLocationForm,
     })
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Campus Location updated successfully");
-          setSchools((current) => response.schools);
+          setSchoolProfiles((current) => response.profiles);
           navigate(`/campus/${schoolId}/${campusId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

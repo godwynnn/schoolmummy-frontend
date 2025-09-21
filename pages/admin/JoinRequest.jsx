@@ -5,13 +5,13 @@ import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import toastMessage from "../../utils/toast";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useDashboardContext } from "../../contexts/admin/DashboardContext";
 
 export default function JoinRequest() {
   const [request, setRequest] = useState("");
   const { isLoading, setIsLoading } = useLoadingContext();
-  const { setSchools } = useSchoolsContext();
+  const { setSchoolProfiles } = useSchoolProfilesContext();
   const { reload } = useDashboardContext();
   const navigate = useNavigate();
   const params = useParams();
@@ -39,7 +39,7 @@ export default function JoinRequest() {
     setIsLoading(() => true);
 
     POST({
-      url: "/admin/join-request",
+      url: "/academy/join-request",
       body: { action: action, id: request.id },
     })
       .then((response) => {
@@ -52,7 +52,7 @@ export default function JoinRequest() {
               action == "accept" ? "accepted" : "rejected"
             }  successfully`
           );
-          setSchools(() => response.schools);
+          setSchools(() => response.profiles);
           reload();
           navigate("/dashboard");
         } else if (response["error"]) {

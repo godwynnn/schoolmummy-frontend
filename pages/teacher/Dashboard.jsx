@@ -9,10 +9,10 @@ import OverviewCard from "../../components/OverviewCard";
 import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
 import { useDashboardContext } from "../../contexts/DashboardContext";
 import InvitationCard from "../../components/teacher/InvitationCard";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 
 function Dashboard() {
-  const { schools } = useSchoolsContext();
+  const { schoolProfiles } = useSchoolProfilesContext();
 
   // useEffect(()=>{
   //   getSchools()
@@ -27,12 +27,12 @@ document.title = 'Dashboard - SchoolMummy'
       </div>
       <div className="mt-10">
 
-      {schools != null ? schools && (
+      {schoolProfiles != null ? schoolProfiles && (
             <div className="flex flex-wrap flex-row gap-5 w-full">
           <OverviewCard
             title={"Schools"}
             Icon={BuildingOfficeIcon}
-            number={schools.length}
+            number={schoolProfiles.length}
           />
         </div>
       ) : (

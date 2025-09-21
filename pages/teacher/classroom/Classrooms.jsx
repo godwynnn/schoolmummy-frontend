@@ -1,10 +1,31 @@
-import React from "react";
-import { useTeacherProfilesContext } from "../../../contexts/teacher/TeacherProfiles";
+import React, { useEffect, useState } from "react";
 import CircularLoading from "../../../components/CircularLoading";
 import ClassroomCard from "../components/ClassRoomCard";
+import { submitRequest } from "../../../utils/submitRequest";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
+import toastMessage from "../../../utils/toast";
+import { useUserContext } from "../../../contexts/UserContext";
+import Button from "../../../components/Button";
 
 function Classrooms() {
-  const { teacherProfiles } = useTeacherProfilesContext();
+  const [classroooms, setClassrooms] = useState(null);
+  const { isLoading, setIsLoading } = useLoadingContext();
+  const {user}=useUserContext()
+  // Fetch classrooms
+  useEffect(() => {
+    submitRequest({
+      url: "/classroom/classrooms",
+      method: "GET",
+      setIsLoading,
+      onSuccess: (response) => {
+        setClassrooms(()=>response.classrooms);
+
+      },
+      onError: (err) => {
+        toastMessage("error", err?.error || "Failed to load classrooms");
+      },
+    });
+  }, []);
 
   return (
     <section className="md:p-5 p-2">
@@ -13,24 +34,20 @@ function Classrooms() {
       </div>
       <div className="mt-10">
         <div className="mt-10 w-full">
-          {teacherProfiles != null ? (
-            teacherProfiles && teacherProfiles?.class_profiles?.length > 0 ? (
+          {classroooms != null ? (
+           classroooms?.length > 0 ? (
               <div className="grid md:grid-cols-3 gap-10 max-w-7xl mx-auto">
-                {teacherProfiles?.class_profiles?.map((profile, index) => (
-                  <ClassroomCard
-                    classProfile={profile}
-                    school={profile.school}
-                    campus={profile.campus}
-                    key={profile.school + profile.campus + profile.class.id}
-                  />
+                {classroooms?.map((classroom, index) => (
+                  <ClassroomCard classroom={classroom} key={classroom.id} />
                 ))}
               </div>
             ) : (
-              <div className="mt-5 p-10 rounded-2xl border text-center ">
+              <div className="mt-5 p-10 rounded-2xl border border-gray-200 text-center ">
                 <p>
-                  Hi <b>{user.first_name}</b>, <br /> you have not been added to
-                  any class yet. <br />
+                  Hi <b>{user.first_name}</b>, <br /> you have not created any
+                  classroom yet. <br />
                 </p>
+                <Button text={'Create classroom'} to={'/e-classrooms/create'} />
               </div>
             )
           ) : (

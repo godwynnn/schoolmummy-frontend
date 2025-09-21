@@ -4,20 +4,20 @@ import LinkButton from "../LinkButton";
 import { ENDPOINT } from "../../utils/env";
 import { Link } from "react-router-dom";
 import { Switch } from "@mui/material";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { PUT } from "../../utils/request";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import toastMessage from "../../utils/toast";
 import FeatureUpgradeWrapper from "../FeatureUpgradeWrapper";
 
 function SchoolSettings({ school }) {
-  const { schools, setSchools } = useSchoolsContext();
+  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
   const { setIsLoading } = useLoadingContext();
 
   const toggleReportPinRequired = () => {
     setIsLoading(() => true);
     PUT({
-      url: "/admin/schools",
+      url: "/academy/schools",
       body: {
         require_report_pin: !school.require_report_pin,
         school_id: school.id,
@@ -27,7 +27,7 @@ function SchoolSettings({ school }) {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           // toastMessage("success", "School edited successfully");
-          setSchools((current) => response.schools);
+          setSchoolProfiles((current) => response.profiles);
           // navigate(`/school/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

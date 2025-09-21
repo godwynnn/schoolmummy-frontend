@@ -30,7 +30,7 @@ function EditAboutMe({ teacherProfiles, setTeacherProfiles }) {
     e.preventDefault();
     setIsLoading(() => true);
     PUT({
-        url: "/teacher/professional",
+        url: "/academy/professional",
       body: editAboutMeForm,
     })
       .then((response) => {

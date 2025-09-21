@@ -29,7 +29,7 @@ function AssignClass() {
 
   useEffect(() => {
     GET({
-      url: "/teacher/teacher-profile",
+      url: "/academy/teacher-profile",
       params: { campus_id: campusId, teacher_id: teacherId },
     })
       .then((response) => {
@@ -112,7 +112,7 @@ function AssignClass() {
     e.preventDefault();
 
     POST({
-      url: "/teacher/assign-class",
+      url: "/academy/assign-class",
       body: assignClassForm,
     })
       .then((response) => {

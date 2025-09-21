@@ -10,17 +10,16 @@ import ChatMessageList from "./ChatMessageList";
 import CircularLoading from "./CircularLoading";
 import ChatInput from "./ChatInput";
 import { ENDPOINT } from "../utils/env";
+import { useUserContext } from "../contexts/UserContext";
 
-const ChatContainer = ({ profile }) => {
+const ChatContainer = ({ classroom }) => {
+  const { user } = useUserContext();
   const [messages, setMessages] = useState(null);
   const [file, setFile] = useState(null);
   const [newMessage, setNewMessage] = useState({
     text: "",
     file: "",
-    school: profile.school.id,
-    campus: profile.campus.id,
-    classroom_class: profile.class.id,
-    sender: profile.user.id,
+    classroom: classroom.id,
   });
 
   const chatRef = useRef(null);
@@ -107,59 +106,63 @@ const ChatContainer = ({ profile }) => {
 
   // Poll messages
   useEffect(() => {
-    if (!profile) return;
+    if (!classroom) return;
 
     const fetchMessages = () => {
       GET({
         url: "/classroom/classroom-messages",
         params: {
-          school_id: profile.school.id,
-          campus_id: profile.campus.id,
-          classroom_class: profile.class.id,
+          classroom_id: classroom.id,
         },
-      }).then((response) => {
-        if (response.messages) {
-          // If we already have messages and user is not at bottom, compute delta
-          if (messages && !isAtBottom) {
-            const prevLen = Array.isArray(messages) ? messages.length : 0;
-            const newLen = Array.isArray(response.messages) ? response.messages.length : 0;
-            const delta = newLen - prevLen;
-            if (delta > 0) {
-              // Only increment unread when there are *additional* messages
-              setUnreadCount(() => delta);
+      })
+        .then((response) => {
+          if (response.messages) {
+            // If we already have messages and user is not at bottom, compute delta
+            if (messages && !isAtBottom) {
+              const prevLen = Array.isArray(messages) ? messages.length : 0;
+              const newLen = Array.isArray(response.messages)
+                ? response.messages.length
+                : 0;
+              const delta = newLen - prevLen;
+              if (delta > 0) {
+                // Only increment unread when there are *additional* messages
+                setUnreadCount(() => delta);
+              }
             }
-          }
 
-          // === preserve your "length check before updating" behavior ===
-          // Only replace local messages when lengths differ (minimally invasive)
-          if (messages) {
-            const prevLen = Array.isArray(messages) ? messages.length : 0;
-            const newLen = Array.isArray(response.messages) ? response.messages.length : 0;
-            if (prevLen < newLen) {
+            // === preserve your "length check before updating" behavior ===
+            // Only replace local messages when lengths differ (minimally invasive)
+            if (messages) {
+              const prevLen = Array.isArray(messages) ? messages.length : 0;
+              const newLen = Array.isArray(response.messages)
+                ? response.messages.length
+                : 0;
+              if (prevLen < newLen) {
+                setMessages(() => response.messages);
+              }
+              // if same length, we avoid replacing messages to preserve scroll/refs
+            } else {
               setMessages(() => response.messages);
             }
-            // if same length, we avoid replacing messages to preserve scroll/refs
-          } else {
-            setMessages(() => response.messages);
-          }
 
-          // Scroll to bottom only on first load
-          if (!hasScrolledInitially && response.messages.length > 0) {
-            setTimeout(() => {
-              chatRef.current?.scrollTo({
-                top: chatRef.current.scrollHeight,
-                behavior: "smooth",
-              });
-              setIsAtBottom(true);
-              setHasScrolledInitially(true);
-            }, 0);
+            // Scroll to bottom only on first load
+            if (!hasScrolledInitially && response.messages.length > 0) {
+              setTimeout(() => {
+                chatRef.current?.scrollTo({
+                  top: chatRef.current.scrollHeight,
+                  behavior: "smooth",
+                });
+                setIsAtBottom(true);
+                setHasScrolledInitially(true);
+              }, 0);
+            }
+          } else if (response.error) {
+            toastMessage("error", response.error);
           }
-        } else if (response.error) {
-          toastMessage("error", response.error);
-        }
-      }).catch((err) => {
-        toastMessage("error", err);
-      });
+        })
+        .catch((err) => {
+          toastMessage("error", err);
+        });
     };
 
     // initial fetch + polling
@@ -167,7 +170,7 @@ const ChatContainer = ({ profile }) => {
     const interval = setInterval(fetchMessages, 5000);
     return () => clearInterval(interval);
     // keep messages and isAtBottom in deps so we use latest values when fetchMessages runs
-  }, [profile, messages, isAtBottom, hasScrolledInitially]);
+  }, [classroom, messages, isAtBottom, hasScrolledInitially]);
 
   // Send message (text or file) — keep your original length behavior, but scroll after send
   const sendMessage = () => {
@@ -176,12 +179,12 @@ const ChatContainer = ({ profile }) => {
     const now = new Date();
     const newMsg = {
       id: Date.now(),
-      user: profile.user,
-      sender: profile.user,
+      user: user,
+      sender: user,
       text: newMessage.text.trim(),
       file: newMessage.file,
-      is_teacher: profile.user.is_teacher,
-      is_student: profile.user.is_student,
+      is_teacher: user.id == classroom.user.id,
+      is_student: user.id == classroom.user.id,
       date_time_added: now.toISOString(),
     };
 
@@ -216,7 +219,9 @@ const ChatContainer = ({ profile }) => {
           // update with server canonical list (keep your length-check idea: update when length differs)
           if (messages) {
             const prevLen = Array.isArray(messages) ? messages.length : 0;
-            const newLen = Array.isArray(response.messages) ? response.messages.length : 0;
+            const newLen = Array.isArray(response.messages)
+              ? response.messages.length
+              : 0;
             if (prevLen !== newLen) setMessages(response.messages);
           } else {
             setMessages(response.messages);
@@ -257,13 +262,13 @@ const ChatContainer = ({ profile }) => {
           setIsAtBottom(atBottom);
           if (atBottom) setUnreadCount(0);
         }}
-        className="flex-1 overflow-y-auto p-4 space-y-3 fixed bottom-13 top-12"
+        className="flex-1 overflow-y-auto p-4 space-y-3 fixed bottom-13 top-25"
         style={{ width: chatUIWidth }}
       >
         {messages ? (
           <ChatMessageList
             messages={messages}
-            profile={profile}
+            classroom={classroom}
             onImageClick={handleImageClick}
           />
         ) : (

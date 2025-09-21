@@ -13,6 +13,7 @@ import {
 } from "@heroicons/react/24/outline";
 import LayoutContainer from "../components/LayoutContainer";
 import { GamepadOutlined, PersonOutline, SmartToyOutlined } from "@mui/icons-material";
+import { menuItems } from "../utils/menuItems";
 
 function TeacherJobLayoutWrapper({ title }) {
   const { user } = useUserContext();
@@ -24,24 +25,13 @@ function TeacherJobLayoutWrapper({ title }) {
     }
   }, [user]);
 
-  const menuItems = [
-    { title: "Dashboard", icon: HomeIcon, to: "/dashboard" },
-    { title: "Schools", icon: BuildingOfficeIcon, to: "/schools" },
-      { title: "Game", icon: GamepadOutlined, to: "/games" },
-    { title: "Community", icon: UserGroupIcon, to: "/comingsoon" },
-    { title: "Attendance", icon: ClockIcon, to: "/attendance" },
-    { title: "Jobs", icon: BriefcaseIcon, to: "/job" },
-    { title: "AI", icon: SmartToyOutlined, to: "/comingsoon" },
-  ];
-
-
   const userAccountMenuItems = [
     { title: "Profile", icon: PersonOutline, to: "/profile" },
   ];
 
   return (
     <>
-    <LayoutContainer className={''} menuItems={menuItems} Header={Header} userAccountMenuItems={userAccountMenuItems} />
+    <LayoutContainer className={''} menuItems={menuItems('main')} Header={Header} userAccountMenuItems={userAccountMenuItems} />
     </>
   );
 }

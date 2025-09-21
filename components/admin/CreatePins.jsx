@@ -37,7 +37,7 @@ function CreatePins({ campus, setPins }) {
     e.preventDefault();
     setIsLoading(() => true);
     POST({
-      url: "/admin/pins",
+      url: "/academy/pins",
       body: createPinsForm,
     })
       .then((response) => {

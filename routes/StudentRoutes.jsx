@@ -12,7 +12,7 @@ import Reports from "../pages/students/Reports";
 import PageNotFound from "../pages/PageNotFound";
 import Report from "../pages/students/Report";
 import Classroom from "../pages/students/Classroom";
-import ClassRoomLayout from "../layouts/ClassRoomLayout";
+import ClassRoomLayout from "../layouts/StudentClassroomLayout";
 import Chat from "../pages/students/Chat";
 import StudentAssignmentsList from "../pages/students/classroom/StudentAssignmentsList";
 import StudentAssignmentDetails from "../pages/students/classroom/StudentAssignmentDetails";

@@ -9,9 +9,6 @@ function CreateAssignment() {
   const { teacherProfiles } = useTeacherProfilesContext();
   const { subjects } = useSubjectsContext();
   const params = useParams();
-
-  const schoolId = params.sid;
-  const campusId = params.cpid;
   const classId = params.clid;
 
   const [profile, setProfile] = useState(null);

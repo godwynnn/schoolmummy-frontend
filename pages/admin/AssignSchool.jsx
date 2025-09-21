@@ -5,7 +5,7 @@ import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import { POST, PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGeolocated } from "react-geolocated";
 import { useModalContext } from "../../contexts/ModalContext";
@@ -23,7 +23,7 @@ function AssignSchool() {
   } = useModalContext();
 
   const { user, setUser } = useUserContext();
-  const { schools, setSchools } = useSchoolsContext();
+  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
   const [school, setSchool] = useState('');
   const [campus, setCampus] = useState(false);
   const [teacher, setTeacher] = useState(false);
@@ -139,14 +139,14 @@ function AssignSchool() {
     e.preventDefault();
 
     POST({
-      url: "/admin/teacher/assign-school",
+      url: "/academy/teacher/assign-school",
       body: assignSchoolForm,
     })
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "School assigned successfully");
-          setSchools((current) => response.schools);
+          setSchoolProfiles((current) => response.profiles);
           navigate(`/assign/campus/${school.id}/${teacher.id}`,{replace:true});
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

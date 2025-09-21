@@ -47,7 +47,7 @@ function AddScore({ students, setScores, classProfile, subjects, school, campus 
     e.preventDefault();
     setIsLoading(() => true);
     POST({
-      url: "/teacher/scores",
+      url: "/academy/scores",
       body: addScoreForm,
     })
       .then((response) => {

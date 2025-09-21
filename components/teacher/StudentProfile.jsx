@@ -22,7 +22,7 @@ function StudentProfile({ studentProfile, school, teacher_is_admin }) {
   const removeStudentFromSchool = () => {
     setIsLoading(() => true);
     POST({
-      url: "/teacher/remove-student",
+      url: "/academy/remove-student",
       body: { student_id: studentProfile.id, school_id: school.id },
     })
       .then((response) => {

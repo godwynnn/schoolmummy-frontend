@@ -5,7 +5,7 @@ import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import CircularLoading from "../../components/CircularLoading";
@@ -14,7 +14,7 @@ import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
 import { usePlanContext } from "../../contexts/PlanContext";
 
 function AddStudent() {
-  const { schools, setSchools } = useSchoolsContext();
+  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
   const {plan} = usePlanContext()
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(false);
@@ -64,10 +64,10 @@ function AddStudent() {
   });
 
   useEffect(() => {
-    if (schools) {
-      setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);
+    if (schoolProfiles) {
+      setSchool((_) => schoolProfiles.find((profile) => profile?.school?.id == schoolId)?.school);
     }
-  }, [school, schools]);
+  }, [school, schoolProfiles]);
 
   useEffect(() => {
     if (school) {
@@ -79,7 +79,7 @@ function AddStudent() {
         campus: campus?.id,
       }));
     }
-  }, [school, schools, campus, campusId]);
+  }, [school, schoolProfiles, campus, campusId]);
 
   useEffect(() => {
     GET({ url: "/academy/classes" })
@@ -101,7 +101,7 @@ function AddStudent() {
       .catch((error) => {
         toastMessage("error", error);
       });
-  }, [school, schools, campus, campusId]);
+  }, [school, schoolProfiles, campus, campusId]);
 
   useEffect(() => {
     if (allClasses.length > 0) {
@@ -147,7 +147,7 @@ function AddStudent() {
     );
 
     POST({
-      url: "/admin/students",
+      url: "/academy/students",
       body: AddStudentFormData,
       headersObj: {
         Accept: "application/json",
@@ -158,7 +158,7 @@ function AddStudent() {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Student added successfully");
-          setSchools((current) => response.schools);
+          setSchoolProfiles((current) => response.profiles);
           navigate(`/schools/campus/${campus?.school}/${campus?.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

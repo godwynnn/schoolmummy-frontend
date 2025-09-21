@@ -6,8 +6,8 @@ import { useUserContext } from "../UserContext";
 
 
 const SchoolsContext = createContext()
-export const useSchoolsContext = () => useContext(SchoolsContext)
-export const SchoolsContextProvider = ({ children }) => {
+export const useSchoolProfilesContext = () => useContext(SchoolsContext)
+export const SchoolProfilesContextProvider = ({ children }) => {
     const { user } = useUserContext()
     const [schools, setSchools] = useState(null)
 
@@ -15,7 +15,7 @@ export const SchoolsContextProvider = ({ children }) => {
         GET({ url: '/academy/schools' }).then((response)=>{
 
             if (response.status == 'success') {
-                setSchools(() => response.schools)
+                setSchools(() => response.profiles)
             }
         })
     }

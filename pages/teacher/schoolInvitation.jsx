@@ -22,7 +22,7 @@ export default function SchoolInvitation() {
   // Fetch invitation details
   useEffect(() => {
     submitRequest({
-      url: "/teacher/invite",
+      url: "/academy/invite",
       method: "GET",
       params: { invite_id: invitationId },
       setIsLoading,
@@ -38,7 +38,7 @@ export default function SchoolInvitation() {
   // Accept/reject invitation
   const submitSchoolInvitationAction = (action) => {
     submitRequest({
-      url: "/teacher/invite",
+      url: "/academy/invite",
       method: "POST",
       data: { action, invite_id: invitation?.id },
       setIsLoading,

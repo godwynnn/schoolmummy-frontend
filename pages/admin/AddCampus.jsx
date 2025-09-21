@@ -5,7 +5,7 @@ import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useModalContext } from "../../contexts/ModalContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
@@ -17,7 +17,7 @@ import { usePlanContext } from "../../contexts/PlanContext";
 
 function AddCampus() {
 
-  const { schools, setSchools } = useSchoolsContext();
+  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
   const [school, setSchool] = useState(false);
   const params = useParams();
   const schoolId = params.id;
@@ -78,10 +78,10 @@ function AddCampus() {
     school: schoolId,
   });
   useEffect(() => {
-    if (schools) {
-      setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);
+    if (schoolProfiles) {
+      setSchool((_) => schoolProfiles.find((school) => school?.school?.id == schoolId)?.school);
     }
-  }, [schools]);
+  }, [schoolProfiles]);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -110,7 +110,7 @@ function AddCampus() {
     e.preventDefault();
 
     POST({
-      url: "/admin/campuses",
+      url: "/academy/campuses",
       body: addCampusForm,
       headersObj: {
         Accept: "application/json",
@@ -121,7 +121,7 @@ function AddCampus() {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Campus created successfully");
-          setSchools((current) => response.schools);
+          setSchoolProfiles((current) => response.profiles);
 
           navigate("/schools/campus/upload-photo", {
             state: { school_id: schoolId, campus_id: response.campus.id },

@@ -1,91 +1,304 @@
-import { MessageOutlined, Task, TaskAlt } from "@mui/icons-material";
-import { Link, useParams } from "react-router-dom";
-import { useTeacherProfilesContext } from "../../../contexts/teacher/TeacherProfiles";
-import { useEffect, useState } from "react";
+import {
+  DeleteOutline,
+  MessageOutlined,
+  MoreVertOutlined,
+  Task,
+} from "@mui/icons-material";
+import PersonAddIcon from "@mui/icons-material/PersonAdd";
+import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
 import CircularLoading from "../../../components/CircularLoading";
 import InfoCard from "../../../components/InfoCard";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { submitRequest } from "../../../utils/submitRequest";
+import toastMessage from "../../../utils/toast";
+import {
+  Tabs,
+  TabsHeader,
+  TabsBody,
+  Tab,
+  TabPanel,
+} from "@material-tailwind/react";
+import { Button, Dropdown, DropdownItem } from "flowbite-react";
+import { useModalContext } from "../../../contexts/ModalContext";
+import InviteParticipants from "../../../components/admin/InviteParticipants";
+import ClassroomContainer from "../../../components/ClassroomContainer";
+import useResizeObserver from "use-resize-observer";
+import { useUserContext } from "../../../contexts/UserContext";
+import JoinClassroom from "../../classroom/components/JoinClassroom";
+import Participants from "../../classroom/components/Participants";
+import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
+import { useSnackBarContext } from "../../../contexts/SnackBarContext";
+import NotFound from "../../../components/NotFound";
 
 export default function Classroom() {
-  const { teacherProfiles } = useTeacherProfilesContext();
+  const { setConfirmStatus } = useConfirmContext();
+
   const params = useParams();
-  const schoolId = params.sid;
-  const campusId = params.cpid;
   const classId = params.clid;
-  const [profile, setProfile] = useState(null);
+  const [classroom, setClassroom] = useState(null);
+  const { setIsLoading } = useLoadingContext();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { setModalStatus } = useModalContext();
+  const { user } = useUserContext();
+  const { setSnackBarContext } = useSnackBarContext();
 
+  // --- tabs state initialized from URL (defaults to "messages") ---
+  const query = new URLSearchParams(location.search);
+  const initialTab = query.get("tab") || "messages";
+  const [activeTab, setActiveTab] = useState(initialTab);
+
+  // --- dropdown state & outside click handling ---
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
   useEffect(() => {
-    if (teacherProfiles) {
-      setProfile(
-        () =>
-          teacherProfiles.class_profiles.filter(
-            (profile) =>
-              profile.class.id == classId &&
-              profile.school.id == schoolId &&
-              profile.campus.id == campusId
-          )[0]
-      );
-    }
-  }, [teacherProfiles]);
-  document.title = `${
-    profile && profile?.class.section.name + " " + profile?.class.index
-  } E-Classroom - SchoolMummy`;
+    const onDocClick = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener("click", onDocClick);
+    return () => document.removeEventListener("click", onDocClick);
+  }, []);
 
-  return (
-    <section className="md:p-5 p-2">
-      <div className="container pb-3 ">
-        <span className="text-sm font-semibold">E-Classroom</span>
-      </div>
-      {profile != null ? (
-        <div className=" space-y-5">
-          <div>
-            <div className="text-lg font-semibold">
-              {profile?.class.section.name} {profile?.class.index}
+  document.title = `${classroom?.name || "Classroom"} - SchoolMummy`;
+
+  // --- fetch classroom (keeps your original API call) ---
+  useEffect(() => {
+    submitRequest({
+      url: "/classroom/classroom",
+      method: "GET",
+      params: { classroom_id: classId },
+      setIsLoading,
+      onSuccess: (response) => {
+        setClassroom(() => response.classroom);
+      },
+      onError: (err) => {
+        toastMessage("error", err?.error || "Failed to load classroom");
+      },
+    });
+  }, [classId, setIsLoading]);
+
+  // --- sync activeTab when URL changes (back/forward/refresh) ---
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    const t = q.get("tab") || "messages";
+    if (t !== activeTab) setActiveTab(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.search]);
+
+  // --- handle tab click: navigate to set query param (pushes history) ---
+  const handleTabChange = (value) => {
+    if (value === activeTab) return;
+    navigate(`${location.pathname}?tab=${value}`, { replace: false });
+    // do not setActiveTab here — location.search change will update state
+  };
+
+  // --- invite handler (simple prompt example, replace with modal as needed) ---
+  const handleInvite = async () => {
+    const email = window.prompt("Enter participant email to invite:");
+    if (!email) return;
+    await submitRequest({
+      url: "/classroom/invite-participant",
+      method: "POST",
+      data: { classroom_id: classId, email },
+      setIsLoading,
+      onSuccess: () => {
+        toastMessage("success", "Invitation sent");
+      },
+      onError: (err) => {
+        toastMessage("error", err?.error || "Invite failed");
+      },
+    });
+    setMenuOpen(false);
+  };
+
+  // --- delete handler ---
+  const handleDelete = async () => {
+    const ok = window.confirm(
+      "Are you sure you want to delete this classroom?"
+    );
+    if (!ok) return;
+    await submitRequest({
+      url: "/classroom/delete",
+      method: "DELETE",
+      data: { classroom_id: classId },
+      setIsLoading,
+      onSuccess: () => {
+        toastMessage("success", "Classroom deleted");
+        navigate("/e-classrooms"); // adjust target as needed
+      },
+      onError: (err) => {
+        toastMessage("error", err?.error || "Delete failed");
+      },
+    });
+    setMenuOpen(false);
+  };
+
+  const tabsData = [
+    {
+      label: "Messages",
+      value: "messages",
+      content: <ClassroomContainer classroom={classroom} />,
+    },
+    {
+      label: "Participants",
+      value: "participants",
+      content: (
+        <Participants classroom={classroom} setClassroom={setClassroom} />
+      ),
+    },
+    // {
+    //   label: "Resources",
+    //   value: "resources",
+    //   content: (
+    //     <div>
+    //       <p className="text-sm text-gray-600">
+    //         Files, links and attachments for this classroom
+    //       </p>
+    //     </div>
+    //   ),
+    // },
+  ];
+  const submitDeleteClassroom = () => {
+    submitRequest({
+      url: "/classroom/classrooms",
+      method: "DELETE",
+      data: { classroom_id: classroom.id },
+      setIsLoading,
+      onSuccess: (response) => {
+        if (response.status == "success") {
+          setSnackBarContext(() => ({
+            isOpen: true,
+            message: "Classroom deleted",
+          }));
+          navigate("/e-classrooms");
+        }
+      },
+      onError: (err) => {
+        toastMessage("error", err?.error || "Something went wrong");
+      },
+    });
+  };
+  const { ref: chatUI, width: chatUIWidth } = useResizeObserver();
+
+  return classroom != null ? (
+    classroom ? (
+      user.id == classroom.user.id ||
+      classroom.participants.find(
+        (participant) => participant.id == user.id
+      ) ? (
+        <section className="h-screen overflow-hidden" ref={chatUI}>
+          <>
+            <div
+              className="md:p-2 p-2 fixed z-10"
+              style={{ width: chatUIWidth }}
+            >
+              <div className="flex items-start justify-between">
+                <div>
+                  <div className="text-lg font-semibold">{classroom?.name}</div>
+                </div>
+                {classroom.user.id == user.id && (
+                  <div className="flex items-center gap-2">
+                    <Dropdown
+                      label={
+                        <Button
+                          outline
+                          className="cursor-pointer border-0 hover:bg-gray-100 hover:text-black h-8 w-8 rounded-full p-0"
+                        >
+                          <MoreVertOutlined fontSize="small" />
+                        </Button>
+                      }
+                      arrowIcon={false}
+                      inline
+                    >
+                      <DropdownItem
+                        className="flex items-center gap-2"
+                        onClick={() =>
+                          setModalStatus(() => ({
+                            isOpen: true,
+                            content: (
+                              <InviteParticipants classroom={classroom} />
+                            ),
+                            title: "Invite Participant",
+                          }))
+                        }
+                      >
+                        <PersonAddIcon sx={{ fontSize: 20 }} />
+                        <span>Invite</span>
+                      </DropdownItem>
+                      <DropdownItem
+                        className="flex items-center gap-2"
+                        onClick={() =>
+                          setConfirmStatus(() => ({
+                            onAccept: submitDeleteClassroom,
+                            isOpen: true,
+                            title:
+                              "Are you sure you want to delete this classroom?",
+                            message: (
+                              <p>
+                                This classroom will be permanently deleted. This
+                                action cannot be undone.
+                              </p>
+                            ),
+                            status: "danger",
+                          }))
+                        }
+                      >
+                        <DeleteOutline sx={{ fontSize: 20, color: "red" }} />
+                        <span>Delete</span>
+                      </DropdownItem>
+                    </Dropdown>
+                  </div>
+                )}
+              </div>
             </div>
-            <div className="text-xs text-gray-500">{profile?.school.name}</div>
-          </div>
-          {!profile.school.unpaid_invoices ? (
-            <div className="grid md:grid-cols-3 gap-10 max-w-7xl mx-auto mt-10">
-              <Link
-                to={`/e-classroom/assignments/${profile?.school?.id}/${profile?.campus?.id}/${profile?.class?.id}`}
-                className={`relative p-4 rounded-2xl hover:scale-101 transition-transform duration-300 border bg-neutral-50 hover:bg-neutral-100 border-blue-200
-            }`}
-              >
-                <p className="">
-                  {" "}
-                  <Task className="text-blue-600" />
-                </p>
-                <h3 className="text-lg font-semibold text-gray-800">
-                  Assignments
-                </h3>
-                <p className="text-gray-600 text-xs"></p>
-              </Link>
-              <Link
-                to={`/e-classroom/chat/${profile?.school?.id}/${profile?.campus?.id}/${profile?.class?.id}`}
-                className={`relative p-4 rounded-2xl hover:scale-101 transition-transform duration-300 border bg-neutral-50 hover:bg-neutral-100 border-green-200
-            }`}
-              >
-                <p className="">
-                  {" "}
-                  <MessageOutlined className="text-green-600" />
-                </p>
-                <h3 className="text-lg font-semibold text-gray-800">Chat</h3>
-                <p className="text-gray-600 text-xs"></p>
-              </Link>
+
+            <div
+              className="mt-10 fixed overflow-hidden"
+              style={{ width: chatUIWidth }}
+            >
+              <Tabs key={activeTab} value={activeTab}>
+                <TabsHeader
+                  className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-5"
+                  indicatorProps={{
+                    className:
+                      "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
+                  }}
+                >
+                  {tabsData.map(({ label, value }) => (
+                    <Tab
+                      key={value}
+                      value={value}
+                      onClick={() => handleTabChange(value)}
+                      className={`${
+                        activeTab === value ? "text-teal-700" : ""
+                      } w-max text-sm p-2`}
+                    >
+                      {label}
+                    </Tab>
+                  ))}
+                </TabsHeader>
+
+                <TabsBody>
+                  {tabsData.map(({ value, content }) => (
+                    <TabPanel key={value} value={value} className="p-0">
+                      {content}
+                    </TabPanel>
+                  ))}
+                </TabsBody>
+              </Tabs>
             </div>
-          ) : (
-            <div>
-              <InfoCard
-                status={"warning"}
-                message={
-                  "Hello there!, it seems this school's subscription has expired. Kindly check with an Administrator and try again."
-                }
-              />
-            </div>
-          )}
-        </div>
+          </>
+        </section>
       ) : (
-        <CircularLoading />
-      )}
-    </section>
+        <JoinClassroom classroom={classroom} setClassroom={setClassroom} />
+      )
+    ) : (
+      <NotFound />
+    )
+  ) : (
+    <CircularLoading />
   );
 }

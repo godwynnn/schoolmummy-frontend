@@ -1,13 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useParams } from "react-router-dom";
 import TeacherProfile from "../../components/admin/TeacherProfile";
 import CircularLoading from "../../components/CircularLoading";
 import { UseCampusesContext } from "../../contexts/admin/CampusesContext";
 import useResizeObserver from "use-resize-observer";
+import { submitRequest } from "../../utils/submitRequest";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import toastMessage from "../../utils/toast";
 
 function Teacher() {
-  const { schools } = useSchoolsContext();
+  const { schoolProfiles } = useSchoolProfilesContext();
   const { campuses } = UseCampusesContext();
   // const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   const [school, setSchool] = useState(null);
@@ -19,39 +22,43 @@ function Teacher() {
   const teacherId = params.id;
   const schoolId = params.sid;
   document.title = `${teacherSchoolProfile?.user.first_name} ${teacherSchoolProfile?.user.first_name} - SchoolMummy`;
-  useEffect(() => {
-    if (school) {
-      setTeacherSchoolProfile(
-        (_) =>
-          school.teacherProfiles.filter(
-            (profile) => profile.id == teacherId && profile.school == schoolId
-          )[0]
-      );
-    }
-  }, [school, schoolId, teacherId]);
+  const { isLoading, setIsLoading } = useLoadingContext();
+
+    useEffect(() => {
+      submitRequest({
+        url: "/academy/teacher",
+        method: "GET",
+        params: { teacher_id: teacherId,school_id:schoolId },
+        setIsLoading,
+        onSuccess: (response) => {
+          setTeacherSchoolProfile(() => response.profile);
+        },
+        onError: (err) => {
+          toastMessage("error", err?.error || "Failed to get teacher profiles");
+        },
+      });
+    }, []);
+  
 
 
   useEffect(() => {
-    if (schools) {
-      setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);
+    if (schoolProfiles) {
+      setSchool((_) => schoolProfiles.find((school) => school.school.id == schoolId)?.school);
     }
-  }, [schools]);
+  }, [schoolProfiles]);
 
   const { ref, width, height } = useResizeObserver();
   const [activeTab, setActiveTab] = useState(0);
-
   return (
     <div className="relative  md:p-5 p-3" ref={ref}>
       <div className="">
         <p className="text-2xl font-semibold">Teacher</p>
       </div>
-      {teacherSchoolProfile && school && schools ? (
+      {teacherSchoolProfile && school && schoolProfiles ? (
         <div className="">
           <TeacherProfile
             teacherSchoolProfile={teacherSchoolProfile}
-            teacherCampuses={teacherCampuses}
             school={school}
-            schools={schools}
           />
         </div>
       ) : (

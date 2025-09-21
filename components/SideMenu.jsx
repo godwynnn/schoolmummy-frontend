@@ -9,7 +9,7 @@ function SideMenu({ menuItems }) {
     if (pathname && menuItems) {
       setActiveTab(() =>
         menuItems.indexOf(
-          menuItems.filter((item, index) => item.to.includes(pathname.split('/').slice(1,5).join('/')))[0]
+          menuItems.filter((item, index) =>pathname.toLowerCase().includes(item.to.toLowerCase()))[0]
         )
       );
     }
@@ -26,14 +26,14 @@ function SideMenu({ menuItems }) {
                 to={item.to}
                 className={`flex-row flex  gap-2 items-center hover:bg-teal-50 w-[200px] ${
                   activeTab == index ? "bg-teal-100" : ""
-                } rounded-full p-2 px-4`}
+                } rounded-full p-1 px-4`}
               >
                 {activeTab == index ? (
-                 item.icon2? <item.icon2  fontSize="small" color="black" />: <item.icon fontSize="small" color="black" />
+                 item.icon2? <item.icon2  fontSize="medium" color="black" />: <item.icon fontSize="medium" color="black" />
                 ) : (
-                 item.icon1 ? <item.icon1  fontSize="small" color="black" />: <item.icon  fontSize="small" color="black" />
+                 item.icon1 ? <item.icon1  fontSize="medium" color="black" />: <item.icon  fontSize="medium" color="black" />
                 )}
-                <span className={`mt-0 ${activeTab == index ? 'font-semibold':''} text-sm`}>{item.title}</span>{" "}
+                <span className={`mt-0 ${activeTab == index ? 'font-semibold':''} text-md`}>{item.title}</span>{" "}
               </Link>
             </li>
           ))}
@@ -45,10 +45,10 @@ function SideMenu({ menuItems }) {
                   activeTab ==  menuItems?.length ? menuItems.length: 0 ? "bg-teal-50" : ""
                 } rounded-full p-2 px-4`}
               >
-                {activeTab ==  menuItems?.length ?  <ChatBubbleRounded  fontSize="small" color="black" /> : (
-                 <ChatBubbleOutline  fontSize="small" color="black" />
+                {activeTab ==  menuItems?.length ?  <ChatBubbleRounded  fontSize="medium" color="black" /> : (
+                 <ChatBubbleOutline  fontSize="medium" color="black" />
                 ) }
-                <span className={`mt-0 ${activeTab ==  menuItems?.length ? menuItems.length: 0 ? 'font-semibold':''} text-sm`}>Feedback</span>{" "}
+                <span className={`mt-0 ${activeTab ==  menuItems?.length ? menuItems.length: 0 ? 'font-semibold':''} text-md`}>Feedback</span>{" "}
               </Link>
             </li> */}
       </ul>

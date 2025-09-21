@@ -24,7 +24,7 @@ function InviteTeacher({ school }) {
     e.preventDefault();
     setIsLoading(() => true);
     POST({
-      url: "/admin/teacher/invite",
+      url: "/academy/teacher/invite",
       body: inviteTeacherForm,
     })
       .then((response) => {

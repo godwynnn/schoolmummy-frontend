@@ -137,7 +137,7 @@ function AddStudent() {
     );
 
     POST({
-      url: "/teacher/students",
+      url: "/academy/students",
       body: AddStudentFormData,
       headersObj: {
         Accept: "application/json",

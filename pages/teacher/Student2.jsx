@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useParams } from "react-router-dom";
 import { UseStudentsContext } from "../../contexts/admin/StudentsContext";
 import Button from "../../components/Button";
@@ -8,7 +8,7 @@ import LinkButton from "../../components/LinkButton";
 import StudentProfile from "../../components/admin/StudentProfile";
 
 function Student() {
-  const { schools } = useSchoolsContext();
+  const { schoolProfiles } = useSchoolProfilesContext();
   const { students } = UseStudentsContext();
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(false);

@@ -32,22 +32,30 @@ import Authenticator from "../layouts/Authenticator";
 import MainLayoutWrapper from "../layouts/MainLayoutWrapper";
 import StudentLayout from "../layouts/StudentLayout";
 import MainRoutes from "../routes/MainRoutes";
+import ClassroomRoutes from "../routes/ClassroomRoutes";
 
 function App() {
   const { user } = useUserContext();
-  setInterval(() => {
-    GET({ url: "/auth/set-csrf" }).then((response) => {
-      if (response.csrftoken)
-        localStorage.setItem("csrfToken", response.csrftoken);
-    });
-  }, 10 * 60 * 1000);
 
   useEffect(() => {
-    GET({ url: "/auth/set-csrf" }).then((response) => {
-      if (response.csrftoken)
+    // function to fetch csrf
+    const fetchCSRF = async () => {
+      const response = await GET({ url: "/auth/set-csrf" });
+      if (response.csrftoken) {
         localStorage.setItem("csrfToken", response.csrftoken);
-    });
+      }
+    };
+
+    // call once on mount
+    fetchCSRF();
+
+    // refresh every 20 minutes
+    const interval = setInterval(fetchCSRF, 20 * 60 * 1000);
+
+    // cleanup on unmount
+    return () => clearInterval(interval);
   }, []);
+
   return (
     <div className="">
       <div className="">
@@ -65,6 +73,7 @@ function App() {
                 }
               />
             </Route>
+
             <Route
               path="/"
               element={
@@ -81,6 +90,7 @@ function App() {
             >
               <Route path=":username" element={<TeacherProfile />} />
             </Route>
+
             <Route path="/" element={<GeneralLayout />}>
               <Route path="privacy" element={<Privacy />} />
               <Route path="terms" element={<Terms />} />
@@ -88,20 +98,19 @@ function App() {
 
             {AccountRoutes}
             {MainRoutes}
-            {AdminJobRoutes}
+            {ClassroomRoutes}
             {AdminJobRoutes}
             {JobRoutes}
             {CommunityRoutes}
-            {/* {TeacherRoutes} */}
             {TeacherJobRoutes}
             {GameRoutes}
             {AuthRoutes}
             {PaymentRoutes}
             {StudentRoutes}
           </Routes>
+
           <ConfirmDialog />
           <ToastContainer />
-
           <ModalDialog />
           <CustomSnackBar />
         </BrowserRouter>
@@ -109,5 +118,7 @@ function App() {
     </div>
   );
 }
+
+
 
 export default App;

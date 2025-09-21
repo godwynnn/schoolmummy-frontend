@@ -3,8 +3,8 @@ import { Avatar } from "flowbite-react";
 import ChatFileAttachment from "./ChatFileAttachment";
 import { ENDPOINT } from "../utils/env"; // or same BASE used above
 
-const ChatMessage = ({ msg, profile, formatTime, isFirst, onImageClick }) => {
-  const isSender = msg.sender?.id === profile.user.id;
+const ChatMessage = ({ msg, classroom, formatTime, isFirst, onImageClick }) => {
+  const isSender = msg.sender?.id === classroom.user.id;
   const bubbleColor = msg.is_teacher
     ? "bg-blue-200"
     : isSender

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import Button from "../../components/Button";
 import { POST, PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGeolocated } from "react-geolocated";
 import { useModalContext } from "../../contexts/ModalContext";
@@ -108,7 +108,7 @@ function SetCampusLocation() {
     e.preventDefault();
 
     PUT({
-      url: "/admin/campuses",
+      url: "/academy/campuses",
       body: setCampusLocationForm,
     })
       .then((response) => {

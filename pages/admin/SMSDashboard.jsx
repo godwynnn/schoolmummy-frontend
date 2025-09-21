@@ -1,7 +1,7 @@
 import {
   BuildingOfficeIcon,
 } from "@heroicons/react/24/outline";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { usePlanContext } from "../../contexts/PlanContext";
 import CircularLoading from "../../components/CircularLoading";
@@ -16,7 +16,7 @@ function Dashboard() {
   document.title = "Dashboard - SchoolMummy";
 
   const { plan } = usePlanContext();
-  const { schools } = useSchoolsContext();
+  const { schoolProfiles } = useSchoolProfilesContext();
   const { user } = useUserContext();
   const { students } = UseStudentsContext();
   const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();

@@ -4,7 +4,7 @@ import { ArrowRightIcon, XMarkIcon } from "@heroicons/react/20/solid";
 import Button from "../Button";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { POST } from "../../utils/request";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import toastMessage from "../../utils/toast";
 import ConfirmDialog from "../ConfirmDialog";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
@@ -13,7 +13,7 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function TeacherProfile({ teacher, teacherCampuses, school }) {
   const { isLoading, setIsLoading } = useLoadingContext();
-  const { schools, setSchools } = useSchoolsContext();
+  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
   const [teacherClasses, setTeacherClasses] = useState([]);
   // const [teacherCampuses, setTeacherCampuses] = useState([]);
   const { confirmStatus, setConfirmStatus } = useConfirmContext();
@@ -23,14 +23,14 @@ function TeacherProfile({ teacher, teacherCampuses, school }) {
   const removeTeacherFromSchool = () => {
     setIsLoading(() => true);
     POST({
-      url: "/admin/teacher/remove",
+      url: "/academy/teacher/remove",
       body: { teacher_id: teacher.id, school_id: school.id },
     })
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Teacher removed successfully");
-          setSchools((current) => response.schools);
+          setSchoolProfiles((current) => response.profiles);
           navigate(`/school/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

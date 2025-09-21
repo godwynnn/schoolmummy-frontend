@@ -68,6 +68,7 @@ export const submitRequest = async ({
 
       // toastMessage("error", error.message || "Request failed");
       onError?.(error);
+      setIsLoading(()=>false)
       return null;
     } finally {
       setIsLoading?.(false);

@@ -1,9 +1,9 @@
 import React from "react";
-import { useSchoolsContext } from "../../contexts/student/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/student/SchoolsContext";
 import SchoolCard from "../../components/student/SchoolCard";
 
 function SelectSchool() {
-  const { schools } = useSchoolsContext();
+  const { schoolProfiles } = useSchoolProfilesContext();
   return (
     <div className="flex flex-col items-center">
       <div className="container border-b border-b-gray-200 pb-3 flex flex-wrap items-center justify-between">

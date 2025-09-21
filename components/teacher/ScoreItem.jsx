@@ -18,7 +18,7 @@ function ScoreItem({ score, setScores }) {
 
     setIsLoading(() => true);
     DELETE({
-      url: "/teacher/scores",
+      url: "/academy/scores",
       body: {id:score.id},
     })
       .then((response) => {

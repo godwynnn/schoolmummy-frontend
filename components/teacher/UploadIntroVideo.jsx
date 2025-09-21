@@ -27,7 +27,7 @@ function UploadIntroVideo({ teacherProfiles, setTeacherProfiles }) {
       uploadIntroVideoForm.intro_video
     );
     PUT({
-      url: "/teacher/professional",
+      url: "/academy/professional",
       body: uploadIntroVideoFormData,
       headersObj: {
         Accept: "application/json",

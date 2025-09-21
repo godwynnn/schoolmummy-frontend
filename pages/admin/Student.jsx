@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useParams, useSearchParams } from "react-router-dom";
 import { UseStudentsContext } from "../../contexts/admin/StudentsContext";
 import StudentProfile from "../../components/admin/StudentProfile";
@@ -16,7 +16,7 @@ import { GET } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 
 function Student() {
-  const { schools } = useSchoolsContext();
+  const { schoolProfiles } = useSchoolProfilesContext();
   const { studentsProfiles } = UseStudentsContext();
   const [school, setSchool] = useState(null);
   const [studentProfile, setStudentProfile] = useState(null);
@@ -41,17 +41,17 @@ function Student() {
   }, [school, studentId]);
 
   useEffect(() => {
-    if (schools) {
-      setSchool(schools.find((s) => s.id == schoolId) || null);
+    if (schoolProfiles) {
+      setSchool(schoolProfiles.find((profile) => profile.school.id == schoolId)?.school || null);
     }
-  }, [schools, schoolId]);
+  }, [schoolProfiles, schoolId]);
 
   useEffect(() => {
     if (studentProfile) {
       document.title = `${studentProfile?.student?.user?.first_name} ${studentProfile?.student?.user?.last_name} - SchoolMummy`;
 
       GET({
-        url: "/admin/student/reports",
+        url: "/academy/student/reports",
         params: { student_id: studentProfile.id },
       }).then((response) => {
         if (response.reports) setReports(response.reports);

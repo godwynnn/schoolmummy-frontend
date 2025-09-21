@@ -4,7 +4,7 @@ import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import { PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGeolocated } from "react-geolocated";
 import { useLoadingContext } from "../../contexts/LoadingContext";
@@ -12,35 +12,68 @@ import { CircularProgress } from "@mui/material";
 import { useSectionsContext } from "../../contexts/admin/SectionsContext";
 
 function EditSchool() {
-  const { schools, setSchools } = useSchoolsContext();
+  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
   const [school, setSchool] = useState(false);
   const params = useParams();
   const schoolId = params.id;
-  const { sections } = useSectionsContext();
-  const [sectionsList, setSectionsList] = useState([
-    {
-      value: "creche",
-      title: "Creche",
-    },
-    {
-      value: "day care",
-      title: "Day Care",
-    },
-    {
-      value: "nursery",
-      title: "Nursery",
-    },
+  const { sections, getSections } = useSectionsContext();
+  const [sectionsList, setSectionsList] = useState(null);
+  const [schoolSections, setSchoolSections] = useState(null);
 
-    {
-      value: "primary",
-      title: "Primary",
-    },
+  useEffect(() => {
+    getSections();
+  }, []);
+  const [gender, setGenders] = useState({
+    options: [
+      {
+        value: "male",
+        title: "Male",
+      },
+      {
+        value: "female",
+        title: "Female",
+      },
+      {
+        value: "mixed",
+        title: "Mixed",
+      },
+    ],
+  });
 
-    {
-      value: "secondary",
-      title: "Secondary",
-    },
-  ]);
+  const [modes, setModes] = useState({
+    options: [
+      {
+        value: "day",
+        title: "Day",
+      },
+      {
+        value: "boarding",
+        title: "Boarding",
+      },
+      {
+        value: "both",
+        title: "Both",
+      },
+    ],
+  });
+  const [editSchoolForm, setEditSchoolForm] = useState({
+    name: "",
+    sections: "",
+    motto: "",
+    gender: "",
+    mode: "",
+    location: "",
+    school_id: "",
+  });
+
+  useEffect(() => {
+    if (schoolProfiles) {
+      setSchool(
+        (_) =>
+          schoolProfiles.find((school) => school.school.id == schoolId)?.school
+      );
+    }
+  }, [schoolId, schoolProfiles]);
 
   useEffect(() => {
     if (sections) {
@@ -52,56 +85,15 @@ function EditSchool() {
     }
   }, [sections]);
 
-
-  const [gender, setGenders] = useState({options:[
-    {
-      value: "male",
-      title: "Male",
-    },
-    {
-      value: "female",
-      title: "Female",
-    },
-    {
-      value: "mixed",
-      title: "Mixed",
-    },
-  ]});
-
-  const [modes, setModes] = useState({options:[
-    {
-      value: "day",
-      title: "Day",
-    },
-    {
-      value: "boarding",
-      title: "Boarding",
-    },
-    {
-      value: "both",
-      title: "Both",
-    },
-  ]});
-  const [editSchoolForm, setEditSchoolForm] = useState({
-    name: "",
-    sections: '',
-    motto: "",
-    gender: "",
-    mode: "",
-    location: "",
-    school_id: "",
-  });
-
-  useEffect(() => {
-    if (schools) {
-      setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);
-    }
-  }, [schoolId, schools]);
-
   useEffect(() => {
     if (school) {
+      let sectionsList = [];
+      school.sections.map((section, _) =>
+        sectionsList.push({ value: section.id, title: section.name })
+      );
+      setSchoolSections(() => ({ options: sectionsList }));
       setEditSchoolForm((current) => ({
-        ...current,
+        // ...current,
         name: school?.name,
         mode: school?.mode,
         gender: school?.gender,
@@ -136,14 +128,14 @@ function EditSchool() {
     e.preventDefault();
 
     PUT({
-      url: "/admin/schools",
+      url: "/academy/schools",
       body: editSchoolForm,
     })
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "School edited successfully");
-          setSchools((current) => response.schools);
+          setSchoolProfiles((current) => response.profiles);
           navigate(`/schools/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
@@ -154,6 +146,7 @@ function EditSchool() {
         setIsLoading(() => false);
       });
   };
+
   return (
     <section className="">
       <div className="border-b border-b-gray-200 pb-3 mb-10 w-full">
@@ -172,7 +165,7 @@ function EditSchool() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {school ? (
+              {school && schoolSections ? (
                 <form
                   method="post"
                   id="application-form"
@@ -231,19 +224,24 @@ function EditSchool() {
                     </div>
 
                     <div className="col-xl-12 mt-4 ">
-                    <CustomSelect
+                      <CustomSelect
                         multiple={1}
-                        label={"Sections (Select all that applies)"}
+                        label={"Sections"}
+                        required
                         name={"sections"}
+                        selected={
+                          schoolSections.options.length ? schoolSections : false
+                        }
                         id={"sections"}
                         title={"Select Section"}
                         options={sectionsList}
-                        onChange={(value)=>{
-                          setEditSchoolForm((current)=>(
-                            {...current,sections:value}
-                          ))
+                        onChange={(value) => {
+                          setEditSchoolForm((current) => ({
+                            ...current,
+                            sections: value,
+                          }));
                         }}
-                      />
+                      ></CustomSelect>
                     </div>
                     <div className="mt-4 ">
                       <CustomSelect

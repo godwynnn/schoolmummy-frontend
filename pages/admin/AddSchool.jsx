@@ -6,7 +6,7 @@ import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useNavigate } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSectionsContext } from "../../contexts/admin/SectionsContext";
@@ -16,10 +16,10 @@ import { usePlanContext } from "../../contexts/PlanContext";
 
 function AddSchool() {
   const { user, setUser } = useUserContext();
-  const { schools, setSchools } = useSchoolsContext();
+  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
   const navigate = useNavigate();
   const { sections, getSections } = useSectionsContext();
-  const [sectionsList, setSectionsList,] = useState([
+  const [sectionsList, setSectionsList] = useState([
     {
       value: "creche",
       title: "Creche",
@@ -51,12 +51,10 @@ function AddSchool() {
         sectionsList.push({ value: section.id, title: section.name })
       );
       setSectionsList(() => ({ options: sectionsList }));
-    }
-    else{
-      getSections()
+    } else {
+      getSections();
     }
   }, [sections]);
-
 
   const [gender, setGenders] = useState({
     options: [
@@ -120,10 +118,10 @@ function AddSchool() {
 
   const submitAddSchoolForm = async (e) => {
     e.preventDefault();
-        setIsLoading(() => true);
+    setIsLoading(() => true);
 
     POST({
-      url: "/admin/schools",
+      url: "/academy/schools",
       body: addSchoolForm,
     })
       .then((response) => {
@@ -131,7 +129,7 @@ function AddSchool() {
 
         if (response["status"] == "success") {
           toastMessage("success", "School created successfully");
-          setSchools((_) => response.schools);
+          setSchoolProfiles((_) => response.profiles);
           navigate(`/schools/upload-logo/${response.school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
@@ -144,7 +142,7 @@ function AddSchool() {
   };
 
   const { plan } = usePlanContext();
-  return schools != null ? (
+  return schoolProfiles != null ? (
     <PageUpgradeWrapper
       element={
         <section className="md:p-5 p-2">
@@ -297,7 +295,7 @@ function AddSchool() {
         { name: "basic", limit: 1 },
         { name: "premium", limit: -1 },
       ]}
-      used={schools?.length}
+      used={schoolProfiles.filter((profile)=>profile.school.user.id == user.id)?.length}
     />
   ) : (
     <CircularLoading />

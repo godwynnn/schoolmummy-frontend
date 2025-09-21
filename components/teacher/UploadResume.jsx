@@ -24,7 +24,7 @@ function UploadResume({ teacherProfiles, setTeacherProfiles }) {
     const uploadResumeFormData = new FormData();
     uploadResumeFormData.append("cv", uploadResumeForm.cv);
     PUT({
-      url: "/teacher/professional",
+      url: "/academy/professional",
       body: uploadResumeFormData,
       headersObj: {
         Accept: "application/json",

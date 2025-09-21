@@ -49,7 +49,7 @@ function ResultMetrics({report}) {
       const submitEditReportForm = () => {
         setIsLoading(() => true);
         PUT({
-          url: "/teacher/report",
+          url: "/academy/report",
           body: editReportForm,
         })
           .then((response) => {

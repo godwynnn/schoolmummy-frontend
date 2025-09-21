@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useUserContext } from "../../contexts/UserContext";
 import Button from "../../components/Button";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import InputFileUpload from "../../components/InputFileUpload";
@@ -10,7 +10,7 @@ import { submitRequest } from "../../utils/submitRequest";
 
 function UploadCampusPhoto() {
   const { user } = useUserContext();
-  const { setSchools } = useSchoolsContext();
+  const { setSchoolProfiles } = useSchoolProfilesContext();
   const navigate = useNavigate();
   const { state } = useLocation();
 
@@ -27,14 +27,14 @@ function UploadCampusPhoto() {
     e.preventDefault();
 
     await submitRequest({
-      url: "/admin/campuses",
+      url: "/academy/campuses",
       method: "PUT",
       data: uploadCampusPhotoForm,
       asJson: false, // ensure we send FormData
       setIsLoading,
       onSuccess: (response) => {
         toastMessage("success", "Photo uploaded successfully");
-        setSchools(() => response.schools);
+        setSchoolProfiles(() => response.profiles);
         navigate(`/schools/campus/${state.school_id}/${state.campus_id}`);
       },
       onError: (response) => {

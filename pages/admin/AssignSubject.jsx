@@ -4,7 +4,7 @@ import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useTeacherSchoolProfilesContext } from "../../contexts/admin/TeacherSchoolProfilesContext";
@@ -13,11 +13,12 @@ import CircularLoading from "../../components/CircularLoading";
 import { ENDPOINT } from "../../utils/env";
 import { UseCampusesContext } from "../../contexts/admin/CampusesContext";
 import { useSubjectsContext } from "../../contexts/SubjectsContext";
+import { submitRequest } from "../../utils/submitRequest";
 
 function AssignSubject() {
   const { user, setUser } = useUserContext();
   const { campuses } = UseCampusesContext();
-  const { schools, setSchools } = useSchoolsContext();
+  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
   const { subjects, getSubjects } = useSubjectsContext();
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(false);
@@ -37,14 +38,14 @@ function AssignSubject() {
     campus_id: "",
     class_id: "",
     teacher_id: teacherId,
-    school_id: "",
+    school_id: schoolId,
     subject_ids: "",
   });
 
 
   useEffect(() => {
    getSubjects()
-  },);
+  },[]);
 
   useEffect(() => {
     if (teacherSchoolProfile) {
@@ -57,24 +58,31 @@ function AssignSubject() {
     }
   }, [teacherSchoolProfile, campuses]);
 
-  // useEffect(() => {
-  //   if (campuses && teacherSchoolProfile) {
-  //     setTeacherCampuses(
-  //       (_) =>({options:campuses.filter((campus) => teacherSchoolProfile?.campus_profiles.includes(campus.id)).map((campus)=>({value:campus.id,title:campus.name}))})
-  //     );
-  //   }
-  // }, [teacherSchoolProfile]);
+    useEffect(() => {
+      submitRequest({
+        url: "/academy/teacher",
+        method: "GET",
+        params: { teacher_id: teacherId,school_id:schoolId },
+        setIsLoading,
+        onSuccess: (response) => {
+          setTeacherSchoolProfile(() => response.profile);
+        },
+        onError: (err) => {
+          toastMessage("error", err?.error || "Failed to get teacher profiles");
+        },
+      });
+    }, []);
 
   useEffect(() => {
-    if (schools && teacherSchoolProfile) {
+    if (schoolProfiles && teacherSchoolProfile) {
       setSchool(
         () =>
-          schools.filter(
-            (school, _) => school.id == teacherSchoolProfile.school
-          )[0]
+          schoolProfiles.find(
+            (profile, _) => profile.school.id == schoolId
+          )?.school
       );
     }
-  }, [schools, teacherSchoolProfile]);
+  }, [schoolProfiles, teacherSchoolProfile]);
 
   useEffect(() => {
     if (school) {
@@ -115,18 +123,6 @@ function AssignSubject() {
     }
   }, [teacherSchoolProfile]);
 
-  useEffect(() => {
-    if (teacherSchoolProfiles) {
-      setTeacherSchoolProfile(
-        () =>
-          teacherSchoolProfiles.filter(
-            (teacherSchoolProfile, _) =>
-              teacherSchoolProfile.id == teacherId &&
-              teacherSchoolProfile.school == schoolId
-          )[0]
-      );
-    }
-  }, [teacherSchoolProfiles]);
 
   useEffect(() => {
     if (teacherSchoolProfile) {
@@ -191,14 +187,14 @@ function AssignSubject() {
     e.preventDefault();
 
     POST({
-      url: "/admin/teacher/assign-subject",
+      url: "/academy/teacher/assign-subject",
       body: assignSubjectForm,
     })
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Subjects assigned successfully");
-          setSchools((current) => response.schools);
+          setSchoolProfiles((current) => response.profiles);
           navigate(
             `/schools/teacher/profile/${school.id}/${teacherSchoolProfile.id}`
           );

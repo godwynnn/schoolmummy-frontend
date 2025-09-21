@@ -5,7 +5,7 @@ import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import { GET, POST, PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGeolocated } from "react-geolocated";
 import { useModalContext } from "../../contexts/ModalContext";
@@ -25,7 +25,7 @@ function EditStudent() {
   const studentId = params.stid;
   const schoolId = params.scid;
   const { user, setUser } = useUserContext();
-  const { schools, setSchools } = useSchoolsContext();
+  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
   const [school, setSchool] = useState(false);
   const [classesList, setClassesList] = useState(null);
   const { classes, getClasses } = UseClassesContext();
@@ -69,10 +69,10 @@ function EditStudent() {
   }, [school, studentId]);
 
   useEffect(() => {
-    if (schools) {
-      setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);
+    if (schoolProfiles) {
+      setSchool((_) => schoolProfiles.find((profile) => profile?.school?.id == schoolId)?.school);
     }
-  }, [schools, studentId]);
+  }, [schoolProfiles, studentId]);
 
   useEffect(() => {
     if (campuses && studentProfile) {
@@ -89,13 +89,13 @@ function EditStudent() {
 
   const [EditStudentForm, setEditStudentForm] = useState({});
 
-  useEffect(() => {
-    if (campus) {
-      setSchool(
-        (_) => schools.filter((school, _) => school.id == campus.school)[0]
-      );
-    }
-  }, [schools]);
+  // useEffect(() => {
+  //   if (campus) {
+  //     setSchool(
+  //       (_) => schools.filter((school, _) => school.id == campus.school)[0]
+  //     );
+  //   }
+  // }, [schools]);
 
   useEffect(() => {
 
@@ -160,7 +160,7 @@ function EditStudent() {
       EditStudentForm.passport_photograph
     );
     PUT({
-      url: "/admin/students",
+      url: "/academy/students",
       body: EditStudentFormData,
       headersObj: {
         Accept: "application/json",
@@ -171,7 +171,7 @@ function EditStudent() {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Student's Profile edited successfully");
-          setSchools((current) => response.schools);
+          setSchoolProfiles((current) => response.profiles);
           navigate(`/schools/student/profile/${studentProfile.school}/${studentProfile.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

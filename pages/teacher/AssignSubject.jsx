@@ -36,7 +36,7 @@ function AssignSubject() {
 
   useEffect(() => {
     GET({
-      url: "/teacher/teacher-profile",
+      url: "/academy/teacher-profile",
       params: { campus_id: campusId, teacher_id: teacherId },
     })
       .then((response) => {
@@ -160,7 +160,7 @@ function AssignSubject() {
     e.preventDefault();
 
     POST({
-      url: "/teacher/assign-subject",
+      url: "/academy/assign-subject",
       body: assignSubjectForm,
     })
       .then((response) => {

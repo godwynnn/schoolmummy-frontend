@@ -16,7 +16,7 @@ function Teacher() {
   document.title = `${teacherCampusProfile?.user?.first_name} ${teacherCampusProfile?.user?.last_name} - SchoolMummy`
   useEffect(() => {
     GET({
-      url: "/teacher/teacher-profile",
+      url: "/academy/teacher-profile",
       params: { campus_id: campusId, teacher_id: teacherId },
     })
       .then((response) => {

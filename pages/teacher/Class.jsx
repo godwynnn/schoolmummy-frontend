@@ -32,7 +32,7 @@ function Class() {
   useEffect(() => {
     if (campusProfileId && schoolProfileId && classId) {
       GET({
-        url: "/teacher/class-profile",
+        url: "/academy/class-profile",
         params: { campus_profile_id: campusProfileId, school_profile_id: schoolProfileId, class_id:classId },
       }).then((response) => {
         if (response.profiles) {

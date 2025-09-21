@@ -38,7 +38,7 @@ function EditScore({ score, setScores }) {
     e.preventDefault();
     setIsLoading(() => true);
     PUT({
-      url: "/teacher/scores",
+      url: "/academy/scores",
       body: editScoreForm,
     })
       .then((response) => {

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import CustomSelect from "../../components/CustomSelect";
 import { UseCampusesContext } from "../../contexts/admin/CampusesContext";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
 import { useSubjectsContext } from "../../contexts/SubjectsContext";
@@ -14,7 +14,7 @@ import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
 
 function CreateJob() {
   const { campuses } = UseCampusesContext();
-  const { schools, setSchools } = useSchoolsContext();
+  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
   const {user}=useUserContext()
   const [campusesList, setCampusesList] = useState("");
   const [schoolsList, setSchoolsList] = useState("");

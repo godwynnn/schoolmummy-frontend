@@ -24,11 +24,11 @@ function Plan({ name, price, features }) {
   const setAdminPlan = () => {
     setIsLoading(() => true);
 
-    POST({ url: "/admin/plan", body: { name: name } })
+    POST({ url: "/academy/plan", body: { name: name } })
       .then((response) => {
         if (response.status == "success") {
           toastMessage("success", "Plan set successfully");
-          GET({ url: "/admin/plan" })
+          GET({ url: "/academy/plan" })
             .then((response) => {
               if (response.status == "success") {
                 if (response.plan) {

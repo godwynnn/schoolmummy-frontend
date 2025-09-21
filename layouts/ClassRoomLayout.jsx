@@ -2,9 +2,8 @@ import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "react-toastify/dist/ReactToastify.css";
 import { useUserContext } from "../contexts/UserContext";
-import { SchoolsContextProvider } from "../contexts/student/SchoolsContext";
-import Header from "../components/student/Header";
 import {
+  BuildingOfficeIcon,
   ComputerDesktopIcon,
   HomeIcon,
   UserGroupIcon,
@@ -12,15 +11,20 @@ import {
 import {
   AssessmentOutlined,
   CastForEducationOutlined,
+  ChatBubbleOutline,
   GamepadOutlined,
   PersonOutline,
+  ScoreOutlined,
   SmartToyOutlined,
+  TaskOutlined,
+  Timer10SelectOutlined,
+  VideoCallOutlined,
 } from "@mui/icons-material";
-import { ReportsContextProvider } from "../contexts/student/ReportContext";
 import ClassRoomLayoutContainer from "../components/ClassRoomContainerContainer";
-import { StudentProfileContextProvider } from "../contexts/student/StudentContext";
+import { TeacherProfilesContextProvider } from "../contexts/teacher/TeacherProfiles";
+import { menuItems } from "../utils/menuItems";
 
-function ClassRoomLayout() {
+function ClassroomLayout() {
   const { user } = useUserContext();
   const navigate = useNavigate();
 
@@ -29,38 +33,18 @@ function ClassRoomLayout() {
       navigate("/auth/login");
     }
   }, [user]);
-  const menuItems = [
-    { title: "Dashboard", icon: HomeIcon, to: "/student/dashboard" },
-    { title: "Reports", icon: AssessmentOutlined, to: "/student/reports" },
-    { title: "Game", icon: GamepadOutlined, to: "/games" },
-    {
-      title: "E-Classroom",
-      icon: CastForEducationOutlined,
-      to: "/student/classroom",
-    },
-    { title: "Community", icon: UserGroupIcon, to: "/community" },
-    { title: "CBT", icon: ComputerDesktopIcon, to: "/student/comingsoon" },
-    { title: "AI", icon: SmartToyOutlined, to: "/student/comingsoon" },
-  ];
 
-  const userAccountMenuItems = [
-    { title: "Profile", icon: PersonOutline, to: "/student/profile" },
-  ];
   return (
     <>
-      <SchoolsContextProvider>
-        <ReportsContextProvider>
-          <StudentProfileContextProvider>
-          <ClassRoomLayoutContainer
-            menuItems={menuItems}
-            Header={Header}
-            userAccountMenuItems={userAccountMenuItems}
-          />
-          </StudentProfileContextProvider>
-        </ReportsContextProvider>
-      </SchoolsContextProvider>
+          <TeacherProfilesContextProvider>
+            <ClassRoomLayoutContainer
+              menuItems={menuItems('main')}
+              // Header={Header}
+              // userAccountMenuItems={userAccountMenuItems}
+            />
+          </TeacherProfilesContextProvider>
     </>
   );
 }
 
-export default ClassRoomLayout;
+export default ClassroomLayout;

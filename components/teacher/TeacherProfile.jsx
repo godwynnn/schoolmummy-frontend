@@ -4,7 +4,7 @@ import { ArrowRightIcon, XMarkIcon } from "@heroicons/react/20/solid";
 import Button from "../Button";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { POST } from "../../utils/request";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import toastMessage from "../../utils/toast";
 import ConfirmDialog from "../ConfirmDialog";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
@@ -58,7 +58,7 @@ function TeacherProfile({ teacherCampusProfile, school }) {
   const removeTeacherFromSchool = () => {
     setIsLoading(() => true);
     POST({
-      url: "/teacher/remove",
+      url: "/academy/remove",
       body: { teacher_id: teacher.id, school_id: school.id, campus_id:teacherCampusProfile.campus.id },
     })
       .then((response) => {

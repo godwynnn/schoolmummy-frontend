@@ -4,22 +4,22 @@ import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useTeacherSchoolProfilesContext } from "../../contexts/admin/TeacherSchoolProfilesContext";
 import CircularLoading from "../../components/CircularLoading";
 import { ENDPOINT } from "../../utils/env";
 import { UseCampusesContext } from "../../contexts/admin/CampusesContext";
+import { submitRequest } from "../../utils/submitRequest";
 
 function AssignCampus() {
   const { user, setUser } = useUserContext();
   const { campuses } = UseCampusesContext();
-  const { schools, setSchools } = useSchoolsContext();
+  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(false);
   const [teacherSchoolProfile, setTeacherSchoolProfile] = useState(false);
-  const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   const params = useParams();
   const teacherId = params.tid;
   const schoolId = params.sid;
@@ -41,12 +41,12 @@ function AssignCampus() {
   }, [teacherSchoolProfile, campuses]);
 
   useEffect(() => {
-    if (schools && teacherSchoolProfile) {
+    if (schoolProfiles) {
       setSchool(
-        () => schools.filter((school, _) => school.id == teacherSchoolProfile.school)[0]
+        () => schoolProfiles.find((school, _) => school?.school?.id == schoolId)?.school
       );
     }
-  }, [schools]);
+  }, [schoolProfiles]);
 
 
   useEffect(() => {
@@ -62,29 +62,31 @@ function AssignCampus() {
   // }, [teacherSchoolProfile]);
 
   useEffect(() => {
-    if (campuses) {
+    if (school) {
       let campusesList = [];
-      campuses
+      school.campuses
         .filter((campus, _) => campus.school == schoolId)
         .map((campus, _) =>
           campusesList.push({ value: campus.id, title: campus.name })
         );
       setCampusesList(() => ({ options: campusesList }));
     }
-  }, [teacherSchoolProfile]);
+  }, [school]);
 
-  useEffect(() => {
-    if (teacherSchoolProfiles) {
-      setTeacherSchoolProfile(
-        () =>
-          teacherSchoolProfiles.filter(
-            (teacherSchoolProfile, _) =>
-              teacherSchoolProfile.id == teacherId &&
-              teacherSchoolProfile.school == schoolId
-          )[0]
-      );
-    }
-  }, [teacherSchoolProfiles]);
+    useEffect(() => {
+      submitRequest({
+        url: "/academy/teacher",
+        method: "GET",
+        params: { teacher_id: teacherId,school_id:schoolId },
+        setIsLoading,
+        onSuccess: (response) => {
+          setTeacherSchoolProfile(() => response.profile);
+        },
+        onError: (err) => {
+          toastMessage("error", err?.error || "Failed to get teacher profiles");
+        },
+      });
+    }, []);
 
   const navigate = useNavigate();
 
@@ -110,14 +112,14 @@ function AssignCampus() {
     e.preventDefault();
 
     POST({
-      url: "/admin/teacher/assign-campus",
+      url: "/academy/teacher/assign-campus",
       body: assignCampusForm,
     })
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Campus assigned successfully");
-          setSchools((current) => response.schools);
+          setSchoolProfiles((current) => response.profiles);
           navigate(`/schools/assign/class/${schoolId}/${teacherSchoolProfile.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

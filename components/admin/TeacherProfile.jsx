@@ -3,7 +3,7 @@ import Button from "../Button";
 import { ArrowRightIcon, XMarkIcon } from "@heroicons/react/20/solid";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { POST } from "../../utils/request";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import toastMessage from "../../utils/toast";
 import ConfirmDialog from "../ConfirmDialog";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
@@ -23,10 +23,10 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
   const [teacherSubjects, setTeacherSubjects] = useState(null);
   const [teacherAdminCampuses, setTeacherAdminCampuses] = useState(null);
   const [schoolCampusProfiles, setSchoolCampusProfiles] = useState(null);
-  const [schoolClassProfiles, setSchoolClassProfiles] = useState(null);
-  const { schools, setSchools } = useSchoolsContext();
+  const [ setSchoolClassProfiles] = useState(null);
+  const {setSchoolProfiles } = useSchoolProfilesContext();
 
-  const { confirmStatus, setConfirmStatus } = useConfirmContext();
+  const { setConfirmStatus } = useConfirmContext();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -74,14 +74,14 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
   const removeTeacherFromSchool = () => {
     setIsLoading(() => true);
     POST({
-      url: "/admin/teacher/remove",
+      url: "/academy/teacher/remove",
       body: { teacher_id: teacher.id, school_id: school.id },
     })
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Teacher removed successfully");
-          setSchools((current) => response.schools);
+          setSchoolProfiles((current) => response.profiles);
           navigate(`/schools/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

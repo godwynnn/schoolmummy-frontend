@@ -22,7 +22,7 @@ document.title = `Report PINS - SchoolMummy`
   useEffect(() => {
     if (campusId && schoolId) {
       GET({
-        url: "/admin/campus-profile",
+        url: "/academy/campus-profile",
         params: { campus_id: campusId, school_id: schoolId },
       }).then((response) => {
         if (response.profile) {
@@ -41,7 +41,7 @@ document.title = `Report PINS - SchoolMummy`
   useEffect(() => {
     if (campusId && schoolId && campus) {
       GET({
-        url: "/admin/pins",
+        url: "/academy/pins",
         params: {
           campus_id: campusId,
           school_id: schoolId,
@@ -63,7 +63,7 @@ document.title = `Report PINS - SchoolMummy`
   const createPins = () => {
     useEffect(() => {
       PUT({
-        url: "/admin/pins",
+        url: "/academy/pins",
         body: { campus_id: campusId },
       })
         .then((response) => {

@@ -4,7 +4,7 @@ import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useTeacherSchoolProfilesContext } from "../../contexts/admin/TeachersContext";
@@ -16,7 +16,7 @@ import { UseCampusesContext } from "../../contexts/admin/CampusesContext";
 function AssignClass() {
   const { user, setUser } = useUserContext();
   const { campuses } = UseCampusesContext();
-  const { schools, setSchools } = useSchoolsContext();
+  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(false);
   const [teacher, setTeacher] = useState(false);
@@ -127,14 +127,14 @@ function AssignClass() {
     e.preventDefault();
 
     POST({
-      url: "/admin/teacher/assign-class",
+      url: "/academy/teacher/assign-class",
       body: assignClassForm,
     })
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Class assigned successfully");
-          setSchools((current) => response.schools);
+          setSchoolProfiles((current) => response.profiles);
           navigate(`/teacher/profile/${school.id}/${teacher.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

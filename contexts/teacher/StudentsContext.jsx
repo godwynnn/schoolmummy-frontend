@@ -5,7 +5,7 @@ const StudentsContext = createContext();
 export const UseStudentsContext = () => useContext(StudentsContext);
 export const StudentsContextProvider = ({ children }) => {
   const [students, setStudents] = useState(null);
-  // const { schools } = useSchoolsContext();
+  // const { schools } = useSchoolProfilesContext();
 
   // useEffect(() => {
   //   if (schools) {

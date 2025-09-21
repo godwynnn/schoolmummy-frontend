@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "react-toastify/dist/ReactToastify.css";
 import { useUserContext } from "../contexts/UserContext";
-import { SchoolsContextProvider } from "../contexts/student/SchoolsContext";
+import {SchoolProfilesContextProvider } from "../contexts/student/SchoolsContext";
 import Header from "../components/student/Header";
 import {
   ComputerDesktopIcon,

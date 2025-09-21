@@ -4,14 +4,14 @@ import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import { PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGeolocated } from "react-geolocated";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { CircularProgress } from "@mui/material";
 
 function EditSchool() {
-  const { schools, setSchools } = useSchoolsContext();
+  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
   const [school, setSchool] = useState(false);
   const params = useParams();
   const schoolId = params.id;
@@ -90,7 +90,7 @@ function EditSchool() {
     });
     editSchoolFormData.append("logo", EditSchoolForm.logo);
     PUT({
-      url: "/admin/schools",
+      url: "/academy/schools",
       body: editSchoolFormData,
       headersObj: {
         Accept: "application/json",
@@ -101,7 +101,7 @@ function EditSchool() {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "School edited successfully");
-          setSchools((current) => response.schools);
+          setSchoolProfiles((current) => response.profiles);
           navigate("/schools");
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

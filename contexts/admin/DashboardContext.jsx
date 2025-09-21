@@ -9,7 +9,7 @@ export const DashboardContextProvider = ({ children }) => {
   const [dashboard, setDashboard] = useState("");
 
   const getDashboard = async () => {
-    let response = await GET({ url: "/admin/dashboard" });
+    let response = await GET({ url: "/academy/dashboard" });
     if (response.status == "success") {
       setDashboard(() => response.dashboard);
     }

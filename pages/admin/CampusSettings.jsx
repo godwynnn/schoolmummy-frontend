@@ -15,7 +15,7 @@ function CampusSettings() {
 
     if (campusId && schoolId) {
       GET({
-        url: "/admin/campus-profile",
+        url: "/academy/campus-profile",
         params: { campus_id: campusId, school_id: schoolId },
       }).then((response) => {
         if (response.profile) {

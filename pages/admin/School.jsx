@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
-import { useTeacherSchoolProfilesContext } from "../../contexts/admin/TeacherSchoolProfilesContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import Students from "../../components/admin/Students";
@@ -19,11 +18,12 @@ import {
 import InfoCard from "../../components/InfoCard";
 import CampusCard from "../../components/admin/CampusCard";
 import { useUserContext } from "../../contexts/UserContext";
+import NotFound from "../../components/NotFound";
 
 function School() {
   const { ref } = useResizeObserver();
-  const { schools } = useSchoolsContext();
-  const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
+  const { schoolProfiles } = useSchoolProfilesContext();
+  // const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   const [school, setSchool] = useState(null);
   const { user } = useUserContext();
   const params = useParams();
@@ -41,22 +41,29 @@ function School() {
   }, [location.search]);
 
 
-    useEffect(() => {
-      if (school) {
-        setTeacherSchoolProfile(
-          () =>
-            school.teacherProfiles.filter(
-              (profile) => user.id == profile.user.id
-            )[0]
-        );
-      }
-    }, [school]);
+    // useEffect(() => {
+    //   if (school) {
+    //     setTeacherSchoolProfile(
+    //       () =>
+    //         school.teacherProfiles.filter(
+    //           (profile) => user.id == profile.user.id
+    //         )[0]
+    //     );
+    //   }
+    // }, [school]);
 
   useEffect(() => {
-    if (schools) {
-      setSchool(() => schools.find((s) => s.id == schoolId));
+    if (schoolProfiles) {
+      setSchool(() => schoolProfiles.find((s) => s.school.id == schoolId)?.school || '');
     }
-  }, [schools, schoolId]);
+  }, [schoolProfiles, schoolId]);
+  
+  useEffect(() => {
+    if (schoolProfiles) {
+      setTeacherSchoolProfile(() => schoolProfiles.find((s) => s.school.id == schoolId) || '');
+    }
+  }, [schoolProfiles, schoolId]);
+
 
   document.title = `${school?.name || ""} - SchoolMummy`;
 
@@ -67,7 +74,7 @@ function School() {
       content: (
         <AdminOverview
           students_count={school?.students?.length}
-          teachers_count={school?.teacherProfiles?.length}
+          teachers_count={school?.teachers?.length}
         />
       ),
     },
@@ -81,9 +88,7 @@ function School() {
       value: "teachers",
       content: (
         <Teachers
-          teachers={teacherSchoolProfiles.filter(
-            (tsp) => tsp.school == schoolId
-          )}
+          teachers={school?.teachers}
           school={school}
         />
       ),
@@ -107,14 +112,14 @@ function School() {
 
   return (
     <div className="relative" ref={ref}>
-      {school ? (
+      {school != null ? school.id ? (
         <>
           <div className="p-2">
             <div>
               <span className="text-gray-500">School</span>
             </div>
             <div className="container pb-3">
-              <p className="text-xl font-semibold ">{school.name}</p>
+              <p className="text-xl font-semibold ">{school?.name}</p>
             </div>
           </div>
           {school.user.id == user.id ? (
@@ -154,10 +159,10 @@ function School() {
             <div className="p-2">
 
               {" "}
-              {teacherSchoolProfile && !school.unpaid_invoices ? (
-                teacherSchoolProfile.campus_profiles?.length > 0 ? (
+              {school && !school?.unpaid_invoices ? (
+                teacherSchoolProfile?.campus_profiles?.length > 0 ? (
                   <div className="w-full flex flex-wrap gap-5 mt-10">
-                    {teacherSchoolProfile.campus_profiles.map((campus) => (
+                    {teacherSchoolProfile?.campus_profiles.map((campus) => (
                       <CampusCard key={campus.id} campus={campus.campus} />
                     ))}
                   </div>
@@ -180,7 +185,9 @@ function School() {
             </div>
           )}
         </>
-      ) : (
+      ) :
+      <NotFound />
+      : (
         <CircularLoading />
       )}
     </div>

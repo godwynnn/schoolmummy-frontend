@@ -4,18 +4,19 @@ import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useTeacherSchoolProfilesContext } from "../../contexts/admin/TeacherSchoolProfilesContext";
 import CircularLoading from "../../components/CircularLoading";
 import { ENDPOINT } from "../../utils/env";
 import { UseCampusesContext } from "../../contexts/admin/CampusesContext";
+import { submitRequest } from "../../utils/submitRequest";
 
 function MakeCampusAdmin() {
   const { user, setUser } = useUserContext();
   const { campuses } = UseCampusesContext();
-  const { schools, setSchools } = useSchoolsContext();
+  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(false);
   const [teacherSchoolProfile, setTeacherSchoolProfile] = useState(null);
@@ -45,10 +46,10 @@ function MakeCampusAdmin() {
   }, [teacherSchoolProfile]);
 
   useEffect(() => {
-    if (schools) {
-      setSchool(() => schools.filter((school, _) => school.id == schoolId)[0]);
+    if (schoolProfiles) {
+      setSchool(() => schoolProfiles.find((profile, _) => profile.school.id == schoolId)?.school);
     }
-  }, [schools]);
+  }, [schoolProfiles]);
 
 
   useEffect(() => {
@@ -79,19 +80,20 @@ function MakeCampusAdmin() {
     }
   }, [teacherSchoolProfile]);
 
-  useEffect(() => {
-    if (teacherSchoolProfiles) {
-      setTeacherSchoolProfile(
-        () =>
-          teacherSchoolProfiles.filter(
-            (teacherSchoolProfile, _) =>
-              teacherSchoolProfile.id == teacherId &&
-              teacherSchoolProfile.school == schoolId
-          )[0]
-      );
-    }
-  }, [teacherSchoolProfiles]);
-
+    useEffect(() => {
+      submitRequest({
+        url: "/academy/teacher",
+        method: "GET",
+        params: { teacher_id: teacherId,school_id:schoolId },
+        setIsLoading,
+        onSuccess: (response) => {
+          setTeacherSchoolProfile(() => response.profile);
+        },
+        onError: (err) => {
+          toastMessage("error", err?.error || "Failed to get teacher profiles");
+        },
+      });
+    }, []);
   const navigate = useNavigate();
 
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
@@ -116,14 +118,14 @@ function MakeCampusAdmin() {
     e.preventDefault();
 
     POST({
-      url: "/admin/make-campus-admin",
+      url: "/academy/make-campus-admin",
       body: makeCampusAdminForm,
     })
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Admin Privilege changed successfully");
-          setSchools((current) => response.schools);
+          setSchoolProfiles((current) => response.profiles);
           navigate(
             `/schools/teacher/profile/${school.id}/${teacherSchoolProfile.id}`
           );

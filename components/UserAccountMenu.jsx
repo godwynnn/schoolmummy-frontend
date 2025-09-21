@@ -20,7 +20,7 @@ function UserAccountMenu({ menuItems }) {
   const logOutUser = async () => {
     POST({ url: "/auth/logout" })
       .then((response) => {
-        if (response.status == 'success') {
+        if (response.status == "success") {
           setUser(() => false);
           navigate("/auth/login", { replace: true });
           localStorage.clear();
@@ -32,7 +32,7 @@ function UserAccountMenu({ menuItems }) {
   };
 
   return (
-    <div className="flex justify-end flex-1 flex-row ">
+    <div className="flex justify-end flex-1 flex-row overflow-hidden ">
       {user != null ? (
         user ? (
           <Popover className={""}>
@@ -53,7 +53,7 @@ function UserAccountMenu({ menuItems }) {
             </PopoverButton>
             <PopoverPanel
               transition
-              className="overflow-y-auto absolute z-10 bg-white w-[300px] drop-shadow-2xl flex-col mt-2 rounded-3xl flex right-5 transition data-closed:translate-y-1 data-closed:opacity-0 data-enter:duration-200 data-enter:ease-out data-leave:duration-150 data-leave:ease-in"
+              className="overflow-y-auto overflow-hidden absolute z-10 bg-gray-100 w-[300px] drop-shadow-2xl border-gray-200 border-4 flex-col mt-2 rounded-3xl flex right-5 transition data-closed:translate-y-1 data-closed:opacity-0 data-enter:duration-200 data-enter:ease-out data-leave:duration-150 data-leave:ease-in"
             >
               {({ close }) => (
                 <div className="">
@@ -104,10 +104,16 @@ function UserAccountMenu({ menuItems }) {
                         </div>
                         <div className="">
                           {user && (
-                            <p className="font-semibold text-gray-600 leading-none">
+                            <p className="font-semibold text-gray-600 leading-none overflow-hidden text-ellipsis">
                               {user.first_name} {user.last_name}
                             </p>
                           )}
+                          {
+                            user.username &&
+                            <p className="text-gray-500 overflow-hidden text-ellipsis w-[90%] text-xs">
+                              @{user.username}
+                            </p>
+                          }
                           {/* {
                             <div className="text-xs">
                               <span className="text-blue-500">

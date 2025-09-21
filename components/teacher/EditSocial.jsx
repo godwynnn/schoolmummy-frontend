@@ -32,7 +32,7 @@ function EditSocial({ teacherProfiles, setTeacherProfiles }) {
     e.preventDefault();
     setIsLoading(() => true);
     PUT({
-      url: "/teacher/professional",
+      url: "/academy/professional",
       body: editSocialForm,
     })
       .then((response) => {

@@ -19,6 +19,7 @@ import {
   SmartToyOutlined,
   VideoCallOutlined,
 } from "@mui/icons-material";
+import { menuItems } from "../utils/menuItems";
 
 function TeacherLayout({ title }) {
   const { user } = useUserContext();
@@ -30,17 +31,7 @@ function TeacherLayout({ title }) {
     }
   }, [user]);
 
-  const menuItems = [
-    { title: "Dashboard", icon: HomeIcon, to: "/dashboard" },
-    { title: "SMS", icon: SchoolOutlined, to: "/schools" },
-    { title: "Game", icon: GamepadOutlined, to: "/games" },
-    { title: "Community", icon: ChatOutlined, to: "/community" },
-    { title: "Attendance", icon: ClockIcon, to: "/attendance" },
-    { title: "Jobs", icon: BriefcaseIcon, to: "/job/list" },
-    { title: "E-Classroom", icon: VideoCallOutlined, to: "/e-classrooms" },
-    { title: "CBT", icon: ScoreOutlined, to: "/comingsoon" },
-    { title: "AI", icon: SmartToyOutlined, to: "/comingsoon" },
-  ];
+
 
   const userAccountMenuItems = [
     { title: "Profile", icon: PersonOutline, to: "/account/profile" },
@@ -50,7 +41,7 @@ function TeacherLayout({ title }) {
     <>
       <LayoutContainer
         className={""}
-        menuItems={menuItems}
+        menuItems={menuItems('main')}
         Header={Header}
         userAccountMenuItems={userAccountMenuItems}
       />

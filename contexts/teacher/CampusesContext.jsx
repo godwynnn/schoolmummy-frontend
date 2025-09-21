@@ -1,11 +1,11 @@
 import { createContext, useContext, useEffect, useState } from "react";
-// import { useSchoolsContext } from "./SchoolProfilesContext";
+// import { useSchoolProfilesContext } from "./SchoolProfilesContext";
 
 const CampusesContext = createContext();
 export const UseCampusesContext = () => useContext(CampusesContext);
 export const CampusesContextProvider = ({ children }) => {
   const [campuses, setCampuses] = useState(null);
-  // const { schools } = useSchoolsContext();
+  // const { schools } = useSchoolProfilesContext();
 
   // useEffect(() => {
   //   if (schools) {

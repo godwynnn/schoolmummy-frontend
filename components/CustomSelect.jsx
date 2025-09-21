@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import SearchInput from "./SearchInput";
 import {
   Box,
   Chip,
@@ -8,9 +7,7 @@ import {
   MenuItem,
   OutlinedInput,
   Select,
-  useTheme,
 } from "@mui/material";
-import { select } from "@material-tailwind/react";
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -23,140 +20,123 @@ const MenuProps = {
   },
 };
 
-// function getStyles(title, optionTitles, theme) {
-//   return {
-//     fontWeight: optionTitles.includes(title)
-//       ? theme.typography.fontWeightMedium
-//       : theme.typography.fontWeightRegular,
-//   };
-// }
-
 function CustomSelect({
   label,
   multiple,
   options,
-  setOptions,
-  title,
   selected,
-  value,
-  placeholder,
   onChange,
   id,
   name,
-  type,
   required,
-  autoComplete,
-  className,
-  searchable,
-  searchPlaceholder,
 }) {
-  const theme = useTheme();
   const [optionTitles, setOptionTitles] = useState([]);
   const [selectedOption, setSelectedOption] = useState("");
+  const [allOptions, setAllOptions] = useState(options?.options || []);
+
+  useEffect(() => {
+    setAllOptions(options?.options || []);
+  }, [options?.options]);
+
+  // Sync with incoming selected prop (no onChange here)
+  useEffect(() => {
+    if (selected) {
+      if (multiple && selected?.options?.length) {
+        const values = selected.options.map((o) => o.value);
+        setOptionTitles(values);
+      } else if (!multiple && selected?.value) {
+        setSelectedOption(selected.value);
+      }
+    }
+  }, [selected, multiple]);
+
+  // Auto-select if only one option AND nothing selected yet
+  useEffect(() => {
+    if (allOptions.length === 1) {
+      const onlyOption = allOptions[0];
+      if (multiple) {
+        if (!optionTitles.length) {
+          setOptionTitles([onlyOption.value]);
+          onChange([onlyOption.value]);
+        }
+      } else {
+        if (!selectedOption) {
+          setSelectedOption(onlyOption.value);
+          onChange(onlyOption.value);
+        }
+      }
+    }
+  }, [allOptions, multiple, optionTitles.length, selectedOption, onChange]);
+
   const handleChange = (event) => {
-    onChange(event.target.value);
     const {
       target: { value },
     } = event;
-    setOptionTitles(typeof value === "string" ? value.split(",") : value);
-    setSelectedOption(() => value);
+
+    if (multiple) {
+      const newValues = typeof value === "string" ? value.split(",") : value;
+      setOptionTitles(newValues);
+      onChange(newValues);
+    } else {
+      setSelectedOption(value);
+      onChange(value);
+    }
   };
 
-  const [allOptions, setAllOptions] = useState(options?.options);
-
-  useEffect(() => {
-    setAllOptions(() => options?.options);
-  }, [options?.options]);
-
-  useEffect(() => {
-    if (selected) {
-      if (multiple) {
-        if (selected?.options) {
-          setOptionTitles(() =>
-            selected?.options?.map((option) => option.value)
-          );
-        } 
-      }
-      else setSelectedOption(() => selected.value);
-    }
-  }, []);
-
-  // useEffect(() => {
-  // }, [options.options]);
+  if (!allOptions.length) return null;
 
   return (
-    <>
-      {allOptions?.length > 0 && (
-        <div className="relative">
-          <FormControl fullWidth>
-            <InputLabel id={name + "label"}>{label}</InputLabel>
-            {multiple ? (
-              <Select
-                required={required}
-                fullWidth
-                labelId={name + "label"}
-                id={name}
-                label={label}
-                multiple
-                value={optionTitles}
-                onChange={handleChange}
-                input={<OutlinedInput id={name} label={label} />}
-                renderValue={(selected) => (
-                  <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
-                    {selected.map((selected) => (
-                      <Chip
-                        key={selected}
-                        label={
-                          allOptions?.filter(
-                            (option) => option.value == selected
-                          )[0].title
-                        }
-                      />
-                    ))}
-                  </Box>
-                )}
-                MenuProps={MenuProps}
-              >
-                {allOptions.map((option) => (
-                  <MenuItem
-                    key={option.value}
-                    value={option.value}
-                    sx={{
-                      fontFamily: "poppins",
-                    }}
-                    // style={getStyles(option.title, optionTitles, theme)}
-                  >
-                    {option.title}
-                  </MenuItem>
-                ))}
-              </Select>
-            ) : (
-              <>
-                <Select
-                  required={required}
-                  fullWidth
-                  labelId={name + "label"}
-                  id={name}
-                  value={selectedOption}
-                  label={label}
-                  onChange={handleChange}
-                >
-                  {allOptions.map((option) => (
-                    <MenuItem
-                      key={option.value}
-                      value={option.value}
-                      // style={getStyles(option.title, optionTitles, theme)}
-                    >
-                      {option.title}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </>
+    <div className="relative">
+      <FormControl fullWidth>
+        <InputLabel id={name + "label"}>{label}</InputLabel>
+
+        {multiple ? (
+          <Select
+            required={required}
+            fullWidth
+            labelId={name + "label"}
+            id={name}
+            multiple
+            value={optionTitles}
+            onChange={handleChange}
+            input={<OutlinedInput id={name} label={label} />}
+            renderValue={(selected) => (
+              <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
+                {selected.map((val) => {
+                  const opt = allOptions.find((o) => o.value === val);
+                  return <Chip key={val} label={opt?.title || val} />;
+                })}
+              </Box>
             )}
-          </FormControl>
-        </div>
-      )}
-    </>
+            MenuProps={MenuProps}
+            disabled={allOptions.length === 1}
+          >
+            {allOptions.map((option) => (
+              <MenuItem key={option.value} value={option.value}>
+                {option.title}
+              </MenuItem>
+            ))}
+          </Select>
+        ) : (
+          <Select
+            required={required}
+            fullWidth
+            labelId={name + "label"}
+            id={name}
+            value={selectedOption}
+            label={label}
+            onChange={handleChange}
+            disabled={allOptions.length === 1}
+          >
+            {allOptions.map((option) => (
+              <MenuItem key={option.value} value={option.value}>
+                {option.title}
+              </MenuItem>
+            ))}
+          </Select>
+        )}
+      </FormControl>
+    </div>
   );
 }
 

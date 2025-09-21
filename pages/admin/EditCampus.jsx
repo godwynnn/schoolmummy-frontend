@@ -5,7 +5,7 @@ import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import { POST, PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGeolocated } from "react-geolocated";
 import { useModalContext } from "../../contexts/ModalContext";
@@ -22,13 +22,13 @@ function EditCampus() {
   const { setSnackBarContext } = useSnackBarContext();
 
   const { user, setUser } = useUserContext();
-  const { schools, setSchools } = useSchoolsContext();
+  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(null);
   const params = useParams();
   const schoolId = params.sid;
   const campusId = params.cid;
-  const { sections } = useSectionsContext();
+  const { sections, getSections } = useSectionsContext();
   const [sectionsList, setSectionsList] = useState(null);
   const [campusSections, setCampusSections] = useState(null);
   const [gender, setGenders] = useState({
@@ -64,6 +64,10 @@ function EditCampus() {
       },
     ],
   });
+
+  useEffect(() => {
+    getSections();
+  }, []);
 
   useEffect(() => {
     if (sections) {
@@ -105,10 +109,14 @@ function EditCampus() {
   });
 
   useEffect(() => {
-    if (schools) {
-      setSchool((_) => schools.filter((school) => school.id == schoolId)[0]);
+    if (schoolProfiles) {
+      setSchool(
+        (_) =>
+          schoolProfiles.find((profile) => profile?.school?.id == schoolId)
+            ?.school
+      );
     }
-  }, [school, schools]);
+  }, [school, schoolProfiles]);
 
   useEffect(() => {
     if (school) {
@@ -116,7 +124,7 @@ function EditCampus() {
         (_) => school.campuses?.filter((campus) => campus.id == campusId)[0]
       );
     }
-  }, [school, schools, campus]);
+  }, [school, schoolProfiles, campus]);
 
   useEffect(() => {
     if (campus) {
@@ -154,7 +162,7 @@ function EditCampus() {
 
     e.preventDefault();
     PUT({
-      url: "/admin/campuses",
+      url: "/academy/campuses",
       body: EditCampusForm,
     })
       .then((response) => {
@@ -165,7 +173,7 @@ function EditCampus() {
             isOpen: true,
             message: "Campus edited",
           }));
-          setSchools((current) => response.schools);
+          setSchoolProfiles((current) => response.profiles);
           navigate(`/schools/campus/${schoolId}/${campusId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

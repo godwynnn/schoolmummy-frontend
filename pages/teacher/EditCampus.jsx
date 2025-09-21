@@ -162,7 +162,7 @@ function EditCampus() {
 
     e.preventDefault();
     PUT({
-      url: "/admin/campuses",
+      url: "/academy/campuses",
       body: EditCampusForm,
     })
       .then((response) => {

@@ -12,7 +12,7 @@ export const InvoicesContextProvider = ({ children }) => {
       // if (storedInvoices) {
       //   setInvoices(() => storedInvoices);
       // } else {
-      GET({ url: "/admin/invoices" })
+      GET({ url: "/academy/invoices" })
         .then((response) => {
           if (response.status == "success") {
             if (response.invoices) {

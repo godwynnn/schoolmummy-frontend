@@ -49,7 +49,7 @@ function StudentReport() {
   useEffect(() => {
     if (reportId) {
       GET({
-        url: "/teacher/student/reports",
+        url: "/academy/student/reports",
         params: { student_id: studentId, school_id: schoolId },
       }).then((response) => {
         if (response.reports) {

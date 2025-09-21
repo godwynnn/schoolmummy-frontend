@@ -5,7 +5,7 @@ import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGeolocated } from "react-geolocated";
 import { useModalContext } from "../../contexts/ModalContext";
@@ -18,7 +18,7 @@ function AddCampus() {
   } = useModalContext();
 
   const { user, setUser } = useUserContext();
-  const { schools, setSchools } = useSchoolsContext();
+  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
   const [school, setSchool] = useState(false);
   const params = useParams();
   const schoolId = params.id;
@@ -162,7 +162,7 @@ function AddCampus() {
     });
     createCampusFormData.append("photo", addCampusForm.logo);
     POST({
-      url: "/admin/campuses",
+      url: "/academy/campuses",
       body: createCampusFormData,
       headersObj: {
         Accept: "application/json",
@@ -172,7 +172,7 @@ function AddCampus() {
         setIsLoading(() => false);
       if (response["status"] == "success") {
         toastMessage("success", "Campus created successfully");
-        setSchools((current) => response.schools);
+        setSchools((current) => response.profiles);
 
         navigate("/schools");
       } else if (response["status"] == "error") {

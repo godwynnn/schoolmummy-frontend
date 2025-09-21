@@ -27,7 +27,7 @@ function UploadCoverPhoto({ teacherProfiles, setTeacherProfiles }) {
       uploadCoverPhotoForm.cover_photo
     );
     PUT({
-      url: "/teacher/professional",
+      url: "/academy/professional",
       body: uploadCoverPhotoFormData,
       headersObj: {
         Accept: "application/json",

@@ -32,7 +32,7 @@ function Campus() {
   useEffect(() => {
     if (campusId && schoolId) {
       GET({
-        url: "/teacher/campus-teachers",
+        url: "/academy/campus-teachers",
         params: { campus_id: campusId, school_id: schoolId },
       }).then((response) => {
         if (response.teachers) {
@@ -47,7 +47,7 @@ function Campus() {
   useEffect(() => {
     if (campusId && schoolId) {
       GET({
-        url: "/teacher/campus-profile",
+        url: "/academy/campus-profile",
         params: { campus_id: campusId, school_id: schoolId },
       }).then((response) => {
         if (response.profile) {

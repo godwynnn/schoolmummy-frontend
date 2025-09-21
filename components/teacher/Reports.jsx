@@ -35,7 +35,7 @@ function Report({ students, subjects, classProfile }) {
   useEffect(() => {
     setIsLoading(() => true);
     GET({
-      url: "/teacher/scores",
+      url: "/academy/scores",
       params: {
         term_id: terms?.filter((term, _) => term.is_current)[0].id,
         subject_id: selectedSubject,

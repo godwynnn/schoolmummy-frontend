@@ -158,7 +158,7 @@ function EditStudent() {
       EditStudentForm.passport_photograph
     );
     PUT({
-      url: "/teacher/students",
+      url: "/academy/students",
       body: EditStudentFormData,
       headersObj: {
         Accept: "application/json",

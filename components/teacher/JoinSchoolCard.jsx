@@ -23,7 +23,7 @@ function JoinSchoolCard({ school }) {
     setIsLoading(() => true);
 
     POST({
-      url: "/teacher/join/request",
+      url: "/academy/join/request",
       body: joinSchoolForm,
     })
       .then((response) => {

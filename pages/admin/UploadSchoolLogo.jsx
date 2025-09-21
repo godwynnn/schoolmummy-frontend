@@ -4,7 +4,7 @@ import Input from "../../components/Input";
 import Button from "../../components/Button";
 import { POST, PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useSchoolsContext } from "../../contexts/admin/SchoolsContext";
+import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import InputFileUpload from "../../components/InputFileUpload";
@@ -12,7 +12,7 @@ import InputFileUpload from "../../components/InputFileUpload";
 function UploadSchoolLogo() {
   document.title = "Upload Logo - SchoolMummy";
   const { user, setUser } = useUserContext();
-  const { setSchools } = useSchoolsContext();
+  const { setSchoolProfiles } = useSchoolProfilesContext();
   const navigate = useNavigate();
   const param = useParams();
   const schoolId = param.sid;
@@ -30,7 +30,7 @@ function UploadSchoolLogo() {
     uploadSchoolLogoFormData.append("logo", uploadSchoolLogoForm.logo);
     uploadSchoolLogoFormData.append("school_id", schoolId);
     PUT({
-      url: "/admin/schools",
+      url: "/academy/schools",
       body: uploadSchoolLogoFormData,
       headersObj: {
         Accept: "application/json",
@@ -42,7 +42,7 @@ function UploadSchoolLogo() {
 
         if (response["status"] == "success") {
           toastMessage("success", "Logo uploaded successfully");
-          setSchools((current) => response.schools);
+          setSchoolProfiles((current) => response.profiles);
           navigate(`/schools/${schoolId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

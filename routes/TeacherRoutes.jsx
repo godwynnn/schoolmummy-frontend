@@ -30,7 +30,7 @@ import ReportPins from "../components/admin/ReportPins";
 import CampusSettings from "../components/teacher/CampusSettings";
 import CampusAttendance from "../pages/teacher/CampusAttendance";
 import Classrooms from "../pages/teacher/classroom/Classrooms";
-import TeacherClassRoomLayout from "../layouts/TeacherClassRoomLayout";
+import TeacherClassRoomLayout from "../layouts/ClassroomLayout";
 import Chat from "../pages/teacher/Chat";
 import Classroom from "../pages/teacher/classroom/Classroom";
 import TeacherAssignmentsList from "../pages/teacher/classroom/TeacherAssignmentsList";
