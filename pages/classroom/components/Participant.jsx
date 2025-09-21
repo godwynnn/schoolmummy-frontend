@@ -36,31 +36,31 @@ function Participant({
         }));
       },
       onError: (err) => {
-        toastMessage("error", err?.error || "Something went wrong");
+        toastMessage("error", err?.error || "An error occured. Try again later");
       },
     });
   };
 
   return (
-    <div className="p-2 hover:bg-gray-100 rounded-2xl flex justify-between">
-      <Link className="flex-1" to={`/${participant.participantname}`}>
+    <div className="p-2 hover:bg-gray-100 flex justify-between">
+      <Link className="flex-1" to={`/${participant.username}`}>
         <div className="flex flex-row items-center gap-3">
           <div className="relative">
             {participant.avatar ? (
               <img
-                className="md:w-11 md:h-11 h-11 w-11 mx-auto rounded-full"
+                className="md:w-9 md:h-9 h-9 w-9 mx-auto rounded-full"
                 src={ENDPOINT + participant.avatar}
                 alt={participant.first_name[0]}
               />
             ) : (
-              <div className="md:w-11 md:h-11 h-11 w-11 rounded-full mx-auto bg-blue-50 items-center justify-center flex relative">
-                <span className="text-2xl">{participant?.first_name[0]}</span>
+              <div className="md:w-9 md:h-9 h-9 w-9 rounded-full mx-auto bg-blue-200 items-center justify-center flex relative">
+                <span className="text-xl">{participant?.first_name[0]}</span>
               </div>
             )}
           </div>
           <div className="">
             {participant && (
-              <p className="font-semibold text-gray-600 overflow-hidden text-ellipsis">
+              <p className="font-medium text-gray-400 overflow-hidden text-ellipsis">
                 {participant.first_name} {participant.last_name}{" "}
                 {instructor && <CustomBadge text={"Admin"} />}
               </p>
@@ -79,9 +79,9 @@ function Participant({
             label={
               <Button
                 outline
-                className="cursor-pointer border-0 hover:bg-gray-100 hover:text-black h-8 w-8 rounded-full p-0"
+                className="cursor-pointer border-0 hover:bg-gray-200 hover:text-black h-8 w-8 rounded-full p-0"
               >
-                <MoreVertOutlined fontSize="small" />
+                <MoreVertOutlined fontSize="small"className="text-gray-400" />
               </Button>
             }
             arrowIcon={false}
@@ -92,7 +92,7 @@ function Participant({
               onClick={() => submitRemoveParticipant()}
             >
               <PersonRemoveOutlined sx={{ fontSize: 20, color: "red" }} />
-              <span>Remove participant</span>
+              <span>Remove</span>
             </DropdownItem>
           </Dropdown>
         </div>

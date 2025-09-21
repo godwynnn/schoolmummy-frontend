@@ -25,7 +25,7 @@ function ClassRoomLayoutContainer({
   const { isLoading } = useLoadingContext();
 
   return (
-    <div className={`flex justify-center`} aria-disabled={1}>
+    <div className={`flex justify-center h-screen overflow-hidden`} aria-disabled={1}>
       <div className="lg:w-[1300px] w-full ">
         <Spinner
           loading={isLoading}

@@ -3,28 +3,13 @@ import { useNavigate } from "react-router-dom";
 import "react-toastify/dist/ReactToastify.css";
 import { useUserContext } from "../contexts/UserContext";
 import {
-  BuildingOfficeIcon,
-  ComputerDesktopIcon,
-  HomeIcon,
-  UserGroupIcon,
-} from "@heroicons/react/24/outline";
-import {
-  AssessmentOutlined,
-  CastForEducationOutlined,
-  ChatBubbleOutline,
   CreditCardOutlined,
-  GamepadOutlined,
   PersonOutline,
-  ScoreOutlined,
-  SmartToyOutlined,
-  TaskOutlined,
-  Timer10SelectOutlined,
-  VideoCallOutlined,
 } from "@mui/icons-material";
 import ClassRoomLayoutContainer from "../components/ClassRoomContainerContainer";
-import { TeacherProfilesContextProvider } from "../contexts/teacher/TeacherProfiles";
 import { menuItems } from "../utils/menuItems";
 import Header from "../components/Header";
+import { SchoolProfilesContextProvider } from "../contexts/admin/SchoolProfilesContext";
 
 function ClassroomLayout() {
   const { user } = useUserContext();
@@ -41,15 +26,13 @@ function ClassroomLayout() {
     { title: "Billing", icon: CreditCardOutlined, to: "/account/billing" },
   ];
   return (
-    <>
-          <TeacherProfilesContextProvider>
-            <ClassRoomLayoutContainer
-              menuItems={menuItems('main')}
-              Header={Header}
-              userAccountMenuItems={userAccountMenuItems}
-            />
-          </TeacherProfilesContextProvider>
-    </>
+    <SchoolProfilesContextProvider>
+      <ClassRoomLayoutContainer
+        menuItems={menuItems("main")}
+        Header={Header}
+        userAccountMenuItems={userAccountMenuItems}
+      />
+    </SchoolProfilesContextProvider>
   );
 }
 

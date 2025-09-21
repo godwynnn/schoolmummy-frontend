@@ -23,7 +23,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
   const [teacherSubjects, setTeacherSubjects] = useState(null);
   const [teacherAdminCampuses, setTeacherAdminCampuses] = useState(null);
   const [schoolCampusProfiles, setSchoolCampusProfiles] = useState(null);
-  const [ setSchoolClassProfiles] = useState(null);
+  // const [schoolClassProfiles, setSchoolClassProfiles] = useState(null);
   const {setSchoolProfiles } = useSchoolProfilesContext();
 
   const { setConfirmStatus } = useConfirmContext();
@@ -45,15 +45,15 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
     }
   }, [teacherSchoolProfile]);
 
-  useEffect(() => {
-    if (teacherSchoolProfile) {
-      if (teacherSchoolProfile.class_profiles.length > 0) {
-        setSchoolClassProfiles(
-          (current) => teacherSchoolProfile.class_profiles
-        );
-      }
-    }
-  }, [teacherSchoolProfile]);
+  // useEffect(() => {
+  //   if (teacherSchoolProfile) {
+  //     if (teacherSchoolProfile.class_profiles.length > 0) {
+  //       setSchoolClassProfiles(
+  //         (current) => teacherSchoolProfile.class_profiles
+  //       );
+  //     }
+  //   }
+  // }, [teacherSchoolProfile]);
 
   useEffect(() => {
     if (teacherSchoolProfile) {

@@ -2,7 +2,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Modal from "@mui/material/Modal";
 import { useModalContext } from "../contexts/ModalContext";
-import { XMarkIcon } from "@heroicons/react/20/solid";
+import { CloseOutlined } from "@mui/icons-material";
 
 const style = {
   position: "absolute",
@@ -17,9 +17,6 @@ const style = {
 };
 
 function ModalDialog() {
-  //   const [open, setOpen] = React.useState(false);
-  //   const handleOpen = () => setOpen(true);
-  //   const handleClose = () => setOpen(false);
   const {
     ModalStatus: { isOpen, onClose, content, title },
     setModalStatus,
@@ -43,20 +40,18 @@ function ModalDialog() {
           }
         >
           <div className="bg-white rounded-2xl p-5">
-            <div className="flex flex-row gap-5 justify-between items-start border-b border-b-neutral-300 pb-2">
+            <div className="flex flex-row gap-5 justify-between items-start pb-2">
               <Typography id="modal-modal-title" variant="h6" component="h2">
-                <p className="font-semibold">{title}</p>
+                <p className="font-semibold text-sm">{title}</p>
               </Typography>
 
-              <XMarkIcon
+              <CloseOutlined
                 className="cursor-pointer"
-                width={30}
+                fontSize={'small'}
                 onClick={() => setModalStatus((current) => ({ isOpen: false }))}
-              ></XMarkIcon>
+              />
             </div>
-            <Typography id="modal-modal-description" sx={{ mt: 2 }}>
               {content}
-            </Typography>
           </div>
         </Box>
       </Modal>

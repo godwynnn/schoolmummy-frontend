@@ -4,7 +4,6 @@ import Authenticator from "../layouts/Authenticator";
 import PageNotFound from "../pages/PageNotFound";
 import Classrooms from "../pages/teacher/classroom/Classrooms";
 import Chat from "../pages/teacher/Chat";
-import Classroom from "../pages/teacher/classroom/Classroom";
 import TeacherAssignmentsList from "../pages/teacher/classroom/TeacherAssignmentsList";
 import CreateAssignment from "../pages/teacher/classroom/CreateAssignment";
 import EditAssignment from "../pages/teacher/classroom/EditAssignment";
@@ -12,20 +11,14 @@ import TeacherAssignmentDetails from "../pages/teacher/classroom/TeacherAssignme
 import AssignmentSubmissions from "../pages/teacher/classroom/AssignmentSubmissions";
 import CreateClassroom from "../pages/classroom/CreateClassroom";
 import ClassroomLayout from "../layouts/ClassroomLayout";
+import Classroom from "../pages/classroom/Classroom";
 
 const ClassroomRoutes = (
   <>
-    <Route
-      path="/"
-      element={<Authenticator element={<ClassroomLayout />} />}
-    >
-    
-      {/* E-Classrooms */}
-      <Route path="e-classrooms">
+      <Route path="e-classrooms"    element={<Authenticator element={<ClassroomLayout />} />}>
         <Route index element={<Classrooms />} />
         <Route path="create" element={<CreateClassroom />} />
         <Route path=":clid" element={<Classroom />} />
-        <Route path=":sid/:cpid/:clid" element={<Classroom />} />
         <Route path="assignments/:clid" element={<TeacherAssignmentsList />} />
         <Route path="assignment/create/:clid" element={<CreateAssignment />} />
         <Route path="assignment/:asid" element={<TeacherAssignmentDetails />} />
@@ -38,10 +31,8 @@ const ClassroomRoutes = (
           element={<AssignmentSubmissions />}
         />
       </Route>
-
-      {/* Catch-all */}
       <Route path="*" element={<PageNotFound />} />
-    </Route>
+
   </>
 );
 

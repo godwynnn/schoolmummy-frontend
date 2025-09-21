@@ -45,7 +45,7 @@ export default function AssignmentSubmissions() {
           toastMessage("error", res.error || "Failed to load assignment");
         }
       } catch (err) {
-        toastMessage("error", err.message || "Something went wrong");
+        toastMessage("error", err.message || "An error occured. Try again later");
       } finally {
         setLoading(false);
       }

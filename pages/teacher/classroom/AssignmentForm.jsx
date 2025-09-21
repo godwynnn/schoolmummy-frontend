@@ -108,10 +108,10 @@ export default function AssignmentForm({
             : `/e-classroom/assignment/${response.assignment?.id}`
         );
       } else {
-        toastMessage("error", response.error || "Something went wrong");
+        toastMessage("error", response.error || "An error occured. Try again later");
       }
     } catch (error) {
-      toastMessage("error", error.message || "Something went wrong");
+      toastMessage("error", error.message || "An error occured. Try again later");
     } finally {
       setIsSubmitting(false);
     }

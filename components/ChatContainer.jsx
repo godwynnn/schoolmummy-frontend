@@ -157,11 +157,11 @@ const ChatContainer = ({ classroom }) => {
               }, 0);
             }
           } else if (response.error) {
-            toastMessage("error", response.error);
+            // toastMessage("error", response.error);
           }
         })
         .catch((err) => {
-          toastMessage("error", err);
+          // toastMessage("error", err);
         });
     };
 

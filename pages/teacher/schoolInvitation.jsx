@@ -58,7 +58,7 @@ export default function SchoolInvitation() {
         }
       },
       onError: (err) => {
-        toastMessage("error", err?.error || "Something went wrong");
+        toastMessage("error", err?.error || "An error occured. Try again later");
       },
     });
   };

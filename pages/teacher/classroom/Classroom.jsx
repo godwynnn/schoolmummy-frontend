@@ -21,7 +21,7 @@ import {
 } from "@material-tailwind/react";
 import { Button, Dropdown, DropdownItem } from "flowbite-react";
 import { useModalContext } from "../../../contexts/ModalContext";
-import InviteParticipants from "../../../components/admin/InviteParticipants";
+import InviteParticipants from "../../classroom/components/InviteParticipants";
 import ClassroomContainer from "../../../components/ClassroomContainer";
 import useResizeObserver from "use-resize-observer";
 import { useUserContext } from "../../../contexts/UserContext";
@@ -30,6 +30,7 @@ import Participants from "../../classroom/components/Participants";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import NotFound from "../../../components/NotFound";
+import { useSchoolProfilesContext } from "../../../contexts/admin/SchoolProfilesContext";
 
 export default function Classroom() {
   const { setConfirmStatus } = useConfirmContext();
@@ -48,7 +49,9 @@ export default function Classroom() {
   const query = new URLSearchParams(location.search);
   const initialTab = query.get("tab") || "messages";
   const [activeTab, setActiveTab] = useState(initialTab);
+  const {schoolProfiles} = useSchoolProfilesContext()
 
+  console.log(schoolProfiles)
   // --- dropdown state & outside click handling ---
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
@@ -177,7 +180,7 @@ export default function Classroom() {
         }
       },
       onError: (err) => {
-        toastMessage("error", err?.error || "Something went wrong");
+        toastMessage("error", err?.error || "An error occured. Try again later");
       },
     });
   };
@@ -207,7 +210,7 @@ export default function Classroom() {
                           outline
                           className="cursor-pointer border-0 hover:bg-gray-100 hover:text-black h-8 w-8 rounded-full p-0"
                         >
-                          <MoreVertOutlined fontSize="small" />
+                          <MoreVertOutlined fontSize="small" className="text-gray-400" />
                         </Button>
                       }
                       arrowIcon={false}
@@ -273,7 +276,7 @@ export default function Classroom() {
                       value={value}
                       onClick={() => handleTabChange(value)}
                       className={`${
-                        activeTab === value ? "text-teal-700" : "text-white"
+                        activeTab === value ? "text-teal-400" : "text-white"
                       } w-max text-sm p-2`}
                     >
                       {label}

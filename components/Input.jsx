@@ -167,6 +167,7 @@ function Input({
           type={currentType || "text"}
           label={label}
           variant="outlined"
+          // size="small"
           fullWidth
           error={showError}
           helperText={showError ? `${label} is required` : ""}

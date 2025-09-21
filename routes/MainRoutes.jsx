@@ -119,9 +119,6 @@ const MainRoutes = (
         <Route path="invite/:iid" element={<SchoolInvitation />} />
         <Route path="profile" element={<AdminProfile />} />
         <Route path="comingsoon" element={<ComingSoon />} />
-      </Route>
-
-      {/* Teacher routes */}
       <Route path="school/student/profile/:caid/:stid" element={<Student />} />
       <Route path="view/teacher/:cid/:id" element={<Teacher />} />
       <Route path="class/:spid/:cpid/:cid" element={<Class />} />
@@ -129,6 +126,9 @@ const MainRoutes = (
       <Route path="profile" element={<TeacherProfile />} />
       <Route path="profile/edit" element={<EditProfessionalProfile />} />
       <Route path="job" element={<Job />} />
+      </Route>
+
+      {/* Teacher routes */}
 
       {/* Teacher SMS Routes */}
       <Route

@@ -94,14 +94,38 @@ function Campus() {
     }
     if (school.user.id == user.id) {
       setData([
-        {
-          label: "Overview",
-          value: "overview",
+        // {
+        //   label: "Overview",
+        //   value: "overview",
+        //   content: (
+        //     <AdminOverview
+        //       students_count={campus?.students?.length}
+        //       teachers_count={teachers?.length}
+        //     />
+        //   ),
+        // },
+         {
+          label: "Classes",
+          value: "classes",
           content: (
-            <AdminOverview
-              students_count={campus?.students?.length}
-              teachers_count={teachers?.length}
-            />
+            <div className="w-full flex flex-wrap flex-row gap-5">
+              {teacherCampusProfile != null ? (
+                teacherCampusProfile.class_profiles.length ? (
+                  teacherCampusProfile.class_profiles.map((classProfile) => (
+                    <ClassCard
+                      key={classProfile.id}
+                      schoolProfile={teacherSchoolProfile}
+                      campusProfile={teacherCampusProfile}
+                      classProfile={classProfile}
+                    />
+                  ))
+                ) : (
+                  <p>No class has been assigned to you. Check with an admin</p>
+                )
+              ) : (
+                <CircularLoading />
+              )}
+            </div>
           ),
         },
         {

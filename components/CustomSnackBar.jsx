@@ -31,7 +31,7 @@ export default function CustomSnackBar() {
           severity={`${status || "success"}`}
           variant="filled"
           className="bg-gray-700"
-          sx={{ width: "100%",backgroundColor: '#364153'}}
+          sx={{ width: "100%",backgroundColor: '#364153',fontWeight:'normal'}}
         >
           {message}
         </Alert>

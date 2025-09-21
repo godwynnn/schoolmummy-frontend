@@ -48,18 +48,20 @@ function Students({ students, campus }) {
         <>
           <div className="mt-5 p-10 rounded-2xl border border-gray-200 text-center w-full">
             <p>No students found</p>
-            {!campus && (
+            {!campus ? (
               <p className="font-semibold">
                 Students are added through campuses
               </p>
-            )}
-
+            )
+          :
             <div className="mt-5">
               <Button
                 text={"Add Student"}
                 to={`/schools/add-student/${campus?.school}/${campus?.id}`}
               />
             </div>
+          }
+
           </div>
         </>
       )}

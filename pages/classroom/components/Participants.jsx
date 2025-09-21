@@ -8,7 +8,7 @@ import { useUserContext } from "../../../contexts/UserContext";
 function Participants({ classroom, setClassroom }) {
   const { user } = useUserContext();
   return classroom != null ? (
-    <div className="p-2">
+    <div className="">
       <Participant
         classroom={classroom}
         participant={classroom.user}

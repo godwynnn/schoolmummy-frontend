@@ -96,6 +96,8 @@ function CustomSelect({
             fullWidth
             labelId={name + "label"}
             id={name}
+            // size="small"
+            style={{padding:0}}
             multiple
             value={optionTitles}
             onChange={handleChange}
@@ -124,7 +126,9 @@ function CustomSelect({
             labelId={name + "label"}
             id={name}
             value={selectedOption}
+            style={{padding:0}}
             label={label}
+            // size="small"
             onChange={handleChange}
             disabled={allOptions.length === 1}
           >
