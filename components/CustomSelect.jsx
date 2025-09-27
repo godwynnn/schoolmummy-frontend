@@ -1,4 +1,3 @@
-import React, { useEffect, useState } from "react";
 import {
   Box,
   Chip,
@@ -8,6 +7,7 @@ import {
   OutlinedInput,
   Select,
 } from "@mui/material";
+import { useEffect, useState } from "react";
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -29,20 +29,21 @@ function CustomSelect({
   id,
   name,
   required,
+  disableOnSingle = true, // ✅ new prop (default: true, same as current behavior)
 }) {
   const [optionTitles, setOptionTitles] = useState([]);
   const [selectedOption, setSelectedOption] = useState("");
-  const [allOptions, setAllOptions] = useState(options?.options || []);
+  const [allOptions, setAllOptions] = useState(options || []);
 
   useEffect(() => {
-    setAllOptions(options?.options || []);
-  }, [options?.options]);
+    setAllOptions(options || []);
+  }, [options]);
 
   // Sync with incoming selected prop (no onChange here)
   useEffect(() => {
     if (selected) {
-      if (multiple && selected?.options?.length) {
-        const values = selected.options.map((o) => o.value);
+      if (multiple && selected.length) {
+        const values = selected.map((o) => o.value);
         setOptionTitles(values);
       } else if (!multiple && selected?.value) {
         setSelectedOption(selected.value);
@@ -85,6 +86,8 @@ function CustomSelect({
 
   if (!allOptions.length) return null;
 
+  const shouldDisable = disableOnSingle && allOptions.length === 1; // ✅ logic extracted
+
   return (
     <div className="relative">
       <FormControl fullWidth>
@@ -96,8 +99,7 @@ function CustomSelect({
             fullWidth
             labelId={name + "label"}
             id={name}
-            // size="small"
-            style={{padding:0}}
+            style={{ padding: 0 }}
             multiple
             value={optionTitles}
             onChange={handleChange}
@@ -111,7 +113,7 @@ function CustomSelect({
               </Box>
             )}
             MenuProps={MenuProps}
-            disabled={allOptions.length === 1}
+            disabled={shouldDisable}
           >
             {allOptions.map((option) => (
               <MenuItem key={option.value} value={option.value}>
@@ -126,11 +128,10 @@ function CustomSelect({
             labelId={name + "label"}
             id={name}
             value={selectedOption}
-            style={{padding:0}}
+            style={{ padding: 0 }}
             label={label}
-            // size="small"
             onChange={handleChange}
-            disabled={allOptions.length === 1}
+            disabled={shouldDisable}
           >
             {allOptions.map((option) => (
               <MenuItem key={option.value} value={option.value}>

@@ -1,36 +1,33 @@
 import {
-  DeleteOutline,
-  MessageOutlined,
-  MoreVertOutlined,
-  Task,
+    Tab,
+    TabPanel,
+    Tabs,
+    TabsBody,
+    TabsHeader,
+} from "@material-tailwind/react";
+import {
+    DeleteOutline,
+    MoreVertOutlined
 } from "@mui/icons-material";
 import PersonAddIcon from "@mui/icons-material/PersonAdd";
-import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
+import { Button, Dropdown, DropdownItem } from "flowbite-react";
 import { useEffect, useRef, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../../components/CircularLoading";
-import InfoCard from "../../../components/InfoCard";
+import ClassroomContainer from "../../../components/ClassroomContainer";
+import NotFound from "../../../components/NotFound";
+import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { useModalContext } from "../../../contexts/ModalContext";
+import { useSchoolProfilesContext } from "../../../contexts/school/SchoolProfilesContext";
+import { useSnackBarContext } from "../../../contexts/SnackBarContext";
+import { useUserContext } from "../../../contexts/UserContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
-import {
-  Tabs,
-  TabsHeader,
-  TabsBody,
-  Tab,
-  TabPanel,
-} from "@material-tailwind/react";
-import { Button, Dropdown, DropdownItem } from "flowbite-react";
-import { useModalContext } from "../../../contexts/ModalContext";
 import InviteParticipants from "../../classroom/components/InviteParticipants";
-import ClassroomContainer from "../../../components/ClassroomContainer";
-import useResizeObserver from "use-resize-observer";
-import { useUserContext } from "../../../contexts/UserContext";
 import JoinClassroom from "../../classroom/components/JoinClassroom";
 import Participants from "../../classroom/components/Participants";
-import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
-import { useSnackBarContext } from "../../../contexts/SnackBarContext";
-import NotFound from "../../../components/NotFound";
-import { useSchoolProfilesContext } from "../../../contexts/admin/SchoolProfilesContext";
 
 export default function Classroom() {
   const { setConfirmStatus } = useConfirmContext();

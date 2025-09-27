@@ -1,18 +1,16 @@
-import React, { useEffect, useState } from "react";
-import { useUserContext } from "../../contexts/UserContext";
-import Input from "../../components/Input";
+import { CircularProgress } from "@mui/material";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
-import { POST, PUT } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import { useNavigate, useParams } from "react-router-dom";
-import { useGeolocated } from "react-geolocated";
-import { useModalContext } from "../../contexts/ModalContext";
+import Input from "../../components/Input";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { CircularProgress } from "@mui/material";
+import { useModalContext } from "../../contexts/ModalContext";
+import { useSectionsContext } from "../../contexts/school/SectionsContext";
 import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
-import InputFileUpload from "../../components/InputFileUpload";
-import { useSectionsContext } from "../../contexts/admin/SectionsContext";
+import { useUserContext } from "../../contexts/UserContext";
+import { PUT } from "../../utils/request";
+import toastMessage from "../../utils/toast";
 
 function EditCampus() {
   const {

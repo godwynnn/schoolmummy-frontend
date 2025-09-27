@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useState } from "react";
 import { GET } from "../utils/request";
 import { useUserContext } from "./UserContext";
 
@@ -13,7 +13,7 @@ export const DashboardContextProvider = ({ children }) => {
       url: user.is_teacher
         ? "/teacher/dashboard"
         : user.is_admin
-        ? "/admin/dashboard"
+        ? "/school/dashboard"
         : "",
     }).then((response) => {
       if (response.status == "success") {

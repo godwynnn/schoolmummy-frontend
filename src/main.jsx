@@ -1,24 +1,21 @@
+import { ThemeProvider as MTThemeProvider } from "@material-tailwind/react";
+import { ThemeProvider } from "@mui/material";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import App from "./App.jsx";
+import { customMTTheme } from "../components/CustomMTTheme.js";
+import { customTheme } from "../components/CustomMUITheme";
+import { ClassesContextProvider } from "../contexts/ClassesContext.jsx";
+import { ConfirmContextProvider } from "../contexts/ConfirmDialogContext.jsx";
+import { DashboardContextProvider } from "../contexts/DashboardContext.jsx";
 import LoadingContextProvider from "../contexts/LoadingContext.jsx";
 import { ModalContextProvider } from "../contexts/ModalContext.jsx";
-import { UserContextProvider } from "../contexts/UserContext.jsx";
-import { ConfirmContextProvider } from "../contexts/ConfirmDialogContext.jsx";
+import { NavContextProvider } from "../contexts/NavContext.jsx";
+import { SnackBarContextProvider } from "../contexts/SnackBarContext.jsx";
 import { SubjectsContextProvider } from "../contexts/SubjectsContext.jsx";
 import { TermsContextProvider } from "../contexts/TermsContext.jsx";
-import { SectionsContextProvider } from "../contexts/admin/SectionsContext.jsx";
-import { PlanContextProvider } from "../contexts/PlanContext.jsx";
-import { InvoicesContextProvider } from "../contexts/InvoicesContext.jsx";
-import { DashboardContextProvider } from "../contexts/DashboardContext.jsx";
-import { ClassesContextProvider } from "../contexts/ClassesContext.jsx";
-import { NavContextProvider } from "../contexts/NavContext.jsx";
-import { JobsContextProvider } from "../contexts/job/JobsContext.jsx";
-import { SnackBarContextProvider } from "../contexts/SnackBarContext.jsx";
-import { ThemeProvider as MTThemeProvider } from "@material-tailwind/react";
-import { customTheme } from "../components/CustomMUITheme";
-import { ThemeProvider } from "@mui/material";
-import { customMTTheme } from "../components/CustomMTTheme.js";
+import { UserContextProvider } from "../contexts/UserContext.jsx";
+import { SectionsContextProvider } from "../contexts/school/SectionsContext.jsx";
+import App from "./App.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

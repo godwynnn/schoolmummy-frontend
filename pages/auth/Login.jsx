@@ -7,10 +7,12 @@ import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { useNavContext } from "../../contexts/NavContext";
 import Button from "../../components/Button";
+import { useAnonymousUserContext } from "../../contexts/AnonymousUserContext";
 
 function Login() {
-  const { isLoading, setIsLoading } = useLoadingContext();
+  const { setIsLoading } = useLoadingContext();
   const { user, setUser } = useUserContext();
+  const { setAnonymousUser } = useAnonymousUserContext();
   document.title = "Login - SchoolMummy";
   useEffect(() => {
     if (user) {
@@ -42,7 +44,8 @@ function Login() {
         }
         else if(response.error) toastMessage("error",response.error);
         else if (response.in_active) {
-          navigate("/auth/verify-email", { state: response.user });
+          setAnonymousUser(()=>loginForm)
+          navigate("/auth/verify-email",);
         } else if (response.error) {
           // toastMessage("error", response.error);
           // setIsLoading(() => false);

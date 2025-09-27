@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from "react";
-import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
-import { useParams } from "react-router-dom";
-import { UseStudentsContext } from "../../contexts/admin/StudentsContext";
-import Button from "../../components/Button";
 import { TrashIcon } from "@heroicons/react/20/solid";
-import LinkButton from "../../components/LinkButton";
-import StudentProfile from "../../components/admin/StudentProfile";
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import Button from "../../components/Button";
+import StudentProfile from "../../components/school/StudentProfile";
+import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
+import { UseStudentsContext } from "../../contexts/school/StudentsContext";
 
 function Student() {
   const { schoolProfiles } = useSchoolProfilesContext();

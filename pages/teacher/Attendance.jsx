@@ -1,17 +1,15 @@
-import {
-  Check,
-  DirectionsWalk,
-} from "@mui/icons-material";
-import React, { useEffect, useState } from "react";
+import { Check, DirectionsWalk } from "@mui/icons-material";
+import { getDistance } from "geolib";
+import { useEffect, useState } from "react";
 import { useGeolocated } from "react-geolocated";
-import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
-import CustomSelect from "../../components/CustomSelect";
-import { getDistance, getPreciseDistance } from "geolib";
-import toastMessage from "../../utils/toast";
-import { GET, POST } from "../../utils/request";
-import { useLoadingContext } from "../../contexts/LoadingContext";
 import AttendanceItem from "../../components/AttendanceItem";
-import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
+import CircularLoading from "../../components/CircularLoading";
+import CustomSelect from "../../components/CustomSelect";
+import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
+import { GET, POST } from "../../utils/request";
+import toastMessage from "../../utils/toast";
 
 function Attendance() {
   const { setConfirmStatus } = useConfirmContext();
@@ -21,25 +19,33 @@ function Attendance() {
     campus_id: "",
   });
 
-  const { teacherProfiles } = useTeacherProfilesContext();
+  const { schoolProfiles } = useSchoolProfilesContext();
   const [campuses, setCampuses] = useState("");
   //   const [isLoading, setLoading] = useState(false);
   const [btnDisabled, setBtnDisabled] = useState(true);
   const [distance, setDistance] = useState(100000);
   const [selectedCampus, setSelectedCampus] = useState("");
-  const [campusesList, setCampusesList] = useState("");
+  const [campusesList, setCampusesList] = useState(null);
   const [attendances, setAttendances] = useState("");
   const [filteredAttendances, setFilteredAttendances] = useState("");
   const [todayAttendance, setTodayAttendance] = useState("");
   const { setIsLoading } = useLoadingContext();
-
+  document.title = 'Attendance - SchoolMummy'
   useEffect(() => {
-    if (teacherProfiles?.campus_profiles) {
-      setCampuses(() =>
-        teacherProfiles.campus_profiles.filter((profile,_)=>profile.campus.latitude && profile.campus.longitude).map((profile, _) => profile.campus)
-      );
+    if (schoolProfiles) {
+      schoolProfiles?.forEach((profile) => {
+        setCampuses(() =>
+          profile.campus_profiles
+            .filter(
+              (profile, _) =>
+                profile.campus.latitude && profile.campus.longitude
+            )
+            .map((profile, _) => profile.campus)
+        );
+      });
     }
-  }, [teacherProfiles]);
+  }, [schoolProfiles]);
+  console.log(schoolProfiles)
 
   useEffect(() => {
     if (campuses) {
@@ -175,11 +181,12 @@ function Attendance() {
   return (
     <section className="relative md:p-5 p-3">
       <div className="container">
-        <span className="text-2xl font-semibold">
-          Attendance
-        </span>
+        <span className="text-2xl font-semibold">Attendance</span>
       </div>
-      <div>
+      {
+        campusesList != null ? (
+          <>
+      <div className="mt-20">
         <div className="md:w-md">
           <CustomSelect
             options={campusesList}
@@ -237,25 +244,41 @@ function Attendance() {
               ? "bg-gray-500"
               : "bg-black hover:bg-gray-800"
           } 
-           cursor-pointer h-12 w-12 shadow shadow-lg`}
-          title={`${!todayAttendance?.is_clocked_in?'Clock In':!todayAttendance?.is_clocked_out?'Clock Out':''}`}
+           cursor-pointer h-12 w-12 shadow-lg`}
+          title={`${
+            !todayAttendance?.is_clocked_in
+              ? "Clock In"
+              : !todayAttendance?.is_clocked_out
+              ? "Clock Out"
+              : ""
+          }`}
           onClick={() => {
-            (!todayAttendance?.is_clocked_out || !todayAttendance?.is_clocked_in) && submitMarkAttendance();
+            (!todayAttendance?.is_clocked_out ||
+              !todayAttendance?.is_clocked_in) &&
+              submitMarkAttendance();
           }}
         >
           {todayAttendance ? (
             !todayAttendance?.is_clocked_out ? (
-              <DirectionsWalk fontSize={"large"} className="scale-x-[-1]" htmlColor="#ffffff" />
+              <DirectionsWalk
+                fontSize={"large"}
+                className="scale-x-[-1]"
+                htmlColor="#ffffff"
+              />
             ) : !todayAttendance?.is_clocked_in ? (
               <DirectionsWalk fontSize={"large"} htmlColor="#ffffff" />
             ) : (
               <Check fontSize={"large"} htmlColor="#ffffff" />
             )
           ) : (
-            <DirectionsWalk  fontSize={"large"} htmlColor="#ffffff" />
+            <DirectionsWalk fontSize={"large"} htmlColor="#ffffff" />
           )}
         </div>
       </div>
+          </>
+        ):
+        <CircularLoading />
+      }
     </section>
   );
 }

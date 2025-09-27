@@ -1,14 +1,11 @@
-import { CheckCircleIcon } from "@heroicons/react/24/outline";
 import { CheckCircle, CheckCircleOutline } from "@mui/icons-material";
-import React from "react";
-import LinkButton from "../LinkButton";
-import Button from "../Button";
 import { useNavigate } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useUserContext } from "../../contexts/UserContext";
+import { usePlanContext } from "../../contexts/school/AdminPlanContext";
 import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useUserContext } from "../../contexts/UserContext";
-import { usePlanContext } from "../../contexts/admin/AdminPlanContext";
+import Button from "../Button";
 
 function Plan({ name, price, features }) {
   const navigate = useNavigate();

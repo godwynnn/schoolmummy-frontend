@@ -1,12 +1,12 @@
-import * as React from "react";
-import { styled } from "@mui/material/styles";
-import Button from "@mui/material/Button";
-import CloudUploadIcon from "@mui/icons-material/CloudUpload";
-import IconButton from "@mui/material/IconButton";
 import ClearIcon from "@mui/icons-material/Clear";
-import toastMessage from "../utils/toast";
+import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import IconButton from "@mui/material/IconButton";
+import { styled } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
+import * as React from "react";
+import toastMessage from "../utils/toast";
 
 const VisuallyHiddenInput = styled("input")({
   clip: "rect(0 0 0 0)",
@@ -60,8 +60,64 @@ export default function InputFileUpload({ onChange, placeholder, accept }) {
 
   return (
     <Box>
+      {file && (
+        <div className="mt-2">
+          <Box
+            display="flex"
+            alignItems="center"
+            justifyContent="space-between"
+            mb={2}
+            p={1}
+            border="1px solid #ccc"
+            borderRadius="8px"
+            >
+            {/* Preview section */}
+            {preview ? (
+              <Box display="flex" alignItems="center" gap={1}>
+                <img
+                  src={preview}
+                  alt="Preview"
+                  style={{
+                    width: 60,
+                    height: 60,
+                    objectFit: "cover",
+                    borderRadius: "4px",
+                  }}
+                />
+                <Typography
+                  variant="body2"
+                  sx={{
+                    maxWidth: "200px",
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                  }}
+                >
+                  {file.name}
+                </Typography>
+              </Box>
+            ) : (
+              <Typography
+                variant="body2"
+                sx={{
+                  maxWidth: "250px",
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+              >
+                {file.name}
+              </Typography>
+            )}
+            <IconButton size="small" color="error" onClick={handleClear}>
+              <ClearIcon />
+            </IconButton>
+          </Box>
+        </div>
+      )}{" "}
       {/* Upload button */}
       <Button
+      fullWidth
         component="label"
         role={undefined}
         variant="outlined"
@@ -74,59 +130,7 @@ export default function InputFileUpload({ onChange, placeholder, accept }) {
           accept={accept}
           onChange={handleChange}
         />
-      </Button>      {/* Preview section */}
-      {file && (
-        <div className="mt-2">
-
-        <Box
-          display="flex"
-          alignItems="center"
-          justifyContent="space-between"
-          mb={2}
-          p={1}
-          border="1px solid #ccc"
-          borderRadius="8px"
-        >
-          {preview ? (
-            <Box display="flex" alignItems="center" gap={1}>
-              <img
-                src={preview}
-                alt="Preview"
-                style={{ width: 60, height: 60, objectFit: "cover", borderRadius: "4px" }}
-              />
-              <Typography
-                variant="body2"
-                sx={{
-                  maxWidth: "200px",
-                  whiteSpace: "nowrap",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                }}
-              >
-                {file.name}
-              </Typography>
-            </Box>
-          ) : (
-            <Typography
-              variant="body2"
-              sx={{
-                maxWidth: "250px",
-                whiteSpace: "nowrap",
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-              }}
-            >
-              {file.name}
-            </Typography>
-          )}
-          <IconButton size="small" color="error" onClick={handleClear}>
-            <ClearIcon />
-          </IconButton>
-        </Box>
-        </div>
-      )}
-
-
+      </Button>{" "}
     </Box>
   );
 }

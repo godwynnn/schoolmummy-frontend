@@ -1,12 +1,11 @@
-import React from "react";
 import { Route } from "react-router-dom";
+import AdminJobLayoutWrapper from "../layouts/AdminJobLayoutWrapper";
 import Authenticator from "../layouts/Authenticator";
 import ComingSoon from "../pages/ComingSoon";
-import PageNotFound from "../pages/PageNotFound";
-import Job from "../pages/admin/Job";
-import AdminJobLayoutWrapper from "../layouts/AdminJobLayoutWrapper";
 import CreateJob from "../pages/job/CreateJob";
 import JobDetails from "../pages/job/JobDetails";
+import PageNotFound from "../pages/PageNotFound";
+import Job from "../pages/school/Job";
 
 const AdminJobRoutes = (
   <Route

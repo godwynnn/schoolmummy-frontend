@@ -1,15 +1,15 @@
-import React, { useEffect } from "react";
+import {
+    CreditCardOutlined,
+    PersonOutline,
+} from "@mui/icons-material";
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "react-toastify/dist/ReactToastify.css";
-import { useUserContext } from "../contexts/UserContext";
-import {
-  CreditCardOutlined,
-  PersonOutline,
-} from "@mui/icons-material";
 import ClassRoomLayoutContainer from "../components/ClassRoomContainerContainer";
-import { menuItems } from "../utils/menuItems";
 import Header from "../components/Header";
-import { SchoolProfilesContextProvider } from "../contexts/admin/SchoolProfilesContext";
+import { SchoolProfilesContextProvider } from "../contexts/school/SchoolProfilesContext";
+import { useUserContext } from "../contexts/UserContext";
+import { menuItems } from "../utils/menuItems";
 
 function ClassroomLayout() {
   const { user } = useUserContext();

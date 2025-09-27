@@ -1,17 +1,14 @@
-import React, { useEffect, useState } from "react";
-import LinkButton from "../LinkButton";
-import { ArrowRightIcon, XMarkIcon } from "@heroicons/react/20/solid";
-import Button from "../Button";
+import { XMarkIcon } from "@heroicons/react/20/solid";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { POST } from "../../utils/request";
-import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 import toastMessage from "../../utils/toast";
-import ConfirmDialog from "../ConfirmDialog";
-import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
-import { useNavigate } from "react-router-dom";
+import Button from "../Button";
 import CircularLoading from "../CircularLoading";
-import { ArrowForwardOutlined, ArrowRightOutlined } from "@mui/icons-material";
 import InfoCard from "../InfoCard";
+import LinkButton from "../LinkButton";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function TeacherProfile({ teacherCampusProfile, school }) {
@@ -232,7 +229,7 @@ function TeacherProfile({ teacherCampusProfile, school }) {
               {
                 <div className={"py-1 mt-5"}>
                   <LinkButton
-                    to={`/make-campus-admin/${school.id}/${teacher.id}`}
+                    to={`/make-campus-school/${school.id}/${teacher.id}`}
                     text={`${
                       teacherAdminCampuses?.length > 0
                         ? "Change Admin privilege"

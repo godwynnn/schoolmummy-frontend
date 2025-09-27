@@ -6,18 +6,18 @@ import toastMessage from "../../utils/toast";
 import { GET, POST } from "../../utils/request";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useUserContext } from "../../contexts/UserContext";
+import { useAnonymousUserContext } from "../../contexts/AnonymousUserContext";
 
 function VerifyEmail() {
   document.title = "Verify Your Email - SchoolMummy";
 
   const { setIsLoading } = useLoadingContext();
-  const { user, setUser } = useUserContext();
-
+  const { setUser } = useUserContext();
+  const { anonymousUser } = useAnonymousUserContext();
   const navigate = useNavigate();
-  const { state } = useLocation();
   const [verifyEmailForm, setVerifyEmailForm] = useState({
     code: "",
-    email: state?.email,
+    email: anonymousUser?.email,
   });
   const submitVerifyEmailForm = (e) => {
     setIsLoading(() => true);
@@ -33,7 +33,7 @@ function VerifyEmail() {
         setIsLoading(() => true);
         POST({
           url: "/auth/token",
-          body: { email: verifyEmailForm.email, password: state.password },
+          body: { email: verifyEmailForm.email, password: anonymousUser.password },
         })
           .then((response) => {
             if (response.status == "success") {
@@ -93,7 +93,7 @@ function VerifyEmail() {
         >
           <div>
             Check your email{" "}
-            <span className="font-semibold">{state?.email}</span> for 4-digits
+            <span className="font-semibold">{anonymousUser?.email}</span> for 4-digits
             code sent to you.
           </div>
           <div>

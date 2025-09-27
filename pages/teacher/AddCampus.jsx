@@ -1,15 +1,15 @@
-import React, { useEffect, useState } from "react";
-import { useUserContext } from "../../contexts/UserContext";
-import Input from "../../components/Input";
+import { useEffect, useState } from "react";
+import { useGeolocated } from "react-geolocated";
+import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
+import Input from "../../components/Input";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useModalContext } from "../../contexts/ModalContext";
+import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
+import { useUserContext } from "../../contexts/UserContext";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
-import { useNavigate, useParams } from "react-router-dom";
-import { useGeolocated } from "react-geolocated";
-import { useModalContext } from "../../contexts/ModalContext";
-import { useLoadingContext } from "../../contexts/LoadingContext";
 
 function AddCampus() {
   const {

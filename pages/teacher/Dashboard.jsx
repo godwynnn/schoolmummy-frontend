@@ -1,15 +1,9 @@
 import {
-  BuildingOfficeIcon,
+    BuildingOfficeIcon,
 } from "@heroicons/react/24/outline";
-import React, { useEffect } from "react";
-import { Link } from "react-router-dom";
-import { useUserContext } from "../../contexts/UserContext";
 import CircularLoading from "../../components/CircularLoading";
 import OverviewCard from "../../components/OverviewCard";
-import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
-import { useDashboardContext } from "../../contexts/DashboardContext";
-import InvitationCard from "../../components/teacher/InvitationCard";
-import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
+import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 
 function Dashboard() {
   const { schoolProfiles } = useSchoolProfilesContext();

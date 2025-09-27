@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { GET, POST } from "../../utils/request";
-import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
+import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
 
 export default function JoinRequest() {
   const [request, setRequest] = useState("");

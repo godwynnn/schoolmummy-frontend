@@ -1,14 +1,13 @@
-import React, { useEffect, useState } from "react";
-import Input from "../../components/Input";
+import { CircularProgress } from "@mui/material";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
+import Input from "../../components/Input";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
-import { useNavigate, useParams } from "react-router-dom";
-import { useGeolocated } from "react-geolocated";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { CircularProgress } from "@mui/material";
 
 function EditSchool() {
   const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();

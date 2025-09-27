@@ -1,13 +1,12 @@
-import React, { useEffect, useState } from "react";
-import Button from "../../components/Button";
-import { POST, PUT } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
-import { useNavigate, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { useGeolocated } from "react-geolocated";
-import { useModalContext } from "../../contexts/ModalContext";
+import { useNavigate, useParams } from "react-router-dom";
+import Button from "../../components/Button";
 import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useModalContext } from "../../contexts/ModalContext";
 import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
+import { PUT } from "../../utils/request";
+import toastMessage from "../../utils/toast";
 
 
 function SetCampusLocation() {

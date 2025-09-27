@@ -1,10 +1,8 @@
-import React, { useEffect, useState } from "react";
-import Button from "../Button";
-import { AddOutlined } from "@mui/icons-material";
-import LinkButton from "../LinkButton";
+import { useEffect, useState } from "react";
 import { GET } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import CircularLoading from "../CircularLoading";
+import LinkButton from "../LinkButton";
 import JobCard from "./JobCard";
 
 function MyJobs() {
@@ -36,7 +34,7 @@ function MyJobs() {
             <p>No jobs added.</p>
             <div className="mt-4">
               <LinkButton
-                to={"/job/admin/create"}
+                to={"/job/school/create"}
                 text={"Create Job"}
                 // icon={<AddOutlined fontSize="small" />}
               />
@@ -49,7 +47,7 @@ function MyJobs() {
           <div>
             <div>
               <LinkButton
-                to={"/job/admin/create"}
+                to={"/job/school/create"}
                 text={"Create Job"}
                 // icon={<AddOutlined fontSize="small" />}
               />

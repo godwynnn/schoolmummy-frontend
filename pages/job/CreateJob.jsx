@@ -1,16 +1,16 @@
-import React, { useEffect, useState } from "react";
-import CustomSelect from "../../components/CustomSelect";
-import { UseCampusesContext } from "../../contexts/admin/CampusesContext";
-import { useSchoolProfilesContext } from "../../contexts/admin/SchoolProfilesContext";
-import Input from "../../components/Input";
-import Button from "../../components/Button";
-import { useSubjectsContext } from "../../contexts/SubjectsContext";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import toastMessage from "../../utils/toast";
-import { POST } from "../../utils/request";
-import { useUserContext } from "../../contexts/UserContext";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Button from "../../components/Button";
+import CustomSelect from "../../components/CustomSelect";
+import Input from "../../components/Input";
 import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import { UseCampusesContext } from "../../contexts/school/CampusesContext";
+import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
+import { useSubjectsContext } from "../../contexts/SubjectsContext";
+import { useUserContext } from "../../contexts/UserContext";
+import { POST } from "../../utils/request";
+import toastMessage from "../../utils/toast";
 
 function CreateJob() {
   const { campuses } = UseCampusesContext();

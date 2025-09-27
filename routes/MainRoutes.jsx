@@ -1,59 +1,52 @@
 // routes/MainRoutes.jsx
 import { Route } from "react-router-dom";
+import ReportPins from "../components/school/ReportPins";
 import Authenticator from "../layouts/Authenticator";
-import Schools from "../pages/admin/Schools";
-import School from "../pages/admin/School";
-import JoinRequest from "../pages/admin/JoinRequest";
-import EditSchool from "../pages/admin/EditSchool";
-import Student from "../pages/admin/Student";
-import Teacher from "../pages/admin/Teacher";
-import Campus from "../pages/admin/campus";
-import EditCampus from "../pages/admin/EditCampus";
-import AddCampus from "../pages/admin/AddCampus";
-import AddSchool from "../pages/admin/AddSchool";
-import AddStudent from "../pages/admin/AddStudent";
-import EditStudent from "../pages/admin/EditStudent";
-import AdminProfile from "../pages/admin/AdminProfile";
-import ComingSoon from "../pages/ComingSoon";
-import AssignSchool from "../pages/admin/AssignSchool";
-import AssignCampus from "../pages/admin/AssignCampus";
-import AssignClass from "../pages/admin/AssignClass";
-import MakeCampusAdmin from "../pages/admin/MakeCampusAdmin";
-import AssignSubject from "../pages/admin/AssignSubject";
-import UploadSchoolLogo from "../pages/admin/UploadSchoolLogo";
-import UploadCampusPhoto from "../pages/admin/UploadCampusPhoto";
-import SetCampusLocation from "../pages/admin/SetCampusLocation";
-import PageNotFound from "../pages/PageNotFound";
-import ForYou from "../pages/admin/ForYou";
-import InviteTeacher from "../pages/admin/InviteTeacher";
-import Jobs from "../pages/admin/Job";
-import { SMS } from "../pages/admin/sms";
-import StudentReport from "../pages/admin/StudentReport";
-import ChangeSchoolLogo from "../pages/admin/ChangeSchoolLogo";
-import CampusAttendance from "../pages/admin/CampusAttendance";
-import ReportPins from "../components/admin/ReportPins";
-import CampusSettings from "../pages/admin/CampusSettings";
-import MainLayoutWrapper from "../layouts/MainLayoutWrapper";
-import TeacherProfile from "../pages/teacher/TeacherProfile";
-import Dashboard from "../pages/teacher/Dashboard";
-import JoinSchool from "../pages/teacher/JoinSchool";
-import Class from "../pages/teacher/Class";
-import Attendance from "../pages/teacher/Attendance";
-import SchoolInvitation from "../pages/teacher/schoolInvitation";
-import Job from "../pages/teacher/Job";
-import EditProfessionalProfile from "../pages/teacher/EditProfessionalProfile";
-import Classrooms from "../pages/teacher/classroom/Classrooms";
 import TeacherClassRoomLayout from "../layouts/ClassroomLayout";
-import Chat from "../pages/teacher/Chat";
-import Classroom from "../pages/teacher/classroom/Classroom";
-import TeacherAssignmentsList from "../pages/teacher/classroom/TeacherAssignmentsList";
-import CreateAssignment from "../pages/teacher/classroom/CreateAssignment";
-import EditAssignment from "../pages/teacher/classroom/EditAssignment";
-import TeacherAssignmentDetails from "../pages/teacher/classroom/TeacherAssignmentDetails";
-import AssignmentSubmissions from "../pages/teacher/classroom/AssignmentSubmissions";
+import MainLayoutWrapper from "../layouts/MainLayoutWrapper";
+import CampusAttendance from "../pages/attendance/CampusAttendance";
+import ComingSoon from "../pages/ComingSoon";
 import CompetitionComingSoon from "../pages/competition/ComingSoon";
 import FeedbackForm from "../pages/FeedbackForm";
-import CreateClassroom from "../pages/classroom/CreateClassroom";
+import PageNotFound from "../pages/PageNotFound";
+import AddCampus from "../pages/school/AddCampus";
+import AddSchool from "../pages/school/AddSchool";
+import AddStudent from "../pages/school/AddStudent";
+import AdminProfile from "../pages/school/AdminProfile";
+import AssignCampus from "../pages/school/AssignCampus";
+import AssignClass from "../pages/school/AssignClass";
+import AssignSchool from "../pages/school/AssignSchool";
+import AssignSubject from "../pages/school/AssignSubject";
+import Campus from "../pages/school/campus";
+import CampusSettings from "../pages/school/CampusSettings";
+import ChangeSchoolLogo from "../pages/school/ChangeSchoolLogo";
+import EditCampus from "../pages/school/EditCampus";
+import EditSchool from "../pages/school/EditSchool";
+import EditStudent from "../pages/school/EditStudent";
+import ForYou from "../pages/school/ForYou";
+import InviteTeacher from "../pages/school/InviteTeacher";
+import Jobs from "../pages/school/Job";
+import JoinRequest from "../pages/school/JoinRequest";
+import MakeCampusAdmin from "../pages/school/MakeCampusAdmin";
+import School from "../pages/school/School";
+import Schools from "../pages/school/Schools";
+import SetCampusLocation from "../pages/school/SetCampusLocation";
+import SetUpSchool from "../pages/school/SetupSchool";
+import { SMS } from "../pages/school/sms";
+import Student from "../pages/school/Student";
+import StudentReport from "../pages/school/StudentReport";
+import Teacher from "../pages/school/Teacher";
+import UploadCampusPhoto from "../pages/school/UploadCampusPhoto";
+import UploadSchoolLogo from "../pages/school/UploadSchoolLogo";
+import Attendance from "../pages/teacher/Attendance";
+import Chat from "../pages/teacher/Chat";
+import Class from "../pages/teacher/Class";
+import Dashboard from "../pages/teacher/Dashboard";
+import EditProfessionalProfile from "../pages/teacher/EditProfessionalProfile";
+import Job from "../pages/teacher/Job";
+import JoinSchool from "../pages/teacher/JoinSchool";
+import SchoolInvitation from "../pages/teacher/schoolInvitation";
+import TeacherProfile from "../pages/teacher/TeacherProfile";
 
 const MainRoutes = (
   <>
@@ -77,6 +70,7 @@ const MainRoutes = (
         <Route path=":id" element={<School />} />
         <Route path="join-request/:id" element={<JoinRequest />} />
         <Route path="edit/:id" element={<EditSchool />} />
+        <Route path="setup/:id" element={<SetUpSchool />} />
         <Route path="student/profile/:scid/:stid" element={<Student />} />
         <Route path="teacher/profile/:id" element={<Teacher />} />
         <Route path="teacher/profile/:sid/:id" element={<Teacher />} />
@@ -100,7 +94,7 @@ const MainRoutes = (
         <Route path="assign/subject/:sid/:tid" element={<AssignSubject />} />
         <Route path="invite-teacher" element={<InviteTeacher />} />
         <Route
-          path="make-campus-admin/:sid/:tid"
+          path="make-campus-school/:sid/:tid"
           element={<MakeCampusAdmin />}
         />
         <Route path="assign/campus/:sid/:tid" element={<AssignCampus />} />
@@ -115,7 +109,6 @@ const MainRoutes = (
           path="student/report/:scid/:stid/:rid"
           element={<StudentReport />}
         />
-        <Route path="attendance" element={<Attendance />} />
         <Route path="invite/:iid" element={<SchoolInvitation />} />
         <Route path="profile" element={<AdminProfile />} />
         <Route path="comingsoon" element={<ComingSoon />} />
@@ -127,6 +120,7 @@ const MainRoutes = (
       <Route path="profile/edit" element={<EditProfessionalProfile />} />
       <Route path="job" element={<Job />} />
       </Route>
+     <Route path="attendance" element={<Attendance />} />
 
       {/* Teacher routes */}
 

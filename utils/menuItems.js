@@ -49,7 +49,7 @@ export const menuItems = (group) => {
         title: "Attendance",
         icon1: DirectionsWalk,
         icon2: DirectionsWalkRounded,
-        to: "/schools/attendance",
+        to: "/attendance",
       },
       {
         title: "Community",

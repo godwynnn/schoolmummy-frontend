@@ -1,0 +1,147 @@
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import Button from "../../components/Button";
+import InputFileUpload from "../../components/InputFileUpload";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
+import { useUserContext } from "../../contexts/UserContext";
+import { PUT } from "../../utils/request";
+import toastMessage from "../../utils/toast";
+
+function ChangeSchoolLogo() {
+  document.title = "Upload Logo - SchoolMummy";
+  const { user, setUser } = useUserContext();
+  const { setSchoolProfiles } = useSchoolProfilesContext();
+  const navigate = useNavigate();
+  const param = useParams();
+  const schoolId = param.sid;
+
+  const [changeSchoolLogoForm, setChangeSchoolLogoForm] = useState({
+    logo: "",
+  });
+
+  const { isLoading, setIsLoading } = useLoadingContext();
+
+  const submitChangeSchoolLogoForm = async (e) => {
+    setIsLoading(()=>true)
+    e.preventDefault();
+    const changeSchoolLogoFormData = new FormData();
+    changeSchoolLogoFormData.append("logo", changeSchoolLogoForm.logo);
+    changeSchoolLogoFormData.append("school_id", schoolId);
+    PUT({
+      url: "/academy/schools",
+      body: changeSchoolLogoFormData,
+      headersObj: {
+        Accept: "application/json",
+        "content-type": "multipart/form-data",
+      },
+    })
+      .then((response) => {
+        setIsLoading(() => false);
+
+        if (response["status"] == "success") {
+          toastMessage("success", "Logo uploaded successfully");
+          setSchoolProfiles((current) => response.profiles);
+          navigate(`/schools/${schoolId}`);
+        } else if (response["status"] == "error") {
+          toastMessage("error", response["error"]);
+        }
+      })
+      .catch((error) => {
+        toastMessage("error", error);
+        setIsLoading(() => false);
+      });
+  };
+  const [btnDisabled, setBtnStatus] = useState(true);
+
+  useEffect(() => {
+    let emptyFields = 0;
+    Object.entries(changeSchoolLogoForm).forEach((entry) => {
+      const [key, value] = entry;
+      if (!value) {
+        emptyFields++;
+      }
+    });
+
+    if (emptyFields) setBtnStatus(() => true);
+    else setBtnStatus(() => false);
+  }, [changeSchoolLogoForm]);
+  return (
+    <section className="md:p-3 p-2">
+      <div className="">
+        <span className="text-2xl font-semibold">Upload School Logo</span>
+      </div>
+
+      <div className="mt-10">
+        <div className="flex items-center flex-col">
+          <div
+            className="border-gray-300 border p-4 rounded-2xl"
+            style={{
+              maxWidth: "550px",
+            }}
+          >
+            <p className="text-center text-2xl font-semibold mt-5">
+              Change School Logo
+            </p>
+
+            <div className="mt-2 rounded-5">
+              <p className="mt-1 text-center">
+                Upload a new School logo.
+              </p>
+            </div>
+
+            <div className="mt-4 p-3">
+              <form
+                method="post"
+                id="application-form"
+                encType="multipart/form-data"
+                className="register"
+                onSubmit={submitChangeSchoolLogoForm}
+              >
+                <div className="">
+                  <div className="flex flex-col items-center justify-center mt-10">
+                    {changeSchoolLogoForm.logo && (
+                      <img
+                        className="h-50"
+                        src={`${
+                          changeSchoolLogoForm.logo
+                            ? URL.createObjectURL(changeSchoolLogoForm.logo)
+                            : ENDPOINT + changeSchoolLogoForm.logo
+                        }`}
+                      />
+                    )}
+
+                    <div className="mt-4 ">
+                      <InputFileUpload
+                        placeholder="Select Picture"
+                        accept={".jpg,.png"}
+                        onChange={(file) =>
+                          setChangeSchoolLogoForm((current) => ({
+                            ...current,
+                            logo: file,
+                          }))
+                        }
+                      />
+                    </div>
+                <p className=" mt-10 text-center flex flex-col gap-2">
+                  <Button
+                     disabled={btnDisabled}
+                    className=""
+                    name="register"
+                    value="Register"
+                    text={"Upload Logo"}
+                  />
+                </p>
+                  </div>
+                </div>
+
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default ChangeSchoolLogo;

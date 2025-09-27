@@ -6,10 +6,13 @@ import toastMessage from "../../utils/toast";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import CustomSelect from "../../components/CustomSelect";
 import Button from "../../components/Button";
+import { useUserContext } from "../../contexts/UserContext";
+import { useAnonymousUserContext } from "../../contexts/AnonymousUserContext";
 
 function Signup() {
-  const { isLoading, setIsLoading } = useLoadingContext();
+  const { setIsLoading } = useLoadingContext();
   document.title = "SignUp - SchoolMummy";
+  const { setAnonymousUser } = useAnonymousUserContext();
 
   const [signupForm, setSignupForm] = useState({
     first_name: "",
@@ -17,6 +20,7 @@ function Signup() {
     password: "",
     email: "",
     gender: "",
+    date_of_birth:''
   });
   const [gender, setGenders] = useState({
     options: [
@@ -53,7 +57,8 @@ function Signup() {
     POST({ url: "/auth/signup", body: signupForm })
       .then((response) => {
         if (response.status == "success") {
-          navigate("/auth/verify-email", { state: signupForm });
+          setAnonymousUser(()=>signupForm)
+          navigate("/auth/verify-email");
           toastMessage("success", "Account created successfully");
         } else if (response.error) {
           toastMessage("error", response.error);
@@ -121,6 +126,23 @@ function Signup() {
               setSignupForm((current) => ({
                 ...current,
                 email: value,
+              }));
+            }}
+          ></Input>
+        </div>
+        <div>
+          <Input
+            label={"Date of birth"}
+            id={"date_of_birth"}
+            type={"date"}
+            placeholder={"Select date of birth"}
+            name={"dat_of_birth"}
+            required={"1"}
+            value={signupForm.date_of_birth}
+            onChange={(value) => {
+              setSignupForm((current) => ({
+                ...current,
+                date_of_birth: value,
               }));
             }}
           ></Input>

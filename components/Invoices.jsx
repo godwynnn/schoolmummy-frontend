@@ -1,8 +1,7 @@
 "use client";
-import React from "react";
-import Invoice from "./Invoice";
 import { UseInvoicesContext } from "../contexts/InvoicesContext";
 import CircularLoading from "./CircularLoading";
+import Invoice from "./Invoice";
 function Invoices() {
   
   const { invoices } = UseInvoicesContext();
@@ -14,7 +13,7 @@ function Invoices() {
           <span className="w-full font-bold text-3xl">Invoices</span>
         </div>
         <div
-          className="flex w-full flex-col items-start gap-6 rounded-md border border-solid border-neutral-border 
+          className="flex w-full flex-col items-start gap-6 rounded-md border border-neutral-200 
         px-6 py-6 shadow-sm mt-10"
         >
           <div className="flex w-full flex-col items-start gap-2">

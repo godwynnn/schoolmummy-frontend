@@ -1,15 +1,14 @@
-import React, { useEffect } from "react";
 import "react-toastify/dist/ReactToastify.css";
-import { StudentsContextProvider } from "../contexts/admin/StudentsContext";
-import { CampusesContextProvider } from "../contexts/admin/CampusesContext";
-import { TeachersContextProvider } from "../contexts/admin/TeacherSchoolProfilesContext";
-import { ClassesContextProvider } from "../contexts/admin/ClassesContext";
-import { DashboardContextProvider } from "../contexts/admin/DashboardContext";
 import { InvoicesContextProvider } from "../contexts/InvoicesContext";
 import { PlanContextProvider } from "../contexts/PlanContext";
-import MainLayout from "./MainLayout";
+import { CampusesContextProvider } from "../contexts/school/CampusesContext";
+import { ClassesContextProvider } from "../contexts/school/ClassesContext";
+import { DashboardContextProvider } from "../contexts/school/DashboardContext";
+import { SchoolProfilesContextProvider } from "../contexts/school/SchoolProfilesContext";
+import { StudentsContextProvider } from "../contexts/school/StudentsContext";
+import { TeachersContextProvider } from "../contexts/school/TeacherSchoolProfilesContext";
 import { TeacherProfilesContextProvider } from "../contexts/teacher/TeacherProfiles";
-import { SchoolProfilesContextProvider } from "../contexts/admin/SchoolProfilesContext";
+import MainLayout from "./MainLayout";
 
 function MainLayoutWrapper() {
   return (

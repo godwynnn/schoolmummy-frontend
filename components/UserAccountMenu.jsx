@@ -38,11 +38,11 @@ function UserAccountMenu({ menuItems }) {
           <Popover className={""}>
             <PopoverButton className="cursor-pointer hover:text-gray-900 rounded-md text-sm flex items-center justify-items-center outline-0">
               <div className="">
-                {user.avatar ? (
+                {user?.avatar ? (
                   <img
                     className="md:w-10 md:h-10 h-10 w-10 rounded-full border-3 border-gray-100"
-                    src={ENDPOINT + user.avatar}
-                    alt={user.first_name[0]}
+                    src={ENDPOINT + user?.avatar}
+                    alt={user?.first_name[0]}
                   />
                 ) : (
                   <div className="md:w-10 md:h-10 h-10 w-10 rounded-full bg-blue-50 border-3 border-gray-100 items-center justify-center flex">
@@ -62,20 +62,20 @@ function UserAccountMenu({ menuItems }) {
                       onClick={close}
                       className="p-2 block hover:bg-gray-100 rounded-2xl"
                       to={
-                        user.is_student
+                        user?.is_student
                           ? "/account/profile"
-                          : user.is_teacher
+                          : user?.is_teacher
                           ? "/profile"
                           : "/account/profile"
                       }
                     >
                       <div className="flex flex-row items-center gap-3">
                         <div className="relative">
-                          {user.avatar ? (
+                          {user?.avatar ? (
                             <img
                               className="md:w-11 md:h-11 h-11 w-11 mx-auto rounded-full"
-                              src={ENDPOINT + user.avatar}
-                              alt={user.first_name[0]}
+                              src={ENDPOINT + user?.avatar}
+                              alt={user?.first_name[0]}
                             />
                           ) : (
                             <div className="md:w-11 md:h-11 h-11 w-11 rounded-full mx-auto bg-blue-50 items-center justify-center flex relative">
@@ -105,21 +105,21 @@ function UserAccountMenu({ menuItems }) {
                         <div className="">
                           {user && (
                             <p className="font-semibold text-gray-600 leading-none overflow-hidden text-ellipsis">
-                              {user.first_name} {user.last_name}
+                              {user?.first_name} {user?.last_name}
                             </p>
                           )}
                           {
-                            user.username &&
+                            user?.username &&
                             <p className="text-gray-500 overflow-hidden text-ellipsis w-[90%] text-xs">
-                              @{user.username}
+                              @{user?.username}
                             </p>
                           }
                           {/* {
                             <div className="text-xs">
                               <span className="text-blue-500">
-                                {user.is_student
+                                {user?.is_student
                                   ? "Student"
-                                  : user.is_teacher
+                                  : user?.is_teacher
                                   ? "Teacher"
                                   : "Admin"}
                               </span>

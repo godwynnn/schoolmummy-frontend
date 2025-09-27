@@ -1,8 +1,7 @@
-import React, { useEffect } from "react";
 import "react-toastify/dist/ReactToastify.css";
-import {SchoolProfilesContextProvider } from "../contexts/admin/SchoolProfilesContext";
-import { CampusesContextProvider } from "../contexts/admin/CampusesContext";
-import { ClassesContextProvider } from "../contexts/admin/ClassesContext";
+import { CampusesContextProvider } from "../contexts/school/CampusesContext";
+import { ClassesContextProvider } from "../contexts/school/ClassesContext";
+import { SchoolProfilesContextProvider } from "../contexts/school/SchoolProfilesContext";
 import AdminJobLayout from "./AdminJobLayout";
 
 function AdminLayoutWrapper() {
