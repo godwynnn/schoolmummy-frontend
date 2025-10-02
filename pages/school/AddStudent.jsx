@@ -21,7 +21,7 @@ function AddStudent() {
   const campusId = params.cid;
   const [classesList, setClassesList] = useState([]);
   const [allClasses, setAllClasses] = useState("");
-  const [gender, setGenders] = useState([
+  const genders = [
       {
         value: "male",
         title: "Male",
@@ -30,8 +30,8 @@ function AddStudent() {
         value: "female",
         title: "Female",
       },
-    ],
-  );
+    ]
+
 
   const [modes, setModes] = useState([
       {
@@ -53,7 +53,7 @@ function AddStudent() {
     first_name: "",
     last_name: "",
     current_class: "",
-    mode: "",
+    // mode: "",
     gender: "",
     passport_photograph: "",
     campus: campusId,
@@ -269,7 +269,7 @@ function AddStudent() {
                         ></CustomSelect>
                       </div>
 
-                      <div className="mt-4 ">
+                      {/* <div className="mt-4 ">
                         <CustomSelect
                           required
                           label={"Mode"}
@@ -286,16 +286,15 @@ function AddStudent() {
                             }));
                           }}
                         ></CustomSelect>
-                      </div>
+                      </div> */}
                       <div className="mt-4 ">
                         <CustomSelect
                           label={"Gender"}
                           required
-                          name={"gender-accepted"}
-                          id={"gender-accepted"}
+                          name={"gender"}
+                          id={"gender"}
                           title={"Select gender"}
-                          options={gender}
-                          setOptions={setGenders}
+                          options={genders}
                           value={AddStudentForm.gender}
                           onChange={(value) => {
                             setAddStudentForm((current) => ({
@@ -311,7 +310,7 @@ function AddStudent() {
                         </p>
 
                         <div className="flex flex-col items-center justify-center mt-5">
-                          {AddStudentForm.passport_photograph && (
+                          {/* {AddStudentForm.passport_photograph && (
                             <img
                               className="h-50"
                               src={`${
@@ -323,8 +322,7 @@ function AddStudent() {
                                     AddStudentForm.passport_photograph
                               }`}
                             />
-                          )}
-
+                          )} */}
                           <div className="mt-4 ">
                             <InputFileUpload
                               placeholder="Select Passport Photograph"

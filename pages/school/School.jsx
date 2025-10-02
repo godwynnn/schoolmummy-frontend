@@ -16,7 +16,7 @@ import { useUserContext } from "../../contexts/UserContext";
 import AdminOverview from "./components/AdminOverview";
 import CampusCard from "./components/CampusCard";
 import Campuses from "./components/Campuses";
-import SchoolSettings from "./components/SchoolSettings";
+import SchoolTools from "./components/SchoolTools";
 import Students from "./components/Students";
 import Teachers from "./components/Teachers";
 
@@ -86,9 +86,9 @@ function School() {
       content: <Campuses school={school} />,
     },
     {
-      label: "Settings",
-      value: "settings",
-      content: <SchoolSettings school={school} />,
+      label: "Tools",
+      value: "tools",
+      content: <SchoolTools school={school} />,
     },
   ];
 

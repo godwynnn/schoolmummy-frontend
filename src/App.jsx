@@ -1,38 +1,34 @@
-import "./index.css";
-import { Route, Routes, BrowserRouter } from "react-router-dom";
-import ComingSoon from "../pages/ComingSoon";
-import Onboarding from "../layouts/Onboarding";
+import { useEffect } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import ConfirmDialog from "../components/ConfirmDialog";
-import TeacherRoutes from "../routes/TeacherRoutes";
+import CustomSnackBar from "../components/CustomSnackBar";
 import ModalDialog from "../components/ModalDialog";
-import OnBoard from "../pages/onBoard";
-import AuthRoutes from "../routes/AuthRoutes";
-import PaymentRoutes from "../routes/PaymentRoutes";
-import StudentRoutes from "../routes/StudentRoutes";
-import Privacy from "../pages/Privacy";
-import PageNotFound from "../pages/PageNotFound";
+import { useUserContext } from "../contexts/UserContext";
+import AllUserLayout from "../layouts/AllUserLayout";
 import GeneralLayout from "../layouts/GeneralLayout";
+import MainLayoutWrapper from "../layouts/MainLayoutWrapper";
+import Onboarding from "../layouts/Onboarding";
+import StudentLayout from "../layouts/StudentLayout";
+import ComingSoon from "../pages/ComingSoon";
+import TeacherProfile from "../pages/job/TeacherProfile";
+import OnBoard from "../pages/onBoard";
+import PageNotFound from "../pages/PageNotFound";
+import Privacy from "../pages/Privacy";
 import Terms from "../pages/Terms";
 import AccountRoutes from "../routes/AccountRoutes";
-import GameRoutes from "../routes/GameRoutes";
-import Upgrade from "../pages/account/Upgrade";
-import TeacherJobRoutes from "../routes/TeacherJobRoutes";
 import AdminJobRoutes from "../routes/AdminJobRoute";
-import TeacherProfile from "../pages/job/TeacherProfile";
-import { useUserContext } from "../contexts/UserContext";
-import TeacherLayoutWrapper from "../layouts/TeacherLayoutWrapper";
-import JobRoutes from "../routes/JobRoutes";
-import AllUserLayout from "../layouts/AllUserLayout";
-import CommunityRoutes from "../routes/CommunityRoutes";
-import CustomSnackBar from "../components/CustomSnackBar";
-import { useEffect } from "react";
-import { GET } from "../utils/request";
-import Authenticator from "../layouts/Authenticator";
-import MainLayoutWrapper from "../layouts/MainLayoutWrapper";
-import StudentLayout from "../layouts/StudentLayout";
-import MainRoutes from "../routes/MainRoutes";
+import AuthRoutes from "../routes/AuthRoutes";
 import ClassroomRoutes from "../routes/ClassroomRoutes";
+import CommunityRoutes from "../routes/CommunityRoutes";
+import GameRoutes from "../routes/GameRoutes";
+import JobRoutes from "../routes/JobRoutes";
+import PaymentRoutes from "../routes/PaymentRoutes";
+import SchoolRoutes from "../routes/SchoolRoutes";
+import StudentRoutes from "../routes/StudentRoutes";
+import TeacherJobRoutes from "../routes/TeacherJobRoutes";
+import { GET } from "../utils/request";
+import "./index.css";
 
 function App() {
   const { user } = useUserContext();
@@ -97,7 +93,7 @@ function App() {
             </Route>
 
             {AccountRoutes}
-            {MainRoutes}
+            {SchoolRoutes}
             {ClassroomRoutes}
             {AdminJobRoutes}
             {JobRoutes}

@@ -19,16 +19,17 @@ import AssignSubject from "../pages/school/AssignSubject";
 import Campus from "../pages/school/campus";
 import CampusSettings from "../pages/school/CampusSettings";
 import ChangeSchoolLogo from "../pages/school/ChangeSchoolLogo";
+import Classes from "../pages/school/Classes";
 import ReportPins from "../pages/school/components/ReportPins";
 import EditCampus from "../pages/school/EditCampus";
 import EditSchool from "../pages/school/EditSchool";
 import EditStudent from "../pages/school/EditStudent";
 import ForYou from "../pages/school/ForYou";
 import InviteTeacher from "../pages/school/InviteTeacher";
-import Jobs from "../pages/school/Job";
 import JoinRequest from "../pages/school/JoinRequest";
 import MakeCampusAdmin from "../pages/school/MakeCampusAdmin";
 import School from "../pages/school/School";
+import SchoolProfile from "../pages/school/SchoolProfile";
 import Schools from "../pages/school/Schools";
 import SetCampusLocation from "../pages/school/SetCampusLocation";
 import SetUpSchool from "../pages/school/SetupSchool";
@@ -48,7 +49,7 @@ import JoinSchool from "../pages/teacher/JoinSchool";
 import SchoolInvitation from "../pages/teacher/schoolInvitation";
 import TeacherProfile from "../pages/teacher/TeacherProfile";
 
-const MainRoutes = (
+const SchoolRoutes = (
   <>
     <Route
       path="/"
@@ -63,13 +64,14 @@ const MainRoutes = (
       <Route path="schools">
         <Route index element={<Schools />} />
         <Route path="sms" element={<SMS />} />
-        <Route path="jobs" element={<Jobs />} />
+        <Route path="classes/:sid" element={<Classes />} />
         <Route path="upload-logo/:sid" element={<UploadSchoolLogo />} />
         <Route path="change-logo/:sid" element={<ChangeSchoolLogo />} />
         <Route path="campus/upload-photo" element={<UploadCampusPhoto />} />
         <Route path=":id" element={<School />} />
         <Route path="join-request/:id" element={<JoinRequest />} />
         <Route path="edit/:id" element={<EditSchool />} />
+        <Route path="profile/:id" element={<SchoolProfile />} />
         <Route path="setup/:id" element={<SetUpSchool />} />
         <Route path="student/profile/:scid/:stid" element={<Student />} />
         <Route path="teacher/profile/:id" element={<Teacher />} />
@@ -142,4 +144,4 @@ const MainRoutes = (
   </>
 );
 
-export default MainRoutes;
+export default SchoolRoutes;

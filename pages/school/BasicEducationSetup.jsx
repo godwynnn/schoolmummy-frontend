@@ -184,7 +184,7 @@ function BasicEducationSetup() {
                           { value: true, title: "Auto promote all" },
                           { value: false, title: "By grade" },
                         ]}
-                        selected={school.auto_promote_all}
+                        selected={editSchoolForm.auto_promote_all}
                         value={editSchoolForm.auto_promote_all}
                         onChange={(value) => {
                           setEditSchoolForm((current) => ({
@@ -203,7 +203,7 @@ function BasicEducationSetup() {
                         title={"Select Mode"}
                         options={modes}
                         setOptions={setModes}
-                        selected={school.mode}
+                        selected={editSchoolForm.mode}
                         value={editSchoolForm.mode}
                         onChange={(value) => {
                           setEditSchoolForm((current) => ({
@@ -221,7 +221,7 @@ function BasicEducationSetup() {
                         title={"Select preferred curriculum"}
                         options={curriculums}
                         selected={editSchoolForm.curriculum}
-                        value={school.curriculum}
+                        value={editSchoolForm.curriculum}
                         onChange={(value) => {
                           setEditSchoolForm((current) => ({
                             ...current,

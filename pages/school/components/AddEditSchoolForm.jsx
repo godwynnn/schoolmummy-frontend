@@ -11,16 +11,12 @@ import { ENDPOINT } from "../../../utils/env";
 function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
   const countries = Object.entries(getData()).map(([code, country]) => ({
     value: country.name,
-    title: (
-      <span>
-        <ReactCountryFlag
+    node: <ReactCountryFlag
           countryCode={country.code}
           svg
           style={{ marginRight: 8 }}
-        />
-        {country.name}
-      </span>
-    ),
+        />,
+    title:country.name,
   }));
   const [btnDisabled, setBtnStatus] = useState(true);
 
@@ -156,7 +152,7 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
             name={"country"}
             id={"country"}
             title={"Select country"}
-            selected={school?.country || ''}
+            selected={schoolForm?.country}
             options={countries}
             onChange={(value) => {
               setSchoolForm((current) => ({
@@ -168,13 +164,14 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
         </div>
         <div className="mt-4 ">
           <CustomSelect
+          searchable = {true}
             required
             label={"Category"}
             name={"category"}
             id={"category"}
             title={"Select Category"}
             options={categories}
-            selected={school?.category}
+            selected={schoolForm?.category}
             value={schoolForm.category}
             onChange={(value) => {
               setSchoolForm((current) => ({
@@ -192,7 +189,7 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
             id={"delivery_mode"}
             title={"Select mode"}
             options={delivery_modes}
-            selected={school?.delivery_mode || ''}
+            selected={schoolForm?.delivery_mode}
             value={schoolForm.delivery_mode}
             onChange={(value) => {
               setSchoolForm((current) => ({
@@ -208,7 +205,7 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
             label={"Gender accepted *"}
             name={"gender-accepted"}
             id={"gender-accepted"}
-            selected={school?.gender}
+            selected={schoolForm?.gender}
             title={"Select accepted gender(s)"}
             options={genders}
             value={schoolForm.gender}

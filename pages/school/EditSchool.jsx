@@ -16,6 +16,8 @@ function EditSchool() {
 
   const [editSchoolForm, setEditSchoolForm] = useState(null);
 
+  console.log(editSchoolForm)
+
   useEffect(() => {
     if (schoolProfiles) {
       setSchool(
@@ -34,6 +36,8 @@ function EditSchool() {
         gender: school?.gender,
         motto: school?.motto,
         school_id: school?.id,
+        category:school?.category,
+        delivery_mode:school?.delivery_mode,
       }));
     }
   }, [school]);
