@@ -1,9 +1,6 @@
-import { MapPinIcon } from "@heroicons/react/20/solid";
-import React from "react";
-import { BuildingOfficeIcon, UsersIcon } from "@heroicons/react/24/outline";
-import { Link } from "react-router-dom";
 import { BusinessOutlined, PeopleOutline } from "@mui/icons-material";
-import CustomBadge from "../CustomBadge";
+import { Link } from "react-router-dom";
+import CustomBadge from "../../../components/CustomBadge";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function SchoolCard({ school, user }) {

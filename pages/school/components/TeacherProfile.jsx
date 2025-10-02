@@ -1,20 +1,14 @@
-import React, { useEffect, useState } from "react";
-import Button from "../Button";
-import { ArrowRightIcon, XMarkIcon } from "@heroicons/react/20/solid";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { POST } from "../../utils/request";
-import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
-import toastMessage from "../../utils/toast";
-import ConfirmDialog from "../ConfirmDialog";
-import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
+import { XMarkIcon } from "@heroicons/react/20/solid";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import CircularLoading from "../CircularLoading";
-import {
-  ArrowForwardOutlined,
-  ArrowRightOutlined,
-  InfoOutline,
-} from "@mui/icons-material";
-import InfoCard from "../InfoCard";
+import Button from "../../../components/Button";
+import CircularLoading from "../../../components/CircularLoading";
+import InfoCard from "../../../components/InfoCard";
+import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { useSchoolProfilesContext } from "../../../contexts/school/SchoolProfilesContext";
+import { POST } from "../../../utils/request";
+import toastMessage from "../../../utils/toast";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function TeacherProfile({ teacherSchoolProfile, school }) {

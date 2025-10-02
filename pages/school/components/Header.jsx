@@ -1,7 +1,7 @@
-import { useUserContext } from "../../contexts/UserContext";
-import { usePlanContext } from "../../contexts/PlanContext";
-import MobileSideBar from "../MobileSideBar";
-import UserAccountMenu from "../UserAccountMenu";
+import MobileSideBar from "../../../components/MobileSideBar";
+import UserAccountMenu from "../../../components/UserAccountMenu";
+import { usePlanContext } from "../../../contexts/PlanContext";
+import { useUserContext } from "../../../contexts/UserContext";
 
 export default function Header({ menuItems, userAccountMenuItems }) {
   const { user, setUser } = useUserContext();

@@ -1,9 +1,9 @@
 import {
-    Tab,
-    TabPanel,
-    Tabs,
-    TabsBody,
-    TabsHeader,
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
@@ -11,19 +11,18 @@ import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../components/CircularLoading";
 import InfoCard from "../../components/InfoCard";
 import NotFound from "../../components/NotFound";
-import AdminOverview from "../../components/school/AdminOverview";
-import CampusCard from "../../components/school/CampusCard";
-import Campuses from "../../components/school/Campuses";
-import SchoolSettings from "../../components/school/SchoolSettings";
-import Students from "../../components/school/Students";
-import Teachers from "../../components/school/Teachers";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { useUserContext } from "../../contexts/UserContext";
+import AdminOverview from "./components/AdminOverview";
+import CampusCard from "./components/CampusCard";
+import Campuses from "./components/Campuses";
+import SchoolSettings from "./components/SchoolSettings";
+import Students from "./components/Students";
+import Teachers from "./components/Teachers";
 
 function School() {
   const { ref } = useResizeObserver();
   const { schoolProfiles } = useSchoolProfilesContext();
-  // const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   const [school, setSchool] = useState(null);
   const { user } = useUserContext();
   const params = useParams();
@@ -39,18 +38,6 @@ function School() {
     const q = new URLSearchParams(location.search);
     setActiveTab(q.get("tab") || "overview");
   }, [location.search]);
-
-
-    // useEffect(() => {
-    //   if (school) {
-    //     setTeacherSchoolProfile(
-    //       () =>
-    //         school.teacherProfiles.filter(
-    //           (profile) => user.id == profile.user.id
-    //         )[0]
-    //     );
-    //   }
-    // }, [school]);
 
   useEffect(() => {
     if (schoolProfiles) {

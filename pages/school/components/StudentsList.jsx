@@ -1,9 +1,8 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import LinkButton from "../../../components/LinkButton";
+import SearchInput from "../../../components/SearchInput";
+import UpgradeWrapper from "../../../components/UpgradeWrapper";
 import StudentItem from "./StudentItem";
-import LinkButton from "../LinkButton";
-import UpgradeWrapper from "../UpgradeWrapper";
-import SearchInput from "../SearchInput";
 
 function StudentsList({ students, campus }) {
   const [filteredStudents, setFilteredStudents] = useState(students.map((student, _) =>({...student,...student.user})));

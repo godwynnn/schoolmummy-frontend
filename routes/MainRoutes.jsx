@@ -1,6 +1,5 @@
 // routes/MainRoutes.jsx
 import { Route } from "react-router-dom";
-import ReportPins from "../components/school/ReportPins";
 import Authenticator from "../layouts/Authenticator";
 import TeacherClassRoomLayout from "../layouts/ClassroomLayout";
 import MainLayoutWrapper from "../layouts/MainLayoutWrapper";
@@ -20,6 +19,7 @@ import AssignSubject from "../pages/school/AssignSubject";
 import Campus from "../pages/school/campus";
 import CampusSettings from "../pages/school/CampusSettings";
 import ChangeSchoolLogo from "../pages/school/ChangeSchoolLogo";
+import ReportPins from "../pages/school/components/ReportPins";
 import EditCampus from "../pages/school/EditCampus";
 import EditSchool from "../pages/school/EditSchool";
 import EditStudent from "../pages/school/EditStudent";

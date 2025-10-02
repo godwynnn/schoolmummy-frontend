@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
-import SearchInput from "../SearchInput";
-import ReportItem from "../school/ReportItem";
+import { useEffect, useState } from "react";
+import SearchInput from "../../../components/SearchInput";
+import ReportItem from "./ReportItem";
 
 function StudentReports({ reports, studentProfile, schoolId }) {
   const [filteredReports, setFilteredReports] = useState(reports);

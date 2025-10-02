@@ -1,13 +1,11 @@
-import React from "react";
-import LinkButton from "../LinkButton";
-import Button from "../Button";
-import { POST } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
-import { useNavigate } from "react-router-dom";
 import { XMarkIcon } from "@heroicons/react/24/outline";
-import InfoCard from "../InfoCard";
+import { useNavigate } from "react-router-dom";
+import Button from "../../../components/Button";
+import InfoCard from "../../../components/InfoCard";
+import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { POST } from "../../../utils/request";
+import toastMessage from "../../../utils/toast";
 
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;

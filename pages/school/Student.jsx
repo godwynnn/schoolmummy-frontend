@@ -1,19 +1,19 @@
 import {
-    Tab,
-    TabPanel,
-    Tabs,
-    TabsBody,
-    TabsHeader,
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
 import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
-import StudentProfile from "../../components/school/StudentProfile";
-import StudentReports from "../../components/school/StudentReports";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { UseStudentsContext } from "../../contexts/school/StudentsContext";
 import { GET } from "../../utils/request";
 import toastMessage from "../../utils/toast";
+import StudentProfile from "./components/StudentProfile";
+import StudentReports from "./components/StudentReports";
 
 function Student() {
   const { schoolProfiles } = useSchoolProfilesContext();

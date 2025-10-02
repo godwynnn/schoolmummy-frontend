@@ -27,8 +27,7 @@ function EditStudent() {
   const [school, setSchool] = useState(false);
   const [classesList, setClassesList] = useState(null);
   const { classes, getClasses } = UseClassesContext();
-  const [gender, setGenders] = useState({
-    options: [
+  const [gender, setGenders] = useState([
       {
         value: "male",
         title: "Male",
@@ -38,10 +37,9 @@ function EditStudent() {
         title: "Female",
       },
     ],
-  });
+  );
 
-  const [modes, setModes] = useState({
-    options: [
+  const [modes, setModes] = useState([
       {
         value: "day",
         title: "Day",
@@ -55,7 +53,7 @@ function EditStudent() {
         title: "Both",
       },
     ],
-  });
+  );
 
   useEffect(()=>{
     getClasses()

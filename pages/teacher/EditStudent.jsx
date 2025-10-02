@@ -1,17 +1,17 @@
-import React, { useEffect, useState } from "react";
-import { useUserContext } from "../../contexts/UserContext";
-import Input from "../../components/Input";
-import Button from "../../components/Button";
-import CustomSelect from "../../components/CustomSelect";
-import { GET, POST, PUT } from "../../utils/request";
-import toastMessage from "../../utils/toast";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { useModalContext } from "../../contexts/ModalContext";
-import { useLoadingContext } from "../../contexts/LoadingContext";
+import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
-import { UseClassesContext } from "../../contexts/ClassesContext";
+import CustomSelect from "../../components/CustomSelect";
+import Input from "../../components/Input";
 import InputFileUpload from "../../components/InputFileUpload";
+import { UseClassesContext } from "../../contexts/ClassesContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useModalContext } from "../../contexts/ModalContext";
 import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
+import { useUserContext } from "../../contexts/UserContext";
+import { PUT } from "../../utils/request";
+import toastMessage from "../../utils/toast";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function EditStudent() {
@@ -26,8 +26,7 @@ function EditStudent() {
   const { classes } = UseClassesContext();
   const { teacherProfiles, setTeacherProfiles } = useTeacherProfilesContext();
   
-  const [gender, setGenders] = useState({
-    options: [
+  const [gender, setGenders] = useState([
       {
         value: "male",
         title: "Male",
@@ -37,10 +36,9 @@ function EditStudent() {
         title: "Female",
       },
     ],
-  });
+  );
 
-  const [modes, setModes] = useState({
-    options: [
+  const [modes, setModes] = useState([
       {
         value: "day",
         title: "Day",
@@ -54,7 +52,7 @@ function EditStudent() {
         title: "Both",
       },
     ],
-  });
+  );
 
 
   useEffect(() => {

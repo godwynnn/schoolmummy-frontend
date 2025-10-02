@@ -30,8 +30,7 @@ function EditCampus() {
   const [campusSections, setCampusSections] = useState(null);
   const { sections } = useSectionsContext();
   const [sectionsList, setSectionsList] = useState("");
-  const [gender, setGenders] = useState({
-    options: [
+  const [gender, setGenders] = useState([
       {
         value: "male",
         title: "Male",
@@ -45,10 +44,9 @@ function EditCampus() {
         title: "Mixed",
       },
     ],
-  });
+  );
 
-  const [modes, setModes] = useState({
-    options: [
+  const [modes, setModes] = useState([
       {
         value: "day",
         title: "Day",
@@ -62,7 +60,7 @@ function EditCampus() {
         title: "Both",
       },
     ],
-  });
+  );
 
   const [EditCampusForm, setEditCampusForm] = useState({
     name: "",

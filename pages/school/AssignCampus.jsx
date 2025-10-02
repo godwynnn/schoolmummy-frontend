@@ -74,7 +74,7 @@ function AssignCampus() {
 
     useEffect(() => {
       submitRequest({
-        url: "/academy/teacher",
+        url: "/academy/teacher-school-profile",
         method: "GET",
         params: { teacher_id: teacherId,school_id:schoolId },
         setIsLoading,

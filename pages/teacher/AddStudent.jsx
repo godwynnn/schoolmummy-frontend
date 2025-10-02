@@ -1,16 +1,14 @@
-import React, { useEffect, useState } from "react";
-import { useUserContext } from "../../contexts/UserContext";
-import Input from "../../components/Input";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
+import CircularLoading from "../../components/CircularLoading";
 import CustomSelect from "../../components/CustomSelect";
+import Input from "../../components/Input";
+import InputFileUpload from "../../components/InputFileUpload";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
 import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useNavigate, useParams } from "react-router-dom";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import CircularLoading from "../../components/CircularLoading";
-import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
-import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
-import InputFileUpload from "../../components/InputFileUpload";
 
 function AddStudent() {
   const { teacherProfiles, setTeacherProfiles } = useTeacherProfilesContext();
@@ -21,8 +19,7 @@ function AddStudent() {
   const campusId = params.cid;
   const [classesList, setClassesList] = useState([]);
   const [allClasses, setAllClasses] = useState("");
-  const [gender, setGenders] = useState({
-    options: [
+  const [gender, setGenders] = useState([
       {
         value: "male",
         title: "Male",
@@ -32,10 +29,9 @@ function AddStudent() {
         title: "Female",
       },
     ],
-  });
+  );
 
-  const [modes, setModes] = useState({
-    options: [
+  const [modes, setModes] = useState([
       {
         value: "day",
         title: "Day",
@@ -49,7 +45,7 @@ function AddStudent() {
         title: "Both",
       },
     ],
-  });
+  );
 
   const [AddStudentForm, setAddStudentForm] = useState({
     first_name: "",

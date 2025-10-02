@@ -1,11 +1,11 @@
 import { PlusCircleIcon } from "@heroicons/react/20/solid";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
-import SchoolCard from "../../components/school/SchoolCard";
 import UpgradeWrapper from "../../components/UpgradeWrapper";
 import { usePlanContext } from "../../contexts/PlanContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { useUserContext } from "../../contexts/UserContext";
+import SchoolCard from "./components/SchoolCard";
 
 function Schools() {
   const { user } = useUserContext();

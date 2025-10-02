@@ -21,8 +21,7 @@ function AddStudent() {
   const campusId = params.cid;
   const [classesList, setClassesList] = useState([]);
   const [allClasses, setAllClasses] = useState("");
-  const [gender, setGenders] = useState({
-    options: [
+  const [gender, setGenders] = useState([
       {
         value: "male",
         title: "Male",
@@ -32,10 +31,9 @@ function AddStudent() {
         title: "Female",
       },
     ],
-  });
+  );
 
-  const [modes, setModes] = useState({
-    options: [
+  const [modes, setModes] = useState([
       {
         value: "day",
         title: "Day",
@@ -49,7 +47,7 @@ function AddStudent() {
         title: "Both",
       },
     ],
-  });
+  );
 
   const [AddStudentForm, setAddStudentForm] = useState({
     first_name: "",

@@ -41,12 +41,12 @@ function CustomSelect({
 
   // Sync with incoming selected prop (no onChange here)
   useEffect(() => {
-    if (selected) {
+    if (selected !== '') {
       if (multiple && selected.length) {
-        const values = selected.map((o) => o.value);
+        const values = selected
         setOptionTitles(values);
-      } else if (!multiple && selected?.value) {
-        setSelectedOption(selected.value);
+      } else if (!multiple && selected !== '') {
+        setSelectedOption(selected);
       }
     }
   }, [selected, multiple]);
@@ -127,7 +127,7 @@ function CustomSelect({
             fullWidth
             labelId={name + "label"}
             id={name}
-            value={selectedOption}
+            value={selectedOption || ''}
             style={{ padding: 0 }}
             label={label}
             onChange={handleChange}

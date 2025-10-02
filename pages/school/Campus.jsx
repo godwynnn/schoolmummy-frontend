@@ -1,20 +1,20 @@
 import {
-    Tab,
-    TabPanel,
-    Tabs,
-    TabsBody,
-    TabsHeader,
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../components/CircularLoading";
-import CampusTools from "../../components/school/CampusTools";
-import Students from "../../components/school/Students";
-import Teachers from "../../components/school/Teachers";
 import ClassCard from "../../components/teacher/ClassCard";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { useUserContext } from "../../contexts/UserContext";
+import CampusTools from "./components/CampusTools";
+import Students from "./components/Students";
+import Teachers from "./components/Teachers";
 
 function Campus() {
   const { ref } = useResizeObserver();

@@ -74,12 +74,7 @@ function BasicEducationSetup() {
     },
   ]);
 
-  const [editSchoolForm, setEditSchoolForm] = useState({
-    curriculum: "",
-    auto_promote_all:'',
-    mode: "",
-    school_id: "",
-  });
+  const [editSchoolForm, setEditSchoolForm] = useState(null);
 
   useEffect(() => {
     if (schoolProfiles) {
@@ -96,7 +91,7 @@ function BasicEducationSetup() {
         mode: school?.mode,
         curriculum: school?.curriculum,
         school_id: school?.id,
-        auto_promote_all:school.auto_promote_all
+        auto_promote_all: school?.auto_promote_all,
       }));
     }
   }, [school]);
@@ -107,16 +102,18 @@ function BasicEducationSetup() {
   const { setIsLoading } = useLoadingContext();
 
   useEffect(() => {
-    let emptyFields = 0;
-    Object.entries(editSchoolForm).forEach((entry) => {
-      const [key, value] = entry;
-      if (!value) {
-        emptyFields++;
-      }
-    });
+    if (editSchoolForm) {
+      let emptyFields = 0;
+      Object.entries(editSchoolForm).forEach((entry) => {
+        const [key, value] = entry;
+        if (value === "") {
+          emptyFields++;
+        }
+      });
 
-    if (emptyFields) setSubmitBtnStatus(() => true);
-    else setSubmitBtnStatus(() => false);
+      if (emptyFields) setSubmitBtnStatus(() => true);
+      else setSubmitBtnStatus(() => false);
+    }
   }, [editSchoolForm]);
   const { setSnackBarContext } = useSnackBarContext();
 
@@ -126,7 +123,7 @@ function BasicEducationSetup() {
     e.preventDefault();
 
     PUT({
-      url: "/academy/schools/",
+      url: "/academy/schools",
       body: editSchoolForm,
     })
       .then((response) => {
@@ -167,7 +164,7 @@ function BasicEducationSetup() {
             <p className="text-gray-500">Setup {school.name}</p>
 
             <div className="mt-4 p-3 w-full">
-              {school != null ? (
+              {school != null && editSchoolForm != null ? (
                 <form
                   method="post"
                   id="application-form"
@@ -183,8 +180,11 @@ function BasicEducationSetup() {
                         name={"promotion"}
                         id={"promotion"}
                         title={"Select promotion mode"}
-                        options={[{value:'1',title:'Auto promote all'},{value:'0',title:'By grade'}]}
-                        selected={school.auto_promote_all ?{value:'1',title:'Auto promote all'}:{value:'0',title:'By grade'} }
+                        options={[
+                          { value: true, title: "Auto promote all" },
+                          { value: false, title: "By grade" },
+                        ]}
+                        selected={school.auto_promote_all}
                         value={editSchoolForm.auto_promote_all}
                         onChange={(value) => {
                           setEditSchoolForm((current) => ({
@@ -193,8 +193,8 @@ function BasicEducationSetup() {
                           }));
                         }}
                       ></CustomSelect>
-                      </div>
-                       <div className="mt-4 ">
+                    </div>
+                    <div className="mt-4 ">
                       <CustomSelect
                         required
                         label={"Mode"}
@@ -203,7 +203,7 @@ function BasicEducationSetup() {
                         title={"Select Mode"}
                         options={modes}
                         setOptions={setModes}
-                        selected={modes.find((mode)=>mode.value == school.mode) || ''}
+                        selected={school.mode}
                         value={editSchoolForm.mode}
                         onChange={(value) => {
                           setEditSchoolForm((current) => ({
@@ -220,8 +220,8 @@ function BasicEducationSetup() {
                         id={"curriculum-preferred"}
                         title={"Select preferred curriculum"}
                         options={curriculums}
-                        selected={curriculums.find((curriculum)=>curriculum.value == school.curriculum) || ''}
-                        value={editSchoolForm.curriculum}
+                        selected={editSchoolForm.curriculum}
+                        value={school.curriculum}
                         onChange={(value) => {
                           setEditSchoolForm((current) => ({
                             ...current,

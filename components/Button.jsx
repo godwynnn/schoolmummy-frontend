@@ -51,7 +51,7 @@ function Button({
       size={size}
       // Force inline layout, like a regular <button>
       className={`
-        inline-flex items-center justify-center max-w-max px-10 normal-case text-xs cursor-pointer
+        inline-flex items-center justify-center max-w-max px-5 normal-case text-xs cursor-pointer
         disabled:bg-${color}-200 disabled:hover:bg-${color}-200 disabled:shadow-none disabled:cursor-default
         ${variantStyles[variant]}
         ${className}

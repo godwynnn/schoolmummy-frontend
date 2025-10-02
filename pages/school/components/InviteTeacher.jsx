@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from "react";
-import Input from "../Input";
-import Button from "../Button";
-import CustomSelect from "../CustomSelect";
-import { POST } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useModalContext } from "../../contexts/ModalContext";
+import { useState } from "react";
+import Button from "../../../components/Button";
+import Input from "../../../components/Input";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { useModalContext } from "../../../contexts/ModalContext";
+import { POST } from "../../../utils/request";
+import toastMessage from "../../../utils/toast";
 
 function InviteTeacher({ school }) {
   const {
@@ -24,7 +23,7 @@ function InviteTeacher({ school }) {
     e.preventDefault();
     setIsLoading(() => true);
     POST({
-      url: "/academy/teacher/invite",
+      url: "/academy/invite-teacher",
       body: inviteTeacherForm,
     })
       .then((response) => {
@@ -32,7 +31,7 @@ function InviteTeacher({ school }) {
         if (response["status"] == "success") {
           toastMessage("success", "Invitation sent successfully");
           setModalStatus(()=>({isOpen:false}))
-        } else if (response.error == "error") {
+        } else if (response.error) {
           toastMessage("error", response["error"]);
         }
       })

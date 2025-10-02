@@ -6,8 +6,8 @@ import Tab from "@mui/material/Tab";
 import { useEffect, useState } from "react";
 import CircularLoading from "../../components/CircularLoading";
 import Teachers from "../../components/job/Teachers";
-import MyJobs from "../../components/school/MyJobs";
 import { GET } from "../../utils/request";
+import MyJobs from "./components/MyJobs";
 
 export default function Jobs() {
   const [value, setValue] = useState("1");

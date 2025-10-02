@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useState } from "react";
 import { GET } from "../../utils/request";
 import { useUserContext } from "../UserContext";
 
@@ -18,11 +18,11 @@ export const ClassesContextProvider = ({ children }) => {
         }
     }
 
-    useEffect(() => {
-        if (user) {
-            getClasses()
-        }
-    }, [user])
+    // useEffect(() => {
+    //     if (user) {
+    //         getClasses()
+    //     }
+    // }, [user])
 
     return (
         <ClassesContext.Provider value=

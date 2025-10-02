@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from "react";
-import Button from "../Button";
 import { AddOutlined } from "@mui/icons-material";
-import LinkButton from "../LinkButton";
-import { GET } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import JobCard from "../job/JobCard";
-import CircularLoading from "../CircularLoading";
+import { useEffect, useState } from "react";
+import CircularLoading from "../../../components/CircularLoading";
+import JobCard from "../../../components/job/JobCard";
+import LinkButton from "../../../components/LinkButton";
+import { GET } from "../../../utils/request";
+import toastMessage from "../../../utils/toast";
 
 function MyJobs() {
   const [jobs, setJobs] = useState(null);

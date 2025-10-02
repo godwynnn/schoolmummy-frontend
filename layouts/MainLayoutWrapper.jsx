@@ -2,7 +2,6 @@ import "react-toastify/dist/ReactToastify.css";
 import { InvoicesContextProvider } from "../contexts/InvoicesContext";
 import { PlanContextProvider } from "../contexts/PlanContext";
 import { CampusesContextProvider } from "../contexts/school/CampusesContext";
-import { ClassesContextProvider } from "../contexts/school/ClassesContext";
 import { DashboardContextProvider } from "../contexts/school/DashboardContext";
 import { SchoolProfilesContextProvider } from "../contexts/school/SchoolProfilesContext";
 import { StudentsContextProvider } from "../contexts/school/StudentsContext";
@@ -15,7 +14,6 @@ function MainLayoutWrapper() {
     <>
       <SchoolProfilesContextProvider>
         <StudentsContextProvider>
-          <ClassesContextProvider>
             <TeachersContextProvider>
               <TeacherProfilesContextProvider>
                 <CampusesContextProvider>
@@ -29,7 +27,6 @@ function MainLayoutWrapper() {
                 </CampusesContextProvider>
               </TeacherProfilesContextProvider>
             </TeachersContextProvider>
-          </ClassesContextProvider>
         </StudentsContextProvider>
       </SchoolProfilesContextProvider>
     </>

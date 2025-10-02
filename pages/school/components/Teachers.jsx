@@ -1,11 +1,9 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import TeacherItem from "./TeacherItem";
-import { useModalContext } from "../../contexts/ModalContext";
-import Button from "../Button";
+import { useState } from "react";
+import Button from "../../../components/Button";
+import SearchInput from "../../../components/SearchInput";
+import { useModalContext } from "../../../contexts/ModalContext";
 import InviteTeacher from "./InviteTeacher";
-import SearchInput from "../SearchInput";
-import { UserPlusIcon } from "@heroicons/react/24/outline";
+import TeacherItem from "./TeacherItem";
 
 function Teachers({ teachers, campus, school }) {
   const { setModalStatus } = useModalContext();

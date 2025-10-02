@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../components/CircularLoading";
-import TeacherProfile from "../../components/school/TeacherProfile";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { UseCampusesContext } from "../../contexts/school/CampusesContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
+import TeacherProfile from "./components/TeacherProfile";
 
 function Teacher() {
   const { schoolProfiles } = useSchoolProfilesContext();
@@ -26,7 +26,7 @@ function Teacher() {
 
     useEffect(() => {
       submitRequest({
-        url: "/academy/teacher",
+        url: "/academy/teacher-school-profile",
         method: "GET",
         params: { teacher_id: teacherId,school_id:schoolId },
         setIsLoading,

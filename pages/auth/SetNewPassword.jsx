@@ -1,17 +1,17 @@
-import React, { useState } from "react";
-import Input from "../../components/Input";
+import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import toastMessage from "../../utils/toast";
 import Button from "../../components/Button";
-import { POST } from "../../utils/request";
+import Input from "../../components/Input";
 import { useLoadingContext } from "../../contexts/LoadingContext";
+import { POST } from "../../utils/request";
+import toastMessage from "../../utils/toast";
 
 function SetNewPassword() {
   document.title = "Set New Password - SchoolMummy";
 
   const navigate = useNavigate();
   const { state } = useLocation();
-  const [confirmCodeForm, setNewPasswordForm] = useState({
+  const [newPasswordForm, setNewPasswordForm] = useState({
     code: state.code,
     password: "",
     email: state.email,
@@ -21,7 +21,7 @@ function SetNewPassword() {
     e.preventDefault();
     setIsLoading(true);
 
-    POST({ url: "/auth/set-password", body: confirmCodeForm })
+    POST({ url: "/auth/set-password", body: newPasswordForm })
       .then((response) => {
         if (response.status == "success") {
           toastMessage("success", "Password changed successfully");
@@ -59,6 +59,7 @@ function SetNewPassword() {
               type={"password"}
               name={"password"}
               required={"1"}
+              value={newPasswordForm.password}
             ></Input>
           </div>
           <div>

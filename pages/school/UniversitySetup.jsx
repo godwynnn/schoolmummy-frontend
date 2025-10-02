@@ -22,8 +22,7 @@ function UniversitySetup() {
   useEffect(() => {
     getSections();
   }, []);
-  const [gender, setGenders] = useState({
-    options: [
+  const [gender, setGenders] = useState([
       {
         value: "male",
         title: "Male",
@@ -37,10 +36,9 @@ function UniversitySetup() {
         title: "Mixed",
       },
     ],
-  });
+  );
 
-  const [modes, setModes] = useState({
-    options: [
+  const [modes, setModes] = useState([
       {
         value: "day",
         title: "Day",
@@ -54,7 +52,7 @@ function UniversitySetup() {
         title: "Both",
       },
     ],
-  });
+  );
   const [editSchoolForm, setEditSchoolForm] = useState({
     name: "",
     sections: "",

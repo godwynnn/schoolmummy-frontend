@@ -1,14 +1,10 @@
-import React from "react";
-import Button from "../Button";
-import LinkButton from "../LinkButton";
-import { ENDPOINT } from "../../utils/env";
 import { Link } from "react-router-dom";
-import { Switch } from "@mui/material";
-import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
-import { PUT } from "../../utils/request";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import toastMessage from "../../utils/toast";
-import FeatureUpgradeWrapper from "../FeatureUpgradeWrapper";
+import LinkButton from "../../../components/LinkButton";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { useSchoolProfilesContext } from "../../../contexts/school/SchoolProfilesContext";
+import { ENDPOINT } from "../../../utils/env";
+import { PUT } from "../../../utils/request";
+import toastMessage from "../../../utils/toast";
 
 function SchoolSettings({ school }) {
   const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
@@ -41,7 +37,7 @@ function SchoolSettings({ school }) {
 
   return (
     <section className="">
-      <div className="border-gray-100  border rounded-3xl p-5 flex flex-col gap-3 capitalize">
+      <div className="border-gray-100  border rounded-3xl p-5 flex flex-col gap-3 capitalize text-sm">
         <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
           <p className="font-semibold text-sm bg-blue-50 p-1 px-2 rounded-lg">
             Profile
@@ -54,7 +50,7 @@ function SchoolSettings({ school }) {
           <p className="font-semibold">Motto:</p> <p>{school?.motto}</p>
         </div>
         <div className="flex flex-wrap gap-5">
-          <p className="font-semibold">Location:</p> <p>{school?.location}</p>
+          <p className="font-semibold">Country:</p> <p>{school?.country}</p>
         </div>
         <div className="flex flex-wrap gap-5">
           <p className="font-semibold">Gender Accepted:</p> <p>{school?.gender}</p>
@@ -63,8 +59,8 @@ function SchoolSettings({ school }) {
           <p className="font-semibold ">Mode:</p> <p>{school?.mode}</p>
         </div>
         <div className="flex flex-wrap gap-5">
-          <p className="font-semibold">Sections:</p>{" "}
-          <p>{school?.sections.map((section) => section.name).join(", ")}</p>
+          <p className="font-semibold">Delivery Mode:</p>{" "}
+          <p>{school?.delivery_mode}</p>
         </div>
         <div>
           <p className="font-semibold ">Logo:</p>{" "}
@@ -89,7 +85,7 @@ function SchoolSettings({ school }) {
               </>
             ) : (
                 <Link
-                    to={`/school/change-logo/${school.id}`}
+                    to={`/schools/change-logo/${school.id}`}
                     className={
                       "bg-transparent border border-blue-600 rounded-lg text-sm  p-2 text-blue-600 hover:bg-blue-50"
                     }

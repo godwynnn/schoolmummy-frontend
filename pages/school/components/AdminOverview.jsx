@@ -1,13 +1,5 @@
-import {
-  BriefcaseIcon,
-  BuildingOfficeIcon,
-  UserIcon,
-  UsersIcon,
-} from "@heroicons/react/24/outline";
-import React from "react";
-import { Link } from "react-router-dom";
-import OverviewCard from "../OverviewCard";
 import { PersonOutline, School } from "@mui/icons-material";
+import OverviewCard from "../../../components/OverviewCard";
 
 function AdminOverview({ students_count, teachers_count }) {
   return (

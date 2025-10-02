@@ -1,13 +1,12 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import Button from "../../components/Button";
+import CustomSelect from "../../components/CustomSelect";
 import Input from "../../components/Input";
-import { Link, useNavigate } from "react-router-dom";
+import { useAnonymousUserContext } from "../../contexts/AnonymousUserContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import CustomSelect from "../../components/CustomSelect";
-import Button from "../../components/Button";
-import { useUserContext } from "../../contexts/UserContext";
-import { useAnonymousUserContext } from "../../contexts/AnonymousUserContext";
 
 function Signup() {
   const { setIsLoading } = useLoadingContext();
@@ -22,8 +21,8 @@ function Signup() {
     gender: "",
     date_of_birth:''
   });
-  const [gender, setGenders] = useState({
-    options: [
+  const [gender, setGenders] = useState(
+    [
       {
         value: "male",
         title: "Male",
@@ -33,7 +32,7 @@ function Signup() {
         title: "Female",
       },
     ],
-  });
+  );
 
   const [btnDisabled, setBtnStatus] = useState(true);
 
