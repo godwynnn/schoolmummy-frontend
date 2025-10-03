@@ -153,6 +153,7 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
             id={"country"}
             title={"Select country"}
             selected={schoolForm?.country}
+            value={schoolForm?.country}
             options={countries}
             onChange={(value) => {
               setSchoolForm((current) => ({

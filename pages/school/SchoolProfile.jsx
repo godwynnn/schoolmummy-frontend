@@ -47,10 +47,19 @@ export default function SchoolProfile() {
   };
 
   return (
-    <section className="">
+    <section className="md:p-3 p-2">
+            
+          <div className="p-2">
+            <div>
+              <span className="text-gray-500">School Profile</span>
+            </div>
+            <div className="container pb-3">
+              <p className="text-xl font-semibold ">{school?.name}</p>
+            </div>
+          </div>
       <div className="border-gray-100  border rounded-3xl p-5 flex flex-col gap-3 capitalize text-sm">
         <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
-          <p className="font-semibold text-sm bg-blue-50 p-1 px-2 rounded-lg">
+          <p className="font-semibold text-sm text-gray-600">
             Profile
           </p>
         </div>

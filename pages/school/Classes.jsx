@@ -4,29 +4,32 @@ import EditIcon from "@mui/icons-material/Edit";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { Dropdown, DropdownItem } from "flowbite-react";
 import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 import Button from "../../components/Button";
+import CircularLoading from "../../components/CircularLoading";
+import { useModalContext } from "../../contexts/ModalContext";
+import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { submitRequest } from "../../utils/submitRequest";
+import AddClassesForm from "./components/AddClassesForm";
 
 const Classes = () => {
-  const [classes, setClasses] = useState([]);
+  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
+  const [school, setSchool] = useState(null);
+  const params = useParams();
+  const schoolId = params.sid;
+  const { setModalStatus } = useModalContext();
+
+  document.title = "Classes - SchoolMummy";
 
   useEffect(() => {
-    fetchClasses();
-  }, []);
-
-  const fetchClasses = async () => {
-    try {
-      submitRequest({
-        url: "/classes/",
-        method: "GET",
-        onSuccess: (res) => {
-          setClasses(res || []);
-        },
-      });
-    } catch (error) {
-      console.error("Error fetching classes:", error);
+    if (schoolProfiles) {
+      setSchool(
+        (_) =>
+          schoolProfiles.find((profile) => profile.school.id == schoolId)
+            ?.school
+      );
     }
-  };
+  }, [schoolId, schoolProfiles]);
 
   const handleRename = async (cls) => {
     const newName = prompt("Enter new class name:", cls.name);
@@ -61,47 +64,74 @@ const Classes = () => {
   return (
     <div className="p-6">
       {/* Header */}
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">Classes</h1>
-        <Button
-          to="/create-class"
-          className=""
-          text={"+ Add Class"}
-        >
-          
-        </Button>
+
+      <div>
+        <span className="text-gray-500">School Classes</span>
+      </div>
+      <div className="container pb-3">
+        <p className="text-xl font-semibold ">{school?.name}</p>
       </div>
 
-      {/* Classes List */}
-      <div className="grid gap-4">
-        {classes.length > 0 ? (
-          classes.map((cls) => (
-            <div
-              key={cls.id}
-              className="flex justify-between items-center bg-white shadow p-4 rounded-lg"
-            >
-              <span className="text-lg font-medium">{cls.name}</span>
-              <Dropdown
-                inline
-                label={<MoreVertIcon />}
-                arrowIcon={false}
-                placement="left-start"
-              >
-                <DropdownItem onClick={() => handleRename(cls)}>
-                  <EditIcon fontSize="small" className="mr-2" />
-                  Rename
-                </DropdownItem>
-                <DropdownItem onClick={() => handleDelete(cls.id)}>
-                  <DeleteIcon fontSize="small" className="mr-2 text-red-500" />
-                  Delete
-                </DropdownItem>
-              </Dropdown>
-            </div>
-          ))
-        ) : (
-          <p className="text-gray-500">No classes available. Add one!</p>
-        )}
-      </div>
+      {school != null ? (
+        <>
+          <div className="flex justify-end mb-6">
+          
+
+            <Button
+              onClick={() =>
+                setModalStatus(() => ({
+                  isOpen: true,
+                  content: (
+                    <AddClassesForm
+                      school={school}
+                      setSchoolProfiles={setSchoolProfiles}
+                    />
+                  ),
+                  title: "Add Class",
+                }))
+              }
+              className=""
+              text={"+ Add Class"}
+            ></Button>
+          </div>
+
+          {/* Classes List */}
+          <div className="grid gap-4">
+            {school.classes.length > 0 ? (
+              school.classes.map((cls) => (
+                <div
+                  key={cls.id}
+                  className="flex justify-between items-center bg-white shadow p-4 rounded-lg"
+                >
+                  <span className="text-lg font-medium">{cls.name}</span>
+                  <Dropdown
+                    inline
+                    label={<MoreVertIcon />}
+                    arrowIcon={false}
+                    placement="left-start"
+                  >
+                    <DropdownItem onClick={() => handleRename(cls)}>
+                      <EditIcon fontSize="small" className="mr-2" />
+                      Rename
+                    </DropdownItem>
+                    <DropdownItem onClick={() => handleDelete(cls.id)}>
+                      <DeleteIcon
+                        fontSize="small"
+                        className="mr-2 text-red-500"
+                      />
+                      Delete
+                    </DropdownItem>
+                  </Dropdown>
+                </div>
+              ))
+            ) : (
+              <p className="text-gray-500">No school. available. Add one!</p>
+            )}
+          </div>
+        </>
+      ) : (
+        <CircularLoading />
+      )}
     </div>
   );
 };

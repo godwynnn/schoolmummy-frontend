@@ -16,7 +16,6 @@ function EditSchool() {
 
   const [editSchoolForm, setEditSchoolForm] = useState(null);
 
-  console.log(editSchoolForm)
 
   useEffect(() => {
     if (schoolProfiles) {
@@ -35,6 +34,7 @@ function EditSchool() {
         mode: school?.mode,
         gender: school?.gender,
         motto: school?.motto,
+        country:school?.country,
         school_id: school?.id,
         category:school?.category,
         delivery_mode:school?.delivery_mode,
@@ -55,6 +55,7 @@ function EditSchool() {
       url: "/academy/schools",
       data: editSchoolForm,
       method: "PUT",
+      asJson:false,
       setIsLoading,
       onSuccess: (response) => {
         setIsLoading(() => false);
@@ -79,9 +80,9 @@ function EditSchool() {
 
   return (
     <section className="">
-      <div className="border-b border-b-gray-200 pb-3 mb-10 w-full">
+      {/* <div className="border-b border-b-gray-200 pb-3 mb-10 w-full">
         <p className="text-lg">Edit School</p>
-      </div>
+      </div> */}
       <div className="mt-5">
         <div className="flex items-center flex-col">
           <div

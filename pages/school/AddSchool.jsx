@@ -35,6 +35,7 @@ function AddSchool() {
       url: "/academy/schools",
       data: addSchoolForm,
       method: "POST",
+      asJson:false,
       setIsLoading,
       onSuccess: (response) => {
         setIsLoading(() => false);

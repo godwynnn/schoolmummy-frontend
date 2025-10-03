@@ -12,7 +12,7 @@ export const submitRequest = async ({
   method = "POST", // GET, POST, PUT, PATCH, DELETE
   data = null,
   params = null, // query params for GET
-  asJson = false, // toggle JSON vs FormData
+  asJson = true, // toggle JSON vs FormData
   onSuccess,
   onError,
   setIsLoading,
