@@ -6,7 +6,6 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function TeacherItem({ teacher, school }) {
   const { user } = useUserContext();
-  console.log(teacher);
   return (
     <div className="border-b border-gray-200 w-full">
       <Link

@@ -23,7 +23,7 @@ function AssignCampus() {
   const teacherId = params.tid;
   const schoolId = params.sid;
   const [campusesList, setCampusesList] = useState("");
-  const [teacherCampuses, setTeacherCampuses] = useState([]);
+  const [teacherCampuses, setTeacherCampuses] = useState(null);
   const [assignCampusForm, setAssignCampusForm] = useState({
     campus_ids: "",
     teacher_id: teacherId,
@@ -33,26 +33,25 @@ function AssignCampus() {
   document.title = 'Assign Campus - SchoolMummy'
   useEffect(() => {
     if (campuses && teacherSchoolProfile) {
-      setTeacherCampuses((_) => ({
-        options:teacherSchoolProfile.campus_profiles.map((campus) => ({ value: campus.campus.id, title: campus.campus.name })),
-      }));
+      setTeacherCampuses((_) => (
+        teacherSchoolProfile.campus_profiles.map((campus) => campus.campus.id) || []));
     }
   }, [teacherSchoolProfile, campuses]);
 
   useEffect(() => {
     if (schoolProfiles) {
       setSchool(
-        () => schoolProfiles.find((school, _) => school?.school?.id == schoolId)?.school
+        () => schoolProfiles.find((school, _) => school?.id == schoolId)
       );
     }
   }, [schoolProfiles]);
 
 
   useEffect(() => {
-    if (school) {
-      setAssignCampusForm((current) => ({ ...current, school_id: school.id }));
+    if (teacherSchoolProfile && teacherCampuses) {
+      setAssignCampusForm((current) => ({ ...current, campus_ids:teacherCampuses }));
     }
-  }, [teacherSchoolProfile]);
+  }, [teacherSchoolProfile, teacherCampuses]);
 
   // useEffect(() => {
   //   if (teacherSchoolProfile) {
@@ -68,7 +67,7 @@ function AssignCampus() {
         .map((campus, _) =>
           campusesList.push({ value: campus.id, title: campus.name })
         );
-      setCampusesList(() => ({ options: campusesList }));
+      setCampusesList(() => (campusesList));
     }
   }, [school]);
 
@@ -111,7 +110,7 @@ function AssignCampus() {
     e.preventDefault();
 
     POST({
-      url: "/academy/teacher/assign-campus",
+      url: "/academy/assign-campus",
       body: assignCampusForm,
     })
       .then((response) => {
@@ -147,7 +146,7 @@ function AssignCampus() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {teacherSchoolProfile && campusesList ? (
+              {teacherSchoolProfile && campusesList && teacherCampuses ? (
                 <form
                   method="post"
                   id="application-form"
@@ -181,10 +180,11 @@ function AssignCampus() {
                       <CustomSelect
                         label={"Select Campus"}
                         name={"campus"}
-                        multiple={true}
+                        multiple
                         id={"campus"}
                         title={"Select Campus"}
                         options={campusesList}
+                        value={assignCampusForm.campus_ids}
                         selected={teacherCampuses}
                         onChange={(value) =>
                           setAssignCampusForm((current) => ({

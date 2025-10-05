@@ -9,7 +9,6 @@ import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
-import { UseStudentsContext } from "../../contexts/school/StudentsContext";
 import { GET } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import StudentProfile from "./components/StudentProfile";
@@ -17,10 +16,10 @@ import StudentReports from "./components/StudentReports";
 
 function Student() {
   const { schoolProfiles } = useSchoolProfilesContext();
-  const { studentsProfiles } = UseStudentsContext();
   const [school, setSchool] = useState(null);
   const [studentProfile, setStudentProfile] = useState(null);
   const [reports, setReports] = useState(null);
+  const [campus, setCampus] = useState(false);
 
   const params = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -30,19 +29,27 @@ function Student() {
 
   // Get tab from URL or default to profile
   const tabFromUrl = searchParams.get("tab") || "profile";
-  const [activeTab, setActiveTab] = useState(tabFromUrl || 'profile');
+  const [activeTab, setActiveTab] = useState(tabFromUrl || "profile");
+
+  useEffect(() => {
+    if (school && studentProfile) {
+      setCampus((_) =>
+        school.campuses.find((campus) => campus.id == studentProfile.campus)
+      );
+    }
+  }, [school, studentProfile]);
 
   useEffect(() => {
     if (school) {
-      setStudentProfile(
-        school.students.find((s) => s.id == studentId) || null
-      );
+      setStudentProfile(school.students.find((s) => s.id == studentId) || null);
     }
   }, [school, studentId]);
 
   useEffect(() => {
     if (schoolProfiles) {
-      setSchool(schoolProfiles.find((profile) => profile.school.id == schoolId)?.school || null);
+      setSchool(
+        schoolProfiles.find((profile) => profile.id == schoolId) || null
+      );
     }
   }, [schoolProfiles, schoolId]);
 
@@ -71,8 +78,12 @@ function Student() {
     {
       label: "Profile",
       value: "profile",
-      content: studentProfile ? (
-        <StudentProfile studentProfile={studentProfile} school={school} />
+      content: studentProfile && campus ? (
+        <StudentProfile
+          studentProfile={studentProfile}
+          school={school}
+          campus={campus}
+        />
       ) : (
         <CircularLoading />
       ),
@@ -111,7 +122,9 @@ function Student() {
             key={value}
             value={value}
             onClick={() => setActiveTab(value)}
-            className={`${activeTab === value ? "text-teal-700" : ""} w-max text-sm p-2`}
+            className={`${
+              activeTab === value ? "text-teal-700" : ""
+            } w-max text-sm p-2`}
           >
             {label}
           </Tab>

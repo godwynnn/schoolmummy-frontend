@@ -1,8 +1,7 @@
-import React from "react";
-import { useUserContext } from "../../contexts/UserContext";
+import CircularLoading from "../../components/CircularLoading";
 import SchoolCard from "../../components/teacher/SchoolCard";
 import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
-import CircularLoading from "../../components/CircularLoading";
+import { useUserContext } from "../../contexts/UserContext";
 
 function Schools() {
   const { user } = useUserContext();
@@ -20,7 +19,7 @@ function Schools() {
             teacherProfiles && teacherProfiles?.school_profiles.length > 0 ? (
               <div className="w-full flex flex-row flex-1 flex-wrap gap-2">
                 {teacherProfiles?.school_profiles.map((profile, index) => (
-                  <SchoolCard school={profile.school} key={profile.school.id} />
+                  <SchoolCard school={profile} key={profile.id} />
                 ))}
               </div>
             ) : (

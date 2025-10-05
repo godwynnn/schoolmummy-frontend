@@ -41,13 +41,13 @@ function School() {
 
   useEffect(() => {
     if (schoolProfiles) {
-      setSchool(() => schoolProfiles.find((s) => s.school.id == schoolId)?.school || '');
+      setSchool(() => schoolProfiles.find((s) => s.id == schoolId) || '');
     }
   }, [schoolProfiles, schoolId]);
   
   useEffect(() => {
     if (schoolProfiles) {
-      setTeacherSchoolProfile(() => schoolProfiles.find((s) => s.school.id == schoolId) || '');
+      setTeacherSchoolProfile(() => schoolProfiles.find((s) => s.id == schoolId) || '');
     }
   }, [schoolProfiles, schoolId]);
 

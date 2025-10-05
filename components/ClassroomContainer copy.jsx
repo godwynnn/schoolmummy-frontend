@@ -1,16 +1,8 @@
-import React, { useState } from "react";
-import {
-  Tabs,
-  TabsHeader,
-  TabsBody,
-  Tab,
-  TabPanel,
-} from "@material-tailwind/react";
-import { useUserContext } from "../contexts/UserContext";
-import CircularLoading from "./CircularLoading";
+import { useState } from "react";
 import useResizeObserver from "use-resize-observer";
-import UserAccountMenu from "./UserAccountMenu";
 import ChatContainer from "./ChatContainer";
+import CircularLoading from "./CircularLoading";
+import UserAccountMenu from "./UserAccountMenu";
 
 export default function ClassRoomContainer({
   profile,
@@ -33,7 +25,7 @@ export default function ClassRoomContainer({
               <div className="text-lg font-semibold text-white">
                 {profile.class.section.name} {profile.class.index}
               </div>
-              <div className="text-xs text-gray-500">{profile.school.name}</div>
+              <div className="text-xs text-gray-500">{profile.name}</div>
             </div>
           </div>
           <div className="">

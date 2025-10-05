@@ -99,7 +99,7 @@ function AddSchool() {
         { name: "premium", limit: -1 },
       ]}
       used={
-        schoolProfiles?.filter((profile) => profile.school.user.id == user.id)
+        schoolProfiles?.filter((profile) => profile.user.id == user.id)
           ?.length
       }
     />

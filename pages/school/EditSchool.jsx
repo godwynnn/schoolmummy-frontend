@@ -21,7 +21,7 @@ function EditSchool() {
     if (schoolProfiles) {
       setSchool(
         (_) =>
-          schoolProfiles.find((school) => school.school.id == schoolId)?.school
+          schoolProfiles.find((school) => school.id == schoolId)
       );
     }
   }, [schoolId, schoolProfiles]);

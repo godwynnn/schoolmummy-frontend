@@ -19,6 +19,7 @@ import AssignSubject from "../pages/school/AssignSubject";
 import Campus from "../pages/school/campus";
 import CampusSettings from "../pages/school/CampusSettings";
 import ChangeSchoolLogo from "../pages/school/ChangeSchoolLogo";
+import Class from "../pages/school/Class";
 import Classes from "../pages/school/Classes";
 import ReportPins from "../pages/school/components/ReportPins";
 import EditCampus from "../pages/school/EditCampus";
@@ -29,6 +30,7 @@ import InviteTeacher from "../pages/school/InviteTeacher";
 import JoinRequest from "../pages/school/JoinRequest";
 import MakeCampusAdmin from "../pages/school/MakeCampusAdmin";
 import School from "../pages/school/School";
+import SchoolInvitation from "../pages/school/schoolInvitation";
 import SchoolProfile from "../pages/school/SchoolProfile";
 import Schools from "../pages/school/Schools";
 import SetCampusLocation from "../pages/school/SetCampusLocation";
@@ -36,17 +38,16 @@ import SetUpSchool from "../pages/school/SetupSchool";
 import { SMS } from "../pages/school/sms";
 import Student from "../pages/school/Student";
 import StudentReport from "../pages/school/StudentReport";
+import { Subjects } from "../pages/school/Subjects";
 import Teacher from "../pages/school/Teacher";
 import UploadCampusPhoto from "../pages/school/UploadCampusPhoto";
 import UploadSchoolLogo from "../pages/school/UploadSchoolLogo";
 import Attendance from "../pages/teacher/Attendance";
 import Chat from "../pages/teacher/Chat";
-import Class from "../pages/teacher/Class";
 import Dashboard from "../pages/teacher/Dashboard";
 import EditProfessionalProfile from "../pages/teacher/EditProfessionalProfile";
 import Job from "../pages/teacher/Job";
 import JoinSchool from "../pages/teacher/JoinSchool";
-import SchoolInvitation from "../pages/teacher/schoolInvitation";
 import TeacherProfile from "../pages/teacher/TeacherProfile";
 
 const SchoolRoutes = (
@@ -65,6 +66,7 @@ const SchoolRoutes = (
         <Route index element={<Schools />} />
         <Route path="sms" element={<SMS />} />
         <Route path="classes/:sid" element={<Classes />} />
+        <Route path="subjects/:sid" element={<Subjects />} />
         <Route path="upload-logo/:sid" element={<UploadSchoolLogo />} />
         <Route path="change-logo/:sid" element={<ChangeSchoolLogo />} />
         <Route path="campus/upload-photo" element={<UploadCampusPhoto />} />
@@ -116,7 +118,7 @@ const SchoolRoutes = (
         <Route path="comingsoon" element={<ComingSoon />} />
       <Route path="school/student/profile/:caid/:stid" element={<Student />} />
       <Route path="view/teacher/:cid/:id" element={<Teacher />} />
-      <Route path="class/:spid/:cpid/:cid" element={<Class />} />
+      <Route path="class/:sid/:cid/:clid" element={<Class />} />
       <Route path="join-school" element={<JoinSchool />} />
       <Route path="profile" element={<TeacherProfile />} />
       <Route path="profile/edit" element={<EditProfessionalProfile />} />

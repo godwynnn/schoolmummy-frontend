@@ -1,10 +1,9 @@
 import { AddOutlined } from "@mui/icons-material";
-import React from "react";
-import { submitRequest } from "../../../utils/submitRequest";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { useSnackBarContext } from "../../../contexts/SnackBarContext";
-import toastMessage from "../../../utils/toast";
 import { useModalContext } from "../../../contexts/ModalContext";
+import { useSnackBarContext } from "../../../contexts/SnackBarContext";
+import { submitRequest } from "../../../utils/submitRequest";
+import toastMessage from "../../../utils/toast";
 
 function TeacherAddClassCard({ classroom, cls, profile, setClassroom }) {
   const { setIsLoading } = useLoadingContext();
@@ -18,7 +17,7 @@ function TeacherAddClassCard({ classroom, cls, profile, setClassroom }) {
       data: {
         classroom_id: classroom.id,
         class_id: cls.class.id,
-        school_id: profile.school.id,
+        school_id: profile.id,
         campus_id: cls.campus.id,
       },
       setIsLoading,
@@ -55,7 +54,7 @@ function TeacherAddClassCard({ classroom, cls, profile, setClassroom }) {
           {cls.class.section.name} {cls.class.index}
         </p>
         <p className="text-xs text-gray-600 text-ellipsis truncate w-[95%]">
-          {cls.campus.name} - {profile.school.name}
+          {cls.campus.name} - {profile.name}
         </p>
       </div>
       <div>

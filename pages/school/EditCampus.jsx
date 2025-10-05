@@ -40,7 +40,7 @@ function EditCampus() {
     if (schoolProfiles) {
       setSchool(
         (_) =>
-          schoolProfiles.find((profile) => profile?.school?.id == schoolId)
+          schoolProfiles.find((profile) => profile?.id == schoolId)
             ?.school
       );
     }

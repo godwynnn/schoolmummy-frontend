@@ -13,7 +13,7 @@ function ClassroomCard({ school, classProfile, campus }) {
             {classProfile?.class?.section?.name} {classProfile?.class?.index}
           </p>
           <p className="text-sm font-semibold text-gray-600">
-            {classProfile?.school?.name}
+            {classprofile?.name}
           </p>
           <p className="sm:text-xs font-semibold text-gray-600">
             {classProfile?.campus?.name}

@@ -1,4 +1,4 @@
-import { PeopleOutlined, SettingsOutlined } from "@mui/icons-material";
+import { NoteOutlined, PeopleOutlined, SettingsOutlined } from "@mui/icons-material";
 import { Link } from "react-router-dom";
 
 export default function SchoolTools({ school }) {
@@ -9,6 +9,13 @@ export default function SchoolTools({ school }) {
       icon: <PeopleOutlined className="text-green-600" />,
       url: `/schools/classes/${school.id}`,
       desc:"Class manager - add and remove classes"
+    },
+    {
+      title: "Subject Manager",
+      color: "border-purple-200",
+      icon: <NoteOutlined className="text-purple-600" />,
+      url: `/schools/subjects/${school.id}`,
+      desc:"Subject manager - add and remove subjects"
     },
     {
       title: "Profile",

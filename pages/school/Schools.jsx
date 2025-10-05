@@ -37,7 +37,7 @@ function Schools() {
               <div className="grid sm:grid-cols-2 gap-10 max-w-7xl mx-auto mt-10">
                 {schoolProfiles.map((school, index) => (
                   <SchoolCard
-                    school={school?.school}
+                    school={school}
                     key={school?.id}
                     user={user}
                   />

@@ -3,7 +3,6 @@ import { useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { UseCampusesContext } from "../../contexts/school/CampusesContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
@@ -11,13 +10,8 @@ import TeacherProfile from "./components/TeacherProfile";
 
 function Teacher() {
   const { schoolProfiles } = useSchoolProfilesContext();
-  const { campuses } = UseCampusesContext();
-  // const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   const [school, setSchool] = useState(null);
-  const [teacherCampuses, setTeacherCampuses] = useState(null);
   const [teacherSchoolProfile, setTeacherSchoolProfile] = useState(null);
-  const [teacherClasses, setTeacherClasses] = useState(null);
-  const [teacherProfiles, setTeacherProfiles] = useState(null);
   const params = useParams();
   const teacherId = params.id;
   const schoolId = params.sid;
@@ -43,7 +37,7 @@ function Teacher() {
 
   useEffect(() => {
     if (schoolProfiles) {
-      setSchool((_) => schoolProfiles.find((school) => school.school.id == schoolId)?.school);
+      setSchool((_) => schoolProfiles.find((school) => school.id == schoolId));
     }
   }, [schoolProfiles]);
 

@@ -27,7 +27,7 @@ document.title = `Report PINS - SchoolMummy`
       }).then((response) => {
         if (response.profile) {
           setCampus(() => response.profile.campus);
-          setSchool(() => response.profile.school);
+          setSchool(() => response.profile);
         } else if (response.error) {
           setCampus(() => false);
           setSchool(() => false);

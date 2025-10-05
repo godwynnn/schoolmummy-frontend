@@ -1,21 +1,21 @@
-import React, { useState, useEffect, useRef } from "react";
-import { Avatar, Button, TextInput } from "flowbite-react";
 import {
-  Send as SendIcon,
+  ArrowDownward as ArrowDownwardIcon,
   AttachFile as AttachFileIcon,
   Close as CloseIcon,
-  ArrowDownward as ArrowDownwardIcon,
+  Send as SendIcon,
 } from "@mui/icons-material";
-import useResizeObserver from "use-resize-observer";
-import { GET, POST } from "../../../utils/request";
-import CircularLoading from "../../../components/CircularLoading";
-import toastMessage from "../../../utils/toast";
+import { Avatar, Button, TextInput } from "flowbite-react";
+import React, { useEffect, useRef, useState } from "react";
 import {
-  FaFilePdf,
-  FaFileWord,
-  FaFilePowerpoint,
   FaFileExcel,
+  FaFilePdf,
+  FaFilePowerpoint,
+  FaFileWord,
 } from "react-icons/fa";
+import useResizeObserver from "use-resize-observer";
+import CircularLoading from "../../../components/CircularLoading";
+import { GET, POST } from "../../../utils/request";
+import toastMessage from "../../../utils/toast";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
@@ -31,7 +31,7 @@ const Chat = ({ profile }) => {
   const [newMessage, setNewMessage] = useState({
     text: "",
     file: "",
-    school: profile.school.id,
+    school: profile.id,
     campus: profile.campus.id,
     classroom_class: profile.class.id,
     sender: profile.user.id,
@@ -44,7 +44,7 @@ const Chat = ({ profile }) => {
         GET({
           url: "/classroom/classroom-messages",
           params: {
-            school_id: profile.school.id,
+            school_id: profile.id,
             campus_id: profile.campus.id,
             classroom_class: profile.class.id,
           },

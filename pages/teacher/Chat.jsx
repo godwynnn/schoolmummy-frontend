@@ -1,13 +1,11 @@
-import { useState, useEffect } from "react";
 import { PersonOutline } from "@mui/icons-material";
-import CircularLoading from "../../components/CircularLoading";
-import Assignments from "./components/Assignments";
-import ChatContainer from "../../components/ChatContainer";
-import UserAccountMenu from "../../components/UserAccountMenu";
-import ClassRoomContainer from "../../components/ClassroomContainer";
-import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import ChatContainer from "../../components/ChatContainer";
+import CircularLoading from "../../components/CircularLoading";
+import ClassRoomContainer from "../../components/ClassroomContainer";
 import InfoCard from "../../components/InfoCard";
+import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 export default function Chat() {
@@ -62,7 +60,7 @@ export default function Chat() {
     { title: "Profile", icon: PersonOutline, to: "/student/profile" },
   ];
   return data && profile ? (
-    !profile.school.unpaid_invoices ? (
+    !profile.unpaid_invoices ? (
       <ClassRoomContainer
         data={data}
         profile={profile}

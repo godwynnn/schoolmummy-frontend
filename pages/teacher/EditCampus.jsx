@@ -102,7 +102,7 @@ function EditCampus() {
   useEffect(() => {
     if (teacherProfiles) {
       setSchools(() =>
-        teacherProfiles.school_profiles.map((profile) => profile.school)
+        teacherProfiles.school_profiles.map((profile) => profile)
       );
       setSchool(
         (_) =>

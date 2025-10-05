@@ -17,7 +17,7 @@ export default function SchoolProfile() {
 
     useEffect(() => {
       if (schoolProfiles) {
-        setSchool(() => schoolProfiles.find((s) => s.school?.id == schoolId)?.school || '');
+        setSchool(() => schoolProfiles.find((s) => s?.id == schoolId) || '');
       }
     }, [schoolProfiles, schoolId]);
 

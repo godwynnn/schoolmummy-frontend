@@ -1,8 +1,4 @@
 // src/pages/Classes.jsx
-import DeleteIcon from "@mui/icons-material/Delete";
-import EditIcon from "@mui/icons-material/Edit";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
-import { Dropdown, DropdownItem } from "flowbite-react";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import Button from "../../components/Button";
@@ -11,6 +7,7 @@ import { useModalContext } from "../../contexts/ModalContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { submitRequest } from "../../utils/submitRequest";
 import AddClassesForm from "./components/AddClassesForm";
+import ClassItem from "./components/ClassItem";
 
 const Classes = () => {
   const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
@@ -25,8 +22,7 @@ const Classes = () => {
     if (schoolProfiles) {
       setSchool(
         (_) =>
-          schoolProfiles.find((profile) => profile.school.id == schoolId)
-            ?.school
+          schoolProfiles.find((profile) => profile.id == schoolId)
       );
     }
   }, [schoolId, schoolProfiles]);
@@ -99,30 +95,7 @@ const Classes = () => {
           <div className="grid gap-4">
             {school.classes.length > 0 ? (
               school.classes.map((cls) => (
-                <div
-                  key={cls.id}
-                  className="flex justify-between items-center bg-white shadow p-4 rounded-lg"
-                >
-                  <span className="text-lg font-medium">{cls.name}</span>
-                  <Dropdown
-                    inline
-                    label={<MoreVertIcon />}
-                    arrowIcon={false}
-                    placement="left-start"
-                  >
-                    <DropdownItem onClick={() => handleRename(cls)}>
-                      <EditIcon fontSize="small" className="mr-2" />
-                      Rename
-                    </DropdownItem>
-                    <DropdownItem onClick={() => handleDelete(cls.id)}>
-                      <DeleteIcon
-                        fontSize="small"
-                        className="mr-2 text-red-500"
-                      />
-                      Delete
-                    </DropdownItem>
-                  </Dropdown>
-                </div>
+             <ClassItem school={school} school_class={cls} />
               ))
             ) : (
               <p className="text-gray-500">No school. available. Add one!</p>

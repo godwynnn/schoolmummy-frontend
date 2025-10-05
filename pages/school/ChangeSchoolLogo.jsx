@@ -27,7 +27,7 @@ function ChangeSchoolLogo() {
   useEffect(() => {
     if (schoolProfiles) {
       setSchool(
-        () => schoolProfiles.find((s) => s.school.id == schoolId)?.school || ""
+        () => schoolProfiles.find((s) => s.id == schoolId) || ""
       );
     }
   }, [schoolProfiles, schoolId]);

@@ -1,19 +1,19 @@
-import React, { useEffect, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
-import useResizeObserver from "use-resize-observer";
 import {
-  Tabs,
-  TabsHeader,
-  TabsBody,
   Tab,
   TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
-import CircularLoading from "../../components/CircularLoading";
-import Report from "../../components/teacher/Reports";
-import OverviewCard from "../../components/OverviewCard";
 import { School } from "@mui/icons-material";
-import StudentsList from "../../components/teacher/StudentsList";
+import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import useResizeObserver from "use-resize-observer";
+import CircularLoading from "../../components/CircularLoading";
 import InfoCard from "../../components/InfoCard";
+import OverviewCard from "../../components/OverviewCard";
+import Report from "../../components/teacher/Reports";
+import StudentsList from "../../components/teacher/StudentsList";
 import { GET } from "../../utils/request";
 
 function Class() {
@@ -118,7 +118,7 @@ function Class() {
           </span>{" "}
           - {campusProfile?.campus?.name}
         </p>
-        <p className="text-sm"> {schoolProfile?.school?.name}</p>
+        <p className="text-sm"> {schoolprofile?.name}</p>
       </div>
       {schoolProfile ? (
         !schoolProfile.school.unpaid_invoices ? (

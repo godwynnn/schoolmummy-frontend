@@ -1,9 +1,9 @@
 import {
-    Tab,
-    TabPanel,
-    Tabs,
-    TabsBody,
-    TabsHeader,
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
@@ -168,7 +168,7 @@ function Campus() {
                 {campusProfile?.campus?.name}
               </span>
             </p>
-            <p className="text-sm"> {schoolProfile?.school?.name}</p>
+            <p className="text-sm"> {schoolprofile?.name}</p>
           </div>
           {!campusProfile.school.unpaid_invoices ? (
             <>

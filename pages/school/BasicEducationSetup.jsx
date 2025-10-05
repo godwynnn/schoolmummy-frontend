@@ -15,7 +15,7 @@ function BasicEducationSetup() {
   const params = useParams();
   const schoolId = params.id;
 
-  const [curriculums, setCurriculums] = useState([
+  const curriculums = [
     {
       value: "weec",
       title: "West African Curriculum (WAEC – British-based)",
@@ -57,7 +57,7 @@ function BasicEducationSetup() {
       value: "ib",
       title: "International Baccalaureate (IB)",
     },
-  ]);
+  ];
 
   const [modes, setModes] = useState([
     {
@@ -80,7 +80,7 @@ function BasicEducationSetup() {
     if (schoolProfiles) {
       setSchool(
         (_) =>
-          schoolProfiles.find((school) => school.school.id == schoolId)?.school
+          schoolProfiles.find((school) => school.id == schoolId)
       );
     }
   }, [schoolId, schoolProfiles]);
@@ -161,7 +161,7 @@ function BasicEducationSetup() {
             <p className="text-center text-2xl font-semibold mt-5">
               School Settings
             </p>
-            <p className="text-gray-500">Setup {school.name}</p>
+            <p className="text-gray-500">Setup {school?.name}</p>
 
             <div className="mt-4 p-3 w-full">
               {school != null && editSchoolForm != null ? (
