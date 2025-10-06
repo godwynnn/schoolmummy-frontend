@@ -5,7 +5,6 @@ import { CampusesContextProvider } from "../contexts/school/CampusesContext";
 import { ClassesContextProvider } from "../contexts/school/ClassesContext";
 import { DashboardContextProvider } from "../contexts/school/DashboardContext";
 import { SchoolProfilesContextProvider } from "../contexts/school/SchoolProfilesContext";
-import { StudentsContextProvider } from "../contexts/school/StudentsContext";
 import { TeachersContextProvider } from "../contexts/school/TeacherSchoolProfilesContext";
 import { TeacherProfilesContextProvider } from "../contexts/teacher/TeacherProfiles";
 import CBTLayout from "./CBTLayout";
@@ -15,7 +14,6 @@ function CBTWrapper() {
   return (
     <>
       <SchoolProfilesContextProvider>
-        <StudentsContextProvider>
           <ClassesContextProvider>
             <TeachersContextProvider>
               <TeacherProfilesContextProvider>
@@ -31,7 +29,6 @@ function CBTWrapper() {
               </TeacherProfilesContextProvider>
             </TeachersContextProvider>
           </ClassesContextProvider>
-        </StudentsContextProvider>
       </SchoolProfilesContextProvider>
     </>
   );
