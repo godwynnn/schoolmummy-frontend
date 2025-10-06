@@ -22,8 +22,7 @@ function Signup() {
     gender: "",
     date_of_birth:''
   });
-  const [gender, setGenders] = useState({
-    options: [
+  const gender = [
       {
         value: "male",
         title: "Male",
@@ -32,8 +31,7 @@ function Signup() {
         value: "female",
         title: "Female",
       },
-    ],
-  });
+    ]
 
   const [btnDisabled, setBtnStatus] = useState(true);
 
@@ -154,7 +152,6 @@ function Signup() {
             id={"gender-accepted"}
             title={"Select gender"}
             options={gender}
-            setOptions={setGenders}
             value={signupForm.gender}
             onChange={(value) => {
               setSignupForm((current) => ({

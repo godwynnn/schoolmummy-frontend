@@ -33,6 +33,7 @@ import MainLayoutWrapper from "../layouts/MainLayoutWrapper";
 import StudentLayout from "../layouts/StudentLayout";
 import MainRoutes from "../routes/MainRoutes";
 import ClassroomRoutes from "../routes/ClassroomRoutes";
+import CBTRoutes from "../routes/CBTRoutes";
 
 function App() {
   const { user } = useUserContext();
@@ -105,6 +106,7 @@ function App() {
             {TeacherJobRoutes}
             {GameRoutes}
             {AuthRoutes}
+            {CBTRoutes}
             {PaymentRoutes}
             {StudentRoutes}
           </Routes>

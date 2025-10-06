@@ -62,7 +62,7 @@ export const menuItems = (group) => {
         title: "CBT",
         icon1: ScoreOutlined,
         icon2: ScoreRounded,
-        to: "/schools/comingsoon",
+        to: "/cbt",
       },
       {
         title: "Game",
