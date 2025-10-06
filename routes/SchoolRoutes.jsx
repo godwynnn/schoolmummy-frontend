@@ -2,7 +2,7 @@
 import { Route } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
 import TeacherClassRoomLayout from "../layouts/ClassroomLayout";
-import MainLayoutWrapper from "../layouts/MainLayoutWrapper";
+import { SchoolWrapper } from "../layouts/SchoolWrapper";
 import CampusAttendance from "../pages/attendance/CampusAttendance";
 import ComingSoon from "../pages/ComingSoon";
 import CompetitionComingSoon from "../pages/competition/ComingSoon";
@@ -33,6 +33,7 @@ import School from "../pages/school/School";
 import SchoolInvitation from "../pages/school/schoolInvitation";
 import SchoolProfile from "../pages/school/SchoolProfile";
 import Schools from "../pages/school/Schools";
+import { SessionsManager } from "../pages/school/SessionsManager";
 import SetCampusLocation from "../pages/school/SetCampusLocation";
 import SetUpSchool from "../pages/school/SetupSchool";
 import { SMS } from "../pages/school/sms";
@@ -54,7 +55,7 @@ const SchoolRoutes = (
   <>
     <Route
       path="/"
-      element={<Authenticator element={<MainLayoutWrapper />} />}
+      element={<Authenticator element={<SchoolWrapper />} />}
     >
       {/* Teacher/Admin dashboard routes */}
       <Route path="dashboard" element={<Dashboard />} />
@@ -66,6 +67,7 @@ const SchoolRoutes = (
         <Route index element={<Schools />} />
         <Route path="sms" element={<SMS />} />
         <Route path="classes/:sid" element={<Classes />} />
+        <Route path="sessions/:sid" element={<SessionsManager />} />
         <Route path="subjects/:sid" element={<Subjects />} />
         <Route path="upload-logo/:sid" element={<UploadSchoolLogo />} />
         <Route path="change-logo/:sid" element={<ChangeSchoolLogo />} />

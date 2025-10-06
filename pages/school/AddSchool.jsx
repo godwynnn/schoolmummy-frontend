@@ -20,7 +20,7 @@ function AddSchool() {
     name: "",
     category: "",
     motto: "",
-    gender: "",
+    calendar_type: "",
     delivery_mode: "",
     logo: "",
   });

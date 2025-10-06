@@ -7,8 +7,8 @@ import ModalDialog from "../components/ModalDialog";
 import { useUserContext } from "../contexts/UserContext";
 import AllUserLayout from "../layouts/AllUserLayout";
 import GeneralLayout from "../layouts/GeneralLayout";
-import MainLayoutWrapper from "../layouts/MainLayoutWrapper";
 import Onboarding from "../layouts/Onboarding";
+import { SchoolWrapper } from "../layouts/SchoolWrapper";
 import StudentLayout from "../layouts/StudentLayout";
 import ComingSoon from "../pages/ComingSoon";
 import TeacherProfile from "../pages/job/TeacherProfile";
@@ -19,6 +19,7 @@ import Terms from "../pages/Terms";
 import AccountRoutes from "../routes/AccountRoutes";
 import AdminJobRoutes from "../routes/AdminJobRoute";
 import AuthRoutes from "../routes/AuthRoutes";
+import CBTRoutes from "../routes/CBTRoutes";
 import ClassroomRoutes from "../routes/ClassroomRoutes";
 import CommunityRoutes from "../routes/CommunityRoutes";
 import GameRoutes from "../routes/GameRoutes";
@@ -29,7 +30,6 @@ import StudentRoutes from "../routes/StudentRoutes";
 import TeacherJobRoutes from "../routes/TeacherJobRoutes";
 import { GET } from "../utils/request";
 import "./index.css";
-import CBTRoutes from "../routes/CBTRoutes";
 
 function App() {
   const { user } = useUserContext();
@@ -76,7 +76,7 @@ function App() {
               element={
                 user ? (
                   !user?.is_student ? (
-                    <MainLayoutWrapper />
+                    <SchoolWrapper />
                   ) : (
                     <StudentLayout />
                   )

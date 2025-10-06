@@ -21,18 +21,14 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
   const [btnDisabled, setBtnStatus] = useState(true);
 
   const { isLoading } = useLoadingContext();
-  const genders = [
+  const calendar_types = [
     {
-      value: "male",
-      title: "Male",
+      value: "term",
+      title: "Term",
     },
     {
-      value: "female",
-      title: "Female",
-    },
-    {
-      value: "mixed",
-      title: "Mixed",
+      value: "semester",
+      title: "Semester",
     },
   ];
 
@@ -203,17 +199,17 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
         <div className="mt-4 ">
           <CustomSelect
             required
-            label={"Gender accepted *"}
-            name={"gender-accepted"}
-            id={"gender-accepted"}
-            selected={schoolForm?.gender}
-            title={"Select accepted gender(s)"}
-            options={genders}
-            value={schoolForm.gender}
+            label={"Calendar type"}
+            name={"calendar_type"}
+            id={"calendar_type"}
+            selected={schoolForm?.calendar_type}
+            title={"Select calendar type"}
+            options={calendar_types}
+            value={schoolForm.calendar_type}
             onChange={(value) => {
               setSchoolForm((current) => ({
                 ...current,
-                gender: value,
+                calendar_type: value,
               }));
             }}
           ></CustomSelect>

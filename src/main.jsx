@@ -10,11 +10,12 @@ import { DashboardContextProvider } from "../contexts/DashboardContext.jsx";
 import LoadingContextProvider from "../contexts/LoadingContext.jsx";
 import { ModalContextProvider } from "../contexts/ModalContext.jsx";
 import { NavContextProvider } from "../contexts/NavContext.jsx";
+import { SemestersContextProvider } from "../contexts/SemestersContext.jsx";
+import { SessionsContextProvider } from "../contexts/SessionsContext.jsx";
 import { SnackBarContextProvider } from "../contexts/SnackBarContext.jsx";
 import { SubjectsContextProvider } from "../contexts/SubjectsContext.jsx";
 import { TermsContextProvider } from "../contexts/TermsContext.jsx";
 import { UserContextProvider } from "../contexts/UserContext.jsx";
-import { SectionsContextProvider } from "../contexts/school/SectionsContext.jsx";
 import App from "./App.jsx";
 
 createRoot(document.getElementById("root")).render(
@@ -24,7 +25,8 @@ createRoot(document.getElementById("root")).render(
         <TermsContextProvider>
           <SubjectsContextProvider>
             <ClassesContextProvider>
-              <SectionsContextProvider>
+              <SessionsContextProvider>
+                <SemestersContextProvider>
                 <ConfirmContextProvider>
                   <SnackBarContextProvider>
                     <ModalContextProvider>
@@ -40,7 +42,8 @@ createRoot(document.getElementById("root")).render(
                     </ModalContextProvider>
                   </SnackBarContextProvider>
                 </ConfirmContextProvider>
-              </SectionsContextProvider>
+                </SemestersContextProvider>
+              </SessionsContextProvider>
             </ClassesContextProvider>
           </SubjectsContextProvider>
         </TermsContextProvider>

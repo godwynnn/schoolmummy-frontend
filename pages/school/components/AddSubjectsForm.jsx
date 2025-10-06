@@ -15,14 +15,13 @@ function AddSubjectsForm({ school, setSchoolProfiles }) {
   const [newSubjectForm, setNewSubjectForm] = useState({
     name: "",
     code: "",
-    school_id:school.id,
+    school_id: school.id,
   });
   const [btnDisabled, setBtnStatus] = useState(true);
+  const [btn2Disabled, setBtn2Status] = useState(true);
   const { subjects, getSubjects } = useSubjectsContext();
   const { isLoading } = useLoadingContext();
-  const [subjectsForm, setSubjectsForm] = useState(
-    school.subjects.map((school_subject) => school_subject.id)
-  );
+  const [subjectsForm, setSubjectsForm] = useState([]);
   const { setModalStatus } = useModalContext();
 
   const { setIsLoading } = useLoadingContext();
@@ -96,7 +95,22 @@ function AddSubjectsForm({ school, setSchoolProfiles }) {
   }, [subjectsForm]);
 
   useEffect(() => {
+    let emptyFields = 0;
+    Object.entries(newSubjectForm).forEach((entry) => {
+      const [key, value] = entry;
+      if (value === "" && key != "code") {
+        emptyFields++;
+      }
+    });
+    if (emptyFields) setBtn2Status(() => true);
+    else setBtn2Status(() => false);
+  }, [newSubjectForm]);
+
+  useEffect(() => {
     getSubjects();
+    setSubjectsForm(() =>
+      school.subjects.map((school_subject) => school_subject.id)
+    );
   }, []);
 
   return subjects != null ? (
@@ -141,7 +155,6 @@ function AddSubjectsForm({ school, setSchoolProfiles }) {
                 className=""
                 placeholder={"Subject code"}
                 name="subject_code"
-                required
                 onChange={(value) => {
                   setNewSubjectForm((current) => ({
                     ...current,
@@ -154,7 +167,7 @@ function AddSubjectsForm({ school, setSchoolProfiles }) {
 
           <p className=" mt-10 text-center flex justify-center">
             <Button
-              disabled={btnDisabled}
+              disabled={btn2Disabled}
               className=""
               name="register"
               value="Register"
@@ -194,7 +207,7 @@ function AddSubjectsForm({ school, setSchoolProfiles }) {
           <p className=" mt-10 text-center">
             <Button
               // className=""
-              disabled={btnDisabled || isLoading}
+              disabled={btnDisabled}
               variant={"filled"}
               text={"Add subjects"}
             />

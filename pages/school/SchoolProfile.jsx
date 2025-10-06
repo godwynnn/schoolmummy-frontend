@@ -76,7 +76,7 @@ export default function SchoolProfile() {
           <p className="font-semibold">Gender Accepted:</p> <p>{school?.gender}</p>
         </div>
         <div className="flex flex-wrap gap-5 ">
-          <p className="font-semibold ">Mode:</p> <p>{school?.mode}</p>
+          <p className="font-semibold ">Calendar type:</p> <p>{school?.calendar_type}</p>
         </div>
         <div className="flex flex-wrap gap-5">
           <p className="font-semibold">Delivery Mode:</p>{" "}

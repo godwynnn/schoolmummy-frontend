@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useState } from "react";
 import { GET } from "../utils/request";
 import { useUserContext } from "./UserContext";
 
@@ -25,7 +25,7 @@ export const TermsContextProvider = ({ children }) => {
   // }, [user]);
 
   return (
-    <termsContext.Provider value={{ terms, setTerms }}>
+    <termsContext.Provider value={{ terms, getTerms }}>
       {children}
     </termsContext.Provider>
   );
