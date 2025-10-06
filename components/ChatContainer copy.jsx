@@ -1,15 +1,15 @@
-import React, { useState, useEffect, useRef } from "react";
-import useResizeObserver from "use-resize-observer";
-import { Button } from "flowbite-react";
 import { ArrowDownward as ArrowDownwardIcon } from "@mui/icons-material";
+import { Button } from "flowbite-react";
+import { useEffect, useRef, useState } from "react";
+import useResizeObserver from "use-resize-observer";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
+import { ENDPOINT } from "../utils/env";
 import { GET, POST } from "../utils/request";
 import toastMessage from "../utils/toast";
+import ChatInput from "./ChatInput";
 import ChatMessageList from "./ChatMessageList";
 import CircularLoading from "./CircularLoading";
-import ChatInput from "./ChatInput";
-import { ENDPOINT } from "../utils/env";
 
 const ChatContainer = ({ profile }) => {
   const [messages, setMessages] = useState(null);
@@ -17,7 +17,7 @@ const ChatContainer = ({ profile }) => {
   const [newMessage, setNewMessage] = useState({
     text: "",
     file: "",
-    school: profile.school.id,
+    school: profile.id,
     campus: profile.campus.id,
     classroom_class: profile.class.id,
     sender: profile.user.id,
@@ -113,7 +113,7 @@ const ChatContainer = ({ profile }) => {
       GET({
         url: "/classroom/classroom-messages",
         params: {
-          school_id: profile.school.id,
+          school_id: profile.id,
           campus_id: profile.campus.id,
           classroom_class: profile.class.id,
         },

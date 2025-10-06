@@ -1,11 +1,10 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import StudentItem from "./StudentItem";
+import { useState } from "react";
 import LinkButton from "../LinkButton";
-import UpgradeWrapper from "../UpgradeWrapper";
 import SearchInput from "../SearchInput";
+import UpgradeWrapper from "../UpgradeWrapper";
+import StudentItem from "./StudentItem";
 
-function StudentsList({ students, campusProfile }) {
+function StudentsList({ students, campus, school }) {
   const [filteredStudents, setFilteredStudents] = useState(students.map((student, _) =>({...student.user,...student,})));
 
   return (
@@ -21,14 +20,14 @@ function StudentsList({ students, campusProfile }) {
           />
           <div className="mt-10">
             {filteredStudents.map((student, _) => (
-              <StudentItem student={student} key={student.id} campus={campusProfile.campus} />
+              <StudentItem student={student} key={student.id} campus={campus} />
             ))}
           </div>
         </div>
       ) : (
         <>
           <div>No student found</div>
-          {campusProfile.campus && campusProfile.is_admin && (
+          {campus && (
             <div className="mt-5">
               <UpgradeWrapper
                 used={students?.length}
@@ -40,7 +39,7 @@ function StudentsList({ students, campusProfile }) {
                 element={
                   <LinkButton
                     text={"Add Student"}
-                    to={`/add-student/${campusProfile.campus?.school}/${campusProfile.campus?.id}`}
+                    to={`/add-student/${school?.id}/${campus?.id}`}
                     className="bg-blue-500 rounded-3xl hover:bg-blue-600 text-white p-2 text-sm px-5 shadow-lg"
                   />
                 }

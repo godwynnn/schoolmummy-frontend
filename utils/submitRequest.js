@@ -1,19 +1,24 @@
-// utils/submitRequest.js
 import { buildFormData } from "./buildFormData";
 import { DELETE, GET, POST, PUT } from "./request"; // your request layers
+
+// Normalize URL: remove leading/trailing slashes
+const normalizeUrl = (url) => {
+  if (!url) return "";
+  return url.replace(/^\/+|\/+$/g, ""); // strip leading + trailing slashes
+};
 
 export const submitRequest = async ({
   url,
   method = "POST", // GET, POST, PUT, PATCH, DELETE
   data = null,
   params = null, // query params for GET
-  asJson = false, // toggle JSON vs FormData
+  asJson = true, // toggle JSON vs FormData
   onSuccess,
   onError,
   setIsLoading,
   navigate,
-  retries = 1, // NEW: retry attempts
-  retryDelay = 1000, // NEW: delay between retries (ms)
+  retries = 1, // retry attempts
+  retryDelay = 1000, // delay between retries (ms)
 }) => {
   const attemptRequest = async (attempt = 0) => {
     try {
@@ -22,10 +27,13 @@ export const submitRequest = async ({
       let payload = null;
       let headersObj = { Accept: "application/json" };
 
+      // Normalize URL before processing
+      let normalizedUrl = "/" + normalizeUrl(url);
+
       // Handle GET query params
       if (method === "GET" && params) {
         const query = new URLSearchParams(params).toString();
-        url += (url.includes("?") ? "&" : "?") + query;
+        normalizedUrl += (normalizedUrl.includes("?") ? "&" : "?") + query;
       }
 
       // Handle payload for POST, PUT, PATCH, DELETE
@@ -42,7 +50,7 @@ export const submitRequest = async ({
       const requestMethod = { GET, POST, PUT, DELETE }[method] || POST;
 
       const response = await requestMethod({
-        url,
+        url: normalizedUrl,
         body: payload,
         headersObj,
         params,
@@ -57,7 +65,8 @@ export const submitRequest = async ({
     } catch (error) {
       // Retry only for network or 5xx errors
       const shouldRetry =
-        (!error.response || (error.response.status >= 500 && error.response.status < 600)) &&
+        (!error.response ||
+          (error.response.status >= 500 && error.response.status < 600)) &&
         attempt < retries;
 
       if (shouldRetry) {
@@ -65,9 +74,8 @@ export const submitRequest = async ({
         return attemptRequest(attempt + 1);
       }
 
-      // toastMessage("error", error.message || "Request failed");
       onError?.(error);
-      setIsLoading(()=>false)
+      setIsLoading?.(false);
       return null;
     } finally {
       setIsLoading?.(false);

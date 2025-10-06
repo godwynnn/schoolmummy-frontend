@@ -1,17 +1,13 @@
 import { CircularProgress } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import Button from "../../components/Button";
-import CustomSelect from "../../components/CustomSelect";
-import Input from "../../components/Input";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
-import { useSectionsContext } from "../../contexts/school/SectionsContext";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
-import { useUserContext } from "../../contexts/UserContext";
 import { PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
+import AddEditCampusForm from "./components/AddEditCampusForm";
 
 function EditCampus() {
   const {
@@ -19,99 +15,32 @@ function EditCampus() {
     setModalStatus,
   } = useModalContext();
   const { setSnackBarContext } = useSnackBarContext();
-
-  const { user, setUser } = useUserContext();
   const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(null);
   const params = useParams();
   const schoolId = params.sid;
   const campusId = params.cid;
-  const { sections, getSections } = useSectionsContext();
-  const [sectionsList, setSectionsList] = useState(null);
-  const [campusSections, setCampusSections] = useState(null);
-  const [gender, setGenders] = useState({
-    options: [
-      {
-        value: "male",
-        title: "Male",
-      },
-      {
-        value: "female",
-        title: "Female",
-      },
-      {
-        value: "mixed",
-        title: "Mixed",
-      },
-    ],
-  });
 
-  const [modes, setModes] = useState({
-    options: [
-      {
-        value: "day",
-        title: "Day",
-      },
-      {
-        value: "boarding",
-        title: "Boarding",
-      },
-      {
-        value: "both",
-        title: "Both",
-      },
-    ],
-  });
-
-  useEffect(() => {
-    getSections();
-  }, []);
-
-  useEffect(() => {
-    if (sections) {
-      let sectionsList = [];
-      sections.map((section, _) =>
-        sectionsList.push({ value: section.id, title: section.name })
-      );
-      setSectionsList(() => ({ options: sectionsList }));
-    }
-  }, [sections]);
+  const [EditCampusForm, setEditCampusForm] = useState(null);
 
   useEffect(() => {
     if (campus) {
-      let sectionsList = [];
-      campus.sections.map((section, _) =>
-        sectionsList.push({ value: section.id, title: section.name })
-      );
-      setCampusSections(() => ({ options: sectionsList }));
-
       setEditCampusForm((current) => ({
-        ...current,
         name: campus?.name,
-        mode: campus.mode,
-        gender: campus.gender,
+        country: campus?.country,
         campus_id: campus.id,
+        school_country: campus?.school_country,
         school_id: schoolId,
-        sections: campus.sections.map((section) => section.id),
       }));
     }
   }, [campus]);
-
-  const [EditCampusForm, setEditCampusForm] = useState({
-    name: "",
-    sections: "",
-    mode: "",
-    gender: "",
-    school: schoolId,
-    campus_id: campusId,
-  });
 
   useEffect(() => {
     if (schoolProfiles) {
       setSchool(
         (_) =>
-          schoolProfiles.find((profile) => profile?.school?.id == schoolId)
+          schoolProfiles.find((profile) => profile?.id == schoolId)
             ?.school
       );
     }
@@ -125,36 +54,9 @@ function EditCampus() {
     }
   }, [school, schoolProfiles, campus]);
 
-  useEffect(() => {
-    if (campus) {
-      setEditCampusForm((current) => ({
-        ...current,
-        name: campus?.name,
-        mode: campus.mode,
-        sections: campus.sections.map((section) => section.id),
-        gender: campus.gender,
-        campus_id: campus.id,
-      }));
-    }
-  }, [campus]);
 
   const navigate = useNavigate();
-
-  const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
   const { isLoading, setIsLoading } = useLoadingContext();
-
-  useEffect(() => {
-    let emptyFields = 0;
-    Object.entries(EditCampusForm).forEach((entry) => {
-      const [key, value] = entry;
-      if (!value) {
-        emptyFields++;
-      }
-    });
-
-    if (emptyFields) setSubmitBtnStatus(() => true);
-    else setSubmitBtnStatus(() => false);
-  }, [EditCampusForm]);
 
   const submitEditCampusForm = async (e) => {
     setIsLoading(() => true);
@@ -203,108 +105,13 @@ function EditCampus() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {campus && campusSections != null ? (
-                <form
-                  method="post"
-                  id="application-form"
-                  encType="multipart/form-data"
-                  className="register"
+              {campus && EditCampusForm != null ? (
+                <AddEditCampusForm
+                school={school}
+                  campusForm={EditCampusForm}
+                  setCampusForm={setEditCampusForm}
                   onSubmit={submitEditCampusForm}
-                >
-                  <div className="">
-                    <div className="col-xl-12 mt-4 ">
-                      <Input
-                        type="text"
-                        label={"Campus Name"}
-                        value={EditCampusForm.name}
-                        className=""
-                        name="campus-name"
-                        required
-                        onChange={(value) => {
-                          setEditCampusForm((current) => ({
-                            ...current,
-                            name: value,
-                          }));
-                        }}
-                      />
-                    </div>
-
-                    <div className="col-xl-12 mt-4 ">
-                      <CustomSelect
-                        multiple={1}
-                        label={"Sections"}
-                        required
-                        name={"sections"}
-                        selected={
-                          campusSections.options.length ? campusSections : false
-                        }
-                        id={"sections"}
-                        title={"Select Section"}
-                        options={sectionsList}
-                        onChange={(value) => {
-                          setEditCampusForm((current) => ({
-                            ...current,
-                            sections: value,
-                          }));
-                        }}
-                      ></CustomSelect>
-                    </div>
-                    <div className="mt-4 ">
-                      <CustomSelect
-                        required
-                        label={"Mode"}
-                        name={"mode"}
-                        id={"mode"}
-                        title={"Select Mode"}
-                        options={modes}
-                        setOptions={setModes}
-                        selected={{
-                          value: EditCampusForm.mode,
-                          title: EditCampusForm.mode,
-                        }}
-                        value={EditCampusForm.mode}
-                        onChange={(value) => {
-                          setEditCampusForm((current) => ({
-                            ...current,
-                            mode: value,
-                          }));
-                        }}
-                      ></CustomSelect>
-                    </div>
-                    <div className="mt-4 ">
-                      <CustomSelect
-                        label={"Gender accepted"}
-                        name={"gender-accepted"}
-                        required
-                        id={"gender-accepted"}
-                        title={"Select accepted gender(s)"}
-                        options={gender}
-                        setOptions={setGenders}
-                        selected={{
-                          value: campus.gender,
-                          title: campus.gender,
-                        }}
-                        value={EditCampusForm.gender}
-                        onChange={(value) => {
-                          setEditCampusForm((current) => ({
-                            ...current,
-                            gender: value,
-                          }));
-                        }}
-                      ></CustomSelect>
-                    </div>
-                  </div>
-
-                  <p className=" mt-10 text-center">
-                    <Button
-                      disabled={submitBtnDisabled}
-                      className=""
-                      name="register"
-                      value="Register"
-                      text={"Submit"}
-                    />
-                  </p>
-                </form>
+                />
               ) : (
                 <CircularProgress />
               )}

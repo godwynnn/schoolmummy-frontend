@@ -22,8 +22,7 @@ function OtherSchoolSetup() {
   useEffect(() => {
     getSections();
   }, []);
-  const [gender, setGenders] = useState({
-    options: [
+  const [gender, setGenders] = useState([
       {
         value: "male",
         title: "Male",
@@ -37,10 +36,9 @@ function OtherSchoolSetup() {
         title: "Mixed",
       },
     ],
-  });
+  );
 
-  const [modes, setModes] = useState({
-    options: [
+  const [modes, setModes] = useState([
       {
         value: "day",
         title: "Day",
@@ -54,7 +52,7 @@ function OtherSchoolSetup() {
         title: "Both",
       },
     ],
-  });
+  );
   const [editSchoolForm, setEditSchoolForm] = useState({
     name: "",
     sections: "",
@@ -69,7 +67,7 @@ function OtherSchoolSetup() {
     if (schoolProfiles) {
       setSchool(
         (_) =>
-          schoolProfiles.find((school) => school.school.id == schoolId)?.school
+          schoolProfiles.find((school) => school.id == schoolId)
       );
     }
   }, [schoolId, schoolProfiles]);

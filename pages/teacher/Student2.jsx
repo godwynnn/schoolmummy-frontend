@@ -1,8 +1,8 @@
 import { TrashIcon } from "@heroicons/react/20/solid";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import StudentProfile from "../.../pages/school/components//StudentProfile";
 import Button from "../../components/Button";
-import StudentProfile from "../../components/school/StudentProfile";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { UseStudentsContext } from "../../contexts/school/StudentsContext";
 

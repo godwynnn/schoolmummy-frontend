@@ -1,20 +1,15 @@
-import React, { useEffect, useState } from "react";
-import Button from "../Button";
-import { ArrowRightIcon, XMarkIcon } from "@heroicons/react/20/solid";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { POST } from "../../utils/request";
-import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
-import toastMessage from "../../utils/toast";
-import ConfirmDialog from "../ConfirmDialog";
-import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
+import { XMarkIcon } from "@heroicons/react/20/solid";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import CircularLoading from "../CircularLoading";
-import {
-  ArrowForwardOutlined,
-  ArrowRightOutlined,
-  InfoOutline,
-} from "@mui/icons-material";
-import InfoCard from "../InfoCard";
+import Button from "../../../components/Button";
+import CircularLoading from "../../../components/CircularLoading";
+import InfoCard from "../../../components/InfoCard";
+import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { useSchoolProfilesContext } from "../../../contexts/school/SchoolProfilesContext";
+import { useSnackBarContext } from "../../../contexts/SnackBarContext";
+import { submitRequest } from "../../../utils/submitRequest";
+import toastMessage from "../../../utils/toast";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function TeacherProfile({ teacherSchoolProfile, school }) {
@@ -23,9 +18,8 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
   const [teacherSubjects, setTeacherSubjects] = useState(null);
   const [teacherAdminCampuses, setTeacherAdminCampuses] = useState(null);
   const [schoolCampusProfiles, setSchoolCampusProfiles] = useState(null);
-  // const [schoolClassProfiles, setSchoolClassProfiles] = useState(null);
-  const {setSchoolProfiles } = useSchoolProfilesContext();
-
+  const { setSchoolProfiles } = useSchoolProfilesContext();
+  const { setSnackBarContext } = useSnackBarContext();
   const { setConfirmStatus } = useConfirmContext();
   const navigate = useNavigate();
 
@@ -45,16 +39,6 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
     }
   }, [teacherSchoolProfile]);
 
-  // useEffect(() => {
-  //   if (teacherSchoolProfile) {
-  //     if (teacherSchoolProfile.class_profiles.length > 0) {
-  //       setSchoolClassProfiles(
-  //         (current) => teacherSchoolProfile.class_profiles
-  //       );
-  //     }
-  //   }
-  // }, [teacherSchoolProfile]);
-
   useEffect(() => {
     if (teacherSchoolProfile) {
       if (teacherSchoolProfile.subjects?.length > 0) {
@@ -73,24 +57,29 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
 
   const removeTeacherFromSchool = () => {
     setIsLoading(() => true);
-    POST({
-      url: "/academy/teacher/remove",
-      body: { teacher_id: teacher.id, school_id: school.id },
-    })
-      .then((response) => {
+    submitRequest({
+      url: "/academy/remove-teacher",
+      data: { teacher_id: teacher.id, school_id: school.id },
+      method: "DELETE",
+      setIsLoading,
+      onSuccess: (response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-          toastMessage("success", "Teacher removed successfully");
+          setSnackBarContext(() => ({
+            isOpen: true,
+            message: "Teacher removed",
+          }));
           setSchoolProfiles((current) => response.profiles);
           navigate(`/schools/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
-      })
-      .catch((error) => {
+      },
+      onError: (error) => {
         toastMessage("error", error);
         setIsLoading(() => false);
-      });
+      },
+    });
   };
   return (
     <>
@@ -191,8 +180,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                   {teacherSchoolProfile.campus_profiles?.length
                     ? teacherSchoolProfile.class_profiles
                         .map(
-                          (class_profile, _) =>
-                            `${class_profile.class.section.name} ${class_profile.class.index}`
+                          (class_profile, _) => `${class_profile.class.name}`
                         )
                         .join(", ")
                     : "Not assigned"}

@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
-import toastMessage from "../../utils/toast";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useUserContext } from "../../contexts/UserContext";
-import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
+import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { submitRequest } from "../../utils/submitRequest";
+import toastMessage from "../../utils/toast";
 
 export default function SchoolInvitation() {
   const [invitation, setInvitation] = useState(null);
@@ -15,7 +15,7 @@ export default function SchoolInvitation() {
   const navigate = useNavigate();
   const params = useParams();
   const invitationId = params.iid;
-  const { setTeacherProfiles } = useTeacherProfilesContext();
+  const { setSchoolProfiles } = useSchoolProfilesContext();
 
   document.title = "Invitation - SchoolMummy";
 
@@ -49,7 +49,7 @@ export default function SchoolInvitation() {
             action === "accept" ? "accepted" : "rejected"
           } successfully`
         );
-        setTeacherProfiles(response.profiles);
+        setSchoolProfiles(response.profiles);
 
         if (response.is_accepted) {
           navigate(`/schools/${invitation.school.id}`);

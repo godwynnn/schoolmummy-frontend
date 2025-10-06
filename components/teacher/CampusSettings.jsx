@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from "react";
-import Button from "../Button";
-import LinkButton from "../LinkButton";
-import { GET } from "../../utils/request";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { GET } from "../../utils/request";
 import CircularLoading from "../CircularLoading";
+import LinkButton from "../LinkButton";
 
 function CampusSettings() {
   const params = useParams();
@@ -15,12 +14,12 @@ function CampusSettings() {
   useEffect(() => {
     if (campusId && schoolId) {
       GET({
-        url: "/academy/campus-profile",
+        url: "/academy/school-campus-profile",
         params: { campus_id: campusId, school_id: schoolId },
       }).then((response) => {
         if (response.profile) {
           setCampus(() => response.profile.campus);
-          setSchool(() => response.profile.school);
+          setSchool(() => response.profile);
         } else if (response.error) {
           setCampus(() => false);
           setSchool(() => false);

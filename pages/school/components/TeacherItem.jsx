@@ -1,13 +1,11 @@
-import React from "react";
 import { Link } from "react-router-dom";
-import { useUserContext } from "../../contexts/UserContext";
-import CustomBadge from "../CustomBadge";
+import CustomBadge from "../../../components/CustomBadge";
+import { useUserContext } from "../../../contexts/UserContext";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function TeacherItem({ teacher, school }) {
   const { user } = useUserContext();
-  console.log(teacher);
   return (
     <div className="border-b border-gray-200 w-full">
       <Link

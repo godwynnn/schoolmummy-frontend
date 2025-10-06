@@ -1,18 +1,16 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import useResizeObserver from "use-resize-observer";
-import LinkButton from "../../components/LinkButton";
-import CampusCard from "../../components/teacher/CampusCard";
 import CircularLoading from "../../components/CircularLoading";
-import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
 import InfoCard from "../../components/InfoCard";
+import CampusCard from "../../components/teacher/CampusCard";
+import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
 
 function School() {
   const { teacherProfiles } = useTeacherProfilesContext();
   const [school, setSchool] = useState(false);
   const params = useParams();
   const schoolId = params.id;
-  document.title = `${school?.school?.name || ""}  - SchoolMummy`;
+  document.title = `${school?.name || ""}  - SchoolMummy`;
 
   useEffect(() => {
     if (teacherProfiles) {
@@ -30,12 +28,12 @@ function School() {
       <div className="container pb-3 ">
         <span className="text-md font-semibold">School</span>
         <p className="text-2xl">
-          <span className="font-semibold">{school?.school?.name}</span>
+          <span className="font-semibold">{school?.name}</span>
         </p>
       </div>
 
       {school ? (
-        !school.school.unpaid_invoices ? (
+        !school.unpaid_invoices ? (
           school.campuses?.length > 0 ? (
             <div className="w-full flex flex-wrap gap-5 mt-10">
               {school.campuses.map((campus) => (

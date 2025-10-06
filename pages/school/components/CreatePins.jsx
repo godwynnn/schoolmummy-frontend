@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from "react";
-import Input from "../Input";
-import Button from "../Button";
-import { POST } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useModalContext } from "../../contexts/ModalContext";
+import { useEffect, useState } from "react";
+import Button from "../../../components/Button";
+import Input from "../../../components/Input";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { useModalContext } from "../../../contexts/ModalContext";
+import { POST } from "../../../utils/request";
+import toastMessage from "../../../utils/toast";
 
 
 function CreatePins({ campus, setPins }) {

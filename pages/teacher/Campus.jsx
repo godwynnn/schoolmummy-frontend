@@ -1,20 +1,20 @@
-import React, { useEffect, useState } from "react";
-import { useParams, useLocation, useNavigate } from "react-router-dom";
-import Students from "../../components/teacher/Students";
-import ClassCard from "../../components/teacher/ClassCard";
-import CircularLoading from "../../components/CircularLoading";
-import Teachers from "../../components/teacher/Teachers";
-import { GET } from "../../utils/request";
-import NotFound from "../../components/NotFound";
 import {
-  Tabs,
-  TabsHeader,
-  TabsBody,
   Tab,
   TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import CircularLoading from "../../components/CircularLoading";
 import InfoCard from "../../components/InfoCard";
+import NotFound from "../../components/NotFound";
 import CampusTools from "../../components/teacher/CampusTools";
+import ClassCard from "../../components/teacher/ClassCard";
+import Students from "../../components/teacher/Students";
+import Teachers from "../../components/teacher/Teachers";
+import { GET } from "../../utils/request";
 
 function Campus() {
   const [schoolProfile, setSchoolProfile] = useState(null);
@@ -47,7 +47,7 @@ function Campus() {
   useEffect(() => {
     if (campusId && schoolId) {
       GET({
-        url: "/academy/campus-profile",
+        url: "/academy/school-campus-profile",
         params: { campus_id: campusId, school_id: schoolId },
       }).then((response) => {
         if (response.profile) {
@@ -168,7 +168,7 @@ function Campus() {
                 {campusProfile?.campus?.name}
               </span>
             </p>
-            <p className="text-sm"> {schoolProfile?.school?.name}</p>
+            <p className="text-sm"> {schoolprofile?.name}</p>
           </div>
           {!campusProfile.school.unpaid_invoices ? (
             <>

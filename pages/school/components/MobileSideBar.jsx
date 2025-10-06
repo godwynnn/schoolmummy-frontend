@@ -1,10 +1,9 @@
-import * as React from 'react';
-import { Link } from 'react-router-dom';
-import { Menu as MenuContainer, MenuButton, MenuItem, MenuItems,} from '@headlessui/react';
-import { Bars2Icon, Bars3Icon, XMarkIcon } from '@heroicons/react/20/solid';
+import { MenuButton, Menu as MenuContainer, MenuItem, MenuItems, } from '@headlessui/react';
+import { Bars3Icon, XMarkIcon } from '@heroicons/react/20/solid';
 import { ShoppingBagIcon, UserCircleIcon } from '@heroicons/react/24/outline';
 import { HelpOutline, Login, Logout } from '@mui/icons-material';
-import { useUserContext } from '../../contexts/UserContext';
+import { Link } from 'react-router-dom';
+import { useUserContext } from '../../../contexts/UserContext';
 
 export default function BasicPopover({iconColor}) {
     // const { cartNavStatus, setCartNavStatus } = UseCartNavContext()

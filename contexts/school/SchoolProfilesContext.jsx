@@ -16,15 +16,24 @@ export const SchoolProfilesContextProvider = ({ children }) => {
         onSuccess: (response) => {
           if (response.status == "success")
             setSchoolProfiles(() => response.profiles);
-          else setSchoolProfiles("");
+          else setSchoolProfiles([]);
         },
         onError: (err) => {
-          setSchoolProfiles("");
-          toastMessage("error", err?.error || "Failed to load classroom");
+          setSchoolProfiles([]);
         },
       });
+      // GET({ url: "/academy/school-profiles" })
+      //   .then((response) => {
+      //     if (response.status == "success") {
+      //       setSchoolProfiles(() => response.profiles);
+      //     } else setSchoolProfiles([]);
+      //   })
+      //   .catch((error) => {
+      //     setSchoolProfiles([]);
+      //   });
     }
   };
+
   useEffect(() => {
     if (user) {
       getSchoolProfiles();

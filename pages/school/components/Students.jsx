@@ -1,10 +1,7 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import Button from "../../../components/Button";
+import SearchInput from "../../../components/SearchInput";
 import StudentItem from "./StudentItem";
-import LinkButton from "../LinkButton";
-import UpgradeWrapper from "../UpgradeWrapper";
-import SearchInput from "../SearchInput";
-import Button from "../Button";
 
 function Students({ students, campus }) {
   const [filteredStudents, setFilteredStudents] = useState(

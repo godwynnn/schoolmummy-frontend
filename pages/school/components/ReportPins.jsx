@@ -1,15 +1,15 @@
-import React, { useEffect, useState } from "react";
-import { GET, PUT } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import Button from "../Button";
-import { useModalContext } from "../../contexts/ModalContext";
-import CreatePins from "./CreatePins";
+import { pdf, PDFViewer, usePDF } from "@react-pdf/renderer";
 import domToPdf from "dom-to-pdf";
-import { PDFViewer, usePDF, pdf } from "@react-pdf/renderer";
-import PINDoc from "./PINDoc";
-import CircularLoading from "../CircularLoading";
-import PageUpgradeWrapper from "../PageUpgradeWrapper";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import Button from "../../../components/Button";
+import CircularLoading from "../../../components/CircularLoading";
+import PageUpgradeWrapper from "../../../components/PageUpgradeWrapper";
+import { useModalContext } from "../../../contexts/ModalContext";
+import { GET, PUT } from "../../../utils/request";
+import toastMessage from "../../../utils/toast";
+import CreatePins from "./CreatePins";
+import PINDoc from "./PINDoc";
 
 function ReportPins() {
   const params = useParams();
@@ -22,12 +22,12 @@ document.title = `Report PINS - SchoolMummy`
   useEffect(() => {
     if (campusId && schoolId) {
       GET({
-        url: "/academy/campus-profile",
+        url: "/academy/school-campus-profile",
         params: { campus_id: campusId, school_id: schoolId },
       }).then((response) => {
         if (response.profile) {
           setCampus(() => response.profile.campus);
-          setSchool(() => response.profile.school);
+          setSchool(() => response.profile);
         } else if (response.error) {
           setCampus(() => false);
           setSchool(() => false);

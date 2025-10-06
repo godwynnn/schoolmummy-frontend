@@ -1,11 +1,11 @@
 import { Route } from "react-router-dom";
-import ReportPins from "../components/school/ReportPins";
 import CampusSettings from "../components/teacher/CampusSettings";
 import Authenticator from "../layouts/Authenticator";
 import TeacherClassRoomLayout from "../layouts/ClassroomLayout";
 import TeacherLayoutWrapper from "../layouts/TeacherLayoutWrapper";
 import ComingSoon from "../pages/ComingSoon";
 import PageNotFound from "../pages/PageNotFound";
+import ReportPins from "../pages/school/components/ReportPins";
 import AddStudent from "../pages/teacher/AddStudent";
 import AssignClass from "../pages/teacher/AssignClass";
 import AssignSubject from "../pages/teacher/AssignSubject";

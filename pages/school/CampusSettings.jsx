@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
-import Button from "../../components/Button";
-import { GET } from "../../utils/request";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
+import { GET } from "../../utils/request";
 
 function CampusSettings() {
   const params = useParams();
@@ -10,17 +10,16 @@ function CampusSettings() {
   const campusId = params.cid;
   const [school, setSchool] = useState(null);
   const [campus, setCampus] = useState(null);
-  document.title = 'Campus Settings - SchoolMummy'
+  document.title = "Campus Settings - SchoolMummy";
   useEffect(() => {
-
     if (campusId && schoolId) {
       GET({
-        url: "/academy/campus-profile",
+        url: "/academy/school-campus-profile",
         params: { campus_id: campusId, school_id: schoolId },
       }).then((response) => {
         if (response.profile) {
           setCampus(() => response.profile.campus);
-          setSchool(() => response.profile.school);
+          setSchool(() => response.profile);
         } else if (response.error) {
           setCampus(() => false);
           setSchool(() => false);
@@ -28,7 +27,6 @@ function CampusSettings() {
       });
     }
   }, [campusId, schoolId]);
-
 
   return (
     <section className="relative container md:p-5 p-3">
@@ -50,18 +48,18 @@ function CampusSettings() {
               <div className="flex flex-wrap gap-5 mt-3">
                 <p className="font-semibold">Name:</p> <p>{campus?.name}</p>
               </div>
-              <div className="flex flex-wrap gap-5">
+              {!campus?.school_country && (
+                <div className="flex flex-wrap gap-5">
+                  <p className="font-semibold">Country:</p>{" "}
+                  <p>{campus?.country}</p>
+                </div>
+              )}
+              {/* <div className="flex flex-wrap gap-5">
                 <p className="font-semibold">Gender:</p> <p>{campus?.gender}</p>
               </div>
               <div className="flex flex-wrap gap-5 ">
                 <p className="font-semibold ">Mode:</p> <p>{campus?.mode}</p>
-              </div>
-              <div className="flex flex-wrap gap-5">
-                <p className="font-semibold">Sections:</p>{" "}
-                <p>
-                  {campus?.sections?.map((section) => section.name).join(", ")}
-                </p>
-              </div>
+              </div> */}
             </div>
             <div className="mt-3">
               <Button
@@ -75,12 +73,17 @@ function CampusSettings() {
               <p className="font-semibold text-lg">Location</p>
             </div>
             <div className="mt-3">
-              <p>
-                This Camus is located at{" "}
-                <strong>
-                  {campus?.longitude} {campus?.latitude}
-                </strong>
-              </p>
+              {campus?.longitude ? (
+                <p>
+                  This Camus is located at{" "}
+                  <strong>
+                    {campus?.longitude} {campus?.latitude}
+                  </strong>
+                </p>
+              )
+              :
+              <p className="text-gray-600 text-sm">Location not set</p>
+            }
               <p>Use the button below to update Campus location</p>
             </div>
             <div className="mt-3">

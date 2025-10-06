@@ -6,7 +6,6 @@ import Input from "../../components/Input";
 import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { UseCampusesContext } from "../../contexts/school/CampusesContext";
-import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { useSubjectsContext } from "../../contexts/SubjectsContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { POST } from "../../utils/request";
@@ -14,15 +13,12 @@ import toastMessage from "../../utils/toast";
 
 function CreateJob() {
   const { campuses } = UseCampusesContext();
-  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
   const {user}=useUserContext()
   const [campusesList, setCampusesList] = useState("");
   const [schoolsList, setSchoolsList] = useState("");
-  const [school, setSchool] = useState(false);
   const navigate = useNavigate();
 
-  const [gender, setGenders] = useState({
-    options: [
+  const [gender] = useState([
       {
         value: "Male",
         title: "Male",
@@ -36,9 +32,8 @@ function CreateJob() {
         title: "Both",
       },
     ],
-  });
-  const [jobType, setJobType] = useState({
-    options: [
+  );
+  const [jobType] = useState([
       {
         value: "Part-Time",
         title: "Part-Time",
@@ -52,9 +47,8 @@ function CreateJob() {
         title: "Contract",
       },
     ],
-  });
-  const [jobMode, setJobMode] = useState({
-    options: [
+  );
+  const [jobMode, setJobMode] = useState([
       {
         value: "Remote",
         title: "Remote",
@@ -64,7 +58,7 @@ function CreateJob() {
         title: "Onsite",
       },
     ],
-  });
+  );
   const [createJobForm, setCreateJobForm] = useState({
     campus: "",
     school: "",

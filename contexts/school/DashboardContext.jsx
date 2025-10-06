@@ -9,13 +9,13 @@ export const DashboardContextProvider = ({ children }) => {
   const [dashboard, setDashboard] = useState("");
 
   const getDashboard = async () => {
-    let response = await GET({ url: "/academy/dashboard" });
-    if (response.status == "success") {
-      setDashboard(() => response.dashboard);
-    }
+    GET({ url: "/academy/dashboard" }).then((response) => {
+      if (response.status == "success") {
+        setDashboard(() => response.dashboard);
+      }
+    });
   };
 
-  
   useEffect(() => {
     if (user) {
       getDashboard();
@@ -23,7 +23,9 @@ export const DashboardContextProvider = ({ children }) => {
   }, [user]);
 
   return (
-    <DashboardContext.Provider value={{ dashboard,reload:getDashboard, setDashboard }}>
+    <DashboardContext.Provider
+      value={{ dashboard, reload: getDashboard, setDashboard }}
+    >
       {children}
     </DashboardContext.Provider>
   );

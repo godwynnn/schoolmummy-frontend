@@ -1,0 +1,256 @@
+import { getData } from "country-list";
+import { useEffect, useState } from "react";
+import ReactCountryFlag from "react-country-flag";
+import Button from "../../../components/Button";
+import CustomSelect from "../../../components/CustomSelect";
+import Input from "../../../components/Input";
+import InputFileUpload from "../../../components/InputFileUpload";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { ENDPOINT } from "../../../utils/env";
+
+function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
+  const countries = Object.entries(getData()).map(([code, country]) => ({
+    value: country.name,
+    node: <ReactCountryFlag
+          countryCode={country.code}
+          svg
+          style={{ marginRight: 8 }}
+        />,
+    title:country.name,
+  }));
+  const [btnDisabled, setBtnStatus] = useState(true);
+
+  const { isLoading } = useLoadingContext();
+  const genders = [
+    {
+      value: "male",
+      title: "Male",
+    },
+    {
+      value: "female",
+      title: "Female",
+    },
+    {
+      value: "mixed",
+      title: "Mixed",
+    },
+  ];
+
+  const categories = [
+    {
+      value: "basic",
+      title: "Basic Education (Nursery - Secondary)",
+    },
+    {
+      value: "university",
+      title: "University",
+    },
+    {
+      value: "polytechnic",
+      title: "Polytechnic",
+    },
+    {
+      value: "college",
+      title: "College",
+    },
+    {
+      value: "other",
+      title: "Other",
+    },
+  ];
+
+  const delivery_modes = [
+    {
+      value: "onsite",
+      title: "Onsite",
+    },
+    {
+      value: "online",
+      title: "Online",
+    },
+    {
+      value: "hybrid",
+      title: "Hybrid",
+    },
+  ];
+
+  useEffect(() => {
+    let emptyFields = 0;
+    Object.entries(schoolForm).forEach((entry) => {
+      const [key, value] = entry;
+      if (value === '') {
+        emptyFields++;
+      }
+    });
+
+    if (emptyFields) setBtnStatus(() => true);
+    else setBtnStatus(() => false);
+  }, [schoolForm]);
+
+  return (
+    <form
+      method="post"
+      id="application-form"
+      encType="multipart/form-data"
+      className="register"
+      onSubmit={onSubmit}
+    >
+      <div className="">
+        <div className="col-xl-12 mt-4 ">
+          <Input
+            type="text"
+            label={"School Name"}
+            className=""
+            name="school-name"
+            required
+            value={schoolForm.name}
+            onChange={(value) => {
+              setSchoolForm((current) => ({
+                ...current,
+                name: value,
+              }));
+            }}
+          />
+        </div>
+        <div className="col-xl-12 mt-4 ">
+          <Input
+            type="text"
+            label={"School Motto"}
+            value={schoolForm.motto}
+            className=""
+            name="school-motto"
+            required
+            onChange={(value) => {
+              setSchoolForm((current) => ({
+                ...current,
+                motto: value,
+              }));
+            }}
+          />
+        </div>
+        {/* <div className="col-xl-12 mt-4 ">
+                        <Input
+                          type="text"
+                          label={"School Location"}
+                          value={schoolForm.location}
+                          className=""
+                          name="school-location"
+                          required
+                          onChange={(value) => {
+                            setSchoolForm((current) => ({
+                              ...current,
+                              location: value,
+                            }));
+                          }}
+                        />
+                      </div> */}
+
+        <div className="col-xl-12 mt-4 ">
+          <CustomSelect
+            required
+            label={"Country"}
+            name={"country"}
+            id={"country"}
+            title={"Select country"}
+            selected={schoolForm?.country}
+            value={schoolForm?.country}
+            options={countries}
+            onChange={(value) => {
+              setSchoolForm((current) => ({
+                ...current,
+                country: value,
+              }));
+            }}
+          ></CustomSelect>
+        </div>
+        <div className="mt-4 ">
+          <CustomSelect
+          searchable = {true}
+            required
+            label={"Category"}
+            name={"category"}
+            id={"category"}
+            title={"Select Category"}
+            options={categories}
+            selected={schoolForm?.category}
+            value={schoolForm.category}
+            onChange={(value) => {
+              setSchoolForm((current) => ({
+                ...current,
+                category: value,
+              }));
+            }}
+          ></CustomSelect>
+        </div>
+        <div className="mt-4 ">
+          <CustomSelect
+            required
+            label={"Delivery mode"}
+            name={"delivery_mode"}
+            id={"delivery_mode"}
+            title={"Select mode"}
+            options={delivery_modes}
+            selected={schoolForm?.delivery_mode}
+            value={schoolForm.delivery_mode}
+            onChange={(value) => {
+              setSchoolForm((current) => ({
+                ...current,
+                delivery_mode: value,
+              }));
+            }}
+          ></CustomSelect>
+        </div>
+        <div className="mt-4 ">
+          <CustomSelect
+            required
+            label={"Gender accepted *"}
+            name={"gender-accepted"}
+            id={"gender-accepted"}
+            selected={schoolForm?.gender}
+            title={"Select accepted gender(s)"}
+            options={genders}
+            value={schoolForm.gender}
+            onChange={(value) => {
+              setSchoolForm((current) => ({
+                ...current,
+                gender: value,
+              }));
+            }}
+          ></CustomSelect>
+        </div>
+        <div className="flex flex-col items-center justify-center mt-10">
+          {school?.logo && (
+            <>
+              <img className="h-20" src={`${ENDPOINT + school?.logo}`} />
+              <p className="text-sm text-gray-600">Current</p>
+            </>
+          )}
+
+          <div className="mt-4 ">
+            <InputFileUpload
+              placeholder="Select Logo"
+              accept={".jpg,.png"}
+              onChange={(file) =>
+                setSchoolForm((current) => ({
+                  ...current,
+                  logo: file,
+                }))
+              }
+            />
+          </div>
+        </div>
+      </div>
+
+      <p className=" mt-10 text-center">
+        <Button
+          // className=""
+          disabled={btnDisabled || isLoading}
+          variant={"filled"}
+          text={"Save and proceed"}
+        />
+      </p>
+    </form>
+  );
+}
+
+export default AddEditSchoolForm;

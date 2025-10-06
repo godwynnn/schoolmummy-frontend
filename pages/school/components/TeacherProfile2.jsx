@@ -1,13 +1,13 @@
 import { ArrowRightIcon, XMarkIcon } from "@heroicons/react/20/solid";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
-import { POST } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import Button from "../Button";
-import LinkButton from "../LinkButton";
+import Button from "../../../components/Button";
+import LinkButton from "../../../components/LinkButton";
+import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { useSchoolProfilesContext } from "../../../contexts/school/SchoolProfilesContext";
+import { POST } from "../../../utils/request";
+import toastMessage from "../../../utils/toast";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function TeacherProfile({ teacher, teacherCampuses, school }) {

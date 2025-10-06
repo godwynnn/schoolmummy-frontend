@@ -6,7 +6,6 @@ import CustomSelect from "../../components/CustomSelect";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { UseCampusesContext } from "../../contexts/school/CampusesContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
-import { useTeacherSchoolProfilesContext } from "../../contexts/school/TeacherSchoolProfilesContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { ENDPOINT } from "../../utils/env";
 import { POST } from "../../utils/request";
@@ -20,7 +19,6 @@ function MakeCampusAdmin() {
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(false);
   const [teacherSchoolProfile, setTeacherSchoolProfile] = useState(null);
-  const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   const params = useParams();
   const teacherId = params.tid;
   const schoolId = params.sid;
@@ -34,23 +32,19 @@ function MakeCampusAdmin() {
 
   useEffect(() => {
     if (teacherSchoolProfile) {
-      setTeacherAdminCampuses((_) => ({
-        options: teacherSchoolProfile?.campus_profiles
+      setMakeCampusAdminForm((current) => ({
+        ...current,
+        campus_ids: teacherSchoolProfile?.campus_profiles
           ?.filter((profile) => profile.is_admin)
-          .map((campus) => ({
-            value: campus.campus.id,
-            title: campus.campus.name,
-          })),
+          .map((campus) => campus.campus.id),
       }));
     }
   }, [teacherSchoolProfile]);
 
   useEffect(() => {
     if (schoolProfiles) {
-      setSchool(
-        () =>
-          schoolProfiles.find((profile, _) => profile.school.id == schoolId)
-            ?.school
+      setSchool(() =>
+        schoolProfiles.find((profile, _) => profile.id == schoolId)
       );
     }
   }, [schoolProfiles]);
@@ -74,18 +68,18 @@ function MakeCampusAdmin() {
 
   useEffect(() => {
     if (teacherSchoolProfile) {
-      setCampusesList(() => ({
-        options: teacherSchoolProfile.campus_profiles.map((campus) => ({
+      setCampusesList(() =>
+        teacherSchoolProfile.campus_profiles.map((campus) => ({
           value: campus.campus.id,
           title: campus.campus.name,
-        })),
-      }));
+        }))
+      );
     }
   }, [teacherSchoolProfile]);
 
   useEffect(() => {
     submitRequest({
-      url: "/academy/teacher",
+      url: "/academy/teacher-school-profile",
       method: "GET",
       params: { teacher_id: teacherId, school_id: schoolId },
       setIsLoading,
@@ -196,6 +190,7 @@ function MakeCampusAdmin() {
                         id={"campus"}
                         title={"Select Campus"}
                         options={campusesList}
+                        value={makeCampusAdminForm.campus_ids}
                         selected={teacherAdminCampuses}
                         onChange={(value) =>
                           setMakeCampusAdminForm((current) => ({

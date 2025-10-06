@@ -4,27 +4,26 @@ import Button from "../../components/Button";
 import InputFileUpload from "../../components/InputFileUpload";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
-import { useUserContext } from "../../contexts/UserContext";
 import { PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 
 export default function UploadSchoolLogo() {
   document.title = "Upload Logo - SchoolMummy";
-  const { user, setUser } = useUserContext();
   const { setSchoolProfiles } = useSchoolProfilesContext();
   const navigate = useNavigate();
   const param = useParams();
   const schoolId = param.sid;
-
+  
   const [uploadSchoolLogoForm, setUploadSchoolLogoForm] = useState({
     logo: "",
   });
-
+  
   const { isLoading, setIsLoading } = useLoadingContext();
+
 
   const submitUploadSchoolLogoForm = async (e) => {
     e.preventDefault();
-    setIsLoading(true)
+    setIsLoading(true);
     const uploadSchoolLogoFormData = new FormData();
     uploadSchoolLogoFormData.append("logo", uploadSchoolLogoForm.logo);
     uploadSchoolLogoFormData.append("school_id", schoolId);
@@ -73,77 +72,58 @@ export default function UploadSchoolLogo() {
       </div> */}
 
       <div className="mt-10">
-          <div
-            className="border-gray-300 border p-4 rounded-2xl"
-          >
-            <p className="text-center text-2xl font-semibold mt-5">
-              Upload School Logo
+        <div className="border-gray-300 border p-4 rounded-2xl">
+          <div className="mt-2 rounded-5">
+            <p className="mt-1 text-center">
+              Add your School's Logo to standout.
             </p>
+          </div>
 
-            <div className="mt-2 rounded-5">
-              <p className="mt-1 text-center">
-                Add your School's Logo to standout.
-              </p>
-            </div>
-
-            <div className="mt-4 p-3">
-              <form
-                method="post"
-                id="application-form"
-                encType="multipart/form-data"
-                className="register"
-                onSubmit={submitUploadSchoolLogoForm}
-              >
-                <div className="">
-                  <div className="flex flex-col items-center justify-center mt-10">
-                    {uploadSchoolLogoForm.logo && (
-                      <img
-                        className="h-50"
-                        src={`${
-                          uploadSchoolLogoForm.logo
-                            ? URL.createObjectURL(uploadSchoolLogoForm.logo)
-                            : ENDPOINT + uploadSchoolLogoForm.logo
-                        }`}
-                      />
-                    )}
-
-                    <div className="mt-4 ">
-                      <InputFileUpload
-                        placeholder="Select Picture"
-                        accept={".jpg,.png"}
-                        onChange={(file) =>
-                          setUploadSchoolLogoForm((current) => ({
-                            ...current,
-                            logo: file,
-                          }))
-                        }
-                      />
-                    </div>
+          <div className="mt-4 p-3">
+            <form
+              method="post"
+              id="application-form"
+              encType="multipart/form-data"
+              className="register"
+              onSubmit={submitUploadSchoolLogoForm}
+            >
+              <div className="">
+                <div className="flex flex-col items-center justify-center mt-10">
+                  <div className="mt-4 ">
+                    <InputFileUpload
+                      placeholder="Select Picture"
+                      accept={".jpg,.png"}
+                      onChange={(file) =>
+                        setUploadSchoolLogoForm((current) => ({
+                          ...current,
+                          logo: file,
+                        }))
+                      }
+                    />
                   </div>
                 </div>
+              </div>
 
-                <p className=" mt-10 items-center flex flex-col gap-2">
-                  <Button
-                     disabled={btnDisabled}
-                    className=""
-                    name="register"
-                    value="Register"
-                    text={"Upload Logo"}
-                  />
+              <p className=" mt-10 items-center flex flex-col gap-2">
+                <Button
+                  disabled={btnDisabled || isLoading}
+                  className=""
+                  name="register"
+                  value="Register"
+                  text={"Upload Logo"}
+                />
 
-                  <Button
-                    onClick={() => navigate(`/school/${schoolId}`)}
-                    variant={"ghost"}
-                    text={"Skip"}
-                    type={'button'}
-                  />
-                </p>
-              </form>
-            </div>
+                <Button
+                  onClick={() => navigate(`/school/${schoolId}`)}
+                  variant={"ghost"}
+                  text={"Skip"}
+                  type={"button"}
+                />
+              </p>
+            </form>
           </div>
+        </div>
       </div>
     </section>
   );
 }
-
-

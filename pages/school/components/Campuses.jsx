@@ -1,8 +1,7 @@
-import React from "react";
+import LinkButton from "../../../components/LinkButton";
+import UpgradeWrapper from "../../../components/UpgradeWrapper";
+import { usePlanContext } from "../../../contexts/PlanContext";
 import CampusCard from "./CampusCard";
-import LinkButton from "../LinkButton";
-import UpgradeWrapper from "../UpgradeWrapper";
-import { usePlanContext } from "../../contexts/PlanContext";
 
 function Campuses({ school }) {
   const {plan} = usePlanContext()

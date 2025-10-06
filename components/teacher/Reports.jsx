@@ -1,17 +1,16 @@
-import React, { useEffect, useState } from "react";
-import Button from "../Button";
 import { PlusIcon } from "@heroicons/react/20/solid";
-import { useModalContext } from "../../contexts/ModalContext";
-import AddScore from "./AddScore";
-import CustomSelect from "../CustomSelect";
-import { GET } from "../../utils/request";
+import { useEffect, useState } from "react";
 import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useModalContext } from "../../contexts/ModalContext";
 import { useTermsContext } from "../../contexts/TermsContext";
-import ScoreItem from "./ScoreItem";
+import { GET } from "../../utils/request";
+import Button from "../Button";
+import CustomSelect from "../CustomSelect";
 import SearchInput from "../SearchInput";
+import AddScore from "./AddScore";
+import ScoreItem from "./ScoreItem";
 
-function Report({ students, subjects, classProfile }) {
-  const [subjectsList, setSubjectsList] = useState("");
+function Report({ students, subjects, classProfile, school }) {
   const [selectedSubject, setSelectedSubject] = useState("");
   const [subjectScores, setSubjectScores] = useState("");
   const [filteredSubjectScores, setFilteredSubjectScores] = useState([]);
@@ -21,16 +20,7 @@ function Report({ students, subjects, classProfile }) {
     setModalStatus,
   } = useModalContext();
   const [scores, setScores] = useState([]);
-  useEffect(() => {
-    if (subjects?.length > 0) {
-      setSubjectsList(() => ({
-        options: subjects.map((subject) => ({
-          value: subject.id,
-          title: subject.name,
-        })),
-      }));
-    }
-  }, [subjects]);
+
 
   useEffect(() => {
     setIsLoading(() => true);
@@ -68,7 +58,7 @@ function Report({ students, subjects, classProfile }) {
           <div className="w-[200px]">
             <CustomSelect
             
-              options={subjectsList}
+              options={school.subjects}
               onChange={(value) => {
                 setSelectedSubject(() => value);
               }}

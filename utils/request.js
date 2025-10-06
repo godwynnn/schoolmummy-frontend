@@ -1,7 +1,10 @@
 import axios from "axios";
-import toastMessage from "./toast";
 
-const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
+let ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
+// Remove trailing slash if present
+if (ENDPOINT.endsWith("/")) {
+  ENDPOINT = ENDPOINT.slice(0, -1);
+}
 
 // ----- UTILS -----
 function getCSRFToken(name) {
@@ -20,20 +23,14 @@ function getCSRFToken(name) {
 }
 
 const handleSessionExpired = () => {
-  // Save current path for redirect after login
   localStorage.setItem("redirectAfterLogin", window.location.pathname);
-
   localStorage.clear();
-  // toastMessage("error", "Session expired. Please log in again.");
-
-  // Redirect to login page
-  // window.location.href = "/login";
 };
 
 const refreshToken = async () => {
   try {
     const response = await axios.post(
-      ENDPOINT + "/auth/token/refresh",
+      `${ENDPOINT}/auth/token/refresh`,
       {},
       { withCredentials: true }
     );
@@ -46,7 +43,6 @@ const refreshToken = async () => {
 
 const handleError = (error) => {
   if (!error.response) {
-    // toastMessage("error", "Network error. Please try again.");
     return { error: "Network error" };
   }
 
@@ -56,16 +52,10 @@ const handleError = (error) => {
   if (status === 401 || status === 403) {
     return { refreshRequired: true, ...data };
   } else if (status === 404) {
-    if (data?.error) {
-      // toastMessage("error", data.error);
-    } else {
-      // toastMessage("error", "Resource not found");
-    }
     return data;
   } else if (status === 400) {
     return data;
   } else {
-    // toastMessage("error", "An error occurred. Try again later");
     return data;
   }
 };
@@ -99,7 +89,7 @@ const requestWithRetry = async (axiosRequest) => {
 // ----- METHODS -----
 export const GET = async ({ url, params = {} }) => {
   return requestWithRetry(() =>
-    axios.get(ENDPOINT + url, {
+    axios.get(`${ENDPOINT}${url}`, {
       withCredentials: true,
       params,
     })
@@ -114,7 +104,7 @@ export const POST = async ({
   const csrftoken = localStorage.getItem("csrfToken");
 
   return requestWithRetry(() =>
-    axios.post(ENDPOINT + url, body, {
+    axios.post(`${ENDPOINT}${url}`, body, {
       withCredentials: true,
       headers: {
         ...headersObj,
@@ -132,7 +122,7 @@ export const PUT = async ({
   const csrftoken = localStorage.getItem("csrfToken");
 
   return requestWithRetry(() =>
-    axios.put(ENDPOINT + url, body, {
+    axios.put(`${ENDPOINT}${url}`, body, {
       withCredentials: true,
       headers: {
         ...headersObj,
@@ -150,7 +140,7 @@ export const DELETE = async ({
   const csrftoken = localStorage.getItem("csrfToken");
 
   return requestWithRetry(() =>
-    axios.delete(ENDPOINT + url, {
+    axios.delete(`${ENDPOINT}${url}`, {
       withCredentials: true,
       headers: {
         ...headersObj,

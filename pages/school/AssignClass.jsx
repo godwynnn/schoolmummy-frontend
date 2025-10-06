@@ -4,7 +4,6 @@ import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import CustomSelect from "../../components/CustomSelect";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { UseClassesContext } from "../../contexts/school/ClassesContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { ENDPOINT } from "../../utils/env";
 import { POST } from "../../utils/request";
@@ -18,8 +17,6 @@ function AssignClass() {
   const params = useParams();
   const teacherId = params.tid;
   const schoolId = params.sid;
-  const [classesList, setClassesList] = useState("");
-  const { classes } = UseClassesContext();
   const [teacherClasses, setTeacherClasses] = useState(null);
   const [teacherCampuses, setTeacherCampuses] = useState(null);
   const [assignClassForm, setAssignClassForm] = useState({
@@ -29,7 +26,7 @@ function AssignClass() {
     school_id: schoolId,
   });
 
-  document.title = 'Assign Class - SchoolMummy'
+  document.title = "Assign Class - SchoolMummy";
   useEffect(() => {
     if (teacherSchoolProfile) {
       let campusesList = [];
@@ -40,20 +37,21 @@ function AssignClass() {
         })
       );
 
-      setTeacherCampuses(() => ({ options: campusesList }));
+      setTeacherCampuses(() => (campusesList));
     }
   }, [teacherSchoolProfile]);
 
   useEffect(() => {
-    if (schoolProfiles && teacherSchoolProfile) {
+    if (schoolProfiles) {
       setSchool(
         () =>
           schoolProfiles.find(
-            (school, _) => school.school.id == teacherSchoolProfile.school
-          )?.school
+            (profile, _) => profile.id == schoolId
+          )
       );
     }
-  }, [schoolProfiles, teacherSchoolProfile]);
+  }, [schoolProfiles]);
+
 
   useEffect(() => {
     if (school) {
@@ -62,33 +60,19 @@ function AssignClass() {
   }, [school]);
 
   useEffect(() => {
-    if (classes.length > 0) {
-      let classesList = [];
-      for (let i = 0; i < classes.length; i++) {
-        classesList.push({
-          value: classes[i].id,
-          title: `${classes[i].section.name} ${classes[i].index}`,
-        });
-      }
-      setClassesList((current) => ({ options: classesList }));
-    }
-  }, [teacherSchoolProfile]);
-
-    useEffect(() => {
-      submitRequest({
-        url: "/academy/teacher",
-        method: "GET",
-        params: { teacher_id: teacherId,school_id:schoolId },
-        setIsLoading,
-        onSuccess: (response) => {
-          setTeacherSchoolProfile(() => response.profile);
-        },
-        onError: (err) => {
-          toastMessage("error", err?.error || "Failed to get teacher profiles");
-        },
-      });
-    }, []);
-
+    submitRequest({
+      url: "/academy/teacher-school-profile",
+      method: "GET",
+      params: { teacher_id: teacherId, school_id: schoolId },
+      setIsLoading,
+      onSuccess: (response) => {
+        setTeacherSchoolProfile(() => response.profile);
+      },
+      onError: (err) => {
+        toastMessage("error", err?.error || "Failed to get teacher profiles");
+      },
+    });
+  }, []);
 
   useEffect(() => {
     if (teacherSchoolProfile) {
@@ -101,7 +85,7 @@ function AssignClass() {
             title: `${teacherSchoolProfile.class_profiles[i].class.section.name} ${teacherSchoolProfile.class_profiles[i].class.index}`,
           });
         }
-        setTeacherClasses((current) => ({ options: classesList }));
+        setTeacherClasses((current) => classesList);
       }
     }
   }, [teacherSchoolProfile]);
@@ -130,7 +114,7 @@ function AssignClass() {
     e.preventDefault();
 
     POST({
-      url: "/academy/teacher/assign-class",
+      url: "/academy/assign-class",
       body: assignClassForm,
     })
       .then((response) => {
@@ -138,9 +122,7 @@ function AssignClass() {
         if (response["status"] == "success") {
           toastMessage("success", "Class assigned successfully");
           setSchoolProfiles((current) => response.profiles);
-          navigate(
-            `/schools/assign/subject/${schoolId}/${teacherId}`
-          )
+          navigate(`/schools/assign/subject/${schoolId}/${teacherId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -168,7 +150,7 @@ function AssignClass() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {teacherSchoolProfile && classesList && teacherCampuses ? (
+              {teacherSchoolProfile && school && teacherCampuses ? (
                 <form
                   method="post"
                   id="application-form"
@@ -207,6 +189,7 @@ function AssignClass() {
                         title={"Select Campus"}
                         options={teacherCampuses}
                         // selected={teacherCampuses}
+                        value={assignClassForm.campus_id}
                         onChange={(value) =>
                           setAssignClassForm((current) => ({
                             ...current,
@@ -223,7 +206,8 @@ function AssignClass() {
                         // selected={campus.sections.split("|")}
                         id={"classes"}
                         title={"Select classes"}
-                        options={classesList}
+                        options={school.classes.map((cls)=>({title:cls.name,value:cls.id}))}
+                        value={assignClassForm.class_ids}
                         selected={teacherClasses}
                         onChange={(value) =>
                           setAssignClassForm((current) => ({

@@ -1,20 +1,15 @@
-import {
-    Tab,
-    TabPanel,
-    Tabs,
-    TabsBody,
-    TabsHeader,
-} from "@material-tailwind/react";
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../components/CircularLoading";
-import CampusTools from "../../components/school/CampusTools";
-import Students from "../../components/school/Students";
-import Teachers from "../../components/school/Teachers";
-import ClassCard from "../../components/teacher/ClassCard";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { useUserContext } from "../../contexts/UserContext";
+import { submitRequest } from "../../utils/submitRequest";
+import AdminCampusUI from "./components/AdminCampusUI";
+import CampusTools from "./components/CampusTools";
+import ClassCard from "./components/ClassCard";
+import Students from "./components/Students";
+import Teachers from "./components/Teachers";
 
 function Campus() {
   const { ref } = useResizeObserver();
@@ -24,19 +19,13 @@ function Campus() {
   const [teachers, setTeachers] = useState(null);
   const { user } = useUserContext();
   const params = useParams();
-  const location = useLocation();
-  const navigate = useNavigate();
-
   const schoolId = params.sid;
   const campusId = params.cid;
 
   // load school -> campus -> teachers
   useEffect(() => {
     if (schoolProfiles) {
-      setSchool(
-        () =>
-          schoolProfiles.find((s) => s.school?.id == schoolId)?.school || null
-      );
+      setSchool(() => schoolProfiles.find((s) => s.id == schoolId) || null);
     }
   }, [schoolProfiles, schoolId]);
 
@@ -45,7 +34,6 @@ function Campus() {
       setCampus((school.campuses || []).find((c) => c.id == campusId) || null);
     }
   }, [school, campusId]);
-  console.log(campus)
 
   document.title = `${campus ? campus.name : ""} - SchoolMummy`;
 
@@ -69,63 +57,60 @@ function Campus() {
   useEffect(() => {
     if (schoolProfiles) {
       setTeacherSchoolProfile(
-        () => schoolProfiles.find((s) => s.school.id == schoolId) || ""
+        () => schoolProfiles.find((s) => s.id == schoolId) || ""
       );
     }
   }, [schoolProfiles, schoolId]);
 
   useEffect(() => {
-    if (teacherSchoolProfile) {
-      setTeacherCampusProfile(() =>
-        teacherSchoolProfile.campus_profiles.find(
-          (profile) => profile.campus.id == campusId
-        )
-      );
-    }
-  }, [teacherSchoolProfile]);
-
+    submitRequest({
+      url: "/academy/campus-profile",
+      method: "GET",
+      params: { campus_id: campusId, school_id: schoolId },
+      onSuccess: (response) => {
+        setTeacherCampusProfile(() => response.profile);
+      },
+      onError: (err) => {
+        toastMessage("error", err?.error || "Failed to get teacher profiles");
+      },
+    });
+  }, []);
 
   useEffect(() => {
     if (!campus) {
       setData(null);
       return;
     }
-    if (school.user.id == user.id) {
-      setData([
-        // {
-        //   label: "Overview",
-        //   value: "overview",
-        //   content: (
-        //     <AdminOverview
-        //       students_count={campus?.students?.length}
-        //       teachers_count={teachers?.length}
-        //     />
-        //   ),
-        // },
-         {
-          label: "Classes",
-          value: "classes",
-          content: (
-            <div className="w-full flex flex-wrap flex-row gap-5">
-              {teacherCampusProfile != null ? (
-                teacherCampusProfile.class_profiles.length ? (
-                  teacherCampusProfile.class_profiles.map((classProfile) => (
-                    <ClassCard
-                      key={classProfile.id}
-                      schoolProfile={teacherSchoolProfile}
-                      campusProfile={teacherCampusProfile}
-                      classProfile={classProfile}
-                    />
-                  ))
-                ) : (
-                  <p>No class has been assigned to you. Check with an admin</p>
-                )
+
+    const baseTabs = [
+      {
+        label: "Classes",
+        value: "classes",
+        content: (
+          <div className="w-full flex flex-wrap flex-row gap-5">
+            {teacherCampusProfile != null ? (
+              teacherCampusProfile.class_profiles.length ? (
+                teacherCampusProfile.class_profiles.map((classProfile) => (
+                  <ClassCard
+                    key={classProfile.id}
+                    schoolProfile={teacherSchoolProfile}
+                    campusProfile={teacherCampusProfile}
+                    classProfile={classProfile}
+                  />
+                ))
               ) : (
-                <CircularLoading />
-              )}
-            </div>
-          ),
-        },
+                <p>No class has been assigned to you. Check with an admin</p>
+              )
+            ) : (
+              <CircularLoading />
+            )}
+          </div>
+        ),
+      },
+    ];
+
+    if (teacherCampusProfile?.is_admin) {
+      baseTabs.push(
         {
           label: "Students",
           value: "students",
@@ -142,166 +127,32 @@ function Campus() {
           label: "Tools",
           value: "tools",
           content: <CampusTools campus={campus} school={school} />,
-        },
-      ]);
-    } else {
-      const baseTabs = [
-        {
-          label: "Classes",
-          value: "classes",
-          content: (
-            <div className="w-full flex flex-wrap flex-row gap-5">
-              {teacherCampusProfile != null ? (
-                teacherCampusProfile.class_profiles.length ? (
-                  teacherCampusProfile.class_profiles.map((classProfile) => (
-                    <ClassCard
-                      key={classProfile.id}
-                      schoolProfile={teacherSchoolProfile}
-                      campusProfile={teacherCampusProfile}
-                      classProfile={classProfile}
-                    />
-                  ))
-                ) : (
-                  <p>No class has been assigned to you. Check with an admin</p>
-                )
-              ) : (
-                <CircularLoading />
-              )}
-            </div>
-          ),
-        },
-        
-      ];
-
-      if (teacherCampusProfile?.is_admin) {
-        baseTabs.push(
-         {
-          label: "Students",
-          value: "students",
-          content: <Students campus={campus} students={campus?.students} />,
-        },
-        {
-          label: "Teachers",
-          value: "teachers",
-          content: (
-            <Teachers campus={campus} school={school} teachers={teachers} />
-          ),
-        },
-        {
-          label: "Tools",
-          value: "tools",
-          content: <CampusTools campus={campus} school={school} />,
-        },
-        );
-      }
-
-      setData(baseTabs);
+        }
+      );
     }
+
+    setData(baseTabs);
   }, [campus, teachers, school, teacherCampusProfile, teacherSchoolProfile]);
 
   // Sync URL -> activeTab when the tab list (data) is ready OR location.search changes
-  useEffect(() => {
-    if (!data || data.length === 0) return;
-
-    const query = new URLSearchParams(location.search);
-    const tabFromUrl = query.get("tab");
-
-    const validValues = data.map((d) => d.value);
-    if (tabFromUrl && validValues.includes(tabFromUrl)) {
-      // valid tab in URL -> use it
-      setActiveTab(tabFromUrl);
-    } else {
-      // missing or invalid -> fallback to first tab and replace URL so users have a canonical link
-      const first = validValues[0];
-      setActiveTab(first);
-      // only replace if URL is different (avoid unnecessary history noise)
-      if (tabFromUrl !== first) {
-        navigate(`?tab=${first}`, { replace: true });
-      }
-    }
-    // run whenever either data or location.search changes
-  }, [data, location.search, navigate]);
-
-  // Click handler: set state immediately and push URL (so back/forward & immediate UI update)
-  const handleTabClick = (value) => {
-    if (value === activeTab) return;
-    setActiveTab(value);
-    navigate(`?tab=${value}`, { replace: false });
-  };
 
   document.title = `${campus?.name || ""} - SchoolMummy`;
 
-  return teacherSchoolProfile != null ? (
-    teacherSchoolProfile && teacherCampusProfile != null ? (
-      <div className="" ref={ref}>
-        <div className="md:p-2 p-2">
-          <p className="text-2xl font-semibold">
-            <span className="font-semibold">{campus?.name}</span> -{" "}
-            {school?.name}
-          </p>
-        </div>
-        {school ? (
-          school.user.id == user.id || teacherCampusProfile ? (
-            data && activeTab ? (
-              <>
-                {/* <div className="md:p-2 p-2">
-                <p className="text-2xl font-semibold">
-                  <span className="font-semibold">{campus?.name}</span> -{" "}
-                  {school?.name}
-                </p>
-              </div> */}
-
-                {/* control Tabs with value={activeTab} (keeps your exact styling) */}
-                <Tabs key={activeTab} value={activeTab}>
-                  <TabsHeader
-                    className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex flex-row flex-wrap gap-3"
-                    indicatorProps={{
-                      className:
-                        "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
-                    }}
-                  >
-                    {data.map(
-                      ({ label, value, hide }) =>
-                        !hide && (
-                          <Tab
-                            key={value}
-                            value={value}
-                            onClick={() => handleTabClick(value)}
-                            className={`${
-                              activeTab === value ? "text-teal-700" : ""
-                            } w-max text-sm p-2`}
-                          >
-                            {label}
-                          </Tab>
-                        )
-                    )}
-                  </TabsHeader>
-
-                  <TabsBody>
-                    {data.map(
-                      ({ value, content, hide }) =>
-                        !hide && (
-                          <TabPanel key={value} value={value}>
-                            {content}
-                          </TabPanel>
-                        )
-                    )}
-                  </TabsBody>
-                </Tabs>
-              </>
-            ) : (
-              <CircularLoading />
-            )
-          ) : (
-            <p className="p-2">You do not have access to this campus</p>
-          )
-        ) : (
-          <CircularLoading />
-        )}
+  return school != null && campus != null ? (
+    <div className="" ref={ref}>
+      <div className="md:p-2 p-2">
+        <p className="text-2xl font-semibold">
+          <span className="font-semibold">{campus?.name}</span> - {school?.name}
+        </p>
       </div>
-    ) : (
-       <p className="p-2">You do not have access to this campus</p>
-    )
+      {school.user.id == user.id || teacherCampusProfile?.is_admin ? (
+        <AdminCampusUI campus={campus} school={school} />
+      ) : teacherCampusProfile ? (
+        <p>Regular teacher</p>
+      ) : (
+        <p className="p-2">You do not have access to this campus</p>
+      )}
+    </div>
   ) : (
     <CircularLoading />
   );
