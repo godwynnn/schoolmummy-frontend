@@ -1,5 +1,5 @@
 // src/pages/cbt/CreatorTestDetails/TestSettings.jsx
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { toast } from "react-hot-toast";
 import Input from "../../components/Input";
 import CustomSelect from "../../components/CustomSelect";
@@ -7,6 +7,10 @@ import CustomSelect from "../../components/CustomSelect";
 const TestSettings = ({ test, onUpdate, onDelete }) => {
   const [form, setForm] = useState(test || {});
   const [editing, setEditing] = useState(false);
+
+  useEffect(() => {
+    setForm(test || {});
+  }, [test]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -20,67 +24,71 @@ const TestSettings = ({ test, onUpdate, onDelete }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     onUpdate(form);
-    toast.success("Test settings updated!");
+    toast.success("✅ Test settings updated!");
     setEditing(false);
   };
 
   const handleDelete = () => {
     if (window.confirm("Are you sure you want to delete this test?")) {
       onDelete(form.id);
-      toast.error("Test deleted!");
+      toast.error("🗑️ Test deleted!");
     }
   };
 
   return (
-    <div className="p-6 bg-white rounded-2xl shadow-md">
-      <h2 className="text-xl font-semibold text-gray-800 mb-4">
-        Test Settings
+    <div className="p-4 sm:p-6 bg-white rounded-2xl shadow-md max-w-3xl mx-auto w-full">
+      <h2 className="text-lg sm:text-xl font-semibold text-gray-800 mb-4 text-center sm:text-left">
+        ⚙️ Test Settings
       </h2>
 
       {!editing ? (
         <>
-          <div className="space-y-2 text-sm text-gray-700">
+          <div className="space-y-2 sm:space-y-3 text-sm sm:text-base text-gray-700">
             <p>
-              <span className="font-medium">Title:</span> {form.title}
+              <span className="font-medium">Title:</span> {form.title || "—"}
             </p>
             <p>
-              <span className="font-medium">Subject:</span> {form.subject}
+              <span className="font-medium">Subject:</span>{" "}
+              {form.subject || "—"}
             </p>
             <p>
-              <span className="font-medium">Class:</span> {form.className}
+              <span className="font-medium">Class:</span> {form.className || "—"}
             </p>
             <p>
-              <span className="font-medium">Term:</span> {form.term}
+              <span className="font-medium">Term:</span> {form.term || "—"}
             </p>
             <p>
-              <span className="font-medium">Date:</span> {form.date}
+              <span className="font-medium">Date:</span> {form.date || "—"}
             </p>
             <p>
               <span className="font-medium">Max Participants:</span>{" "}
-              {form.maxParticipants}
+              {form.maxParticipants || "—"}
             </p>
             <p>
-              <span className="font-medium">Mode:</span> {form.mode}
+              <span className="font-medium">Mode:</span> {form.mode || "—"}
             </p>
           </div>
 
-          <div className="flex justify-end gap-3 mt-6">
+          <div className="flex flex-col sm:flex-row justify-end gap-3 mt-6">
             <button
               onClick={() => setEditing(true)}
-              className="px-4 py-2 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition-all"
+              className="w-full sm:w-auto px-4 py-2 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition-all"
             >
               Edit Test
             </button>
             <button
               onClick={handleDelete}
-              className="px-4 py-2 bg-red-500 text-white rounded-xl hover:bg-red-600 transition-all"
+              className="w-full sm:w-auto px-4 py-2 bg-red-500 text-white rounded-xl hover:bg-red-600 transition-all"
             >
               Delete Test
             </button>
           </div>
         </>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-4 sm:space-y-5 mt-2 sm:mt-3"
+        >
           <Input
             label="Test Title"
             name="title"
@@ -140,29 +148,23 @@ const TestSettings = ({ test, onUpdate, onDelete }) => {
               handleSelectChange("mode", e.target ? e.target.value : e)
             }
             options={[
-              {
-                title: "For my class/school",
-                value: "class",
-              },
-              {
-                title: "I want to host a competition",
-                value: "competition",
-              },
+              { title: "For my class/school", value: "class" },
+              { title: "I want to host a competition", value: "competition" },
             ]}
             required
           />
 
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="flex flex-col sm:flex-row justify-end gap-3 pt-4">
             <button
               type="button"
               onClick={() => setEditing(false)}
-              className="px-4 py-2 bg-gray-300 text-gray-700 rounded-xl hover:bg-gray-400"
+              className="w-full sm:w-auto px-4 py-2 bg-gray-300 text-gray-700 rounded-xl hover:bg-gray-400 transition-all"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 bg-teal-600 text-white rounded-xl hover:bg-teal-700"
+              className="w-full sm:w-auto px-4 py-2 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition-all"
             >
               Save Changes
             </button>

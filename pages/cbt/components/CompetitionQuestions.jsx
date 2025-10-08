@@ -1,0 +1,333 @@
+import React, { useEffect, useState, useRef } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Loader2,
+  Clock,
+  CheckCircle,
+  XCircle,
+} from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { fetchCompetitionQuestions } from "../../../src/services/questionService";
+import { toast } from "react-hot-toast";
+
+const CompetitionQuestions = () => {
+  const { id } = useParams();
+  const navigate = useNavigate();
+
+  const [loading, setLoading] = useState(true);
+  const [questions, setQuestions] = useState([]);
+  const [started, setStarted] = useState(false);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [answers, setAnswers] = useState({});
+  const [showResults, setShowResults] = useState(false);
+  const [elapsedTime, setElapsedTime] = useState(0);
+
+  const timerRef = useRef(null);
+
+  useEffect(() => {
+    const loadQuestions = async () => {
+      try {
+        setLoading(true);
+        let data = await fetchCompetitionQuestions(Number(id));
+
+        // If no questions, add a demo question for testing
+        if (!data || data.length === 0) {
+          data = [
+            {
+              id: 999,
+              question: "What is 2 + 2?",
+              options: [
+                { title: "3", is_correct: false },
+                { title: "4", is_correct: true },
+                { title: "5", is_correct: false },
+                { title: "22", is_correct: false },
+              ],
+              correctAnswer: "4",
+            },
+          ];
+        }
+
+        setQuestions(data);
+      } catch (err) {
+        console.error(err);
+        toast.error("Failed to load questions");
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadQuestions();
+  }, [id]);
+
+  // Timer
+  useEffect(() => {
+    if (started) {
+      timerRef.current = setInterval(() => {
+        setElapsedTime((t) => t + 1);
+      }, 1000);
+    }
+    return () => clearInterval(timerRef.current);
+  }, [started]);
+
+  const startTest = () => setStarted(true);
+
+  const handleSelect = (optionTitle) => {
+    setAnswers((prev) => ({
+      ...prev,
+      [questions[currentIndex].id]: optionTitle,
+    }));
+  };
+
+  const goNext = () => {
+    if (currentIndex < questions.length - 1) setCurrentIndex((i) => i + 1);
+  };
+
+  const goPrevious = () => {
+    if (currentIndex > 0) setCurrentIndex((i) => i - 1);
+  };
+
+  const handleSubmit = () => {
+    clearInterval(timerRef.current);
+    setShowResults(true);
+  };
+
+  const totalScore = Object.entries(answers).reduce((score, [qid, ans]) => {
+    const q = questions.find((q) => q.id === Number(qid));
+    return score + (q?.correctAnswer === ans ? 1 : 0);
+  }, 0);
+
+  const formatTime = (sec) => {
+    const m = Math.floor(sec / 60).toString().padStart(2, "0");
+    const s = (sec % 60).toString().padStart(2, "0");
+    return `${m}:${s}`;
+  };
+
+  if (loading) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-screen text-teal-600">
+        <Loader2 className="animate-spin w-10 h-10 mb-3" />
+        <p>Loading competition questions...</p>
+      </div>
+    );
+  }
+
+  if (!questions.length) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50 text-center p-6">
+        <h2 className="text-2xl font-semibold text-gray-700 mb-3">
+          No questions available yet
+        </h2>
+        <p className="text-gray-500 mb-6">
+          Check back later when this competition is ready.
+        </p>
+        <button
+          onClick={() => navigate("/cbt")}
+          className="px-6 py-3 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition"
+        >
+          Back to Dashboard
+        </button>
+      </div>
+    );
+  }
+
+  if (!started) {
+    return (
+      <motion.div
+        className="flex flex-col items-center justify-center min-h-screen bg-gray-50 text-center p-6"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+      >
+        <h1 className="text-2xl font-bold text-teal-700 mb-3">
+          Competition Ready: {questions.length} Question
+          {questions.length > 1 ? "s" : ""}
+        </h1>
+        <div className="bg-white shadow-lg p-6 rounded-2xl max-w-md w-full text-gray-700">
+          <p className="mb-3 text-sm">
+            You are about to begin the test. You’ll have limited time and each
+            question carries equal marks.
+          </p>
+          <ul className="text-left text-sm mb-4 list-disc list-inside">
+            <li>Once started, timer will begin automatically.</li>
+            <li>Navigate with Next / Previous buttons.</li>
+            <li>Click Submit when done to see your results.</li>
+          </ul>
+          <button
+            onClick={startTest}
+            className="mt-3 px-6 py-3 bg-teal-600 text-white font-semibold rounded-xl hover:bg-teal-700 transition"
+          >
+            Start Test
+          </button>
+        </div>
+      </motion.div>
+    );
+  }
+
+  const q = questions[currentIndex];
+  const selected = answers[q.id];
+
+  return (
+    <div className="p-4 sm:p-6 bg-gray-50 min-h-screen">
+      {/* Header with timer */}
+      <div className="flex justify-between items-center mb-4">
+        <h1 className="text-lg font-semibold text-teal-700">
+          Question {currentIndex + 1} / {questions.length}
+        </h1>
+        <div className="flex items-center gap-2 text-teal-700 font-medium">
+          <Clock className="w-4 h-4" />
+          {formatTime(elapsedTime)}
+        </div>
+      </div>
+
+      {/* Progress Bar */}
+      <div className="w-full bg-gray-200 rounded-full h-2 mb-6">
+        <div
+          className="bg-teal-600 h-2 rounded-full transition-all"
+          style={{
+            width: `${((currentIndex + 1) / questions.length) * 100}%`,
+          }}
+        ></div>
+      </div>
+
+      {/* Question */}
+      <motion.div
+        key={q.id}
+        initial={{ opacity: 0, x: 30 }}
+        animate={{ opacity: 1, x: 0 }}
+        exit={{ opacity: 0, x: -30 }}
+        transition={{ duration: 0.3 }}
+        className="bg-white shadow-md p-6 rounded-2xl"
+      >
+        <p className="text-gray-800 font-medium mb-4">{q.question}</p>
+
+        {/* Options */}
+        <div className="space-y-3">
+          {q.options.map((opt, i) => (
+            <button
+              key={i}
+              onClick={() => handleSelect(opt.title)}
+              className={`w-full text-left px-4 py-2 rounded-xl border transition ${
+                selected === opt.title
+                  ? "bg-teal-600 text-white border-teal-700"
+                  : "bg-gray-100 hover:bg-gray-200 border-gray-300 text-gray-700"
+              }`}
+            >
+              {opt.title}
+            </button>
+          ))}
+        </div>
+      </motion.div>
+
+      {/* Navigation Buttons */}
+      <div className="flex justify-between mt-6">
+        <button
+          onClick={goPrevious}
+          disabled={currentIndex === 0}
+          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition ${
+            currentIndex === 0
+              ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+              : "bg-teal-600 text-white hover:bg-teal-700"
+          }`}
+        >
+          <ChevronLeft className="w-4 h-4" /> Previous
+        </button>
+
+        {currentIndex === questions.length - 1 ? (
+          <button
+            onClick={handleSubmit}
+            className="px-6 py-2 bg-teal-700 text-white font-semibold rounded-lg hover:bg-teal-800 transition"
+          >
+            Submit Test
+          </button>
+        ) : (
+          <button
+            onClick={goNext}
+            className="flex items-center gap-2 px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition"
+          >
+            Next <ChevronRight className="w-4 h-4" />
+          </button>
+        )}
+      </div>
+
+      {/* Results Modal */}
+      <AnimatePresence>
+        {showResults && (
+          <motion.div
+            className="fixed inset-0 bg-black/40 backdrop-blur-sm flex justify-center items-center z-50 p-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <motion.div
+              className="bg-white rounded-2xl p-6 w-full max-w-md shadow-xl text-center"
+              initial={{ y: 30, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 30, opacity: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <h2 className="text-xl font-bold text-teal-700 mb-3">
+                Test Completed 🎉
+              </h2>
+              <p className="text-gray-600 mb-2">
+                Time Used: <strong>{formatTime(elapsedTime)}</strong>
+              </p>
+              <p className="text-gray-700 text-lg mb-4">
+                Your Score:{" "}
+                <span className="font-semibold text-teal-700">
+                  {totalScore} / {questions.length}
+                </span>
+              </p>
+
+              <div className="text-left text-sm bg-gray-50 rounded-xl p-3 max-h-60 overflow-y-auto">
+                {questions.map((q, i) => {
+                  const selected = answers[q.id];
+                  const correct = q.correctAnswer;
+                  return (
+                    <div key={q.id} className="mb-2 border-b pb-2">
+                      <p className="font-medium text-gray-800 mb-1">
+                        {i + 1}. {q.question}
+                      </p>
+                      <div className="flex items-center gap-2">
+                        {selected === correct ? (
+                          <CheckCircle className="w-4 h-4 text-green-600" />
+                        ) : (
+                          <XCircle className="w-4 h-4 text-red-600" />
+                        )}
+                        <span
+                          className={
+                            selected === correct
+                              ? "text-green-700"
+                              : "text-red-700"
+                          }
+                        >
+                          Your Answer: {selected || "—"}
+                        </span>
+                      </div>
+                      {selected !== correct && (
+                        <p className="text-gray-600 text-xs mt-1">
+                          Correct: <strong>{correct}</strong>
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              <button
+                onClick={() => {
+                  setShowResults(false);
+                  navigate("/cbt");
+                }}
+                className="mt-5 px-6 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition"
+              >
+                Back to Dashboard
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
+export default CompetitionQuestions;

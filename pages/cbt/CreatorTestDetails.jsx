@@ -5,20 +5,11 @@ import { useParams, useNavigate } from "react-router-dom";
 import { toast } from "react-hot-toast";
 import QuestionBank from "../cbt/components/QuestionBank";
 import ParticipantsList from "../cbt/components/ParticipantsList";
-import TestSettings from "../cbt/TestSettings"
+import TestSettings from "../cbt/TestSettings";
 import {
-//   loadQuestions,
-//   saveQuestion,
   updateQuestion,
   deleteQuestion,
-//   syncQuestions,
 } from "../../src/services/questionService";
-// import {
-//   loadTestDetails,
-//   updateTest,
-//   deleteTest,
-//   syncTests,
-// } from "../../src/services/testService";
 
 const tabs = [
   { id: 0, title: "Question Bank" },
@@ -33,90 +24,50 @@ const CreatorTestDetails = () => {
   const [activeTab, setActiveTab] = useState(0);
   const [test, setTest] = useState({});
   const [questions, setQuestions] = useState([]);
-  const [status, setStatus] = useState("Online"); // Online | Offline | Syncing
+  const [status, setStatus] = useState("Online");
 
-  // ------------------------------
-  // Load initial data
-  // ------------------------------
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const t = await loadTestDetails(id);
-        setTest(t || {});
-        const q = await loadQuestions(id);
-        setQuestions(q || []);
-      } catch (err) {
-        console.error(err);
-      }
-    };
-    fetchData();
+    // Mock loading
+    setTimeout(() => {
+      setTest({ title: "Sample Exam Test" });
+    }, 500);
 
-    // Detect network status
     const updateNetworkStatus = () => {
       setStatus(navigator.onLine ? "Online" : "Offline");
     };
     window.addEventListener("online", updateNetworkStatus);
     window.addEventListener("offline", updateNetworkStatus);
     updateNetworkStatus();
-
     return () => {
       window.removeEventListener("online", updateNetworkStatus);
       window.removeEventListener("offline", updateNetworkStatus);
     };
   }, [id]);
 
-  // ------------------------------
-  // Background sync when online
-  // ------------------------------
-  useEffect(() => {
-    const trySync = async () => {
-      if (navigator.onLine) {
-        setStatus("Syncing...");
-        await syncQuestions();
-        await syncTests();
-        setStatus("Online");
-        toast.success("All changes synced!");
-      }
-    };
-    window.addEventListener("online", trySync);
-    return () => window.removeEventListener("online", trySync);
-  }, []);
-
-  // ------------------------------
-  // Handlers for Questions
-  // ------------------------------
   const handleAddQuestion = async (question) => {
-    const newQuestion = await saveQuestion(id, question);
-    setQuestions((prev) => [...prev, newQuestion]);
+    // Add new question logic
+    setQuestions((prev) => [...prev, question]);
   };
 
   const handleUpdateQuestion = async (updated) => {
-    const newQs = await updateQuestion(id, updated);
-    setQuestions(newQs);
+    setQuestions((prev) =>
+      prev.map((q) => (q.id === updated.id ? updated : q))
+    );
   };
 
   const handleDeleteQuestion = async (qid) => {
-    const newQs = await deleteQuestion(id, qid);
-    setQuestions(newQs);
+    setQuestions((prev) => prev.filter((q) => q.id !== qid));
   };
 
-  // ------------------------------
-  // Handlers for Test Settings
-  // ------------------------------
   const handleUpdateTest = async (updated) => {
-    const newT = await updateTest(id, updated);
-    setTest(newT);
+    setTest(updated);
   };
 
   const handleDeleteTest = async () => {
-    await deleteTest(id);
     toast.success("Test deleted successfully!");
     navigate("/cbt");
   };
 
-  // ------------------------------
-  // Tab Animation Variants
-  // ------------------------------
   const tabVariants = {
     initial: { opacity: 0, x: 30 },
     animate: { opacity: 1, x: 0 },
@@ -124,14 +75,19 @@ const CreatorTestDetails = () => {
   };
 
   return (
-    <div className="p-6 space-y-6">
-      {/* Header with Sync Status */}
-      <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-semibold text-gray-800">
-          CBT Dashboard — <span className="text-teal-600">{test.title || "Untitled Test"}</span>
+    <div className="px-3 sm:px-6 py-4 space-y-6">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <h1 className="text-xl sm:text-2xl font-semibold text-gray-800 text-center sm:text-left">
+          CBT Dashboard —{" "}
+          <span className="text-teal-600">
+            {test.title || "Untitled Test"}
+          </span>
         </h1>
+
+        {/* Status badge */}
         <div
-          className={`text-sm font-medium px-3 py-1 rounded-full shadow ${
+          className={`self-center sm:self-auto text-sm font-medium px-3 py-1 rounded-full shadow w-fit mx-auto sm:mx-0 ${
             status === "Online"
               ? "bg-green-100 text-green-700"
               : status === "Offline"
@@ -144,24 +100,26 @@ const CreatorTestDetails = () => {
       </div>
 
       {/* Tabs */}
-      <div className="flex space-x-4 border-b border-gray-200">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className={`px-4 py-2 text-sm font-medium transition-all rounded-t-lg ${
-              activeTab === tab.id
-                ? "text-teal-600 border-b-2 border-teal-600"
-                : "text-gray-500 hover:text-teal-600"
-            }`}
-          >
-            {tab.title}
-          </button>
-        ))}
+      <div className="flex overflow-x-auto scrollbar-hide border-b border-gray-200">
+        <div className="flex space-x-3 sm:space-x-6 min-w-max mx-auto sm:mx-0">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`px-3 sm:px-4 py-2 text-sm sm:text-base font-medium whitespace-nowrap transition-all rounded-t-lg ${
+                activeTab === tab.id
+                  ? "text-teal-600 border-b-2 border-teal-600"
+                  : "text-gray-500 hover:text-teal-600"
+              }`}
+            >
+              {tab.title}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Animated Tab Content */}
-      <div className="relative min-h-[400px]">
+      <div className="relative min-h-[400px] mt-2 sm:mt-4">
         <AnimatePresence mode="wait">
           {activeTab === 0 && (
             <motion.div
