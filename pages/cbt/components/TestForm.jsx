@@ -1,8 +1,6 @@
 // TestForm.jsx
 import React, { useState } from "react";
 import { createTest, updateTest } from "../../../src/services/cbtService";
-import Input from "../../../components/Input";
-import CustomSelect from "../../../components/CustomSelect";
 
 export default function TestForm({ initial = {}, onSaved, onCancel }) {
   const [form, setForm] = useState({
@@ -136,17 +134,6 @@ export default function TestForm({ initial = {}, onSaved, onCancel }) {
 
       {/* Mode */}
       <div>
-
-        <CustomSelect
-        multiple
-        options={[{title:"For my class/school", value:"class"},{title:"I want to host a competition", value:"competition"}]}
-        label="Mode"
-        name="mode"
-        value={form.mode}
-        onChange={change}
-        required
-        
-        />
         <label className="block text-sm font-medium text-gray-700 mb-1">
           Mode
         </label>
@@ -454,9 +441,8 @@ export default function TestForm({ initial = {}, onSaved, onCancel }) {
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Max Participants
             </label>
-            <Input
+            <input
               type="number"
-              label={"Max Participants"}
               min="1"
               className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none"
               name="maxParticipants"

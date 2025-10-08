@@ -11,14 +11,14 @@ import {
   Target,
   Trophy,
   PenTool,
-  Activity
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import ClickableCard from "../../components/ClickableCard";
+import OverviewCard from "../../components/OverviewCard";
 
 export default function CbtHome() {
   const navigate = useNavigate();
 
-  // Activities now only store type + id, we’ll generate the link dynamically
   const recentActivities = [
     { type: "test", id: 1, title: "Mathematics Test started", date: "Oct 1, 2025" },
     { type: "competition", id: 2, title: "Registered for Science Fair", date: "Sept 29, 2025" },
@@ -27,10 +27,10 @@ export default function CbtHome() {
   ];
 
   const statsCards = [
-    { icon: Book, label: "Total Tests", value: 12, link: "/cbt/tests" },
-    { icon: Users, label: "Participants", value: 245, link: "/cbt/participants" },
-    { icon: Clock, label: "Upcoming", value: 5, link: "/cbt/tests?filter=upcoming" },
-    { icon: Award, label: "Competitions", value: 8, link: "/cbt/competitions" },
+    { icon: Book, title: "Total Tests", desc: 12, link: "/cbt/tests" },
+    { icon: Users, title: "Participants", desc: 245, link: "/cbt/participants" },
+    { icon: Clock, title: "Upcoming", desc: 5, link: "/cbt/tests?filter=upcoming" },
+    { icon: Award, title: "Competitions", desc: 8, link: "/cbt/competitions" },
   ];
 
   return (
@@ -56,27 +56,23 @@ export default function CbtHome() {
       {/* Stats Section */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
         {statsCards.map((stat, i) => (
-          <div
+          <OverviewCard
             key={i}
+            title={stat.title}
+            Icon={stat.icon}
+            number={stat.desc}
             onClick={() => navigate(stat.link)}
-            className="cursor-pointer bg-white shadow-lg rounded-2xl p-5 border-l-4 border-teal-400 hover:shadow-xl hover:bg-teal-50 transition"
-          >
-            <div className="flex items-center space-x-3">
-              <stat.icon className="w-8 h-8 text-teal-500" />
-              <div>
-                <h2 className="text-xl font-semibold text-teal-700">{stat.value}</h2>
-                <p className="text-gray-500">{stat.label}</p>
-              </div>
-            </div>
-          </div>
+          />
         ))}
       </div>
 
-      {/* Available Tests */}
+      {/* My Tests Section */}
       <div className="mb-10">
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-2xl font-semibold text-teal-700">Available Tests</h2>
-          <button onClick={() => navigate("/cbt/tests")} className="text-teal-600 hover:underline">View All</button>
+          <h2 className="text-2xl font-semibold text-teal-700">My Tests</h2>
+          <button onClick={() => navigate("/cbt/tests")} className="text-teal-600 hover:underline">
+            View All
+          </button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -88,9 +84,9 @@ export default function CbtHome() {
             { id: 5, title: "Biology Quiz", subject: "Biology", term: "3rd Term", date: "Oct 15, 2025", icon: PenTool },
             { id: 6, title: "Government Exam", subject: "Government", term: "3rd Term", date: "Oct 20, 2025", icon: BarChart3 },
           ].map((test, i) => (
-            <div 
-              key={i} 
-              onClick={() => navigate(`/cbt/start/${test.id}`)} 
+            <div
+              key={i}
+              onClick={() => navigate(`/cbt/test/${test.id}`)}
               className="cursor-pointer bg-white shadow-md rounded-2xl p-5 border border-teal-100 hover:shadow-lg hover:bg-teal-50 transition"
             >
               <div className="flex items-center space-x-3 mb-3">
@@ -100,22 +96,18 @@ export default function CbtHome() {
               <p className="text-gray-600"><strong>Subject:</strong> {test.subject}</p>
               <p className="text-gray-600"><strong>Term:</strong> {test.term}</p>
               <p className="text-gray-600"><strong>Date:</strong> {test.date}</p>
-              <button 
-                onClick={(e) => { e.stopPropagation(); navigate(`/cbt/start/${test.id}`); }} 
-                className="mt-3 px-4 py-2 bg-teal-500 text-white rounded-lg hover:bg-teal-600"
-              >
-                Start Test
-              </button>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Competitions Section */}
+      {/* Competitions I Joined Section */}
       <div className="mb-10">
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-2xl font-semibold text-teal-700">Upcoming Competitions</h2>
-          <button onClick={() => navigate("/cbt/competitions")} className="text-teal-600 hover:underline">View All</button>
+          <h2 className="text-2xl font-semibold text-teal-700">Competitions I Joined</h2>
+          <button onClick={() => navigate("/cbt/competitions")} className="text-teal-600 hover:underline">
+            View All
+          </button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -126,9 +118,9 @@ export default function CbtHome() {
             { id: 4, title: "Coding Hackathon", date: "Dec 10, 2025", icon: Target },
             { id: 5, title: "Debate Competition", date: "Dec 18, 2025", icon: Users },
           ].map((comp, i) => (
-            <div 
-              key={i} 
-              onClick={() => navigate(`/cbt/register/${comp.id}`)} 
+            <div
+              key={i}
+              onClick={() => navigate(`/cbt/register/${comp.id}`)}
               className="cursor-pointer bg-white shadow-md rounded-2xl p-5 border border-teal-100 hover:shadow-lg hover:bg-teal-50 transition"
             >
               <div className="flex items-center space-x-3 mb-3">
@@ -136,12 +128,6 @@ export default function CbtHome() {
                 <h3 className="text-lg font-semibold text-teal-700">{comp.title}</h3>
               </div>
               <p className="text-gray-600"><strong>Date:</strong> {comp.date}</p>
-              <button 
-                onClick={(e) => { e.stopPropagation(); navigate(`/cbt/register/${comp.id}`); }} 
-                className="mt-3 px-4 py-2 bg-teal-500 text-white rounded-lg hover:bg-teal-600"
-              >
-                Register
-              </button>
             </div>
           ))}
         </div>
@@ -156,13 +142,12 @@ export default function CbtHome() {
               activity.type === "competition"
                 ? `/cbt/register/${activity.id}`
                 : `/cbt/start/${activity.id}`;
-
             const Icon = activity.type === "competition" ? Trophy : Book;
 
             return (
-              <div 
-                key={i} 
-                onClick={() => navigate(link)} 
+              <div
+                key={i}
+                onClick={() => navigate(link)}
                 className="cursor-pointer bg-white p-4 rounded-xl shadow hover:bg-teal-50 transition flex items-center space-x-3"
               >
                 <Icon className="w-6 h-6 text-teal-500" />

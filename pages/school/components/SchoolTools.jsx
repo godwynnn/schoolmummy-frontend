@@ -5,6 +5,7 @@ import {
   SettingsOutlined,
 } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
+import ClickableCard from "../../../components/ClickableCard";
 
 export default function SchoolTools({ school }) {
 
@@ -43,21 +44,11 @@ export default function SchoolTools({ school }) {
     <div>
       <div className="grid md:grid-cols-3 gap-5 max-w-7xl mx-auto mt-5">
         {tools.map((tool, idx) => (
-          <div
+        <ClickableCard
             key={idx}
+            item={tool}
             onClick={() => navigate(tool.url)}
-            className="cursor-pointer bg-white rounded-2xl p-5 border-teal-100 border-2 hover:shadow-md hover:bg-teal-50 transition"
-          >
-            <div className="flex items-center space-x-3">
-              <tool.icon className="w-8 h-8 text-teal-500" />
-              <div>
-                <h2 className="text-xl font-semibold text-teal-700">
-                  {tool.title}
-                </h2>
-                <p className="text-gray-500 text-sm">{tool.desc}</p>
-              </div>
-            </div>
-          </div>
+          />
         ))}
       </div>
     </div>

@@ -9,7 +9,7 @@ import TestList from "../pages/cbt/components/TestList";
 import StartTest from "../pages/cbt/components/StartTest";
 import RegisterCompetition from "../pages/cbt/components/RegisterCompetition";
 import OrganizationManagement from "../pages/cbt/components/OrganizationManagement";
-
+import CreatorTestDetails from "../pages/cbt/CreatorTestDetails";
 // ✅ Inline wrapper so navigation works inside routes
 function TestFormWithNav() {
   const navigate = useNavigate();
@@ -35,6 +35,8 @@ const CBTRoutes = (
     {/* Dummy placeholders with forms */}
     <Route path="start/:id" element={<StartTest />} />
     <Route path="register/:id" element={<RegisterCompetition />} />
+
+    <Route path="test/:id" element={<CreatorTestDetails />} />
 
     <Route path="*" element={<PageNotFound />} />
   </Route>
