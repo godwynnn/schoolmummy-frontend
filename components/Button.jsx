@@ -11,6 +11,7 @@ function Button({
   type = "submit",
   className = "",
   Icon,
+  useDefault,
   variant = "filled", // "filled" | "outline" | "ghost"
   to, // link path or url
   target = "_self",
@@ -41,7 +42,12 @@ function Button({
     };
   }
 
-  return (
+  return useDefault ? (
+    <FBButton
+      className={`${className}   ${variantStyles[variant]}`}
+      children={text}
+    />
+  ) : (
     <FBButton
       as={asComponent}
       {...ComponentProps}

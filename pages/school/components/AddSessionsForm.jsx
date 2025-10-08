@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 import Button from "../../../components/Button";
-import CircularLoading from "../../../components/CircularLoading";
-import CustomSelect from "../../../components/CustomSelect";
 import Input from "../../../components/Input";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
@@ -16,7 +14,7 @@ export function AddSessionsForm({ school, setSchoolProfiles }) {
     // name: "",
     start_year: "",
     end_year: "",
-    school_id: school.id,
+    school: school.id,
   });
   const [btnDisabled, setBtnStatus] = useState(true);
   const [btn2Disabled, setBtn2Status] = useState(true);
@@ -28,37 +26,37 @@ export function AddSessionsForm({ school, setSchoolProfiles }) {
   const { setIsLoading } = useLoadingContext();
 
   const { setSnackBarContext } = useSnackBarContext();
-  const submitSessionsForm = async (e) => {
-    e.preventDefault();
-    setIsLoading(() => true);
-    submitRequest({
-      url: "/academy/schools",
-      data: { sessions: sessionsForm, school_id: school.id },
-      method: "PUT",
-      setIsLoading,
-      onSuccess: (response) => {
-        setIsLoading(() => false);
-        if (response["status"] == "success") {
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: "Sessions added",
-          }));
-          setSchoolProfiles((_) => response.profiles);
-          setModalStatus(() => ({
-            isOpen: false,
-            content: "",
-            title: "",
-          }));
-        } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
-        }
-      },
-      onError: (error) => {
-        toastMessage("error", error.error);
-        setIsLoading(() => false);
-      },
-    });
-  };
+  // const submitSessionsForm = async (e) => {
+  //   e.preventDefault();
+  //   setIsLoading(() => true);
+  //   submitRequest({
+  //     url: "/academy/schools",
+  //     data: { sessions: sessionsForm, school_id: school.id },
+  //     method: "PUT",
+  //     setIsLoading,
+  //     onSuccess: (response) => {
+  //       setIsLoading(() => false);
+  //       if (response["status"] == "success") {
+  //         setSnackBarContext(() => ({
+  //           isOpen: true,
+  //           message: "Sessions added",
+  //         }));
+  //         setSchoolProfiles((_) => response.profiles);
+  //         setModalStatus(() => ({
+  //           isOpen: false,
+  //           content: "",
+  //           title: "",
+  //         }));
+  //       } else if (response["status"] == "error") {
+  //         toastMessage("error", response["error"]);
+  //       }
+  //     },
+  //     onError: (error) => {
+  //       toastMessage("error", error.error);
+  //       setIsLoading(() => false);
+  //     },
+  //   });
+  // };
   const submitCreateSessionsForm = async (e) => {
     e.preventDefault();
     setIsLoading(() => true);
@@ -114,15 +112,15 @@ export function AddSessionsForm({ school, setSchoolProfiles }) {
     );
   }, []);
 
-  return sessions != null ? (
-    showNewSessionForm ? (
-      <div className="">
-        <p
-          className="text-teal-600 text-sm text-center mt-10 cursor-pointer"
-          onClick={() => setShowNewSessionForm((prev) => !prev)}
-        >
-          I want to choose form existing sessions
-        </p>
+  return (
+    // showNewSessionForm ? (
+    //   <div className="">
+    //     <p
+    //       className="text-teal-600 text-sm text-center mt-10 cursor-pointer"
+    //       onClick={() => setShowNewSessionForm((prev) => !prev)}
+    //     >
+    //       I want to choose form existing sessions
+    //     </p>
         <form
           method="post"
           id="application-form"
@@ -176,55 +174,55 @@ export function AddSessionsForm({ school, setSchoolProfiles }) {
             />
           </p>
         </form>
-      </div>
-    ) : (
-      <form
-        method="post"
-        id="application-form"
-        encType="multipart/form-data"
-        className="register"
-        onSubmit={submitSessionsForm}
-      >
-        <div className="">
-          <div className="col-xl-12 mt-4 ">
-            <CustomSelect
-              required
-              multiple
-              label={"Sessions"}
-              name={"sessions"}
-              id={"sessions"}
-              title={"Select session(s)"}
-              selected={sessionsForm}
-              value={sessionsForm}
-              options={sessions?.map((s) => ({
-                value: s.id,
-                title: s.name,
-              }))}
-              onChange={(value) => {
-                setSessionsForm((current) => value);
-              }}
-            ></CustomSelect>
-          </div>
-          <p className=" mt-10 text-center">
-            <Button
-              // className=""
-              disabled={btnDisabled}
-              variant={"filled"}
-              text={"Add sessions"}
-            />
-          </p>
-          <p
-            className="text-teal-600 text-sm text-center mt-10 cursor-pointer"
-            onClick={() => setShowNewSessionForm((prev) => !prev)}
-          >
-            The session that I want to add isn't listed
-          </p>
-        </div>
-      </form>
-    )
-  ) : (
-    <CircularLoading />
-  );
+  //     </div>
+  //   ) : (
+  //     <form
+  //       method="post"
+  //       id="application-form"
+  //       encType="multipart/form-data"
+  //       className="register"
+  //       onSubmit={submitSessionsForm}
+  //     >
+  //       <div className="">
+  //         <div className="col-xl-12 mt-4 ">
+  //           <CustomSelect
+  //             required
+  //             multiple
+  //             label={"Sessions"}
+  //             name={"sessions"}
+  //             id={"sessions"}
+  //             title={"Select session(s)"}
+  //             selected={sessionsForm}
+  //             value={sessionsForm}
+  //             options={sessions?.map((s) => ({
+  //               value: s.id,
+  //               title: s.name,
+  //             }))}
+  //             onChange={(value) => {
+  //               setSessionsForm((current) => value);
+  //             }}
+  //           ></CustomSelect>
+  //         </div>
+  //         <p className=" mt-10 text-center">
+  //           <Button
+  //             // className=""
+  //             disabled={btnDisabled}
+  //             variant={"filled"}
+  //             text={"Add sessions"}
+  //           />
+  //         </p>
+  //         <p
+  //           className="text-teal-600 text-sm text-center mt-10 cursor-pointer"
+  //           onClick={() => setShowNewSessionForm((prev) => !prev)}
+  //         >
+  //           The session that I want to add isn't listed
+  //         </p>
+  //       </div>
+  //     </form>
+  //   )
+  // ) : (
+  //   <CircularLoading />
+  )
 }
 
 export default AddSessionsForm;

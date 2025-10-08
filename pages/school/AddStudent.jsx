@@ -83,20 +83,20 @@ function AddStudent() {
             message: "Student added",
           }));
           setSchoolProfiles((current) => response.profiles);
-          navigate(`/schools/campus/${campus?.school}/${campus?.id}`);
+          navigate(`/schools/campus/${school?.id}/${AddStudentForm?.campus}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
       },
-      onError: (error) => {
-        toastMessage("error", error);
+      onError: (response) => {
+        toastMessage("error", response.error);
         setIsLoading(() => false);
       },
     });
   };
 
   document.title = `Add Student - SchoolMummy`;
-  return campus ? (
+  return campus || school ? (
     // <PageUpgradeWrapper
     //   element={
     <section className="md:p-5 p-2">

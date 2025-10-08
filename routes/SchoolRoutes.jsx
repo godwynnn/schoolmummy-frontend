@@ -17,6 +17,7 @@ import AssignClass from "../pages/school/AssignClass";
 import AssignSchool from "../pages/school/AssignSchool";
 import AssignSubject from "../pages/school/AssignSubject";
 import Campus from "../pages/school/campus";
+import Campuses from "../pages/school/Campuses";
 import CampusSettings from "../pages/school/CampusSettings";
 import ChangeSchoolLogo from "../pages/school/ChangeSchoolLogo";
 import Class from "../pages/school/Class";
@@ -29,10 +30,13 @@ import ForYou from "../pages/school/ForYou";
 import InviteTeacher from "../pages/school/InviteTeacher";
 import JoinRequest from "../pages/school/JoinRequest";
 import MakeCampusAdmin from "../pages/school/MakeCampusAdmin";
+import ManageSchool from "../pages/school/ManageSchool";
 import School from "../pages/school/School";
 import SchoolInvitation from "../pages/school/schoolInvitation";
 import SchoolProfile from "../pages/school/SchoolProfile";
 import Schools from "../pages/school/Schools";
+import SchoolStudents from "../pages/school/SchoolStudents";
+import SchoolTeachers from "../pages/school/SchoolTeachers";
 import { SessionsManager } from "../pages/school/SessionsManager";
 import SetCampusLocation from "../pages/school/SetCampusLocation";
 import SetUpSchool from "../pages/school/SetupSchool";
@@ -68,6 +72,10 @@ const SchoolRoutes = (
         <Route path="sms" element={<SMS />} />
         <Route path="classes/:sid" element={<Classes />} />
         <Route path="sessions/:sid" element={<SessionsManager />} />
+        <Route path="students/:sid" element={<SchoolStudents />} />
+        <Route path="teachers/:sid" element={<SchoolTeachers />} />
+        <Route path="manage/:sid" element={<ManageSchool />} />
+        <Route path="campuses/:sid" element={<Campuses />} />
         <Route path="subjects/:sid" element={<Subjects />} />
         <Route path="upload-logo/:sid" element={<UploadSchoolLogo />} />
         <Route path="change-logo/:sid" element={<ChangeSchoolLogo />} />
@@ -107,6 +115,7 @@ const SchoolRoutes = (
         <Route path="add-campus/:id" element={<AddCampus />} />
         <Route path="add-school" element={<AddSchool />} />
         <Route path="add-student/:sid/:cid" element={<AddStudent />} />
+        <Route path="add-student/:sid" element={<AddStudent />} />
         <Route
           path="student/profile/edit/:scid/:stid"
           element={<EditStudent />}

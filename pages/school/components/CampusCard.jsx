@@ -1,15 +1,12 @@
-import React from "react";
-import { BuildingOfficeIcon, MapPinIcon, UsersIcon } from "@heroicons/react/24/outline";
+import { BuildingOfficeIcon, UsersIcon } from "@heroicons/react/24/outline";
 import { Link } from "react-router-dom";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function CampusCard({ campus }) {
   return (
-    <div
-      className="border rounded-xl relative lg:w-[48%] md:w-[48%] sm:w-[100%] w-[100%]
-      border-neutral-200 bg-white hover:bg-gray-50"
-    >
-      <Link className="p-5 block" to={`/schools/campus/${campus?.school}/${campus?.id}`}>
+    <div className="cursor-pointer bg-white rounded-2xl p-5 border-gray-100 border-2 hover:shadow-sm hover:bg-teal-50 transition">
+
+      <Link className="block" to={`/schools/campus/${campus?.school}/${campus?.id}`}>
         <p className="font-display mb-2 font-semibold text-gray-700">{campus.name}</p>{" "}
         <div className="flex flex-row justify-items-center items-center gap-3">
           <div className="flex rounded-full items-center justify-center border-gray-200 border">

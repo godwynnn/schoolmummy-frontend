@@ -72,11 +72,14 @@ export default function SchoolProfile() {
         <div className="flex flex-wrap gap-5">
           <p className="font-semibold">Country:</p> <p>{school?.country}</p>
         </div>
-        <div className="flex flex-wrap gap-5">
+        {/* <div className="flex flex-wrap gap-5">
           <p className="font-semibold">Gender Accepted:</p> <p>{school?.gender}</p>
+        </div> */}
+        <div className="flex flex-wrap gap-5 ">
+          <p className="font-semibold ">Session span:</p> <p>{school?.session_span} year</p>
         </div>
         <div className="flex flex-wrap gap-5 ">
-          <p className="font-semibold ">Calendar type:</p> <p>{school?.calendar_type}</p>
+          <p className="font-semibold ">Academic cycle:</p> <p>{school?.academic_cycle}</p>
         </div>
         <div className="flex flex-wrap gap-5">
           <p className="font-semibold">Delivery Mode:</p>{" "}

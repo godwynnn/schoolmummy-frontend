@@ -4,7 +4,7 @@ import OverviewCard from "../../../components/OverviewCard";
 function AdminOverview({ students_count, teachers_count }) {
   return (
     <section className="">
-      <div className="flex flex-wrap flex-row justify-between gap-2 w-full">
+      <div className="flex flex-wrap flex-row gap-2 w-full">
         <OverviewCard
           number={
             students_count > 999 ? students_count / 1000 + "K" : students_count

@@ -81,6 +81,8 @@ export function AddEditStudentForm({
             }}
           />
         </div>
+        {
+          campus ?
         <div className="col-xl-12 mt-4 ">
           <Input
             type="text"
@@ -90,15 +92,38 @@ export function AddEditStudentForm({
             disabled={true}
             name="campus-name"
             required
+            // onChange={(value) => {
+            //   setForm((current) => ({
+            //     ...current,
+            //     name: value,
+            //   }));
+            // }}
+          />
+        </div>
+        :
+
+        <div className="col-xl-12 mt-4 ">
+          <CustomSelect
+            required
+            label={"Campus"}
+            name={"campus"}
+            id={"campus"}
+            title={"Select campus"}
+            value={form.campus_id}
+            options={school?.campuses.map((campus) => ({
+              title: campus.name,
+              value: campus.id,
+            }))}
             onChange={(value) => {
               setForm((current) => ({
                 ...current,
-                name: value,
+                campus: value,
               }));
             }}
-          />
+          ></CustomSelect>
         </div>
-
+        }
+          
         <div className="col-xl-12 mt-4 ">
           <CustomSelect
             required

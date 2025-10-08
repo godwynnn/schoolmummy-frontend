@@ -21,7 +21,7 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
   const [btnDisabled, setBtnStatus] = useState(true);
 
   const { isLoading } = useLoadingContext();
-  const calendar_types = [
+  const academic_cycles = [
     {
       value: "term",
       title: "Term",
@@ -29,6 +29,17 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
     {
       value: "semester",
       title: "Semester",
+    },
+  ];
+
+  const session_spans = [
+    {
+      title: "Cross year (e.g 2024/2025)",
+      value: 'cross',
+    },
+    {
+      title: "Same year",
+      value: 'same',
     },
   ];
 
@@ -199,17 +210,36 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
         <div className="mt-4 ">
           <CustomSelect
             required
-            label={"Calendar type"}
-            name={"calendar_type"}
-            id={"calendar_type"}
-            selected={schoolForm?.calendar_type}
+            label={"Academic cycle"}
+            name={"academic_cycle"}
+            id={"academic_cycle"}
+            selected={schoolForm?.academic_cycle}
             title={"Select calendar type"}
-            options={calendar_types}
-            value={schoolForm.calendar_type}
+            options={academic_cycles}
+            value={schoolForm.academic_cycle}
             onChange={(value) => {
               setSchoolForm((current) => ({
                 ...current,
-                calendar_type: value,
+                academic_cycle: value,
+              }));
+            }}
+          ></CustomSelect>
+        </div>
+
+        <div className="mt-4 ">
+          <CustomSelect
+            required
+            label={"Session span"}
+            name={"session_span"}
+            id={"session_span"}
+            selected={schoolForm?.session_span}
+            title={"Select session span"}
+            options={session_spans}
+            value={schoolForm.session_span}
+            onChange={(value) => {
+              setSchoolForm((current) => ({
+                ...current,
+                session_span: value,
               }));
             }}
           ></CustomSelect>

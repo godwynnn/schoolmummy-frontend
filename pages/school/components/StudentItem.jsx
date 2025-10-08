@@ -5,9 +5,9 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 function StudentItem({ studentProfile }) {
   return (
 
-    <div className="border-b border-gray-200 w-full">
+    <div className="w-full">
       <Link
-        className="text-sm hover:bg-gray-100 block py-2 p-3"
+        className="text-sm hover:bg-teal-50 block py-2 p-3 rounded-lg"
         to={`/schools/student/profile/${studentProfile.school}/${studentProfile.id}`}
       >
         <div className="flex items-center">

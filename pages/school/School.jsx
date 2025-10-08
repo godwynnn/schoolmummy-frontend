@@ -1,23 +1,18 @@
-import {
-  Tab,
-  TabPanel,
-  Tabs,
-  TabsBody,
-  TabsHeader,
-} from "@material-tailwind/react";
+import { MoreVertOutlined } from "@mui/icons-material";
+import { Dropdown, DropdownItem } from "flowbite-react";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
+import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import InfoCard from "../../components/InfoCard";
+import LargeOverviewCard from "../../components/LargeOverviewCard";
 import NotFound from "../../components/NotFound";
+import { useModalContext } from "../../contexts/ModalContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { useUserContext } from "../../contexts/UserContext";
-import AdminOverview from "./components/AdminOverview";
 import CampusCard from "./components/CampusCard";
-import Campuses from "./components/Campuses";
-import SchoolTools from "./components/SchoolTools";
-import Students from "./components/Students";
+import InviteTeacher from "./components/InviteTeacher";
 import Teachers from "./components/Teachers";
 
 function School() {
@@ -28,6 +23,8 @@ function School() {
   const params = useParams();
   const schoolId = params.id;
   const navigate = useNavigate();
+  const { setModalStatus } = useModalContext();
+
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
   const initialTab = queryParams.get("tab") || "overview";
@@ -41,55 +38,31 @@ function School() {
 
   useEffect(() => {
     if (schoolProfiles) {
-      setSchool(() => schoolProfiles.find((s) => s.id == schoolId) || '');
-    }
-  }, [schoolProfiles, schoolId]);
-  
-  useEffect(() => {
-    if (schoolProfiles) {
-      setTeacherSchoolProfile(() => schoolProfiles.find((s) => s.id == schoolId) || '');
+      setSchool(() => schoolProfiles.find((s) => s.id == schoolId) || "");
     }
   }, [schoolProfiles, schoolId]);
 
+  useEffect(() => {
+    if (schoolProfiles) {
+      setTeacherSchoolProfile(
+        () => schoolProfiles.find((s) => s.id == schoolId) || ""
+      );
+    }
+  }, [schoolProfiles, schoolId]);
 
   document.title = `${school?.name || ""} - SchoolMummy`;
 
   const data = school && [
     {
-      label: "Overview",
-      value: "overview",
-      content: (
-        <AdminOverview
-          students_count={school?.students?.length}
-          teachers_count={school?.teachers?.length}
-        />
-      ),
-    },
-    {
-      label: "Students",
-      value: "students",
-      content: <Students students={school?.students} />,
-    },
-    {
       label: "Teachers",
       value: "teachers",
-      content: (
-        <Teachers
-          teachers={school?.teachers}
-          school={school}
-        />
-      ),
+      content: <Teachers teachers={school?.teachers} school={school} />,
     },
-    {
-      label: "Campuses",
-      value: "campuses",
-      content: <Campuses school={school} />,
-    },
-    {
-      label: "Tools",
-      value: "tools",
-      content: <SchoolTools school={school} />,
-    },
+    // {
+    //   label: "Campuses",
+    //   value: "campuses",
+    //   content: <Campuses school={school} />,
+    // },
   ];
 
   const handleTabChange = (value) => {
@@ -98,83 +71,146 @@ function School() {
   };
 
   return (
-    <div className="relative" ref={ref}>
-      {school != null ? school.id ? (
-        <>
-          <div className="p-2">
-            <div>
-              <span className="text-gray-500">School</span>
-            </div>
-            <div className="container pb-3">
-              <p className="text-xl font-semibold ">{school?.name}</p>
-            </div>
-          </div>
-          {school.user.id == user.id ? (
-            <>
-              <Tabs key={activeTab} value={activeTab}>
-                <TabsHeader
-                  className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-3"
-                  indicatorProps={{
-                    className:
-                      "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none transition-all duration-300",
-                  }}
-                >
-                  {data.map(({ label, value }) => (
-                    <Tab
-                      key={value}
-                      value={value}
-                      onClick={() => handleTabChange(value)}
-                      className={`${
-                        activeTab === value ? "text-teal-700" : ""
-                      } w-max text-sm p-2`}
+    <div className="relative p-3" ref={ref}>
+      {school != null ? (
+        school.id ? (
+          <>
+            <div className="">
+              <div className="flex flex-row justify-between">
+                <div>
+                  <span className="text-gray-500">School</span>
+                </div>
+                <div>
+                  <Dropdown
+                    label={
+                      <Button
+                        useDefault
+                        variant="ghost"
+                        className="cursor-pointer border-0 hover:bg-gray-200 hover:text-black h-8 w-8 rounded-full p-0"
+                        text={
+                          <MoreVertOutlined
+                            fontSize="small"
+                            className="text-gray-400"
+                          />
+                        }
+                      />
+                    }
+                    arrowIcon={false}
+                    inline
+                  >
+                    <DropdownItem
+                      className="flex items-center gap-2"
+                      onClick={() => navigate(`/schools/manage/${school.id}`)}
                     >
-                      {label}
-                    </Tab>
-                  ))}
-                </TabsHeader>
-
-                <TabsBody>
-                  {data.map(({ value, content }) => (
-                    <TabPanel key={value} value={value} className="p-0">
-                      <div className="p-3">{content}</div>
-                    </TabPanel>
-                  ))}
-                </TabsBody>
-              </Tabs>
-            </>
-          ) : (
-            <div className="p-2">
-
-              {" "}
-              {school && !school?.unpaid_invoices ? (
-                teacherSchoolProfile?.campus_profiles?.length > 0 ? (
-                  <div className="w-full flex flex-wrap gap-5 mt-10">
-                    {teacherSchoolProfile?.campus_profiles.map((campus) => (
-                      <CampusCard key={campus.id} campus={campus.campus} />
-                    ))}
-                  </div>
-                ) : (
-                  <>
-                    <div className="text-center">
-                      <p>You have not been added to a campus yet.</p>
-                      <p>Contact School administrator</p>
-                    </div>
-                  </>
-                )
-              ) : (
-                <InfoCard
-                  status={"warning"}
-                  message={
-                    "Hello there!, it seems this school's subscription has expired. Kindly check with an Administrator and try again."
-                  }
-                />
-              )}
+                      {/* < sx={{ fontSize: 20, color: "red" }} /> */}
+                      <span>Manage school</span>
+                    </DropdownItem>
+                    <DropdownItem
+                      className="flex items-center gap-2"
+                      onClick={() => navigate(`/schools/profile/${school.id}`)}
+                    >
+                      {/* < sx={{ fontSize: 20, color: "red" }} /> */}
+                      <span>Profile</span>
+                    </DropdownItem>
+                  </Dropdown>
+                </div>
+              </div>
+              <div className="container pb-3">
+                <p className="text-xl font-semibold ">{school?.name}</p>
+              </div>
             </div>
-          )}
-        </>
-      ) :
-      <NotFound />
-      : (
+            {school.user.id == user.id ? (
+              <>
+                <div className="grid md:grid-cols-2 mt-10 gap-5">
+                  <LargeOverviewCard
+                    title={"Students"}
+                    number={school?.students?.length}
+                    text={
+                      !school?.students?.length
+                        ? "You have not added any student."
+                        : false
+                    }
+                    Button={
+                      !school?.students?.length ? (
+                        <Button
+                          size="sm"
+                          to={`/schools/add-student/${school?.id}`}
+                          text={"+ Add Student"}
+                        />
+                      ) : (
+                        <Button
+                          size="sm"
+                          to={`/schools/students/${school?.id}`}
+                          text={"View students"}
+                        />
+                      )
+                    }
+                  />
+                  <LargeOverviewCard
+                    title={"Teachers"}
+                    number={school?.teachers?.length}
+                    text={
+                      !school?.teachers?.length
+                        ? "You have not added any teacher."
+                        : false
+                    }
+                    Button={
+                      !school?.teachers?.length ? (
+                        <Button
+                          onClick={() =>
+                            setModalStatus(() => ({
+                              isOpen: true,
+                              content: <InviteTeacher school={school} />,
+                              title: "Invite Teacher",
+                            }))
+                          }
+                          className=""
+                          text={"Invite Teacher"}
+                        />
+                      ) : (
+                        <Button
+                          size="sm"
+                          to={`/schools/teachers/${school?.id}`}
+                          text={"View teachers"}
+                        />
+                      )
+                    }
+                  />
+                </div>
+              </>
+            ) : (
+              <div className="p-2">
+                {" "}
+                {school && !school?.unpaid_invoices ? (
+                  teacherSchoolProfile?.campus_profiles?.length > 0 ? (
+                    <div className="w-full flex flex-wrap gap-5 mt-10">
+                      {teacherSchoolProfile?.campus_profiles.map((campus) => (
+                        <CampusCard key={campus.id} campus={campus.campus} />
+                      ))}
+                    </div>
+                  ) : (
+                    <>
+                      <div className="text-center">
+                        <p>You have not been added to a campus yet.</p>
+                        <p>Contact School administrator</p>
+                      </div>
+                    </>
+                  )
+                ) : (
+                  <InfoCard
+                    status={"warning"}
+                    message={
+                      "Hello there!, it seems this school's subscription has expired. Kindly check with an Administrator and try again."
+                    }
+                  />
+                )}
+              </div>
+            )}
+          </>
+        ) : (
+          <NotFound />
+        )
+      ) : (
         <CircularLoading />
       )}
     </div>

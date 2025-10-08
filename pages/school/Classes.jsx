@@ -58,8 +58,7 @@ const Classes = () => {
   };
 
   return (
-    <div className="p-6">
-      {/* Header */}
+    <div className="p-3">
 
       <div>
         <span className="text-gray-500">School Classes</span>
@@ -98,7 +97,7 @@ const Classes = () => {
              <ClassItem school={school} school_class={cls} />
               ))
             ) : (
-              <p className="text-gray-500">No school. available. Add one!</p>
+              <p className="text-gray-500">No classes available. Add one!</p>
             )}
           </div>
         </>

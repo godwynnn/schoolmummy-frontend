@@ -31,7 +31,8 @@ function EditSchool() {
       setEditSchoolForm((current) => ({
         // ...current,
         name: school?.name,
-        calendar_type: school?.calendar_type,
+        session_span: school?.session_span,
+        academic_cycle: school?.academic_cycle,
         motto: school?.motto,
         country:school?.country,
         school_id: school?.id,
