@@ -14,6 +14,7 @@ export function AddSessionsForm({ school, setSchoolProfiles }) {
     // name: "",
     start_year: "",
     end_year: "",
+    // is_current:true,
     school: school.id,
   });
   const [btnDisabled, setBtnStatus] = useState(true);
@@ -61,7 +62,7 @@ export function AddSessionsForm({ school, setSchoolProfiles }) {
     e.preventDefault();
     setIsLoading(() => true);
     submitRequest({
-      url: "/academy/create-session",
+      url: "/academy/session",
       data: newSessionForm,
       method: "POST",
       setIsLoading,
@@ -121,108 +122,121 @@ export function AddSessionsForm({ school, setSchoolProfiles }) {
     //     >
     //       I want to choose form existing sessions
     //     </p>
-        <form
-          method="post"
-          id="application-form"
-          encType="multipart/form-data"
-          className="mt-5"
-          onSubmit={submitCreateSessionsForm}
-        >
-          <div className="">
-            <div className="col-xl-12 mt-4 ">
-              <Input
-                type="number"
-                label={"Start year"}
-                value={newSessionForm.start_year}
-                classStart Year=""
-                placeholder={"Start year of session"}
-                name="session_Start"
-                required
-                onChange={(value) => {
-                  setNewSessionForm((current) => ({
-                    ...current,
-                    start_year: value,
-                  }));
-                }}
-              />
-            </div>
-            <div className="col-xl-12 mt-4 ">
-              <Input
-                type="number"
-                label={"End year"}
-                value={newSessionForm.end_year}
-                className=""
-                placeholder={"Session end year"}
-                name="term_end_year"
-                onChange={(value) => {
-                  setNewSessionForm((current) => ({
-                    ...current,
-                    end_year: value,
-                  }));
-                }}
-              />
-            </div>
-          </div>
+    <form
+      method="post"
+      id="application-form"
+      encType="multipart/form-data"
+      className="mt-5"
+      onSubmit={submitCreateSessionsForm}
+    >
+      <div className="">
+        <div className="col-xl-12 mt-4 ">
+          <Input
+            type="number"
+            label={"Start year"}
+            value={newSessionForm.start_year}
+            classStart
+            Year=""
+            placeholder={"Start year of session"}
+            name="session_Start"
+            required
+            onChange={(value) => {
+              setNewSessionForm((current) => ({
+                ...current,
+                start_year: value,
+              }));
+            }}
+          />
+        </div>
+        <div className="col-xl-12 mt-4 ">
+          <Input
+            type="number"
+            label={"End year"}
+            value={newSessionForm.end_year}
+            className=""
+            placeholder={"Session end year"}
+            name="term_end_year"
+            onChange={(value) => {
+              setNewSessionForm((current) => ({
+                ...current,
+                end_year: value,
+              }));
+            }}
+          />
+        </div>
+        {/* <p className="text-gray-600 text-sm">
+          Is this the current academic session?
+          <Checkbox
+            checked
+            onChange={(e) => {
+              setNewSessionForm((current) => ({
+                ...current,
+                is_current: e.target.checked ? true : false,
+              }));
+            }}
+          />
+        </p> */}
+      </div>
 
-          <p className=" mt-10 text-center flex justify-center">
-            <Button
-              disabled={btn2Disabled}
-              className=""
-              name="register"
-              value="Register"
-              text={"Add session"}
-            />
-          </p>
-        </form>
-  //     </div>
-  //   ) : (
-  //     <form
-  //       method="post"
-  //       id="application-form"
-  //       encType="multipart/form-data"
-  //       className="register"
-  //       onSubmit={submitSessionsForm}
-  //     >
-  //       <div className="">
-  //         <div className="col-xl-12 mt-4 ">
-  //           <CustomSelect
-  //             required
-  //             multiple
-  //             label={"Sessions"}
-  //             name={"sessions"}
-  //             id={"sessions"}
-  //             title={"Select session(s)"}
-  //             selected={sessionsForm}
-  //             value={sessionsForm}
-  //             options={sessions?.map((s) => ({
-  //               value: s.id,
-  //               title: s.name,
-  //             }))}
-  //             onChange={(value) => {
-  //               setSessionsForm((current) => value);
-  //             }}
-  //           ></CustomSelect>
-  //         </div>
-  //         <p className=" mt-10 text-center">
-  //           <Button
-  //             // className=""
-  //             disabled={btnDisabled}
-  //             variant={"filled"}
-  //             text={"Add sessions"}
-  //           />
-  //         </p>
-  //         <p
-  //           className="text-teal-600 text-sm text-center mt-10 cursor-pointer"
-  //           onClick={() => setShowNewSessionForm((prev) => !prev)}
-  //         >
-  //           The session that I want to add isn't listed
-  //         </p>
-  //       </div>
-  //     </form>
-  //   )
-  // ) : (
-  //   <CircularLoading />
-  )
+      <p className=" mt-10 text-center flex justify-center">
+        <Button
+          disabled={btn2Disabled}
+          className=""
+          name="register"
+          value="Register"
+          text={"Add session"}
+        />
+      </p>
+    </form>
+    //     </div>
+    //   ) : (
+    //     <form
+    //       method="post"
+    //       id="application-form"
+    //       encType="multipart/form-data"
+    //       className="register"
+    //       onSubmit={submitSessionsForm}
+    //     >
+    //       <div className="">
+    //         <div className="col-xl-12 mt-4 ">
+    //           <CustomSelect
+    //             required
+    //             multiple
+    //             label={"Sessions"}
+    //             name={"sessions"}
+    //             id={"sessions"}
+    //             title={"Select session(s)"}
+    //             selected={sessionsForm}
+    //             value={sessionsForm}
+    //             options={sessions?.map((s) => ({
+    //               value: s.id,
+    //               title: s.name,
+    //             }))}
+    //             onChange={(value) => {
+    //               setSessionsForm((current) => value);
+    //             }}
+    //           ></CustomSelect>
+    //         </div>
+    //         <p className=" mt-10 text-center">
+    //           <Button
+    //             // className=""
+    //             disabled={btnDisabled}
+    //             variant={"filled"}
+    //             text={"Add sessions"}
+    //           />
+    //         </p>
+    //         <p
+    //           className="text-teal-600 text-sm text-center mt-10 cursor-pointer"
+    //           onClick={() => setShowNewSessionForm((prev) => !prev)}
+    //         >
+    //           The session that I want to add isn't listed
+    //         </p>
+    //       </div>
+    //     </form>
+    //   )
+    // ) : (
+    //   <CircularLoading />
+  );
 }
 
 export default AddSessionsForm;

@@ -95,7 +95,7 @@ export const SessionsManager = () => {
           <div className="grid gap-4">
             {school.sessions.length > 0 ? (
               school.sessions.map((session) => (
-             <SessionItem school={school} school_session={session} />
+             <SessionItem school={school} session={session} />
               ))
             ) : (
               <p className="text-gray-500">No sessions available. Add one!</p>

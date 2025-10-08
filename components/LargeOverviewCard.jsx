@@ -12,7 +12,7 @@ export default function LargeOverviewCard({
       <div className="">
         {Icon && <Icon className="w-8 h-8 text-teal-400" />}
         <div className="flex justify-between flex-row">
-          <h2 className="text-lg font-medium text-gray-900">{title}</h2>
+          <h2 className="text-lg font-medium text-gray-800">{title}</h2>
           <p className="text-gray-600 text-lg">{number}</p>
         </div>
         <div className="bottom-0 absolute pb-5">
