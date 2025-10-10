@@ -45,7 +45,6 @@ const CreatorTestDetails = () => {
   }, [id]);
 
   const handleAddQuestion = async (question) => {
-    // Add new question logic
     setQuestions((prev) => [...prev, question]);
   };
 
@@ -101,12 +100,12 @@ const CreatorTestDetails = () => {
 
       {/* Tabs */}
       <div className="flex overflow-x-auto scrollbar-hide border-b border-gray-200">
-        <div className="flex space-x-3 sm:space-x-6 min-w-max mx-auto sm:mx-0">
+        <div className="flex justify-start gap-8 min-w-max w-full">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-3 sm:px-4 py-2 text-sm sm:text-base font-medium whitespace-nowrap transition-all rounded-t-lg ${
+              className={`px-4 py-2 text-sm sm:text-base font-medium whitespace-nowrap transition-all rounded-t-lg ${
                 activeTab === tab.id
                   ? "text-teal-600 border-b-2 border-teal-600"
                   : "text-gray-500 hover:text-teal-600"

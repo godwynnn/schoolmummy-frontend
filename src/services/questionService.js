@@ -1,6 +1,7 @@
 // ✅ /src/services/questionService.js
 const STORAGE_KEY = "question_bank";
 const COMPETITION_KEY = "competition_questions";
+const COMPETITION_DETAILS_KEY = "competition_details";
 const SYNC_QUEUE_KEY = "question_sync_queue";
 
 // --- Local helpers ---
@@ -16,39 +17,38 @@ export async function fetchQuestions(testId) {
 }
 
 /**
- * Fetch all questions (for a competition)
+ * Fetch competition questions
  */
 export async function fetchCompetitionQuestions(competitionId) {
   const all = loadLocal(COMPETITION_KEY);
 
-  // If no competition questions exist yet, generate mock data
   if (all.length === 0) {
     const sample = [
       {
         id: 101,
         competitionId,
-        title: "What is 5 × 7?",
+        question: "What is 5 × 7?",
         options: [
           { title: "30", is_correct: false },
           { title: "35", is_correct: true },
           { title: "25", is_correct: false },
           { title: "40", is_correct: false },
         ],
+        correctAnswer: "35",
         explanation: "5 multiplied by 7 equals 35.",
-        aiGenerated: false,
       },
       {
         id: 102,
         competitionId,
-        title: "The capital of France is?",
+        question: "The capital of France is?",
         options: [
           { title: "Madrid", is_correct: false },
           { title: "Paris", is_correct: true },
           { title: "London", is_correct: false },
           { title: "Berlin", is_correct: false },
         ],
+        correctAnswer: "Paris",
         explanation: "Paris is the capital and most populous city of France.",
-        aiGenerated: true,
       },
     ];
     saveLocal(COMPETITION_KEY, sample);
@@ -56,6 +56,31 @@ export async function fetchCompetitionQuestions(competitionId) {
   }
 
   return all.filter((q) => q.competitionId === competitionId);
+}
+
+/**
+ * ✅ Fetch competition details (title, duration, etc.)
+ */
+export async function fetchCompetitionDetails(competitionId) {
+  const all = loadLocal(COMPETITION_DETAILS_KEY);
+
+  // Try to find an existing record
+  const found = all.find((c) => c.id === competitionId);
+  if (found) return found;
+
+  // Otherwise generate a mock competition detail
+  const mock = {
+    id: competitionId,
+    title: `Competition #${competitionId}`,
+    description: "A practice competition with sample questions.",
+    duration_minutes: 7, // 👈 configurable countdown per competition
+    total_questions: 2,
+  };
+
+  // Save mock for next time
+  all.push(mock);
+  saveLocal(COMPETITION_DETAILS_KEY, all);
+  return mock;
 }
 
 /**
@@ -97,14 +122,14 @@ export async function createAIQuestion(testId, text, options) {
 }
 
 /**
- * Create or add competition question (manual or AI)
+ * Add a competition question (manual or AI)
  */
 export async function addCompetitionQuestion(competitionId, text, options, aiGenerated = false) {
   const all = loadLocal(COMPETITION_KEY);
   const newQ = {
     id: Date.now(),
     competitionId,
-    title: text,
+    question: text,
     options,
     aiGenerated,
     synced: false,
@@ -116,7 +141,7 @@ export async function addCompetitionQuestion(competitionId, text, options, aiGen
 }
 
 /**
- * Update an existing question (for test or competition)
+ * Update a question
  */
 export async function updateQuestion(id, updatedData) {
   let all = loadLocal(STORAGE_KEY);
@@ -146,7 +171,6 @@ export async function deleteQuestion(id) {
   let keyUsed = STORAGE_KEY;
   let filtered = all.filter((q) => q.id !== id);
 
-  // If not found in test questions, try competitions
   if (filtered.length === all.length) {
     all = loadLocal(COMPETITION_KEY);
     keyUsed = COMPETITION_KEY;
@@ -167,7 +191,7 @@ function addToSyncQueue(item) {
 }
 
 /**
- * Sync questions to backend (retry-safe)
+ * Sync questions to backend
  */
 export async function syncQuestions() {
   const queue = loadLocal(SYNC_QUEUE_KEY);
@@ -177,10 +201,10 @@ export async function syncQuestions() {
 
   for (const item of queue) {
     try {
-      await fakeApiRequest(item); // Replace with your real backend call
+      await fakeApiRequest(item);
     } catch (err) {
       console.warn("Sync failed for item:", item, err);
-      remaining.push(item); // keep for retry
+      remaining.push(item);
     }
   }
 
@@ -188,7 +212,7 @@ export async function syncQuestions() {
 }
 
 /**
- * Mock backend API call — replace this with real fetch/axios call
+ * Mock API
  */
 async function fakeApiRequest(item) {
   await new Promise((res) => setTimeout(res, 300));

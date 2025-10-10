@@ -12,6 +12,9 @@ import OrganizationManagement from "../pages/cbt/components/OrganizationManageme
 import CreatorTestDetails from "../pages/cbt/CreatorTestDetails";
 import CompetitionQuestions from "../pages/cbt/components/CompetitionQuestions";
 import CompetitionsList from "../pages/cbt/components/CompetitionList";
+import CreateTestPage from "../pages/cbt/CreateTestPage";
+import CreateClassTest from "../pages/cbt/CreateClassTest";
+import CreateCompetitionTest from "../pages/cbt/CreateCompetitionTest";
 
 // ✅ Inline wrapper so navigation works inside routes
 function TestFormWithNav() {
@@ -33,6 +36,11 @@ const CBTRoutes = (
     <Route path="create" element={<TestFormWithNav />} />
     <Route path="tests" element={<TestList />} />
     <Route path="test/:id" element={<CreatorTestDetails />} />
+
+    {/* ✅ New Create Pages */}
+    <Route path="create-test" element={<CreateTestPage />} />
+    <Route path="create-class-test" element={<CreateClassTest />} />
+    <Route path="create/competition" element={<CreateCompetitionTest />} />
 
     {/* ✅ Organization and Management */}
     <Route path="organizations" element={<OrganizationManagement />} />

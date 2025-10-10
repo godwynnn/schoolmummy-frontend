@@ -12,12 +12,7 @@ const TestSettings = ({ test, onUpdate, onDelete }) => {
     setForm(test || {});
   }, [test]);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSelectChange = (name, value) => {
+  const handleChange = (name, value) => {
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
@@ -44,29 +39,14 @@ const TestSettings = ({ test, onUpdate, onDelete }) => {
       {!editing ? (
         <>
           <div className="space-y-2 sm:space-y-3 text-sm sm:text-base text-gray-700">
-            <p>
-              <span className="font-medium">Title:</span> {form.title || "—"}
-            </p>
-            <p>
-              <span className="font-medium">Subject:</span>{" "}
-              {form.subject || "—"}
-            </p>
-            <p>
-              <span className="font-medium">Class:</span> {form.className || "—"}
-            </p>
-            <p>
-              <span className="font-medium">Term:</span> {form.term || "—"}
-            </p>
-            <p>
-              <span className="font-medium">Date:</span> {form.date || "—"}
-            </p>
-            <p>
-              <span className="font-medium">Max Participants:</span>{" "}
-              {form.maxParticipants || "—"}
-            </p>
-            <p>
-              <span className="font-medium">Mode:</span> {form.mode || "—"}
-            </p>
+            <p><span className="font-medium">Title:</span> {form.title || "—"}</p>
+            <p><span className="font-medium">School:</span> {form.school || "—"}</p>
+            <p><span className="font-medium">Campus:</span> {form.campus || "—"}</p>
+            <p><span className="font-medium">Class:</span> {form.className || "—"}</p>
+            <p><span className="font-medium">Subject:</span> {form.subject || "—"}</p>
+            <p><span className="font-medium">Test Type:</span> {form.testType || "—"}</p>
+            <p><span className="font-medium">Exam Type:</span> {form.examType || "—"}</p>
+            <p><span className="font-medium">Options per Question:</span> {form.optionsCount || "—"}</p>
           </div>
 
           <div className="flex flex-col sm:flex-row justify-end gap-3 mt-6">
@@ -85,23 +65,31 @@ const TestSettings = ({ test, onUpdate, onDelete }) => {
           </div>
         </>
       ) : (
-        <form
-          onSubmit={handleSubmit}
-          className="space-y-4 sm:space-y-5 mt-2 sm:mt-3"
-        >
+        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5 mt-2 sm:mt-3">
           <Input
-            label="Test Title"
+            label="Title"
             name="title"
             value={form.title || ""}
-            onChange={handleChange}
+            onChange={(val) => handleChange("title", val)}
+            placeholder="e.g. Basic 5"
             required
           />
 
           <Input
-            label="Subject"
-            name="subject"
-            value={form.subject || ""}
-            onChange={handleChange}
+            label="School"
+            name="school"
+            value={form.school || ""}
+            onChange={(val) => handleChange("school", val)}
+            placeholder="Enter school name"
+            required
+          />
+
+          <Input
+            label="Campus"
+            name="campus"
+            value={form.campus || ""}
+            onChange={(val) => handleChange("campus", val)}
+            placeholder="e.g. Main Campus"
             required
           />
 
@@ -109,48 +97,54 @@ const TestSettings = ({ test, onUpdate, onDelete }) => {
             label="Class"
             name="className"
             value={form.className || ""}
-            onChange={handleChange}
+            onChange={(val) => handleChange("className", val)}
+            placeholder="e.g. Primary 5"
             required
           />
 
           <Input
-            label="Term"
-            name="term"
-            value={form.term || ""}
-            onChange={handleChange}
+            label="Subject"
+            name="subject"
+            value={form.subject || ""}
+            onChange={(val) => handleChange("subject", val)}
+            placeholder="e.g. Mathematics"
             required
           />
 
-          <Input
-            type="date"
-            label="Date"
-            name="date"
-            value={form.date || ""}
-            onChange={handleChange}
+          <CustomSelect
+            label="Test Type"
+            name="testType"
+            value={form.testType || ""}
+            onChange={(val) => handleChange("testType", val)}
+            options={[
+              { title: "Class Test", value: "class" },
+              { title: "Mid Term Exam", value: "midterm" },
+              { title: "Final Exam", value: "final" },
+            ]}
+            required
+          />
+
+          <CustomSelect
+            label="Exam Type"
+            name="examType"
+            value={form.examType || ""}
+            onChange={(val) => handleChange("examType", val)}
+            options={[
+              { title: "Objective (MCQ)", value: "objective" },
+              { title: "Theory", value: "theory" },
+              { title: "Mixed", value: "mixed" },
+            ]}
             required
           />
 
           <Input
             type="number"
-            label="Max Participants"
-            min="1"
-            name="maxParticipants"
-            value={form.maxParticipants || ""}
-            onChange={handleChange}
-            required
-          />
-
-          <CustomSelect
-            label="Mode"
-            name="mode"
-            value={form.mode || ""}
-            onChange={(e) =>
-              handleSelectChange("mode", e.target ? e.target.value : e)
-            }
-            options={[
-              { title: "For my class/school", value: "class" },
-              { title: "I want to host a competition", value: "competition" },
-            ]}
+            min="2"
+            max="6"
+            label="Number of Options per Question"
+            name="optionsCount"
+            value={form.optionsCount || 4}
+            onChange={(val) => handleChange("optionsCount", val)}
             required
           />
 

@@ -44,7 +44,7 @@ export default function CbtHome() {
       <div className="flex items-center justify-between mb-10">
         <h1 className="text-3xl font-bold text-gray-800">CBT</h1>
         <button
-          onClick={() => navigate("create")}
+          onClick={() => navigate("create-test")}
           className="px-5 py-2 rounded-xl bg-gradient-to-r from-teal-400 to-teal-600 
                      text-white font-semibold shadow hover:from-teal-500 hover:to-teal-700 
                      transition-all"
@@ -154,7 +154,7 @@ export default function CbtHome() {
             return (
               <div
                 key={i}
-                onClick={() => navigate(link)}
+                onClick={() => navigate()}
                 className="cursor-pointer bg-white p-4 rounded-xl shadow hover:bg-teal-50 transition flex items-center space-x-3"
               >
                 <Icon className="w-6 h-6 text-teal-500" />
