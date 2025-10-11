@@ -8,7 +8,7 @@ export default function LargeOverviewCard({
   text,
 }) {
   return (
-    <div className="border-gray-100 border-2 rounded-2xl p-5 hover:bg-teal-50 transition min-h-50 relative">
+    <div className="border-gray-100 border-2 bg-gray-50 rounded-2xl p-5 hover:bg-teal-50 transition min-h-50 relative">
       <div className="">
         {Icon && <Icon className="w-8 h-8 text-teal-400" />}
         <div className="flex justify-between flex-row">

@@ -130,7 +130,7 @@ function AddSubjectsForm({ school, setSchoolProfiles }) {
           onSubmit={submitCreateSubjectsForm}
         >
           <div className="">
-            <div className="col-xl-12 mt-4 ">
+            <div className=" mt-4 ">
               <Input
                 type="text"
                 label={"Name"}
@@ -147,7 +147,7 @@ function AddSubjectsForm({ school, setSchoolProfiles }) {
                 }}
               />
             </div>
-            <div className="col-xl-12 mt-4 ">
+            <div className=" mt-4 ">
               <Input
                 type="text"
                 label={"Subject code"}
@@ -185,7 +185,7 @@ function AddSubjectsForm({ school, setSchoolProfiles }) {
         onSubmit={submitSubjectsForm}
       >
         <div className="">
-          <div className="col-xl-12 mt-4 ">
+          <div className=" mt-4 ">
             <CustomSelect
               required
               multiple

@@ -84,7 +84,7 @@
 
 
                             <div className="row">
-                                <div className="col-xl-12 mt-2">
+                                <div className=" mt-2">
                                     <div
                                         className="woocommerce-form-row  woocommerce-form-row--wide form-row form-row-wide">
 
@@ -93,7 +93,7 @@
                                             value="next_level.id">
                                     </div>
                                 </div>
-                                <div className="col-xl-12 mt-2 ">
+                                <div className=" mt-2 ">
                                     <label className="uk-text-lead">Select days</label>
                                     <div className="uk-child-width-1-2 uk-grid uk-margin-remove">
 
@@ -117,7 +117,7 @@
 
                                 </div>
 
-                                <div className="col-xl-12 mt-2">
+                                <div className=" mt-2">
                                     <p className="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
                                         <label className="uk-text-lead">Referral code&nbsp;<span
                                                 className="required"></span></label>

@@ -1,101 +1,48 @@
 import {
-  BusinessOutlined,
-  BusinessRounded,
-  ChatBubbleOutline,
-  ChatBubbleRounded,
-  ChatOutlined,
-  ChatRounded,
-  DashboardOutlined,
-  DashboardRounded,
-  DirectionsWalk,
-  DirectionsWalkRounded,
-  GamepadOutlined,
-  GamepadRounded,
-  ScoreOutlined,
-  ScoreRounded,
-  SmartToyOutlined,
-  SmartToyRounded,
-  VideoCallOutlined,
-  VideoCallRounded,
-  WorkOutline,
-  WorkRounded
-} from "@mui/icons-material";
+  BarChart3,
+  Bot,
+  Briefcase,
+  Building2,
+  ClipboardList,
+  Footprints,
+  Gamepad2,
+  GraduationCap,
+  Home,
+  LayoutDashboard,
+  MessageCircle,
+  MessageSquare,
+  Monitor,
+  Users,
+  Video,
+} from "lucide-react";
 
 export const menuItems = (group) => {
-  if (group == "main") {
+  if (group === "main") {
     return [
-      {
-        title: "Dashboard",
-        icon1: DashboardOutlined,
-        icon2: DashboardRounded,
-        to: "/dashboard",
-      },
-      {
-        title: "Schools",
-        icon1: BusinessOutlined,
-        icon2: BusinessRounded,
-        to: "/schools",
-      },
-      {
-        title: "E-Classroom",
-        icon1: VideoCallOutlined,
-        icon2: VideoCallRounded,
-        to: "/e-classrooms",
-      },
-
-      {
-        title: "Attendance",
-        icon1: DirectionsWalk,
-        icon2: DirectionsWalkRounded,
-        to: "/attendance",
-      },
-      {
-        title: "Community",
-        icon1: ChatOutlined,
-        icon2: ChatRounded,
-        to: "/community",
-      },
-      { title: "Jobs", icon: WorkOutline, icon2: WorkRounded, to: "/job/my" },
-      {
-        title: "CBT",
-        icon1: ScoreOutlined,
-        icon2: ScoreRounded,
-        to: "/cbt",
-      },
-      {
-        title: "Game",
-        icon1: GamepadRounded,
-        icon2: GamepadOutlined,
-        to: "/games",
-      },
-      {
-        title: "AI",
-        icon1: SmartToyOutlined,
-        icon2: SmartToyRounded,
-        to: "/schools/comingsoon",
-      },
-      {
-        title: "Feedback",
-        icon1: ChatBubbleOutline,
-        icon2: ChatBubbleRounded,
-        to: "/feedback",
-      },
+    { title: "Dashboard", icon: LayoutDashboard, to: "/dashboard" },
+  { title: "Schools", icon: Building2, to: "/schools" },
+  { title: "E-Classroom", icon: Video, to: "/e-classrooms" },
+  { title: "Attendance", icon: Footprints, to: "/attendance" },
+  { title: "Community", icon: MessageSquare, to: "/community" },
+  { title: "Jobs", icon: Briefcase, to: "/job/my" },
+  { title: "CBT", icon: ClipboardList, to: "/cbt" },
+  { title: "Game", icon: Gamepad2, to: "/games" },
+  { title: "AI", icon: Bot, to: "/ai" },
+  { title: "Feedback", icon: MessageCircle, to: "/feedback" },
     ];
-  } else if (group == "student") {
+  } else if (group === "student") {
     return [
-      { title: "Dashboard", icon: HomeIcon, to: "/student/dashboard" },
-      { title: "Reports", icon: AssessmentOutlined, to: "/student/reports" },
-      { title: "Game", icon: GamepadOutlined, to: "/games" },
+      { title: "Dashboard", icon: Home, to: "/student/dashboard" },
+      { title: "Reports", icon: BarChart3, to: "/student/reports" },
+      { title: "Game", icon: Gamepad2, to: "/games" },
       {
         title: "E-Classroom",
-        icon: CastForEducationOutlined,
+        icon: GraduationCap,
         to: "/student/classroom",
       },
-      { title: "Community", icon: UserGroupIcon, to: "/community" },
-      { title: "CBT", icon: ComputerDesktopIcon, to: "/student/comingsoon" },
-      { title: "AI", icon: SmartToyOutlined, to: "/student/comingsoon" },
+      { title: "Community", icon: Users, to: "/community" },
+      { title: "CBT", icon: Monitor, to: "/student/comingsoon" },
+      { title: "AI", icon: Bot, to: "/ai" },
     ];
-
-   
   }
 };

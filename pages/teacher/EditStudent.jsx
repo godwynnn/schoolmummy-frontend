@@ -208,7 +208,7 @@ function EditStudent() {
                   onSubmit={submitEditStudentForm}
                 >
                   <div className="">
-                    <div className="col-xl-12 mt-4 ">
+                    <div className=" mt-4 ">
                       <Input
                         type="text"
                         label={"First Name"}
@@ -225,7 +225,7 @@ function EditStudent() {
                         }}
                       />
                     </div>
-                    <div className="col-xl-12 mt-4 ">
+                    <div className=" mt-4 ">
                       <Input
                         type="text"
                         label={"Last Name"}
@@ -242,7 +242,7 @@ function EditStudent() {
                         }}
                       />
                     </div>
-                    <div className="col-xl-12 mt-4 ">
+                    <div className=" mt-4 ">
                       <Input
                         type="text"
                         label={"Campus"}
@@ -260,7 +260,7 @@ function EditStudent() {
                       />
                     </div>
 
-                    <div className="col-xl-12 mt-4 ">
+                    <div className=" mt-4 ">
                       <CustomSelect
                         multiple={0}
                         label={"Class"}

@@ -14,7 +14,7 @@
 <div className="container p-0">
     <div className="container p-3">
         <div className="row">
-            <div className="col-xl-12">
+            <div className="">
                 <p className="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
 
                 <div className="uk-position-relative topbar-search ">

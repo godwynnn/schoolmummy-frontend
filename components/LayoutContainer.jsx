@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from "react";
-import { Outlet, useNavigate } from "react-router-dom";
-import SideNav from "./Sidenav";
+import { Outlet } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
-import Spinner from "./Spinner";
 import { useLoadingContext } from "../contexts/LoadingContext";
+import SideNav from "./Sidenav";
+import Spinner from "./Spinner";
 
 function LayoutContainer({
   menuItems,
@@ -23,25 +22,25 @@ function LayoutContainer({
 
   return (
     <div className={`flex justify-center`} aria-disabled={1}>
-      <div className="lg:w-[1300px] w-full ">
+      <div className="w-full ">
         <Spinner
           loading={isLoading}
           width={headerWidth}
-          className={"lg:ml-78"}
+          className={"lg:ml-56"}
         />
 
         <div
           className={`${
             hideSideBar
               ? "hidden"
-              : "hidden lg:block w-78 min-h-screen  md:border-r md:border-r-neutral-200 "
+              : "hidden lg:block w-56 min-h-screen  md:border-r md:border-r-neutral-200 "
           } fixed z-40`}
         >
           <SideNav menuItems={menuItems}></SideNav>
         </div>
 
         <div
-          className="fixed z-40  lg:ml-78"
+          className="fixed z-40  lg:ml-56"
           style={{
             width: headerWidth,
           }}
@@ -52,7 +51,7 @@ function LayoutContainer({
             hideSideBar={hideSideBar}
           />
         </div>
-        <div className=" relative flex-1 lg:ml-78" ref={headerWidthRef}>
+        <div className=" relative flex-1 lg:ml-56" ref={headerWidthRef}>
           <div className="pt-16">
             <div className={`${className}`}>
               <Outlet></Outlet>

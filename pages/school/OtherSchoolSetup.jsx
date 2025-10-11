@@ -171,7 +171,7 @@ function OtherSchoolSetup() {
                   onSubmit={submitEditSchoolForm}
                 >
                   <div className="">
-                    <div className="col-xl-12 mt-4 ">
+                    <div className=" mt-4 ">
                       <Input
                         type="text"
                         label={"School Name"}
@@ -187,7 +187,7 @@ function OtherSchoolSetup() {
                         }}
                       />
                     </div>
-                    <div className="col-xl-12 mt-4 ">
+                    <div className=" mt-4 ">
                       <Input
                         type="text"
                         label={"School Motto"}
@@ -203,7 +203,7 @@ function OtherSchoolSetup() {
                         }}
                       />
                     </div>
-                    <div className="col-xl-12 mt-4 ">
+                    <div className=" mt-4 ">
                       <Input
                         type="text"
                         label={"School Location"}
@@ -220,7 +220,7 @@ function OtherSchoolSetup() {
                       />
                     </div>
 
-                    <div className="col-xl-12 mt-4 ">
+                    <div className=" mt-4 ">
                       <CustomSelect
                         multiple={1}
                         label={"Sections"}

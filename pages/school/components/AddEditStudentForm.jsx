@@ -47,7 +47,7 @@ export function AddEditStudentForm({
       onSubmit={onSubmit}
     >
       <div className="">
-        <div className="col-xl-12 mt-4 ">
+        <div className=" mt-4 ">
           <Input
             type="text"
             label={"First Name"}
@@ -64,7 +64,7 @@ export function AddEditStudentForm({
             }}
           />
         </div>
-        <div className="col-xl-12 mt-4 ">
+        <div className=" mt-4 ">
           <Input
             type="text"
             label={"Last Name"}
@@ -83,7 +83,7 @@ export function AddEditStudentForm({
         </div>
         {
           campus ?
-        <div className="col-xl-12 mt-4 ">
+        <div className=" mt-4 ">
           <Input
             type="text"
             label={"Campus"}
@@ -102,7 +102,7 @@ export function AddEditStudentForm({
         </div>
         :
 
-        <div className="col-xl-12 mt-4 ">
+        <div className=" mt-4 ">
           <CustomSelect
             required
             label={"Campus"}
@@ -124,7 +124,7 @@ export function AddEditStudentForm({
         </div>
         }
           
-        <div className="col-xl-12 mt-4 ">
+        <div className=" mt-4 ">
           <CustomSelect
             required
             multiple={0}

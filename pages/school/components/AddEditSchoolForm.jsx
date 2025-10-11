@@ -103,7 +103,7 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
       onSubmit={onSubmit}
     >
       <div className="">
-        <div className="col-xl-12 mt-4 ">
+        <div className=" mt-4 ">
           <Input
             type="text"
             label={"School Name"}
@@ -119,7 +119,7 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
             }}
           />
         </div>
-        <div className="col-xl-12 mt-4 ">
+        <div className=" mt-4 ">
           <Input
             type="text"
             label={"School Motto"}
@@ -135,7 +135,7 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
             }}
           />
         </div>
-        {/* <div className="col-xl-12 mt-4 ">
+        {/* <div className=" mt-4 ">
                         <Input
                           type="text"
                           label={"School Location"}
@@ -152,7 +152,7 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
                         />
                       </div> */}
 
-        <div className="col-xl-12 mt-4 ">
+        <div className=" mt-4 ">
           <CustomSelect
             required
             label={"Country"}

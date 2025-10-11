@@ -130,7 +130,7 @@ export function AddTermsForm({ school, setSchoolProfiles }) {
           onSubmit={submitCreateTermsForm}
         >
           <div className="">
-            <div className="col-xl-12 mt-4 ">
+            <div className=" mt-4 ">
               <Input
                 type="text"
                 label={"Name"}
@@ -169,7 +169,7 @@ export function AddTermsForm({ school, setSchoolProfiles }) {
         onSubmit={submitTermsForm}
       >
         <div className="">
-          <div className="col-xl-12 mt-4 ">
+          <div className=" mt-4 ">
             <CustomSelect
               required
               multiple

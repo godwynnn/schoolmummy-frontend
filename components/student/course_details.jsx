@@ -98,7 +98,7 @@
                 </div>
                 <div className="row mt-5">
 
-                    <div className="col-lg-12 col-xl-12">
+                    <div className="col-lg-12 ">
 
 
                         <!-- <div className="course-header-wrapper">

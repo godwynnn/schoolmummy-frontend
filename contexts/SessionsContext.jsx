@@ -16,12 +16,6 @@ export const SessionsContextProvider = ({ children }) => {
     });
   };
 
-  // useEffect(() => {
-  //   if (user) {
-  //     getSessions();
-  //   }
-  // }, [user]);
-
   return (
     <SessionsContext.Provider value={{ sessions, getSessions, setSessions }}>
       {children}

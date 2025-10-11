@@ -1,4 +1,4 @@
-<div className="col-xl-12">
+<div className="">
     <p className="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
         <label for="level">Course level &nbsp;<span className="required">*</span></label>
         <CustomSelect name="level" id="level" className="level form-control" required>

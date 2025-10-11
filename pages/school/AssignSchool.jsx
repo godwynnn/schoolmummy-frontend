@@ -201,7 +201,7 @@ function AssignSchool() {
                         {teacher.user.first_name} {teacher.user.last_name}
                       </h2>
                     </div>
-                    <div className="col-xl-12 mt-4 ">
+                    <div className=" mt-4 ">
                       <CustomSelect
                         label={"Select School"}
                         name={"school"}
@@ -217,7 +217,7 @@ function AssignSchool() {
                       ></CustomSelect>
                     </div>
 
-                    <div className="col-xl-12 mt-4 ">
+                    <div className=" mt-4 ">
                       <CustomSelect
                         label={"Select Campus(es)"}
                         multiple={campusesList?.options?.length > 1}

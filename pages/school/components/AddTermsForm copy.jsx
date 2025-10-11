@@ -130,7 +130,7 @@ export function AddSessionsForm({ school, setSchoolProfiles }) {
           onSubmit={submitCreateSessionsForm}
         >
           <div className="">
-            <div className="col-xl-12 mt-4 ">
+            <div className=" mt-4 ">
               <Input
                 type="text"
                 label={"Name"}
@@ -147,7 +147,7 @@ export function AddSessionsForm({ school, setSchoolProfiles }) {
                 }}
               />
             </div>
-            <div className="col-xl-12 mt-4 ">
+            <div className=" mt-4 ">
               <Input
                 type="text"
                 label={"Session code"}
@@ -185,7 +185,7 @@ export function AddSessionsForm({ school, setSchoolProfiles }) {
         onSubmit={submitSessionsForm}
       >
         <div className="">
-          <div className="col-xl-12 mt-4 ">
+          <div className=" mt-4 ">
             <CustomSelect
               required
               multiple

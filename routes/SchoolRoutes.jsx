@@ -8,6 +8,7 @@ import ComingSoon from "../pages/ComingSoon";
 import CompetitionComingSoon from "../pages/competition/ComingSoon";
 import FeedbackForm from "../pages/FeedbackForm";
 import PageNotFound from "../pages/PageNotFound";
+import { AcademicCycleManager } from "../pages/school/AcademicCycleManager";
 import AddCampus from "../pages/school/AddCampus";
 import AddSchool from "../pages/school/AddSchool";
 import AddStudent from "../pages/school/AddStudent";
@@ -72,6 +73,7 @@ const SchoolRoutes = (
         <Route path="sms" element={<SMS />} />
         <Route path="classes/:sid" element={<Classes />} />
         <Route path="sessions/:sid" element={<SessionsManager />} />
+        <Route path="academic-cycles/:sid" element={<AcademicCycleManager />} />
         <Route path="students/:sid" element={<SchoolStudents />} />
         <Route path="teachers/:sid" element={<SchoolTeachers />} />
         <Route path="manage/:sid" element={<ManageSchool />} />

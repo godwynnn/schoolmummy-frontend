@@ -218,7 +218,7 @@ function AssignSubject() {
                       </h2>
                     </div>
 
-                    <div className="col-xl-12 mt-4 ">
+                    <div className=" mt-4 ">
                       <CustomSelect
                         label={"Select Campus"}
                         name={"campus"}

@@ -1,12 +1,8 @@
-import React, { useEffect, useState } from "react";
-import { Outlet, useNavigate } from "react-router-dom";
-import SideNav from "./Sidenav";
+import { Outlet } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
-import Spinner from "./Spinner";
 import { useLoadingContext } from "../contexts/LoadingContext";
-import { useUserContext } from "../contexts/UserContext";
-import { UseInvoicesContext } from "../contexts/InvoicesContext";
-import toastMessage from "../utils/toast";
+import SideNav from "./Sidenav";
+import Spinner from "./Spinner";
 
 function ClassRoomLayoutContainer({
   menuItems,
@@ -26,7 +22,7 @@ function ClassRoomLayoutContainer({
 
   return (
     <div className={`flex justify-center h-screen overflow-hidden`} aria-disabled={1}>
-      <div className="lg:w-[1300px] w-full ">
+      <div className="w-full ">
         <Spinner
           loading={isLoading}
           width={headerWidth}

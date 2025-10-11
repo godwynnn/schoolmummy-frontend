@@ -47,7 +47,7 @@ function AddEditCampusForm({ school, setCampusForm, campusForm, campus, onSubmit
       onSubmit={onSubmit}
     >
       <div className="">
-        <div className="col-xl-12 mt-4 ">
+        <div className=" mt-4 ">
           <Input
             type="text"
             label={"Campus Name"}
@@ -63,7 +63,7 @@ function AddEditCampusForm({ school, setCampusForm, campusForm, campus, onSubmit
             }}
           />
         </div>
-        <div className="col-xl-12 mt-4 ">
+        <div className=" mt-4 ">
           <p className="text-gray-600 text-sm">
             Is this campus in the same country as school?
             <Checkbox
@@ -78,7 +78,7 @@ function AddEditCampusForm({ school, setCampusForm, campusForm, campus, onSubmit
             />
           </p>
           {!campusForm?.school_country && (
-            <div className="col-xl-12 mt-4 ">
+            <div className=" mt-4 ">
               <CustomSelect
                 required
                 label={"Country"}

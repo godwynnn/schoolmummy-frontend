@@ -1,23 +1,14 @@
-import React, { useEffect } from "react";
+import {
+  PersonOutline
+} from "@mui/icons-material";
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "react-toastify/dist/ReactToastify.css";
-import { useUserContext } from "../contexts/UserContext";
-import {SchoolProfilesContextProvider } from "../contexts/student/SchoolsContext";
+import ClassRoomLayoutContainer from "../components/ClassRoomLayoutContainer";
 import Header from "../components/student/Header";
-import {
-  ComputerDesktopIcon,
-  HomeIcon,
-  UserGroupIcon,
-} from "@heroicons/react/24/outline";
-import {
-  AssessmentOutlined,
-  CastForEducationOutlined,
-  GamepadOutlined,
-  PersonOutline,
-  SmartToyOutlined,
-} from "@mui/icons-material";
+import { useUserContext } from "../contexts/UserContext";
 import { ReportsContextProvider } from "../contexts/student/ReportContext";
-import ClassRoomLayoutContainer from "../components/ClassRoomContainerContainer";
+import { SchoolProfilesContextProvider } from "../contexts/student/SchoolsContext";
 import { StudentProfileContextProvider } from "../contexts/student/StudentContext";
 import { menuItems } from "../utils/menuItems";
 

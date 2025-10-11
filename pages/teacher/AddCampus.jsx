@@ -216,7 +216,7 @@ function AddCampus() {
                 onSubmit={submitaddCampusForm}
               >
                 <div className="">
-                  <div className="col-xl-12 mt-4 ">
+                  <div className=" mt-4 ">
                     <Input
                       type="text"
                       label={"Campus Name *"}
@@ -231,7 +231,7 @@ function AddCampus() {
                       }}
                     />
                   </div>
-                  <div className="col-xl-12 mt-4 ">
+                  <div className=" mt-4 ">
                     <CustomSelect
                       multiple={1}
                       label={"Sections (Select all that applies) *"}

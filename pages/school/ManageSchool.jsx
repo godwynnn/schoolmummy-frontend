@@ -1,8 +1,10 @@
 import {
-    ApartmentOutlined,
-    CalendarMonthOutlined,
-    NoteOutlined,
-    PeopleOutlined
+  ApartmentOutlined,
+  CalendarMonthOutlined,
+  HistoryOutlined,
+  NoteOutlined,
+  PeopleOutlined,
+  SettingsOutlined
 } from "@mui/icons-material";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -43,7 +45,14 @@ export default function ManageSchool() {
       color: "border-purple-200",
       icon: CalendarMonthOutlined,
       url: `/schools/sessions/${schoolId}`,
-      desc: "Subject manager - add and remove subjects",
+      desc: "Session manager - add and remove session",
+    },
+    {
+      title: "Academic Cycle",
+      color: "border-purple-200",
+      icon: HistoryOutlined,
+      url: `/schools/academic-cycles/${schoolId}`,
+      desc: "Academic cycle manager - add and remove terms/semesters",
     },
     {
       title: "Campuses",
@@ -52,13 +61,13 @@ export default function ManageSchool() {
       url: `/schools/campuses/${schoolId}`,
       desc: "Campus manager - add and remove campuses, etc",
     },
-    // {
-    //   title: "Profile",
-    //   icon: SettingsOutlined,
-    //   url: `/schools/profile/${schoolId}`,
-    //   color: "border-gray-200",
-    //   desc: "Change campus profile and other settings",
-    // },
+    {
+      title: "Profile",
+      icon: SettingsOutlined,
+      url: `/schools/profile/${schoolId}`,
+      color: "border-gray-200",
+      desc: "Change campus profile and other settings",
+    },
   ];
   return school != null ? (
     <div className="p-3">

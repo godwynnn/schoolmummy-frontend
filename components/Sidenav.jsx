@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import SideMenu from "./SideMenu";
 
-function SideNav({ menuItems }) {
+function SideNav({ menuItems, otherComponents }) {
   return (
     <>
-      <div className="w-full from-white to-gray-100 bg-gradient-to-b  md:border-r px-2 md:border-r-neutral-100 h-screen justify-items-center flex flex-col">
+      <div className="w-full md:border-r px-2 md:border-r-neutral-100 h-screen justify-items-center flex flex-col">
 
           <div className="md:mt-15 mt-5 px-3">
             <Link to={menuItems && menuItems?.filter((item,_)=>item.title == 'Dashboard')[0]?.to || '/'} className="">
@@ -15,6 +15,12 @@ function SideNav({ menuItems }) {
           <div className="mt-2">
             <SideMenu menuItems={menuItems} />
           </div>
+          {
+            otherComponents && 
+          <div className="mt-5">
+            {otherComponents}
+          </div>
+          }
         </div>
       
     </>

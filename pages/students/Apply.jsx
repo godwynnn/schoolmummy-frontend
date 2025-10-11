@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from "react";
-import { useUserContext } from "../../contexts/UserContext";
-import Link from "../../components/LinkButton";
-import Input from "../../components/Input";
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
+import Input from "../../components/Input";
+import Link from "../../components/LinkButton";
 import { useSchoolProfilesContext } from "../../contexts/student/SchoolsContext";
-import { useParams } from "react-router-dom";
+import { useUserContext } from "../../contexts/UserContext";
 
 function Apply() {
   const { user, setUser } = useUserContext();
@@ -64,7 +64,7 @@ function Apply() {
                   className="register"
                 >
                   <div className="row">
-                    <div className="col-xl-12 mt-2">
+                    <div className=" mt-2">
                       <div className="woocommerce-form-row  woocommerce-form-row--wide form-row form-row-wide">
                         <Input
                           type="hidden"
@@ -74,7 +74,7 @@ function Apply() {
                         />
                       </div>
                     </div>
-                    <div className="col-xl-12 mt-4 ">
+                    <div className=" mt-4 ">
                       <CustomSelect
                         label={"Campus"}
                         name={"campus"}
@@ -88,7 +88,7 @@ function Apply() {
                         }}
                       ></CustomSelect>
                     </div>
-                    <div className="col-xl-12 mt-4 ">
+                    <div className=" mt-4 ">
                       <CustomSelect
                         label={"Class applied for"}
                         name={"class"}
@@ -102,7 +102,7 @@ function Apply() {
                         }}
                       ></CustomSelect>
                     </div>
-                    <div className="col-xl-12 mt-4 ">
+                    <div className=" mt-4 ">
                       <Input
                         type="file"
                         label={"Upload passport photograph"}
@@ -112,7 +112,7 @@ function Apply() {
                         placeholder="Upload passport"
                       />
                     </div>
-                    <div className="col-xl-12 mt-4 ">
+                    <div className=" mt-4 ">
                       <Input
                         type="file"
                         label={"Upload your last term report card"}

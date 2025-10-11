@@ -183,7 +183,7 @@ function AddStudent() {
                     onSubmit={submitAddStudentForm}
                   >
                     <div className="">
-                      <div className="col-xl-12 mt-4 ">
+                      <div className=" mt-4 ">
                         <Input
                           type="text"
                           label={"First Name"}
@@ -200,7 +200,7 @@ function AddStudent() {
                           }}
                         />
                       </div>
-                      <div className="col-xl-12 mt-4 ">
+                      <div className=" mt-4 ">
                         <Input
                           type="text"
                           label={"Last Name"}
@@ -217,7 +217,7 @@ function AddStudent() {
                           }}
                         />
                       </div>
-                      <div className="col-xl-12 mt-4 ">
+                      <div className=" mt-4 ">
                         <Input
                           type="text"
                           label={"Campus"}
@@ -235,7 +235,7 @@ function AddStudent() {
                         />
                       </div>
 
-                      <div className="col-xl-12 mt-4 ">
+                      <div className=" mt-4 ">
                         <CustomSelect
                           required
                           multiple={0}

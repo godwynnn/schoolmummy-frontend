@@ -30,7 +30,7 @@ export default function SchoolTools({ school }) {
       color: "border-purple-200",
       icon: CalendarMonthOutlined,
       url: `/schools/sessions/${school.id}`,
-      desc: "Subject manager - add and remove subjects",
+      desc: "Session manager - add and remove subjects",
     },
     {
       title: "Profile",

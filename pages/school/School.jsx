@@ -1,7 +1,6 @@
-import { MoreVertOutlined } from "@mui/icons-material";
-import { Dropdown, DropdownItem } from "flowbite-react";
+import { SettingsOutlined } from "@mui/icons-material";
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
@@ -80,8 +79,11 @@ function School() {
                 <div>
                   <span className="text-gray-500">School</span>
                 </div>
-                <div>
-                  <Dropdown
+                <div  title={'Manage'} >
+                  <Link to={`/schools/manage/${school.id}`} className="flex flex-row gap-2 items-center p-2 px-3 rounded-xl hover:bg-teal-50">
+                   <SettingsOutlined fontSize="small" title={'Manage'} /> <span className="hidden md:inline text-sm">Manage</span>
+                  </Link>
+                  {/* <Dropdown
                     label={
                       <Button
                         useDefault
@@ -102,17 +104,17 @@ function School() {
                       className="flex items-center gap-2"
                       onClick={() => navigate(`/schools/manage/${school.id}`)}
                     >
-                      {/* < sx={{ fontSize: 20, color: "red" }} /> */}
-                      <span>Manage school</span>
+                   
+                     <SettingsOutlined fontSize="small" /> <span>Manage school</span>
                     </DropdownItem>
                     <DropdownItem
                       className="flex items-center gap-2"
                       onClick={() => navigate(`/schools/profile/${school.id}`)}
                     >
-                      {/* < sx={{ fontSize: 20, color: "red" }} /> */}
+             
                       <span>Profile</span>
                     </DropdownItem>
-                  </Dropdown>
+                  </Dropdown> */}
                 </div>
               </div>
               <div className="container pb-3">

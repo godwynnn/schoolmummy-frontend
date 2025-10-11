@@ -1,4 +1,3 @@
-import React from 'react'
 
 function AddStudentForm() {
   return (
@@ -24,7 +23,7 @@ function AddStudentForm() {
                     onSubmit={submitAddStudentForm}
                   >
                     <div className="">
-                      <div className="col-xl-12 mt-4 ">
+                      <div className=" mt-4 ">
                         <Input
                           type="text"
                           label={"First Name"}
@@ -41,7 +40,7 @@ function AddStudentForm() {
                           }}
                         />
                       </div>
-                      <div className="col-xl-12 mt-4 ">
+                      <div className=" mt-4 ">
                         <Input
                           type="text"
                           label={"Last Name"}
@@ -58,7 +57,7 @@ function AddStudentForm() {
                           }}
                         />
                       </div>
-                      <div className="col-xl-12 mt-4 ">
+                      <div className=" mt-4 ">
                         <Input
                           type="text"
                           label={"Campus"}
@@ -76,7 +75,7 @@ function AddStudentForm() {
                         />
                       </div>
 
-                      <div className="col-xl-12 mt-4 ">
+                      <div className=" mt-4 ">
                         <CustomSelect
                           required
                           multiple={0}
