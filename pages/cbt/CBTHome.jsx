@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Book,
   Users,
@@ -14,9 +14,21 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import OverviewCard from "../../components/OverviewCard";
+import { submitRequest } from "../../utils/submitRequest";
 
 export default function CbtHome() {
   const navigate = useNavigate();
+  const [tests, setTests] = useState([]);
+  useEffect(() => {
+    // Fetch tests from API (mocked here)
+    submitRequest({
+      url: "/cbt/test",
+      method: "GET",
+      onSuccess: (response) => {
+        setTests(response.tests);
+      },
+    });
+  }, []);
 
   const recentActivities = [
     { type: "test", id: 1, title: "Mathematics Test started", date: "Oct 1, 2025" },
@@ -74,14 +86,7 @@ export default function CbtHome() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {[
-            { id: 1, title: "Mathematics Test", subject: "Math", term: "1st Term", date: "Oct 5, 2025", icon: ClipboardList },
-            { id: 2, title: "English Comprehension", subject: "English", term: "2nd Term", date: "Oct 7, 2025", icon: FileText },
-            { id: 3, title: "Physics Quiz", subject: "Physics", term: "2nd Term", date: "Oct 10, 2025", icon: Target },
-            { id: 4, title: "Chemistry Test", subject: "Chemistry", term: "2nd Term", date: "Oct 12, 2025", icon: Layers },
-            { id: 5, title: "Biology Quiz", subject: "Biology", term: "3rd Term", date: "Oct 15, 2025", icon: PenTool },
-            { id: 6, title: "Government Exam", subject: "Government", term: "3rd Term", date: "Oct 20, 2025", icon: BarChart3 },
-          ].map((test, i) => (
+          {tests.map((test, i) => (
             <div
               key={i}
               onClick={() => navigate(`test/${test.id}`)}
