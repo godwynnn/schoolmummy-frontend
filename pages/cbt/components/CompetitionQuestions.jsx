@@ -11,8 +11,10 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import { fetchCompetitionQuestions, fetchCompetitionDetails } from "../../../src/services/questionService";
 import { toast } from "react-hot-toast";
+import { submitRequest } from "../../../utils/submitRequest";
 
-const CompetitionQuestions = () => {
+const CompetitionQuestions = () => 
+  {
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -26,6 +28,31 @@ const CompetitionQuestions = () => {
   const [timeLeft, setTimeLeft] = useState(null);
   const [initialTime, setInitialTime] = useState(null);
   const timerRef = useRef(null);
+
+  const submitTest = ({is_user_submitted}) => {
+    // Logic to submit the test responses
+   submitRequest({
+      url: `/cbt/competition/${id}/submit`,
+      data: { answers: answers, time_taken: initialTime - timeLeft,is_user_submitted: is_user_submitted },
+      method: "PUT",
+      onSuccess: (response) => {
+          toast.success("Test submitted successfully!");  
+        navigate("/cbt");
+      }
+   })
+  }
+  const updateTest = () => {
+    // Logic to submit the test responses
+   submitRequest({
+      url: `/cbt/competition/${id}/submit`,
+      data: { answers: answers, time_taken: initialTime - timeLeft},
+      method: "PUT",
+      onSuccess: (response) => {
+          toast.success("Test submitted successfully!");  
+        navigate("/cbt");
+      }
+   })
+  }
 
   // 🧩 Load competition details + questions
   useEffect(() => {
@@ -227,7 +254,9 @@ const CompetitionQuestions = () => {
           {q.options.map((opt, i) => (
             <button
               key={i}
-              onClick={() => handleSelect(opt.title)}
+              onClick={() => {
+                setAnswers((prev) => ({ ...prev, [q.id]: { selectedOption: opt.title } }));
+              }}
               className={`w-full text-left px-4 py-2 rounded-xl border transition ${
                 selected === opt.title
                   ? "bg-teal-600 text-white border-teal-700"
@@ -337,5 +366,6 @@ const CompetitionQuestions = () => {
     </div>
   );
 };
+
 
 export default CompetitionQuestions;
