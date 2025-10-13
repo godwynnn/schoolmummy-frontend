@@ -1,0 +1,22 @@
+// routes/MainRoutes.jsx
+import { Route } from "react-router-dom";
+import Authenticator from "../layouts/Authenticator";
+import { SchoolWrapper } from "../layouts/SchoolWrapper";
+import Dashboard from "../pages/dashboard/Dashboard";
+import FeedbackForm from "../pages/FeedbackForm";
+import ForYou from "../pages/school/ForYou";
+
+export const DashboardRoutes = (
+  <>
+    <Route
+      path="/"
+      element={<Authenticator element={<SchoolWrapper />} />}
+    >
+      {/* Teacher/Admin dashboard routes */}
+      <Route path="dashboard" element={<Dashboard />} />
+      <Route path="feedback" element={<FeedbackForm />} />
+      <Route path="for-you" element={<ForYou />} />
+    </Route>
+  </>
+);
+

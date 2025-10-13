@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useState } from "react";
 import { GET } from "../../utils/request";
 import { useUserContext } from "../UserContext";
 
@@ -16,11 +16,6 @@ export const DashboardContextProvider = ({ children }) => {
     });
   };
 
-  useEffect(() => {
-    if (user) {
-      getDashboard();
-    }
-  }, [user]);
 
   return (
     <DashboardContext.Provider

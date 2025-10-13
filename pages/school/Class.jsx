@@ -5,24 +5,22 @@ import {
   TabsBody,
   TabsHeader,
 } from "@material-tailwind/react";
-import { School } from "@mui/icons-material";
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../components/CircularLoading";
 import InfoCard from "../../components/InfoCard";
-import OverviewCard from "../../components/OverviewCard";
+import LargeOverviewCard from "../../components/LargeOverviewCard";
 import Report from "../../components/teacher/Reports";
-import StudentsList from "../../components/teacher/StudentsList";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { GET } from "../../utils/request";
+import StudentsList from "./components/StudentsList";
 
 function Class() {
   const { ref, width, height } = useResizeObserver();
-  const [schoolProfile, setSchoolProfile] = useState(null);
   const [campus, setCampus] = useState(null);
   const [classProfile, setClassProfile] = useState(null);
-  const [classStudents, setClassStudents] = useState(false);
+  const [classStudents, setClassStudents] = useState(null);
   const params = useParams();
   const schoolId = params.sid;
   const campusId = params.cid;
@@ -34,10 +32,7 @@ function Class() {
 
   useEffect(() => {
     if (schoolProfiles) {
-      setSchool(
-        () =>
-          schoolProfiles.find((s) => s?.id == schoolId) || null
-      );
+      setSchool(() => schoolProfiles.find((s) => s?.id == schoolId) || null);
     }
   }, [schoolProfiles, schoolId]);
 
@@ -81,13 +76,12 @@ function Class() {
       label: "Overview",
       value: "overview",
       content: (
-        <div className="w-full flex flex-wrap flex-row gap-5">
-          {classProfile ? (
+        <div className="grid md:grid-cols-2 mt-10 gap-5">
+          {classProfile != null ? (
             <>
-              <OverviewCard
+              <LargeOverviewCard
                 title={"Students"}
-                Icon={School}
-                number={classStudents.length}
+                number={classStudents?.length}
               />
             </>
           ) : (
@@ -100,8 +94,12 @@ function Class() {
       label: "Students",
       value: "students",
       content:
-        campus && classStudents ? (
-          <StudentsList students={classStudents} campus={campus} school={school}></StudentsList>
+        campus && classStudents != null ? (
+          <StudentsList
+            students={classStudents}
+            campus={campus}
+            school={school}
+          ></StudentsList>
         ) : (
           <CircularLoading />
         ),
@@ -112,7 +110,7 @@ function Class() {
       content:
         classProfile && classStudents ? (
           <Report
-          school={school}
+            school={school}
             students={classStudents}
             subjects={classProfile?.subjects}
             classProfile={classProfile}
@@ -127,16 +125,18 @@ function Class() {
       <div className="container pb-3  p-2">
         <span className="text-gray-600">Class</span>
         <p className="">
-          <span className="font-semibold text-xl">{classProfile?.class?.name}</span> -{" "}
-          {campus?.name}
+          <span className="font-semibold">
+            {classProfile?.class?.name}
+          </span>{" "}
+          - {campus?.name}
         </p>
-        <p className="text-sm"> {school?.name}</p>
+        <p className="text-xs text-gray-600"> {school?.name}</p>
       </div>
       {school ? (
         !school.unpaid_invoices ? (
           <Tabs value={activeTab}>
             <TabsHeader
-              className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-5"
+              className="rounded-none border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-5"
               indicatorProps={{
                 className:
                   "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",

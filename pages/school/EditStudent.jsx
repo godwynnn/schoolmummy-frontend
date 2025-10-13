@@ -130,7 +130,7 @@ function EditStudent() {
               {campus ? (
                 <AddEditStudentForm
                   school={school}
-                  campus={campus}
+                  // campus={campus}
                   student={studentProfile}
                   form={EditStudentForm}
                   setForm={setEditStudentForm}

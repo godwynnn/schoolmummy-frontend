@@ -9,8 +9,7 @@ import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
-import { GET } from "../../utils/request";
-import toastMessage from "../../utils/toast";
+import { submitRequest } from "../../utils/submitRequest";
 import StudentProfile from "./components/StudentProfile";
 import StudentReports from "./components/StudentReports";
 
@@ -54,18 +53,22 @@ function Student() {
   }, [schoolProfiles, schoolId]);
 
   useEffect(() => {
-    if (studentProfile) {
+    if (studentProfile && school) {
       document.title = `${studentProfile?.student?.user?.first_name} ${studentProfile?.student?.user?.last_name} - SchoolMummy`;
 
-      GET({
+      submitRequest({
         url: "/academy/student/reports",
-        params: { student_id: studentProfile.id },
-      }).then((response) => {
-        if (response.reports) setReports(response.reports);
-        else if (response.error) toastMessage("error", response.error);
+        method: "GET",
+        params: { student_id: studentId, school_id: schoolId },
+        onSuccess: (response) => {
+          if (response.reports) setReports(response.reports);
+        },
+        onError: () => {
+          setReports([]);
+        },
       });
     }
-  }, [studentProfile]);
+  }, []);
 
   // Keep tab in sync with URL
   useEffect(() => {
@@ -74,50 +77,54 @@ function Student() {
     }
   }, [activeTab, tabFromUrl, setSearchParams]);
 
-  const data = [
-    {
-      label: "Profile",
-      value: "profile",
-      content: studentProfile && campus ? (
-        <StudentProfile
-          studentProfile={studentProfile}
-          school={school}
-          campus={campus}
-        />
-      ) : (
-        <CircularLoading />
-      ),
-    },
-    {
-      label: "Reports",
-      value: "reports",
-      content:
-        reports != null ? (
-          reports.length ? (
-            <StudentReports
-              reports={reports}
+  const [tabData, setTabData] = useState([]);
+  useEffect(() => {
+    setTabData([
+      {
+        label: "Profile",
+        value: "profile",
+        content:
+          studentProfile && campus ? (
+            <StudentProfile
               studentProfile={studentProfile}
-              schoolId={schoolId}
+              school={school}
+              campus={campus}
             />
           ) : (
-            <p>No reports to show</p>
-          )
-        ) : (
-          <CircularLoading />
-        ),
-    },
-  ];
+            <CircularLoading />
+          ),
+      },
+      {
+        label: "Reports",
+        value: "reports",
+        content:
+          reports != null ? (
+            reports.length ? (
+              <StudentReports
+                reports={reports}
+                studentProfile={studentProfile}
+                schoolId={schoolId}
+              />
+            ) : (
+              <p>No reports to show</p>
+            )
+          ) : (
+            <CircularLoading />
+          ),
+      },
+    ]);
+  }, [studentProfile, campus]);
 
   return (
     <Tabs value={activeTab} onChange={(val) => setActiveTab(val)}>
       <TabsHeader
-        className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-5"
+        className="rounded-none bg-transparent p-0 flex-wrap flex flex-row gap-5"
         indicatorProps={{
           className:
             "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none transition-all duration-300",
         }}
       >
-        {data.map(({ label, value }) => (
+        {tabData.map(({ label, value }) => (
           <Tab
             key={value}
             value={value}
@@ -132,7 +139,7 @@ function Student() {
       </TabsHeader>
 
       <TabsBody>
-        {data.map(({ value, content }) => (
+        {tabData.map(({ value, content }) => (
           <TabPanel key={value} value={value}>
             {content}
           </TabPanel>

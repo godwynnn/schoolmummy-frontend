@@ -1,12 +1,12 @@
 import { useState } from "react";
+import StudentItem from "../../pages/school/components/StudentItem";
 import LinkButton from "../LinkButton";
 import SearchInput from "../SearchInput";
 import UpgradeWrapper from "../UpgradeWrapper";
-import StudentItem from "./StudentItem";
 
 function StudentsList({ students, campus, school }) {
   const [filteredStudents, setFilteredStudents] = useState(students.map((student, _) =>({...student.user,...student,})));
-
+console.log(filteredStudents)
   return (
     <div className="w-full">
 

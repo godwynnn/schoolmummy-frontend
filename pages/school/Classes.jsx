@@ -5,7 +5,6 @@ import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import { useModalContext } from "../../contexts/ModalContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
-import { submitRequest } from "../../utils/submitRequest";
 import AddClassesForm from "./components/AddClassesForm";
 import ClassItem from "./components/ClassItem";
 
@@ -27,35 +26,6 @@ const Classes = () => {
     }
   }, [schoolId, schoolProfiles]);
 
-  const handleRename = async (cls) => {
-    const newName = prompt("Enter new class name:", cls.name);
-    if (newName && newName !== cls.name) {
-      try {
-        await submitRequest({
-          url: `/classes/${cls.id}/`,
-          method: "PUT",
-          data: { name: newName },
-        });
-        fetchClasses();
-      } catch (error) {
-        console.error("Error renaming class:", error);
-      }
-    }
-  };
-
-  const handleDelete = async (id) => {
-    if (window.confirm("Are you sure you want to delete this class?")) {
-      try {
-        await submitRequest({
-          url: `/classes/${id}/`,
-          method: "DELETE",
-        });
-        fetchClasses();
-      } catch (error) {
-        console.error("Error deleting class:", error);
-      }
-    }
-  };
 
   return (
     <div className="p-3">

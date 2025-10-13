@@ -37,8 +37,8 @@ function StudentProfile({ studentProfile, school, campus }) {
             isOpen: true,
             message: "Student removed",
           }))
-          setSchoolProfiles(response.profiles)
           navigate(`/schools/${school.id}`);
+          setSchoolProfiles(response.profiles)
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

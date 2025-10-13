@@ -23,6 +23,7 @@ import AuthRoutes from "../routes/AuthRoutes";
 import CBTRoutes from "../routes/CBTRoutes";
 import ClassroomRoutes from "../routes/ClassroomRoutes";
 import CommunityRoutes from "../routes/CommunityRoutes";
+import { DashboardRoutes } from "../routes/DashboardRoutes";
 import GameRoutes from "../routes/GameRoutes";
 import JobRoutes from "../routes/JobRoutes";
 import PaymentRoutes from "../routes/PaymentRoutes";
@@ -101,6 +102,7 @@ function App() {
             {JobRoutes}
             {CommunityRoutes}
             {TeacherJobRoutes}
+            {DashboardRoutes}
             {GameRoutes}
             {AuthRoutes}
             {CBTRoutes}

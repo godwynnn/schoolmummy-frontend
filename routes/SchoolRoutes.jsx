@@ -6,7 +6,6 @@ import { SchoolWrapper } from "../layouts/SchoolWrapper";
 import CampusAttendance from "../pages/attendance/CampusAttendance";
 import ComingSoon from "../pages/ComingSoon";
 import CompetitionComingSoon from "../pages/competition/ComingSoon";
-import FeedbackForm from "../pages/FeedbackForm";
 import PageNotFound from "../pages/PageNotFound";
 import { AcademicCycleManager } from "../pages/school/AcademicCycleManager";
 import AddCampus from "../pages/school/AddCampus";
@@ -27,7 +26,6 @@ import ReportPins from "../pages/school/components/ReportPins";
 import EditCampus from "../pages/school/EditCampus";
 import EditSchool from "../pages/school/EditSchool";
 import EditStudent from "../pages/school/EditStudent";
-import ForYou from "../pages/school/ForYou";
 import InviteTeacher from "../pages/school/InviteTeacher";
 import JoinRequest from "../pages/school/JoinRequest";
 import MakeCampusAdmin from "../pages/school/MakeCampusAdmin";
@@ -50,7 +48,6 @@ import UploadCampusPhoto from "../pages/school/UploadCampusPhoto";
 import UploadSchoolLogo from "../pages/school/UploadSchoolLogo";
 import Attendance from "../pages/teacher/Attendance";
 import Chat from "../pages/teacher/Chat";
-import Dashboard from "../pages/teacher/Dashboard";
 import EditProfessionalProfile from "../pages/teacher/EditProfessionalProfile";
 import Job from "../pages/teacher/Job";
 import JoinSchool from "../pages/teacher/JoinSchool";
@@ -62,11 +59,6 @@ const SchoolRoutes = (
       path="/"
       element={<Authenticator element={<SchoolWrapper />} />}
     >
-      {/* Teacher/Admin dashboard routes */}
-      <Route path="dashboard" element={<Dashboard />} />
-      <Route path="feedback" element={<FeedbackForm />} />
-      <Route path="for-you" element={<ForYou />} />
-
       {/* Schools Routes */}
       <Route path="schools">
         <Route index element={<Schools />} />
