@@ -1,28 +1,33 @@
-import React, { useEffect, useState } from "react";
-import Input from "../Input";
-import Button from "../Button";
-import CustomSelect from "../CustomSelect";
+import { useEffect, useState } from "react";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useTermsContext } from "../../contexts/TermsContext";
+import Button from "../Button";
+import CustomSelect from "../CustomSelect";
+import Input from "../Input";
 
-function AddScore({ students, setScores, classProfile, subjects, school, campus }) {
-  const { terms } = useTermsContext();
-  const [studentsList, setStudentsList] = useState("");
-  const [subjectsList, setSubjectsList] = useState("");
+function AddScore({
+  students,
+  setScores,
+  classProfile,
+  subject,
+  school,
+  campus,
+  academic_cycle,
+}) {
+  const [studentsList, setStudentsList] = useState([]);
   const [addScoreForm, setAddScoreForm] = useState({
     test: 0,
     ca: 0,
     mid_term_project: 0,
     mid_term_exam: 0,
-    campus_id:classProfile.campus,
-    school_id: classProfile.school,
+    campus_id: campus.id,
+    school_id: school.id,
+    student_school_profile: "",
     final_exam: 0,
-    student: 0,
-    subject: 0,
+    subject: subject,
     student_class: classProfile?.class.id,
-    term: terms?.filter((term, _) => term.is_current)[0].id,
+    academic_cycle: academic_cycle,
   });
   const [btnDisabled, setBtnDisabled] = useState(false);
   const { setIsLoading } = useLoadingContext();
@@ -35,9 +40,9 @@ function AddScore({ students, setScores, classProfile, subjects, school, campus 
         addScoreForm.mid_term_project ==
         0 ||
       !addScoreForm.subject ||
-      !addScoreForm.student_school_profile_id ||
+      !addScoreForm.student_school_profile ||
       !addScoreForm.student_class ||
-      !addScoreForm.term
+      !addScoreForm.academic_cycle
     )
       setBtnDisabled(() => true);
     else setBtnDisabled(() => false);
@@ -64,13 +69,13 @@ function AddScore({ students, setScores, classProfile, subjects, school, campus 
           }));
           setScores((_) => response.scores);
           setSelectedStudent(() => []);
-          setStudentsList(() => ({
-            options: students.map((student) => ({
+          setStudentsList(() =>
+            students.map((student) => ({
               value: student.id,
               title: `${student.user.first_name} ${student.user.last_name}`,
-            })),
-          }));
-        } else if (response.error ) {
+            }))
+          );
+        } else if (response.error) {
           toastMessage("error", response["error"]);
         }
       })
@@ -82,25 +87,14 @@ function AddScore({ students, setScores, classProfile, subjects, school, campus 
 
   useEffect(() => {
     if (students.length > 0) {
-      setStudentsList(() => ({
-        options: students.map((student) => ({
+      setStudentsList(() =>
+        students.map((student) => ({
           value: student.id,
           title: `${student.user.first_name} ${student.user.last_name}`,
-        })),
-      }));
+        }))
+      );
     }
   }, [students]);
-
-  useEffect(() => {
-    if (subjects.length > 0) {
-      setSubjectsList(() => ({
-        options: subjects.map((subject) => ({
-          value: subject.id,
-          title: subject.name,
-        })),
-      }));
-    }
-  }, [subjects]);
 
   return (
     <form
@@ -108,30 +102,16 @@ function AddScore({ students, setScores, classProfile, subjects, school, campus 
       className="relative bg-white rounded-lg "
     >
       <div className="w-full items-center justify-center">
-        <div className="w-full">
-          <CustomSelect
-            // searchable = {true}
-            multiple={0}
-            label={"Select Subject"}
-            options={subjectsList}
-            onChange={(value) => {
-              setAddScoreForm((current) => ({
-                ...current,
-                subject: value,
-              }));
-            }}
-          />
-        </div>
         <div className="w-full mt-3">
           <CustomSelect
             searchable={true}
-            multiple={0}
             label={"Search Students"}
+            value={addScoreForm.student_school_profile}
             options={studentsList}
             onChange={(value) => {
               setAddScoreForm((current) => ({
                 ...current,
-                student_school_profile_id: value,
+                student_school_profile: value,
               }));
             }}
           />
@@ -149,7 +129,6 @@ function AddScore({ students, setScores, classProfile, subjects, school, campus 
           <Input
             type={"number"}
             value={addScoreForm?.ca}
-            
             onChange={(value) =>
               setAddScoreForm((current) => ({ ...current, ca: Number(value) }))
             }

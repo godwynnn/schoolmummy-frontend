@@ -18,6 +18,7 @@ export default function CustomSelect({
     <Autocomplete
       multiple={multiple}
       disableCloseOnSelect={multiple}
+      size="small"
       options={options}
       // 🔹 Pass mapped option objects to Autocomplete
       value={selectedOptions}

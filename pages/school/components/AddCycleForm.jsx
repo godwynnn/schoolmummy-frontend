@@ -193,11 +193,15 @@ export function AddCycleForm({ school, setSchoolProfiles }) {
             }}
           />
         </div>
-        <p className="text-gray-600 text-sm mt-4">
+        <div className="text-gray-600 text-sm mt-4 flex items-center gap-2">
+          <p>
+
           Is this the current academic cycle?
+          </p>
           <Checkbox
             value = {newCycleForm.is_current}
             checked =  {newCycleForm.is_current}
+            className=""
             onChange={(e) => {
               setNewCycleForm((current) => ({
                 ...current,
@@ -205,7 +209,7 @@ export function AddCycleForm({ school, setSchoolProfiles }) {
               }));
             }}
           />
-        </p>
+        </div>
       </div>
 
       <p className=" mt-10 text-center flex justify-center">

@@ -1,3 +1,4 @@
+import { Checkbox } from "@mui/material";
 import { useEffect, useState } from "react";
 import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
@@ -15,7 +16,9 @@ function AddTestTypesForm({ school, setSchoolProfiles }) {
   const [newTestTypeForm, setNewTestTypeForm] = useState({
     name: "",
     code: "",
-    school_id: school.id,
+    school: school.id,
+    is_graded: true,
+    show_on_report: true,
   });
   const [btnDisabled, setBtnStatus] = useState(true);
   const [btn2Disabled, setBtn2Status] = useState(true);
@@ -107,10 +110,8 @@ function AddTestTypesForm({ school, setSchoolProfiles }) {
   }, [newTestTypeForm]);
 
   useEffect(() => {
-    getTestTypes();
-    setTestTypesForm(() =>
-      school.test_types?.map((type) => type.id)
-    );
+    // getTestTypes();
+    setTestTypesForm(() => school.test_types?.map((type) => type.id));
   }, []);
 
   return testTypes != null ? (
@@ -164,6 +165,34 @@ function AddTestTypesForm({ school, setSchoolProfiles }) {
                 }}
               />
             </div>
+            <div className="text-gray-600 text-sm mt-4 flex items-center gap-2">
+              <p>Is this test graded?</p>
+              <Checkbox
+                value={newTestTypeForm.is_graded}
+                checked={newTestTypeForm.is_graded}
+                className=""
+                onChange={(e) => {
+                  setNewTestTypeForm((current) => ({
+                    ...current,
+                    is_graded: e.target.checked ? true : false,
+                  }));
+                }}
+              />
+            </div>
+            <div className="text-gray-600 text-sm mt-4 flex items-center gap-2">
+              <p>Should this test show on students' reports?</p>
+              <Checkbox
+                value={newTestTypeForm.show_on_report}
+                checked={newTestTypeForm.show_on_report}
+                className=""
+                onChange={(e) => {
+                  setNewTestTypeForm((current) => ({
+                    ...current,
+                    show_on_report: e.target.checked ? true : false,
+                  }));
+                }}
+              />
+            </div>
           </div>
 
           <p className=" mt-10 text-center flex justify-center">
@@ -190,15 +219,15 @@ function AddTestTypesForm({ school, setSchoolProfiles }) {
             <CustomSelect
               required
               multiple
-              label={"TestTypes"}
+              label={"Test Types"}
               name={"testTypes"}
               id={"testTypes"}
               title={"Select test type(s)"}
               selected={testTypeForm}
               value={testTypeForm}
-              options={testTypes?.map((s) => ({
-                value: s.id,
-                title: s.name,
+              options={school.test_types?.map((tp) => ({
+                value: tp.id,
+                title: tp.name,
               }))}
               onChange={(value) => {
                 setTestTypesForm((current) => value);

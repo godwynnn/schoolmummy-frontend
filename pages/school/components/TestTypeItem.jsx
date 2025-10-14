@@ -14,7 +14,7 @@ export default function TestTypeItem({ school, test }) {
   const submitRemoveTest= () => {
     submitRequest({
       url: "/academy/school-test-types",
-      method: "PUT",
+      method: "DELETE",
       data: { school_id: school.id, test_type_id: test.id },
       setIsLoading,
       onSuccess: (response) => {

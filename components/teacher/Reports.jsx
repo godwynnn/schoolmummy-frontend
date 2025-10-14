@@ -2,98 +2,91 @@ import { PlusIcon } from "@heroicons/react/20/solid";
 import { useEffect, useState } from "react";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useTermsContext } from "../../contexts/TermsContext";
-import { GET } from "../../utils/request";
+import { submitRequest } from "../../utils/submitRequest";
+import toastMessage from "../../utils/toast";
 import Button from "../Button";
 import CustomSelect from "../CustomSelect";
 import SearchInput from "../SearchInput";
 import AddScore from "./AddScore";
 import ScoreItem from "./ScoreItem";
 
-function Report({ students, subjects, classProfile, school }) {
+function Report({ students, subjects, classProfile, school, campus }) {
   const [selectedSubject, setSelectedSubject] = useState("");
-  const [subjectScores, setSubjectScores] = useState("");
-  const [filteredSubjectScores, setFilteredSubjectScores] = useState([]);
+  const [selectedAcademicCycle, setSelectedAcademicCycle] = useState("");
+  const [filteredScores, setFilteredScores] = useState([]);
   const { setIsLoading } = useLoadingContext();
-  const { terms } = useTermsContext();
-  const {
-    setModalStatus,
-  } = useModalContext();
+  const { setModalStatus } = useModalContext();
   const [scores, setScores] = useState([]);
-
-
-  useEffect(() => {
-    setIsLoading(() => true);
-    GET({
-      url: "/academy/scores",
-      params: {
-        term_id: terms?.filter((term, _) => term.is_current)[0].id,
-        subject_id: selectedSubject,
-        class_id: classProfile?.class?.id,
-      },
-    }).then((response) => {
-      setIsLoading(() => false);
-      if (response.status == "success") {
-        setScores(response.scores);
-        setSubjectScores(response.scores);
-      }
-    });
-    setIsLoading(() => false);
-  }, []);
+  console.log(scores)
 
   useEffect(() => {
-    setSubjectScores(() =>
-      scores.filter((score, _) => score.subject.id == selectedSubject)
+    if (selectedSubject && selectedAcademicCycle) {
+      submitRequest({
+        url: "/academy/scores",
+        method: "GET",
+        setIsLoading,
+        params: {
+          academic_cycle_id: selectedAcademicCycle,
+          subject_id: selectedSubject,
+          class_id: classProfile?.class?.id,
+        },
+        onSuccess: (response) => {
+          if (response.status == "success") {
+            setScores(response.scores);
+          }
+        },
+        onError: () => {
+          toastMessage(
+            "warning",
+            "Scores could not be fetched. Try again later"
+          );
+        },
+      });
+    }
+  }, [selectedSubject, selectedAcademicCycle]);
+
+  useEffect(() => {
+    setFilteredScores(() =>
+      scores
     );
-    setFilteredSubjectScores(() =>
-      scores.filter((score, _) => score.subject.id == selectedSubject)
-    );
-  }, [selectedSubject, scores]);
+  }, [scores]);
 
   return (
     <div>
-      <div className="flex items-center justify-between gap-5 flex-column flex-wrap md:flex-row space-y-4 md:space-y-0 pb-4 bg-white ">
-        <div className="flex flex-1 items-center flex-column flex-wrap md:flex-row gap-2">
-          {/* <SelectButtonDropdown label={"Select Subject"} items={subjects} /> */}
-          <div className="w-[200px]">
-            <CustomSelect
-            
-              options={school.subjects}
-              onChange={(value) => {
-                setSelectedSubject(() => value);
-              }}
-              label={"Select Subject"}
-              searchPlaceholder="Search Subjects"
-            />
-          </div>
-          <Button
-            text={"Add Score"}
-            icon={<PlusIcon width={22} />}
-            onClick={() =>
-              setModalStatus(() => ({
-                isOpen: true,
-                content: (
-                  <AddScore
-                    students={students}
-                    setScores={setScores}
-                    classProfile={classProfile}
-                    subjects={subjects}
-                   
-                  />
-                ),
-                title: "Add Score",
-              }))
-            }
+      <div className="flex items-center md:justify-between gap-5 flex-col flex-wrap md:flex-row space-y-4 md:space-y-0 pb-4 ">
+        <div className="gap-2 grid md:grid-cols-2 flex-1 w-full md:w-auto">
+          <CustomSelect
+            options={school.academic_cycles?.map((cycle) => ({
+              title: `${cycle.name} ${cycle.session.name}`,
+              value: cycle.id,
+            }))}
+            value={selectedAcademicCycle}
+            onChange={(value) => {
+              setSelectedAcademicCycle(() => value);
+            }}
+            label={`Select ${school.academic_cycle || "terms"}`}
+            searchPlaceholder="Search Subjects"
+          />
+          <CustomSelect
+            options={school.subjects?.map((subject) => ({
+              title: subject.name,
+              value: subject.id,
+            }))}
+            value={selectedSubject}
+            onChange={(value) => {
+              setSelectedSubject(() => value);
+            }}
+            label={"Select Subject"}
+            searchPlaceholder="Search Subjects"
           />
         </div>
-        <label className="sr-only">
-          Search
-        </label>
-        <div className="relative">
+
+        <div className="relative w-full md:w-auto">
+          <label className="sr-only">Search</label>
           <SearchInput
             placeholder={"Search Scores"}
-            data={subjectScores}
-            setter={setFilteredSubjectScores}
+            data={scores}
+            setter={setFilteredScores}
             attributes={[
               "first_name",
               "last_name",
@@ -106,8 +99,33 @@ function Report({ students, subjects, classProfile, school }) {
           />
         </div>
       </div>
+      <div>
+        <Button
+          disabled={!(selectedAcademicCycle && selectedSubject)}
+          text={"Add Score"}
+          icon={<PlusIcon width={22} />}
+          onClick={() =>
+            setModalStatus(() => ({
+              isOpen: true,
+              content: (
+                <AddScore
+                  students={students}
+                  subject={selectedSubject}
+                  academic_cycle={selectedAcademicCycle}
+                  campus={campus}
+                  school={school}
+                  setScores={setScores}
+                  classProfile={classProfile}
+                  subjects={subjects}
+                />
+              ),
+              title: "Add Score",
+            }))
+          }
+        />
+      </div>
 
-      {selectedSubject ? (
+      {selectedSubject && selectedAcademicCycle ? (
         <div className="relative overflow-x-auto shadow-md sm:rounded-lg">
           <table className="w-full text-sm text-left rtl:text-right text-gray-500  mt-5">
             <thead className="text-xs text-gray-700 uppercase bg-gray-50  ">
@@ -139,16 +157,19 @@ function Report({ students, subjects, classProfile, school }) {
               </tr>
             </thead>
             <tbody>
-              {filteredSubjectScores?.length > 0 ? (
-                filteredSubjectScores.map((score, _) => (
-                  <ScoreItem score={score} key={score.id} setScores={setScores} />
+              {filteredScores?.length > 0 ? (
+                filteredScores.map((score, _) => (
+                  <ScoreItem
+                    score={score}
+                    key={score.id}
+                    setScores={setScores}
+                  />
                 ))
               ) : (
-                <tr
-                  className=""
-                >
-                  <td className="text-center p-5" colSpan={8}>No Score to display for the selected Subject</td>
-                  
+                <tr className="">
+                  <td className="text-center p-5" colSpan={8}>
+                    No Score to display for your selection
+                  </td>
                 </tr>
               )}
             </tbody>
@@ -156,7 +177,7 @@ function Report({ students, subjects, classProfile, school }) {
         </div>
       ) : (
         <div className="text-center p-10 border rounded-md mt-10">
-          <p>Select a subject to populate scores</p>
+          <p>Select a subject and an academic cycle to populate scores</p>
         </div>
       )}
     </div>

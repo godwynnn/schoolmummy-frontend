@@ -108,8 +108,9 @@ function Class() {
       label: "Reports",
       value: "reports",
       content:
-        classProfile && classStudents ? (
+        classProfile && classStudents &&  campus ? (
           <Report
+          campus={campus}
             school={school}
             students={classStudents}
             subjects={classProfile?.subjects}
