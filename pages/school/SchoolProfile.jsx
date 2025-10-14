@@ -1,25 +1,56 @@
+import { Delete } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import Button from "../../components/Button";
+import InfoCard from "../../components/InfoCard";
+import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { ENDPOINT } from "../../utils/env";
 import { PUT } from "../../utils/request";
+import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
-
 
 export default function SchoolProfile() {
   const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
   const { setIsLoading } = useLoadingContext();
   const [school, setSchool] = useState(null);
-    const params = useParams();
-    const schoolId = params.id;
+  const params = useParams();
+  const schoolId = params.id;
+  const { setConfirmStatus } = useConfirmContext();
 
-    useEffect(() => {
-      if (schoolProfiles) {
-        setSchool(() => schoolProfiles.find((s) => s?.id == schoolId) || '');
-      }
-    }, [schoolProfiles, schoolId]);
+  const removeSchool = () => {
+    setIsLoading(() => true);
+    submitRequest({
+      url: "/academy/schools",
+      data: {
+        school_id: school.id,
+      },
+      method: "DELETE",
+      setIsLoading,
+      onSuccess: (response) => {
+        if (response["status"] == "success") {
+          setSnackBarContext(() => ({
+            isOpen: true,
+            message: "School removed",
+          }));
+          navigate(`/schools`);
+          setSchoolProfiles(response.profiles);
+        } else if (response["status"] == "error") {
+          toastMessage("error", response["error"]);
+        }
+      },
+      onError: (response) => {
+        toastMessage("error", response.error);
+        setIsLoading(() => false);
+      },
+    });
+  };
+  useEffect(() => {
+    if (schoolProfiles) {
+      setSchool(() => schoolProfiles.find((s) => s?.id == schoolId) || "");
+    }
+  }, [schoolProfiles, schoolId]);
 
   const toggleReportPinRequired = () => {
     setIsLoading(() => true);
@@ -48,20 +79,17 @@ export default function SchoolProfile() {
 
   return (
     <section className="md:p-3 p-2">
-            
-          <div className="p-2">
-            <div>
-              <span className="text-gray-500">School Profile</span>
-            </div>
-            <div className="container pb-3">
-              <p className="text-xl font-semibold ">{school?.name}</p>
-            </div>
-          </div>
+      <div className="p-2">
+        <div>
+          <span className="text-gray-500">School Profile</span>
+        </div>
+        <div className="container pb-3">
+          <p className="text-xl font-semibold ">{school?.name}</p>
+        </div>
+      </div>
       <div className="border-gray-100  border rounded-3xl p-5 flex flex-col gap-3 capitalize text-sm">
         <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
-          <p className="font-semibold text-sm text-gray-600">
-            Profile
-          </p>
+          <p className="font-semibold text-sm text-gray-600">Profile</p>
         </div>
         <div className="flex flex-wrap gap-5">
           <p className="font-semibold">Name:</p> <p>{school?.name}</p>
@@ -76,10 +104,12 @@ export default function SchoolProfile() {
           <p className="font-semibold">Gender Accepted:</p> <p>{school?.gender}</p>
         </div> */}
         <div className="flex flex-wrap gap-5 ">
-          <p className="font-semibold ">Session span:</p> <p>{school?.session_span} year</p>
+          <p className="font-semibold ">Session span:</p>{" "}
+          <p>{school?.session_span} year</p>
         </div>
         <div className="flex flex-wrap gap-5 ">
-          <p className="font-semibold ">Academic cycle:</p> <p>{school?.academic_cycle}</p>
+          <p className="font-semibold ">Academic cycle:</p>{" "}
+          <p>{school?.academic_cycle}</p>
         </div>
         <div className="flex flex-wrap gap-5">
           <p className="font-semibold">Delivery Mode:</p>{" "}
@@ -91,7 +121,6 @@ export default function SchoolProfile() {
             {" "}
             {school?.logo ? (
               <>
-              
                 <p className="flex gap-5 items-center">
                   <img
                     className="w-12 h-12 rounded-full "
@@ -108,24 +137,59 @@ export default function SchoolProfile() {
                 </p>
               </>
             ) : (
-                <Link
-                    to={`/schools/change-logo/${school?.id}`}
-                    className={
-                      "bg-transparent border border-blue-600 rounded-lg text-sm  p-2 text-blue-600 hover:bg-blue-50"
-                    }
-                  >
-                    Upload Logo
-                  </Link>
+              <Link
+                to={`/schools/change-logo/${school?.id}`}
+                className={
+                  "bg-transparent border border-blue-600 rounded-lg text-sm  p-2 text-blue-600 hover:bg-blue-50"
+                }
+              >
+                Upload Logo
+              </Link>
             )}
           </p>
         </div>
         <div>
-
-        <Button
-          to={`/schools/edit/${school?.id}`}
-          text={"Edit Profile"}
-        />
+          <Button to={`/schools/edit/${school?.id}`} text={"Edit Profile"} />
         </div>
+      </div>
+
+      <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 mt-5 bg-gray-50">
+
+          <div className="flex flex-wrap gap-5">
+            <span className="font-semibold text-red-600">
+              {" "}
+              Remove <span className="text-gray-700"> {school?.name}</span>
+            </span>
+          </div>
+          <InfoCard
+            message={
+              "Removing this school will remove all students' and teachers' profiles and other records that might be important"
+            }
+            status={"warning"}
+          />
+          <div className="flex flex-wrap mt-5">
+            <Button
+              onClick={() =>
+                setConfirmStatus(() => ({
+                  onAccept: removeSchool,
+                  isOpen: true,
+                  title: "Are you sure you want to remove this school?",
+                  message: (
+                    <p>
+                      This school <strong>{school.name}</strong> will be
+                      removed. Teachers' and students' profiles will also be
+                      deleted. This action cannot be undone
+                    </p>
+                  ),
+                  status: "danger",
+                }))
+              }
+              color="red"
+              icon={<Delete />}
+              text={"Remove School"}
+            ></Button>
+          </div>
+      
       </div>
       {/* <div className="border-gray-100  border rounded-3xl p-5 flex flex-col gap-3 mt-5">
         <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">

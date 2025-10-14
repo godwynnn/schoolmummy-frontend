@@ -6,6 +6,7 @@ import {
   PeopleOutlined,
   SettingsOutlined
 } from "@mui/icons-material";
+import { FileQuestion } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
@@ -60,6 +61,13 @@ export default function ManageSchool() {
       icon: ApartmentOutlined,
       url: `/schools/campuses/${schoolId}`,
       desc: "Campus manager - add and remove campuses, etc",
+    },
+    {
+      title: "Test Types",
+      color: "border-purple-200",
+      icon: FileQuestion,
+      url: `/schools/tests/${schoolId}`,
+      desc: "Test manager - add and remove test types like tests, exams etc",
     },
     {
       title: "Profile",

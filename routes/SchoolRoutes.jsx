@@ -44,6 +44,7 @@ import Student from "../pages/school/Student";
 import StudentReport from "../pages/school/StudentReport";
 import { Subjects } from "../pages/school/Subjects";
 import Teacher from "../pages/school/Teacher";
+import { TestTypes } from "../pages/school/TestTypes";
 import UploadCampusPhoto from "../pages/school/UploadCampusPhoto";
 import UploadSchoolLogo from "../pages/school/UploadSchoolLogo";
 import Attendance from "../pages/teacher/Attendance";
@@ -64,6 +65,7 @@ const SchoolRoutes = (
         <Route index element={<Schools />} />
         <Route path="sms" element={<SMS />} />
         <Route path="classes/:sid" element={<Classes />} />
+        <Route path="tests/:sid" element={<TestTypes />} />
         <Route path="sessions/:sid" element={<SessionsManager />} />
         <Route path="academic-cycles/:sid" element={<AcademicCycleManager />} />
         <Route path="students/:sid" element={<SchoolStudents />} />

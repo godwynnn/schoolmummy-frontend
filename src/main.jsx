@@ -14,38 +14,40 @@ import { NavContextProvider } from "../contexts/NavContext.jsx";
 import { SessionsContextProvider } from "../contexts/SessionsContext.jsx";
 import { SnackBarContextProvider } from "../contexts/SnackBarContext.jsx";
 import { SubjectsContextProvider } from "../contexts/SubjectsContext.jsx";
+import { TestTypesContextProvider } from "../contexts/TestTypesContext.jsx";
 import { UserContextProvider } from "../contexts/UserContext.jsx";
 import App from "./App.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <UserContextProvider>
-
-      <DashboardContextProvider>
-        <InvoicesContextProvider>
-          <SubjectsContextProvider>
-            <ClassesContextProvider>
-              <SessionsContextProvider>
-                <ConfirmContextProvider>
-                  <SnackBarContextProvider>
-                    <ModalContextProvider>
-                      <LoadingContextProvider>
-                        <NavContextProvider>
-                          <MTThemeProvider value={customMTTheme}>
-                            <ThemeProvider theme={customTheme}>
-                              <App />
-                            </ThemeProvider>
-                          </MTThemeProvider>
-                        </NavContextProvider>
-                      </LoadingContextProvider>
-                    </ModalContextProvider>
-                  </SnackBarContextProvider>
-                </ConfirmContextProvider>
-              </SessionsContextProvider>
-            </ClassesContextProvider>
-          </SubjectsContextProvider>
+      <TestTypesContextProvider>
+        <DashboardContextProvider>
+          <InvoicesContextProvider>
+            <SubjectsContextProvider>
+              <ClassesContextProvider>
+                <SessionsContextProvider>
+                  <ConfirmContextProvider>
+                    <SnackBarContextProvider>
+                      <ModalContextProvider>
+                        <LoadingContextProvider>
+                          <NavContextProvider>
+                            <MTThemeProvider value={customMTTheme}>
+                              <ThemeProvider theme={customTheme}>
+                                <App />
+                              </ThemeProvider>
+                            </MTThemeProvider>
+                          </NavContextProvider>
+                        </LoadingContextProvider>
+                      </ModalContextProvider>
+                    </SnackBarContextProvider>
+                  </ConfirmContextProvider>
+                </SessionsContextProvider>
+              </ClassesContextProvider>
+            </SubjectsContextProvider>
           </InvoicesContextProvider>
-      </DashboardContextProvider>
+        </DashboardContextProvider>
+      </TestTypesContextProvider>
     </UserContextProvider>
   </StrictMode>
 );
