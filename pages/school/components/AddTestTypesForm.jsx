@@ -1,18 +1,14 @@
 import { Checkbox } from "@mui/material";
 import { useEffect, useState } from "react";
 import Button from "../../../components/Button";
-import CircularLoading from "../../../components/CircularLoading";
-import CustomSelect from "../../../components/CustomSelect";
 import Input from "../../../components/Input";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
-import { UseTestTypesContext } from "../../../contexts/TestTypesContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
 function AddTestTypesForm({ school, setSchoolProfiles }) {
-  const [showNewTestTypeForm, setShowNewTestTypeForm] = useState(false);
   const [newTestTypeForm, setNewTestTypeForm] = useState({
     name: "",
     code: "",
@@ -21,46 +17,11 @@ function AddTestTypesForm({ school, setSchoolProfiles }) {
     show_on_report: true,
   });
   const [btnDisabled, setBtnStatus] = useState(true);
-  const [btn2Disabled, setBtn2Status] = useState(true);
-  const { testTypes, getTestTypes } = UseTestTypesContext();
-  const { isLoading } = useLoadingContext();
   const [testTypeForm, setTestTypesForm] = useState([]);
   const { setModalStatus } = useModalContext();
-
   const { setIsLoading } = useLoadingContext();
-
   const { setSnackBarContext } = useSnackBarContext();
-  const submitTestTypesForm = async (e) => {
-    e.preventDefault();
-    setIsLoading(() => true);
-    submitRequest({
-      url: "/academy/schools",
-      data: { test_types: testTypeForm, school_id: school.id },
-      method: "PUT",
-      setIsLoading,
-      onSuccess: (response) => {
-        setIsLoading(() => false);
-        if (response["status"] == "success") {
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: "TestTypes added",
-          }));
-          setSchoolProfiles((_) => response.profiles);
-          setModalStatus(() => ({
-            isOpen: false,
-            content: "",
-            title: "",
-          }));
-        } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
-        }
-      },
-      onError: (error) => {
-        toastMessage("error", error.error);
-        setIsLoading(() => false);
-      },
-    });
-  };
+
   const submitCreateTestTypesForm = async (e) => {
     e.preventDefault();
     setIsLoading(() => true);
@@ -92,21 +53,18 @@ function AddTestTypesForm({ school, setSchoolProfiles }) {
       },
     });
   };
-  useEffect(() => {
-    if (testTypeForm?.length) setBtnStatus(() => false);
-    else setBtnStatus(() => true);
-  }, [testTypeForm]);
+
 
   useEffect(() => {
     let emptyFields = 0;
     Object.entries(newTestTypeForm).forEach((entry) => {
       const [key, value] = entry;
-      if (value === "" && key != "code") {
+      if (value === "") {
         emptyFields++;
       }
     });
-    if (emptyFields) setBtn2Status(() => true);
-    else setBtn2Status(() => false);
+    if (emptyFields) setBtnStatus(() => true);
+    else setBtnStatus(() => false);
   }, [newTestTypeForm]);
 
   useEffect(() => {
@@ -114,15 +72,8 @@ function AddTestTypesForm({ school, setSchoolProfiles }) {
     setTestTypesForm(() => school.test_types?.map((type) => type.id));
   }, []);
 
-  return testTypes != null ? (
-    showNewTestTypeForm ? (
-      <div className="">
-        <p
-          className="text-teal-600 text-sm text-center mt-10 cursor-pointer"
-          onClick={() => setShowNewTestTypeForm((prev) => !prev)}
-        >
-          I want to choose form existing types
-        </p>
+  return (
+
         <form
           method="post"
           id="application-form"
@@ -197,62 +148,12 @@ function AddTestTypesForm({ school, setSchoolProfiles }) {
 
           <p className=" mt-10 text-center flex justify-center">
             <Button
-              disabled={btn2Disabled}
+              disabled={btnDisabled}
               className=""
-              name="register"
-              value="Register"
               text={"Add test type"}
             />
           </p>
         </form>
-      </div>
-    ) : (
-      <form
-        method="post"
-        id="application-form"
-        encType="multipart/form-data"
-        className="register"
-        onSubmit={submitTestTypesForm}
-      >
-        <div className="">
-          <div className=" mt-4 ">
-            <CustomSelect
-              required
-              multiple
-              label={"Test Types"}
-              name={"testTypes"}
-              id={"testTypes"}
-              title={"Select test type(s)"}
-              selected={testTypeForm}
-              value={testTypeForm}
-              options={school.test_types?.map((tp) => ({
-                value: tp.id,
-                title: tp.name,
-              }))}
-              onChange={(value) => {
-                setTestTypesForm((current) => value);
-              }}
-            ></CustomSelect>
-          </div>
-          <p className=" mt-10 text-center">
-            <Button
-              // className=""
-              disabled={btnDisabled}
-              variant={"filled"}
-              text={"Add test types"}
-            />
-          </p>
-          <p
-            className="text-teal-600 text-sm text-center mt-10 cursor-pointer"
-            onClick={() => setShowNewTestTypeForm((prev) => !prev)}
-          >
-            The test type that I want to add isn't listed
-          </p>
-        </div>
-      </form>
-    )
-  ) : (
-    <CircularLoading />
   );
 }
 
