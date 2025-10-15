@@ -28,7 +28,7 @@ function School() {
   const queryParams = new URLSearchParams(location.search);
   const initialTab = queryParams.get("tab") || "overview";
   const [activeTab, setActiveTab] = useState(initialTab);
-  const [teacherSchoolProfile, setTeacherSchoolProfile] = useState(null);
+  const [teacherCampusProfiles, setTeacherCampusProfiles] = useState(null);
 
   useEffect(() => {
     const q = new URLSearchParams(location.search);
@@ -42,12 +42,13 @@ function School() {
   }, [schoolProfiles, schoolId]);
 
   useEffect(() => {
-    if (schoolProfiles) {
-      setTeacherSchoolProfile(
-        () => schoolProfiles.find((s) => s.id == schoolId) || ""
+    if (school) {
+      setTeacherCampusProfiles(
+        () => school.teacher_campus_profiles.filter((p) => p.user.id == user.id) || ""
       );
     }
-  }, [schoolProfiles, schoolId]);
+  }, [school]);
+
 
   document.title = `${school?.name || ""} - SchoolMummy`;
 
@@ -184,12 +185,15 @@ function School() {
               <div className="p-2">
                 {" "}
                 {school && !school?.unpaid_invoices ? (
-                  teacherSchoolProfile?.campus_profiles?.length > 0 ? (
-                    <div className="w-full flex flex-wrap gap-5 mt-10">
-                      {teacherSchoolProfile?.campus_profiles.map((campus) => (
-                        <CampusCard key={campus.id} campus={campus.campus} />
+                  teacherCampusProfiles?.length > 0 ? (
+                    teacherCampusProfiles.length > 1 ?
+                    <div className="grid  md:grid-cols-2 gap-5">
+                      {teacherCampusProfiles?.map((cp) => (
+                        <CampusCard key={cp.id} campus={school.campuses.find((c)=>c.id == cp.campus)} school={school} is_admin={cp.is_admin} />
                       ))}
                     </div>
+                    :
+                    'Your campus is here'
                   ) : (
                     <>
                       <div className="text-center">

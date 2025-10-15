@@ -4,12 +4,12 @@ import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../components/CircularLoading";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { useUserContext } from "../../contexts/UserContext";
-import { submitRequest } from "../../utils/submitRequest";
 import AdminCampusUI from "./components/AdminCampusUI";
 import CampusTools from "./components/CampusTools";
 import ClassCard from "./components/ClassCard";
 import Students from "./components/Students";
 import Teachers from "./components/Teachers";
+import TeacherCampusUI from "./TeacherCampusUI";
 
 function Campus() {
   const { ref } = useResizeObserver();
@@ -21,6 +21,7 @@ function Campus() {
   const params = useParams();
   const schoolId = params.sid;
   const campusId = params.cid;
+  const [teacherCampusProfile, setTeacherCampusProfile] = useState(null);
 
   // load school -> campus -> teachers
   useEffect(() => {
@@ -34,6 +35,14 @@ function Campus() {
       setCampus((school.campuses || []).find((c) => c.id == campusId) || null);
     }
   }, [school, campusId]);
+
+    useEffect(() => {
+    if (school) {
+      setTeacherCampusProfile(
+        () => school.teacher_campus_profiles.find((p) => p.user.id == user.id && p.campus == campusId) || ""
+      );
+    }
+  }, [school]);
 
   document.title = `${campus ? campus.name : ""} - SchoolMummy`;
 
@@ -52,7 +61,6 @@ function Campus() {
   const [data, setData] = useState(null);
   const [activeTab, setActiveTab] = useState(""); // empty until data ready
   const [teacherSchoolProfile, setTeacherSchoolProfile] = useState(null);
-  const [teacherCampusProfile, setTeacherCampusProfile] = useState(null);
   // build tab data when we have campus (keeps your styling/content)
   useEffect(() => {
     if (schoolProfiles) {
@@ -62,19 +70,19 @@ function Campus() {
     }
   }, [schoolProfiles, schoolId]);
 
-  useEffect(() => {
-    submitRequest({
-      url: "/academy/campus-profile",
-      method: "GET",
-      params: { campus_id: campusId, school_id: schoolId },
-      onSuccess: (response) => {
-        setTeacherCampusProfile(() => response.profile);
-      },
-      onError: (err) => {
-        toastMessage("error", err?.error || "Failed to get teacher profiles");
-      },
-    });
-  }, []);
+  // useEffect(() => {
+  //   submitRequest({
+  //     url: "/academy/campus-profile",
+  //     method: "GET",
+  //     params: { campus_id: campusId, school_id: schoolId },
+  //     onSuccess: (response) => {
+  //       setTeacherCampusProfile(() => response.profile);
+  //     },
+  //     onError: (err) => {
+  //       toastMessage("error", err?.error || "Failed to get teacher profiles");
+  //     },
+  //   });
+  // }, []);
 
   useEffect(() => {
     if (!campus) {
@@ -89,8 +97,8 @@ function Campus() {
         content: (
           <div className="w-full flex flex-wrap flex-row gap-5">
             {teacherCampusProfile != null ? (
-              teacherCampusProfile.class_profiles.length ? (
-                teacherCampusProfile.class_profiles.map((classProfile) => (
+              teacherCampusProfile.class_profiles?.length ? (
+                teacherCampusProfile.class_profiles?.map((classProfile) => (
                   <ClassCard
                     key={classProfile.id}
                     schoolProfile={teacherSchoolProfile}
@@ -148,7 +156,7 @@ function Campus() {
       {school.user.id == user.id || teacherCampusProfile?.is_admin ? (
         <AdminCampusUI campus={campus} school={school} />
       ) : teacherCampusProfile ? (
-        <p>Regular teacher</p>
+        <TeacherCampusUI school={school} campus={campus} campusProfile={teacherCampusProfile} />
       ) : (
         <p className="p-2">You do not have access to this campus</p>
       )}

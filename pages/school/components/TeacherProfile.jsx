@@ -156,7 +156,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                 <span>
                   {schoolCampusProfiles?.length > 0
                     ? schoolCampusProfiles
-                        .map((campus) => campus.campus.name)
+                        .map((cp) => school.campuses.find((campus) => campus.id == cp.campus).name)
                         .join(", ")
                     : "Not assigned"}
                 </span>
@@ -254,10 +254,10 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                   </p>
 
                   <div className="flex flex-row flex-wrap gap-1 leading-none">
-                    {teacherAdminCampuses.map((campus, _) => (
-                      <div key={campus.campus.id} className="items-center">
+                    {teacherAdminCampuses.map((acp, _) => (
+                      <div key={acp.campus} className="items-center">
                         <span className="text-xs text-white rounded-full bg-black px-2 py-1 leading-none flex items-center">
-                          {campus.campus.name}
+                          {school.campuses.find((campus) => campus.id == acp.campus).name}
                         </span>
                       </div>
                     ))}

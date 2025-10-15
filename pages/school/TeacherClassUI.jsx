@@ -1,0 +1,73 @@
+import {
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
+} from "@material-tailwind/react";
+import { useState } from "react";
+import CircularLoading from "../../components/CircularLoading";
+import Report from "../../components/teacher/Reports";
+
+export default function TeacherClassUI({
+  school,
+  classProfile,
+  classStudents,
+  campus,
+}) {
+
+    const [activeTab, setActiveTab] = useState("reports");
+
+  const data = [
+    {
+      label: "Reports",
+      value: "reports",
+      content:
+        classProfile && classStudents && campus ? (
+          <Report
+            campus={campus}
+            school={school}
+            students={classStudents}
+            subjects={classProfile?.subjects}
+            classProfile={classProfile}
+          />
+        ) : (
+          <CircularLoading />
+        ),
+    },
+  ];
+  return (
+    <div>
+      <Tabs value={activeTab}>
+        <TabsHeader
+          className="rounded-none border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-5"
+          indicatorProps={{
+            className:
+              "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
+          }}
+        >
+          {data.map(({ label, value }) => (
+            <Tab
+              key={value}
+              value={value}
+              onClick={() => setActiveTab(value)}
+              className={`${
+                activeTab === value ? "text-teal-700" : ""
+              } w-max text-sm p-2`}
+            >
+              {label}
+            </Tab>
+          ))}
+        </TabsHeader>
+
+        <TabsBody>
+          {data.map(({ value, content }) => (
+            <TabPanel key={value} value={value}>
+              {content}
+            </TabPanel>
+          ))}
+        </TabsBody>
+      </Tabs>
+    </div>
+  );
+}

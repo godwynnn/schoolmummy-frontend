@@ -17,7 +17,6 @@ function AddTestTypesForm({ school, setSchoolProfiles }) {
     show_on_report: true,
   });
   const [btnDisabled, setBtnStatus] = useState(true);
-  const [testTypeForm, setTestTypesForm] = useState([]);
   const { setModalStatus } = useModalContext();
   const { setIsLoading } = useLoadingContext();
   const { setSnackBarContext } = useSnackBarContext();
@@ -67,10 +66,6 @@ function AddTestTypesForm({ school, setSchoolProfiles }) {
     else setBtnStatus(() => false);
   }, [newTestTypeForm]);
 
-  useEffect(() => {
-    // getTestTypes();
-    setTestTypesForm(() => school.test_types?.map((type) => type.id));
-  }, []);
 
   return (
 

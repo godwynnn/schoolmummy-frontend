@@ -26,18 +26,6 @@ function SchoolCard({ school, user }) {
                 />
               }
             </p>
-
-            {/* <div className="text-gray-400 flex flex-row gap-2">
-              <div className="flex flex-row gap-1 items-center">
-                <PeopleOutline fontSize={"small"} color="black" />
-                <div className="capitalize  text-xs">{school.gender}</div>
-              </div>
-
-              <div className="flex flex-row gap-1 items-center">
-                <BusinessOutlined fontSize={"small"} color="black" />
-                <div className="capitalize  text-xs">{school.mode}</div>
-              </div>
-            </div> */}
           </div>
         </div>
       </Link>

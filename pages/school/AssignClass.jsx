@@ -28,30 +28,27 @@ function AssignClass() {
 
   document.title = "Assign Class - SchoolMummy";
   useEffect(() => {
-    if (teacherSchoolProfile) {
+    if (teacherSchoolProfile && school) {
       let campusesList = [];
-      teacherSchoolProfile.campus_profiles.forEach((campus) =>
+      teacherSchoolProfile.campus_profiles.forEach((cp) => {
+        let campus = school.campuses.find((c) => c.id == cp.campus)
         campusesList.push({
-          value: campus.campus.id,
-          title: campus.campus.name,
-        })
-      );
+          value: campus.id,
+          title: campus.name,
+        });
+      });
 
-      setTeacherCampuses(() => (campusesList));
+      setTeacherCampuses(() => campusesList);
     }
-  }, [teacherSchoolProfile]);
+  }, [teacherSchoolProfile, school]);
 
   useEffect(() => {
     if (schoolProfiles) {
-      setSchool(
-        () =>
-          schoolProfiles.find(
-            (profile, _) => profile.id == schoolId
-          )
+      setSchool(() =>
+        schoolProfiles.find((profile, _) => profile.id == schoolId)
       );
     }
   }, [schoolProfiles]);
-
 
   useEffect(() => {
     if (school) {
@@ -74,6 +71,7 @@ function AssignClass() {
     });
   }, []);
 
+  console.log(teacherSchoolProfile);
   useEffect(() => {
     if (teacherSchoolProfile) {
       // setAssignClassForm((current) => ({ ...current, teacher_id: teacherSchoolProfile.teacherSchoolProfile }));
@@ -82,7 +80,7 @@ function AssignClass() {
         for (let i = 0; i < teacherSchoolProfile.class_profiles.length; i++) {
           classesList.push({
             value: teacherSchoolProfile.class_profiles[i].class.id,
-            title: `${teacherSchoolProfile.class_profiles[i].class.section.name} ${teacherSchoolProfile.class_profiles[i].class.index}`,
+            title: `${teacherSchoolProfile.class_profiles[i].class.name}`,
           });
         }
         setTeacherClasses((current) => classesList);
@@ -206,7 +204,10 @@ function AssignClass() {
                         // selected={campus.sections.split("|")}
                         id={"classes"}
                         title={"Select classes"}
-                        options={school.classes.map((cls)=>({title:cls.name,value:cls.id}))}
+                        options={school.classes.map((cls) => ({
+                          title: cls.name,
+                          value: cls.id,
+                        }))}
                         value={assignClassForm.class_ids}
                         selected={teacherClasses}
                         onChange={(value) =>

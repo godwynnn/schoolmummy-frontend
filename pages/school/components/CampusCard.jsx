@@ -1,39 +1,19 @@
-import { BuildingOfficeIcon, UsersIcon } from "@heroicons/react/24/outline";
 import { Link } from "react-router-dom";
+import CustomBadge from "../../../components/CustomBadge";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
-function CampusCard({ campus }) {
+function CampusCard({ campus, is_admin, school }) {
   return (
-    <div className="cursor-pointer bg-white rounded-2xl p-5 border-gray-100 border-2 hover:shadow-sm hover:bg-teal-50 transition">
-
-      <Link className="block" to={`/schools/campus/${campus?.school}/${campus?.id}`}>
-        <p className="font-display mb-2 font-semibold text-gray-700">{campus.name}</p>{" "}
-        <div className="flex flex-row justify-items-center items-center gap-3">
-          <div className="flex rounded-full items-center justify-center border-gray-200 border">
-                       {
-              campus.photo ?
-              <img
-                className="w-10 h-10 rounded-full "
-                src={ENDPOINT + campus.photo}
-              />
-              :
-              <span className="text-3xl">{campus.name[0]}</span>
-            }
-          </div>
-
-          <div className="sm:w-auto flex flex-col">
-            <div className="md:text-lg text-gray-400 flex flex-col">
-              <div className="flex flex-row gap-2 items-center">
-                <UsersIcon width={15} color="black" />
-                <div className="capitalize  text-sm">{campus.gender}</div>
-              </div>
-
-              <div className="flex flex-row gap-2 items-center">
-                <BuildingOfficeIcon width={15} color="black" />
-                <div className="capitalize  text-sm">{campus.mode}</div>
-              </div>
-            </div>
-          </div>
+    <div className="cursor-pointer bg-white rounded-2xl p-5 border-gray-100 border-1 hover:bg-teal-50 transition">
+      <Link
+        className="block"
+        to={`/schools/campus/${campus?.school}/${campus?.id}`}
+      >
+        <p className="font-display font-medium text-gray-900">
+          {campus.name} {is_admin && <CustomBadge text={"Admin"} />}
+        </p>
+        <div className="">
+          <p className="text-gray-700 text-xs">{school?.name}</p>
         </div>
       </Link>
     </div>

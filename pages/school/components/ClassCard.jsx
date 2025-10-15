@@ -3,10 +3,8 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function ClassCard({ schoolProfile, cls, campusProfile, campus, school }) {
   return (
-    <div
-      className="rounded-xl relative hover:bg-gray-50
-    border-neutral-200 border bg-white "
-    >
+    <div className="cursor-pointer bg-white rounded-2xl p-5 border-gray-100 border-1 hover:bg-teal-50 transition">
+
       <Link
         to={`/schools/class/${school.id}/${campus?.id}/${cls?.id}`}
         className="text-black block lg:p-3 p-3 px-4 "

@@ -1,12 +1,13 @@
 import {
-  ApartmentOutlined,
-  CalendarMonthOutlined,
-  HistoryOutlined,
-  NoteOutlined,
-  PeopleOutlined,
-  SettingsOutlined
-} from "@mui/icons-material";
-import { FileQuestion } from "lucide-react";
+  Building2,
+  CalendarDays,
+  FileQuestion,
+  History,
+  NotebookText,
+  School,
+  Settings,
+  Users
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
@@ -28,37 +29,44 @@ export default function ManageSchool() {
 
   const tools = [
     {
+      title: "Teachers",
+      color: "border-green-200",
+      icon: Users,
+      url: `/schools/teachers/${schoolId}`,
+      desc: "Class manager - add and remove classes",
+    },
+    {
       title: "Classes",
       color: "border-green-200",
-      icon: PeopleOutlined,
+      icon: School,
       url: `/schools/classes/${schoolId}`,
       desc: "Class manager - add and remove classes",
     },
     {
       title: "Subjects",
       color: "border-purple-200",
-      icon: NoteOutlined,
+      icon: NotebookText,
       url: `/schools/subjects/${schoolId}`,
       desc: "Subject manager - add and remove subjects",
     },
     {
       title: "Sessions",
       color: "border-purple-200",
-      icon: CalendarMonthOutlined,
+      icon: CalendarDays,
       url: `/schools/sessions/${schoolId}`,
       desc: "Session manager - add and remove session",
     },
     {
       title: "Academic Cycle",
       color: "border-purple-200",
-      icon: HistoryOutlined,
+      icon: History,
       url: `/schools/academic-cycles/${schoolId}`,
       desc: "Academic cycle manager - add and remove terms/semesters",
     },
     {
       title: "Campuses",
       color: "border-purple-200",
-      icon: ApartmentOutlined,
+      icon: Building2,
       url: `/schools/campuses/${schoolId}`,
       desc: "Campus manager - add and remove campuses, etc",
     },
@@ -71,19 +79,20 @@ export default function ManageSchool() {
     },
     {
       title: "Profile",
-      icon: SettingsOutlined,
-      url: `/schools/profile/${schoolId}`,
       color: "border-gray-200",
+      icon: Settings,
+      url: `/schools/profile/${schoolId}`,
       desc: "Change campus profile and other settings",
     },
   ];
+
   return school != null ? (
     <div className="p-3">
       <div>
         <span className="text-gray-500">School Manager</span>
       </div>
       <div className="container pb-3">
-        <p className="text-xl font-semibold ">{school?.name}</p>
+        <p className="text-xl font-semibold">{school?.name}</p>
       </div>
 
       <div className="grid md:grid-cols-3 gap-5 max-w-7xl mx-auto mt-5">

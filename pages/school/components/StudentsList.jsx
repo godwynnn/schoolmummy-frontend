@@ -1,7 +1,5 @@
 import { useState } from "react";
-import LinkButton from "../../../components/LinkButton";
 import SearchInput from "../../../components/SearchInput";
-import UpgradeWrapper from "../../../components/UpgradeWrapper";
 import StudentItem from "./StudentItem";
 
 function StudentsList({ students, campus, school }) {
@@ -26,26 +24,7 @@ function StudentsList({ students, campus, school }) {
         </div>
       ) : (
         <>
-          <div>No student found</div>
-          {campus && (
-            <div className="mt-5">
-              <UpgradeWrapper
-                used={students?.length}
-                text={"Upgrade now to add more students"}
-                limits={[
-                  { plan: "free", limit: 100 },
-                  { plan: "basic", limit: -1 },
-                ]}
-                element={
-                  <LinkButton
-                    text={"Add Student"}
-                    to={`/add-student/${campus?.school}/${campus?.id}`}
-                    className="bg-blue-500 rounded-3xl hover:bg-blue-600 text-white p-2 text-sm px-5 shadow-lg"
-                  />
-                }
-              />
-            </div>
-          )}
+          <p className="text-sm text-gray-600">No students found</p>
         </>
       )}
     </div>
