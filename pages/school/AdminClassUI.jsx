@@ -1,18 +1,18 @@
 import {
-    Tab,
-    TabPanel,
-    Tabs,
-    TabsBody,
-    TabsHeader,
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
 import { useState } from "react";
 import CircularLoading from '../../components/CircularLoading';
 import LargeOverviewCard from '../../components/LargeOverviewCard';
-import Report from '../../components/teacher/Reports';
+import Report from "./components/Reports";
 import StudentsList from './components/StudentsList';
 
 
-export default function AdminClassUI({school, classProfile, classStudents, campus}) {
+export default function AdminClassUI({school, teacherClassProfile, classStudents, campus}) {
     const [activeTab, setActiveTab] = useState("overview");
 
   const data = [
@@ -21,7 +21,7 @@ export default function AdminClassUI({school, classProfile, classStudents, campu
       value: "overview",
       content: (
         <div className="grid md:grid-cols-2 mt-10 gap-5">
-          {classProfile != null ? (
+          {teacherClassProfile != null ? (
             <>
               <LargeOverviewCard
                 title={"Students"}
@@ -52,13 +52,13 @@ export default function AdminClassUI({school, classProfile, classStudents, campu
       label: "Reports",
       value: "reports",
       content:
-        classProfile && classStudents && campus ? (
+        teacherClassProfile && classStudents && campus ? (
           <Report
             campus={campus}
             school={school}
             students={classStudents}
-            subjects={classProfile?.subjects}
-            classProfile={classProfile}
+            subjects={teacherClassProfile?.subjects}
+            teacherClassProfile={teacherClassProfile}
           />
         ) : (
           <CircularLoading />

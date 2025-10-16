@@ -1,9 +1,9 @@
 import {
-    Tab,
-    TabPanel,
-    Tabs,
-    TabsBody,
-    TabsHeader,
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -15,7 +15,7 @@ import Teachers from "./Teachers";
 
 
 
-function AdminCampusUI({campus, school}) {
+function AdminCampusUI({campus, school, teacherCampusProfile}) {
   const [data, setData] = useState(null);
   const [activeTab, setActiveTab] = useState(""); // empty until data ready
   const location = useLocation();
@@ -57,17 +57,29 @@ function AdminCampusUI({campus, school}) {
           value: "classes",
           content: (
             <div className="grid md:grid-cols-3 gap-5 max-w-7xl mx-auto">
-              {school.classes.length ? (
-                school.classes.map((cls) => (
-                  <ClassCard
-                    key={cls.id}
-                    school={school}
-                    campus={campus}
-                    cls={cls}
-                  />
-                ))
-              ) : (
-                <p>No class has been added. Use school tools to add classes</p>
+              {
+                teacherCampusProfile.teacher_class_profiles.length ? (
+                        teacherCampusProfile.teacher_class_profiles.map((cls) => (
+                          <ClassCard
+                            key={cls.id}
+                            school={school}
+                            campus={campus}
+                            cls={cls.class}
+                          />
+                        ))
+                      ) 
+              // school.classes.length ? (
+              //   school.classes.map((cls) => (
+              //     <ClassCard
+              //       key={cls.id}
+              //       school={school}
+              //       campus={campus}
+              //       cls={cls}
+              //     />
+              //   ))
+              // )
+               : (
+                <p>No class has been assigned to you. You can assign one to yourself</p>
               )}
             </div>
           ),

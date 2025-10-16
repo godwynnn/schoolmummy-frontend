@@ -129,7 +129,7 @@ function TeacherProfile({ teacher, teacherCampuses, school }) {
                   : "Not assigned"}
               </span>
             </div>
-            {teacher?.campus_profiles.length > 0 ? (
+            {teacher?.teacher_campus_profiles.length > 0 ? (
               <LinkButton
                 to={`/assign/class/${teacher.id}`}
                 text={

@@ -50,7 +50,7 @@ function Campus() {
     if (school) {
       setTeachers(
         (school.teacherProfiles || []).filter((teacher) =>
-          (teacher.campus_profiles || []).some(
+          (teacher.teacher_campus_profiles || []).some(
             (profile) => profile.campus.id == campusId
           )
         ) || []
@@ -97,13 +97,13 @@ function Campus() {
         content: (
           <div className="w-full flex flex-wrap flex-row gap-5">
             {teacherCampusProfile != null ? (
-              teacherCampusProfile.class_profiles?.length ? (
-                teacherCampusProfile.class_profiles?.map((classProfile) => (
+              teacherCampusProfile.teacher_class_profiles?.length ? (
+                teacherCampusProfile.teacher_class_profiles?.map((teacherClassProfile) => (
                   <ClassCard
-                    key={classProfile.id}
+                    key={teacherClassProfile.id}
                     schoolProfile={teacherSchoolProfile}
-                    campusProfile={teacherCampusProfile}
-                    classProfile={classProfile}
+                    teacherCampusProfile={teacherCampusProfile}
+                    teacherClassProfile={teacherClassProfile}
                   />
                 ))
               ) : (
@@ -154,9 +154,9 @@ function Campus() {
         </p>
       </div>
       {school.user.id == user.id || teacherCampusProfile?.is_admin ? (
-        <AdminCampusUI campus={campus} school={school} />
+        <AdminCampusUI campus={campus} school={school} teacherCampusProfile={teacherCampusProfile} />
       ) : teacherCampusProfile ? (
-        <TeacherCampusUI school={school} campus={campus} campusProfile={teacherCampusProfile} />
+        <TeacherCampusUI school={school} campus={campus} teacherCampusProfile={teacherCampusProfile} />
       ) : (
         <p className="p-2">You do not have access to this campus</p>
       )}

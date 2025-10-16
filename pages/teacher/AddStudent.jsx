@@ -62,7 +62,7 @@ function AddStudent() {
     if (teacherProfiles) {
       setSchool((_) => teacherProfiles.school_profiles.filter((profile)=>profile.id == schoolId )[0]?.school)
       setCampus(
-        (_) => teacherProfiles.campus_profiles?.filter((profile) => profile.campus.id == campusId)[0]?.campus
+        (_) => teacherProfiles.teacher_campus_profiles?.filter((profile) => profile.campus.id == campusId)[0]?.campus
       );
     }
   }, [teacherProfiles]);

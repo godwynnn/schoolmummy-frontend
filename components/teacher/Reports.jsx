@@ -10,14 +10,13 @@ import SearchInput from "../SearchInput";
 import AddScore from "./AddScore";
 import ScoreItem from "./ScoreItem";
 
-function Report({ students, subjects, classProfile, school, campus }) {
+function Report({ students, subjects, teacherClassProfile, school, campus }) {
   const [selectedSubject, setSelectedSubject] = useState("");
   const [selectedAcademicCycle, setSelectedAcademicCycle] = useState("");
   const [filteredScores, setFilteredScores] = useState([]);
   const { setIsLoading } = useLoadingContext();
   const { setModalStatus } = useModalContext();
   const [scores, setScores] = useState([]);
-  console.log(scores)
 
   useEffect(() => {
     if (selectedSubject && selectedAcademicCycle) {
@@ -28,7 +27,7 @@ function Report({ students, subjects, classProfile, school, campus }) {
         params: {
           academic_cycle_id: selectedAcademicCycle,
           subject_id: selectedSubject,
-          class_id: classProfile?.class?.id,
+          class_id: teacherClassProfile?.class?.id,
         },
         onSuccess: (response) => {
           if (response.status == "success") {
@@ -68,7 +67,7 @@ function Report({ students, subjects, classProfile, school, campus }) {
             searchPlaceholder="Search Subjects"
           />
           <CustomSelect
-            options={school.subjects?.map((subject) => ({
+            options={teacherClassProfile.subjects?.map((subject) => ({
               title: subject.name,
               value: subject.id,
             }))}
@@ -115,7 +114,7 @@ function Report({ students, subjects, classProfile, school, campus }) {
                   campus={campus}
                   school={school}
                   setScores={setScores}
-                  classProfile={classProfile}
+                  teacherClassProfile={teacherClassProfile}
                   subjects={subjects}
                 />
               ),
@@ -133,7 +132,14 @@ function Report({ students, subjects, classProfile, school, campus }) {
                 <th scope="col" className="px-6 py-3">
                   Name
                 </th>
-                <th scope="col" className="px-6 py-3">
+                {
+                  school.test_types.map((st)=>
+                    <th scope="col" className="px-6 py-3" title={st.name}>
+                  {st.code}
+                </th>
+                  )
+                }
+                {/* <th scope="col" className="px-6 py-3">
                   CA
                 </th>
                 <th scope="col" className="px-6 py-3">
@@ -150,7 +156,7 @@ function Report({ students, subjects, classProfile, school, campus }) {
                 </th>
                 <th scope="col" className="px-6 py-3">
                   Total
-                </th>
+                </th> */}
                 <th scope="col" className="px-6 py-3">
                   Action
                 </th>
@@ -177,7 +183,7 @@ function Report({ students, subjects, classProfile, school, campus }) {
         </div>
       ) : (
         <div className="text-center p-10 border rounded-md mt-10">
-          <p>Select a subject and an academic cycle to populate scores</p>
+          <p className="text-sm">Select a subject and an academic cycle to populate scores</p>
         </div>
       )}
     </div>

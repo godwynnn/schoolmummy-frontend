@@ -19,15 +19,15 @@ import { GET } from "../../utils/request";
 function Class() {
   const { ref, width, height } = useResizeObserver();
   const [schoolProfile, setSchoolProfile] = useState(null);
-  const [campusProfile, setCampusProfile] = useState(null);
-  const [classProfile, setClassProfile] = useState(null);
+  const [teacherCampusProfile, setCampusProfile] = useState(null);
+  const [teacherClassProfile, setClassProfile] = useState(null);
   const [classStudents, setClassStudents] = useState(false);
   const params = useParams();
   const schoolProfileId = params.spid;
   const campusProfileId = params.cpid;
   const classId = params.cid;
 
-  document.title = `${classProfile?.class?.section?.name} ${classProfile?.class?.index} - SchoolMummy`;
+  document.title = `${teacherClassProfile?.class?.section?.name} ${teacherClassProfile?.class?.index} - SchoolMummy`;
 
   useEffect(() => {
     if (campusProfileId && schoolProfileId && classId) {
@@ -50,14 +50,14 @@ function Class() {
 
 
   useEffect(() => {
-    if (classProfile) {
+    if (teacherClassProfile) {
       setClassStudents((_) =>
-        classProfile.students.filter(
+        teacherClassProfile.students.filter(
           (student) => student.current_class.id == classId
         )
       );
     }
-  }, [classProfile]);
+  }, [teacherClassProfile]);
 
   const [activeTab, setActiveTab] = React.useState("overview");
   const data = [
@@ -66,7 +66,7 @@ function Class() {
       value: "overview",
       content: (
         <div className="w-full flex flex-wrap flex-row gap-5">
-          {classProfile ? (
+          {teacherClassProfile ? (
             <>
               <OverviewCard
                 title={"Students"}
@@ -84,10 +84,10 @@ function Class() {
       label: "Students",
       value: "students",
       content:
-        campusProfile && classStudents ? (
+        teacherCampusProfile && classStudents ? (
           <StudentsList
             students={classStudents}
-            campusProfile={campusProfile}
+            teacherCampusProfile={teacherCampusProfile}
           ></StudentsList>
         ) : (
           <CircularLoading />
@@ -97,11 +97,11 @@ function Class() {
       label: "Reports",
       value: "reports",
       content:
-        classProfile && classStudents ? (
+        teacherClassProfile && classStudents ? (
           <Report
             students={classStudents}
-            subjects={classProfile?.subjects}
-            classProfile={classProfile}
+            subjects={teacherClassProfile?.subjects}
+            teacherClassProfile={teacherClassProfile}
           />
         ) : (
           <CircularLoading />
@@ -114,9 +114,9 @@ function Class() {
         <span className="text-2xl font-semibold">Class</span>
         <p className="md:text-2xl">
           <span className="font-semibold">
-            {classProfile?.class?.section?.name} {classProfile?.class?.index}
+            {teacherClassProfile?.class?.section?.name} {teacherClassProfile?.class?.index}
           </span>{" "}
-          - {campusProfile?.campus?.name}
+          - {teacherCampusProfile?.campus?.name}
         </p>
         <p className="text-sm"> {schoolprofile?.name}</p>
       </div>

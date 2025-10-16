@@ -30,7 +30,7 @@ function AssignClass() {
   useEffect(() => {
     if (teacherSchoolProfile && school) {
       let campusesList = [];
-      teacherSchoolProfile.campus_profiles.forEach((cp) => {
+      teacherSchoolProfile.teacher_campus_profiles.forEach((cp) => {
         let campus = school.campuses.find((c) => c.id == cp.campus)
         campusesList.push({
           value: campus.id,
@@ -75,12 +75,12 @@ function AssignClass() {
   useEffect(() => {
     if (teacherSchoolProfile) {
       // setAssignClassForm((current) => ({ ...current, teacher_id: teacherSchoolProfile.teacherSchoolProfile }));
-      if (teacherSchoolProfile.class_profiles.length > 0) {
+      if (teacherSchoolProfile.teacher_class_profiles.length > 0) {
         let classesList = [];
-        for (let i = 0; i < teacherSchoolProfile.class_profiles.length; i++) {
+        for (let i = 0; i < teacherSchoolProfile.teacher_class_profiles.length; i++) {
           classesList.push({
-            value: teacherSchoolProfile.class_profiles[i].class.id,
-            title: `${teacherSchoolProfile.class_profiles[i].class.name}`,
+            value: teacherSchoolProfile.teacher_class_profiles[i].class.id,
+            title: `${teacherSchoolProfile.teacher_class_profiles[i].class.name}`,
           });
         }
         setTeacherClasses((current) => classesList);

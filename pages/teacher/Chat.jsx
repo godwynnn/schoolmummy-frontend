@@ -23,7 +23,7 @@ export default function Chat() {
     if (teacherProfiles) {
       setProfile(
         () =>
-          teacherProfiles.class_profiles.filter(
+          teacherProfiles.teacher_class_profiles.filter(
             (profile) => profile.class.id == classId
           )[0]
       );

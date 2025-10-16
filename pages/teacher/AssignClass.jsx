@@ -1,13 +1,13 @@
-import React, { useEffect, useState } from "react";
-import Button from "../../components/Button";
-import CustomSelect from "../../components/CustomSelect";
-import { GET, POST } from "../../utils/request";
-import toastMessage from "../../utils/toast";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import Button from "../../components/Button";
+import CircularLoading from "../../components/CircularLoading";
+import CustomSelect from "../../components/CustomSelect";
+import { UseClassesContext } from "../../contexts/ClassesContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { ENDPOINT } from "../../utils/env";
-import CircularLoading from "../../components/CircularLoading";
-import { UseClassesContext } from "../../contexts/ClassesContext";
+import { GET, POST } from "../../utils/request";
+import toastMessage from "../../utils/toast";
 
 function AssignClass() {
   const [school, setSchool] = useState(null);
@@ -72,12 +72,12 @@ function AssignClass() {
   useEffect(() => {
     if (teacher) {
 
-      if (teacher.class_profiles.length > 0) {
+      if (teacher.teacher_class_profiles.length > 0) {
         let classesList = [];
-        for (let i = 0; i < teacher.class_profiles.length; i++) {
+        for (let i = 0; i < teacher.teacher_class_profiles.length; i++) {
           classesList.push({
-            value: teacher.class_profiles[i].class.id,
-            title: `${teacher.class_profiles[i].class.section.name} ${teacher.class_profiles[i].class.index}`,
+            value: teacher.teacher_class_profiles[i].class.id,
+            title: `${teacher.teacher_class_profiles[i].class.section.name} ${teacher.teacher_class_profiles[i].class.index}`,
           });
         }
         setTeacherClasses((current) => ({ options: classesList }));

@@ -1,15 +1,15 @@
-import React, { useEffect, useState } from "react";
-import { useUserContext } from "../../contexts/UserContext";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
+import CircularLoading from "../../components/CircularLoading";
 import CustomSelect from "../../components/CustomSelect";
+import { UseClassesContext } from "../../contexts/ClassesContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useSubjectsContext } from "../../contexts/SubjectsContext";
+import { useUserContext } from "../../contexts/UserContext";
+import { ENDPOINT } from "../../utils/env";
 import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useNavigate, useParams } from "react-router-dom";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { UseClassesContext } from "../../contexts/ClassesContext";
-import CircularLoading from "../../components/CircularLoading";
-import { ENDPOINT } from "../../utils/env";
-import { useSubjectsContext } from "../../contexts/SubjectsContext";
 
 function AssignSubject() {
   const { user, setUser } = useUserContext();
@@ -86,12 +86,12 @@ function AssignSubject() {
 
   useEffect(() => {
     if (teacher) {
-      if (teacher.class_profiles.length > 0) {
+      if (teacher.teacher_class_profiles.length > 0) {
         let classesList = [];
-        for (let i = 0; i < teacher.class_profiles.length; i++) {
+        for (let i = 0; i < teacher.teacher_class_profiles.length; i++) {
           classesList.push({
-            value: teacher.class_profiles[i].class.id,
-            title: `${teacher.class_profiles[i].class.section.name} ${teacher.class_profiles[i].class.index}`,
+            value: teacher.teacher_class_profiles[i].class.id,
+            title: `${teacher.teacher_class_profiles[i].class.section.name} ${teacher.teacher_class_profiles[i].class.index}`,
           });
         }
         setTeacherClasses((current) => ({ options: classesList }));
@@ -121,11 +121,11 @@ function AssignSubject() {
       setAssignSubjectForm((current) => ({ ...current, subject_ids: "" }));
       setTeacherSubjects((current) => []);
 
-      if (teacher.class_profiles.length > 0) {
-        let subjectsList = teacher.class_profiles
+      if (teacher.teacher_class_profiles.length > 0) {
+        let subjectsList = teacher.teacher_class_profiles
           .filter(
-            (classProfile, _) =>
-              classProfile.class.id == assignSubjectForm.class_id
+            (teacherClassProfile, _) =>
+              teacherClassProfile.class.id == assignSubjectForm.class_id
           )[0]
           ?.subjects.map((subject) => ({
             value: subject.id,

@@ -1,7 +1,7 @@
-import { TextField, IconButton, InputAdornment } from "@mui/material";
+import Clear from "@mui/icons-material/Clear";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
-import Clear from "@mui/icons-material/Clear";
+import { IconButton, InputAdornment, TextField } from "@mui/material";
 import { useEffect, useState } from "react";
 
 function Input({
@@ -167,7 +167,7 @@ function Input({
           type={currentType || "text"}
           label={label}
           variant="outlined"
-          // size="small"
+          size="small"
           fullWidth
           error={showError}
           helperText={showError ? `${label} is required` : ""}

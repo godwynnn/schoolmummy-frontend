@@ -11,14 +11,14 @@ import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../components/CircularLoading";
 import InfoCard from "../../components/InfoCard";
 import LargeOverviewCard from "../../components/LargeOverviewCard";
-import Report from "../../components/teacher/Reports";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { GET } from "../../utils/request";
+import Report from "./Reports";
 
 function Class() {
   const { ref, width, height } = useResizeObserver();
   const [campus, setCampus] = useState(null);
-  const [classProfile, setClassProfile] = useState(null);
+  const [teacherClassProfile, setClassProfile] = useState(null);
   const [classStudents, setClassStudents] = useState(null);
   const params = useParams();
   const schoolId = params.sid;
@@ -27,7 +27,7 @@ function Class() {
   const { schoolProfiles } = useSchoolProfilesContext();
   const [school, setSchool] = useState(null);
 
-  document.title = `${classProfile?.class?.name} - SchoolMummy`;
+  document.title = `${teacherClassProfile?.class?.name} - SchoolMummy`;
 
   useEffect(() => {
     if (schoolProfiles) {
@@ -60,14 +60,14 @@ function Class() {
   }, [campusId, schoolId, classId]);
 
   useEffect(() => {
-    if (classProfile) {
+    if (teacherClassProfile) {
       setClassStudents((_) =>
-        classProfile.students.filter(
+        teacherClassProfile.students.filter(
           (student) => student.current_class.id == classId
         )
       );
     }
-  }, [classProfile]);
+  }, [teacherClassProfile]);
 
   const [activeTab, setActiveTab] = React.useState("overview");
   const data = [
@@ -76,7 +76,7 @@ function Class() {
       value: "overview",
       content: (
         <div className="grid md:grid-cols-2 mt-10 gap-5">
-          {classProfile != null ? (
+          {teacherClassProfile != null ? (
             <>
               <LargeOverviewCard
                 title={"Students"}
@@ -107,12 +107,12 @@ function Class() {
       label: "Reports",
       value: "reports",
       content:
-        classProfile && classStudents ? (
+        teacherClassProfile && classStudents ? (
           <Report
             school={school}
             students={classStudents}
-            subjects={classProfile?.subjects}
-            classProfile={classProfile}
+            subjects={teacherClassProfile?.subjects}
+            teacherClassProfile={teacherClassProfile}
           />
         ) : (
           <CircularLoading />
@@ -125,7 +125,7 @@ function Class() {
         <span className="text-gray-600">Class</span>
         <p className="">
           <span className="font-semibold">
-            {classProfile?.class?.name}
+            {teacherClassProfile?.class?.name}
           </span>{" "}
           - {campus?.name}
         </p>

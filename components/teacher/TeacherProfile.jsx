@@ -28,9 +28,9 @@ function TeacherProfile({ teacherCampusProfile, school }) {
 
   useEffect(() => {
     if (teacherCampusProfile) {
-      if (teacherCampusProfile.class_profiles.length > 0) {
+      if (teacherCampusProfile.teacher_class_profiles.length > 0) {
         setTeacherClassProfiles(
-          (current) => teacherCampusProfile.class_profiles
+          (current) => teacherCampusProfile.teacher_class_profiles
         );
       }
     }
@@ -39,10 +39,10 @@ function TeacherProfile({ teacherCampusProfile, school }) {
   useEffect(() => {
     let teacherClassSubjects = [];
     for (let i = 0; i < teacherClassProfiles?.length; i++) {
-      const classProfile = teacherClassProfiles[i];
-      if (classProfile.subjects) {
-        for (let j = 0; j < classProfile.subjects.length; j++) {
-          const subject = classProfile.subjects[j];
+      const teacherClassProfile = teacherClassProfiles[i];
+      if (teacherClassProfile.subjects) {
+        for (let j = 0; j < teacherClassProfile.subjects.length; j++) {
+          const subject = teacherClassProfile.subjects[j];
           if (!teacherClassSubjects.find((classSubjet)=>classSubjet == subject.name)) teacherClassSubjects.push(subject.name);
         }
       }
@@ -143,8 +143,8 @@ function TeacherProfile({ teacherCampusProfile, school }) {
               <div className="flex flex-wrap gap-5">
                 <span className="font-semibold"> Classes:</span>{" "}
                 <span>
-                  {teacherCampusProfile.class_profiles?.length
-                    ? teacherCampusProfile.class_profiles
+                  {teacherCampusProfile.teacher_class_profiles?.length
+                    ? teacherCampusProfile.teacher_class_profiles
                         .map(
                           (class_profile, _) =>
                             `${class_profile.class.section.name} ${class_profile.class.index}`
@@ -158,7 +158,7 @@ function TeacherProfile({ teacherCampusProfile, school }) {
                   <LinkButton
                     to={`/assign/class/${teacherCampusProfile.campus.id}/${teacher.id}`}
                     text={
-                      teacherCampusProfile.class_profiles?.length
+                      teacherCampusProfile.teacher_class_profiles?.length
                         ? "Change Classes"
                         : "Assign Classes"
                     }

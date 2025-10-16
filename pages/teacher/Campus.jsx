@@ -18,7 +18,7 @@ import { GET } from "../../utils/request";
 
 function Campus() {
   const [schoolProfile, setSchoolProfile] = useState(null);
-  const [campusProfile, setCampusProfile] = useState(null);
+  const [teacherCampusProfile, setCampusProfile] = useState(null);
   const [campusTeachers, setCampusTeachers] = useState(null);
   const params = useParams();
   const location = useLocation();
@@ -27,7 +27,7 @@ function Campus() {
   const schoolId = params.sid;
   const campusId = params.cid;
 
-  document.title = `${campusProfile?.campus?.name || ""} - SchoolMummy`;
+  document.title = `${teacherCampusProfile?.campus?.name || ""} - SchoolMummy`;
 
   useEffect(() => {
     if (campusId && schoolId) {
@@ -66,20 +66,20 @@ function Campus() {
 
   // Build tab data once profile is loaded
   useEffect(() => {
-    if (campusProfile) {
+    if (teacherCampusProfile) {
       const baseTabs = [
         {
           label: "Classes",
           value: "classes",
           content: (
             <div className="w-full flex flex-wrap flex-row gap-5">
-              {campusProfile ? (
-                campusProfile.class_profiles.map((classProfile) => (
+              {teacherCampusProfile ? (
+                teacherCampusProfile.teacher_class_profiles.map((teacherClassProfile) => (
                   <ClassCard
-                    key={classProfile.id}
+                    key={teacherClassProfile.id}
                     schoolProfile={schoolProfile}
-                    campusProfile={campusProfile}
-                    classProfile={classProfile}
+                    teacherCampusProfile={teacherCampusProfile}
+                    teacherClassProfile={teacherClassProfile}
                   />
                 ))
               ) : (
@@ -93,15 +93,15 @@ function Campus() {
           value: "students",
           content: (
             <Students
-              students={campusProfile.students}
-              campus={campusProfile?.campus}
+              students={teacherCampusProfile.students}
+              campus={teacherCampusProfile?.campus}
               schoolProfile={schoolProfile}
             />
           ),
         },
       ];
 
-      if (campusProfile.is_admin) {
+      if (teacherCampusProfile.is_admin) {
         baseTabs.push(
           {
             label: "Teachers",
@@ -109,7 +109,7 @@ function Campus() {
             content: (
               <Teachers
                 teachers={campusTeachers}
-                campus={campusProfile?.campus}
+                campus={teacherCampusProfile?.campus}
                 school={schoolProfile?.school}
               />
             ),
@@ -119,7 +119,7 @@ function Campus() {
             value: "tools",
             content: (
               <CampusTools
-                campus={campusProfile?.campus}
+                campus={teacherCampusProfile?.campus}
                 school={schoolProfile?.school}
               />
             ),
@@ -129,7 +129,7 @@ function Campus() {
 
       setData(baseTabs);
     }
-  }, [campusProfile, campusTeachers, schoolProfile]);
+  }, [teacherCampusProfile, campusTeachers, schoolProfile]);
 
   // Sync activeTab with ?tab= in URL
   useEffect(() => {
@@ -157,20 +157,20 @@ function Campus() {
     navigate({ search: queryParams.toString() });
   };
 
-  return schoolProfile != null && campusProfile != null ? (
+  return schoolProfile != null && teacherCampusProfile != null ? (
     <div className="relative container md:p-5 p-3">
-      {schoolProfile && campusProfile ? (
+      {schoolProfile && teacherCampusProfile ? (
         <>
           <div className="container pb-3">
             <span className="text-md font-semibold">Campus</span>
             <p className="text-2xl">
               <span className="font-semibold">
-                {campusProfile?.campus?.name}
+                {teacherCampusProfile?.campus?.name}
               </span>
             </p>
             <p className="text-sm"> {schoolprofile?.name}</p>
           </div>
-          {!campusProfile.school.unpaid_invoices ? (
+          {!teacherCampusProfile.school.unpaid_invoices ? (
             <>
               {data ? (
                 <Tabs

@@ -1,11 +1,11 @@
 import ClassCard from "./components/ClassCard";
 
-export default function TeacherCampusUI({school, campus, campusProfile}) {
+export default function TeacherCampusUI({school, campus, teacherCampusProfile}) {
   return (
     <div className="mt-10">
          <div className="grid md:grid-cols-3 gap-5 p-2">
-                      {campusProfile.class_profiles.length ? (
-                        campusProfile.class_profiles.map((cls) => (
+                      {teacherCampusProfile.teacher_class_profiles.length ? (
+                        teacherCampusProfile.teacher_class_profiles.map((cls) => (
                           <ClassCard
                             key={cls.id}
                             school={school}

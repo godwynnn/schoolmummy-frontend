@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
-function ClassCard({ schoolProfile, cls, campusProfile, campus, school }) {
+function ClassCard({ schoolProfile, cls, teacherCampusProfile, campus, school }) {
   return (
     <div className="cursor-pointer bg-white rounded-2xl p-5 border-gray-100 border-1 hover:bg-teal-50 transition">
 

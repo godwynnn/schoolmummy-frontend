@@ -34,7 +34,7 @@ function MakeCampusAdmin() {
     if (teacherSchoolProfile) {
       setMakeCampusAdminForm((current) => ({
         ...current,
-        campus_ids: teacherSchoolProfile?.campus_profiles
+        campus_ids: teacherSchoolProfile?.teacher_campus_profiles
           ?.filter((profile) => profile.is_admin)
           .map((campus) => campus.campus.id),
       }));
@@ -69,7 +69,7 @@ function MakeCampusAdmin() {
   useEffect(() => {
     if (teacherSchoolProfile) {
       setCampusesList(() =>
-        teacherSchoolProfile.campus_profiles.map((campus) => ({
+        teacherSchoolProfile.teacher_campus_profiles.map((campus) => ({
           value: campus.campus.id,
           title: campus.campus.name,
         }))

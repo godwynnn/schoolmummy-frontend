@@ -9,35 +9,35 @@ import Input from "../Input";
 function AddScore({
   students,
   setScores,
-  classProfile,
+  teacherClassProfile,
   subject,
   school,
   campus,
   academic_cycle,
 }) {
   const [studentsList, setStudentsList] = useState([]);
+  const [total, setTotal] = useState(0);
   const [addScoreForm, setAddScoreForm] = useState({
-    test: 0,
-    ca: 0,
-    mid_term_project: 0,
-    mid_term_exam: 0,
+    // test: 0,
+    // ca: 0,
+    // mid_term_project: 0,
+    // mid_term_exam: 0,
+    scores:{},
     campus_id: campus.id,
     school_id: school.id,
     student_school_profile: "",
     final_exam: 0,
     subject: subject,
-    student_class: classProfile?.class.id,
+    student_class: teacherClassProfile?.class.id,
     academic_cycle: academic_cycle,
   });
+
+  console.log(addScoreForm)
   const [btnDisabled, setBtnDisabled] = useState(false);
   const { setIsLoading } = useLoadingContext();
   useEffect(() => {
     if (
-      addScoreForm.test +
-        addScoreForm.ca +
-        addScoreForm.final_exam +
-        addScoreForm.mid_term_exam +
-        addScoreForm.mid_term_project ==
+     total ==
         0 ||
       !addScoreForm.subject ||
       !addScoreForm.student_school_profile ||
@@ -117,8 +117,33 @@ function AddScore({
           />
         </div>
       </div>
-      <div className="grid grid-cols-3 gap-3 mt-3">
-        <div className="">
+      <div className="grid grid-cols-2  md:grid-cols-3 gap-3 mt-3">
+        {school.test_types.map((st) => (
+          <div>
+            <label
+              for="mid_term_project"
+              title="Mid-Term Project"
+              className="block mb-2 text-sm font-medium text-gray-900 "
+            >
+              {st.code}
+            </label>
+            <Input
+              type={"number"}
+              value={addScoreForm?.[st.code]}
+              onChange={(value) =>
+                setAddScoreForm((current) => {
+                  let code = st.code;
+                  return {
+                    ...current,
+                    scores:{[code]:Number(value)} ,
+                  };
+                })
+              }
+            />
+          </div>
+        ))}
+
+        {/* <div className="">
           <label
             for="ca"
             title="Continuous Assessment"
@@ -133,9 +158,9 @@ function AddScore({
               setAddScoreForm((current) => ({ ...current, ca: Number(value) }))
             }
           />
-        </div>
+        </div> */}
 
-        <div className="">
+        {/* <div className="">
           <label
             for="test"
             className="block mb-2 text-sm font-medium text-gray-900 "
@@ -152,28 +177,8 @@ function AddScore({
               }))
             }
           />
-        </div>
-
-        <div className="">
-          <label
-            for="mid_term_project"
-            title="Mid-Term Project"
-            className="block mb-2 text-sm font-medium text-gray-900 "
-          >
-            M-T P
-          </label>
-          <Input
-            type={"number"}
-            value={addScoreForm?.mid_term_project}
-            onChange={(value) =>
-              setAddScoreForm((current) => ({
-                ...current,
-                mid_term_project: Number(value),
-              }))
-            }
-          />
-        </div>
-        <div className="">
+        </div> */}
+        {/* <div className="">
           <label
             for="mid_term_exam"
             title="Mid-Term Exam"
@@ -209,21 +214,15 @@ function AddScore({
               }))
             }
           />
-        </div>
-
-        <div className=" items-center flex">
+        </div> */}
+      </div>
+        <div className=" items-center flex mt-5">
           <p className="text-2xl">
             <strong>
-              Total:
-              {addScoreForm?.test +
-                addScoreForm?.ca +
-                addScoreForm?.mid_term_project +
-                addScoreForm?.mid_term_exam +
-                addScoreForm?.final_exam}
+           Total:  {total}
             </strong>
           </p>
         </div>
-      </div>
 
       <div className="text-center pt-6 space-x-3 rtl:space-x-reverse border-t mt-5 border-gray-200 rounded-b ">
         <Button text={"Save Score"} disabled={btnDisabled} />

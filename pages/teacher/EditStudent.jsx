@@ -16,7 +16,7 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function EditStudent() {
   const params = useParams();
-  const [campusProfile, setCampusProfile] = useState(false);
+  const [teacherCampusProfile, setCampusProfile] = useState(false);
   const [studentProfile, setStudentProfle] = useState(null);
   const studentId = params.stid;
   const schoolId = params.scid;
@@ -68,19 +68,19 @@ function EditStudent() {
 
 
   useEffect(() => {
-    if (campusProfile) {
+    if (teacherCampusProfile) {
       setStudentProfle(
-        (_) => campusProfile.students.filter((student) => student.id == studentId)[0]
+        (_) => teacherCampusProfile.students.filter((student) => student.id == studentId)[0]
       );
     }
-  }, [campusProfile]);
+  }, [teacherCampusProfile]);
 
   useEffect(() => {
     if (teacherProfiles) {
       setCampusProfile(
-        (_) => teacherProfiles.campus_profiles.filter(
-          (campusProfile) => campusProfile.school.id == schoolId
-          && campusProfile.students.filter((student, _) => student.id == studentId)
+        (_) => teacherProfiles.teacher_campus_profiles.filter(
+          (teacherCampusProfile) => teacherCampusProfile.school.id == schoolId
+          && teacherCampusProfile.students.filter((student, _) => student.id == studentId)
         )[0]
       );
     }
@@ -199,7 +199,7 @@ function EditStudent() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {campusProfile && classesList && studentProfile ? (
+              {teacherCampusProfile && classesList && studentProfile ? (
                 <form
                   method="post"
                   id="application-form"
@@ -246,7 +246,7 @@ function EditStudent() {
                       <Input
                         type="text"
                         label={"Campus"}
-                        value={campusProfile.campus.name}
+                        value={teacherCampusProfile.campus.name}
                         className=""
                         disabled={true}
                         name="campus-name"

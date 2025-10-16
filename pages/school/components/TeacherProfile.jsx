@@ -17,7 +17,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
   const [teacher, setTeacher] = useState(null);
   const [teacherSubjects, setTeacherSubjects] = useState(null);
   const [teacherAdminCampuses, setTeacherAdminCampuses] = useState(null);
-  const [schoolCampusProfiles, setSchoolCampusProfiles] = useState(null);
+  const [teacherCampusProfiles, setSchoolCampusProfiles] = useState(null);
   const { setSchoolProfiles } = useSchoolProfilesContext();
   const { setSnackBarContext } = useSnackBarContext();
   const { setConfirmStatus } = useConfirmContext();
@@ -30,14 +30,14 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
   }, [teacherSchoolProfile]);
 
   useEffect(() => {
-    if (teacherSchoolProfile) {
-      if (teacherSchoolProfile.campus_profiles.length > 0) {
+    if (school) {
+      if (school.teacher_campus_profiles.length > 0) {
         setSchoolCampusProfiles(
-          (current) => teacherSchoolProfile.campus_profiles
+          (current) => school.teacher_campus_profiles
         );
       }
     }
-  }, [teacherSchoolProfile]);
+  }, [school]);
 
   useEffect(() => {
     if (teacherSchoolProfile) {
@@ -48,12 +48,12 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
   }, [teacherSchoolProfile]);
 
   useEffect(() => {
-    if (teacherSchoolProfile) {
+    if (teacherCampusProfiles) {
       setTeacherAdminCampuses((_) =>
-        teacherSchoolProfile.campus_profiles.filter((campus) => campus.is_admin)
+        teacherCampusProfiles.filter((campus) => campus.is_admin)
       );
     }
-  }, [teacherSchoolProfile]);
+  }, [teacherCampusProfiles]);
 
   const removeTeacherFromSchool = () => {
     setIsLoading(() => true);
@@ -151,11 +151,11 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               <div className="flex flex-wrap gap-5">
                 <span className="font-semibold">
                   {" "}
-                  {schoolCampusProfiles?.length > 1 ? "Campuses" : "Campus"} :
+                  {teacherCampusProfiles?.length > 1 ? "Campuses" : "Campus"} :
                 </span>{" "}
                 <span>
-                  {schoolCampusProfiles?.length > 0
-                    ? schoolCampusProfiles
+                  {teacherCampusProfiles?.length > 0
+                    ? teacherCampusProfiles
                         .map((cp) => school.campuses.find((campus) => campus.id == cp.campus).name)
                         .join(", ")
                     : "Not assigned"}
@@ -165,7 +165,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                 <Button
                   to={`/schools/assign/campus/${school?.id}/${teacher.id}`}
                   text={`${
-                    schoolCampusProfiles?.length > 0
+                    teacherCampusProfiles?.length > 0
                       ? "Transfer Teacher"
                       : "Assign Campus"
                   }`}
@@ -177,8 +177,8 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               <div className="">
                 <p className="font-semibold"> Classes:</p>{" "}
                 <p>
-                  {teacherSchoolProfile.campus_profiles?.length
-                    ? teacherSchoolProfile.class_profiles
+                  {teacherCampusProfiles?.length
+                    ? teacherSchoolProfile.teacher_class_profiles
                         .map(
                           (class_profile, _) => `${class_profile.class.name}`
                         )
@@ -186,12 +186,12 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                     : "Not assigned"}
                 </p>
               </div>
-              {teacherSchoolProfile.campus_profiles?.length > 0 ? (
+              {teacherCampusProfiles?.length > 0 ? (
                 <div className={"py-1 mt-5"}>
                   <Button
                     to={`/schools/assign/class/${school.id}/${teacher.id}`}
                     text={
-                      teacherSchoolProfile.campus_profiles?.length
+                      teacherCampusProfiles?.length
                         ? "Change Classes"
                         : "Assign Classes"
                     }
@@ -216,7 +216,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                     : "Not assigned"}
                 </span>
               </div>
-              {teacherSchoolProfile.campus_profiles.length ? (
+              {teacherCampusProfiles.length ? (
                 <div className={"py-1 mt-5"}>
                   <Button
                     to={`/schools/assign/subject/${school.id}/${teacher.id}`}
@@ -266,7 +266,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               ) : (
                 <p>This Teacher does not have any Administrator privilege</p>
               )}
-              {teacherSchoolProfile.campus_profiles.length ? (
+              {teacherCampusProfiles.length ? (
                 <div className={"py-1 mt-5"}>
                   <Button
                     to={`/schools/make-campus-school/${school.id}/${teacher.id}`}

@@ -74,7 +74,7 @@ function InviteParticipants({ classroom, schoolProfiles, setClassroom }) {
           </p>
           <div className="mt-5">
             {schoolProfiles?.map((profile) =>
-              profile.class_profiles.map((cls) => (
+              profile.teacher_class_profiles.map((cls) => (
                 <TeacherAddClassCard cls={cls} profile={profile} key={cls.id} classroom={classroom} setClassroom={setClassroom} />
               ))
             )}

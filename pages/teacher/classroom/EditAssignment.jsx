@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import CircularLoading from "../../../components/CircularLoading";
 import { useTeacherProfilesContext } from "../../../contexts/teacher/TeacherProfiles";
 import { submitRequest } from "../../../utils/submitRequest";
 import AssignmentForm from "./AssignmentForm";
-import CircularLoading from "../../../components/CircularLoading";
 
 function EditAssignment() {
   const { teacherProfiles } = useTeacherProfilesContext();
@@ -20,7 +20,7 @@ function EditAssignment() {
   useEffect(() => {
     if (teacherProfiles) {
       setProfile(
-        teacherProfiles.class_profiles.find(
+        teacherProfiles.teacher_class_profiles.find(
           (p) =>
             p.class.id === classId &&
             p.school.id === schoolId &&

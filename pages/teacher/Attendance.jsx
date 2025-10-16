@@ -35,7 +35,7 @@ function Attendance() {
     if (schoolProfiles) {
       schoolProfiles?.forEach((profile) => {
         setCampuses(() =>
-          profile.campus_profiles
+          profile.teacher_campus_profiles
             .filter(
               (profile, _) =>
                 profile.campus.latitude && profile.campus.longitude

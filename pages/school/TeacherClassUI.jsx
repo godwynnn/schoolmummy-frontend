@@ -7,11 +7,11 @@ import {
 } from "@material-tailwind/react";
 import { useState } from "react";
 import CircularLoading from "../../components/CircularLoading";
-import Report from "../../components/teacher/Reports";
+import Report from "./components/Reports";
 
 export default function TeacherClassUI({
   school,
-  classProfile,
+  teacherClassProfile,
   classStudents,
   campus,
 }) {
@@ -23,13 +23,13 @@ export default function TeacherClassUI({
       label: "Reports",
       value: "reports",
       content:
-        classProfile && classStudents && campus ? (
+        teacherClassProfile && classStudents && campus ? (
           <Report
             campus={campus}
             school={school}
             students={classStudents}
-            subjects={classProfile?.subjects}
-            classProfile={classProfile}
+            subjects={teacherClassProfile?.subjects}
+            teacherClassProfile={teacherClassProfile}
           />
         ) : (
           <CircularLoading />

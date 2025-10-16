@@ -5,7 +5,6 @@ import ReactCountryFlag from "react-country-flag";
 import Button from "../../../components/Button";
 import CustomSelect from "../../../components/CustomSelect";
 import Input from "../../../components/Input";
-import { useLoadingContext } from "../../../contexts/LoadingContext";
 
 function AddEditCampusForm({ school, setCampusForm, campusForm, campus, onSubmit }) {
   const countries = Object.entries(getData()).map(([code, country]) => ({
@@ -24,7 +23,6 @@ function AddEditCampusForm({ school, setCampusForm, campusForm, campus, onSubmit
 
 
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
-  const { isLoading, setIsLoading } = useLoadingContext();
   useEffect(() => {
     let emptyFields = 0;
     Object.entries(campusForm).forEach((entry) => {

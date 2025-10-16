@@ -1,16 +1,16 @@
-import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import StudentProfile from "../../components/teacher/StudentProfile";
-import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
-import CircularLoading from "../../components/CircularLoading";
 import {
-  Tabs,
-  TabsHeader,
-  TabsBody,
   Tab,
   TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import CircularLoading from "../../components/CircularLoading";
+import StudentProfile from "../../components/teacher/StudentProfile";
 import StudentReports from "../../components/teacher/StudentReports";
+import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
 import { GET } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 
@@ -18,36 +18,36 @@ function Student() {
   const { teacherProfiles } = useTeacherProfilesContext();
   const [student, setStudent] = useState(null);
   const params = useParams();
-  const [campusProfile, setcampusProfile] = useState(null);
+  const [teacherCampusProfile, setcampusProfile] = useState(null);
   const campusId = params.caid;
   // const classId = params.clid;
   const studentId = params.stid;
   const [reports, setReports] = useState("");
-  const [classProfile, setClassProfile] = useState(null);
+  const [teacherClassProfile, setClassProfile] = useState(null);
   const [school, setSchool] = useState(null);
 
   document.title = `${student?.user?.first_name || ''} ${student?.user?.last_name || 'Student'} - SchoolMummy`
 
   useEffect(() => {
-    if (classProfile) {
+    if (teacherClassProfile) {
       setStudent(
         (_) =>
-          classProfile.students.filter((student) => student.id == studentId)[0]
+          teacherClassProfile.students.filter((student) => student.id == studentId)[0]
       );
     }
-  }, [classProfile]);
+  }, [teacherClassProfile]);
 
     useEffect(() => {
-      if (campusProfile) {
-        setSchool(()=>campusProfile.school)
+      if (teacherCampusProfile) {
+        setSchool(()=>teacherCampusProfile.school)
         setClassProfile(
           (_) =>
-            campusProfile.class_profiles?.filter(
-              (classProfile) => classProfile.students.filter((student,_)=>student.id ==studentId)
+            teacherCampusProfile.teacher_class_profiles?.filter(
+              (teacherClassProfile) => teacherClassProfile.students.filter((student,_)=>student.id ==studentId)
             )[0]
         );
       }
-    }, [campusProfile]);
+    }, [teacherCampusProfile]);
 
   useEffect(()=>{
     if(student){
@@ -62,8 +62,8 @@ function Student() {
     if (teacherProfiles) {
       setcampusProfile(
         (_) =>
-          teacherProfiles.campus_profiles.filter(
-            (campusProfile) => campusProfile.campus.id == campusId
+          teacherProfiles.teacher_campus_profiles.filter(
+            (teacherCampusProfile) => teacherCampusProfile.campus.id == campusId
           )[0]
       );
     }
@@ -75,7 +75,7 @@ function Student() {
       label: "Profile",
       value: "profile",
       content: student ? (
-        <StudentProfile studentProfile={student} school={school} teacher_is_admin = {campusProfile.is_admin} />
+        <StudentProfile studentProfile={student} school={school} teacher_is_admin = {teacherCampusProfile.is_admin} />
       ) : (
         <CircularLoading />
       ),
