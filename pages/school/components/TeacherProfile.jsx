@@ -216,7 +216,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                     : "Not assigned"}
                 </span>
               </div>
-              {teacherCampusProfiles.length ? (
+              {teacherCampusProfiles?.length ? (
                 <div className={"py-1 mt-5"}>
                   <Button
                     to={`/schools/assign/subject/${school.id}/${teacher.id}`}
@@ -266,7 +266,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               ) : (
                 <p>This Teacher does not have any Administrator privilege</p>
               )}
-              {teacherCampusProfiles.length ? (
+              {teacherCampusProfiles?.length ? (
                 <div className={"py-1 mt-5"}>
                   <Button
                     to={`/schools/make-campus-school/${school.id}/${teacher.id}`}

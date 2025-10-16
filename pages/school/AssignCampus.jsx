@@ -34,7 +34,7 @@ function AssignCampus() {
   useEffect(() => {
     if (campuses && teacherSchoolProfile) {
       setTeacherCampuses((_) => (
-        teacherSchoolProfile.teacher_campus_profiles.map((campus) => campus.campus.id) || []));
+        teacherSchoolProfile.teacher_campus_profiles?.map((campus) => campus.campus.id) || []));
     }
   }, [teacherSchoolProfile, campuses]);
 

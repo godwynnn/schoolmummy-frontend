@@ -6,8 +6,8 @@ import {
   TabsHeader,
 } from "@material-tailwind/react";
 import { useState } from "react";
-import CircularLoading from "../../components/CircularLoading";
-import Report from "./components/Reports";
+import CircularLoading from "../../../components/CircularLoading";
+import Report from "./Reports";
 
 export default function TeacherClassUI({
   school,

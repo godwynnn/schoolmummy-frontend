@@ -30,7 +30,7 @@ function AssignClass() {
   useEffect(() => {
     if (teacherSchoolProfile && school) {
       let campusesList = [];
-      teacherSchoolProfile.teacher_campus_profiles.forEach((cp) => {
+      teacherSchoolProfile.teacher_campus_profiles?.forEach((cp) => {
         let campus = school.campuses.find((c) => c.id == cp.campus)
         campusesList.push({
           value: campus.id,
@@ -71,7 +71,6 @@ function AssignClass() {
     });
   }, []);
 
-  console.log(teacherSchoolProfile);
   useEffect(() => {
     if (teacherSchoolProfile) {
       // setAssignClassForm((current) => ({ ...current, teacher_id: teacherSchoolProfile.teacherSchoolProfile }));

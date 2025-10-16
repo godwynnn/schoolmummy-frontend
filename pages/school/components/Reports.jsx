@@ -154,10 +154,10 @@ function Report({ students, subjects, teacherClassProfile, school, campus }) {
                 </th>
                 <th scope="col" className="px-6 py-3">
                   Exam
-                </th>
+                </th>*/}
                 <th scope="col" className="px-6 py-3">
                   Total
-                </th> */}
+                </th> 
                 <th scope="col" className="px-6 py-3">
                   Action
                 </th>

@@ -18,10 +18,6 @@ function AddScore({
   const [studentsList, setStudentsList] = useState([]);
   const [total, setTotal] = useState(0);
   const [addScoreForm, setAddScoreForm] = useState({
-    // test: 0,
-    // ca: 0,
-    // mid_term_project: 0,
-    // mid_term_exam: 0,
     scores: school.test_types.reduce((acc, t) => {
       acc[t.code] = 0;
       return acc;
@@ -35,16 +31,14 @@ function AddScore({
     academic_cycle: academic_cycle,
   });
 
-  console.log(addScoreForm);
-
   const [btnDisabled, setBtnDisabled] = useState(false);
   const { setIsLoading } = useLoadingContext();
 
   useEffect(() => {
-    let total = 0
+    let total = 0;
     Object.entries(addScoreForm.scores).forEach((entry) => {
       const [_, value] = entry;
-      total += value
+      total += value;
     });
     setTotal(total);
   }, [addScoreForm.scores]);
@@ -63,7 +57,6 @@ function AddScore({
 
   const submitAddScoreForm = (e) => {
     e.preventDefault();
-    setIsLoading(() => true);
     submitRequest({
       url: "/academy/scores",
       data: addScoreForm,
@@ -240,7 +233,7 @@ function AddScore({
       </div>
 
       <div className="text-center pt-6 space-x-3 rtl:space-x-reverse border-t mt-5 border-gray-200 rounded-b ">
-        <Button text={"Save Score"} disabled={btnDisabled} />
+      <Button text={"Save Score"} disabled={btnDisabled} type="submit" />
       </div>
     </form>
   );

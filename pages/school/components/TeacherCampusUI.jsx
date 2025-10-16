@@ -1,4 +1,4 @@
-import ClassCard from "./components/ClassCard";
+import ClassCard from "./ClassCard";
 
 export default function TeacherCampusUI({school, campus, teacherCampusProfile}) {
   return (

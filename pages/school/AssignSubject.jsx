@@ -36,8 +36,8 @@ function AssignSubject() {
   useEffect(() => {
     if (school) {
       setCampusesList(() =>
-        school.teacher_campus_profiles.map((cp) =>{
-           let campus = school.campuses.find((c) => c.id == cp.campus)
+        school.teacher_campus_profiles?.map((cp) =>{
+           let campus = school.campuses?.find((c) => c.id == cp.campus)
            return ({
           value: campus.id,
           title: campus.name,
@@ -96,8 +96,7 @@ function AssignSubject() {
       }));
 
       setTeacherClasses((current) =>
-        school.teacher_campus_profiles
-          .find((profile) => profile.campus == assignSubjectForm.campus_id)
+        school.teacher_campus_profiles?.find((profile) => profile.campus == assignSubjectForm.campus_id)
           ?.teacher_class_profiles.map((clp) => ({
             value: clp.class.id,
             title: clp.class.name,
@@ -170,6 +169,7 @@ function AssignSubject() {
         setIsLoading(() => false);
       });
   };
+
   return (
     <section className="md:p-5 p-2">
       {/* <div className="container border-b border-b-gray-200 pb-3 mb-10 w-full">

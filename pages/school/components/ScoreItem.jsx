@@ -1,6 +1,9 @@
+import { useEffect, useState } from "react";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { useModalContext } from "../../../contexts/ModalContext";
 import { submitRequest } from "../../../utils/submitRequest";
+import toastMessage from "../../../utils/toast";
 import EditScore from "./EditScore";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
@@ -9,6 +12,7 @@ function ScoreItem({ score, setScores }) {
   const { setModalStatus } = useModalContext();
   const { setConfirmStatus } = useConfirmContext();
   const { setIsLoading } = useLoadingContext();
+  const  [scoreArray, setScoreArry] = useState([])
 
   const submitDeleteScoreForm = () => {
     submitRequest({
@@ -33,6 +37,17 @@ function ScoreItem({ score, setScores }) {
       },
     });
   };
+
+
+    useEffect(() => {
+      let scores = []
+      Object.entries(score.scores).forEach((entry) => {
+        const [key, value] = entry;
+        scores.push({code:key,score:value})
+      });
+      setScoreArry(scores);
+    }, [score]);
+
   return (
     <tr className="bg-white border-b   border-gray-200 hover:bg-gray-50 :bg-gray-600">
       <th
@@ -64,12 +79,10 @@ function ScoreItem({ score, setScores }) {
           </div>
         </div>
       </th>
-      <td className="px-6 py-4">{score.ca}</td>
-      <td className="px-6 py-4">{score.test}</td>
-      <td className="px-6 py-4">{score.mid_term_project}</td>
-      <td className="px-6 py-4">{score.mid_term_exam}</td>
-      <td className="px-6 py-4">{score.final_exam}</td>
-
+      {
+        scoreArray.map((score)=>  <td className="px-6 py-4">{score.score}</td>)
+      }
+    
       <td className="px-6 py-4">{score.total}</td>
       <td className="px-6 py-4">
         <div className=" flex flex-row gap-2 items-center">

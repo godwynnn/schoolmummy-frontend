@@ -57,9 +57,9 @@ function AdminCampusUI({campus, school, teacherCampusProfile}) {
           value: "classes",
           content: (
             <div className="grid md:grid-cols-3 gap-5 max-w-7xl mx-auto">
-              {
-                teacherCampusProfile.teacher_class_profiles.length ? (
-                        teacherCampusProfile.teacher_class_profiles.map((cls) => (
+              { 
+                teacherCampusProfile.teacher_class_profiles?.length ? (
+                        teacherCampusProfile.teacher_class_profiles?.map((cls) => (
                           <ClassCard
                             key={cls.id}
                             school={school}

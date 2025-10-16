@@ -6,7 +6,7 @@ import InfoCard from "../../components/InfoCard";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { useUserContext } from "../../contexts/UserContext";
 import AdminClassUI from "./AdminClassUI";
-import TeacherClassUI from "./TeacherClassUI";
+import TeacherClassUI from "./components/TeacherClassUI";
 
 function Class() {
   const { ref, width, height } = useResizeObserver();

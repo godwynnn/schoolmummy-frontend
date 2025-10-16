@@ -8,8 +8,8 @@ import AdminCampusUI from "./components/AdminCampusUI";
 import CampusTools from "./components/CampusTools";
 import ClassCard from "./components/ClassCard";
 import Students from "./components/Students";
+import TeacherCampusUI from "./components/TeacherCampusUI";
 import Teachers from "./components/Teachers";
-import TeacherCampusUI from "./TeacherCampusUI";
 
 function Campus() {
   const { ref } = useResizeObserver();
