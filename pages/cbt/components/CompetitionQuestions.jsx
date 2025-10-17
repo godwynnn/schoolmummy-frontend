@@ -43,15 +43,15 @@ const CompetitionQuestions = () =>
   }
   const updateTest = () => {
     // Logic to submit the test responses
-   submitRequest({
-      url: `/cbt/competition/${id}/submit`,
-      data: { answers: answers, time_taken: initialTime - timeLeft},
-      method: "PUT",
-      onSuccess: (response) => {
-          toast.success("Test submitted successfully!");  
-        navigate("/cbt");
-      }
-   })
+submitRequest({
+  url: `/cbt/competition/${id}/submit`,
+  data: { answers: answers, time_taken: initialTime - timeLeft },
+  method: "PUT",
+  onSuccess: (response) => {
+    toast.success("✅ Test submitted successfully!");
+    navigate("/cbt");
+  },
+});
   }
 
   // 🧩 Load competition details + questions

@@ -1,93 +1,113 @@
 // src/pages/cbt/CreateClassTest.jsx
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { toast } from "react-hot-toast";
 import Input from "../../components/Input";
 import CustomSelect from "../../components/CustomSelect";
-import { testService } from "../../src/services/testService"; // ✅ your API layer
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
-import { use } from "react";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useNavigate } from "react-router-dom";
-import { duration } from "@mui/material";
+import { useNavigate, useLocation } from "react-router-dom";
 
-const CreateClassTest = ({ onCreated }) => {
-    const { schoolProfiles } = useSchoolProfilesContext();
-  const [loading, setLoading] = useState(false);
-  const [campusOptions, setCampusOptions] = useState([]);
+const CreateClassTest = () => {
+  const { schoolProfiles } = useSchoolProfilesContext();
   const { setIsLoading } = useLoadingContext();
+  const [selectedAcademicCycle, setSelectedAcademicCycle] = useState("");
   const { setSnackBarContext } = useSnackBarContext();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const onCreated = location.state?.onCreated; // ✅ get callback from CbtHome
+
+  const [loading, setLoading] = useState(false);
+  const [campusOptions, setCampusOptions] = useState([]);
+  const [btnDisabled, setBtnStatus] = useState(true);
+
   const [form, setForm] = useState({
     title: "",
     school: "",
     campus: "",
     class: "",
     subject: "",
+    academic_cycle_id: "",
     test_type: "",
     duration: 60,
     no_of_options_per_questions: 4,
   });
 
-    const [btnDisabled, setBtnStatus] = useState(true);
+  // ✅ Enable or disable submit button
+  useEffect(() => {
+    const hasEmpty = Object.values(form).some((val) => val === "");
+    setBtnStatus(hasEmpty);
+  }, [form]);
 
-  // ✅ Controlled input handler
-    const submitAddTestForm = async (e) => {
-      e.preventDefault();
-      setIsLoading(() => true);
-      submitRequest({
-        url: "/cbt/test",
-        data: form,
-        method: "POST",
-        setIsLoading,
-        onSuccess: (response) => {
-          setIsLoading(() => false);
-  
-          if (response["status"] == "success") {
-            setSnackBarContext(() => ({
-              isOpen: true,
-              message: "Test added",
-            }));
-            // setSchoolProfiles((_) => response.profiles);
-            navigate(`/cbt/test/${response.test.id}`);
-          } else if (response["status"] == "error") {
-            toastMessage("error", response["error"]);
-          }
-        },
-        onError: (error) => {
-          toastMessage("error", error.error);
-          setIsLoading(() => false);
-        },
-      });
-    };
-
-      useEffect(() => {
-        let emptyFields = 0;
-        Object.entries(form).forEach((entry) => {
-          const [key, value] = entry;
-          if (value === '') {
-            emptyFields++;
-          }
-        });
-    
-        if (emptyFields) setBtnStatus(() => true);
-        else setBtnStatus(() => false);
-      }, [form]);
-
+  // ✅ Update campus list based on selected school
   useEffect(() => {
     if (form.school) {
-      const campus = schoolProfiles.find((s) => s.id === form.school)?.campuses || [];
+      const campus =
+        schoolProfiles.find((s) => s.id === form.school)?.campuses || [];
       setCampusOptions(campus.map((c) => ({ title: c.name, value: c.id })));
     } else {
       setCampusOptions([]);
     }
   }, [form.school, schoolProfiles]);
 
-  console.log({ form, btnDisabled });
+  // ✅ Submit handler
+  const submitAddTestForm = (e) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setLoading(true);
 
+    submitRequest({
+      url: "/cbt/test",
+      method: "POST",
+      data: form,
+      setIsLoading,
+      onSuccess: (response) => {
+        setIsLoading(false);
+        setLoading(false);
+
+        if (response.status === "success") {
+          const createdTest = response.test;
+
+          // ✅ Success feedback
+          setSnackBarContext({
+            isOpen: true,
+            message: `"${createdTest.title}" created successfully!`,
+          });
+
+          // ✅ Reset form
+          setForm({
+            title: "",
+            school: "",
+            campus: "",
+            class: "",
+            subject: "",
+            academic_cycle_id: "",
+            test_type: "",
+            duration: 60,
+            no_of_options_per_questions: 4,
+          });
+
+          // ✅ Trigger dashboard refresh if callback exists
+          if (onCreated) {
+            onCreated(createdTest);
+          }
+
+          // ✅ Navigate back to CBT home (dashboard)
+          navigate("/cbt", { state: { refresh: true } });
+        } else {
+          toastMessage("error", response.error || "Failed to create test.");
+        }
+      },
+      onError: (error) => {
+        toastMessage("error", error.error || "Error creating test.");
+        setIsLoading(false);
+        setLoading(false);
+      },
+    });
+  };
 
   return (
     <motion.div
@@ -100,16 +120,12 @@ const CreateClassTest = ({ onCreated }) => {
         🧠 Create Class Test
       </h2>
 
-      <form onSubmit={
-        submitAddTestForm
-      } className="space-y-4">
+      <form onSubmit={submitAddTestForm} className="space-y-4">
         <Input
           label="Title"
           name="title"
           value={form.title}
-          onChange={(val) =>
-            setForm((prev) => ({ ...prev, title: val }))
-          }
+          onChange={(val) => setForm((p) => ({ ...p, title: val }))}
           placeholder="e.g. Basic 5"
           required
         />
@@ -117,15 +133,14 @@ const CreateClassTest = ({ onCreated }) => {
         <CustomSelect
           label="School"
           name="school"
-          options={schoolProfiles?.map((school) => ({
-            title: school.name,
-            value: school.id,
-          })) || []}
-          value={form.school}
-          onChange={(val) => 
-            setForm((prev) => ({ ...prev, school: val, campus: "" }))
+          options={
+            schoolProfiles?.map((s) => ({ title: s.name, value: s.id })) || []
           }
-          placeholder="Enter school name"
+          value={form.school}
+          onChange={(val) =>
+            setForm((p) => ({ ...p, school: val, campus: "" }))
+          }
+          placeholder="Select school"
           required
         />
 
@@ -134,24 +149,22 @@ const CreateClassTest = ({ onCreated }) => {
           name="campus"
           value={form.campus}
           options={campusOptions}
-          onChange={(val) => 
-            setForm((prev) => ({ ...prev, campus: val }))
-          }
-          placeholder="e.g. Main Campus"
+          onChange={(val) => setForm((p) => ({ ...p, campus: val }))}
+          placeholder="Select campus"
           required
         />
 
         <CustomSelect
           label="Class"
           name="class"
-          options={schoolProfiles
-            ?.find((s) => s.id === form.school)
-            ?.classes.map((cls) => ({ title: cls.name, value: cls.id })) || []} 
-          value={form.class}
-          onChange={(val) => 
-            setForm((prev) => ({ ...prev, class: val }))
+          options={
+            schoolProfiles
+              ?.find((s) => s.id === form.school)
+              ?.classes.map((cls) => ({ title: cls.name, value: cls.id })) || []
           }
-          placeholder="e.g. Primary 5"
+          value={form.class}
+          onChange={(val) => setForm((p) => ({ ...p, class: val }))}
+          placeholder="Select class"
           required
         />
 
@@ -159,23 +172,38 @@ const CreateClassTest = ({ onCreated }) => {
           label="Subject"
           name="subject"
           value={form.subject}
-          onChange={(val) => 
-            setForm((prev) => ({ ...prev, subject: val }))
+          onChange={(val) => setForm((p) => ({ ...p, subject: val }))}
+          options={
+            schoolProfiles
+              ?.find((s) => s.id === form.school)
+              ?.subjects.map((sub) => ({ title: sub.name, value: sub.id })) || []
           }
-          options={schoolProfiles
-            ?.find((s) => s.id === form.school)
-            ?.subjects.map((sub) => ({ title: sub.name, value: sub.id })) || []}
-          placeholder="e.g. Mathematics"
+          placeholder="Select subject"
           required
         />
 
-
+        <CustomSelect
+          label="Academic Cycle"
+          name="academic_cycle_id"
+          options={
+            schoolProfiles
+              ?.find((s) => s.id === form.school)
+              ?.academic_cycles?.map((cycle) => ({
+                title: `${cycle.name} ${cycle.session?.name || ""}`,
+                value: cycle.id,
+              })) || []
+          }
+          value={form.academic_cycle_id}
+          onChange={(val) => setForm((p) => ({ ...p, academic_cycle_id: val }))}
+          placeholder="Select academic cycle"
+          required
+        />
 
         <CustomSelect
           label="Test Type"
-          name="test"
+          name="test_type"
           value={form.test_type}
-          onChange={(val) => setForm((prev) => ({ ...prev, test_type: val }))}
+          onChange={(val) => setForm((p) => ({ ...p, test_type: val }))}
           options={[
             { title: "Class Test", value: "class" },
             { title: "Mid Term Exam", value: "midterm" },
@@ -184,26 +212,27 @@ const CreateClassTest = ({ onCreated }) => {
           required
         />
 
-
-
         <Input
           type="number"
           min="2"
           max="6"
           label="Number of Options per Question"
-          name="optionsCount"
+          name="no_of_options_per_questions"
           value={form.no_of_options_per_questions}
-          onChange={(val) => setForm((prev) => ({ ...prev, no_of_options_per_questions: val }))}
+          onChange={(val) =>
+            setForm((p) => ({ ...p, no_of_options_per_questions: val }))
+          }
           required
         />
+
         <Input
           type="number"
           min="10"
           max="120"
-          label="Duration (in minutes)"
+          label="Duration (minutes)"
           name="duration"
           value={form.duration}
-          onChange={(val) => setForm((prev) => ({ ...prev, duration: val }))}
+          onChange={(val) => setForm((p) => ({ ...p, duration: val }))}
           required
         />
 
