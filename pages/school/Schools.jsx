@@ -15,14 +15,20 @@ function Schools() {
   document.title = "Schools - SchoolMummy";
   return (
     <div className="md:p-5 p-3">
+      <div>
+        <span className="text-gray-600">Schools</span>
+      </div>
       <div className="mt-10 w-full">
         {schoolProfiles != null ? (
           schoolProfiles?.length > 0 ? (
             <div>
-              <div className="w-max">
+              <div className="flex justify-end">
                 <UpgradeWrapper
                   defaultPlan={plan}
-                  used={schoolProfiles?.length}
+                  used={
+                    schoolProfiles.filter((school) => school.user.id == user.id)
+                      ?.length
+                  }
                   text={"Upgrade now to add more schools"}
                   limits={[
                     { plan: "free", limit: 1 },
@@ -34,13 +40,9 @@ function Schools() {
                 />
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-5 max-w-7xl mx-auto mt-10">
+              <div className="grid sm:grid-cols-2 gap-5 max-w-7xl mt-10">
                 {schoolProfiles.map((school, index) => (
-                  <SchoolCard
-                    school={school}
-                    key={school?.id}
-                    user={user}
-                  />
+                  <SchoolCard school={school} key={school?.id} user={user} />
                 ))}
               </div>
             </div>

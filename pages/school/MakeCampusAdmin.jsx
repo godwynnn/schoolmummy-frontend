@@ -69,10 +69,13 @@ function MakeCampusAdmin() {
   useEffect(() => {
     if (teacherSchoolProfile) {
       setCampusesList(() =>
-        teacherSchoolProfile.teacher_campus_profiles.map((campus) => ({
-          value: campus.campus.id,
-          title: campus.campus.name,
-        }))
+        teacherSchoolProfile.teacher_campus_profiles.map((cp) => {
+          let campus = school.campuses?.find((c) => c.id == cp.campus);
+          return {
+            value: campus.id,
+            title: campus.name,
+          };
+        })
       );
     }
   }, [teacherSchoolProfile]);

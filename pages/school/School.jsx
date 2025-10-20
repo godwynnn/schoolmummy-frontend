@@ -80,6 +80,8 @@ function School() {
                 <div>
                   <span className="text-gray-500">School</span>
                 </div>
+                {
+                  school.user.id == user.id && 
                 <div  title={'Manage'} >
                   <Link to={`/schools/manage/${school.id}`} className="flex flex-row gap-2 items-center p-2 px-3 rounded-xl hover:bg-teal-50">
                    <SettingsOutlined fontSize="small" title={'Manage'} /> <span className="hidden md:inline text-sm">Manage</span>
@@ -117,6 +119,7 @@ function School() {
                     </DropdownItem>
                   </Dropdown> */}
                 </div>
+                }
               </div>
               <div className="container pb-3">
                 <p className="text-xl font-semibold ">{school?.name}</p>

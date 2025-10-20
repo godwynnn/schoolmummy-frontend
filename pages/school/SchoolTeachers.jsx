@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import SearchInput from "../../components/SearchInput";
@@ -15,7 +15,6 @@ export default function SchoolTeachers() {
     const [school, setSchool] = useState(null);
     const params = useParams();
     const schoolId = params.sid;
-    const navigate = useNavigate();
   
     useEffect(() => {
       if (schoolProfiles) {

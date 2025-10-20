@@ -1,11 +1,9 @@
-import React from "react";
 import { Route } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
-import ComingSoon from "../pages/ComingSoon";
-import SplashScreen from "../pages/SplashScreen";
 import PaymentLayout from "../layouts/PaymentLayout";
-import MakePayment from "../pages/payment/MakePayment";
+import ComingSoon from "../pages/ComingSoon";
 import PageNotFound from "../pages/PageNotFound";
+import MakePayment from "../pages/pay/MakePayment";
 
 const PaymentRoutes = (
   <Route
@@ -14,7 +12,7 @@ const PaymentRoutes = (
     element={<Authenticator element={<PaymentLayout />} />
     }
   >
-    <Route path="make-payment/:id" element={<MakePayment />} />
+    <Route path="make-payment/:iid" element={<MakePayment />} />
     <Route path="comingsoon" element={<ComingSoon />} />
     <Route path="*" element={<PageNotFound />} />
   </Route>

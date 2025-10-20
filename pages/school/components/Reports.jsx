@@ -1,4 +1,4 @@
-import { PlusIcon } from "@heroicons/react/20/solid";
+import { Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import Button from "../../../components/Button";
 import CustomSelect from "../../../components/CustomSelect";
@@ -99,11 +99,11 @@ function Report({ students, subjects, teacherClassProfile, school, campus }) {
           />
         </div>
       </div>
-      <div>
+      <div className="flex justify-end">
         <Button
           disabled={!(selectedAcademicCycle && selectedSubject)}
           text={"Add Score"}
-          icon={<PlusIcon width={22} />}
+          Icon={Plus}
           onClick={() =>
             setModalStatus(() => ({
               isOpen: true,
@@ -126,35 +126,20 @@ function Report({ students, subjects, teacherClassProfile, school, campus }) {
       </div>
 
       {selectedSubject && selectedAcademicCycle ? (
-        <div className="relative overflow-x-auto shadow-md sm:rounded-lg">
-          <table className="w-full text-sm text-left rtl:text-right text-gray-500  mt-5">
+        <div className="relative overflow-x-auto shadow-md sm:rounded-lg mt-10">
+          <table className="w-full text-sm text-left rtl:text-right text-gray-500">
             <thead className="text-xs text-gray-700 uppercase bg-gray-50  ">
               <tr>
                 <th scope="col" className="px-6 py-3">
                   Name
                 </th>
                 {
-                  school.test_types.map((st)=>
-                    <th scope="col" className="px-6 py-3" title={st.name}>
-                  {st.code}
+                 ['MTE','Test','Exam'].sort((a,b)=>b.code < a.code).map((ts)=>
+                    <th scope="col" className="px-6 py-3" title={ts.name}>
+                  {ts.code}
                 </th>
                   )
                 }
-                {/* <th scope="col" className="px-6 py-3">
-                  CA
-                </th>
-                <th scope="col" className="px-6 py-3">
-                  Test
-                </th>
-                <th scope="col" className="px-6 py-3">
-                  Mid-Term Project
-                </th>
-                <th scope="col" className="px-6 py-3">
-                  Mid-Term Exam
-                </th>
-                <th scope="col" className="px-6 py-3">
-                  Exam
-                </th>*/}
                 <th scope="col" className="px-6 py-3">
                   Total
                 </th> 

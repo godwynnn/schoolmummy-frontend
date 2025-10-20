@@ -36,7 +36,7 @@ function AssignSubject() {
   useEffect(() => {
     if (school) {
       setCampusesList(() =>
-        school.teacher_campus_profiles?.map((cp) =>{
+        teacherSchoolProfile.teacher_campus_profiles?.map((cp) =>{
            let campus = school.campuses?.find((c) => c.id == cp.campus)
            return ({
           value: campus.id,

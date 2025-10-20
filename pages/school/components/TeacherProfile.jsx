@@ -33,7 +33,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
     if (school) {
       if (school.teacher_campus_profiles.length > 0) {
         setSchoolCampusProfiles(
-          (current) => school.teacher_campus_profiles
+          (current) => teacherSchoolProfile.teacher_campus_profiles
         );
       }
     }

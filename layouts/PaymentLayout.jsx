@@ -1,28 +1,16 @@
-import React, { useEffect } from "react";
-import { Outlet, useNavigate } from "react-router-dom";
-import { ToastContainer } from "react-toastify";
-import { useLoadingContext } from "../contexts/LoadingContext";
+import { Outlet } from "react-router-dom";
 import Spinner from "../components/Spinner";
-import { useUserContext } from "../contexts/UserContext";
+import { useLoadingContext } from "../contexts/LoadingContext";
 
 function PaymentLayout() {
-  const { isLoading, setIsLoading } = useLoadingContext();
-  const { user } = useUserContext();
-  const navigate = useNavigate();
-  // useEffect(() => {
-  //   setIsLoading(() => true);
-  //   if (user) {
-  //     navigate("/");
-  //     setIsLoading(() => false);
-  //   }
-  //   setIsLoading(() => false);
-  // }, []);
-
+  const { isLoading } = useLoadingContext();
   return (
     <div className="h-full bg-white">
       <div className="p-5">
-       <img src="/images/logo-full-h.png"  className="w-52 md:w-60" alt="" />
+        <img src="/images/logo-full-h.png" className="w-52 md:w-60" alt="" />
       </div>
+      <Spinner loading={isLoading} className={"lg:ml-56"} />
+
       <Outlet></Outlet>
     </div>
   );

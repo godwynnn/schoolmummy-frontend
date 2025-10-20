@@ -8,7 +8,7 @@ export default function ClickableCard({ item, idx, onClick }) {
       <div className="flex items-center space-x-3">
         <item.icon className="w-5 h-5 text-teal-400" />
         <div>
-          <h2 className="text-lg font-semibold text-teal-700">{item.title}</h2>
+          <h2 className="text-md font-medium text-teal-700">{item.title}</h2>
           <p className="text-gray-500 text-xs">{item.desc}</p>
         </div>
       </div>

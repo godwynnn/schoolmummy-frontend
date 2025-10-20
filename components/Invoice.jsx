@@ -1,6 +1,4 @@
-import { ChevronRight } from "@mui/icons-material";
 import { Badge } from "@mui/material";
-import React from "react";
 import LinkButton from "./LinkButton";
 
 function Invoice({ invoice }) {
@@ -8,7 +6,7 @@ function Invoice({ invoice }) {
     <div
       className={`flex w-full flex-wrap items-center gap-4 bg-neutral-50 rounded-xl px-3 py-3 ${
         new Date(invoice.expiry_date).getTime() < new Date().getTime() &&
-        invoice.payment.is_paid == false &&
+        invoice.payment?.is_paid == false &&
         "bg-red-50"
       }`}
     >
@@ -17,9 +15,9 @@ function Invoice({ invoice }) {
       </div> */}
       <div className="flex grow shrink-0 basis-0 flex-col ">
         <span className="grow shrink-0 basis-0 text-body-bold font-body-bold text-default-font">
-          {invoice?.payment.purpose} {" "}
+          {invoice?.purpose} {" "}
           {new Date(invoice.expiry_date).getTime() < new Date().getTime() &&
-            invoice.payment.is_paid == false && (
+            invoice.payment?.is_paid == false && (
               <Badge
                 variant="standard"
                 className="bg-red-100 rounded-full text-red-800 px-2 text-xs py-1"
@@ -38,9 +36,9 @@ function Invoice({ invoice }) {
           </div>
           <div className="flex flex-wrap items-center justify-end gap-4">
             <span className="text-body-bold font-body-bold text-default-font">
-              ₦{invoice?.payment.amount}
+              ₦{invoice?.amount}
             </span>
-            {invoice?.payment.is_paid ? (
+            {invoice?.payment?.is_paid ? (
               <Badge
                 variant="standard"
                 className="bg-green-100 rounded-md text-green-800 px-3 text-sm py-1"
@@ -51,7 +49,7 @@ function Invoice({ invoice }) {
             ) : (
               <LinkButton
                 text={"Pay"}
-                to={`/pay/make-payment/${invoice.payment.reference}`}
+                to={`/pay/make-payment/${invoice.id}`}
                 variant="standard"
                 className="px-1text-green-800 text-sm shadow-md"
                 color="primary"

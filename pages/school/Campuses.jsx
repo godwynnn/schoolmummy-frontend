@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import LinkButton from "../../components/LinkButton";
 import UpgradeWrapper from "../../components/UpgradeWrapper";
@@ -31,7 +32,7 @@ export default function Campuses() {
       {school.campuses?.length > 0 ? (
         <>
           <div className="flex flex-col mt-10">
-            <div className="md:w-md">
+            <div className="flex justify-end">
               <UpgradeWrapper
                 defaultPlan={plan}
                 used={school.campuses?.length}
@@ -41,7 +42,7 @@ export default function Campuses() {
                   { plan: "basic", limit: -1 },
                 ]}
                 element={
-                  <LinkButton
+                  <Button
                     text={"Add campus"}
                     to={`/schools/add-campus/${school?.id}`}
                   />
@@ -49,7 +50,7 @@ export default function Campuses() {
               />
             </div>
             <div className="mt-5">
-              <div className="grid md:grid-cols-3 gap-5 max-w-7xl mx-auto mt-5">
+              <div className="grid md:grid-cols-3 gap-5 max-w-7xl mt-5">
                 {school.campuses.map((campus) => (
                   <CampusCard campus={campus} />
                 ))}
