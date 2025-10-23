@@ -16,7 +16,7 @@ function Teacher() {
   const teacherId = params.id;
   const schoolId = params.sid;
   document.title = `${teacherSchoolProfile?.user.first_name} ${teacherSchoolProfile?.user.first_name} - SchoolMummy`;
-  const { isLoading, setIsLoading } = useLoadingContext();
+  const { setIsLoading } = useLoadingContext();
 
     useEffect(() => {
       submitRequest({
@@ -32,6 +32,7 @@ function Teacher() {
         },
       });
     }, []);
+    console.log(teacherSchoolProfile)
   
 
 

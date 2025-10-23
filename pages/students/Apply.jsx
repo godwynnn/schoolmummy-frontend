@@ -145,8 +145,8 @@ function Apply() {
           </p>
           <p className="">
             You can proceed to make payment of
-            <b>₦payment.amount|floatformat:2|intcomma </b> for{" "}
-            <b>payment.purpose</b>
+            <b>₦payment?.amount|floatformat:2|intcomma </b> for{" "}
+            <b>payment?.purpose</b>
           </p>
 
           <div className="text-center mt-10">

@@ -1,21 +1,27 @@
-import React from 'react'
+import { useEffect, useState } from "react";
 
 function ReportScore({ score }) {
-    return (
+  const [scoreArray, setScoreArry] = useState([]);
 
-        <tr className='border odd:bg-white even:bg-gray-100'>
-            <td className='p-1 border'>{score.subject.name}</td>
-            <td  className='p-1 border'>{score.ca}</td>
-            <td className='p-1 border'>{score.test}</td>
-            <td className='p-1 border'>{score.mid_term_project}</td>
-            <td className='p-1 border'>{score.mid_term_exam}</td>
-            <td className='p-1 border'>{score.final_exam}</td>
-            <td className='p-1 border'>{score.total}</td>
-            <td className='p-1 border'>{score.grade}</td>
-        </tr>
-        
-
-    )
+  useEffect(() => {
+    let scores = [];
+    Object.entries(score.scores).forEach((entry) => {
+      const [key, value] = entry;
+      scores.push({ code: key, score: value });
+    });
+    setScoreArry(scores);
+  }, [score]);
+  
+  return (
+    <tr className="border odd:bg-white even:bg-gray-100">
+      <td className="p-1 border">{score.subject.name}</td>
+      {scoreArray.sort((a,b)=>a.code.localeCompare(b.code)).map((score) => (
+        <td className="">{score.score}</td>
+      ))}
+      <td className="p-1 border">{score.total}</td>
+      <td className="p-1 border">{score.grade}</td>
+    </tr>
+  );
 }
 
-export default ReportScore
+export default ReportScore;

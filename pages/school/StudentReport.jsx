@@ -6,15 +6,14 @@ import { useEffect, useRef, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
-import Report from "../../components/ReportTemplate";
 import ResultMetrics from "../../components/ResultMetrics";
-import { UseStudentsContext } from "../../contexts/school/StudentsContext";
 import { GET } from "../../utils/request";
+import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
+import ReportTemplate from "./components/ReportTemplate";
 
 function StudentReport() {
   const params = useParams();
-  const { studentsProfiles } = UseStudentsContext();
   const studentId = params.stid;
   const reportId = params.rid;
   const schoolId = params.scid;
@@ -47,16 +46,20 @@ function StudentReport() {
   }, [studentId, schoolId]);
 
   // Fetch report
+
   useEffect(() => {
     if (student) {
-      GET({
-        url: "/academy/student/reports",
-        params: { student_id: student.id },
-      }).then((response) => {
-        if (response.reports) {
-          setReport(response.reports.find((r) => r.id == reportId) || null);
-        } else if (response.error) toastMessage("error", response.error);
-      });
+        submitRequest({
+          url: "/academy/student/reports",
+          method: "GET",
+          params: { student_id: studentId, school_id: schoolId },
+          onSuccess: (response) => {
+           setReport(response.reports.find((r) => r.id == reportId) || null);
+          },
+          onError: () => {
+            setReport('');
+          },
+        });
     }
   }, [student, reportId]);
 
@@ -82,7 +85,7 @@ function StudentReport() {
     const reportPdf = new jsPDF({ orientation: "portrait", unit: "px", format: "A4" });
     reportPdf.addImage(reportData, "png", 0, 0, 450, 630);
     reportPdf.save(
-      `${student.user.first_name}-${student.user.last_name}-${report.class.section.name}-${report.class.index}-${report.term.name}-report.pdf`
+      `${student.user.first_name}-${student.user.last_name}-${report.class.name}-${report.academic_cycle.name}-report.pdf`
     );
   };
 
@@ -92,10 +95,13 @@ function StudentReport() {
       value: "preview",
       content: report ? (
         <>
+          <div className="p-2">
+            <div className="flex justify-end">
+
           <Button onClick={downloadPDF} text="Download" icon={<Download />} />
-          <div className="p-5">
+            </div>
             <div className="relative w-[900px] h-[1260px] mt-10" ref={reportRef}>
-              {report.scores.length && student ? <Report report={report} student={student} /> : <p>No report found</p>}
+              {report.scores.length && student ? <ReportTemplate report={report} student={student} /> : <p>No report found</p>}
             </div>
           </div>
         </>
@@ -114,18 +120,18 @@ function StudentReport() {
     <div>
       {student && report ? (
         <>
-          <div className="md:p-3 p-2">
+          <div className="p-2">
             <span className="text-2xl font-semibold">Student Report</span>
             <p className="md:text-sm">
               <span className="font-semibold">{student?.user?.first_name} {student?.user?.last_name}</span>{" "}
-              {report && `- ${report?.class.section.name} ${report?.class.index} - ${report.term.name} ${report.term.session.start_year}/${report.term.session.end_year}`}
+              {report && `- ${report?.class.name} - ${report.academic_cycle.name} ${report.academic_cycle.session.name}`}
             </p>
           </div>
 
-          <div className="mt-5">
+          <div className="">
             <Tabs key={activeTab} value={activeTab} className="w-full">
               <TabsHeader
-                className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-5"
+                className="rounded-none bg-transparent p-0 flex-wrap flex flex-row gap-5"
                 indicatorProps={{ className: "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none" }}
               >
                 {tabsData.map(({ label, value }) => (
@@ -140,9 +146,9 @@ function StudentReport() {
                 ))}
               </TabsHeader>
 
-              <TabsBody>
+              <TabsBody className="mt-5">
                 {tabsData.map(({ value, content }) => (
-                  <TabPanel key={value} value={value} className="">
+                  <TabPanel key={value} value={value} className="p-2">
                     {content}
                   </TabPanel>
                 ))}

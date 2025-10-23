@@ -34,7 +34,7 @@ export default function SchoolLayout({ title }) {
         invoices.filter((invoice) => {
           return (
             new Date(invoice.expiry_date).getTime() < new Date().getTime() &&
-            invoice.payment.is_paid == false
+            invoice.payment?.is_paid == false
           );
         })
       );
@@ -49,12 +49,6 @@ export default function SchoolLayout({ title }) {
       }
     }
   }, [unpaidExpiredInvoices]);
-  // useEffect(() => {
-  //   if (plan != null && !plan) {
-  //     navigate("/upgrade");
-  //   }
-  // },[plan]);
-
 
   const userAccountMenuItems = [
     { title: "Profile", icon: PersonOutline, to: "/account/profile" },

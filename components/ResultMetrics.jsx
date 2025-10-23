@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react'
-import Input from './Input';
-import Button from './Button';
+import { useEffect, useState } from 'react';
+import { useLoadingContext } from '../contexts/LoadingContext';
 import { PUT } from '../utils/request';
 import toastMessage from '../utils/toast';
-import { useLoadingContext } from '../contexts/LoadingContext';
+import Button from './Button';
+import Input from './Input';
 
 function ResultMetrics({report}) {
   const [editReportForm, setEditReportForm] = useState({

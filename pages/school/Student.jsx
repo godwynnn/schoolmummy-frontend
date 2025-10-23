@@ -53,7 +53,7 @@ function Student() {
   }, [schoolProfiles, schoolId]);
 
   useEffect(() => {
-    if (studentProfile && school) {
+    if (studentProfile) {
       document.title = `${studentProfile?.student?.user?.first_name} ${studentProfile?.student?.user?.last_name} - SchoolMummy`;
 
       submitRequest({
@@ -68,7 +68,7 @@ function Student() {
         },
       });
     }
-  }, []);
+  }, [studentProfile]);
 
   // Keep tab in sync with URL
   useEffect(() => {
@@ -113,7 +113,7 @@ function Student() {
           ),
       },
     ]);
-  }, [studentProfile, campus]);
+  }, [studentProfile, campus, reports]);
 
   return (
     <Tabs value={activeTab} onChange={(val) => setActiveTab(val)}>

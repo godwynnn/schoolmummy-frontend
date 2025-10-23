@@ -1,19 +1,35 @@
-import { Outlet } from "react-router-dom";
-import Spinner from "../components/Spinner";
-import { useLoadingContext } from "../contexts/LoadingContext";
+import {
+  CreditCard,
+  PersonOutline
+} from "@mui/icons-material";
+import "react-toastify/dist/ReactToastify.css";
+import Header from "../components/Header";
+import LayoutContainer from "../components/LayoutContainer";
+import { useUserContext } from "../contexts/UserContext";
 
-function PaymentLayout() {
-  const { isLoading } = useLoadingContext();
+export default function PaymentLayout() {
+  const { user } = useUserContext();
+  const menuItems = [
+   {
+            title: "Billing",
+            icon: CreditCard,
+            to: "/account/billing",
+          }
+  ];
+
+  const userAccountMenuItems = [
+    { title: "Profile", icon: PersonOutline, to: "/account/profile" },
+  ];
+
+
   return (
-    <div className="h-full bg-white">
-      <div className="p-5">
-        <img src="/images/logo-full-h.png" className="w-52 md:w-60" alt="" />
-      </div>
-      <Spinner loading={isLoading} className={"lg:ml-56"} />
-
-      <Outlet></Outlet>
-    </div>
+    <>
+      <LayoutContainer
+        className={"p-5"}
+        menuItems={menuItems}
+        Header={Header}
+        userAccountMenuItems={userAccountMenuItems}
+      />
+    </>
   );
 }
-
-export default PaymentLayout;

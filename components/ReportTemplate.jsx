@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
-import ReportScore from "./ReportScore";
-import ReportAttendance from "./ReportAttendance";
-import { ENDPOINT } from "../utils/env";
 import { PersonOutline } from "@mui/icons-material";
+import { useEffect, useState } from "react";
+import { ENDPOINT } from "../utils/env";
+import ReportAttendance from "./ReportAttendance";
+import ReportScore from "./ReportScore";
 
 function ReportTemplate({ report, student}) {
   const [imageUrl, setImageUrl] = useState();
@@ -94,8 +94,8 @@ function ReportTemplate({ report, student}) {
           </div>
           <div className="mt-5">
             <p className="text-center font-semibold text-3xl">
-              {report.term.name} {report.term.session.start_year}/
-              {report.term.session.end_year}
+              {report.academic_cycle?.name} {report.academic_cycle?.session.start_year}/
+              {report.academic_cycle?.session.end_year}
             </p>
           </div>
         </div>
@@ -113,7 +113,7 @@ function ReportTemplate({ report, student}) {
             <div className="w-[50%]">
               <p className="font-semibold">Class:</p>
               <p className="font-18">
-                {report.class.section.name} {report.class.index}
+                {report.class.name}
               </p>
             </div>
             <div className="w-[50%]">
@@ -123,7 +123,7 @@ function ReportTemplate({ report, student}) {
 
             <div className="w-[50%]">
               <p className="font-semibold">Term:</p>
-              <p className="font-18">{report.term.name}</p>
+              <p className="font-18">{report.academic_cycle?.name}</p>
             </div>
           </div>
 
@@ -135,13 +135,15 @@ function ReportTemplate({ report, student}) {
                     <tr>
                       {" "}
                       <th className="p-1 border">SUBJECT</th>
-                      <th className="p-1 border">CA</th>
-                      <th className="p-1 border">TEST</th>
-                      <th className="p-1 border">MT-P</th>
-                      <th className="p-1 border">MT-E</th>
-                      <th className="p-1 border">EXAM</th>
-                      <th className="p-1 border">TOTAL</th>
-                      <th className="p-1 border">GRADE</th>
+                      {
+                 report.school.test_types?.sort((a,b)=>a.code.localeCompare(b.code)).map((ts)=>
+                    <th scope="col" className="px-6 py-3 uppercase" title={ts.name}>
+                  {ts.code}
+                </th>
+                  )
+                }
+                  <th className="p-1 border">TOTAL</th>
+                  <th className="p-1 border">GRADE</th>
                     </tr>
                   </thead>
                   <tbody className="">
@@ -237,7 +239,7 @@ function ReportTemplate({ report, student}) {
               <p className="m-0">
                 {" "}
                 <span className="">
-                  {report.class.section.name.includes("seconday")
+                  {report.class?.name.includes("seconday")
                     ? "Principle"
                     : "Head Teacher"}
                 </span>

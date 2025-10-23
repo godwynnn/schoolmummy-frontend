@@ -27,7 +27,7 @@ export default function AILayout({ title }) {
         invoices.filter((invoice) => {
           return (
             new Date(invoice.expiry_date).getTime() < new Date().getTime() &&
-            invoice.payment.is_paid == false
+            invoice.payment?.is_paid == false
           );
         })
       );

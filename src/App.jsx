@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Toaster } from "react-hot-toast";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import ConfirmDialog from "../components/ConfirmDialog";
@@ -113,6 +114,7 @@ function App() {
 
           <ConfirmDialog />
           <ToastContainer />
+          <Toaster position="top-center" />
           <ModalDialog />
           <CustomSnackBar />
         </BrowserRouter>
@@ -120,7 +122,5 @@ function App() {
     </div>
   );
 }
-
-
 
 export default App;

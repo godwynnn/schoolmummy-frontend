@@ -83,7 +83,7 @@ function AddStudent() {
             message: "Student added",
           }));
           setSchoolProfiles((current) => response.profiles);
-          navigate(`/schools/campus/${school?.id}/${AddStudentForm?.campus}`);
+          navigate(`/schools/${school?.id}/student/profile/${response.student_school_profile.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

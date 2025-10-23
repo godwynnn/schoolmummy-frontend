@@ -1,17 +1,17 @@
-import React, { useEffect, useRef, useState } from "react";
 import { Download } from "@mui/icons-material";
 import html2canvas from "html2canvas-pro";
 import jsPDF from "jspdf";
-import { useUserContext } from "../../contexts/UserContext";
-import Button from "../../components/Button";
+import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
-import Input from "../../components/Input";
+import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import toastMessage from "../../utils/toast";
-import { PUT } from "../../utils/request";
+import Input from "../../components/Input";
 import ReportTemplate from "../../components/ReportTemplate";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useReportsContext } from "../../contexts/student/ReportContext";
+import { useUserContext } from "../../contexts/UserContext";
+import { PUT } from "../../utils/request";
+import toastMessage from "../../utils/toast";
 
 function Report() {
   const { user, setUser } = useUserContext();
@@ -27,7 +27,7 @@ function Report() {
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
   const { setIsLoading } = useLoadingContext();
 
-  document.title = `${report?.class?.section?.name} ${report?.class?.index} Report - SchoolMummy`;
+  document.title = `${report?.class?.name} Report - SchoolMummy`;
   useEffect(() => {
     let emptyFields = 0;
     Object.entries(attachPinForm).forEach((entry) => {
@@ -94,13 +94,11 @@ function Report() {
       <div className="mt-5">
         {!report?.campus?.school.require_report_pin || report?.pin ? (
           <>
-            <div className=" ">
+                      <div className="flex justify-end">
+
               <Button
                 onClick={() => downloadPDF()}
                 text={"Download"}
-                className={
-                  "bg-blue-500 hover:bg-blue-600 text-white font-semibold cursor-pointer"
-                }
                 icon={<Download />}
               ></Button>
             </div>

@@ -1,31 +1,6 @@
-import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
-import {
-  CreditCard,
-  HelpOutline,
-  Login,
-  Logout,
-  Menu,
-  Person,
-  PersonOutline,
-  ShoppingCart,
-} from "@mui/icons-material";
-import { Link } from "react-router-dom";
 
 // import { UseCartContext } from '../contexts/CartContext';
-import {
-  BuildingOfficeIcon,
-  ComputerDesktopIcon,
-  CreditCardIcon,
-  HomeIcon,
-  PowerIcon,
-  ShoppingBagIcon,
-  TableCellsIcon,
-  UserCircleIcon,
-  UserIcon,
-} from "@heroicons/react/24/outline";
 import { useUserContext } from "../../contexts/UserContext";
-import { logout } from "../../utils/auth";
-import Ping from "../Ping";
 import MobileSideBar from "../MobileSideBar";
 import UserAccountMenu from "../UserAccountMenu";
 
@@ -39,6 +14,8 @@ export default function Header({ menuItems, userAccountMenuItems }) {
     >
       <MobileSideBar menuItems={menuItems} ></MobileSideBar>
       <div className="flex flex-1 items-center ">
+                <div className=" rounded-full text-xs p-1 text-gray-600 px-2 bg-teal-50">Beta</div>
+
       <UserAccountMenu menuItems={userAccountMenuItems} />
 
       </div>

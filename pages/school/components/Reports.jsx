@@ -134,7 +134,7 @@ function Report({ students, subjects, teacherClassProfile, school, campus }) {
                   Name
                 </th>
                 {
-                 ['MTE','Test','Exam'].sort((a,b)=>b.code < a.code).map((ts)=>
+                 school.test_types?.sort((a,b)=>a.code.localeCompare(b.code)).map((ts)=>
                     <th scope="col" className="px-6 py-3" title={ts.name}>
                   {ts.code}
                 </th>

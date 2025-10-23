@@ -125,7 +125,7 @@ function AddScore({
         </div>
       </div>
       <div className="grid grid-cols-2  md:grid-cols-3 gap-3 mt-3">
-        {school.test_types.map((st) => (
+        {school.test_types?.sort((a,b)=>a.code.localeCompare(b.code)).map((st) => (
           <div>
             <label
               for="mid_term_project"

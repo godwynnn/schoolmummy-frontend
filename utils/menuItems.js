@@ -38,11 +38,11 @@ export const menuItems = (group) => {
       {
         title: "E-Classroom",
         icon: GraduationCap,
-        to: "/student/classroom",
+        to: "/student/comingsoon",
       },
       { title: "Community", icon: Users, to: "/community" },
       { title: "CBT", icon: Monitor, to: "/student/comingsoon" },
-      { title: "AI", icon: Bot, to: "/ai" },
+      { title: "AI", icon: Bot, to: "/student/comingsoon" },
     ];
   }
 };

@@ -57,10 +57,10 @@ function Plan({ name, price, features }) {
     //         setIsLoading(() => true);
     //         POST({
     //           url: "/pay/subscribe",
-    //           body: { reference: response.payment.reference },
+    //           body: { reference: response.payment?.reference },
     //         }).then((response) => {
     //           if (response.status == "success") {
-    //             navigate(`/pay/make-payment/${response.payment.reference}`);
+    //             navigate(`/pay/make-payment/${response.payment?.reference}`);
     //           } else if (response.error) {
     //             toastMessage("error", response.error);
     //           }

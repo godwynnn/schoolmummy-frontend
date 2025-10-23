@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import NotFound from "../../components/NotFound";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { submitRequest } from "../../utils/submitRequest";
-import toastMessage from "../../utils/toast";
 import PaymentOptions from "./components/PaymentOptions";
 
 const MakePayment = () => {
@@ -13,6 +13,7 @@ const MakePayment = () => {
   const { isLoading, setIsLoading } = useLoadingContext();
   const { user } = useUserContext();
   const { iid: invoiceId } = useParams();
+
 
   document.title = "Pay - SchoolMummy";
 
@@ -28,12 +29,12 @@ const MakePayment = () => {
           setInvoice(response.invoice);
         } else {
           setInvoice(false);
-          toastMessage("Unable to fetch invoice details.", "error");
+         toast.error("Unable to fetch invoice details.", "error");
         }
       },
       onError: () => {
         setInvoice(false);
-        toastMessage("Unable to fetch invoice details.", "error");
+        toast.error("Unable to fetch invoice details.", "error");
       },
     });
   }, [invoiceId, setIsLoading]);
@@ -58,8 +59,9 @@ const MakePayment = () => {
                   Amount: <b>{invoice.amount}</b>
                 </p>
                 <p className="text-gray-600 text-sm">
-                  Reference: {invoice.id}
+                  Reference: 
                 </p>
+                <p className="break-all text-sm">{invoice.id}</p>
                 {invoice.payment?.status === "success" && (
                   <p className="text-green-600 font-medium mt-2">
                     ✅ This invoice has already been paid.

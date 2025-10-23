@@ -1,8 +1,8 @@
+import toast from "react-hot-toast";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import flutterwaveLogo from "../../../src/assets/flutterwave.png";
 import paystackLogo from "../../../src/assets/paystack.png";
 import { submitRequest } from "../../../utils/submitRequest";
-import toastMessage from "../../../utils/toast";
 
 const PaymentOptions = ({
   amount,
@@ -28,22 +28,22 @@ const PaymentOptions = ({
         data:
           processor === "paystack"
             ? { reference: res.reference }
-            : { transaction_id:res.tx_ref },
+            : { transaction_id: res.transaction_id || res.tx_ref, reference:res.tx_ref},
             setIsLoading,
       });
 
       if (response?.status === "success") {
-        alert("Payment verified successfully!", "success");
+        toast.success("Payment verified successfully!");
 
         // 🔄 Reload invoice data after successful verification
         if (typeof reloadInvoice === "function") {
           await reloadInvoice();
         }
       } else {
-        alert(response.error);
+        toast.error(response.error);
       }
     } catch (error) {
-      alert("Verification failed. Please contact support.", "error");
+      toast.error("Verification failed. Please contact support.");
     }
   };
 
@@ -66,19 +66,19 @@ const PaymentOptions = ({
           amount: amount * 100,
           ref: response.reference,
           callback: function (res) {
-            toastMessage("Payment successful!", "success");
+            toast.success("Payment successful!");
             onPaymentSuccess(res, "paystack");
           },
           onClose: function () {
-            toastMessage("Payment window closed.", "info");
+          
           },
         });
         handler.openIframe();
       } else {
-        toastMessage("Failed to initialize Paystack payment.", "error");
+        toast.error("Failed to initialize Paystack payment?.");
       }
     } catch (error) {
-      toastMessage("Unable to start Paystack payment.", "error");
+      toast.error("Unable to start Paystack payment?.");
     }
   };
 
@@ -112,21 +112,21 @@ const PaymentOptions = ({
           },
           callback: function (res) {
             if (res.status === "successful") {
-              toastMessage("Payment successful!", "success");
+              toast.success("Payment successful!");
               onPaymentSuccess(res, "flutterwave");
             } else {
-              toastMessage("Payment not completed.", "warning");
+              toast.error("Payment not completed.");
             }
           },
           onclose: function () {
-            toastMessage("Payment modal closed.", "info");
+          
           },
         });
       } else {
-        toastMessage("Failed to initialize Flutterwave payment.", "error");
+        toast.error("Failed to initialize Flutterwave payment?.");
       }
     } catch (error) {
-      toastMessage("Unable to start Flutterwave payment.", "error");
+      toast.error("Unable to start Flutterwave payment?.");
     }
   };
 
@@ -138,7 +138,7 @@ const PaymentOptions = ({
       <button
         onClick={handlePaystackPayment}
         disabled={isLoading}
-        className="flex items-center justify-center w-full bg-[#0A4D8C] hover:bg-[#093B6A] text-white py-2 rounded-lg transition-all gap-2"
+        className="flex items-center justify-center w-full bg-[#0A4D8C] hover:bg-[#093B6A] text-white py-2 rounded-lg transition-all gap-2 cursor-pointer"
       >
         <img src={paystackLogo} alt="Paystack" className="h-5" />
         <span>Pay with Paystack</span>
@@ -147,7 +147,7 @@ const PaymentOptions = ({
       <button
         onClick={handleFlutterwavePayment}
         disabled={isLoading}
-        className="flex items-center justify-center w-full bg-[#FF9E0F] hover:bg-[#E68C00] text-white py-2 rounded-lg transition-all gap-2"
+        className="flex items-center justify-center w-full bg-[#FF9E0F] hover:bg-[#E68C00] text-black py-2 rounded-lg transition-all gap-2 cursor-pointer"
       >
         <img src={flutterwaveLogo} alt="Flutterwave" className="h-5" />
         <span>Pay with Flutterwave</span>

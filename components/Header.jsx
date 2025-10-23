@@ -11,7 +11,7 @@ export default function Header({ menuItems, userAccountMenuItems, hideSideBar, r
         {
           rightComponent && <div className="text-xs  flex items-center ml-10 md:ml-0">{rightComponent}</div>
         }
-  
+        <div className=" rounded-full text-xs p-1 text-gray-600 px-2 bg-teal-50">Beta</div>
         <UserAccountMenu menuItems={userAccountMenuItems} />
       </div>
     </div>
