@@ -16,7 +16,7 @@ function SideMenu({ menuItems }) {
           <li key={index}>
             <Link
               to={item.to}
-              className={`flex flex-row items-center gap-2 w-[200px] rounded-full p-2 px-4 relative transition-all duration-200 
+              className={`flex flex-row items-center gap-2 w-[200px] rounded-full p-1 px-4 relative transition-all duration-200 
                 ${isActive ? "bg-teal-50 font-semibold" : "hover:bg-teal-50"}`}
             >
               {Icon && (
@@ -34,7 +34,7 @@ function SideMenu({ menuItems }) {
                 {item.title}
               </span>
               {
-                item.to.includes('comingsoon') ? <span className="absolute text-teal-600 bottom-0 font-normal right-4 text-[10px]">coming soon</span> : ''
+                item.to.includes('comingsoon') ? <span className="absolute text-teal-600 bottom-0 font-normal right-4 text-[8px]">coming soon</span> : ''
               }
             </Link>
           </li>

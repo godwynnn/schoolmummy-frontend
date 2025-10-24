@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import CircularLoading from "../../../components/CircularLoading";
-import { useSubjectsContext } from "../../../contexts/SubjectsContext";
-import { useTeacherProfilesContext } from "../../../contexts/teacher/TeacherProfiles";
-import AssignmentForm from "./AssignmentForm";
+import CircularLoading from "../../components/CircularLoading";
+import { useSubjectsContext } from "../../contexts/SubjectsContext";
+import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
+import AssignmentForm from "./components/AssignmentForm";
 
 function CreateAssignment() {
   const { teacherProfiles } = useTeacherProfilesContext();

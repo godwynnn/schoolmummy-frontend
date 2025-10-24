@@ -18,12 +18,12 @@ export default function SchoolLayout({ title }) {
   const { plan, setPlan } = usePlanContext();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    if (user.is_student) {
-      navigate("/");
-      toastMessage("error", "You cannot access the requested page");
-    }
-  }, [user]);
+  // useEffect(() => {
+  //   if (user.is_student) {
+  //     navigate("/");
+  //     toastMessage("error", "You cannot access the requested page");
+  //   }
+  // }, [user]);
 
   const { invoices } = UseInvoicesContext();
   const [unpaidExpiredInvoices, setUnpaidExpiredInvoices] = useState(null);

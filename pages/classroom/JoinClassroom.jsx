@@ -1,11 +1,9 @@
-import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { useUserContext } from "../../../contexts/UserContext";
-import Button from "../../../components/Button";
-import CircularLoading from "../../../components/CircularLoading";
-import { useSnackBarContext } from "../../../contexts/SnackBarContext";
-import { submitRequest } from "../../../utils/submitRequest";
+import Button from "../../components/Button";
+import CircularLoading from "../../components/CircularLoading";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useSnackBarContext } from "../../contexts/SnackBarContext";
+import { useUserContext } from "../../contexts/UserContext";
+import { submitRequest } from "../../utils/submitRequest";
 
 export default function JoinClassroom({ classroom, setClassroom }) {
   const { user } = useUserContext();

@@ -2,7 +2,6 @@ import { Check, DirectionsWalk } from "@mui/icons-material";
 import { getDistance } from "geolib";
 import { useEffect, useState } from "react";
 import { useGeolocated } from "react-geolocated";
-import AttendanceItem from "../../components/AttendanceItem";
 import CircularLoading from "../../components/CircularLoading";
 import CustomSelect from "../../components/CustomSelect";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
@@ -10,6 +9,7 @@ import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
+import AttendanceItem from "./components/AttendanceItem";
 
 function Attendance() {
   const { setConfirmStatus } = useConfirmContext();

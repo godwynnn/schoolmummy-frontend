@@ -1,14 +1,13 @@
-import React from "react";
-import LinkButton from "../LinkButton";
-import Button from "../Button";
+import { XMarkIcon } from "@heroicons/react/24/outline";
+import { useNavigate } from "react-router-dom";
+import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
-import { useNavigate } from "react-router-dom";
-import { XMarkIcon } from "@heroicons/react/24/outline";
-import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
+import Button from "../Button";
 import InfoCard from "../InfoCard";
+import LinkButton from "../LinkButton";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
@@ -71,7 +70,7 @@ function StudentProfile({ studentProfile, school, teacher_is_admin }) {
               {studentProfile?.user?.last_name}
             </h2>
             <p className="text-gray-600">
-              {studentProfile.current_class?.section.name}{" "}
+              {studentProfile.current_class?.name}{" "}
               {studentProfile.current_class?.index}
             </p>
           </div>

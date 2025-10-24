@@ -1,6 +1,5 @@
 
 import { CloseOutlined } from "@mui/icons-material";
-import React from "react";
 
 function AttendanceItem({ attendance }) {
   return (

@@ -1,37 +1,36 @@
-import React from "react";
-import { Route, Routes } from "react-router-dom";
+import { Route } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
-import ComingSoon from "../pages/ComingSoon";
-import StudentLayout from "../layouts/StudentLayout";
-import StudentProfile from "../pages/students/StudentProfile";
-import SelectSchool from "../pages/students/SelectSchool";
-import Apply from "../pages/students/Apply";
-import Admission from "../pages/students/Admission";
-import StudentDashboard from "../pages/students/SudentDashboard";
-import Reports from "../pages/students/Reports";
-import PageNotFound from "../pages/PageNotFound";
-import Report from "../pages/students/Report";
-import Classroom from "../pages/students/Classroom";
 import ClassRoomLayout from "../layouts/StudentClassroomLayout";
+import StudentLayout from "../layouts/StudentLayout";
+import ComingSoon from "../pages/ComingSoon";
+import PageNotFound from "../pages/PageNotFound";
+import Admission from "../pages/students/Admission";
+import Apply from "../pages/students/Apply";
 import Chat from "../pages/students/Chat";
-import StudentAssignmentsList from "../pages/students/classroom/StudentAssignmentsList";
 import StudentAssignmentDetails from "../pages/students/classroom/StudentAssignmentDetails";
+import StudentAssignmentsList from "../pages/students/classroom/StudentAssignmentsList";
+import Classrooms from "../pages/students/Classrooms";
+import Report from "../pages/students/Report";
+import Reports from "../pages/students/Reports";
+import SelectSchool from "../pages/students/SelectSchool";
+import StudentProfile from "../pages/students/StudentProfile";
+import StudentDashboard from "../pages/students/SudentDashboard";
 
 const StudentRoutes = (
   <>
     <Route
-      path="/student"
+      path="/"
       element={<Authenticator element={<StudentLayout />} />}
     >
       <Route path="reports" element={<Reports />} />
+      <Route path="report/:id" element={<Report />} />
       <Route index element={<StudentDashboard />} />
       <Route path="dashboard" element={<StudentDashboard />} />
-      <Route path="report/:id" element={<Report />} />
       <Route path="admission" element={<Admission />} />
       <Route path="apply/:id" element={<Apply />} />
       <Route path="select-school" element={<SelectSchool />} />
       <Route path="profile" element={<StudentProfile />} />
-      <Route path="classroom" element={<Classroom />} />
+      <Route path="classrooms" element={<Classrooms />} />
       <Route path="classroom/assignments" element={<StudentAssignmentsList />} />
       <Route path="classroom/assignment/:asid" element={<StudentAssignmentDetails />} />
       <Route path="comingsoon" element={<ComingSoon />} />

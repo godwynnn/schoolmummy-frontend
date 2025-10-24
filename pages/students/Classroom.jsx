@@ -1,4 +1,4 @@
-import { MessageOutlined, Task, TaskAlt } from "@mui/icons-material";
+import { MessageOutlined, Task } from "@mui/icons-material";
 import { Link } from "react-router-dom";
 import { useStudentProfileContext } from "../../contexts/student/StudentContext";
 
@@ -12,7 +12,7 @@ export default function Classroom() {
         </div>
         <div>
           <div className="text-lg font-semibold">
-            {studentProfile?.class.section.name} {studentProfile?.class.index}
+            {studentProfile?.class.name}
           </div>
           <div className="text-xs text-gray-500">
             {studentProfile?.school.name}

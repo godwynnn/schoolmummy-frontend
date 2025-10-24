@@ -1,14 +1,17 @@
-import { AddOutlined } from "@mui/icons-material";
+import { Plus, Users } from "lucide-react";
+import toast from "react-hot-toast";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
+import { useSchoolProfilesContext } from "../../../contexts/school/SchoolProfilesContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
-function TeacherAddClassCard({ classroom, cls, profile, setClassroom }) {
+function TeacherAddClassCard({ classroom, cls, teacherSchoolProfile, setClassroom }) {
   const { setIsLoading } = useLoadingContext();
   const { setSnackBarContext } = useSnackBarContext();
   const { setModalStatus } = useModalContext();
+  const {schoolProfiles} = useSchoolProfilesContext()
 
   const submitAddClass = () => {
     submitRequest({
@@ -17,8 +20,8 @@ function TeacherAddClassCard({ classroom, cls, profile, setClassroom }) {
       data: {
         classroom_id: classroom.id,
         class_id: cls.class.id,
-        school_id: profile.id,
-        campus_id: cls.campus.id,
+        school_id: cls.school,
+        campus_id: cls.campus,
       },
       setIsLoading,
       onSuccess: (response) => {
@@ -27,14 +30,11 @@ function TeacherAddClassCard({ classroom, cls, profile, setClassroom }) {
             isOpen: false,
             content: "",
           }));
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: `${
+       toast.success(`${
               response.count
                 ? response.count + ` student${response.count == 1 ? "" : "s"} added`
                 : "No student was added"
-            }`,
-          }));
+            }`)
           setClassroom(response.classroom);
         }
       },
@@ -46,20 +46,20 @@ function TeacherAddClassCard({ classroom, cls, profile, setClassroom }) {
       },
     });
   };
-
   return (
     <div className="py-2 px-5 hover:bg-gray-100 flex justify-between items-center rounded-xl flex-wrap">
       <div>
-        <p>
-          {cls.class.section.name} {cls.class.index}
+        <p className="">
+          {cls.class.name}
         </p>
-        <p className="text-xs text-gray-600 text-ellipsis truncate w-[95%]">
-          {cls.campus.name} - {profile.name}
+        <p className="text-xs text-gray-600 text-ellipsis ">
+          {schoolProfiles?.find((sp)=>sp.id == cls.school).campuses?.find((c)=>c.id == cls.campus)?.name} - {schoolProfiles?.find((sp)=>sp.id == cls.school).name}
         </p>
       </div>
-      <div>
+      <div className="flex justify-between items-center gap-2" >
+        <div className="flex justify-between items-center"><Users className="text-teal-500 h-4"/> {cls.students.length}</div>
         <span className="flex items-center justify-center h-10 w-10 hover:bg-teal-100 cursor-pointer rounded-full">
-          <AddOutlined className="text-teal-500" onClick={submitAddClass} />
+       {cls.students.length  ? <Plus className="text-teal-500" onClick={submitAddClass} /> : <Plus className="text-gray-300" onClick={()=>toast.error('No students in this class')} />}
         </span>
       </div>
     </div>

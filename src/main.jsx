@@ -11,6 +11,7 @@ import { InvoicesContextProvider } from "../contexts/InvoicesContext.jsx";
 import LoadingContextProvider from "../contexts/LoadingContext.jsx";
 import { ModalContextProvider } from "../contexts/ModalContext.jsx";
 import { NavContextProvider } from "../contexts/NavContext.jsx";
+import { SchoolProfilesContextProvider } from "../contexts/school/SchoolProfilesContext.jsx";
 import { SessionsContextProvider } from "../contexts/SessionsContext.jsx";
 import { SnackBarContextProvider } from "../contexts/SnackBarContext.jsx";
 import { SubjectsContextProvider } from "../contexts/SubjectsContext.jsx";
@@ -22,6 +23,8 @@ createRoot(document.getElementById("root")).render(
   <StrictMode>
     <UserContextProvider>
       <TestTypesContextProvider>
+            <SchoolProfilesContextProvider>
+        
         <DashboardContextProvider>
           <InvoicesContextProvider>
             <SubjectsContextProvider>
@@ -47,6 +50,7 @@ createRoot(document.getElementById("root")).render(
             </SubjectsContextProvider>
           </InvoicesContextProvider>
         </DashboardContextProvider>
+        </SchoolProfilesContextProvider>
       </TestTypesContextProvider>
     </UserContextProvider>
   </StrictMode>

@@ -1,13 +1,13 @@
 import {
-    Tab,
-    TabPanel,
-    Tabs,
-    TabsBody,
-    TabsHeader,
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
 import {
-    DeleteOutline,
-    MoreVertOutlined
+  DeleteOutline,
+  MoreVertOutlined
 } from "@mui/icons-material";
 import PersonAddIcon from "@mui/icons-material/PersonAdd";
 import { Button, Dropdown, DropdownItem } from "flowbite-react";
@@ -25,9 +25,9 @@ import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { useUserContext } from "../../../contexts/UserContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
-import InviteParticipants from "../../classroom/components/InviteParticipants";
 import JoinClassroom from "../../classroom/components/JoinClassroom";
-import Participants from "../../classroom/components/Participants";
+import InviteParticipants from "./InviteParticipants";
+import Participants from "./Participants";
 
 export default function Classroom() {
   const { setConfirmStatus } = useConfirmContext();
@@ -48,7 +48,6 @@ export default function Classroom() {
   const [activeTab, setActiveTab] = useState(initialTab);
   const {schoolProfiles} = useSchoolProfilesContext()
 
-  console.log(schoolProfiles)
   // --- dropdown state & outside click handling ---
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
@@ -63,6 +62,10 @@ export default function Classroom() {
   }, []);
 
   document.title = `${classroom?.name || "Classroom"} - SchoolMummy`;
+
+  
+
+    
 
   // --- fetch classroom (keeps your original API call) ---
   useEffect(() => {
@@ -219,7 +222,7 @@ export default function Classroom() {
                           setModalStatus(() => ({
                             isOpen: true,
                             content: (
-                              <InviteParticipants classroom={classroom} />
+                              <InviteParticipants classroom={classroom} schoolProfiles={schoolProfiles} setClassroom={setClassroom} />
                             ),
                             title: "Invite Participant",
                           }))

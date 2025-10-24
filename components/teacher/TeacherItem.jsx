@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
@@ -29,7 +28,7 @@ function TeacherItem({ teacher, campus }) {
               {teacher.first_name} {teacher.last_name}
             </p>
             <p className="text-sm text-gray-500 truncate ">
-              {/* {teacher.current_class.section.name} {teacher.current_class.index} */}
+              {/* {teacher.current_class.name} */}
             </p>
           </div>
         </div>

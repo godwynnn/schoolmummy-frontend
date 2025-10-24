@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from "react";
-import CircularLoading from "../../../components/CircularLoading";
-import ClassroomCard from "../components/ClassRoomCard";
-import { submitRequest } from "../../../utils/submitRequest";
-import { useLoadingContext } from "../../../contexts/LoadingContext";
-import toastMessage from "../../../utils/toast";
-import { useUserContext } from "../../../contexts/UserContext";
-import Button from "../../../components/Button";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+import Button from "../../components/Button";
+import CircularLoading from "../../components/CircularLoading";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useUserContext } from "../../contexts/UserContext";
+import { submitRequest } from "../../utils/submitRequest";
+import ClassroomCard from "../classroom/components/ClassRoomCard";
 
 function Classrooms() {
   const [classroooms, setClassrooms] = useState(null);
@@ -22,21 +22,21 @@ function Classrooms() {
 
       },
       onError: (err) => {
-        toastMessage("error", err?.error || "Failed to load classrooms");
+        toast.error(err?.error || "Failed to load classrooms");
       },
     });
   }, []);
 
   return (
-    <section className="md:p-5 p-2">
+    <section className="p-2">
       <div className="container pb-3 ">
-        <span className="text-2xl font-semibold">E-Classrooms</span>
+        <span className="text-gray-600 font-semibold">E-Classrooms</span>
       </div>
       <div className="mt-10">
         <div className="mt-10 w-full">
           {classroooms != null ? (
            classroooms?.length > 0 ? (
-              <div className="grid md:grid-cols-2 gap-2 max-w-7xl mx-auto">
+              <div className="grid md:grid-cols-3 gap-2 max-w-7xl">
                 {classroooms?.map((classroom, index) => (
                   <ClassroomCard classroom={classroom} key={classroom.id} />
                 ))}

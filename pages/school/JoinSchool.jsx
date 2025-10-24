@@ -1,17 +1,10 @@
-import React, { useEffect, useState } from "react";
-import { useUserContext } from "../../contexts/UserContext";
-import Link from "../../components/LinkButton";
-import Input from "../../components/Input";
-import Button from "../../components/Button";
-import CustomSelect from "../../components/CustomSelect";
-import { GET, POST } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import { useSchoolProfilesContext } from "../../contexts/teacher/SchoolsContext";
-import { useNavigate } from "react-router-dom";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import JoinSchoolCard from "../../components/teacher/JoinSchoolCard";
-import filterData from "../../utils/filterList";
+import { useEffect, useState } from "react";
 import SearchInput from "../../components/SearchInput";
+import JoinSchoolCard from "../../components/teacher/JoinSchoolCard";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useUserContext } from "../../contexts/UserContext";
+import { GET } from "../../utils/request";
+import toastMessage from "../../utils/toast";
 
 function JoinSchool() {
   const { user, setUser } = useUserContext();

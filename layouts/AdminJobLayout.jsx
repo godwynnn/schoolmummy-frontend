@@ -1,32 +1,26 @@
-import React, { useEffect } from "react";
-import { Outlet, useNavigate } from "react-router-dom";
-import "react-toastify/dist/ReactToastify.css";
-import { useUserContext } from "../contexts/UserContext";
-import toastMessage from "../utils/toast";
-import { usePlanContext } from "../contexts/PlanContext";
-import { GET } from "../utils/request";
-import Header from "../components/Header";
-import LayoutContainer from "../components/LayoutContainer";
 import {
   BriefcaseIcon,
-  BuildingOfficeIcon,
-  HomeIcon,
-  UserGroupIcon,
-  UserPlusIcon,
+  UserPlusIcon
 } from "@heroicons/react/24/outline";
-import { CreditCard, GamepadOutlined, PersonOutline } from "@mui/icons-material";
+import { CreditCard, PersonOutline } from "@mui/icons-material";
+import { useNavigate } from "react-router-dom";
+import "react-toastify/dist/ReactToastify.css";
+import Header from "../components/Header";
+import LayoutContainer from "../components/LayoutContainer";
+import { usePlanContext } from "../contexts/PlanContext";
+import { useUserContext } from "../contexts/UserContext";
 
 function AdminJobLayout() {
   const { user } = useUserContext();
   const { plan, setPlan } = usePlanContext();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    if (!user.is_admin) {
-      navigate("/");
-      toastMessage("error", "You cannot access the requested page");
-    }
-  }, [user]);
+  // useEffect(() => {
+  //   if (!user.is_admin) {
+  //     navigate("/");
+  //     toastMessage("error", "You cannot access the requested page");
+  //   }
+  // }, [user]);
 
   // useEffect(() => {
   //   if (plan != null && !plan) {

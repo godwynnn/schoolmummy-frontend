@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from "react";
 import { Button, Card } from "flowbite-react";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { GET } from "../../../utils/request";
-import toastMessage from "../../../utils/toast";
-import CircularLoading from "../../../components/CircularLoading";
-import { submitRequest } from "../../../utils/submitRequest";
-import { useLoadingContext } from "../../../contexts/LoadingContext";
+import CircularLoading from "../../components/CircularLoading";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import { submitRequest } from "../../utils/submitRequest";
+import toastMessage from "../../utils/toast";
 
 export default function TeacherAssignmentsList() {
   const [assignments, setAssignments] = useState(null);

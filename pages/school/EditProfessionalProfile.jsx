@@ -1,38 +1,32 @@
-import React from "react";
-import { useModalContext } from "../../contexts/ModalContext";
-import Button from "../../components/Button";
-import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
-import EditAboutMe from "../../components/teacher/EditAboutMe";
-import CircularLoading from "../../components/CircularLoading";
-import UploadIntroVideo from "../../components/teacher/UploadIntroVideo";
-import { ENDPOINT } from "../../utils/env";
 import {
-  AddPhotoAlternateOutlined,
-  BookOnline,
+  AtSymbolIcon,
+  DocumentCheckIcon,
+  LinkIcon,
+  VideoCameraIcon
+} from "@heroicons/react/24/outline";
+import {
   BookOutlined,
   FacebookRounded,
   ImageOutlined,
   InfoOutline,
   Instagram,
   LinkedIn,
-  PictureAsPdfOutlined,
-  Videocam,
+  PictureAsPdfOutlined
 } from "@mui/icons-material";
-import {
-  AtSymbolIcon,
-  DocumentCheckIcon,
-  LinkIcon,
-  UserIcon,
-  VideoCameraIcon,
-} from "@heroicons/react/24/outline";
-import UploadResume from "../../components/teacher/UploadResume";
-import PDFURLViewer from "../../components/PDFURLViewer";
+import Button from "../../components/Button";
+import CircularLoading from "../../components/CircularLoading";
 import PDFURLThumbnail from "../../components/PDFURLThumbnail";
+import EditAboutMe from "../../components/teacher/EditAboutMe";
 import EditSocial from "../../components/teacher/EditSocial";
-import EditUsername from "../../components/teacher/EditUsername";
-import { useUserContext } from "../../contexts/UserContext";
 import EditSubjects from "../../components/teacher/EditSubjects";
+import EditUsername from "../../components/teacher/EditUsername";
 import UploadCoverPhoto from "../../components/teacher/UploadCoverPhoto";
+import UploadIntroVideo from "../../components/teacher/UploadIntroVideo";
+import UploadResume from "../../components/teacher/UploadResume";
+import { useModalContext } from "../../contexts/ModalContext";
+import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
+import { useUserContext } from "../../contexts/UserContext";
+import { ENDPOINT } from "../../utils/env";
 
 function EditProfessionalProfile() {
   const { teacherProfiles, setTeacherProfiles } = useTeacherProfilesContext();

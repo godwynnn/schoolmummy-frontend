@@ -33,7 +33,7 @@ function TeacherItem({ teacher, school }) {
             </p>
 
             {/* <p className="text-sm text-gray-500 truncate ">
-                {teacher.current_class.section.name} {teacher.current_class.index}
+                {teacher.current_class.name}
               </p> */}
           </div>
         </div>

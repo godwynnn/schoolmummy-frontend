@@ -1,13 +1,13 @@
 
-import { PersonOutline } from "@mui/icons-material";
 import { Link } from "react-router-dom";
-import { useUserContext } from "../../../contexts/UserContext";
 import CustomBadge from "../../../components/CustomBadge";
+import { useUserContext } from "../../../contexts/UserContext";
+
 
 function ClassroomCard({ classroom }) {
   const {user} = useUserContext()
   return (
-    <div className="rounded-xl relative bg-gray-50 hover:bg-gray-100
+    <div className="rounded-xl relative bg-teal-50 hover:bg-teal-100
     border-neutral-100 border ">
       <Link to={`/e-classrooms/${classroom?.id}`} className="text-black block lg:p-6 p-5 ">
         <div className="flex flex-col gap-1">

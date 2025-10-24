@@ -1,10 +1,9 @@
-import React, { useEffect } from "react";
-import { useUserContext } from "../contexts/UserContext";
-import { useLoadingContext } from "../contexts/LoadingContext";
-import goToDashboard from "../utils/goToDashboard";
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import SplashScreen from "./SplashScreen";
+import { useLoadingContext } from "../contexts/LoadingContext";
 import { useNavContext } from "../contexts/NavContext";
+import { useUserContext } from "../contexts/UserContext";
+import SplashScreen from "./SplashScreen";
 
 function OnBoard() {
   const navigate = useNavigate();
@@ -26,7 +25,8 @@ function OnBoard() {
         if (navProp?.next) {
           navigate(navProp.next);
           setNavProp(() => null);
-        } else if (user.is_student) navigate("/student/dashboard");
+        } 
+        // else if (user.is_student) navigate("/student/dashboard");
         else navigate("/dashboard");
         // else if (user.is_admin) navigate("/dashboard");
         // else {

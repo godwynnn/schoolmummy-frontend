@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import ReportItem from "../../components/ReportItem";
 import SearchInput from "../../components/SearchInput";
 import { useReportsContext } from "../../contexts/student/ReportContext";
@@ -12,9 +12,9 @@ function Reports() {
   },[reports])
   return (
     <>
-      <div className="md:p-2 p-2">
+      <div className="p-2">
         <p className="text-2xl font-semibold">Reports </p>
-      <div className="mt-10 w-md">
+      <div className="mt-10">
         <SearchInput  placeholder={'Search Reports'} data={reports} attributes={['id','str']} setter={setFilteredReports} />
         <div className="mt-10">
 

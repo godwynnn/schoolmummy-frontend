@@ -80,7 +80,7 @@ function AssignSchool() {
   //     for (let i = 0; i < classes.length; i++) {
   //       classesList.push({
   //         value: classes[i].id,
-  //         title: `${classes[i].section.name} ${classes[i].index}`,
+  //         title: `${classes[i].name} ${classes[i].index}`,
   //       });
   //     }
   //     setClassesList((current) => ({ options: classesList }));

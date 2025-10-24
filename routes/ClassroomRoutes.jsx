@@ -1,17 +1,16 @@
 // routes/MainRoutes.jsx
 import { Route } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
-import PageNotFound from "../pages/PageNotFound";
-import Classrooms from "../pages/teacher/classroom/Classrooms";
-import Chat from "../pages/teacher/Chat";
-import TeacherAssignmentsList from "../pages/teacher/classroom/TeacherAssignmentsList";
-import CreateAssignment from "../pages/teacher/classroom/CreateAssignment";
-import EditAssignment from "../pages/teacher/classroom/EditAssignment";
-import TeacherAssignmentDetails from "../pages/teacher/classroom/TeacherAssignmentDetails";
-import AssignmentSubmissions from "../pages/teacher/classroom/AssignmentSubmissions";
-import CreateClassroom from "../pages/classroom/CreateClassroom";
 import ClassroomLayout from "../layouts/ClassroomLayout";
+import PageNotFound from "../pages/PageNotFound";
+import AssignmentSubmissions from "../pages/classroom/AssignmentSubmissions";
 import Classroom from "../pages/classroom/Classroom";
+import Classrooms from "../pages/classroom/Classrooms";
+import CreateAssignment from "../pages/classroom/CreateAssignment";
+import CreateClassroom from "../pages/classroom/CreateClassroom";
+import EditAssignment from "../pages/classroom/EditAssignment";
+import TeacherAssignmentDetails from "../pages/classroom/TeacherAssignmentDetails";
+import TeacherAssignmentsList from "../pages/classroom/TeacherAssignmentsList";
 
 const ClassroomRoutes = (
   <>

@@ -72,7 +72,7 @@ function AssignClass() {
       for (let i = 0; i < classes.length; i++) {
         classesList.push({
           value: classes[i].id,
-          title: `${classes[i].section.name} ${classes[i].index}`,
+          title: `${classes[i].name} ${classes[i].index}`,
         });
       }
       setClassesList((current) => ({ options: classesList }));
@@ -95,7 +95,7 @@ function AssignClass() {
         for (let i = 0; i < teacher.classes.length; i++) {
           classesList.push({
             value: teacher.classes[i].id,
-            title: `${teacher.classes[i].section.name} ${teacher.classes[i].index}`,
+            title: `${teacher.classes[i].name} ${teacher.classes[i].index}`,
           });
         }
         setTeacherClasses((current) => ({ options: classesList }));

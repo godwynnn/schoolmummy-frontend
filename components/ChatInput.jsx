@@ -1,27 +1,44 @@
-import React, { useRef } from "react";
-import { TextInput, Button } from "flowbite-react";
-import { Send as SendIcon, AttachFile as AttachFileIcon, Close as CloseIcon } from "@mui/icons-material";
+import { Button, TextInput } from "flowbite-react";
+import { Paperclip, Send, X } from "lucide-react";
+import { useRef } from "react";
 
-const ChatInput = ({ newMessage, setNewMessage, sendMessage, file, setFile, chatUIWidth }) => {
+const ChatInput = ({
+  newMessage,
+  setNewMessage,
+  sendMessage,
+  file,
+  setFile,
+  chatUIWidth,
+}) => {
   const fileRef = useRef(null);
 
   return (
     <div
-      className="border-t bg-gray-500 p-3 flex flex-col gap-2 fixed bottom-0 shadow-lg"
+      className="bg-white p-3 flex flex-col gap-2 fixed bottom-0 shadow-md"
       style={{ width: chatUIWidth }}
     >
+      {/* FILE PREVIEW */}
       {file && (
-        <div className="flex items-center gap-2 border rounded-lg p-2 bg-gray-50">
+        <div className="flex items-center gap-2 border rounded-lg p-2 bg-gray-100">
           {file.type.startsWith("image") ? (
             <img src={file.url} alt="preview" className="h-16 rounded" />
           ) : (
-            <div className="text-sm">📎 {file.name}</div>
+            <div className="text-sm text-gray-700 flex items-center gap-1">
+              <Paperclip size={16} /> {file.name}
+            </div>
           )}
-          <Button color="failure" size="xs" onClick={() => setFile(null)}>
-            <CloseIcon fontSize="small" />
+          <Button
+            color="failure"
+            size="xs"
+            onClick={() => setFile(null)}
+            className="!p-1"
+          >
+            <X size={16} />
           </Button>
         </div>
       )}
+
+      {/* INPUT + SEND */}
       <div className="flex items-center gap-2">
         <input
           type="file"
@@ -36,19 +53,44 @@ const ChatInput = ({ newMessage, setNewMessage, sendMessage, file, setFile, chat
             }
           }}
         />
-        <Button color="white" size="sm" onClick={() => fileRef.current?.click()}>
-          <AttachFileIcon fontSize="small" />
+
+        {/* ATTACH FILE */}
+        <Button
+          color="light"
+          
+          style={{border:'none'}}
+          onClick={() => fileRef.current?.click()}
+          className="!p-2 px-5 py-5 h-12 w-12 rounded-full"
+        >
+          <Paperclip size={18} className="text-gray-600" />
         </Button>
+
+        {/* TEXT INPUT */}
         <TextInput
           value={newMessage.text}
-          onChange={(e) => setNewMessage((curr) => ({ ...curr, text: e.target.value }))}
+          onChange={(e) =>
+            setNewMessage((curr) => ({ ...curr, text: e.target.value }))
+          }
+          
+          style={{border:'none', borderRadius:'50px',backgroundColor:'transparent', fontWeight:'normal'}}
           placeholder="Type a message…"
-          onKeyDown={(e) => e.key === "Enter" && !e.shiftKey ? (e.preventDefault(), sendMessage()) : null}
-          style={{ backgroundColor: "#D1D5DB" }}
-          className="flex-1"
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault();
+              sendMessage();
+            }
+          }}
+          className="flex-1 text-gray-800"
         />
-        <Button onClick={sendMessage} color="white">
-          <SendIcon fontSize="small" />
+
+        {/* SEND */}
+        <Button
+          onClick={sendMessage}
+          color="light"
+                    style={{border:'none'}}
+          className="!p-2 px-5 py-5 h-12 w-12 rounded-full hover:bg-teal-600 hover:text-white text-teal-600 cursor-pointer"
+        >
+          <Send size={20} className="" />
         </Button>
       </div>
     </div>

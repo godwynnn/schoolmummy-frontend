@@ -1,10 +1,9 @@
-import React from "react";
-import { useModalContext } from "../../contexts/ModalContext";
-import EditScore from "./EditScore";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useModalContext } from "../../contexts/ModalContext";
 import { DELETE } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import { useLoadingContext } from "../../contexts/LoadingContext";
+import EditScore from "./EditScore";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function ScoreItem({ score, setScores }) {
@@ -63,8 +62,7 @@ function ScoreItem({ score, setScores }) {
               {score.student.user.first_name} {score.student.user.last_name}
             </p>
             {/* <p className="text-sm text-gray-500 truncate ">
-            {score.student.current_class.section.name}{" "}
-            {score.student.current_class.index}
+            {score.student.current_class.name}{" "}
           </p> */}
           </div>
         </div>

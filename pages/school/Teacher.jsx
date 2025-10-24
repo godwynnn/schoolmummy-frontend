@@ -32,8 +32,7 @@ function Teacher() {
         },
       });
     }, []);
-    console.log(teacherSchoolProfile)
-  
+ 
 
 
   useEffect(() => {

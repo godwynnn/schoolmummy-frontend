@@ -3,9 +3,11 @@ import { Route } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
 import TeacherClassRoomLayout from "../layouts/ClassroomLayout";
 import { SchoolWrapper } from "../layouts/SchoolWrapper";
+import Attendance from "../pages/attendance/Attendance";
 import CampusAttendance from "../pages/attendance/CampusAttendance";
 import ComingSoon from "../pages/ComingSoon";
 import CompetitionComingSoon from "../pages/competition/ComingSoon";
+import Job from "../pages/job/Job";
 import PageNotFound from "../pages/PageNotFound";
 import { AcademicCycleManager } from "../pages/school/AcademicCycleManager";
 import AddCampus from "../pages/school/AddCampus";
@@ -24,10 +26,12 @@ import Class from "../pages/school/Class";
 import Classes from "../pages/school/Classes";
 import ReportPins from "../pages/school/components/ReportPins";
 import EditCampus from "../pages/school/EditCampus";
+import EditProfessionalProfile from "../pages/school/EditProfessionalProfile";
 import EditSchool from "../pages/school/EditSchool";
 import EditStudent from "../pages/school/EditStudent";
 import InviteTeacher from "../pages/school/InviteTeacher";
 import JoinRequest from "../pages/school/JoinRequest";
+import JoinSchool from "../pages/school/JoinSchool";
 import MakeCampusAdmin from "../pages/school/MakeCampusAdmin";
 import ManageSchool from "../pages/school/ManageSchool";
 import School from "../pages/school/School";
@@ -44,15 +48,10 @@ import Student from "../pages/school/Student";
 import StudentReport from "../pages/school/StudentReport";
 import { Subjects } from "../pages/school/Subjects";
 import Teacher from "../pages/school/Teacher";
+import TeacherProfile from "../pages/school/TeacherProfile";
 import { TestTypes } from "../pages/school/TestTypes";
 import UploadCampusPhoto from "../pages/school/UploadCampusPhoto";
 import UploadSchoolLogo from "../pages/school/UploadSchoolLogo";
-import Attendance from "../pages/teacher/Attendance";
-import Chat from "../pages/teacher/Chat";
-import EditProfessionalProfile from "../pages/teacher/EditProfessionalProfile";
-import Job from "../pages/teacher/Job";
-import JoinSchool from "../pages/teacher/JoinSchool";
-import TeacherProfile from "../pages/teacher/TeacherProfile";
 
 const SchoolRoutes = (
   <>
@@ -140,7 +139,7 @@ const SchoolRoutes = (
         path="sms/teacher"
         element={<Authenticator element={<TeacherClassRoomLayout />} />}
       >
-        <Route path="e-classroom/chat/:sid/:cpid/:clid" element={<Chat />} />
+        {/* <Route path="e-classroom/chat/:sid/:cpid/:clid" element={<Chat />} /> */}
         <Route path="comingsoon" element={<ComingSoon />} />
       </Route>
 

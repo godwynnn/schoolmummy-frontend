@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from "react";
-import { Card, Button } from "flowbite-react";
+import { Card } from "flowbite-react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { ENDPOINT } from "../../../utils/env";
-import { submitRequest } from "../../../utils/submitRequest";
-import toastMessage from "../../../utils/toast";
-import CircularLoading from "../../../components/CircularLoading";
-import AttachmentLightbox from "../../../components/AttachmentLightbox";
+import AttachmentLightbox from "../../components/AttachmentLightbox";
+import CircularLoading from "../../components/CircularLoading";
+import { ENDPOINT } from "../../utils/env";
+import { submitRequest } from "../../utils/submitRequest";
+import toastMessage from "../../utils/toast";
 
 export default function AssignmentSubmissions() {
   const { asid, stid } = useParams();

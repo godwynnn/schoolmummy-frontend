@@ -1,4 +1,3 @@
-import React from "react";
 import LinkButton from "../LinkButton";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
@@ -19,7 +18,7 @@ function Profile({student}) {
       </h2>
       <p className="text-center text-gray-600 mt-1">
         {" "}
-        {student.current_class?.section.name} {student.current_class?.index}
+        {student.current_class?.name} {student.current_class?.index}
       </p>
       <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize">
         <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">

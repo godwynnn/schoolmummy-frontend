@@ -1,14 +1,15 @@
 import {
-    Tab,
-    TabPanel,
-    Tabs,
-    TabsBody,
-    TabsHeader,
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
 import { DeleteOutline, MoreVertOutlined } from "@mui/icons-material";
 import PersonAddIcon from "@mui/icons-material/PersonAdd";
 import { Button, Dropdown, DropdownItem } from "flowbite-react";
 import { useEffect, useRef, useState } from "react";
+import toast from "react-hot-toast";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../components/CircularLoading";
@@ -23,8 +24,8 @@ import { useUserContext } from "../../contexts/UserContext";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 import InviteParticipants from "./components/InviteParticipants";
-import JoinClassroom from "./components/JoinClassroom";
 import Participants from "./components/Participants";
+import JoinClassroom from "./JoinClassroom";
 
 export default function Classroom() {
   const { setConfirmStatus } = useConfirmContext();
@@ -38,6 +39,7 @@ export default function Classroom() {
   const { setModalStatus } = useModalContext();
   const { user } = useUserContext();
   const { setSnackBarContext } = useSnackBarContext();
+  const [teacherSchoolProfiles, setTeacherSchoolProfiles] = useState(null);
 
   // --- tabs state initialized from URL (defaults to "messages") ---
   const query = new URLSearchParams(location.search);
@@ -58,7 +60,22 @@ export default function Classroom() {
     return () => document.removeEventListener("click", onDocClick);
   }, []);
 
-  document.title = `${classroom?.name || "Classroom"} - SchoolMummy`;
+
+        useEffect(() => {
+        submitRequest({
+          url: "/academy/teacher-school-profile",
+          method: "GET",
+          setIsLoading,
+          onSuccess: (response) => {
+            setTeacherSchoolProfiles(() => response.profiles);
+          },
+          onError: (err) => {
+            toastMessage("error", err?.error || "Failed to get teacher profiles");
+          },
+        });
+      }, []);
+      
+      console.log(teacherSchoolProfiles)
 
   // --- fetch classroom (keeps your original API call) ---
   useEffect(() => {
@@ -165,10 +182,7 @@ export default function Classroom() {
       setIsLoading,
       onSuccess: (response) => {
         if (response.status == "success") {
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: "Classroom deleted",
-          }));
+          toast.error("Classroom deleted")
           navigate("/e-classrooms");
         }
       },
@@ -188,118 +202,118 @@ export default function Classroom() {
       classroom.participants.find(
         (participant) => participant.id == user.id
       ) ? (
-        <section className="h-screen overflow-hidden bg-gray-900" ref={chatUI}>
-          <>
-            <div
-              className="md:p-2 p-2 fixed z-10"
-              style={{ width: chatUIWidth }}
-            >
-              <div className="flex items-start justify-between">
-                <div>
-                  <div className="text-lg font-semibold text-teal-200">
-                    {classroom?.name}
-                  </div>
-                </div>
-                {classroom.user.id == user.id && (
-                  <div className="flex items-center gap-2">
-                    <Dropdown
-                      label={
-                        <Button
-                          outline
-                          className="cursor-pointer border-0 hover:bg-gray-100 hover:text-black h-8 w-8 rounded-full p-0"
-                        >
-                          <MoreVertOutlined
-                            fontSize="small"
-                            className="text-gray-400"
-                          />
-                        </Button>
-                      }
-                      arrowIcon={false}
-                      inline
-                    >
-                      <DropdownItem
-                        className="flex items-center gap-2"
-                        onClick={() =>
-                          setModalStatus(() => ({
-                            isOpen: true,
-                            content: (
-                              <InviteParticipants
-                                classroom={classroom}
-                                schoolProfiles={schoolProfiles}
-                                setClassroom={setClassroom}
-                              />
-                            ),
-                            title: "Invite Participants",
-                          }))
-                        }
-                      >
-                        <PersonAddIcon sx={{ fontSize: 20 }} />
-                        <span>Invite</span>
-                      </DropdownItem>
-                      <DropdownItem
-                        className="flex items-center gap-2"
-                        onClick={() =>
-                          setConfirmStatus(() => ({
-                            onAccept: submitDeleteClassroom,
-                            isOpen: true,
-                            title:
-                              "Are you sure you want to delete this classroom?",
-                            message: (
-                              <p>
-                                This classroom will be permanently deleted. This
-                                action cannot be undone.
-                              </p>
-                            ),
-                            status: "danger",
-                          }))
-                        }
-                      >
-                        <DeleteOutline sx={{ fontSize: 20, color: "red" }} />
-                        <span>Delete</span>
-                      </DropdownItem>
-                    </Dropdown>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div
-              className="mt-10 fixed overflow-hidden"
-              style={{ width: chatUIWidth }}
-            >
-              <Tabs key={activeTab} value={activeTab}>
-                <TabsHeader
-                  className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-5"
-                  indicatorProps={{
-                    className:
-                      "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
-                  }}
+<section className="h-screen overflow-hidden bg-gray-50" ref={chatUI}>
+  <>
+    <div
+      className="md:p-2 p-2 fixed z-10 bg-white"
+      style={{ width: chatUIWidth }}
+    >
+      <div className="flex items-start justify-between">
+        <div>
+          <div className="text-lg font-semibold text-teal-700">
+            {classroom?.name}
+          </div>
+        </div>
+        {classroom.user.id == user.id && (
+          <div className="flex items-center gap-2">
+            <Dropdown
+              label={
+                <Button
+                  outline
+                  className="cursor-pointer border-0 hover:bg-gray-100 hover:text-black h-8 w-8 rounded-full p-0"
                 >
-                  {tabsData.map(({ label, value }) => (
-                    <Tab
-                      key={value}
-                      value={value}
-                      onClick={() => handleTabChange(value)}
-                      className={`${
-                        activeTab === value ? "text-teal-400" : "text-white"
-                      } w-max text-sm p-2`}
-                    >
-                      {label}
-                    </Tab>
-                  ))}
-                </TabsHeader>
+                  <MoreVertOutlined fontSize="small" className="text-gray-500" />
+                </Button>
+              }
+              arrowIcon={false}
+              inline
+            >
+              <DropdownItem
+                className="flex items-center gap-2"
+                onClick={() =>
+                  setModalStatus(() => ({
+                    isOpen: true,
+                    content: (
+                      <InviteParticipants
+                        classroom={classroom}
+                        teacherSchoolProfiles={teacherSchoolProfiles}
+                        setClassroom={setClassroom}
+                      />
+                    ),
+                    title: "Invite Participants",
+                  }))
+                }
+              >
+                <PersonAddIcon sx={{ fontSize: 20 }} />
+                <span>Invite</span>
+              </DropdownItem>
+              <DropdownItem
+                className="flex items-center gap-2 text-red-600"
+                onClick={() =>
+                  setConfirmStatus(() => ({
+                    onAccept: submitDeleteClassroom,
+                    isOpen: true,
+                    title:
+                      "Are you sure you want to delete this classroom?",
+                    message: (
+                      <p>
+                        This classroom will be permanently deleted. This
+                        action cannot be undone.
+                      </p>
+                    ),
+                    status: "danger",
+                  }))
+                }
+              >
+                <DeleteOutline sx={{ fontSize: 20, color: "red" }} />
+                <span>Delete</span>
+              </DropdownItem>
+            </Dropdown>
+          </div>
+        )}
+      </div>
+    </div>
 
-                <TabsBody>
-                  {tabsData.map(({ value, content }) => (
-                    <TabPanel key={value} value={value} className="p-0">
-                      {content}
-                    </TabPanel>
-                  ))}
-                </TabsBody>
-              </Tabs>
-            </div>
-          </>
-        </section>
+    <div
+      className="mt-10 fixed overflow-hidden bg-gray-50"
+      style={{ width: chatUIWidth }}
+    >
+      <Tabs key={activeTab} value={activeTab}>
+        <TabsHeader
+          className="rounded-none border-b border-gray-200 bg-white p-0 flex-wrap flex flex-row gap-5"
+          indicatorProps={{
+            className:
+              "bg-transparent border-b-2 border-teal-600 shadow-none rounded-none",
+          }}
+        >
+          {tabsData.map(({ label, value }) => (
+            <Tab
+              key={value}
+              value={value}
+              onClick={() => handleTabChange(value)}
+              className={`${
+                activeTab === value
+                  ? "text-teal-600 font-medium"
+                  : "text-gray-700"
+              } w-max text-sm p-2`}
+            >
+              {label}
+            </Tab>
+          ))}
+        </TabsHeader>
+
+        <TabsBody>
+          {tabsData.map(({ value, content }) => (
+            <TabPanel key={value} value={value} className="p-0">
+              {content}
+            </TabPanel>
+          ))}
+        </TabsBody>
+      </Tabs>
+    </div>
+  </>
+</section>
+
       ) : (
         <JoinClassroom classroom={classroom} setClassroom={setClassroom} />
       )

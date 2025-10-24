@@ -23,7 +23,7 @@ export default function ClassRoomContainer({
           <div className="flex items-center gap-3">
             <div>
               <div className="text-lg font-semibold text-white">
-                {profile.class.section.name} {profile.class.index}
+                {profile.class.name} 
               </div>
               <div className="text-xs text-gray-500">{profile.name}</div>
             </div>

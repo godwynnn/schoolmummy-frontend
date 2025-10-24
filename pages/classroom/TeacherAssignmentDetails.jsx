@@ -1,32 +1,30 @@
-import React, { useEffect, useState } from "react";
 import {
-  Card,
+  DeleteOutline,
+  EditOutlined,
+  MoreVertOutlined
+} from "@mui/icons-material";
+import {
   Button,
   Dropdown,
   DropdownItem,
   Modal,
-  ModalHeader,
   ModalBody,
   ModalFooter,
-  Tabs,
+  ModalHeader,
+  Tabs
 } from "flowbite-react";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { submitRequest } from "../../../utils/submitRequest";
-import toastMessage from "../../../utils/toast";
-import CircularLoading from "../../../components/CircularLoading";
-import {
-  DeleteOutline,
-  EditOutlined,
-  MoreVertOutlined,
-  Close as CloseIcon,
-} from "@mui/icons-material";
+import CircularLoading from "../../components/CircularLoading";
+import { submitRequest } from "../../utils/submitRequest";
+import toastMessage from "../../utils/toast";
 
-import StudentSubmissionCard from "./StudentSubmissionCard";
-import AssignmentDetailsCard from "./AssignmentDetailsCard";
-import AssignmentDescriptionCard from "./AssignmentDescriptionCard";
-import AssignmentAttachmentCard from "./AssignmentAttachmentCard";
-import { ENDPOINT } from "../../../utils/env";
-import AttachmentLightbox from "../../../components/AttachmentLightbox";
+import AttachmentLightbox from "../../components/AttachmentLightbox";
+import { ENDPOINT } from "../../utils/env";
+import AssignmentAttachmentCard from "./components/AssignmentAttachmentCard";
+import AssignmentDescriptionCard from "./components/AssignmentDescriptionCard";
+import AssignmentDetailsCard from "./components/AssignmentDetailsCard";
+import StudentSubmissionCard from "./components/StudentSubmissionCard";
 
 export default function TeacherAssignmentDetails() {
   const params = useParams();

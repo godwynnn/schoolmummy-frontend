@@ -1,22 +1,18 @@
-import React, { useEffect, useRef, useState } from "react";
-import useResizeObserver from "use-resize-observer";
-import { useUserContext } from "../../contexts/UserContext";
-import PersonalDetails from "../../components/PersonalDetails";
-import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
-import Button from "../../components/Button";
 import {
   AddPhotoAlternateOutlined,
-  Edit,
   FacebookRounded,
   Instagram,
-  LinkedIn,
+  LinkedIn
 } from "@mui/icons-material";
+import { useState } from "react";
+import Button from "../../components/Button";
+import CircularLoading from "../../components/CircularLoading";
+import LinkButton from "../../components/LinkButton";
 import UploadCoverPhoto from "../../components/teacher/UploadCoverPhoto";
 import { useModalContext } from "../../contexts/ModalContext";
+import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
+import { useUserContext } from "../../contexts/UserContext";
 import { ENDPOINT } from "../../utils/env";
-import CircularLoading from "../../components/CircularLoading";
-import { PencilIcon } from "@heroicons/react/24/outline";
-import LinkButton from "../../components/LinkButton";
 
 function TeacherProfile() {
   document.title = "My Profile - SchoolMummy";

@@ -73,8 +73,8 @@ function ScoreItem({ score, setScores }) {
               {score.student.user.first_name} {score.student.user.last_name}
             </p>
             {/* <p className="text-sm text-gray-500 truncate ">
-            {score.student.current_class.section.name}{" "}
-            {score.student.current_class.index}
+            {score.student.current_class.name}{" "}
+        
           </p> */}
           </div>
         </div>

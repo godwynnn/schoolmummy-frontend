@@ -88,8 +88,7 @@ function AddStudentForm() {
                             // let chosenClass = value?.split(" ");
                             // let currentClass = allClasses.filter(
                             //   (selectedClass, _) =>
-                            //     selectedClass.index == chosenClass[1] &&
-                            //     selectedClass.section.name == chosenClass[0]
+                            //     selectedClass.name == chosenClass[0]
                             // )[0];
                             // if (currentClass)
                             setAddStudentForm((current) => ({

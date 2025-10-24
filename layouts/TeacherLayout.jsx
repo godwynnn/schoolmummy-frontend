@@ -1,35 +1,22 @@
-import React, { useEffect } from "react";
+import {
+  PersonOutline
+} from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import "react-toastify/dist/ReactToastify.css";
-import { useUserContext } from "../contexts/UserContext";
-import toastMessage from "../utils/toast";
-import Header from "../components/teacher/Header";
-import {
-  BriefcaseIcon,
-  ClockIcon,
-  HomeIcon,
-} from "@heroicons/react/24/outline";
 import LayoutContainer from "../components/LayoutContainer";
-import {
-  ChatOutlined,
-  GamepadOutlined,
-  PersonOutline,
-  SchoolOutlined,
-  ScoreOutlined,
-  SmartToyOutlined,
-  VideoCallOutlined,
-} from "@mui/icons-material";
+import Header from "../components/teacher/Header";
+import { useUserContext } from "../contexts/UserContext";
 import { menuItems } from "../utils/menuItems";
 
 function TeacherLayout({ title }) {
   const { user } = useUserContext();
   const navigate = useNavigate();
-  useEffect(() => {
-    if (!user.is_teacher) {
-      navigate("/auth/login");
-      toastMessage("error", "You cannot access the requested page");
-    }
-  }, [user]);
+  // useEffect(() => {
+  //   if (!user.is_teacher) {
+  //     navigate("/auth/login");
+  //     toastMessage("error", "You cannot access the requested page");
+  //   }
+  // }, [user]);
 
 
 
