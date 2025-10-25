@@ -31,27 +31,7 @@ function CampusSettings({ campus, school }) {
           />
         </div>
       </div>
-      <div className="mt-5 p-5">
-        <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-1">
-          <p className="font-semibold text-lg">Location</p>
-        </div>
-        <div className="mt-3">
-          <p>
-            This Camus is located at{" "}
-            <strong>
-              {campus?.longitude} {campus?.latitude}
-            </strong>
-          </p>
-          <p>Use the button below to update Campus location</p>
-        </div>
-        <div className="mt-3">
-
-        <Button
-          to={`/schools/campus/set-location/${school?.id}/${campus?.id}`}
-          text={"Update Location"}
-        />
-        </div>
-      </div>
+   
     </section>
   );
 }

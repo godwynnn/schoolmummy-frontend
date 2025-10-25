@@ -29,7 +29,7 @@ function Classrooms() {
   return (
     <section className="md:p-5 p-2">
       <div className="container pb-3 ">
-        <span className="text-gray-600 font-semibold">E-Classrooms</span>
+        <span className="text-gray-600 font-semibold">Classrooms</span>
       </div>
       <div className="mt-10">
         <div className="mt-10 w-full">
@@ -46,7 +46,7 @@ function Classrooms() {
                   Hi <b>{user.first_name}</b>, <br /> you have not created any
                   classroom yet. <br />
                 </p>
-                <Button text={'Create classroom'} to={'/e-classrooms/create'} />
+                <Button text={'Create classroom'} to={'/classrooms/create'} />
               </div>
             )
           ) : (

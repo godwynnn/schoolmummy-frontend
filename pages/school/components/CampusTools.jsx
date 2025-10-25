@@ -1,4 +1,4 @@
-import { DirectionsWalk, PeopleOutlined, SettingsOutlined } from "@mui/icons-material";
+import { DirectionsWalk, SettingsOutlined } from "@mui/icons-material";
 import { Link } from "react-router-dom";
 
 function CampusTools({ campus, school }) {
@@ -14,20 +14,20 @@ function CampusTools({ campus, school }) {
       title: "Attendance",
       color: "border-purple-200",
       icon: <DirectionsWalk className="text-purple-600" />,
-      url: `/schools/campus/tools/attendance/${school.id}/${campus.id}`,
+      url: `/schools/campus/manage/attendance/${school.id}/${campus.id}`,
       desc:"Manage campus attendance settings and records"
     },
-    {
-      title: "Class Manager",
-      color: "border-green-200",
-      icon: <PeopleOutlined className="text-green-600" />,
-      url: `/schools/campus/tools/attendance/${school.id}/${campus.id}`,
-      desc:"Class manager - add and remove classes"
-    },
+    // {
+    //   title: "Class Manager",
+    //   color: "border-green-200",
+    //   icon: <PeopleOutlined className="text-green-600" />,
+    //   url: `/schools/campus/manage/attendance/${school.id}/${campus.id}`,
+    //   desc:"Class manager - add and remove classes"
+    // },
     {
       title: "Settings",
       icon: <SettingsOutlined className="text-gray-600" />,
-      url: `/schools/campus/tools/settings/${school.id}/${campus.id}`,
+      url: `/schools/campus/manage/settings/${school.id}/${campus.id}`,
       color:'border-gray-200',
       desc:"Change campus profile and other settings"
     },

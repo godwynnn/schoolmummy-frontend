@@ -80,7 +80,7 @@ export default function TeacherAssignmentDetails() {
       if (res.status === "success") {
         toastMessage("success", "Assignment deleted successfully");
         navigate(
-          `/e-classroom/assignments/${assignment.school.id}/${assignment.campus.id}/${assignment.class.id}`,
+          `/classroom/assignments/${assignment.school.id}/${assignment.campus.id}/${assignment.class.id}`,
           { replace: true }
         );
       } else {
@@ -146,7 +146,7 @@ export default function TeacherAssignmentDetails() {
                 className="flex items-center gap-2"
                 onClick={() =>
                   navigate(
-                    `/e-classroom/assignment/edit/${assignment.school?.id}/${assignment.campus?.id}/${assignment.class?.id}/${assignment.id}`
+                    `/classroom/assignment/edit/${assignment.school?.id}/${assignment.campus?.id}/${assignment.class?.id}/${assignment.id}`
                   )
                 }
               >

@@ -1,5 +1,6 @@
 import { ThemeProvider as MTThemeProvider } from "@material-tailwind/react";
-import { ThemeProvider } from "@mui/material";
+import { ThemeProvider } from "@mui/material/styles";
+
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { customMTTheme } from "../components/CustomMTTheme.js";

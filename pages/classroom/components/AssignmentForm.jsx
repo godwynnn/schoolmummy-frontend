@@ -1,11 +1,11 @@
-import { useEffect, useState, useRef } from "react";
-import Input from "../../../components/Input";
-import CustomSelect from "../../../components/CustomSelect";
 import { Button } from "flowbite-react";
-import toastMessage from "../../../utils/toast";
-import { submitRequest } from "../../../utils/submitRequest";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import CustomSelect from "../../../components/CustomSelect";
+import Input from "../../../components/Input";
 import { ENDPOINT } from "../../../utils/env";
+import { submitRequest } from "../../../utils/submitRequest";
+import toastMessage from "../../../utils/toast";
 
 export default function AssignmentForm({
   profile,
@@ -104,8 +104,8 @@ export default function AssignmentForm({
         );
         navigate(
           isEdit
-            ? `/e-classroom/assignment/${initialValues.id}`
-            : `/e-classroom/assignment/${response.assignment?.id}`
+            ? `/classroom/assignment/${initialValues.id}`
+            : `/classroom/assignment/${response.assignment?.id}`
         );
       } else {
         toastMessage("error", response.error || "An error occured. Try again later");

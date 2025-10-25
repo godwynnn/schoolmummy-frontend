@@ -2,12 +2,14 @@ import { Check, DirectionsWalk } from "@mui/icons-material";
 import { getDistance } from "geolib";
 import { useEffect, useState } from "react";
 import { useGeolocated } from "react-geolocated";
+import toast from "react-hot-toast";
 import CircularLoading from "../../components/CircularLoading";
 import CustomSelect from "../../components/CustomSelect";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { GET, POST } from "../../utils/request";
+import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 import AttendanceItem from "./components/AttendanceItem";
 
@@ -19,7 +21,7 @@ function Attendance() {
     campus_id: "",
   });
 
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const [teacherSchoolProfiles, setTeacherSchoolProfiles] = useState();
   const [campuses, setCampuses] = useState("");
   //   const [isLoading, setLoading] = useState(false);
   const [btnDisabled, setBtnDisabled] = useState(true);
@@ -30,42 +32,64 @@ function Attendance() {
   const [filteredAttendances, setFilteredAttendances] = useState("");
   const [todayAttendance, setTodayAttendance] = useState("");
   const { setIsLoading } = useLoadingContext();
-  document.title = 'Attendance - SchoolMummy'
+  const { schoolProfiles } = useSchoolProfilesContext();
+  document.title = "Attendance - SchoolMummy";
+
   useEffect(() => {
-    if (schoolProfiles) {
-      schoolProfiles?.forEach((profile) => {
+    if (teacherSchoolProfiles && schoolProfiles) {
+      teacherSchoolProfiles?.forEach((profile) => {
+        let schoolProfile = schoolProfiles.find(
+          (sp) => sp.id == profile.school
+        );
         setCampuses(() =>
-          profile.teacher_campus_profiles
-            .filter(
-              (profile, _) =>
-                profile.campus.latitude && profile.campus.longitude
-            )
-            .map((profile, _) => profile.campus)
+          profile.teacher_campus_profiles.map((profile, _) =>
+            schoolProfile.campuses.find((cp) => cp.id == profile.campus)
+          )
         );
       });
     }
-  }, [schoolProfiles]);
-  console.log(schoolProfiles)
+  }, [teacherSchoolProfiles, schoolProfiles]);
+  useEffect(() => {
+    submitRequest({
+      url: "/academy/teacher-school-profile",
+      method: "GET",
+      setIsLoading,
+      onSuccess: (response) => {
+        setTeacherSchoolProfiles(() => response.profiles);
+      },
+      onError: (err) => {
+        toastMessage(err?.error || "Failed to get teacher profiles");
+      },
+    });
+  }, []);
 
   useEffect(() => {
-    if (campuses) {
-      setCampusesList(() => ({
-        options: campuses.map((campus) => ({
-          value: campus.id,
-          title: campus.name,
-        })),
-      }));
+    if (campuses && schoolProfiles) {
+      setCampusesList(() =>
+        campuses.map((c) => {
+          let campus = schoolProfiles
+            ?.find((sp) => sp.id == c.school)
+            .campuses.find((sc) => sc.id == c.id);
+          return {
+            value: campus.id,
+            title: campus.name,
+          };
+        })
+      );
     }
-  }, [campuses]);
+  }, [campuses, schoolProfiles]);
 
   useEffect(() => {
     if (markAttendanceForm.campus_id) {
-      setSelectedCampus(
-        () =>
-          campuses.filter(
-            (campus, _) => campus.id == markAttendanceForm.campus_id
-          )[0]
+      let campus = campuses.find(
+        (campus, _) => campus.id == markAttendanceForm.campus_id
       );
+      setSelectedCampus(() => campus);
+      setFilteredAttendances(null);
+      setAttendances(null);
+      setTodayAttendance(null);
+      !(campus.longitude && campus.latitude) &&
+        toast.error("Campus attendance not setup");
     }
   }, [markAttendanceForm.campus_id]);
 
@@ -90,18 +114,24 @@ function Attendance() {
   }, [isGeolocationEnabled]);
 
   useEffect(() => {
-    GET({ url: "/attendance/attendances" })
-      .then((response) => {
-        if (response.status == "success") {
-          setAttendances(() => response.attendances);
-        } else if (response.error) {
-          toastMessage("error", response.error);
-        }
+    if (markAttendanceForm.campus_id) {
+      submitRequest({
+        url: "/attendance/campus",
+        method: "GET",
+        params: { campus_id: markAttendanceForm.campus_id },
       })
-      .catch((error) => {
-        toastMessage("error", error);
-      });
-  }, []);
+        .then((response) => {
+          if (response.status == "success") {
+            setAttendances(() => response.attendances);
+          } else if (response.error) {
+            toast.error(response.error);
+          }
+        })
+        .catch((error) => {
+          toast.error(error);
+        });
+    }
+  }, [markAttendanceForm.campus_id]);
 
   useEffect(() => {
     if (attendances) {
@@ -139,27 +169,26 @@ function Attendance() {
         }
       );
 
-      if (distance <= 20) {
+      if (distance <= 15) {
         POST({
-          url: "/attendance/attendances",
+          url: "/attendance/campus",
           body: { campus_id: markAttendanceForm.campus_id },
         })
           .then((response) => {
             setIsLoading(() => false);
             if (response["status"] == "success") {
               setAttendances(() => response.attendances);
-              toastMessage("success", response.message);
+              toast.success(response.message);
             } else if (response["status"] == "error") {
-              toastMessage("error", response["error"]);
+              toast.error(response["error"]);
             }
           })
           .catch((error) => {
-            toastMessage("error", error);
+            toast.error(error);
             setIsLoading(() => false);
           });
       } else
-        toastMessage(
-          "error",
+        toast.error(
           "Couldn't clock in or out. Make sure you are within School Premises"
         );
     }
@@ -183,102 +212,107 @@ function Attendance() {
       <div className="container">
         <span className="text-2xl font-semibold">Attendance</span>
       </div>
-      {
-        campusesList != null ? (
-          <>
-      <div className="mt-20">
-        <div className="md:w-md">
-          <CustomSelect
-            options={campusesList}
-            onChange={(value) => {
-              setMarkAttendanceForm((current) => ({
-                ...current,
-                campus_id: value,
-              }));
-            }}
-            label={"Select Campus"}
-            searchPlaceholder="Search Campus"
-          />
-        </div>
-      </div>
-      {selectedCampus ? (
-        <div className="relative overflow-x-auto shadow-md sm:rounded-lg mt-5">
-          <table className="w-full text-sm text-left rtl:text-right text-gray-500  mt-5">
-            <thead className="text-xs text-gray-700 uppercase bg-gray-50   text-center">
-              <tr>
-                <th scope="col" className="px-6 py-3">
-                  Date
-                </th>
-                <th scope="col" className="px-6 py-3">
-                  Time In
-                </th>
-                <th scope="col" className="px-6 py-3">
-                  Time Out
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredAttendances?.length > 0 ? (
-                filteredAttendances.map((attendance, _) => (
-                  <AttendanceItem attendance={attendance} />
-                ))
-              ) : (
-                <tr className="">
-                  <td className="text-center p-5" colSpan={8}>
-                    No Attendances to display for the selected Campus
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      ) : (
-        <div className="text-center p-10 border rounded-md mt-10">
-          <p>Select a Campus to populate attendances</p>
-        </div>
-      )}
-      <div className="fixed right-[20px] bottom-[60px] sm:mr-10">
-        <div
-          className={`flex items-center justify-center rounded-full ${
-            btnDisabled || todayAttendance?.is_clocked_out
-              ? "bg-gray-500"
-              : "bg-black hover:bg-gray-800"
-          } 
-           cursor-pointer h-12 w-12 shadow-lg`}
-          title={`${
-            !todayAttendance?.is_clocked_in
-              ? "Clock In"
-              : !todayAttendance?.is_clocked_out
-              ? "Clock Out"
-              : ""
-          }`}
-          onClick={() => {
-            (!todayAttendance?.is_clocked_out ||
-              !todayAttendance?.is_clocked_in) &&
-              submitMarkAttendance();
-          }}
-        >
-          {todayAttendance ? (
-            !todayAttendance?.is_clocked_out ? (
-              <DirectionsWalk
-                fontSize={"large"}
-                className="scale-x-[-1]"
-                htmlColor="#ffffff"
+      {campusesList != null ? (
+        <>
+          <div className="mt-20">
+            <div className="md:w-md">
+              <CustomSelect
+                options={campusesList}
+                value={markAttendanceForm.campus_id}
+                onChange={(value) => {
+                  setMarkAttendanceForm((current) => ({
+                    ...current,
+                    campus_id: value,
+                  }));
+                }}
+                label={"Select Campus"}
+                searchPlaceholder="Search Campus"
               />
-            ) : !todayAttendance?.is_clocked_in ? (
-              <DirectionsWalk fontSize={"large"} htmlColor="#ffffff" />
-            ) : (
-              <Check fontSize={"large"} htmlColor="#ffffff" />
-            )
+            </div>
+          </div>
+          {selectedCampus ? (
+            <div className="relative overflow-x-auto shadow-md sm:rounded-lg mt-5">
+              <table className="w-full text-sm text-left rtl:text-right text-gray-500  mt-5">
+                <thead className="text-xs text-gray-700 uppercase bg-gray-50   text-center">
+                  <tr>
+                    <th scope="col" className="px-6 py-3">
+                      Date
+                    </th>
+                    <th scope="col" className="px-6 py-3">
+                      Time In
+                    </th>
+                    <th scope="col" className="px-6 py-3">
+                      Time Out
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredAttendances?.length > 0 ? (
+                    filteredAttendances.map((attendance, _) => (
+                      <AttendanceItem attendance={attendance} />
+                    ))
+                  ) : (
+                    <tr className="">
+                      <td className="text-center p-5" colSpan={8}>
+                        No Attendances to display for the selected Campus
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
           ) : (
-            <DirectionsWalk fontSize={"large"} htmlColor="#ffffff" />
+            <div className="text-center p-10 border rounded-md mt-10">
+              <p>Select a Campus to populate attendances</p>
+            </div>
           )}
-        </div>
-      </div>
-          </>
-        ):
+            {selectedCampus?.longitude &&
+            selectedCampus?.latitude &&
+          <div className="fixed right-[20px] bottom-[60px] sm:mr-10">
+            <div
+              className={`flex items-center justify-center rounded-full ${
+                btnDisabled || todayAttendance?.is_clocked_out
+                  ? "bg-gray-500"
+                  : "bg-black hover:bg-gray-800"
+              } 
+           cursor-pointer h-12 w-12 shadow-lg`}
+              title={`${
+                !todayAttendance?.is_clocked_in
+                  ? "Clock In"
+                  : !todayAttendance?.is_clocked_out
+                  ? "Clock Out"
+                  : ""
+              }`}
+              onClick={() => {
+                (!todayAttendance?.is_clocked_out ||
+                  !todayAttendance?.is_clocked_in) &&
+                  submitMarkAttendance();
+              }}
+            >
+              {
+              todayAttendance ? (
+                !todayAttendance?.is_clocked_out ? (
+                  <DirectionsWalk
+                    fontSize={"large"}
+                    className="scale-x-[-1]"
+                    htmlColor="#ffffff"
+                  />
+                ) : !todayAttendance?.is_clocked_in ? (
+                  <DirectionsWalk fontSize={"large"} htmlColor="#ffffff" />
+                ) : (
+                  <Check fontSize={"large"} htmlColor="#ffffff" />
+                )
+              ) : (
+                <DirectionsWalk fontSize={"large"} htmlColor="#ffffff" />
+              )}
+            </div>
+              
+          </div>
+              }
+        </>
+      ) : (
         <CircularLoading />
-      }
+      )}
     </section>
   );
 }

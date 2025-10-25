@@ -56,7 +56,7 @@ export default function TeacherAssignmentsList() {
               color="teal"
               className="cursor-pointer"
               onClick={() =>
-                navigate(`/e-classrooms/assignment/create/${classroom?.id}`)
+                navigate(`/classrooms/assignment/create/${classroom?.id}`)
               }
             >
               + Create Assignment
@@ -70,7 +70,7 @@ export default function TeacherAssignmentsList() {
                   <Card
                     key={a.id}
                     className="flex flex-col justify-between h-full cursor-pointer hover:shadow-lg transition"
-                    onClick={() => navigate(`/e-classroom/assignment/${a.id}`)}
+                    onClick={() => navigate(`/classroom/assignment/${a.id}`)}
                   >
                     <div>
                       <h3 className="font-medium">{a.title}</h3>

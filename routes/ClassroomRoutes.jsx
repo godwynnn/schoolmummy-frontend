@@ -14,7 +14,7 @@ import TeacherAssignmentsList from "../pages/classroom/TeacherAssignmentsList";
 
 const ClassroomRoutes = (
   <>
-      <Route path="e-classrooms"    element={<Authenticator element={<ClassroomLayout />} />}>
+      <Route path="classrooms"    element={<Authenticator element={<ClassroomLayout />} />}>
         <Route index element={<Classrooms />} />
         <Route path="create" element={<CreateClassroom />} />
         <Route path=":clid" element={<Classroom />} />

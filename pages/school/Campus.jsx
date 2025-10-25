@@ -132,8 +132,8 @@ function Campus() {
           ),
         },
         {
-          label: "Tools",
-          value: "tools",
+          label: "Manage",
+          value: "manage",
           content: <CampusTools campus={campus} school={school} />,
         }
       );

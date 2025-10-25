@@ -130,7 +130,7 @@ export default function Classroom() {
       setIsLoading,
       onSuccess: () => {
         toastMessage("success", "Classroom deleted");
-        navigate("/e-classrooms"); // adjust target as needed
+        navigate("/classrooms"); // adjust target as needed
       },
       onError: (err) => {
         toastMessage("error", err?.error || "Delete failed");
@@ -176,7 +176,7 @@ export default function Classroom() {
             isOpen: true,
             message: "Classroom deleted",
           }));
-          navigate("/e-classrooms");
+          navigate("/classrooms");
         }
       },
       onError: (err) => {

@@ -17,8 +17,8 @@ export const menuItems = (group) => {
     return [
       { title: "Dashboard", icon: LayoutDashboard, to: "/dashboard" },
       { title: "Reports", icon: BarChart3, to: "/reports" },
-      { title: "E-Classrooms", icon: Video, to: "/e-classrooms" },
-  { title: "Schools", icon: Building2, to: "/schools" },
+      { title: "Classrooms", icon: Video, to: "/classrooms" },
+  { title: "Manage Schools", icon: Building2, to: "/schools" },
   { title: "Attendance", icon: Footprints, to: "/attendance" },
   { title: "Community", icon: MessageSquare, to: "/community" },
   { title: "Jobs", icon: Briefcase, to: "/job/my" },
@@ -31,8 +31,8 @@ export const menuItems = (group) => {
     return [
       { title: "Dashboard", icon: LayoutDashboard, to: "/dashboard" },
       { title: "Reports", icon: BarChart3, to: "/reports" },
-      { title: "E-Classrooms", icon: Video, to: "/e-classrooms" },
-  { title: "Schools", icon: Building2, to: "/schools" },
+      { title: "Classrooms", icon: Video, to: "/classrooms" },
+  { title: "Manage Schools", icon: Building2, to: "/schools" },
   { title: "Attendance", icon: Footprints, to: "/attendance" },
   { title: "Community", icon: MessageSquare, to: "/community" },
   { title: "Jobs", icon: Briefcase, to: "/job/my" },

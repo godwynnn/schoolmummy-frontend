@@ -1,7 +1,6 @@
-import React from "react";
-import { Card, Badge } from "flowbite-react";
-import { ENDPOINT } from "../../../utils/env";
+import { Badge, Card } from "flowbite-react";
 import { useNavigate } from "react-router-dom";
+import { ENDPOINT } from "../../../utils/env";
 
 export default function StudentSubmissionCard({ student }) {
   const { submissions } = student;
@@ -9,7 +8,7 @@ export default function StudentSubmissionCard({ student }) {
 const navigate = useNavigate() 
   return (
     <Card className="flex w-full md:w-2/3 lg:w-1/2 relative cursor-pointer" onClick={()=>
-        navigate(`/e-classroom/assignment/submission/${latest.assignment}/${latest.student.id}`)
+        navigate(`/classroom/assignment/submission/${latest.assignment}/${latest.student.id}`)
     }>
       <div className="flex flex-row gap-4 w-full items-center">
         <div className="relative">

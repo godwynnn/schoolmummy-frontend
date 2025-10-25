@@ -109,7 +109,7 @@ function AdminCampusUI({campus, school, teacherCampusProfile}) {
     <>
       <Tabs key={activeTab} value={activeTab}>
         <TabsHeader
-          className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex flex-row flex-wrap gap-3"
+          className="rounded-none bg-transparent p-0 flex flex-row flex-wrap gap-3"
           indicatorProps={{
             className:
               "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",

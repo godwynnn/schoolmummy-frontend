@@ -29,7 +29,7 @@ function StudentLayout() {
         <StudentProfileContextProvider>
         <ReportsContextProvider>
           <LayoutContainer
-            menuItems={menuItems('student')}
+            menuItems={menuItems('main')}
             Header={Header}
             userAccountMenuItems={userAccountMenuItems}
           />

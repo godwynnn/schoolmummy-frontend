@@ -1,9 +1,9 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
-import { submitRequest } from "../../utils/submitRequest";
-import { useLoadingContext } from "../../contexts/LoadingContext";
 import Input from "../../components/Input";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import { submitRequest } from "../../utils/submitRequest";
 
 function CreateClassroom() {
   const { setIsLoading, isLoading } = useLoadingContext();
@@ -23,7 +23,7 @@ function CreateClassroom() {
       data: { name },
       asJson: true,
       onSuccess: (response) => {
-        navigate(`/e-classrooms/${response.classroom.id}`);
+        navigate(`/classrooms/${response.classroom.id}`);
       },
       onError:()=>{
         setIsLoading(false)

@@ -4,7 +4,6 @@ import Authenticator from "../layouts/Authenticator";
 import TeacherClassRoomLayout from "../layouts/ClassroomLayout";
 import { SchoolWrapper } from "../layouts/SchoolWrapper";
 import Attendance from "../pages/attendance/Attendance";
-import CampusAttendance from "../pages/attendance/CampusAttendance";
 import ComingSoon from "../pages/ComingSoon";
 import CompetitionComingSoon from "../pages/competition/ComingSoon";
 import Job from "../pages/job/Job";
@@ -24,6 +23,7 @@ import CampusSettings from "../pages/school/CampusSettings";
 import ChangeSchoolLogo from "../pages/school/ChangeSchoolLogo";
 import Class from "../pages/school/Class";
 import Classes from "../pages/school/Classes";
+import ManageCampusAttendance from "../pages/school/components/ManageCampusAttendance";
 import ReportPins from "../pages/school/components/ReportPins";
 import EditCampus from "../pages/school/EditCampus";
 import EditProfessionalProfile from "../pages/school/EditProfessionalProfile";
@@ -85,14 +85,14 @@ const SchoolRoutes = (
         <Route path="teacher/profile/:sid/:id" element={<Teacher />} />
         <Route path="campus/:sid/:cid" element={<Campus />} />
         <Route path="campus/edit/:sid/:cid" element={<EditCampus />} />
-        <Route path="campus/tools/pins/:sid/:cid" element={<ReportPins />} />
+        <Route path="campus/manage/pins/:sid/:cid" element={<ReportPins />} />
         <Route
-          path="campus/tools/settings/:sid/:cid"
+          path="campus/manage/settings/:sid/:cid"
           element={<CampusSettings />}
         />
         <Route
-          path="campus/tools/attendance/:sid/:cid"
-          element={<CampusAttendance />}
+          path="campus/manage/attendance/:sid/:cid"
+          element={<ManageCampusAttendance />}
         />
         <Route
           path="campus/set-location/:sid/:cid"
@@ -139,7 +139,7 @@ const SchoolRoutes = (
         path="sms/teacher"
         element={<Authenticator element={<TeacherClassRoomLayout />} />}
       >
-        {/* <Route path="e-classroom/chat/:sid/:cpid/:clid" element={<Chat />} /> */}
+        {/* <Route path="classroom/chat/:sid/:cpid/:clid" element={<Chat />} /> */}
         <Route path="comingsoon" element={<ComingSoon />} />
       </Route>
 

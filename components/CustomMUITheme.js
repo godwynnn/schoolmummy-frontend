@@ -7,4 +7,15 @@ export const customTheme = createTheme({
       "sans-serif",
     ].join(","),
   },
+   palette: {
+    primary: {
+      main: "#008080", // Teal
+      light: "#33a0a0",
+      dark: "#005f5f",
+      contrastText: "#ffffff",
+    },
+    secondary: {
+      main: "#000000", // optional orange secondary
+    },
+  }
 });
