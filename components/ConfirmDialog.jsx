@@ -1,73 +1,62 @@
-import React from "react";
-import { Modal, ModalBody } from "flowbite-react";
-import CloseIcon from "@mui/icons-material/Close";
+import * as Dialog from "@radix-ui/react-dialog";
+import { X } from "lucide-react";
+import Button from "../components/Button";
 import { useConfirmContext } from "../contexts/ConfirmDialogContext";
-import Button from "../components/Button"; // Your custom Button component
 
 export default function ConfirmDialog() {
   const { confirmStatus, setConfirmStatus } = useConfirmContext();
 
-  const handleClose = () => {
-    setConfirmStatus({ isOpen: false });
-  };
-
+  const handleClose = () => setConfirmStatus({ isOpen: false });
   const handleAccept = () => {
     setConfirmStatus({ isOpen: false });
-    confirmStatus.onAccept();
+    confirmStatus?.onAccept?.();
   };
 
   return (
-    <Modal
-      show={confirmStatus.isOpen}
-      size="md"
-      popup
-      onClose={handleClose}
-      className="fixed top-0 left-0 right-0 z-50 w-full p-4 overflow-x-hidden overflow-y-auto h-[calc(100%-1rem)] max-h-full"
-    >
-      <div className="relative w-full max-w-md max-h-full">
-        <div className="relative bg-white rounded-lg shadow-sm dark:bg-gray-700">
+    <Dialog.Root open={confirmStatus.isOpen} onOpenChange={handleClose}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 bg-black/30 backdrop-blur-sm z-50" />
+        <Dialog.Content
+          className="fixed top-1/2 left-1/2 w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-xl bg-white p-6 shadow-lg dark:bg-gray-800"
+        >
           {/* Header */}
-          <div className="flex items-center justify-between p-4 md:p-5 border-b rounded-t border-gray-200 dark:border-gray-600">
-            <h3
-              className={`text-xl font-medium ${
+          <div className="flex items-center justify-between border-b pb-3 mb-3">
+            <Dialog.Title
+              className={`text-lg font-semibold ${
                 confirmStatus.status === "danger"
-                  ? "text-red-500"
+                  ? "text-red-600"
                   : "text-gray-900 dark:text-white"
               }`}
             >
               {confirmStatus.title}
-            </h3>
-            <button
-              type="button"
-              onClick={handleClose}
-              className="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white"
-            >
-              <CloseIcon fontSize="small" />
-              <span className="sr-only">Close modal</span>
-            </button>
+            </Dialog.Title>
+            <Dialog.Close asChild>
+              <button className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+                <X size={20} />
+              </button>
+            </Dialog.Close>
           </div>
 
           {/* Body */}
-          <ModalBody className="p-4 md:p-5 space-y-4">
-            <p className="text-base leading-relaxed text-gray-500 dark:text-gray-400">
-              {confirmStatus.message}
-            </p>
-          </ModalBody>
+          <Dialog.Description className="text-gray-500 dark:text-gray-400 mb-4">
+            {confirmStatus.message}
+          </Dialog.Description>
 
           {/* Footer */}
-          <div className="flex items-center gap-4 p-4 md:p-5 border-t border-gray-200 rounded-b dark:border-gray-600">
+          <div className="flex justify-end gap-3">
             <Button
-              onClick={handleAccept}
-              text={'I accept'}
+              text="Decline"
+              variant="outline"
+              onClick={handleClose}
             />
             <Button
-            variant="outline"
-              onClick={handleClose}
-              text={'Decline'}
+              text="I Accept"
+              onClick={handleAccept}
+              color={confirmStatus.status === "danger" ? "red" : "teal"}
             />
           </div>
-        </div>
-      </div>
-    </Modal>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }

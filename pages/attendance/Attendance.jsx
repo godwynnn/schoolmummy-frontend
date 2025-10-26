@@ -8,7 +8,7 @@ import CustomSelect from "../../components/CustomSelect";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
-import { GET, POST } from "../../utils/request";
+import { POST } from "../../utils/request";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 import AttendanceItem from "./components/AttendanceItem";
@@ -77,6 +77,7 @@ function Attendance() {
         })
       );
     }
+    else setCampusesList([])
   }, [campuses, schoolProfiles]);
 
   useEffect(() => {

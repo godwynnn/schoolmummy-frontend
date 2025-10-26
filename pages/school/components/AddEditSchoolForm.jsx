@@ -21,7 +21,7 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
   const [btnDisabled, setBtnStatus] = useState(true);
 
   const { isLoading } = useLoadingContext();
-  const academic_cycles = [
+  const academic_cycle_types = [
     {
       value: "term",
       title: "Term",
@@ -210,20 +210,36 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
         <div className="mt-4 ">
           <CustomSelect
             required
-            label={"Academic cycle"}
-            name={"academic_cycle"}
-            id={"academic_cycle"}
-            selected={schoolForm?.academic_cycle}
+            label={"Academic cycle type"}
+            name={"academic_cycle_type"}
+            id={"academic_cycle_type"}
+            selected={schoolForm?.academic_cycle_type}
             title={"Select calendar type"}
-            options={academic_cycles}
-            value={schoolForm.academic_cycle}
+            options={academic_cycle_types}
+            value={schoolForm.academic_cycle_type}
             onChange={(value) => {
               setSchoolForm((current) => ({
                 ...current,
-                academic_cycle: value,
+                academic_cycle_type: value,
               }));
             }}
           ></CustomSelect>
+        </div>
+                <div className=" mt-4 ">
+          <Input
+            type="number"
+            label={"Academic cycles per year"}
+            value={schoolForm.academic_cycles}
+            className=""
+            name="academic_cycles"
+            required
+            onChange={(value) => {
+              setSchoolForm((current) => ({
+                ...current,
+                academic_cycles: value,
+              }));
+            }}
+          />
         </div>
 
         <div className="mt-4 ">
