@@ -105,7 +105,7 @@ export default function ManageCampusAttendance() {
     <section className="relative container">
       <div className="pb-3 p-2">
         <span className="text-gray-600 text-sm">Manage campus attendance</span>
-        <p className="text-2xl font-semibold">{campus?.name}</p>
+        <p className="text-lg font-semibold">{campus?.name}</p>
         <p className="text-sm">{school?.name}</p>
       </div>
 

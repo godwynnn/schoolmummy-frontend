@@ -7,7 +7,7 @@ export default function DateRangePicker({ value, onChange }) {
   };
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2">
       <Input
         type="date"
         name="start"
@@ -16,7 +16,7 @@ export default function DateRangePicker({ value, onChange }) {
         onChange={(v)=>handleChange({name:'start',value:v})}
         className="w-full"
       />
-      <span className="text-gray-500">–</span>
+      {/* <span className="text-gray-500">–</span> */}
       <Input
         type="date"
         name="end"

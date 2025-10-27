@@ -97,8 +97,8 @@ function AdminCampusUI({campus, school, teacherCampusProfile}) {
           ),
         },
         {
-          label: "Tools",
-          value: "tools",
+          label: "Manage",
+          value: "manage",
           content: <CampusTools campus={campus} school={school} />,
         },
       ]);

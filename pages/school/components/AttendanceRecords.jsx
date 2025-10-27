@@ -67,8 +67,8 @@ export default function AttendanceRecords({ campusId, campus, schoolId }) {
     );
 
   return (
-    <div className="bg-white shadow-sm rounded-xl p-5">
-      <div className="flex items-center justify-between mb-4">
+    <div className="bg-white">
+      <div className="flex flex-col md:flex-row gap-2 flex-wrap items-center justify-between mb-4">
         <DateRangePicker value={dateRange} onChange={setDateRange} />
         {records?.length > 0 && (
           <PDFDownloadLink
