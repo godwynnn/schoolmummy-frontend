@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { GET } from "../../utils/request";
 import toastMessage from "../../utils/toast";
+import Button from "../Button";
 import CircularLoading from "../CircularLoading";
-import LinkButton from "../LinkButton";
 import JobCard from "./JobCard";
 
 function MyJobs() {
@@ -33,7 +33,7 @@ function MyJobs() {
           <div className="mt-5 p-10 rounded-2xl border border-gray-200 text-center w-full">
             <p>No jobs added.</p>
             <div className="mt-4">
-              <LinkButton
+              <Button
                 to={"/job/school/create"}
                 text={"Create Job"}
                 // icon={<AddOutlined fontSize="small" />}
@@ -46,7 +46,7 @@ function MyJobs() {
         jobs?.length > 0 && (
           <div>
             <div>
-              <LinkButton
+              <Button
                 to={"/job/school/create"}
                 text={"Create Job"}
                 // icon={<AddOutlined fontSize="small" />}

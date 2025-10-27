@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
-import LinkButton from "../../components/LinkButton";
 import UpgradeWrapper from "../../components/UpgradeWrapper";
 import { usePlanContext } from "../../contexts/PlanContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
@@ -61,7 +60,7 @@ export default function Campuses() {
       ) : (
         <div className="mt-5 p-10 rounded-2xl border border-gray-200 text-center w-full">
           <div>No campuses added</div>
-          <LinkButton
+          <Button
             text={"Add campus"}
             to={`/schools/add-campus/${school.id}`}
             className={"mt-5"}

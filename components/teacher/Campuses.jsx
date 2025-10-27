@@ -1,13 +1,11 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import Button from "../Button";
 import CampusCard from "./CampusCard";
-import LinkButton from "../LinkButton";
 
 function Campuses({ school }) {
   return school.campuses?.length > 0 ? (
     <>
       <div className="w-full">
-        <LinkButton
+        <Button
           text={"Add campus"}
           to={`/school/add-campus/${school?.id}`}
         />
@@ -24,7 +22,7 @@ function Campuses({ school }) {
     <>
       <div className="mt-5 p-10 rounded-2xl border border-gray-200 text-center w-full">
         <div>No campus added</div>
-        <LinkButton
+        <Button
           text={"Add campus"}
           to={`/school/add-campus/${school.id}`}
           className={"mt-5"}

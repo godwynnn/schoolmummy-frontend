@@ -1,5 +1,3 @@
-import React from 'react'
-import LinkButton from '../components/LinkButton'
 
 function ComingSoon() {
   return (
@@ -13,7 +11,7 @@ function ComingSoon() {
         Sorry, the page you are looking for is still in progress
       </p>
       {/* <div className="mt-10 flex items-center justify-center gap-x-6">
-        <LinkButton
+        <Button
           to={-1}
           text={'Go back'}
         />

@@ -3,7 +3,7 @@ import { Route } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
 import TeacherClassRoomLayout from "../layouts/ClassroomLayout";
 import { SchoolWrapper } from "../layouts/SchoolWrapper";
-import Attendance from "../pages/attendance/Attendance";
+import MarkAttendance from "../pages/attendance/MarkAttendance";
 import ComingSoon from "../pages/ComingSoon";
 import CompetitionComingSoon from "../pages/competition/ComingSoon";
 import Job from "../pages/job/Job";
@@ -23,7 +23,6 @@ import CampusSettings from "../pages/school/CampusSettings";
 import ChangeSchoolLogo from "../pages/school/ChangeSchoolLogo";
 import Class from "../pages/school/Class";
 import Classes from "../pages/school/Classes";
-import ManageCampusAttendance from "../pages/school/components/ManageCampusAttendance";
 import ReportPins from "../pages/school/components/ReportPins";
 import EditCampus from "../pages/school/EditCampus";
 import EditProfessionalProfile from "../pages/school/EditProfessionalProfile";
@@ -33,6 +32,7 @@ import InviteTeacher from "../pages/school/InviteTeacher";
 import JoinRequest from "../pages/school/JoinRequest";
 import JoinSchool from "../pages/school/JoinSchool";
 import MakeCampusAdmin from "../pages/school/MakeCampusAdmin";
+import ManageCampusAttendance from "../pages/school/ManageCampusAttendance";
 import ManageSchool from "../pages/school/ManageSchool";
 import School from "../pages/school/School";
 import SchoolInvitation from "../pages/school/schoolInvitation";
@@ -130,7 +130,7 @@ const SchoolRoutes = (
       <Route path="profile/edit" element={<EditProfessionalProfile />} />
       <Route path="job" element={<Job />} />
       </Route>
-     <Route path="attendance" element={<Attendance />} />
+     <Route path="attendance" element={<MarkAttendance />} />
 
       {/* Teacher routes */}
 

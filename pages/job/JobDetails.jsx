@@ -1,23 +1,11 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import CircularLoading from "../../components/CircularLoading";
+import JobInfo from "../../components/JobInfo";
+import OwnerJobDetails from "../../components/OwnerJobDetails";
+import { useUserContext } from "../../contexts/UserContext";
 import { GET } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import CircularLoading from "../../components/CircularLoading";
-import formatCurrency from "../../utils/formatCurrency";
-import {
-  CheckOutlined,
-  DateRangeOutlined,
-  HomeOutlined,
-  MoneyRounded,
-  PersonOutline,
-  WorkOutline,
-} from "@mui/icons-material";
-import Button from "../../components/Button";
-import { useUserContext } from "../../contexts/UserContext";
-import LinkButton from "../../components/LinkButton";
-import { UseTeacherJobApplicationsContext } from "../../contexts/teacher/TeacherJobApplicationsContext";
-import OwnerJobDetails from "../../components/OwnerJobDetails";
-import JobInfo from "../../components/JobInfo";
 
 function JobDetails() {
   const [job, setJob] = useState(null);

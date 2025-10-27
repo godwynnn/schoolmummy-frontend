@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import LinkButton from "../../../components/LinkButton";
+import Button from "../../../components/Button";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSchoolProfilesContext } from "../../../contexts/school/SchoolProfilesContext";
 import { ENDPOINT } from "../../../utils/env";
@@ -99,7 +99,7 @@ function SchoolSettings({ school }) {
         </div>
         <div>
 
-        <LinkButton
+        <Button
           to={`/schools/edit/${school.id}`}
           text={"Edit Profile"}
         />

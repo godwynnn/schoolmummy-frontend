@@ -1,5 +1,5 @@
 import { Badge } from "@mui/material";
-import LinkButton from "./LinkButton";
+import Button from "./Button";
 
 function Invoice({ invoice }) {
   return (
@@ -47,7 +47,7 @@ function Invoice({ invoice }) {
                 Paid
               </Badge>
             ) : (
-              <LinkButton
+              <Button
                 text={"Pay"}
                 to={`/pay/make-payment/${invoice.id}`}
                 variant="standard"

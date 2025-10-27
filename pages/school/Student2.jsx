@@ -39,7 +39,7 @@ function Student() {
             <p className="flex flex-col gap-2">
               <span className="font-semibold"> Password</span>{" "}
               <span>{student.password}</span>
-              {/* <LinkButton
+              {/* <Button
                 to={`/profile/password/change`}
                 text={"Change Password"}
                 className={"py-1"}
@@ -51,7 +51,7 @@ function Student() {
             <p className="flex flex-col gap-2">
             <span className="font-semibold"> Email:</span>
               <span className="lowercase"> student?.email</span>
-              {/* <LinkButton
+              {/* <Button
                 to={`/profile/email/change`}
                 text={"Change Email"}
                 className={"py-1"}

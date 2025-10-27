@@ -1,7 +1,5 @@
-import React from "react";
-import Button from "../Button";
-import LinkButton from "../LinkButton";
 import { TrashIcon } from "@heroicons/react/20/solid";
+import Button from "../Button";
 import SecurityProfile from "../SecurityProfile";
 
 function PersonalDetails({ user }) {
@@ -21,7 +19,7 @@ function PersonalDetails({ user }) {
           <p className="font-semibold">Phone Number:</p>
           {user?.phone_number}
         </div> */}
-        <LinkButton
+        <Button
             to={`/profile/edit`}
             text={"Edit Profile"}
           />

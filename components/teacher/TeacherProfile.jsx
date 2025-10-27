@@ -8,7 +8,6 @@ import toastMessage from "../../utils/toast";
 import Button from "../Button";
 import CircularLoading from "../CircularLoading";
 import InfoCard from "../InfoCard";
-import LinkButton from "../LinkButton";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function TeacherProfile({ teacherCampusProfile, school }) {
@@ -94,7 +93,7 @@ function TeacherProfile({ teacherCampusProfile, school }) {
               {teacher.user.first_name} {teacher.user.last_name}
             </p>
             <div className="text-center">
-              <LinkButton
+              <Button
                 text={"Professional Profile"}
                 to={`/${teacher.user.username}`}
               />
@@ -113,7 +112,7 @@ function TeacherProfile({ teacherCampusProfile, school }) {
                 <p className="font-semibold">Email address:</p>{" "}
                 <p className=" normal-case">{teacher?.email}</p>
               </div> */}
-              {/* <LinkButton to={`/teacher/profile/edit/${teacher.teacher}`} text={"Edit Teacher Profile"} /> */}
+              {/* <Button to={`/teacher/profile/edit/${teacher.teacher}`} text={"Edit Teacher Profile"} /> */}
             </div>
           </div>
 
@@ -128,7 +127,7 @@ function TeacherProfile({ teacherCampusProfile, school }) {
                 <span>{teacher ? school?.name : "Not assigned"}</span>
               </div>
               {schools.length > 1 && (
-                <LinkButton
+                <Button
                   icon={<ArrowForwardOutlined />}
                   to={`/assign/school/${teacher.id}`}
                   text={`${
@@ -155,7 +154,7 @@ function TeacherProfile({ teacherCampusProfile, school }) {
               </div>
               {teacherCampusProfile ? (
                 <div className={"py-1 mt-5"}>
-                  <LinkButton
+                  <Button
                     to={`/assign/class/${teacherCampusProfile.campus.id}/${teacher.id}`}
                     text={
                       teacherCampusProfile.teacher_class_profiles?.length
@@ -186,7 +185,7 @@ function TeacherProfile({ teacherCampusProfile, school }) {
                 </span>
               </div>
               <div className={"py-1 mt-5"}>
-                <LinkButton
+                <Button
                   to={`/assign/subject/${teacherCampusProfile.campus.id}/${teacher.id}`}
                   text={
                     teacherSubjects?.length
@@ -228,7 +227,7 @@ function TeacherProfile({ teacherCampusProfile, school }) {
               )}
               {
                 <div className={"py-1 mt-5"}>
-                  <LinkButton
+                  <Button
                     to={`/make-campus-school/${school.id}/${teacher.id}`}
                     text={`${
                       teacherAdminCampuses?.length > 0

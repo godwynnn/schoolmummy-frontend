@@ -1,10 +1,8 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import StudentItem from "./StudentItem";
-import SearchInput from "../SearchInput";
+import { useState } from "react";
+import Button from "../Button";
 import CircularLoading from "../CircularLoading";
-import UpgradeWrapper from "../UpgradeWrapper";
-import LinkButton from "../LinkButton";
+import SearchInput from "../SearchInput";
+import StudentItem from "./StudentItem";
 
 function Students({ students, campus, schoolProfile }) {
   const [filteredStudents, setFilteredStudents] = useState(
@@ -23,7 +21,7 @@ function Students({ students, campus, schoolProfile }) {
               { plan: "basic", limit: -1 },
             ]}
             element={ */}
-          <LinkButton
+          <Button
             text={"Add Student"}
             to={`/add-student/${campus?.school}/${campus?.id}`}
           />

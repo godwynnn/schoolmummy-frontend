@@ -1,4 +1,4 @@
-import LinkButton from "../LinkButton";
+import Button from "../Button";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 
@@ -30,7 +30,7 @@ function Profile({student}) {
         <div className="flex flex-wrap gap-5">
           <p className="font-semibold">Mode:</p> <p>{student?.mode}</p>
         </div>
-        <LinkButton to={`/profile/edit`} text={"Edit Profile"} />
+        <Button to={`/profile/edit`} text={"Edit Profile"} />
       </div>
     </div>
     </>

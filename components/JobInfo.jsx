@@ -1,7 +1,5 @@
 import { CheckOutlined } from "@mui/icons-material";
-import React from "react";
-import LinkButton from "./LinkButton";
-import formatCurrency from "../utils/formatCurrency";
+import Button from "./Button";
 import JobParameters from "./JobParameters";
 
 function JobInfo({ job, jobApplication }) {
@@ -48,7 +46,7 @@ function JobInfo({ job, jobApplication }) {
                 <CheckOutlined fontSize="small" /> Applied
               </p>
             ) : (
-              <LinkButton to={`/job/apply/${job.id}`} text={"Apply"} />
+              <Button to={`/job/apply/${job.id}`} text={"Apply"} />
             )}
           </div>
         </div>

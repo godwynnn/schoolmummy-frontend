@@ -1,14 +1,12 @@
-import React from "react";
-import Button from "./Button";
-import LinkButton from "./LinkButton";
 import { TrashIcon } from "@heroicons/react/20/solid";
-import SecurityProfile from "./SecurityProfile";
-import { useConfirmContext } from "../contexts/ConfirmDialogContext";
-import { useUserContext } from "../contexts/UserContext";
 import { useNavigate } from "react-router-dom";
+import { useConfirmContext } from "../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../contexts/LoadingContext";
+import { useUserContext } from "../contexts/UserContext";
 import { DELETE } from "../utils/request";
 import toastMessage from "../utils/toast";
+import Button from "./Button";
+import SecurityProfile from "./SecurityProfile";
 
 function PersonalDetails() {
   const { setIsLoading } = useLoadingContext();
@@ -54,7 +52,7 @@ function PersonalDetails() {
         </div>
         <div>
 
-        <LinkButton to={`/account/profile/edit`} text={"Edit Profile"} />
+        <Button to={`/account/profile/edit`} text={"Edit Profile"} />
         </div>
       </div>
       <SecurityProfile user={user} />

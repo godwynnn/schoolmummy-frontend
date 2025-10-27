@@ -1,21 +1,17 @@
-import Box from "@mui/material/Box";
-import TextField from "@mui/material/TextField";
-import { useUserContext } from "../../contexts/UserContext";
-import { ENDPOINT } from "../../utils/env";
-import LinkButton from "../../components/LinkButton";
-import Button from "../../components/Button";
-import { Input, InputAdornment, InputBase } from "@mui/material";
-import { styles } from "../../utils/styles";
-import { SearchOutlined } from "@mui/icons-material";
-import useResizeObserver from "use-resize-observer";
+import { InputBase } from "@mui/material";
 import { useEffect, useState } from "react";
-import toastMessage from "../../utils/toast";
-import { GET, POST } from "../../utils/request";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { UseStatusesContext } from "../../contexts/community/StatusesContext";
+import useResizeObserver from "use-resize-observer";
+import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import StatusCard from "../../components/community/StatusCard";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
+import { useUserContext } from "../../contexts/UserContext";
+import { UseStatusesContext } from "../../contexts/community/StatusesContext";
+import { ENDPOINT } from "../../utils/env";
+import { GET, POST } from "../../utils/request";
+import { styles } from "../../utils/styles";
+import toastMessage from "../../utils/toast";
 
 function Community() {
   const { user } = useUserContext();

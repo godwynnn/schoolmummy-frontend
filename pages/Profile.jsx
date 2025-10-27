@@ -1,5 +1,4 @@
-import React from "react";
-import Link from "../components/LinkButton";
+import Link from "../components/Button";
 
 function Profile() {
   return (

@@ -7,7 +7,6 @@ import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import Button from "../Button";
 import InfoCard from "../InfoCard";
-import LinkButton from "../LinkButton";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
@@ -92,7 +91,7 @@ function StudentProfile({ studentProfile, school, teacher_is_admin }) {
                 <p>{studentProfile.student?.mode}</p>
               </div>
               <div>
-                <LinkButton
+                <Button
                   to={`/student/profile/edit/${school.id}/${studentProfile.id}`}
                   text={"Edit Student Profile"}
                 />
@@ -107,7 +106,7 @@ function StudentProfile({ studentProfile, school, teacher_is_admin }) {
                 <p className="flex flex-col gap-2">
                   <span className="font-semibold"> Password</span>{" "}
                   <span>{studentProfile?.student?.password}</span>
-                  {/* <LinkButton
+                  {/* <Button
                 to={`/profile/password/change`}
                 text={"Change Password"}
                 className={"py-1"}
@@ -130,7 +129,7 @@ function StudentProfile({ studentProfile, school, teacher_is_admin }) {
               <p className="flex flex-col gap-2">
                 <span className="font-semibold"> Email:</span>
                 <span className="lowercase"> {student?.user.email}</span>
-                <LinkButton
+                <Button
                 to={`/profile/email/change`}
                 text={"Change Email"}
                 className={"py-1"}

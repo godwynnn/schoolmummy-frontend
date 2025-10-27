@@ -108,7 +108,7 @@ function StudentProfile({ studentProfile, school, campus }) {
             <p className="flex flex-col gap-2">
               <span className="font-semibold"> Password</span>{" "}
               <span>{studentProfile?.student?.password}</span>
-              {/* <LinkButton
+              {/* <Button
                 to={`/profile/password/change`}
                 text={"Change Password"}
                 className={"py-1"}
@@ -128,7 +128,7 @@ function StudentProfile({ studentProfile, school, campus }) {
               <p className="flex flex-col gap-2">
                 <span className="font-semibold"> Email:</span>
                 <span className="lowercase"> {student?.user.email}</span>
-                <LinkButton
+                <Button
                 to={`/profile/email/change`}
                 text={"Change Email"}
                 className={"py-1"}

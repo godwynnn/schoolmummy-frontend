@@ -1,13 +1,12 @@
 import {
-  AddPhotoAlternateOutlined,
-  FacebookRounded,
-  Instagram,
-  LinkedIn
+    AddPhotoAlternateOutlined,
+    FacebookRounded,
+    Instagram,
+    LinkedIn
 } from "@mui/icons-material";
 import { useState } from "react";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
-import LinkButton from "../../components/LinkButton";
 import UploadCoverPhoto from "../../components/teacher/UploadCoverPhoto";
 import { useModalContext } from "../../contexts/ModalContext";
 import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
@@ -78,7 +77,7 @@ function TeacherProfile() {
               )}
             </div>
             <div className="flex justify-end mt-3 md:pr-5 pr-3">
-              <LinkButton to={"/profile/edit"} text={"Edit Profile"} />
+              <Button to={"/profile/edit"} text={"Edit Profile"} />
             </div>
           </div>
 

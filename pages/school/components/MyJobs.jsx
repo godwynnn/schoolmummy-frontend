@@ -1,8 +1,8 @@
 import { AddOutlined } from "@mui/icons-material";
 import { useEffect, useState } from "react";
+import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
 import JobCard from "../../../components/job/JobCard";
-import LinkButton from "../../../components/LinkButton";
 import { GET } from "../../../utils/request";
 import toastMessage from "../../../utils/toast";
 
@@ -26,7 +26,7 @@ function MyJobs() {
   return (
     <div>
       <div className="md:p-5 p-3">
-        <LinkButton
+        <Button
           to={"/job/school/create"}
           text={"Create Job"}
           icon={<AddOutlined fontSize="small" />}

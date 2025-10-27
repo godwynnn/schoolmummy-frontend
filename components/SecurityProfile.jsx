@@ -1,5 +1,4 @@
-import React from "react";
-import LinkButton from "./LinkButton";
+import Button from "./Button";
 
 function SecurityProfile({user}) {
   return (
@@ -16,7 +15,7 @@ function SecurityProfile({user}) {
         <p className="flex flex-col gap-2">
           <span className="font-semibold"> Password</span> <span>*******</span>
         </p>
-          <LinkButton
+          <Button
             to={`/account/profile/password/change`}
             text={"Change Password"}
             className={"py-1"}
@@ -29,7 +28,7 @@ function SecurityProfile({user}) {
         </p>
         <div>
 
-          <LinkButton
+          <Button
             to={`/account/profile/email/change`}
             text={"Change Email"}
             className={"py-1"}
