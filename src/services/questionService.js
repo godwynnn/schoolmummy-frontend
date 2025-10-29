@@ -1,4 +1,6 @@
 // ✅ /src/services/questionService.js
+import { submitRequest } from "../../utils/submitRequest";
+
 const STORAGE_KEY = "question_bank";
 const COMPETITION_KEY = "competition_questions";
 const COMPETITION_DETAILS_KEY = "competition_details";
