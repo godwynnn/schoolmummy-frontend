@@ -19,6 +19,7 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
     title:country.name,
   }));
   const [btnDisabled, setBtnStatus] = useState(true);
+  console.log(schoolForm)
 
   const { isLoading } = useLoadingContext();
   const academic_cycle_types = [
@@ -229,14 +230,14 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
           <Input
             type="number"
             label={"Academic cycles per year"}
-            value={schoolForm.academic_cycles}
+            value={schoolForm.academic_cycles_per_year}
             className=""
-            name="academic_cycles"
+            name="academic_cycles_per_year"
             required
             onChange={(value) => {
               setSchoolForm((current) => ({
                 ...current,
-                academic_cycles: value,
+                academic_cycles_per_year: value,
               }));
             }}
           />

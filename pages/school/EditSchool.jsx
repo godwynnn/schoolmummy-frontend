@@ -32,7 +32,7 @@ function EditSchool() {
         // ...current,
         name: school?.name,
         session_span: school?.session_span,
-        academic_cycles: school?.academic_cycles,
+        academic_cycles_per_year: school?.academic_cycles_per_year,
         academic_cycle_type: school?.academic_cycle_type,
         motto: school?.motto,
         country:school?.country,

@@ -149,9 +149,13 @@ function Campus() {
   return school != null && campus != null ? (
     <div className="" ref={ref}>
       <div className="md:p-2 p-2">
-        <p className="text-2xl font-semibold">
-          <span className="font-semibold">{campus?.name}</span> - {school?.name}
-        </p>
+        <p className="text-gray-600">Campus</p>
+        <p className="font-medium text-lg">
+          <span className="font-semibold">{campus?.name}</span>
+          </p>
+        <p className="text-sm text-gray-600">
+          {school?.name}
+          </p>
       </div>
       {school.user.id == user.id || teacherCampusProfile?.is_admin ? (
         <AdminCampusUI campus={campus} school={school} teacherCampusProfile={teacherCampusProfile} />

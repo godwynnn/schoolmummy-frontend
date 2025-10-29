@@ -75,7 +75,7 @@ export default function AttendancePDF({ records, campus, school, event }) {
 
         <View style={styles.table}>
           <View style={[styles.row, styles.headerRow]}>
-            <Text style={[styles.cell, { flex: 1 }]}>#</Text>
+            <Text style={[styles.cell, { flex: 1 }]}>S/N</Text>
             <Text style={[styles.cell, { flex: 2 }]}>User</Text>
             <Text style={[styles.cell, { flex: 2 }]}>Date</Text>
             {/* <Text style={[styles.cell, { flex: 2 }]}>Status</Text> */}

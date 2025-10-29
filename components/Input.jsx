@@ -173,25 +173,35 @@ function Input({
           helperText={showError ? `${label} is required` : ""}
           InputLabelProps={InputLabelProps}
           InputProps={{
-            endAdornment: originalType === "password" && (
-              <InputAdornment position="end">
-                <IconButton
-                  size="small"
-                  onClick={() =>
-                    setCurrentType(
-                      currentType === "password" ? "text" : "password"
-                    )
-                  }
-                  className="cursor-pointer"
-                >
-                  {currentType === "password" ? (
-                    <Visibility fontSize="small" />
-                  ) : (
-                    <VisibilityOff fontSize="small" />
-                  )}
-                </IconButton>
-              </InputAdornment>
-            ),
+            endAdornment:
+              originalType === "password" && (
+                <InputAdornment position="end">
+                  <IconButton
+                    size="small"
+                    onClick={() =>
+                      setCurrentType(
+                        currentType === "password" ? "text" : "password"
+                      )
+                    }
+                    className="cursor-pointer"
+                  >
+                    {currentType === "password" ? (
+                      <Visibility fontSize="small" />
+                    ) : (
+                      <VisibilityOff fontSize="small" />
+                    )}
+                  </IconButton>
+                </InputAdornment>
+              ),
+          }}
+          sx={{
+            ...(type === "date" || type === "datetime-local"
+              ? {
+                  "& input": {
+                    minWidth: "8ch", // ensures consistent width
+                  },
+                }
+              : {}),
           }}
         />
       )}

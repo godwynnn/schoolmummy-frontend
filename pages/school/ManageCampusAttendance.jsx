@@ -5,9 +5,11 @@ import {
   TabsBody,
   TabsHeader,
 } from "@material-tailwind/react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 import { submitRequest } from "../../utils/submitRequest";
 import AttendanceRecords from "./components/AttendanceRecords";
 import AttendanceSettings from "./components/AttendanceSettings";
@@ -20,6 +22,12 @@ export default function ManageCampusAttendance() {
   const [school, setSchool] = useState(null);
   const [campus, setCampus] = useState(null);
   const [activeTab, setActiveTab] = useState("");
+
+  // ✅ Shared states (lifted)
+  const [records, setRecords] = useState([]);
+  const [pagination, setPagination] = useState(null);
+  const [dateRange, setDateRange] = useState({ start: "", end: "" });
+  const {isLoading, setIsLoading} = useLoadingContext();
 
   // ✅ Fetch school + campus info
   useEffect(() => {
@@ -41,6 +49,41 @@ export default function ManageCampusAttendance() {
     }
   }, [campusId, schoolId]);
 
+  // ✅ Attendance fetcher
+  const fetchRecords = useCallback(
+    (page = 1) => {
+      if (!campusId) return;
+
+      submitRequest({
+        url: "/attendance/campus",
+        method: "GET",
+        setIsLoading,
+        params: {
+          campus_id: campusId,
+          start_date: dateRange.start,
+          end_date: dateRange.end,
+          page,
+        },
+        onSuccess: (res) => {
+          setRecords(res?.attendances || []);
+          setPagination(res?.pagination || {});
+        },
+        onError: (err) => toast.error(err.message || "Failed to load records"),
+      });
+    },
+    [campusId, dateRange]
+  );
+
+  // ✅ Fetch on mount
+  useEffect(() => {
+    fetchRecords();
+  }, [fetchRecords]);
+
+  // ✅ Re-fetch when date range changes
+  useEffect(() => {
+    if (dateRange.start && dateRange.end) fetchRecords();
+  }, [dateRange, fetchRecords]);
+
   const tabs = [
     {
       label: "Records",
@@ -50,6 +93,12 @@ export default function ManageCampusAttendance() {
           campusId={campusId}
           campus={campus}
           schoolId={schoolId}
+          records={records}
+          pagination={pagination}
+          dateRange={dateRange}
+          setDateRange={setDateRange}
+          isLoading={isLoading}
+          fetchRecords={fetchRecords}
         />
       ),
     },

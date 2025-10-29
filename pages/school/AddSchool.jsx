@@ -20,7 +20,7 @@ function AddSchool() {
     name: "",
     category: "",
     motto: "",
-    academic_cycles: "",
+    academic_cycles_per_year: "",
     academic_cycle_type: "",
     session_span: "",
     delivery_mode: "",

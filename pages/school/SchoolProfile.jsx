@@ -1,6 +1,7 @@
 import { Delete } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import toast from "react-hot-toast";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import InfoCard from "../../components/InfoCard";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
@@ -13,14 +14,13 @@ import toastMessage from "../../utils/toast";
 
 export default function SchoolProfile() {
   const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
-  const { setIsLoading } = useLoadingContext();
+  const { setIsLoading, isLoading } = useLoadingContext();
   const [school, setSchool] = useState(null);
   const params = useParams();
   const schoolId = params.id;
   const { setConfirmStatus } = useConfirmContext();
-
+  const navigate = useNavigate()
   const removeSchool = () => {
-    setIsLoading(() => true);
     submitRequest({
       url: "/academy/schools",
       data: {
@@ -30,19 +30,15 @@ export default function SchoolProfile() {
       setIsLoading,
       onSuccess: (response) => {
         if (response["status"] == "success") {
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: "School removed",
-          }));
+       toast.success("School removed");
           navigate(`/schools`);
           setSchoolProfiles(response.profiles);
         } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
+          toast.error(response["error"]);
         }
       },
       onError: (response) => {
-        toastMessage("error", response.error);
-        setIsLoading(() => false);
+        toast.error(response.error);
       },
     });
   };
@@ -108,8 +104,12 @@ export default function SchoolProfile() {
           <p>{school?.session_span} year</p>
         </div>
         <div className="flex flex-wrap gap-5 ">
-          <p className="font-semibold ">Academic cycle:</p>{" "}
-          <p>{school?.academic_cycle}</p>
+          <p className="font-semibold ">Academic cycles per year:</p>{" "}
+          <p>{school?.academic_cycles_per_year}</p>
+        </div>
+        <div className="flex flex-wrap gap-5 ">
+          <p className="font-semibold ">Academic cycle type:</p>{" "}
+          <p>{school?.academic_cycle_type}</p>
         </div>
         <div className="flex flex-wrap gap-5">
           <p className="font-semibold">Delivery Mode:</p>{" "}
