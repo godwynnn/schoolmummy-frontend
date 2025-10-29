@@ -20,6 +20,7 @@ export default function CustomSelect({
       disableCloseOnSelect={multiple}
       size="small"
       options={options}
+      
       // 🔹 Pass mapped option objects to Autocomplete
       value={selectedOptions}
       onChange={(event, newValue) => {

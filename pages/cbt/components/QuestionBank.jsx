@@ -7,6 +7,7 @@ import {
   X,
   Loader2,
   Brain,
+  Telescope
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -17,6 +18,10 @@ import {
   syncQuestions,
   createAIQuestion,
 } from "../../../src/services/questionService";
+import { submitRequest } from "../../../utils/submitRequest";
+import { useParams } from "react-router-dom";
+import { useNavigate } from 'react-router-dom';
+
 
 export default function QuestionBank({ testId = 1 }) {
   const [questions, setQuestions] = useState([]);
@@ -32,10 +37,13 @@ export default function QuestionBank({ testId = 1 }) {
     description: "",
     numQuestions: 5,
   });
+  // console.log(aiForm)
   const [isSyncing, setIsSyncing] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
   const [toast, setToast] = useState("");
   const [expandedAI, setExpandedAI] = useState(null); // 👈 NEW: track which AI question is expanded
+  const params = useParams()
+  const navigate = useNavigate();
 
   // --- Load questions ---
   useEffect(() => {
@@ -88,27 +96,43 @@ export default function QuestionBank({ testId = 1 }) {
   const handleGenerateAI = async () => {
     setIsGenerating(true);
     try {
-      const mockQuestions = Array.from({ length: aiForm.numQuestions }).map((_, i) => ({
-        text: `AI Generated Question ${i + 1} - ${aiForm.topics.join(", ")}`,
-        options: [
-          { title: "Option A", is_correct: false },
-          { title: "Option B", is_correct: true },
-          { title: "Option C", is_correct: false },
-          { title: "Option D", is_correct: false },
-        ],
-      }));
+      // const mockQuestions = Array.from({ length: aiForm.numQuestions }).map((_, i) => ({
+      //   text: `AI Generated Question ${i + 1} - ${aiForm.topics.join(", ")}`,
+      //   options: [
+      //     { title: "Option A", is_correct: false },
+      //     { title: "Option B", is_correct: true },
+      //     { title: "Option C", is_correct: false },
+      //     { title: "Option D", is_correct: false },
+      //   ],
+      // }));
 
-      const saved = [];
-      for (const q of mockQuestions) {
-        const created = await createAIQuestion(testId, q.text, q.options);
-        saved.push({ ...created, options: q.options }); // preserve options for reveal later
-      }
+      // const saved = [];
+      // for (const q of mockQuestions) {
+      //   const created = await createAIQuestion(testId, q.text, q.options);
+      //   saved.push({ ...created, options: q.options }); // preserve options for reveal later
+      // }
 
       // But hide them initially
-      const cleaned = saved.map((q) => ({ ...q, showOptions: false }));
-      setQuestions((prev) => [...prev, ...cleaned]);
-      setMode("default");
-      showToast(`✅ Generated ${aiForm.numQuestions} AI questions`);
+      // const cleaned = saved.map((q) => ({ ...q, showOptions: false }));
+      // setQuestions((prev) => [...prev, ...cleaned]);
+      setIsGenerating(true);
+      submitRequest({
+        url: `/cbt/question/ai/${params.id}`,
+        method: 'POST',
+        data: aiForm,
+        onSuccess: (response) => {
+          if (response.status === 'success') {
+            setMode("default");
+            showToast(`✅ Generated ${aiForm.numQuestions} AI questions`);
+            setIsGenerating(false);
+          }
+        },
+        onError: (response) => {
+          showToast("❌ Failed to generate questions");
+          setIsGenerating(false);
+        }
+      })
+
     } catch (err) {
       console.error("AI generation failed:", err);
       showToast("❌ Failed to generate questions");
@@ -157,12 +181,22 @@ export default function QuestionBank({ testId = 1 }) {
         </h2>
 
         {mode === "default" && (
-          <button
-            onClick={() => setMode("select")}
-            className="flex items-center justify-center bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition w-full sm:w-auto"
-          >
-            <PlusCircle className="w-5 h-5 mr-2" /> Add Question
-          </button>
+
+          <div className="grid grid-cols-2 gap-2">
+           <button
+              onClick={() => navigate(`/cbt/test/preview/${params.id}`)}
+              className="flex items-center justify-center cursor-pointer bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition w-full sm:w-auto"
+            >
+              <Telescope className="w-5 h-5 mr-2" /> Preview
+            </button>
+
+            <button
+              onClick={() => setMode("select")}
+              className="flex items-center justify-center bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition w-full sm:w-auto"
+            >
+              <PlusCircle className="w-5 h-5 mr-2" /> Add Question
+            </button>
+          </div>
         )}
       </div>
 
@@ -229,7 +263,8 @@ export default function QuestionBank({ testId = 1 }) {
                   onChange={(e) =>
                     setAiForm((f) => ({
                       ...f,
-                      topics: e.target.value.split(",").map((t) => t.trim()),
+                      topics: e.target.value,
+                      // topics: e.target.value.split(",").map((t) => t.trim()),
                     }))
                   }
                 />
@@ -354,9 +389,8 @@ export default function QuestionBank({ testId = 1 }) {
           <div
             key={q.id}
             onClick={() => q.aiGenerated && toggleAIExpand(q.id)}
-            className={`relative bg-white border border-teal-100 p-4 sm:p-5 rounded-xl shadow-sm overflow-hidden cursor-pointer ${
-              q.aiGenerated ? "hover:bg-gray-50 transition" : ""
-            }`}
+            className={`relative bg-white border border-teal-100 p-4 sm:p-5 rounded-xl shadow-sm overflow-hidden cursor-pointer ${q.aiGenerated ? "hover:bg-gray-50 transition" : ""
+              }`}
           >
             {q.aiGenerated && (
               <motion.span
