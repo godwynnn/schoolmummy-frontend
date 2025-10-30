@@ -117,7 +117,7 @@ export default function QuestionBank({ testId = 1 }) {
       // But hide them initially
       // const cleaned = saved.map((q) => ({ ...q, showOptions: false }));
       // setQuestions((prev) => [...prev, ...cleaned]);
-      setIsGenerating(true);
+      
       submitRequest({
         url: `/cbt/question/ai/${params.id}`,
         method: 'POST',
@@ -138,9 +138,10 @@ export default function QuestionBank({ testId = 1 }) {
     } catch (err) {
       console.error("AI generation failed:", err);
       showToast("❌ Failed to generate questions");
-    } finally {
-      setIsGenerating(false);
-    }
+    } 
+    // finally {
+    //   setIsGenerating(false);
+    // }
   };
 
   // --- Edit / Update ---
@@ -265,6 +266,7 @@ export default function QuestionBank({ testId = 1 }) {
                   type="text"
                   className="w-full mt-1 border border-purple-200 rounded-lg px-3 py-2"
                   placeholder="e.g., Algebra, Trigonometry"
+                  required
                   onChange={(e) =>
                     setAiForm((f) => ({
                       ...f,
@@ -307,11 +309,9 @@ export default function QuestionBank({ testId = 1 }) {
                   disabled={isGenerating}
                   className="flex items-center justify-center px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition"
                 >
-                  {isGenerating ? (
-                    <Loader2 className="w-5 h-5 animate-spin mr-2" />
-                  ) : (
-                    <Brain className="w-5 h-5 mr-2" />
-                  )}
+                  {isGenerating ? <Loader2 className="w-5 h-5 animate-spin mr-2" />
+                   : <Brain className="w-5 h-5 mr-2" />
+                  }
                   Generate
                 </button>
                 <button
