@@ -159,23 +159,36 @@ export async function addCompetitionQuestion(competitionId, text, options, aiGen
  * Update a question
  */
 export async function updateQuestion(id, updatedData) {
-  let all = loadLocal(STORAGE_KEY);
-  let keyUsed = STORAGE_KEY;
-
-  // Check competitions if not found in tests
-  let idx = all.findIndex((q) => q.id === id);
-  if (idx === -1) {
-    all = loadLocal(COMPETITION_KEY);
-    keyUsed = COMPETITION_KEY;
-    idx = all.findIndex((q) => q.id === id);
+  console.log(id)
+  const res= await submitRequest({
+    url:`/cbt/question/edit/${id}`,
+    data:updatedData,
+    method:'PUT',
+    
+  })
+  if (res.status === 'success'){
+    return res
   }
+  showToast("Question update failed");
+  
 
-  if (idx === -1) return null;
+  // let all = loadLocal(STORAGE_KEY);
+  // let keyUsed = STORAGE_KEY;
 
-  all[idx] = { ...all[idx], ...updatedData, synced: false };
-  saveLocal(keyUsed, all);
-  addToSyncQueue({ action: "update", data: all[idx] });
-  return all[idx];
+  // // Check competitions if not found in tests
+  // let idx = all.findIndex((q) => q.id === id);
+  // if (idx === -1) {
+  //   all = loadLocal(COMPETITION_KEY);
+  //   keyUsed = COMPETITION_KEY;
+  //   idx = all.findIndex((q) => q.id === id);
+  // }
+
+  // if (idx === -1) return null;
+
+  // all[idx] = { ...all[idx], ...updatedData, synced: false };
+  // saveLocal(keyUsed, all);
+  // addToSyncQueue({ action: "update", data: all[idx] });
+  // return all[idx];
 }
 
 /**

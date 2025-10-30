@@ -42,7 +42,7 @@ export default function QuestionBank({ testId = 1 }) {
   const [isGenerating, setIsGenerating] = useState(false);
   const [toast, setToast] = useState("");
   const [expandedAI, setExpandedAI] = useState(null); // 👈 NEW: track which AI question is expanded
-  console.log(expandedAI)
+  // console.log(expandedAI)
   const params = useParams()
   const navigate = useNavigate();
 
@@ -50,7 +50,7 @@ export default function QuestionBank({ testId = 1 }) {
   useEffect(() => {
     const load = async () => {
       const data = await fetchQuestions(testId);
-      console.log(data.data)
+      // console.log(data.data)
       setQuestions(data.data.questions);
     };
     load();
@@ -150,11 +150,14 @@ export default function QuestionBank({ testId = 1 }) {
   };
 
   const handleUpdate = async () => {
-    if (!editQuestion.text.trim()) return;
+    console.log(editQuestion.id)
+    // if (!editQuestion.text.trim()) return;
     const updated = await updateQuestion(editQuestion.id, editQuestion);
+    console.log(updated)
     setQuestions((prev) =>
-      prev.map((q) => (q.id === editQuestion.id ? { ...updated, options: [] } : q))
+      prev.map((q) => (q.id === editQuestion.id ? { ...updated.data} : q))
     );
+
     setEditingId(null);
     setEditQuestion(null);
     showToast("✅ Question updated");
@@ -385,6 +388,12 @@ export default function QuestionBank({ testId = 1 }) {
         )}
       </AnimatePresence>
 
+
+
+
+
+
+
       {/* Questions List */}
       <div className="space-y-4">
         {questions.map((q) => {
@@ -416,7 +425,7 @@ export default function QuestionBank({ testId = 1 }) {
                     className="w-full border border-teal-200 rounded-lg px-3 py-2 mb-3 text-sm sm:text-base"
                     value={editQuestion.title}
                     onChange={(e) =>
-                      setEditQuestion({ ...editQuestion, text: e.target.value })
+                      setEditQuestion({ ...editQuestion, title: e.target.value })
                     }
                   />
                   <div className="space-y-2">
@@ -435,11 +444,13 @@ export default function QuestionBank({ testId = 1 }) {
                         <label className="flex items-center gap-1 text-xs sm:text-sm">
                           <input
                             type="checkbox"
-                            checked={opt.is_correct}
+                            checked={opt == editQuestion.answer?true:false}
+                            value={opt}
                             onChange={(e) => {
-                              const updated = [...editQuestion.options];
-                              updated[i].is_correct = e.target.checked;
-                              setEditQuestion({ ...editQuestion, options: updated });
+                              // console.log(opt,editQuestion.answer,e.target.value)
+                              // const updated = [...editQuestion.options];
+                              // updated[i].is_correct = e.target.checked;
+                              setEditQuestion({ ...editQuestion, answer: e.target.value });
                             }}
                           />
                           Correct
