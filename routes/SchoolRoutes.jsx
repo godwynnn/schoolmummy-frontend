@@ -19,6 +19,7 @@ import AssignSchool from "../pages/school/AssignSchool";
 import AssignSubject from "../pages/school/AssignSubject";
 import Campus from "../pages/school/campus";
 import Campuses from "../pages/school/Campuses";
+import CampusIdCards from "../pages/school/CampusIdCards";
 import CampusSettings from "../pages/school/CampusSettings";
 import ChangeSchoolLogo from "../pages/school/ChangeSchoolLogo";
 import Class from "../pages/school/Class";
@@ -80,7 +81,7 @@ const SchoolRoutes = (
         <Route path="edit/:id" element={<EditSchool />} />
         <Route path="profile/:id" element={<SchoolProfile />} />
         <Route path="setup/:id" element={<SetUpSchool />} />
-        <Route path="student/profile/:scid/:stid" element={<Student />} />
+        <Route path=":scid/student/profile/:stid" element={<Student />} />
         <Route path="teacher/profile/:id" element={<Teacher />} />
         <Route path="teacher/profile/:sid/:id" element={<Teacher />} />
         <Route path="campus/:sid/:cid" element={<Campus />} />
@@ -93,6 +94,10 @@ const SchoolRoutes = (
         <Route
           path="campus/manage/attendance/:sid/:cid"
           element={<ManageCampusAttendance />}
+        />
+        <Route
+          path="campus/manage/cards/:sid/:cid"
+          element={<CampusIdCards />}
         />
         <Route
           path="campus/set-location/:sid/:cid"

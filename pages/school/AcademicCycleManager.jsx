@@ -87,7 +87,7 @@ export const AcademicCycleManager = () => {
                 }))
               }
               className=""
-              text={`+ Add ${school.academic_cycle || 'Cycle'}`}
+              text={`+ Add ${school.academic_cycle_type || 'Cycle'}`}
             ></Button>
           </div>
 
@@ -98,7 +98,7 @@ export const AcademicCycleManager = () => {
              <AcademicCycleItem school={school} cycle={cycle} />
               ))
             ) : (
-              <p className="text-gray-500">No ${school.academic_cycle || 'Academic cycles'}added. Add one!</p>
+              <p className="text-gray-500 text-sm">No {school.academic_cycle_type || 'academic cycles'} added. Add one!</p>
             )}
           </div>
         </>

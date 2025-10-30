@@ -41,10 +41,9 @@ function EditCampus() {
       setSchool(
         (_) =>
           schoolProfiles.find((profile) => profile?.id == schoolId)
-            ?.school
       );
     }
-  }, [school, schoolProfiles]);
+  }, [schoolProfiles]);
 
   useEffect(() => {
     if (school) {
@@ -52,11 +51,11 @@ function EditCampus() {
         (_) => school.campuses?.filter((campus) => campus.id == campusId)[0]
       );
     }
-  }, [school, schoolProfiles, campus]);
+  }, [school]);
 
 
   const navigate = useNavigate();
-  const { isLoading, setIsLoading } = useLoadingContext();
+  const { setIsLoading } = useLoadingContext();
 
   const submitEditCampusForm = async (e) => {
     setIsLoading(() => true);

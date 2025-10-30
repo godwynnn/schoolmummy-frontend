@@ -132,11 +132,11 @@ function AdminCampusUI({campus, school, teacherCampusProfile}) {
           )}
         </TabsHeader>
 
-        <TabsBody>
+        <TabsBody className="p-2">
           {data.map(
             ({ value, content, hide }) =>
               !hide && (
-                <TabPanel key={value} value={value}>
+                <TabPanel key={value} value={value} className="px-0">
                   {content}
                 </TabPanel>
               )

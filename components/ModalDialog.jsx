@@ -1,62 +1,60 @@
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-import Modal from "@mui/material/Modal";
+import * as Dialog from "@radix-ui/react-dialog";
+import { X } from "lucide-react";
 import { useModalContext } from "../contexts/ModalContext";
-import { CloseOutlined } from "@mui/icons-material";
 
-const style = {
-  position: "absolute",
-  top: "50%",
-  left: "50%",
-  transform: "translate(-50%, -50%)",
-  width: 400,
-  bgcolor: "background.paper",
-  border: "2px solid #000",
-  boxShadow: 24,
-  p: 4,
-};
-
-function ModalDialog() {
+export default function ModalDialog() {
   const {
     ModalStatus: { isOpen, onClose, content, title },
     setModalStatus,
   } = useModalContext();
 
-  return (
-    <div>
-      <Modal
-        className="flex flex-wrap items-center justify-center border-0"
-        // onClick={() =>
-        //   setModalStatus((current) => ({ ...current, isOpen: false }))
-        // }
-        open={isOpen}
-        onClose={onClose}
-        aria-labelledby="modal-modal-title"
-        aria-describedby="modal-modal-description"
-      >
-        <Box
-          className={
-            " p-5 outline-0 relative w-full md:w-lg h-screen overflow-y-auto"
-          }
-        >
-          <div className="bg-white rounded-2xl p-5">
-            <div className="flex flex-row gap-5 justify-between items-start pb-2">
-              <Typography id="modal-modal-title" variant="h6" component="h2">
-                <p className="font-semibold text-sm">{title}</p>
-              </Typography>
+  const handleClose = () => {
+    setModalStatus((current) => ({ ...current, isOpen: false }));
+    onClose?.();
+  };
 
-              <CloseOutlined
-                className="cursor-pointer"
-                fontSize={'small'}
-                onClick={() => setModalStatus((current) => ({ isOpen: false }))}
-              />
-            </div>
-              {content}
+  return (
+    <Dialog.Root open={isOpen} onOpenChange={(open) => !open && handleClose()} modal={false}>
+      <Dialog.Portal>
+        {/* ✅ Custom overlay (always visible) */}
+        {isOpen && (
+          <div
+            className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[999]"
+            onClick={handleClose}
+          />
+        )}
+
+        {/* Content */}
+        <Dialog.Content
+          className="
+            fixed top-1/2 left-1/2 z-[1000]
+            w-[90%] max-w-lg
+            -translate-x-1/2 -translate-y-1/2
+            rounded-2xl bg-white p-6 shadow-xl
+            focus:outline-none
+            data-[state=open]:animate-scaleIn
+            data-[state=closed]:animate-scaleOut
+          "
+        >
+          {/* Header */}
+          <div className="flex justify-between items-start border-b pb-3 mb-4">
+            <Dialog.Title className="font-semibold text-lg text-gray-900">
+              {title}
+            </Dialog.Title>
+            <Dialog.Close asChild>
+              <button
+                onClick={handleClose}
+                className="text-gray-400 hover:text-gray-600 transition-colors"
+              >
+                <X size={18} />
+              </button>
+            </Dialog.Close>
           </div>
-        </Box>
-      </Modal>
-    </div>
+
+          {/* Body */}
+          <div className="max-h-[70vh] overflow-y-auto">{content}</div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }
-
-export default ModalDialog;

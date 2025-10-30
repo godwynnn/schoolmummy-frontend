@@ -104,7 +104,6 @@ export function AddCycleForm({ school, setSchoolProfiles }) {
   //     school.cycles.map((school_cycle) => school_cycle.id)
   //   );
   // }, []);
-
   return (
     // showNewCycleForm ? (
     //   <div className="">
@@ -129,7 +128,6 @@ export function AddCycleForm({ school, setSchoolProfiles }) {
             name={"Session"}
             id={"Session"}
             title={"Select session)"}
-            selected={newCycleForm.session}
             value={newCycleForm.session}
             options={school.sessions?.map((ss) => ({
               value: ss.id,

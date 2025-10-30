@@ -59,7 +59,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
     setIsLoading(() => true);
     submitRequest({
       url: "/academy/remove-teacher",
-      data: { teacher_id: teacher.id, school_id: school.id },
+      data: { teacher_id: teacher.user.id, school_id: school.id },
       method: "DELETE",
       setIsLoading,
       onSuccess: (response) => {
@@ -139,7 +139,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               {schools.length > 1 && (
                 <Button
                   icon={<ArrowForwardOutlined />}
-                  to={`/assign/school/${teacher.id}`}
+                  to={`/assign/school/${teacher.user.id}`}
                   text={`${
                     school ? "Transfer to another School" : "Assign School"
                   }`}
@@ -163,7 +163,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               </div>
               <div className={"py-1 mt-5"}>
                 <Button
-                  to={`/schools/assign/campus/${school?.id}/${teacher.id}`}
+                  to={`/schools/assign/campus/${school?.id}/${teacher.user.id}`}
                   text={`${
                     teacherCampusProfiles?.length > 0
                       ? "Transfer Teacher"
@@ -189,7 +189,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               {teacherCampusProfiles?.length > 0 ? (
                 <div className={"py-1 mt-5"}>
                   <Button
-                    to={`/schools/assign/class/${school.id}/${teacher.id}`}
+                    to={`/schools/assign/class/${school.id}/${teacher.user.id}`}
                     text={
                       teacherCampusProfiles?.length
                         ? "Change Classes"
@@ -219,7 +219,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               {teacherCampusProfiles?.length ? (
                 <div className={"py-1 mt-5"}>
                   <Button
-                    to={`/schools/assign/subject/${school.id}/${teacher.id}`}
+                    to={`/schools/assign/subject/${school.id}/${teacher.user.id}`}
                     text={
                       teacherSubjects?.length
                         ? "Change Subjects"
@@ -269,7 +269,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               {teacherCampusProfiles?.length ? (
                 <div className={"py-1 mt-5"}>
                   <Button
-                    to={`/schools/make-campus-school/${school.id}/${teacher.id}`}
+                    to={`/schools/make-campus-school/${school.id}/${teacher.user.id}`}
                     text={`${
                       teacherAdminCampuses?.length > 0
                         ? "Change Admin privilege"

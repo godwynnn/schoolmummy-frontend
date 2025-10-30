@@ -22,7 +22,7 @@ function AddStudent() {
     current_class: "",
     // mode: "",
     gender: "",
-    passport_photograph: "",
+    avatar: "",
     campus_id: campusId,
   });
 
@@ -76,7 +76,7 @@ function AddStudent() {
       method: "POST",
       asJson: false,
       setIsLoading,
-      onSuccess: (response) => {
+      onSuccess: (response) => { 
         if (response["status"] == "success") {
           setSnackBarContext(() => ({
             isOpen: true,

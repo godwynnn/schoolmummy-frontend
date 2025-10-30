@@ -144,23 +144,23 @@ export function AddEditStudentForm({
           ></CustomSelect>
         </div>
         <div className="mt-4 border border-neutral-300 p-3 rounded-md">
-          <p className="text-sm text-gray-600">Passport Photograph</p>
+          <p className="text-sm text-gray-600">Profile Picture</p>
 
           <div className="flex flex-col items-center justify-center mt-5">
-            {student?.student.passport_photograph && (
+            {student?.user.avatar && (
               <>
-                <img className="h-20" src={`${ENDPOINT}${student?.student.passport_photograph}`} />
+                <img className="h-20" src={`${ENDPOINT}${student?.user.avatar}`} />
                 <p className="text-sm text-gray-600">Current</p>
               </>
             )}
             <div className="mt-4 ">
               <InputFileUpload
-                placeholder="Select Passport Photograph"
+                placeholder="Select Profile Picture"
                 accept={".jpg,.png"}
                 onChange={(file) =>
                   setForm((current) => ({
                     ...current,
-                    passport_photograph: file,
+                    avatar: file,
                   }))
                 }
               />

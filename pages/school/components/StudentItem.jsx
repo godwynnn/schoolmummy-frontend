@@ -8,7 +8,7 @@ function StudentItem({ studentProfile }) {
     <div className="w-full">
       <Link
         className="text-sm hover:bg-teal-50 block py-2 p-3 rounded-lg"
-        to={`/schools/student/profile/${studentProfile.school}/${studentProfile.id}`}
+        to={`/schools/${studentProfile.school}/student/profile/${studentProfile.id}`}
       >
         <div className="flex items-center">
           <div className="shrink-0">

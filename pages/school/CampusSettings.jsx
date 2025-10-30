@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
-import { GET } from "../../utils/request";
+import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 
 function CampusSettings() {
   const params = useParams();
@@ -10,30 +10,32 @@ function CampusSettings() {
   const campusId = params.cid;
   const [school, setSchool] = useState(null);
   const [campus, setCampus] = useState(null);
+  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
+
   document.title = "Campus Settings - SchoolMummy";
   useEffect(() => {
-    if (campusId && schoolId) {
-      GET({
-        url: "/academy/school-campus-profile",
-        params: { campus_id: campusId, school_id: schoolId },
-      }).then((response) => {
-        if (response.profile) {
-          setCampus(() => response.profile.campus);
-          setSchool(() => response.profile);
-        } else if (response.error) {
-          setCampus(() => false);
-          setSchool(() => false);
-        }
-      });
+    if (schoolProfiles) {
+      setSchool(
+        (_) =>
+          schoolProfiles.find((profile) => profile?.id == schoolId)
+      );
     }
-  }, [campusId, schoolId]);
+  }, [schoolProfiles]);
+
+  useEffect(() => {
+    if (school) {
+      setCampus(
+        (_) => school.campuses?.filter((campus) => campus.id == campusId)[0]
+      );
+    }
+  }, [school]);
 
   return (
     <section className="relative container md:p-5 p-3">
       {campus != null && school != null ? (
         <>
           <div className="container pb-3">
-            <span className="text-md font-semibold">Campus Settings</span>
+            <span className="text-sm text-gray-600">Campus Settings</span>
             <p className="text-2xl">
               <span className="font-semibold">{campus?.name}</span>
             </p>
@@ -63,36 +65,12 @@ function CampusSettings() {
             </div>
             <div className="mt-3">
               <Button
-                to={`/schools/campus/edit/${school?.id}/${campus?.id}`}
+                to={`/schools/campus/edit/${schoolId}/${campusId}`}
                 text={"Edit Profile"}
               />
             </div>
           </div>
-          <div className="mt-5">
-            <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-1">
-              <p className="font-semibold text-lg">Location</p>
-            </div>
-            <div className="mt-3">
-              {campus?.longitude ? (
-                <p>
-                  This Camus is located at{" "}
-                  <strong>
-                    {campus?.longitude} {campus?.latitude}
-                  </strong>
-                </p>
-              )
-              :
-              <p className="text-gray-600 text-sm">Location not set</p>
-            }
-              <p>Use the button below to update Campus location</p>
-            </div>
-            <div className="mt-3">
-              <Button
-                to={`/schools/campus/set-location/${school?.id}/${campus?.id}`}
-                text={"Update Location"}
-              />
-            </div>
-          </div>
+          
         </>
       ) : (
         <CircularLoading />

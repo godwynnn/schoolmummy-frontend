@@ -1,14 +1,14 @@
 // src/pages/cbt/CreateClassTest.jsx
-import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import Input from "../../components/Input";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import CustomSelect from "../../components/CustomSelect";
+import Input from "../../components/Input";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
+import { useSnackBarContext } from "../../contexts/SnackBarContext";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
-import { useSnackBarContext } from "../../contexts/SnackBarContext";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useNavigate, useLocation } from "react-router-dom";
 
 const CreateClassTest = () => {
   const { schoolProfiles } = useSchoolProfilesContext();
