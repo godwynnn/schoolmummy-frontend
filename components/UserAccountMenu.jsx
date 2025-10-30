@@ -1,17 +1,15 @@
-import React from "react";
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import { Login, Logout } from "@mui/icons-material";
 import { Link, useNavigate } from "react-router-dom";
 
-import { PencilIcon, UserCircleIcon } from "@heroicons/react/24/outline";
-import { logout } from "../utils/auth";
-import { useUserContext } from "../contexts/UserContext";
-import toastMessage from "../utils/toast";
-import { ENDPOINT } from "../utils/env";
+import { PencilIcon } from "@heroicons/react/24/outline";
 import { useModalContext } from "../contexts/ModalContext";
-import UploadProfilePicture from "./UploadProfilePicture";
-import LinkButton from "./LinkButton";
+import { useUserContext } from "../contexts/UserContext";
+import { ENDPOINT } from "../utils/env";
 import { POST } from "../utils/request";
+import toastMessage from "../utils/toast";
+import Button from "./Button";
+import UploadProfilePicture from "./UploadProfilePicture";
 
 function UserAccountMenu({ menuItems }) {
   const { user, setUser } = useUserContext();
@@ -180,7 +178,7 @@ function UserAccountMenu({ menuItems }) {
             </PopoverPanel>
           </Popover>
         ) : (
-          <LinkButton to={"/auth/login"} text={"Login"} />
+          <Button to={"/auth/login"} text={"Login"} />
         )
       ) : (
         ""

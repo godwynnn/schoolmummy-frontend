@@ -2,8 +2,8 @@ import {
     BuildingOfficeIcon,
 } from "@heroicons/react/24/outline";
 import { PersonOutline, School } from "@mui/icons-material";
+import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
-import LinkButton from "../../components/LinkButton";
 import OverviewCard from "../../components/OverviewCard";
 import UpgradeButton from "../../components/UpgradeButton";
 import { usePlanContext } from "../../contexts/PlanContext";
@@ -74,7 +74,7 @@ function Dashboard() {
               </p>
 
               <p className="mt-10">
-                <LinkButton
+                <Button
                   to="/add-school"
                   className="bg-blue-500 rounded-3xl hover:bg-blue-600 text-white p-3 px-10 shadow-lg"
                   text={'Add School'}

@@ -1,4 +1,4 @@
-import LinkButton from "../../../components/LinkButton";
+import Button from "../../../components/Button";
 import UpgradeWrapper from "../../../components/UpgradeWrapper";
 import { usePlanContext } from "../../../contexts/PlanContext";
 import CampusCard from "./CampusCard";
@@ -18,7 +18,7 @@ function Campuses({ school }) {
               { plan: "basic", limit: -1 },
             ]}
             element={
-              <LinkButton
+              <Button
                 text={"Add campus"}
                 to={`/schools/add-campus/${school?.id}`}
               />
@@ -38,7 +38,7 @@ function Campuses({ school }) {
     <>
       <div className="mt-5 p-10 rounded-2xl border border-gray-200 text-center w-full">
         <div>No campus added</div>
-        <LinkButton
+        <Button
           text={"Add campus"}
           to={`/schools/add-campus/${school.id}`}
           className={"mt-5"}

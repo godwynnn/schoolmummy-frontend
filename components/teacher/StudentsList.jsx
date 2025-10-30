@@ -1,6 +1,6 @@
 import { useState } from "react";
 import StudentItem from "../../pages/school/components/StudentItem";
-import LinkButton from "../LinkButton";
+import Button from "../Button";
 import SearchInput from "../SearchInput";
 import UpgradeWrapper from "../UpgradeWrapper";
 
@@ -37,7 +37,7 @@ console.log(filteredStudents)
                   { plan: "basic", limit: -1 },
                 ]}
                 element={
-                  <LinkButton
+                  <Button
                     text={"Add Student"}
                     to={`/add-student/${school?.id}/${campus?.id}`}
                     className="bg-blue-500 rounded-3xl hover:bg-blue-600 text-white p-2 text-sm px-5 shadow-lg"

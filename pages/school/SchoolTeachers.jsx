@@ -27,7 +27,7 @@ export default function SchoolTeachers() {
     useEffect(() => {
       school &&
         setFilteredTeachers(
-           school.teachers?.map((teacher, _) => ({  ...teacher.user,...teacher, }))
+           school.teachers?.map((teacher, _) => ({ ...teacher,  ...teacher.user}))
         );
     }, [school]);
   return (
@@ -60,8 +60,8 @@ export default function SchoolTeachers() {
 
           <SearchInput
             data={school?.teachers.map((teacher, _) => ({
-              ...teacher.user,
               ...teacher,
+              ...teacher.user,
             }))}
             setter={setFilteredTeachers}
             attributes={["first_name", "last_name"]}

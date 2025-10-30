@@ -1,7 +1,6 @@
-import React from "react";
-import LinkButton from "./LinkButton";
 import { PencilIcon } from "@heroicons/react/24/outline";
 import { Link } from "react-router-dom";
+import Button from "./Button";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 
@@ -40,7 +39,7 @@ function Profile({user}) {
         <div className="flex flex-wrap gap-5">
           <p className="font-semibold">Phone Number:</p> <p>{user?.phone_number}</p>
         </div>
-        <LinkButton to={`/profile/edit`} text={"Edit Profile"} />
+        <Button to={`/profile/edit`} text={"Edit Profile"} />
       </div>
     </div>
     </>

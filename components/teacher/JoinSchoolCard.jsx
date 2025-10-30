@@ -1,13 +1,11 @@
-import { MapPinIcon } from "@heroicons/react/20/solid";
-import React, { useState } from "react";
 import { BuildingOfficeIcon, UsersIcon } from "@heroicons/react/24/outline";
-import { Link, useNavigate } from "react-router-dom";
-import LinkButton from "../LinkButton";
-import Button from "../Button";
-import { useUserContext } from "../../contexts/UserContext";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useUserContext } from "../../contexts/UserContext";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
+import Button from "../Button";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function JoinSchoolCard({ school }) {

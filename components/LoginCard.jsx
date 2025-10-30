@@ -1,6 +1,5 @@
-import React from "react";
 import { useUserContext } from "../contexts/UserContext";
-import LinkButton from "./LinkButton";
+import Button from "./Button";
 
 function LoginCard({headerText, subText}) {
     const {user} = useUserContext()
@@ -13,7 +12,7 @@ function LoginCard({headerText, subText}) {
 
           <p className="text-sm mt-3">{subText}</p>
 
-          <LinkButton text={"Login"} to={"/auth/login"} className={"mt-3"} />
+          <Button text={"Login"} to={"/auth/login"} className={"mt-3"} />
         </div>
       </div>
     )

@@ -10,8 +10,10 @@ import NotFound from "../../components/NotFound";
 import { useModalContext } from "../../contexts/ModalContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { useUserContext } from "../../contexts/UserContext";
+import AdminCampusUI from "./components/AdminCampusUI";
 import CampusCard from "./components/CampusCard";
 import InviteTeacher from "./components/InviteTeacher";
+import TeacherCampusUI from "./components/TeacherCampusUI";
 import Teachers from "./components/Teachers";
 
 function School() {
@@ -44,11 +46,12 @@ function School() {
   useEffect(() => {
     if (school) {
       setTeacherCampusProfiles(
-        () => school.teacher_campus_profiles.filter((p) => p.user.id == user.id) || ""
+        () =>
+          school.teacher_campus_profiles.filter((p) => p.user.id == user.id) ||
+          ""
       );
     }
   }, [school]);
-
 
   document.title = `${school?.name || ""} - SchoolMummy`;
 
@@ -80,13 +83,16 @@ function School() {
                 <div>
                   <span className="text-gray-500">School</span>
                 </div>
-                {
-                  school.user.id == user.id && 
-                <div  title={'Manage'} >
-                  <Link to={`/schools/manage/${school.id}`} className="flex flex-row gap-2 items-center p-2 px-3 rounded-xl hover:bg-teal-50">
-                   <SettingsOutlined fontSize="small" title={'Manage'} /> <span className="hidden md:inline text-sm">Manage</span>
-                  </Link>
-                  {/* <Dropdown
+                {school.user.id == user.id && (
+                  <div title={"Manage"}>
+                    <Link
+                      to={`/schools/manage/${school.id}`}
+                      className="flex flex-row gap-2 items-center p-2 px-3 rounded-xl hover:bg-teal-50"
+                    >
+                      <SettingsOutlined fontSize="small" title={"Manage"} />{" "}
+                      <span className="hidden md:inline text-sm">Manage</span>
+                    </Link>
+                    {/* <Dropdown
                     label={
                       <Button
                         useDefault
@@ -118,8 +124,8 @@ function School() {
                       <span>Profile</span>
                     </DropdownItem>
                   </Dropdown> */}
-                </div>
-                }
+                  </div>
+                )}
               </div>
               <div className="container pb-3">
                 <p className="text-xl font-semibold ">{school?.name}</p>
@@ -189,14 +195,33 @@ function School() {
                 {" "}
                 {school && !school?.unpaid_invoices ? (
                   teacherCampusProfiles?.length > 0 ? (
-                    teacherCampusProfiles.length > 1 ?
-                    <div className="grid  md:grid-cols-2 gap-5">
-                      {teacherCampusProfiles?.map((cp) => (
-                        <CampusCard key={cp.id} campus={school.campuses.find((c)=>c.id == cp.campus)} school={school} is_admin={cp.is_admin} />
-                      ))}
-                    </div>
-                    :
-                    'Your campus is here'
+                    teacherCampusProfiles.length > 1 ? (
+                      <div className="grid  md:grid-cols-2 gap-5">
+                        {teacherCampusProfiles?.map((cp) => (
+                          <CampusCard
+                            key={cp.id}
+                            campus={school.campuses.find(
+                              (c) => c.id == cp.campus
+                            )}
+                            school={school}
+                            is_admin={cp.is_admin}
+                          />
+                        ))}
+                      </div>
+                    ) : school.user.id == user.id ||
+                      teacherCampusProfiles[0]?.is_admin ? (
+                      <AdminCampusUI
+                        campus={schoolProfiles.find((school)=>school.id == teacherCampusProfiles[0].school).campuses.find((cp)=>teacherCampusProfiles[0].campus)}
+                        school={school}
+                        teacherCampusProfile={teacherCampusProfiles[0]}
+                      />
+                    ) : (
+                      <TeacherCampusUI
+                        school={school}
+                        campus={schoolProfiles.find((school)=>school.id == teacherCampusProfiles[0].school).campuses.find((cp)=>teacherCampusProfiles[0].campus)}
+                        teacherCampusProfile={teacherCampusProfiles[0]}
+                      />
+                    )
                   ) : (
                     <>
                       <div className="text-center">

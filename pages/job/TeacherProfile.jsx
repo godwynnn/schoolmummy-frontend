@@ -1,20 +1,16 @@
-import React, { useEffect, useState } from "react";
-import { useUserContext } from "../../contexts/UserContext";
 import {
-  AddLinkOutlined,
-  FacebookRounded,
-  Instagram,
-  LinkedIn,
-  PersonAddOutlined,
+    FacebookRounded,
+    Instagram,
+    LinkedIn
 } from "@mui/icons-material";
-import { useModalContext } from "../../contexts/ModalContext";
-import { ENDPOINT } from "../../utils/env";
-import CircularLoading from "../../components/CircularLoading";
-import { GET } from "../../utils/request";
-import toastMessage from "../../utils/toast";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import AutoPlayVideo from "../../components/AutoPlayVideo";
+import CircularLoading from "../../components/CircularLoading";
 import NotFound from "../../components/NotFound";
+import { ENDPOINT } from "../../utils/env";
+import { GET } from "../../utils/request";
+import toastMessage from "../../utils/toast";
 
 
 function TeacherProfile() {
@@ -84,7 +80,7 @@ function TeacherProfile() {
                   <AddLinkOutlined fontSize={"small"} className="" />
                 </div>
                 <div>
-                  <LinkButton
+                  <Button
                     to={"/profile/edit"}
                     text={"Invite"}
                     icon={<PersonAddOutlined fontSize="small" className="" />}

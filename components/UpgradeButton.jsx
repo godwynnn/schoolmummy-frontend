@@ -1,5 +1,4 @@
-import React from "react";
-import LinkButton from "./LinkButton";
+import Button from "./Button";
 
 function UpgradeButton({ text, element }) {
   return (
@@ -14,7 +13,7 @@ function UpgradeButton({ text, element }) {
       </p>
 <div className="mt-5">
 
-      <LinkButton text={"Upgrade"} to={"/account/choose-plan"} className={"mt-3"} />
+      <Button text={"Upgrade"} to={"/account/choose-plan"} className={"mt-3"} />
 </div>
     </div>
   );

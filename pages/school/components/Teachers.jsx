@@ -8,7 +8,7 @@ import TeacherItem from "./TeacherItem";
 function Teachers({ teachers, campus, school }) {
   const { setModalStatus } = useModalContext();
   const [filteredTeachers, setFilteredTeachers] = useState(
-    teachers?.map((teacher, _) => ({  ...teacher.user,...teacher, }))
+    teachers?.map((teacher, _) => ({ ...teacher, ...teacher.user }))
   );
   return (
     <div className="w-full">
@@ -32,8 +32,8 @@ function Teachers({ teachers, campus, school }) {
         </div>
           <SearchInput
             data={teachers.map((teacher, _) => ({
-              ...teacher.user,
               ...teacher,
+              ...teacher.user
             }))}
             setter={setFilteredTeachers}
             attributes={["first_name", "last_name"]}

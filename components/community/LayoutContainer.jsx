@@ -1,14 +1,9 @@
-import React from "react";
 import { Outlet } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
-import Spinner from "../Spinner";
-import SideNav from "../Sidenav";
-import { useUserContext } from "../../contexts/UserContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { InputAdornment, InputBase } from "@mui/material";
-import { SearchOutlined } from "@mui/icons-material";
-import { styles } from "../../utils/styles";
-import LinkButton from "../LinkButton";
+import { useUserContext } from "../../contexts/UserContext";
+import SideNav from "../Sidenav";
+import Spinner from "../Spinner";
 
 function LayoutContainer({
   menuItems,
