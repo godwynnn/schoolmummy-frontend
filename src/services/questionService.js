@@ -1,4 +1,6 @@
 // ✅ /src/services/questionService.js
+import { submitRequest } from "../../utils/submitRequest";
+
 const STORAGE_KEY = "question_bank";
 const COMPETITION_KEY = "competition_questions";
 const COMPETITION_DETAILS_KEY = "competition_details";
@@ -12,8 +14,21 @@ const saveLocal = (key, data) => localStorage.setItem(key, JSON.stringify(data))
  * Fetch all questions (for a test)
  */
 export async function fetchQuestions(testId) {
-  const all = loadLocal(STORAGE_KEY);
-  return all.filter((q) => q.testId === testId);
+  
+  const res= await submitRequest({
+    url:'/cbt/tests',
+    params:{'q':testId},
+    method:'GET',
+    onSuccess:(response)=>{
+      // console.log(response)
+      // return response
+    }
+  })
+
+  return res
+  
+  // const all = loadLocal(STORAGE_KEY);
+  // return all.filter((q) => q.testId === testId);
 }
 
 /**

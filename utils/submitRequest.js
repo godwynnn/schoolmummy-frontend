@@ -34,6 +34,7 @@ export const submitRequest = async ({
       if (method === "GET" && params) {
         const query = new URLSearchParams(params).toString();
         normalizedUrl += (normalizedUrl.includes("?") ? "&" : "?") + query;
+        
       }
 
       // Handle payload for POST, PUT, PATCH, DELETE
@@ -55,8 +56,10 @@ export const submitRequest = async ({
         headersObj,
         params,
       });
+      
 
       if (response?.status === "success") {
+        
         onSuccess?.(response);
       } else {
         onError?.(response);

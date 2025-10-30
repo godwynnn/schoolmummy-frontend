@@ -25,16 +25,20 @@ const CreateClassTest = () => {
   const [btnDisabled, setBtnStatus] = useState(true);
 
   const [form, setForm] = useState({
-    title: "",
+    // title: "",
     school: "",
     campus: "",
     class: "",
     subject: "",
-    academic_cycle_id: "",
+    // topics:"",
+    // generate_by_ai: "",
+    academic_cycle: "",
     test_type: "",
     duration: 60,
     no_of_options_per_questions: 4,
   });
+
+  
 
   // ✅ Enable or disable submit button
   useEffect(() => {
@@ -53,6 +57,10 @@ const CreateClassTest = () => {
     }
   }, [form.school, schoolProfiles]);
 
+
+
+
+
   // ✅ Submit handler
   const submitAddTestForm = (e) => {
     e.preventDefault();
@@ -60,31 +68,33 @@ const CreateClassTest = () => {
     setLoading(true);
 
     submitRequest({
-      url: "/cbt/test",
+      url: "/cbt/tests",
       method: "POST",
       data: form,
       setIsLoading,
       onSuccess: (response) => {
         setIsLoading(false);
         setLoading(false);
-
+        
         if (response.status === "success") {
           const createdTest = response.test;
+          
 
           // ✅ Success feedback
-          setSnackBarContext({
-            isOpen: true,
-            message: `"${createdTest.title}" created successfully!`,
-          });
+          toastMessage("success", response.message || "test created sucessfully");
+          // setSnackBarContext({
+          //   isOpen: true,
+          //   message: `"${createdTest.title}" created successfully!`,
+          // });
 
           // ✅ Reset form
           setForm({
-            title: "",
+            topics: "",
             school: "",
             campus: "",
             class: "",
             subject: "",
-            academic_cycle_id: "",
+            academic_cycle: "",
             test_type: "",
             duration: 60,
             no_of_options_per_questions: 4,
@@ -121,14 +131,7 @@ const CreateClassTest = () => {
       </h2>
 
       <form onSubmit={submitAddTestForm} className="space-y-4">
-        <Input
-          label="Title"
-          name="title"
-          value={form.title}
-          onChange={(val) => setForm((p) => ({ ...p, title: val }))}
-          placeholder="e.g. Basic 5"
-          required
-        />
+        
 
         <CustomSelect
           label="School"
@@ -168,6 +171,15 @@ const CreateClassTest = () => {
           required
         />
 
+         {/* <Input
+          label="Topics"
+          name="topic(s)"
+          value={form.topics}
+          onChange={(val) => setForm((p) => ({ ...p, topics: val }))}
+          placeholder="e.g. Respiratory organ"
+          // required
+        /> */}
+
         <CustomSelect
           label="Subject"
           name="subject"
@@ -184,7 +196,7 @@ const CreateClassTest = () => {
 
         <CustomSelect
           label="Academic Cycle"
-          name="academic_cycle_id"
+          name="academic_cycle"
           options={
             schoolProfiles
               ?.find((s) => s.id === form.school)
@@ -192,9 +204,9 @@ const CreateClassTest = () => {
                 title: `${cycle.name} ${cycle.session?.name || ""}`,
                 value: cycle.id,
               })) || []
-          }
-          value={form.academic_cycle_id}
-          onChange={(val) => setForm((p) => ({ ...p, academic_cycle_id: val }))}
+          }s
+          value={form.academic_cycle}
+          onChange={(val) => setForm((p) => ({ ...p, academic_cycle: val }))}
           placeholder="Select academic cycle"
           required
         />
@@ -204,11 +216,11 @@ const CreateClassTest = () => {
           name="test_type"
           value={form.test_type}
           onChange={(val) => setForm((p) => ({ ...p, test_type: val }))}
-          options={[
-            { title: "Class Test", value: "class" },
-            { title: "Mid Term Exam", value: "midterm" },
-            { title: "Final Exam", value: "final" },
-          ]}
+          options={
+            schoolProfiles
+              ?.find((s) => s.id === form.school)
+              ?.test_types.map((sub) => ({ title: sub.name, value: sub.id })) || []
+          }
           required
         />
 
@@ -235,6 +247,16 @@ const CreateClassTest = () => {
           onChange={(val) => setForm((p) => ({ ...p, duration: val }))}
           required
         />
+
+        {/* <CustomSelect
+          label="Generate With AI"
+          name="generate_with _ai"
+          value={form.generate_by_ai}
+          onChange={(val) => setForm((p) => ({ ...p, generate_by_ai: val }))}
+          options={[{title:'True',value:true},{title:'False',value:false}]}
+          placeholder="Choose option"
+          required
+        /> */}
 
         <div className="flex justify-center pt-4">
           <button

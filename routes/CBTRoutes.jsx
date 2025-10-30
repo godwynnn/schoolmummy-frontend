@@ -15,6 +15,7 @@ import CompetitionsList from "../pages/cbt/components/CompetitionList";
 import CreateTestPage from "../pages/cbt/CreateTestPage";
 import CreateClassTest from "../pages/cbt/CreateClassTest";
 import CreateCompetitionTest from "../pages/cbt/CreateCompetitionTest";
+import PreviewTest from "../pages/cbt/PreviewTest";
 
 // ✅ Inline wrapper so navigation works inside routes
 function TestFormWithNav() {
@@ -36,11 +37,15 @@ const CBTRoutes = (
     <Route path="create" element={<TestFormWithNav />} />
     <Route path="tests" element={<TestList />} />
     <Route path="test/:id" element={<CreatorTestDetails />} />
+    {/* Preview Created test */}
+    <Route path="test/preview/:id"  element={<PreviewTest />}/>
 
     {/* ✅ New Create Pages */}
     <Route path="create-test" element={<CreateTestPage />} />
     <Route path="create-class-test" element={<CreateClassTest />} />
     <Route path="create/competition" element={<CreateCompetitionTest />} />
+
+    
 
     {/* ✅ Organization and Management */}
     <Route path="organizations" element={<OrganizationManagement />} />

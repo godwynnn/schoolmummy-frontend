@@ -2,75 +2,56 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Loader2, ClipboardList, Calendar, BookOpen, Clock } from "lucide-react";
-// ✅ Mock service to simulate fetch
-const fetchTests = async () => {
+import { submitRequest } from "../../../utils/submitRequest";
+import dayjs from "dayjs";
+import relativeTime from "dayjs/plugin/relativeTime";
+import utc from "dayjs/plugin/utc";        // optional: normalize timezones
+import timezone from "dayjs/plugin/timezone";
+dayjs.extend(relativeTime);
 
-  // Simulate network delay
-  await new Promise((r) => setTimeout(r, 1000)); // Simulate network delay
-  return [
-    {
-      id: 1,
-      title: "Mathematics Test",
-      description: "Evaluate your algebra, geometry, and trigonometry skills.",
-      subject: "Mathematics",
-      date: "Oct 8, 2025",
-      duration: "45 mins",
-    },
-    {
-      id: 2,
-      title: "English Language Test",
-      description: "Test your comprehension, vocabulary, and grammar.",
-      subject: "English",
-      date: "Oct 10, 2025",
-      duration: "40 mins",
-    },
-    {
-      id: 3,
-      title: "Physics Practice Quiz",
-      description: "Focus on kinematics, energy, and Newton’s laws.",
-      subject: "Physics",
-      date: "Oct 12, 2025",
-      duration: "50 mins",
-    },
-    {
-      id: 4,
-      title: "Chemistry Mock Test",
-      description: "Assess your understanding of reactions and equations.",
-      subject: "Chemistry",
-      date: "Oct 14, 2025",
-      duration: "45 mins",
-    },
-    {
-      id: 5,
-      title: "Biology Quiz",
-      description: "Explore genetics, cell biology, and ecology.",
-      subject: "Biology",
-      date: "Oct 16, 2025",
-      duration: "40 mins",
-    },
-  ];
-};
+// ✅ Mock service to simulate fetch
+export function formatDateTime(datetimeStr) {
+  const now = dayjs();
+  const created = dayjs(datetimeStr);
+  const diffDays = now.diff(created, "day");
+  if (diffDays >= 1) {
+    return created.format("MMM D, YYYY");
+  } else {
+    return created.fromNow(); // "5 minutes ago", "an hour ago"
+  }
+}
+
 
 const TestList = () => {
   const [tests, setTests] = useState([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const loadTests = async () => {
-      try {
-        const data = await fetchTests();
-        setTests(data);
-      } catch (err) {
-        console.error("Failed to fetch tests:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    loadTests();
-  }, []);
 
+  useEffect(()=>{
+    setLoading(true);
+     submitRequest({
+      url:'/cbt/tests',
+      method:'GET',
+      
+      onSuccess:(response)=>{
+        
+        if(response?.status === 'success'){
+          console.log(response?.data)
+          setTests(response.data)
+          setLoading(false)
+         
+        }
+      }
+    })
+  },[])
+   
+
+
+  
+ 
   return (
+    
     <div className="p-4 sm:p-6 bg-gray-50 min-h-screen">
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
@@ -107,13 +88,18 @@ const TestList = () => {
             transition={{ duration: 0.4 }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
           >
-            {tests.map((test, i) => (
-              <motion.div
-                key={test.id}
+            
+            {(tests.map((test, i) => 
+             
+               {
+              
+             return( 
+             <motion.div
+                key={test?.id}
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
-                onClick={() => navigate("/cbt/test/" + test.id)}
+                onClick={() => navigate("/cbt/test/" + test?.id)}
                 className="cursor-pointer bg-white rounded-2xl shadow-md border border-teal-100 
                            hover:shadow-lg hover:bg-teal-50 transition-all duration-300 p-5 
                            flex flex-col justify-between"
@@ -122,22 +108,22 @@ const TestList = () => {
                   <div className="flex items-center mb-3">
                     <BookOpen className="w-8 h-8 text-teal-500 mr-3" />
                     <h3 className="text-lg font-semibold text-teal-700">
-                      {test.title}
+                      {test.subject?.name || "Untitled"}
                     </h3>
                   </div>
 
                   <p className="text-gray-600 text-sm mb-4 line-clamp-3">
-                    {test.description}
+                    {test?.description || "No description"}
                   </p>
 
                   <div className="flex items-center justify-between text-gray-500 text-sm">
                     <span className="flex items-center">
                       <Calendar className="w-4 h-4 mr-1" />
-                      {test.date}
+                      {formatDateTime(`${test?.created_at}`)}
                     </span>
                     <span className="flex items-center">
                       <Clock className="w-4 h-4 mr-1" />
-                      {test.duration}
+                      {test?.duration}
                     </span>
                   </div>
                 </div>
@@ -145,7 +131,7 @@ const TestList = () => {
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
-                    navigate("/cbt/test/" + test.id);
+                    navigate("/cbt/test/" + test?.id);
                   }}
                   className="mt-4 px-4 py-2 bg-gradient-to-r from-teal-500 to-teal-600 text-white 
                              rounded-xl text-sm font-semibold shadow hover:from-teal-600 
@@ -154,7 +140,7 @@ const TestList = () => {
                   Start Test →
                 </button>
               </motion.div>
-            ))}
+            )}))}
           </motion.div>
         </AnimatePresence>
       )}
