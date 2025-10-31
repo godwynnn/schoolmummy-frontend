@@ -101,20 +101,33 @@ export async function fetchCompetitionDetails(competitionId) {
 /**
  * Create a new manual question (for tests)
  */
-export async function createQuestion(testId, text, options) {
-  const all = loadLocal(STORAGE_KEY);
-  const newQ = {
-    id: Date.now(),
-    testId,
-    text,
-    options,
-    aiGenerated: false,
-    synced: false,
-  };
-  all.push(newQ);
-  saveLocal(STORAGE_KEY, all);
-  addToSyncQueue({ action: "create", data: newQ });
-  return newQ;
+export async function createQuestion(testId, question) {
+
+  const res= await submitRequest({
+    url:`/cbt/question/${testId}`,
+    data:question,
+    method:'PUT',
+    
+  })
+  console.log(res)
+  if (res.status === 'success'){
+    return res
+  }else{
+    showToast("Question update failed");
+  }
+  // const all = loadLocal(STORAGE_KEY);
+  // const newQ = {
+  //   id: Date.now(),
+  //   testId,
+  //   text,
+  //   options,
+  //   aiGenerated: false,
+  //   synced: false,
+  // };
+  // all.push(newQ);
+  // saveLocal(STORAGE_KEY, all);
+  // addToSyncQueue({ action: "create", data: newQ });
+  // return newQ;
 }
 
 /**
@@ -159,7 +172,7 @@ export async function addCompetitionQuestion(competitionId, text, options, aiGen
  * Update a question
  */
 export async function updateQuestion(id, updatedData) {
-  console.log(id)
+  // console.log(id)
   const res= await submitRequest({
     url:`/cbt/question/edit/${id}`,
     data:updatedData,
@@ -168,8 +181,10 @@ export async function updateQuestion(id, updatedData) {
   })
   if (res.status === 'success'){
     return res
+  }else{
+    showToast("Question update failed");
   }
-  showToast("Question update failed");
+  
   
 
   // let all = loadLocal(STORAGE_KEY);
