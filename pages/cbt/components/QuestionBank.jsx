@@ -20,7 +20,7 @@ import {
 } from "../../../src/services/questionService";
 import { submitRequest } from "../../../utils/submitRequest";
 import { useParams } from "react-router-dom";
-import { useNavigate } from 'react-router-dom';
+import { useNavigate,useLocation } from 'react-router-dom';
 
 
 export default function QuestionBank({ testId = 1 }) {
@@ -46,6 +46,8 @@ export default function QuestionBank({ testId = 1 }) {
   // console.log(expandedAI)
   const params = useParams()
   const navigate = useNavigate();
+  const location = useLocation();
+  const currentPathname = location.pathname;
 
   // --- Load questions ---
   useLayoutEffect(() => {
@@ -103,6 +105,8 @@ export default function QuestionBank({ testId = 1 }) {
       answer:''
     });
     showToast("✅ Question saved successfully");
+    // window.location.reload();
+    navigate(currentPathname)
   };
 
   // --- AI Generation ---
@@ -138,6 +142,8 @@ export default function QuestionBank({ testId = 1 }) {
             setMode("default");
             showToast(`✅ Generated ${aiForm.numQuestions} AI questions`);
             setIsGenerating(false);
+            // window.location.reload();
+            navigate(currentPathname)
           }
         },
         onError: (response) => {
@@ -173,6 +179,8 @@ export default function QuestionBank({ testId = 1 }) {
     setEditingId(null);
     setEditQuestion(null);
     showToast("✅ Question updated");
+    navigate(currentPathname)
+    // window.location.reload();
   };
 
   // --- Delete ---
