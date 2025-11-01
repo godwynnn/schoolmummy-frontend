@@ -533,11 +533,11 @@ export default function QuestionBank({ testId = 1 }) {
                     )}
                   </AnimatePresence>
 
-                  {!q.aiGenerated && (
+                  {!q.generated_by_ai && (
                     <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 mt-3">
                       <button
                         onClick={() => handleEdit(q)}
-                        className="flex items-center justify-center px-3 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition"
+                        className={`flex items-center justify-center px-3 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition`}
                       >
                         <Edit className="w-4 h-4 mr-2" /> Edit
                       </button>

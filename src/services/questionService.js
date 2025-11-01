@@ -1,5 +1,7 @@
 // ✅ /src/services/questionService.js
 import { submitRequest } from "../../utils/submitRequest";
+import { toast } from "react-hot-toast";
+
 
 const STORAGE_KEY = "question_bank";
 const COMPETITION_KEY = "competition_questions";
@@ -37,40 +39,54 @@ export async function fetchQuestions(testId) {
 export async function fetchCompetitionQuestions(competitionId) {
   const all = loadLocal(COMPETITION_KEY);
 
-  if (all.length === 0) {
-    const sample = [
-      {
-        id: 101,
-        competitionId,
-        question: "What is 5 × 7?",
-        options: [
-          { title: "30", is_correct: false },
-          { title: "35", is_correct: true },
-          { title: "25", is_correct: false },
-          { title: "40", is_correct: false },
-        ],
-        correctAnswer: "35",
-        explanation: "5 multiplied by 7 equals 35.",
-      },
-      {
-        id: 102,
-        competitionId,
-        question: "The capital of France is?",
-        options: [
-          { title: "Madrid", is_correct: false },
-          { title: "Paris", is_correct: true },
-          { title: "London", is_correct: false },
-          { title: "Berlin", is_correct: false },
-        ],
-        correctAnswer: "Paris",
-        explanation: "Paris is the capital and most populous city of France.",
-      },
-    ];
-    saveLocal(COMPETITION_KEY, sample);
-    return sample;
+  const res=await submitRequest({
+    url:`/cbt/test/${competitionId}`,
+    method:'GET',
+
+
+  })
+  
+
+  if( res.status === 'success'){
+    return res
+  }else{
+    toast.error(res.error)
   }
 
-  return all.filter((q) => q.competitionId === competitionId);
+  // if (all.length === 0) {
+  //   const sample = [
+  //     {
+  //       id: 101,
+  //       competitionId,
+  //       question: "What is 5 × 7?",
+  //       options: [
+  //         { title: "30", is_correct: false },
+  //         { title: "35", is_correct: true },
+  //         { title: "25", is_correct: false },
+  //         { title: "40", is_correct: false },
+  //       ],
+  //       correctAnswer: "35",
+  //       explanation: "5 multiplied by 7 equals 35.",
+  //     },
+  //     {
+  //       id: 102,
+  //       competitionId,
+  //       question: "The capital of France is?",
+  //       options: [
+  //         { title: "Madrid", is_correct: false },
+  //         { title: "Paris", is_correct: true },
+  //         { title: "London", is_correct: false },
+  //         { title: "Berlin", is_correct: false },
+  //       ],
+  //       correctAnswer: "Paris",
+  //       explanation: "Paris is the capital and most populous city of France.",
+  //     },
+  //   ];
+  //   saveLocal(COMPETITION_KEY, sample);
+  //   return sample;
+  // }
+
+  // return all.filter((q) => q.competitionId === competitionId);
 }
 
 /**

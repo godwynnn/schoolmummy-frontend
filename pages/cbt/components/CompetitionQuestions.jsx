@@ -59,31 +59,38 @@ submitRequest({
     const loadData = async () => {
       try {
         setLoading(true);
+        const qData=await fetchCompetitionQuestions(id)
+        
+        setQuestions(qData.data.questions?.length ? qData.data.questions:[])
+        setCompetition(qData.data)
 
-        const [details, qData] = await Promise.all([
-          fetchCompetitionDetails(Number(id)),
-          fetchCompetitionQuestions(Number(id)),
-        ]);
+        // const [qData,details] = await Promise.all([
+        //   // fetchCompetitionDetails(Number(id)),
+        //   fetchCompetitionQuestions(id),
+        // ]);
 
-        setCompetition(details);
-        setQuestions(qData?.length ? qData : [
-          {
-            id: 999,
-            question: "What is 2 + 2?",
-            options: [
-              { title: "3", is_correct: false },
-              { title: "4", is_correct: true },
-              { title: "5", is_correct: false },
-              { title: "22", is_correct: false },
-            ],
-            correctAnswer: "4",
-          },
-        ]);
+        // setCompetition(details);
+        
+        // setQuestions(qData?.length ? qData : [
+        //   {
+        //     id: 999,
+        //     question: "What is 2 + 2?",
+        //     options: [
+        //       { title: "3", is_correct: false },
+        //       { title: "4", is_correct: true },
+        //       { title: "5", is_correct: false },
+        //       { title: "22", is_correct: false },
+        //     ],
+        //     correctAnswer: "4",
+        //   },
+        // ]);
 
         // 🕐 Default timer: use backend duration (minutes) or fallback to 5 mins
-        const duration = details?.duration_minutes || 5;
+        const duration = qData.data?.duration || 5;
         setTimeLeft(duration * 60);
+        
         setInitialTime(duration * 60);
+        
       } catch (err) {
         console.error(err);
         toast.error("Failed to load competition data");
@@ -138,9 +145,12 @@ submitRequest({
     setShowResults(true);
   };
 
+  console.log(Object.entries(answers))
   const totalScore = Object.entries(answers).reduce((score, [qid, ans]) => {
-    const q = questions.find((q) => q.id === Number(qid));
-    return score + (q?.correctAnswer === ans ? 1 : 0);
+    
+    const q = questions.find((q) => q.id === qid);
+    // console.log(score,qid,ans)
+    return score + (q?.answer === ans ? 1 : 0);
   }, 0);
 
   const formatTime = (sec) => {
@@ -190,7 +200,7 @@ submitRequest({
         <div className="bg-white shadow-lg p-6 rounded-2xl max-w-md w-full text-gray-700">
           <p className="mb-3 text-sm">
             You are about to begin the test. The competition will last{" "}
-            <strong>{competition.duration_minutes || 5} minutes</strong>.
+            <strong>{competition.duration || 5} minutes</strong>.
           </p>
           <ul className="text-left text-sm mb-4 list-disc list-inside">
             <li>Once started, the countdown will begin automatically.</li>
@@ -210,6 +220,8 @@ submitRequest({
 
   const q = questions[currentIndex];
   const selected = answers[q.id];
+  // console.log(q)
+  // console.log(selected)
 
   return (
     <div className="p-4 sm:p-6 bg-gray-50 min-h-screen">
@@ -247,7 +259,7 @@ submitRequest({
         transition={{ duration: 0.3 }}
         className="bg-white shadow-md p-6 rounded-2xl"
       >
-        <p className="text-gray-800 font-medium mb-4">{q.question}</p>
+        <p className="text-gray-800 font-medium mb-4">{q.title}</p>
 
         {/* Options */}
         <div className="space-y-3">
@@ -255,15 +267,18 @@ submitRequest({
             <button
               key={i}
               onClick={() => {
-                setAnswers((prev) => ({ ...prev, [q.id]: { selectedOption: opt.title } }));
+                setAnswers((prev) => ({ ...prev, 
+                   [q.id]: opt 
+                  // [q.id]: { selectedOption: opt } 
+                }));
               }}
               className={`w-full text-left px-4 py-2 rounded-xl border transition ${
-                selected === opt.title
+                selected === opt
                   ? "bg-teal-600 text-white border-teal-700"
                   : "bg-gray-100 hover:bg-gray-200 border-gray-300 text-gray-700"
               }`}
             >
-              {opt.title}
+              {opt}
             </button>
           ))}
         </div>
