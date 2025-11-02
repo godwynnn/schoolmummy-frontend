@@ -1,5 +1,6 @@
 import {
   BarChart3,
+  Bot,
   Briefcase,
   Building2,
   ClipboardList,
@@ -23,7 +24,7 @@ export const menuItems = (group) => {
   { title: "Jobs", icon: Briefcase, to: "/job/my" },
   { title: "CBT", icon: ClipboardList, to: "/cbt" },
   { title: "Game", icon: Gamepad2, to: "/games" },
-  // { title: "AI", icon: Bot, to: "/ai" },
+  { title: "AI", icon: Bot, to: "/ai" },
   // { title: "AI", icon: Bot, to: "/ai" },
   { title: "Feedback", icon: MessageCircle, to: "/feedback" },
     ];
@@ -40,7 +41,7 @@ export const menuItems = (group) => {
   // { title: "Jobs", icon: Briefcase, to: "/job/my" },
   // { title: "CBT", icon: ClipboardList, to: "/cbt" },
   { title: "Game", icon: Gamepad2, to: "/games" },
-  // { title: "AI", icon: Bot, to: "/ai" },
+  { title: "AI", icon: Bot, to: "/ai" },
   // { title: "AI", icon: Bot, to: "/ai" },
   { title: "Feedback", icon: MessageCircle, to: "/feedback" },
    
