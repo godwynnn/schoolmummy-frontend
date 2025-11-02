@@ -21,7 +21,6 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
   const [btnDisabled, setBtnStatus] = useState(true);
   const { isLoading } = useLoadingContext();
   const academic_cycle_types = [
-  const academic_cycle_types = [
     {
       value: "term",
       title: "Term",

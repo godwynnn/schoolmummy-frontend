@@ -7,7 +7,7 @@ import {
 } from "@material-tailwind/react";
 import { useState } from "react";
 import CircularLoading from '../../components/CircularLoading';
-import LargeOverviewCard from '../../components/LargeOverviewCard';
+import TestList from "../cbt/components/TestList";
 import Report from "./components/Reports";
 import StudentsList from './components/StudentsList';
 
@@ -16,24 +16,24 @@ export default function AdminClassUI({school, teacherClassProfile, classStudents
     const [activeTab, setActiveTab] = useState("overview");
 
   const data = [
-    {
-      label: "Overview",
-      value: "overview",
-      content: (
-        <div className="grid md:grid-cols-2 mt-10 gap-5">
-          {teacherClassProfile != null ? (
-            <>
-              <LargeOverviewCard
-                title={"Students"}
-                number={classStudents?.length}
-              />
-            </>
-          ) : (
-            <CircularLoading />
-          )}
-        </div>
-      ),
-    },
+    // {
+    //   label: "Overview",
+    //   value: "overview",
+    //   content: (
+    //     <div className="grid md:grid-cols-2 mt-10 gap-5">
+    //       {teacherClassProfile != null ? (
+    //         <>
+    //           <LargeOverviewCard
+    //             title={"Students"}
+    //             number={classStudents?.length}
+    //           />
+    //         </>
+    //       ) : (
+    //         <CircularLoading />
+    //       )}
+    //     </div>
+    //   ),
+    // },
     {
       label: "Students",
       value: "students",
@@ -60,6 +60,16 @@ export default function AdminClassUI({school, teacherClassProfile, classStudents
             subjects={teacherClassProfile?.subjects}
             teacherClassProfile={teacherClassProfile}
           />
+        ) : (
+          <CircularLoading />
+        ),
+    },
+     {
+      label: "Tests",
+      value: "tests",
+      content:
+        teacherClassProfile && campus ? (
+          <TestList />
         ) : (
           <CircularLoading />
         ),
