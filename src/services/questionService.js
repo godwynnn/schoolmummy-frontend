@@ -1,5 +1,7 @@
 // ✅ /src/services/questionService.js
+import { toast } from "react-hot-toast";
 import { submitRequest } from "../../utils/submitRequest";
+
 
 const STORAGE_KEY = "question_bank";
 const COMPETITION_KEY = "competition_questions";
@@ -14,8 +16,21 @@ const saveLocal = (key, data) => localStorage.setItem(key, JSON.stringify(data))
  * Fetch all questions (for a test)
  */
 export async function fetchQuestions(testId) {
-  const all = loadLocal(STORAGE_KEY);
-  return all.filter((q) => q.testId === testId);
+  
+  const res= await submitRequest({
+    url:'/cbt/tests',
+    params:{'q':testId},
+    method:'GET',
+    onSuccess:(response)=>{
+      // console.log(response)
+      // return response
+    }
+  })
+
+  return res
+  
+  // const all = loadLocal(STORAGE_KEY);
+  // return all.filter((q) => q.testId === testId);
 }
 
 /**
@@ -24,40 +39,54 @@ export async function fetchQuestions(testId) {
 export async function fetchCompetitionQuestions(competitionId) {
   const all = loadLocal(COMPETITION_KEY);
 
-  if (all.length === 0) {
-    const sample = [
-      {
-        id: 101,
-        competitionId,
-        question: "What is 5 × 7?",
-        options: [
-          { title: "30", is_correct: false },
-          { title: "35", is_correct: true },
-          { title: "25", is_correct: false },
-          { title: "40", is_correct: false },
-        ],
-        correctAnswer: "35",
-        explanation: "5 multiplied by 7 equals 35.",
-      },
-      {
-        id: 102,
-        competitionId,
-        question: "The capital of France is?",
-        options: [
-          { title: "Madrid", is_correct: false },
-          { title: "Paris", is_correct: true },
-          { title: "London", is_correct: false },
-          { title: "Berlin", is_correct: false },
-        ],
-        correctAnswer: "Paris",
-        explanation: "Paris is the capital and most populous city of France.",
-      },
-    ];
-    saveLocal(COMPETITION_KEY, sample);
-    return sample;
+  const res=await submitRequest({
+    url:`/cbt/test/${competitionId}`,
+    method:'GET',
+
+
+  })
+  
+
+  if( res.status === 'success'){
+    return res
+  }else{
+    toast.error(res.error)
   }
 
-  return all.filter((q) => q.competitionId === competitionId);
+  // if (all.length === 0) {
+  //   const sample = [
+  //     {
+  //       id: 101,
+  //       competitionId,
+  //       question: "What is 5 × 7?",
+  //       options: [
+  //         { title: "30", is_correct: false },
+  //         { title: "35", is_correct: true },
+  //         { title: "25", is_correct: false },
+  //         { title: "40", is_correct: false },
+  //       ],
+  //       correctAnswer: "35",
+  //       explanation: "5 multiplied by 7 equals 35.",
+  //     },
+  //     {
+  //       id: 102,
+  //       competitionId,
+  //       question: "The capital of France is?",
+  //       options: [
+  //         { title: "Madrid", is_correct: false },
+  //         { title: "Paris", is_correct: true },
+  //         { title: "London", is_correct: false },
+  //         { title: "Berlin", is_correct: false },
+  //       ],
+  //       correctAnswer: "Paris",
+  //       explanation: "Paris is the capital and most populous city of France.",
+  //     },
+  //   ];
+  //   saveLocal(COMPETITION_KEY, sample);
+  //   return sample;
+  // }
+
+  // return all.filter((q) => q.competitionId === competitionId);
 }
 
 /**
@@ -88,20 +117,33 @@ export async function fetchCompetitionDetails(competitionId) {
 /**
  * Create a new manual question (for tests)
  */
-export async function createQuestion(testId, text, options) {
-  const all = loadLocal(STORAGE_KEY);
-  const newQ = {
-    id: Date.now(),
-    testId,
-    text,
-    options,
-    aiGenerated: false,
-    synced: false,
-  };
-  all.push(newQ);
-  saveLocal(STORAGE_KEY, all);
-  addToSyncQueue({ action: "create", data: newQ });
-  return newQ;
+export async function createQuestion(testId, question) {
+
+  const res= await submitRequest({
+    url:`/cbt/question/${testId}`,
+    data:question,
+    method:'PUT',
+    
+  })
+  console.log(res)
+  if (res.status === 'success'){
+    return res
+  }else{
+    showToast("Question update failed");
+  }
+  // const all = loadLocal(STORAGE_KEY);
+  // const newQ = {
+  //   id: Date.now(),
+  //   testId,
+  //   text,
+  //   options,
+  //   aiGenerated: false,
+  //   synced: false,
+  // };
+  // all.push(newQ);
+  // saveLocal(STORAGE_KEY, all);
+  // addToSyncQueue({ action: "create", data: newQ });
+  // return newQ;
 }
 
 /**
@@ -146,23 +188,38 @@ export async function addCompetitionQuestion(competitionId, text, options, aiGen
  * Update a question
  */
 export async function updateQuestion(id, updatedData) {
-  let all = loadLocal(STORAGE_KEY);
-  let keyUsed = STORAGE_KEY;
-
-  // Check competitions if not found in tests
-  let idx = all.findIndex((q) => q.id === id);
-  if (idx === -1) {
-    all = loadLocal(COMPETITION_KEY);
-    keyUsed = COMPETITION_KEY;
-    idx = all.findIndex((q) => q.id === id);
+  // console.log(id)
+  const res= await submitRequest({
+    url:`/cbt/question/edit/${id}`,
+    data:updatedData,
+    method:'PUT',
+    
+  })
+  if (res.status === 'success'){
+    return res
+  }else{
+    showToast("Question update failed");
   }
+  
+  
 
-  if (idx === -1) return null;
+  // let all = loadLocal(STORAGE_KEY);
+  // let keyUsed = STORAGE_KEY;
 
-  all[idx] = { ...all[idx], ...updatedData, synced: false };
-  saveLocal(keyUsed, all);
-  addToSyncQueue({ action: "update", data: all[idx] });
-  return all[idx];
+  // // Check competitions if not found in tests
+  // let idx = all.findIndex((q) => q.id === id);
+  // if (idx === -1) {
+  //   all = loadLocal(COMPETITION_KEY);
+  //   keyUsed = COMPETITION_KEY;
+  //   idx = all.findIndex((q) => q.id === id);
+  // }
+
+  // if (idx === -1) return null;
+
+  // all[idx] = { ...all[idx], ...updatedData, synced: false };
+  // saveLocal(keyUsed, all);
+  // addToSyncQueue({ action: "update", data: all[idx] });
+  // return all[idx];
 }
 
 /**

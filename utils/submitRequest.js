@@ -34,6 +34,7 @@ export const submitRequest = async ({
       if (method === "GET" && params) {
         const query = new URLSearchParams(params).toString();
         normalizedUrl += (normalizedUrl.includes("?") ? "&" : "?") + query;
+        
       }
 
       // Handle payload for POST, PUT, PATCH, DELETE

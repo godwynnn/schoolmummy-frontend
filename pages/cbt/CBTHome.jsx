@@ -15,6 +15,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import OverviewCard from "../../components/OverviewCard";
 import { submitRequest } from "../../utils/submitRequest";
+import { formatDateTime } from "../../utils/DateTimeFormat";
 
 export default function CbtHome() {
   const navigate = useNavigate();
@@ -22,10 +23,11 @@ export default function CbtHome() {
   useEffect(() => {
     // Fetch tests from API (mocked here)
     submitRequest({
-      url: "/cbt/test",
+      url: "/cbt/tests",
       method: "GET",
       onSuccess: (response) => {
-        setTests(response.tests);
+
+        setTests(response.data);
       },
     });
   }, []);
@@ -43,7 +45,7 @@ export default function CbtHome() {
     { icon: Clock, title: "Upcoming", desc: 5 },
     { icon: Award, title: "Competitions", desc: 8 },
   ];
-
+  
   return (
     <div className="p-6 bg-gray-50 min-h-screen">
       {/* Header */}
@@ -66,7 +68,7 @@ export default function CbtHome() {
       </div>
 
       {/* Stats Section */}
-           {/* Stats Section */}
+      {/* Stats Section */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-8 sm:mb-10">
         {statsCards.map((stat, i) => (
           <OverviewCard key={i} title={stat.title} Icon={stat.icon} number={stat.desc} />
@@ -86,21 +88,23 @@ export default function CbtHome() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {tests.map((test, i) => (
+          {tests.map((test, i) => {
+            // console.log(test)
+            return(
             <div
               key={i}
               onClick={() => navigate(`test/${test.id}`)}
               className="cursor-pointer bg-white shadow-md rounded-2xl p-5 border border-teal-100 hover:shadow-lg hover:bg-teal-50 transition"
             >
               <div className="flex items-center space-x-3 mb-3">
-                <test.icon className="w-8 h-8 text-teal-500" />
-                <h3 className="text-lg font-semibold text-teal-700">{test.title}</h3>
+                {/* <test.icon className="w-8 h-8 text-teal-500" /> */}
+                <h3 className="text-lg font-semibold text-teal-700">{test.subject.name}</h3>
               </div>
-              <p className="text-gray-600"><strong>Subject:</strong> {test.subject}</p>
-              <p className="text-gray-600"><strong>Term:</strong> {test.term}</p>
-              <p className="text-gray-600"><strong>Date:</strong> {test.date}</p>
+              {/* <p className="text-gray-600"><strong>Subject:</strong> {test.subject}</p> */}
+              <p className="text-gray-600"><strong>Term:</strong> {test.academic_cycle.name}</p>
+              <p className="text-gray-600"><strong>created:</strong> {formatDateTime(test.created_at)}</p>
             </div>
-          ))}
+          )})}
         </div>
       </div>
 
@@ -119,25 +123,19 @@ export default function CbtHome() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {[
-            { id: 1, title: "Math Olympiad", date: "Nov 1, 2025", icon: Trophy },
-            { id: 2, title: "Science Fair", date: "Nov 15, 2025", icon: Award },
-            { id: 3, title: "Essay Writing", date: "Dec 2, 2025", icon: PenTool },
-            { id: 4, title: "Coding Hackathon", date: "Dec 10, 2025", icon: Target },
-            { id: 5, title: "Debate Competition", date: "Dec 18, 2025", icon: Users },
-          ].map((comp, i) => (
+          {tests.map((comp, i) => (
             <div
               key={i}
               onClick={() => navigate(`competition/${comp.id}/questions`)}
               className="cursor-pointer bg-white shadow-md rounded-2xl p-5 border border-teal-100 hover:shadow-lg hover:bg-teal-50 transition"
             >
               <div className="flex items-center space-x-3 mb-3">
-                <comp.icon className="w-8 h-8 text-teal-500" />
-                <h3 className="text-lg font-semibold text-teal-700">{comp.title}</h3>
+                <PenTool className="w-8 h-8 text-teal-500" />
+                <h3 className="text-lg font-semibold text-teal-700">{comp.subject.name}</h3>
               </div>
-              <p className="text-gray-600">
+              {/* <p className="text-gray-600">
                 <strong>Date:</strong> {comp.date}
-              </p>
+              </p> */}
             </div>
           ))}
         </div>

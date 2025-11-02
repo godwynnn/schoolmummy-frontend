@@ -1,26 +1,10 @@
-import React, { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { BookOpen, Calendar, ClipboardList, Clock, Loader2 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { Loader2, ClipboardList, Calendar, BookOpen, Clock } from "lucide-react";
 import { submitRequest } from "../../../utils/submitRequest";
-import dayjs from "dayjs";
-import relativeTime from "dayjs/plugin/relativeTime";
-import utc from "dayjs/plugin/utc";        // optional: normalize timezones
-import timezone from "dayjs/plugin/timezone";
-dayjs.extend(relativeTime);
 
-// ✅ Mock service to simulate fetch
-export function formatDateTime(datetimeStr) {
-  const now = dayjs();
-  const created = dayjs(datetimeStr);
-  const diffDays = now.diff(created, "day");
-  if (diffDays >= 1) {
-    return created.format("MMM D, YYYY");
-  } else {
-    return created.fromNow(); // "5 minutes ago", "an hour ago"
-  }
-}
-
+import { formatDateTime } from "../../../utils/DateTimeFormat";
 
 const TestList = () => {
   const [tests, setTests] = useState([]);
@@ -33,6 +17,7 @@ const TestList = () => {
      submitRequest({
       url:'/cbt/tests',
       method:'GET',
+      
       onSuccess:(response)=>{
         
         if(response?.status === 'success'){

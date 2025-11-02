@@ -94,6 +94,7 @@ function TeacherProfile({ teacherCampusProfile, school }) {
             </p>
             <div className="text-center">
               <Button
+              <Button
                 text={"Professional Profile"}
                 to={`/${teacher.user.username}`}
               />
@@ -113,6 +114,7 @@ function TeacherProfile({ teacherCampusProfile, school }) {
                 <p className=" normal-case">{teacher?.email}</p>
               </div> */}
               {/* <Button to={`/teacher/profile/edit/${teacher.teacher}`} text={"Edit Teacher Profile"} /> */}
+              {/* <Button to={`/teacher/profile/edit/${teacher.teacher}`} text={"Edit Teacher Profile"} /> */}
             </div>
           </div>
 
@@ -127,6 +129,7 @@ function TeacherProfile({ teacherCampusProfile, school }) {
                 <span>{teacher ? school?.name : "Not assigned"}</span>
               </div>
               {schools.length > 1 && (
+                <Button
                 <Button
                   icon={<ArrowForwardOutlined />}
                   to={`/assign/school/${teacher.user.id}`}
