@@ -7,7 +7,6 @@ import { submitRequest } from "../../../utils/submitRequest";
 import { formatDateTime } from "../../../utils/DateTimeFormat";
 
 const TestList = ({tests}) => {
-  const [tests, setTests] = useState([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
@@ -22,7 +21,6 @@ const TestList = ({tests}) => {
         
         if(response?.status === 'success'){
           console.log(response?.data)
-          setTests(response.data)
           setLoading(false)
          
         }
