@@ -7,7 +7,7 @@ import {
 } from "@material-tailwind/react";
 import { useState } from "react";
 import CircularLoading from '../../components/CircularLoading';
-import TestList from "../cbt/components/TestList";
+import { SchoolClassTestList } from "../cbt/components/SchoolClassTestList";
 import Report from "./components/Reports";
 import StudentsList from './components/StudentsList';
 
@@ -65,15 +65,15 @@ export default function AdminClassUI({school, teacherClassProfile, classStudents
         ),
     },
      {
-      label: "Tests",
-      value: "tests",
-      content:
-        teacherClassProfile && campus ? (
-          <TestList />
-        ) : (
-          <CircularLoading />
-        ),
-    },
+          label: "Tests",
+          value: "tests",
+          content:
+            teacherClassProfile && campus && school ? (
+              <SchoolClassTestList school={school} campus={campus} cls={teacherClassProfile.class} />
+            ) : (
+              <CircularLoading />
+            ),
+        },
   ];
   return (
     <div>

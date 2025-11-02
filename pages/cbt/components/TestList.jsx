@@ -6,7 +6,7 @@ import { submitRequest } from "../../../utils/submitRequest";
 
 import { formatDateTime } from "../../../utils/DateTimeFormat";
 
-const TestList = () => {
+const TestList = ({tests}) => {
   const [tests, setTests] = useState([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
