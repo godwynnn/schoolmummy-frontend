@@ -28,13 +28,13 @@ export default function SchoolTeachers() {
     useEffect(() => {
       school &&
         setFilteredTeachers(
-           school.teacher_school_profiles);
+           school?.teacher_school_profiles);
     }, [school]);
 
     useEffect(() => {
       filteredTeachersData &&
         setFilteredTeachers(
-           school.teacher_school_profiles.filter((tsp)=> filteredTeachersData.map((ftd)=>ftd.id).includes(tsp.user.id)
+           school?.teacher_school_profiles.filter((tsp)=> filteredTeachersData.map((ftd)=>ftd.id).includes(tsp.user.id)
            ));
     }, [filteredTeachersData]);
 
@@ -77,7 +77,7 @@ export default function SchoolTeachers() {
           />
         </div>
           <div className="mt-10">
-            {filteredTeachers.map((teacher, _) => (
+            {filteredTeachers?.map((teacher, _) => (
               <TeacherItem teacher={teacher} key={teacher.user.id} school={school} />
             ))}
           </div>

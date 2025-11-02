@@ -24,7 +24,7 @@ export default function TeacherIdCards({ data, school, campus, role }) {
           placeholder={"Enter Teacher name to search"}
         />
       </div>
-      <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-3 xl:grid-cols-4  py-5 mt-10">
+      <div className="flex flex-row flex-wrap gap-2  py-5 mt-10">
         {filteredTeachers.map((item) => {
           return (
             <IdCard

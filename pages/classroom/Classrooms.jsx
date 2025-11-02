@@ -3,14 +3,14 @@ import toast from "react-hot-toast";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useUserContext } from "../../contexts/UserContext";
 import { submitRequest } from "../../utils/submitRequest";
-import ClassroomCard from "./components/ClassRoomCard";
+import ClassCard from "../school/components/ClassCard";
 
 function Classrooms() {
   const [classroooms, setClassrooms] = useState(null);
-  const { isLoading, setIsLoading } = useLoadingContext();
-  const {user}=useUserContext()
+  const { setIsLoading } = useLoadingContext();
+  const [schoolClassroomProfiles, setSchoolClassroomProfiles] = useState(null);
+  document.title = "Classrooms - SchoolMummy";
   // Fetch classrooms
   useEffect(() => {
     submitRequest({
@@ -18,37 +18,59 @@ function Classrooms() {
       method: "GET",
       setIsLoading,
       onSuccess: (response) => {
-        setClassrooms(()=>response.classrooms);
+        setClassrooms(() => response.e_classrooms);
+        setSchoolClassroomProfiles(() => response.school_class_profiles);
       },
       onError: (err) => {
         toast.error(err?.error || "Failed to load classrooms");
       },
     });
   }, []);
+  // useEffect(() => {
+  //   submitRequest({
+  //     url: "/academy/teacher-class-profiles",
+  //     method: "GET",
+  //     setIsLoading,
+  //     onSuccess: (response) => {
+  //       setSchoolClassroomProfiles(() => response.profiles);
+  //     },
+  //     onError: (err) => {
+  //       toast.error(err?.error || "Failed to load classrooms");
+  //     },
+  //   });
+  // }, []);
 
   return (
     <section className="md:p-5 p-2">
       <div className="container pb-3 ">
         <span className="text-gray-600 font-semibold">Classrooms</span>
       </div>
+      <div className="flex flex-row justify-end">
+        <Button text={"Create e-classroom"} to={"/classrooms/create"} />
+      </div>
       <div className="mt-10">
         <div className="mt-10 w-full">
-          {classroooms != null ? (
-           classroooms?.length > 0 ? (
-              <div className="grid md:grid-cols-3 gap-2 max-w-7xl">
-                {classroooms?.map((classroom, index) => (
-                  <ClassroomCard classroom={classroom} key={classroom.id} />
-                ))}
-              </div>
-            ) : (
-              <div className="mt-5 p-10 rounded-2xl border border-gray-200 text-center ">
-                <p>
-                  Hi <b>{user.first_name}</b>, <br /> you have not created any
-                  classroom yet. <br />
-                </p>
-                <Button text={'Create classroom'} to={'/classrooms/create'} />
-              </div>
-            )
+          {classroooms != null && schoolClassroomProfiles != null ? (
+            <div className="grid md:grid-cols-3 gap-2">
+              <>
+                <>
+                  {classroooms?.map((classroom, index) => (
+                    <ClassCard isEClass cls={classroom} key={classroom.id} />
+                  ))}
+                </>
+                <>
+                  {schoolClassroomProfiles?.map((scp) => (
+                    <ClassCard
+                      key={scp.id}
+                      classProfile={scp}
+                      school={scp.school}
+                      campus={scp.campus}
+                      cls={scp.class}
+                    />
+                  ))}
+                </>
+              </>
+            </div>
           ) : (
             <CircularLoading />
           )}

@@ -14,7 +14,7 @@ function StudentItem({ studentProfile }) {
           <div className="shrink-0">
             <img
               className="w-8 h-8 rounded-full"
-              src={ENDPOINT + studentProfile.student.passport_photograph}
+              src={ENDPOINT + studentProfile.user.avatar}
               alt="Neil image"
             />
           </div>

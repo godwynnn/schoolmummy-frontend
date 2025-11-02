@@ -10,7 +10,7 @@ import { useParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
-import IdCard from "./components/IdCard"; // 👈 use the new component
+import StudentIdCards from "./components/StudentIdCards";
 import TeacherIdCards from "./components/TeacherIdCards";
 
 export default function CampusIdCards() {
@@ -21,6 +21,7 @@ export default function CampusIdCards() {
   const [school, setSchool] = useState(null);
   const [campus, setCampus] = useState(null);
   const [activeTab, setActiveTab] = useState("teachers");
+  document.title = "ID Card Manager - SchoolMummy"
 
   // Load school
   useEffect(() => {
@@ -60,12 +61,11 @@ export default function CampusIdCards() {
       label: "Students",
       value: "students",
       content: (
-        <IdCardGrid
-          data={campus.students || []}
+         <StudentIdCards   
+        data={campus.students || []}
           school={school}
           campus={campus}
-          role="Student"
-        />
+          role="Student" />
       ),
     },
   ];
@@ -109,22 +109,5 @@ export default function CampusIdCards() {
         </TabsBody>
       </Tabs>
     </section>
-  );
-}
-
-// ✅ Simplified Grid Layout using the CampusIdCard component
-function IdCardGrid({ data, school, campus, role }) {
-  if (!data?.length)
-    return (
-      <div className="text-center py-10 text-gray-500">
-        No {role.toLowerCase()}s found.
-      </div>
-    );
-  return (
-    <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-3 xl:grid-cols-4  py-5">
-      {data.map((item) => {
-        return <IdCard key={item.user.id} role={role} campus={campus} school={school} user={item.user} />;
-      })}
-    </div>
   );
 }
