@@ -1,6 +1,5 @@
-import React from "react";
 import { Link } from "react-router-dom";
-import AutoPlayVideo from "../AutoPlayVideo";
+import AutoPlayVideo from "../../../components/AutoPlayVideo";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
@@ -11,7 +10,7 @@ function TeacherCard({ teacher }) {
       <div className="border-t border-gray-200 w-full">
         <div className="flex flex-col flex-1 w-full">
           <Link
-            className="hover:bg-gray-100 block md:p-3 p-2 flex flex-row gap-2 flex-wrap items-start"
+            className="hover:bg-gray-100 md:p-3 p-2 flex flex-row gap-2 flex-wrap items-start"
             to={`/${teacher.user.username}`}
           >
             <div className="md:w-12 md:h-12 w-10 h-10">

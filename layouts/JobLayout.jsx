@@ -1,32 +1,21 @@
-import React, { useEffect } from "react";
+import { Briefcase, BriefcaseBusiness, Clipboard, List, User } from "lucide-react";
 import "react-toastify/dist/ReactToastify.css";
-import { useUserContext } from "../contexts/UserContext";
 import Header from "../components/Header";
-import {
-  BriefcaseIcon,
-  UserPlusIcon,
-} from "@heroicons/react/24/outline";
-import SideNav from "../components/Sidenav";
 import LayoutContainer from "../components/LayoutContainer";
-import {
-  FileOpenOutlined,
-  PersonOutline,
-} from "@mui/icons-material";
+import { useUserContext } from "../contexts/UserContext";
 
 function JobLayout({ title }) {
   const { user } = useUserContext();
 
-  const teacherMenuItems = [
-    { title: "Listings", icon: BriefcaseIcon, to: "/job/list" },
-    { title: "Applications", icon: FileOpenOutlined, to: "/job/me" },
-  ];
-  const adminMenuItems = [
-    { title: "My Jobs", icon: BriefcaseIcon, to: "/job/my" },
-    { title: "Hire", icon: UserPlusIcon, to: "/job/hire" },
+  const menuItems = [
+    { title: "Market", icon: List, to: "/job/market" },
+    { title: "Applications", icon:Clipboard , to: "/job/me" },
+    { title: "My Jobs", icon: Briefcase, to: "/job/my" },
+    { title: "Hire", icon: BriefcaseBusiness , to: "/job/hire" },
   ];
 
   const userAccountMenuItems = [
-    { title: "Profile", icon: PersonOutline, to: "/account/profile" },
+    { title: "Profile", icon: User, to: "/account/profile" },
   ];
   return (
     <>
@@ -34,13 +23,7 @@ function JobLayout({ title }) {
         className={""}
         hideSideBar={user ? false : true}
         menuItems={
-          user
-            ? user?.is_admin
-              ? adminMenuItems
-              : user?.is_teacher
-              ? teacherMenuItems
-              : ""
-            : ""
+          menuItems
         }
         Header={Header}
         userAccountMenuItems={userAccountMenuItems}

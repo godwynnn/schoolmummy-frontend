@@ -1,6 +1,5 @@
-import React from "react";
-import { CheckOutlined, DateRangeOutlined, HomeOutlined, MoneyRounded, PersonOutline, WorkOutline } from '@mui/icons-material'
-import formatCurrency from "../utils/formatCurrency";
+import { DateRangeOutlined, HomeOutlined, MoneyRounded, PersonOutline, WorkOutline } from '@mui/icons-material';
+import formatCurrency from "../../../utils/formatCurrency";
 function JobParameters({job}) {
   return (
     <div>
@@ -27,13 +26,13 @@ function JobParameters({job}) {
         </p>
       </div>
       <div className="mt-5">
-        <p className="font-semibold">Job Description</p>
+        <p className="font-medium">Job Description</p>
         <p className="text-sm" style={{ whiteSpace: "pre-wrap" }}>
           {job.description}
         </p>
       </div>
       <div className="mt-5">
-        <p className="font-semibold">Job Requirements</p>
+        <p className="font-medium">Job Requirements</p>
         <p className="text-sm" style={{ whiteSpace: "pre-wrap" }}>
           {job.requirements}
         </p>

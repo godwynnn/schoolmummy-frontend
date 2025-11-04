@@ -1,21 +1,18 @@
-import React, { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import CircularLoading from "../../components/CircularLoading";
-import { useUserContext } from "../../contexts/UserContext";
-import { UseJobsContext } from "../../contexts/job/JobsContext";
-import { ENDPOINT } from "../../utils/env";
-import PDFURLViewer from "../../components/PDFURLViewer";
 import {
-  CancelOutlined,
-  CheckOutlined,
   DownloadOutlined,
-  MoreVertOutlined,
+  MoreVertOutlined
 } from "@mui/icons-material";
 import { IconButton, Menu, MenuItem } from "@mui/material";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+import { Link, useParams } from "react-router-dom";
+import CircularLoading from "../../components/CircularLoading";
+import PDFURLViewer from "../../components/PDFURLViewer";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { POST } from "../../utils/request";
-import toastMessage from "../../utils/toast";
+import { useUserContext } from "../../contexts/UserContext";
+import { ENDPOINT } from "../../utils/env";
+import { submitRequest } from "../../utils/submitRequest";
 
 function JobApplicationDetails() {
   const { confirmStatus, setConfirmStatus } = useConfirmContext();
@@ -23,7 +20,6 @@ function JobApplicationDetails() {
 
   const [job, setJob] = useState(null);
   const { user } = useUserContext();
-  const { jobs } = UseJobsContext();
   const param = useParams();
   const jobId = param.jid;
   const applicationId = param.aid;
@@ -31,10 +27,23 @@ function JobApplicationDetails() {
 
   document.title = `Application - ${application?.user.first_name} ${application?.user.first_name} - SchoolMummy`;
   useEffect(() => {
-    if (jobs) {
-      setJob(() => jobs.filter((job, _) => job.id == jobId)[0]);
-    }
-  }, [jobs]);
+    submitRequest({
+      url: "/job/jobs",
+      method: "GET",
+      onSuccess: (response) => {
+        if (response.status == "success") {
+          setJob(() => response.jobs.find((job, _) => job.id == jobId));
+        } else if (response.error) {
+          setJob('')
+          toast.error(response.error);
+        }
+      },
+      onError: (response) => {
+        setJob('')
+        toast.error(response.error);
+      },
+    });
+  }, []);
 
   useEffect(() => {
     if (job) {
@@ -55,23 +64,18 @@ function JobApplicationDetails() {
     setAnchorEl(null);
   };
   const applicationResponse = (action) => {
-    setIsLoading(() => true);
-    POST({
-      url: "/job/admin-respond-job",
-      body: {
-        teacher_id: application.id,
-        school_id: job.school.id,
-        campus_id: job.campus.id,
+    submitRequest({
+      url: "/job/respond",
+      data: {
         action: action,
         application_id: application.id,
         job_id: job.id,
       },
-    })
-      .then((response) => {
+      setIsLoading,
+      onSuccess:(response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-          toastMessage(
-            "success",
+          toast.success(
             `Application ${
               action == "accept" ? "accepted" : "rejected"
             } successfully`
@@ -79,13 +83,13 @@ function JobApplicationDetails() {
 
           setApplication(response.application);
         } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
+          toast.error(response["error"]);
         }
-      })
-      .catch((error) => {
-        toastMessage("error", error);
-        setIsLoading(() => false);
-      });
+      },
+      onError:(response) => {
+        toast.error(response.error);
+      }
+    })
   };
   return (
     <div className="">
@@ -97,52 +101,48 @@ function JobApplicationDetails() {
                 className="hover:bg-gray-100 block flex flex-row gap-2  md:p-3 p-2 flex-wrap items-start flex-1"
                 to={`/${application.user.username}`}
               >
-                <div className="md:w-12 md:h-12 w-10 h-10">
-                  {application.user.avatar ? (
-                    <img
-                      className="md:w-12 md:h-12 w-10 h-10 rounded-full"
-                      src={ENDPOINT + application.user.avatar}
-                      alt={application.teacher?.first_name}
-                    />
-                  ) : (
-                    <div className="md:w-12 md:h-12 w-10 h-10 rounded-full bg-green-200 text-3xl items-center justify-center flex">
-                      {application.teacher?.user.first_name[0]}
-                    </div>
-                  )}
+            <div className="md:w-8 md:h-8 w-10 h-10">
+              {application.user.avatar ? (
+                <img
+                  className="md:w-8 md:h-8 w-10 h-10 rounded-full"
+                  src={ENDPOINT + application.user.avatar}
+                  alt={application.user?.first_name}
+                />
+              ) : (
+                <div className="md:w-8 md:h-8 w-10 h-10 rounded-full bg-green-200 text-xl items-center justify-center flex">
+                  {application.user?.first_name[0]}
                 </div>
-                <div className="flex-1 flex-col flex gap-1">
-                  <div className="flex-col md:flex-row flex flex-wrap md:gap-2 md:items-center md:text-lg">
-                    <p className="font-semibold  text-gray-900 leading-none">
-                      {application.user.first_name}{" "}
-                      {application.user.last_name}
-                    </p>
-                    <p className="text-gray-500  leading-none">
-                      {application.user.username &&
-                        "@" + application.user.username}
-                    </p>
-                  </div>
+              )}
+            </div>
+            <div className="flex-1 flex-col flex gap-1">
+              <div className="flex-col md:flex-row flex flex-wrap md:gap-1 md:items-center">
+                <p className="font-medium  text-gray-900 leading-none">
+                  {application.user.first_name} {application.user.last_name}
+                </p>
+                <p className="text-gray-500  leading-none">
+                  {application.user.username && "@" + application.user.username}
+                </p>
+              </div>
 
-                  <div className="flex flex-row flex-wrap gap-1 leading-none">
-                    {application.subjects.slice(0, 3).map((subject) => (
-                      <span
-                        key={subject}
-                        className="text-xs leading-none text-white rounded-full bg-teal-400 px-2 py-1 leading-none flex items-center"
-                      >
-                        {subject}
-                      </span>
-                    ))}
+              <div className="flex flex-row flex-wrap gap-1 leading-none items-center">
+                {job?.subjects?.slice(0, 3).map((subject) => (
+                  <span className="text-[10px] text-white rounded-md bg-teal-400 p-1 leading-none flex items-center">
+                    {subject}
+                  </span>
+                ))}
 
-                    {application.subjects.length ? (
-                      <span>
-                        {" "}
-                        {application.subjects.length - 3 > 0 &&
-                          `+${application.subjects.length - 3}`}{" "}
-                      </span>
-                    ) : (
-                      ""
-                    )}
-                  </div>
-                </div>
+                {job.subjects.length ? (
+                  <span>
+                    {" "}
+                    {job.subjects.length - 3 > 0 &&
+                      `+${job.subjects.length - 3}`}{" "}
+                  </span>
+                ) : (
+                  ""
+                )}
+              </div>
+             
+            </div>
               </Link>
 
               <div className="md:p-3 p-2">
@@ -187,15 +187,13 @@ function JobApplicationDetails() {
                               "Are you sure you want to accept this application?",
                             message: (
                               <p>
-                                This teacher will be added to{" "}
-                                <strong>{job?.school?.name}</strong> and{" "}
-                                <strong>{job?.campus?.name}</strong> campus
+                                This teacher will be added to your school
                               </p>
                             ),
                           }))
                         }
                       >
-                        <span className="text-green-600">Accept</span>{" "}
+                        <span className="text-green-600 text-sm">Accept</span>{" "}
                       </MenuItem>
                       <MenuItem
                         onClick={() =>
@@ -209,13 +207,13 @@ function JobApplicationDetails() {
                           }))
                         }
                       >
-                        <span className="text-red-600">Reject</span>
+                        <span className="text-red-600 text-sm">Reject</span>
                       </MenuItem>
                     </>
                   )}
                   <MenuItem>
                     {" "}
-                    <Link to={`/job/detail/${job.id}`}>View Job</Link>{" "}
+                    <Link to={`/job/detail/${job.id}`} className="text-sm">View Job</Link>{" "}
                   </MenuItem>
                 </Menu>
               </div>
@@ -273,10 +271,8 @@ function JobApplicationDetails() {
                             className="px-5 py-2 bg-teal-400 hover:bg-teal-500 cursor-pointer rounded-full text-sm text-white font-semibold"
                           >
                             <DownloadOutlined />{" "}
-                            {application.cv
-                              .split("/")
-                              .at(-1)
-                              .slice(0, 20) + ".pdf"}
+                            {application.cv.split("/").at(-1).slice(0, 20) +
+                              ".pdf"}
                           </a>
                         </div>
                       </div>

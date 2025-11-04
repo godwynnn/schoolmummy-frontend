@@ -1,8 +1,8 @@
-import React, { useState } from "react";
-import JobCard from "./JobCard";
-import SearchInput from "../SearchInput";
+import { useState } from "react";
+import SearchInput from "../../../components/SearchInput";
+import TeacherApplicationCard from "./TeacherApplicationCard";
 
-function Jobs({ jobs }) {
+function Applications({ applications, jobs }) {
   const [filteredJobs, setFilteredJobs] = useState(
     jobs.map((job, _) => (job))
   );
@@ -19,11 +19,11 @@ function Jobs({ jobs }) {
         </div>
 
       {filteredJobs.map((job) => (
-        <JobCard job={job} key={job.id} />
+        <TeacherApplicationCard application={applications.filter((application,_)=>job.id == application.job)[0]} job={job} key={job.id} />
       ))}
     </div>
     </>
   );
 }
 
-export default Jobs;
+export default Applications;

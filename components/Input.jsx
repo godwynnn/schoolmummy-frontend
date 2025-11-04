@@ -106,7 +106,7 @@ function Input({
           name={name}
           required={required}
           autoComplete={autoComplete}
-          rows={5}
+          // rows={5}
           error={showError}
           helperText={showError ? `${label} is required` : ""}
           InputLabelProps={InputLabelProps}

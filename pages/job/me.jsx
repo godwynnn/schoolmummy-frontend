@@ -1,7 +1,7 @@
 import { useState } from "react";
 import CircularLoading from "../../components/CircularLoading";
 import { UseApplicationsContext } from "../../contexts/job/ApplicationsContext";
-import Applications from "../../components/job/Applications";
+import Applications from "./components/Applications";
 
 export default function Me() {
   const [value, setValue] = useState("1");
