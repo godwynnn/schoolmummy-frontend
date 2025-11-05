@@ -1,17 +1,17 @@
-import React, { useEffect, useState } from "react";
-import Input from "../Input";
-import Button from "../Button";
-import { PUT } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useModalContext } from "../../contexts/ModalContext";
 import { FacebookRounded, Instagram, LinkedIn } from "@mui/icons-material";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+import Button from "../../../../components/Button";
+import Input from "../../../../components/Input";
+import { useLoadingContext } from "../../../../contexts/LoadingContext";
+import { useModalContext } from "../../../../contexts/ModalContext";
+import { submitRequest } from "../../../../utils/submitRequest";
 
-function EditSocial({ teacherProfiles, setTeacherProfiles }) {
+function EditSocial({ professionalProfile, setProfessionalProfile }) {
   const [editSocialForm, setEditSocialForm] = useState({
-    instagram_page: teacherProfiles?.professional.profile.instagram_page,
-    linkedin_page: teacherProfiles?.professional.profile.linkedin_page,
-    facebook_page: teacherProfiles?.professional.profile.facebook_page,
+    instagram_page: professionalProfile?.instagram_page,
+    linkedin_page: professionalProfile?.linkedin_page,
+    facebook_page: professionalProfile?.facebook_page,
   });
   const { setModalStatus } = useModalContext();
 
@@ -31,24 +31,24 @@ function EditSocial({ teacherProfiles, setTeacherProfiles }) {
   const submitEditSocialForm = (e) => {
     e.preventDefault();
     setIsLoading(() => true);
-    PUT({
-      url: "/academy/professional",
-      body: editSocialForm,
-    })
-      .then((response) => {
+    submitRequest({
+      url: "/account/professional",
+      data: editSocialForm,
+      method:"PUT",
+      onSuccess:(response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-          toastMessage("success", "About Me editted successfully");
-          setTeacherProfiles((_) => response.profiles);
+          toast.success("About Me editted successfully");
+          setProfessionalProfile((_) => response.profiles);
           setModalStatus(() => ({ isOpen: false }));
         } else if (response.error == "error") {
-          // toastMessage("error", response["error"]);
+          toast.error(response["error"]);
         }
-      })
-      .catch((error) => {
-        toastMessage("error", error);
-        setIsLoading(() => false);
-      });
+      },
+      onError:(response) => {
+        toast.error(response.error);
+      }
+    })
   };
 
   return (

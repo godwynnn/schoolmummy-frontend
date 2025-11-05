@@ -13,12 +13,13 @@ export default function CardHeader({ logoBase64, school, campus }) {
       <p className="text-[10px] font-bold text-gray-700 uppercase leading-3">
         {school?.name}
       </p>
-      {
-        campus && 
-      <p className="text-[10px] font-normal text-gray-700 uppercase leading-3">
-        {campus?.name}
-      </p>
-      }
+      <div className="h-4">
+        {campus && (
+          <p className="text-[10px] font-normal text-gray-700 uppercase leading-3">
+            {campus?.name}
+          </p>
+        )}
+      </div>
     </div>
   );
 }

@@ -10,9 +10,9 @@ import { SessionsContextProvider } from "../contexts/SessionsContext";
 import { SubjectsContextProvider } from "../contexts/SubjectsContext";
 import { TeacherProfilesContextProvider } from "../contexts/teacher/TeacherProfiles";
 import { TermsContextProvider } from "../contexts/TermsContext";
-import SchoolLayout from "./SchoolLayout";
+import MainLayout from "./MainLayout";
 
-export function SchoolWrapper() {
+export function MainLayoutWrapper() {
   return (
     <>
       <SchoolProfilesContextProvider>
@@ -26,7 +26,7 @@ export function SchoolWrapper() {
                       <DashboardContextProvider>
                         <InvoicesContextProvider>
                           <PlanContextProvider>
-                            <SchoolLayout />
+                            <MainLayout />
                           </PlanContextProvider>
                         </InvoicesContextProvider>
                       </DashboardContextProvider>

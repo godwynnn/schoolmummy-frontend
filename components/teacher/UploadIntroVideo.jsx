@@ -1,106 +1,105 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { PUT } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import { useModalContext } from "../../contexts/ModalContext";
-import InputFileUpload from "../InputFileUpload";
-import Button from "../Button";
-import { useUserContext } from "../../contexts/UserContext";
+import { useState } from "react";
+import toast from "react-hot-toast";
 import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useModalContext } from "../../contexts/ModalContext";
+import { useUserContext } from "../../contexts/UserContext";
 import { ENDPOINT } from "../../utils/env";
+import { submitRequest } from "../../utils/submitRequest";
+import Button from "../Button";
+import InputFileUpload from "../InputFileUpload";
 
-function UploadIntroVideo({ teacherProfiles, setTeacherProfiles }) {
+function UploadIntroVideo({ professionalProfile, setProfessionalProfile }) {
   const { user, setUser } = useUserContext();
+  const { setModalStatus } = useModalContext();
+  const { isLoading, setIsLoading } = useLoadingContext();
+
   const [uploadIntroVideoForm, setUploadIntroVideoForm] = useState({
     intro_video: "",
   });
-  const { setModalStatus } = useModalContext();
-
-  const { setIsLoading } = useLoadingContext();
 
   const submitUploadIntroVideoForm = (e) => {
-    setIsLoading(() => true);
     e.preventDefault();
-    const uploadIntroVideoFormData = new FormData();
-    uploadIntroVideoFormData.append(
-      "intro_video",
-      uploadIntroVideoForm.intro_video
-    );
-    PUT({
-      url: "/academy/professional",
-      body: uploadIntroVideoFormData,
-      headersObj: {
-        Accept: "application/json",
-        "content-type": "multipart/form-data",
-      },
-    })
-      .then((response) => {
-        setIsLoading(() => false);
-
-        if (response["status"] == "success") {
-          toastMessage("success", "Intro Video uploaded successfully");
-          setTeacherProfiles((_) => response.profiles);
-          setModalStatus(() => ({ isOpen: false }));
-        } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
+    setIsLoading(true);
+    submitRequest({
+      url: "/account/professional",
+      data: uploadIntroVideoForm,
+      method:"PUT",
+      asJson:false,
+      setIsLoading,
+      onSuccess:(response) => {
+        if (response.status === "success") {
+          toast.success("Video uploaded successfully");
+          setProfessionalProfile(() => response.profile);
+          setModalStatus({ isOpen: false });
+        } else {
+          toast.error(response.error || "Upload failed");
         }
-      })
-      .catch((error) => {
-        toastMessage("error", error);
-        setIsLoading(() => false);
-      });
+      },
+      onError:(response) => {
+        toast.error(response.error);
+        setIsLoading(false);
+      }
+    })
   };
 
+  // 🎥 Determine which video to show
+  const selectedVideo = uploadIntroVideoForm.intro_video;
+  const backendVideo = professionalProfile?.intro_video
+    ? `${ENDPOINT}${professionalProfile.intro_video}`
+    : null;
+
+  const videoPreviewURL = selectedVideo
+    ? URL.createObjectURL(selectedVideo)
+    : backendVideo;
+
   return (
-    <section className="">
+    <section>
       <p className="text-center text-2xl font-semibold mt-5">
         Upload Self Introduction Video
       </p>
 
-      <div className="mt-2 rounded-5">
-        <p className="mt-1 text-center text-sm">
-          Add your Self Introduction Video so employers can hear directly from you.
-        </p>
-      </div>
-      <div className="flex justify-center mt-10">
-        <video
-        controls
-          className="h-50"
-          src={`${
-            uploadIntroVideoForm.intro_video
-              ? URL.createObjectURL(uploadIntroVideoForm.intro_video)
-              : ENDPOINT + teacherProfiles.professional.profile.intro_video
-          }`}
-        />
-      </div>
+      <p className="mt-1 text-center text-sm">
+        Add your Self Introduction Video so employers can hear directly from you.
+      </p>
 
-      <div className="mt-4 p-3">
+      {/* 🎥 Video Preview */}
+      {videoPreviewURL && (
+        <div className="flex justify-center mt-10">
+          <video
+            key={videoPreviewURL} // ensure re-render when file changes
+            controls
+            className="h-[250px] w-auto rounded-md border"
+            src={videoPreviewURL}
+          />
+        </div>
+      )}
+
+      {/* 📤 Upload Form */}
+      <div className="mt-6 p-3">
         <form
           method="post"
-          id="application-form"
           encType="multipart/form-data"
           className="text-center"
           onSubmit={submitUploadIntroVideoForm}
         >
           <InputFileUpload
             placeholder="Select Video"
-            accept={'.mp4'}
+            accept=".mp4, .mov, .avi, .mkv"
             onChange={(file) =>
-              setUploadIntroVideoForm((current) => ({
-                ...current,
+              setUploadIntroVideoForm((prev) => ({
+                ...prev,
                 intro_video: file,
               }))
             }
           />
-       
-          <p className=" mt-10 text-center">
+
+          <div className="mt-10 text-center">
             <Button
-              className=""
-              name="register"
-              value="Register"
-              text={"Upload"}
+              disabled={isLoading || !uploadIntroVideoForm.intro_video}
+              value="Upload"
+              text={isLoading ? "Uploading..." : "Upload"}
             />
-          </p>
+          </div>
         </form>
       </div>
     </section>

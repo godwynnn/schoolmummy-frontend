@@ -3,6 +3,7 @@ import {
   CalendarDays,
   FileQuestion,
   History,
+  IdCard,
   NotebookText,
   School,
   Settings,
@@ -76,6 +77,13 @@ export default function ManageSchool() {
       icon: FileQuestion,
       url: `/schools/tests/${schoolId}`,
       desc: "Test manager - add and remove test types like tests, exams etc",
+    },
+    {
+      title: "ID Cards",
+      color: "border-purple-200",
+      icon: IdCard,
+      url: `/schools/${schoolId}/manage/cards`,
+      desc:"ID manager - View and download teacher and student ID cards"
     },
     {
       title: "Profile",

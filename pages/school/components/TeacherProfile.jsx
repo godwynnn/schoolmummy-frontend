@@ -105,7 +105,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
             <div className="text-center">
               <Button
                 text={"Professional Profile"}
-                to={`/${teacher.user.username}`}
+                to={`/p/${teacher.user.username}`}
               />
             </div>
           </div>
@@ -166,7 +166,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                   to={`/schools/assign/campus/${school?.id}/${teacher.user.id}`}
                   text={`${
                     teacherCampusProfiles?.length > 0
-                      ? "Transfer Teacher"
+                      ? "Change campus"
                       : "Assign Campus"
                   }`}
                   className={"py-1 mt-5"}

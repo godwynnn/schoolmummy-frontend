@@ -1,51 +1,36 @@
-import React, { useEffect, useState } from "react";
-import Input from "../Input";
-import Button from "../Button";
-import CustomSelect from "../CustomSelect";
-import { POST, PUT } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
-import { useModalContext } from "../../contexts/ModalContext";
-import { useSubjectsContext } from "../../contexts/SubjectsContext";
+import { useEffect, useState } from "react";
+import Button from "../../../../components/Button";
+import CustomSelect from "../../../../components/CustomSelect";
+import { useLoadingContext } from "../../../../contexts/LoadingContext";
+import { useModalContext } from "../../../../contexts/ModalContext";
+import { useSubjectsContext } from "../../../../contexts/SubjectsContext";
+import { PUT } from "../../../../utils/request";
+import toastMessage from "../../../../utils/toast";
 
-function EditSubjects({ teacherProfiles, setTeacherProfiles }) {
+function EditSubjects({ professionalProfile, setProfessionalProfile }) {
   const [editSubjectForm, setEditSubjectForm] = useState({
-    subjects: "",
+    subjects: professionalProfile?.subjects.map((subject) => subject.id),
   });
   const { setModalStatus } = useModalContext();
-  const { subjects } = useSubjectsContext();
-  const [teacherSubjects, setTeacherSubjects] = useState(null);
-
+  const { subjects, getSubjects } = useSubjectsContext();
   const [btnDisabled, setBtnDisabled] = useState(false);
   const { setIsLoading } = useLoadingContext();
-  const [subjectsList, setSubjectsList] = useState("");
+  const [subjectsList, setSubjectsList] = useState([]);
 
   useEffect(() => {
-    if (subjects.length > 0) {
-      let subjectsList = [];
-      for (let i = 0; i < subjects.length; i++) {
+    if (subjects?.length > 0) {
+      setSubjectsList((current) =>
         subjectsList.push({
           value: subjects[i].id,
           title: `${subjects[i].name}`,
-        });
-      }
-      setSubjectsList((current) => ({ options: subjectsList }));
+        })
+      );
     }
   }, [subjects]);
 
-
-    useEffect(() => {
-      if (teacherProfiles) {  
-        if (teacherProfiles.professional.profile.subjects.length > 0) {
-          let subjectsList = teacherProfiles.professional.profile.subjects.map((subject) => ({
-              value: subject.id,
-              title: subject.name,
-            }));
-          setTeacherSubjects((current) => ({ options: subjectsList }));
-        }
-      }
-    }, [teacherProfiles]);
+  useEffect(() => {
+    getSubjects();
+  }, []);
 
   useEffect(() => {
     if (!editSubjectForm.subjects) setBtnDisabled(() => true);
@@ -56,14 +41,14 @@ function EditSubjects({ teacherProfiles, setTeacherProfiles }) {
     e.preventDefault();
     setIsLoading(() => true);
     PUT({
-      url: "/academy/professional",
+      url: "/account/professional",
       body: editSubjectForm,
     })
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Subjects editted successfully");
-          setTeacherProfiles((_) => response.profiles);
+          setProfessionalProfile((_) => response.profile);
           setModalStatus(() => ({ isOpen: false }));
         } else if (response.error == "error") {
           // toastMessage("error", response["error"]);
@@ -89,8 +74,8 @@ function EditSubjects({ teacherProfiles, setTeacherProfiles }) {
               name={"subjects"}
               id={"subjects"}
               title={"Select subjects"}
+              value={editSubjectForm.subjects}
               options={subjectsList}
-              selected={teacherSubjects}
               onChange={(value) =>
                 setEditSubjectForm((current) => ({
                   ...current,

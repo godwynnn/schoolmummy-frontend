@@ -1,20 +1,28 @@
-import React from "react";
 import { Route } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
-// import ComingSoon from "../pages/ComingSoon";
-// import EditProfile from "../pages/profile/EditProfile";
-import SplashScreen from "../pages/SplashScreen";
-import ProfileLayout from "../layouts/ProfileLayout";
+import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
+import EditProfessionalProfile from "../pages/account/profile/EditProfessionalProfile";
+import EditProfile from "../pages/account/profile/EditProfile";
+import MyProfessionalProfile from "../pages/account/profile/MyProfessionalProfile";
+import Profile from "../pages/account/profile/Profile";
+import UploadProfilePicture from "../pages/account/profile/UploadProfilePicture";
+import ChangeEmail from "../pages/account/security/ChangeEmail";
+import ChangePassword from "../pages/account/security/ChangePassword";
+import ProfileConfirmCode from "../pages/account/security/ProfileConfirmCode";
+import ProfileSetNewEmail from "../pages/account/security/ProfileSetNewEmail";
+import ProfileSetNewPassword from "../pages/account/security/ProfileSetNewPassword";
+import ComingSoon from "../pages/ComingSoon";
+import PageNotFound from "../pages/PageNotFound";
 
 const ProfileRoutes = (
   <Route
     path="/profile"
-    element={
-      <SplashScreen element={<Authenticator element={<ProfileLayout />} />} />
-    }
+    element={<Authenticator element={<MainLayoutWrapper />} />}
   >
-    {/* <Route index element={<Profile />} />
+    <Route index element={<Profile />} />
     <Route path="edit" element={<EditProfile />} />
+    <Route path="professional" element={<MyProfessionalProfile />} />
+    <Route path="professional/edit" element={<EditProfessionalProfile />} />
     <Route path="password/change" element={<ChangePassword />} />
     <Route path="upload-avatar" element={<UploadProfilePicture />} />
     <Route path="email/change" element={<ChangeEmail />} />
@@ -22,7 +30,7 @@ const ProfileRoutes = (
     <Route path="password/set" element={<ProfileSetNewPassword />} />
     <Route path="email/set" element={<ProfileSetNewEmail />} />
     <Route path="comingsoon" element={<ComingSoon />} />
-    <Route path="*" element={<PageNotFound />} /> */}
+    <Route path="*" element={<PageNotFound />} />
   </Route>
 );
 

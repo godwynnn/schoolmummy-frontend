@@ -6,14 +6,10 @@ import ConfirmDialog from "../components/ConfirmDialog";
 import CustomSnackBar from "../components/CustomSnackBar";
 import ModalDialog from "../components/ModalDialog";
 import { useUserContext } from "../contexts/UserContext";
-import AllUserLayout from "../layouts/AllUserLayout";
 import GeneralLayout from "../layouts/GeneralLayout";
+import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import Onboarding from "../layouts/Onboarding";
-import { SchoolWrapper } from "../layouts/SchoolWrapper";
-import StudentLayout from "../layouts/StudentLayout";
 import ComingSoon from "../pages/ComingSoon";
-import TeacherProfile from "../pages/job/TeacherProfile";
-import OnBoard from "../pages/onBoard";
 import PageNotFound from "../pages/PageNotFound";
 import Privacy from "../pages/Privacy";
 import Terms from "../pages/Terms";
@@ -28,6 +24,7 @@ import { DashboardRoutes } from "../routes/DashboardRoutes";
 import GameRoutes from "../routes/GameRoutes";
 import JobRoutes from "../routes/JobRoutes";
 import PaymentRoutes from "../routes/PaymentRoutes";
+import ProfileRoutes from "../routes/ProfileRoutes";
 import SchoolRoutes from "../routes/SchoolRoutes";
 import StudentRoutes from "../routes/StudentRoutes";
 import TeacherJobRoutes from "../routes/TeacherJobRoutes";
@@ -62,40 +59,15 @@ function App() {
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Onboarding />}>
-              <Route index element={<OnBoard />} />
               <Route path="comingsoon" element={<ComingSoon />} />
-              <Route
-                path="*"
-                element={
-                  <GeneralLayout>
-                    <PageNotFound />
-                  </GeneralLayout>
-                }
-              />
+              <Route path="/" element={<GeneralLayout />}>
+                <Route path="privacy" element={<Privacy />} />
+                <Route path="terms" element={<Terms />} />
+              </Route>
+              <Route path="/" element={<MainLayoutWrapper />}>
+                <Route path="*" element={<PageNotFound />} />
+              </Route>
             </Route>
-
-            <Route
-              path="/"
-              element={
-                user ? (
-                  !user?.is_student ? (
-                    <SchoolWrapper />
-                  ) : (
-                    <StudentLayout />
-                  )
-                ) : (
-                  <AllUserLayout />
-                )
-              }
-            >
-              <Route path=":username" element={<TeacherProfile />} />
-            </Route>
-
-            <Route path="/" element={<GeneralLayout />}>
-              <Route path="privacy" element={<Privacy />} />
-              <Route path="terms" element={<Terms />} />
-            </Route>
-
             {AccountRoutes}
             {SchoolRoutes}
             {ClassroomRoutes}
@@ -104,6 +76,7 @@ function App() {
             {CommunityRoutes}
             {TeacherJobRoutes}
             {DashboardRoutes}
+            {ProfileRoutes}
             {GameRoutes}
             {AuthRoutes}
             {CBTRoutes}

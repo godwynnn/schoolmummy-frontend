@@ -1,7 +1,7 @@
 import {
-    FacebookRounded,
-    Instagram,
-    LinkedIn
+  FacebookRounded,
+  Instagram,
+  LinkedIn
 } from "@mui/icons-material";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
@@ -13,21 +13,21 @@ import { GET } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 
 
-function TeacherProfile() {
-  const [teacherProfile, setTeacherProfile] = useState(null);
+function ProfessionalProfile() {
+  const [professionalProfile, setProfessionalProfile] = useState(null);
   const [showMoreAbout, setShowMoreAbout] = useState(false);
   const params = useParams();
   const username = params.username;
 
   useEffect(() => {
-    GET({ url: "/job/teacher", params: { username: username } })
+    GET({ url: "/account/professional-profile", params: { username: username } })
       .then((response) => {
         if (response.status == "success") {
-          setTeacherProfile(() => response.teacher);
-            document.title = `${teacherProfile?.user?.first_name} ${teacherProfile?.user?.last_name} - SchoolMummy`;
+          setProfessionalProfile(() => response.teacher);
+            document.title = `${professionalProfile?.user?.first_name} ${professionalProfile?.user?.last_name} - SchoolMummy`;
 
         } else if (response.error) {
-          setTeacherProfile(()=>false)
+          setProfessionalProfile(()=>false)
             document.title = `Not found - SchoolMummy`;
 
           // toastMessage("error", response.error);
@@ -40,14 +40,14 @@ function TeacherProfile() {
 
   return (
     <div className="relative">
-      {teacherProfile != null ? teacherProfile ? (
+      {professionalProfile != null ? professionalProfile ? (
         <>
           <div className="relative ">
             <div>
-              {teacherProfile.cover_photo ? (
+              {professionalProfile.cover_photo ? (
                 <div className="md:h-[250px] h-[150px]  overflow-hidden">
                   <img
-                    src={ENDPOINT + teacherProfile.cover_photo}
+                    src={ENDPOINT + professionalProfile.cover_photo}
                     className=""
                     alt=""
                   />
@@ -58,16 +58,16 @@ function TeacherProfile() {
             </div>
             <div className="flex flex-row px-4">
               <div className="md:-mt-16 -mt-10">
-                {teacherProfile.user.avatar ? (
+                {professionalProfile.user.avatar ? (
                   <img
                     className="md:w-32 md:h-32 h-20 w-20  rounded-full  md:border-5 border border-3 border-white "
-                    src={ENDPOINT + teacherProfile.user.avatar}
-                    alt={teacherProfile.user.first_name[0]}
+                    src={ENDPOINT + professionalProfile.user.avatar}
+                    alt={professionalProfile.user.first_name[0]}
                   />
                 ) : (
                   <div className="md:w-32 md:h-32 h-20 w-20 rounded-full md:border-5 border-3 border-white bg-blue-200 items-center justify-center flex">
                     <span className="text-4xl">
-                      {teacherProfile.user.first_name[0]}
+                      {professionalProfile.user.first_name[0]}
                     </span>
                   </div>
                 )}
@@ -94,12 +94,12 @@ function TeacherProfile() {
             <div>
               <div>
                 <p className="text-xl font-bold leading-none">
-                  {teacherProfile.user.first_name}{" "}
-                  {teacherProfile.user.last_name}
+                  {professionalProfile.user.first_name}{" "}
+                  {professionalProfile.user.last_name}
                 </p>
-                {teacherProfile.user.username && (
+                {professionalProfile.user.username && (
                   <p className="text-gray-600">
-                    @{teacherProfile.user.username}
+                    @{professionalProfile.user.username}
                   </p>
                 )}
               </div>
@@ -110,7 +110,7 @@ function TeacherProfile() {
                       showMoreAbout ? "hidden" : "line-clamp-2"
                     }`}
                   >
-                    {teacherProfile.about}
+                    {professionalProfile.about}
                   </span>
 
                   <button
@@ -126,7 +126,7 @@ function TeacherProfile() {
                       showMoreAbout ? "" : "hidden"
                     }`}
                   >
-                    {teacherProfile.about}
+                    {professionalProfile.about}
                     <button
                       className="text-blue-500 text-sm cursor-pointer inline-block pl-1"
                       onClick={() => setShowMoreAbout((current) => !current)}
@@ -137,11 +137,11 @@ function TeacherProfile() {
                   </p>
                 </div>
               </div>
-              {teacherProfile.intro_video ? (
+              {professionalProfile.intro_video ? (
                 <div className="mt-5">
                   <div className="flex flex-col items-center mt-5 w-full">
                     <AutoPlayVideo
-                      src={`${ENDPOINT + teacherProfile.intro_video}`}
+                      src={`${ENDPOINT + professionalProfile.intro_video}`}
                       width="640"
                       height="360"
                       controls
@@ -154,7 +154,7 @@ function TeacherProfile() {
               <div className="mt-5">
                 <p className="font-semibold text-md">Subjects</p>
                 <div className="flex flex-row flex-wrap gap-2">
-                  {teacherProfile.subjects.map((subject) => (
+                  {professionalProfile.subjects.map((subject) => (
                     <span className="text-xs flex items-center leading-none rounded-full text-white border-1 bg-teal-400 px-2 py-1 leading-none">
                       {subject}
                     </span>
@@ -167,22 +167,22 @@ function TeacherProfile() {
                   <p>
                     <Instagram fontSize="small" className="text-gray-500" />{" "}
                     <a
-                      href={`${teacherProfile.instagram_page}`}
+                      href={`${professionalProfile.instagram_page}`}
                       target="_blank"
                     >
-                      {teacherProfile.instagram_page}
+                      {professionalProfile.instagram_page}
                     </a>{" "}
                   </p>
                   <p>
                     <FacebookRounded fontSize="small" />{" "}
-                    <a href={`${teacherProfile.facebook_page}`} target="_blank">
-                      {teacherProfile.facebook_page}
+                    <a href={`${professionalProfile.facebook_page}`} target="_blank">
+                      {professionalProfile.facebook_page}
                     </a>{" "}
                   </p>
                   <p>
                     <LinkedIn fontSize="small" />{" "}
-                    <a href={`${teacherProfile.linkedin_page}`} target="_blank">
-                      {teacherProfile.linkedin_page}
+                    <a href={`${professionalProfile.linkedin_page}`} target="_blank">
+                      {professionalProfile.linkedin_page}
                     </a>{" "}
                   </p>
                 </div>
@@ -199,4 +199,4 @@ function TeacherProfile() {
   );
 }
 
-export default TeacherProfile;
+export default ProfessionalProfile;

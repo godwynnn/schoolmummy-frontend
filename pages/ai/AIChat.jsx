@@ -3,6 +3,7 @@ import { useState } from "react";
 import useResizeObserver from "use-resize-observer";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
+import HistorySideBar from "./components/HistorySideBar";
 
 export default function AIChat() {
   const { ref: chatUI, width: chatUIWidth } = useResizeObserver();
@@ -82,21 +83,22 @@ export default function AIChat() {
 
   return (
     <div>
-      <section className="h-screen overflow-hidden bg-gray-900" ref={chatUI}>
+      <section className="h-screen overflow-hidden pt-16 -mt-16" ref={chatUI}>
         <>
           <div className="md:p-2 p-2 fixed z-10" style={{ width: chatUIWidth }}>
-            <div className="flex items-start justify-between">
-              <div>
-                <div className="text-lg font-semibold text-teal-200">
-                  AI Chat
+            <div className="flex items-center justify-between ">
+              
+                <div className="text-lg font-semibold">
+                  <img src="/images/wordmark.png" className="w-32" />
                 </div>
-              </div>
+                  <HistorySideBar />
+              
             </div>
 
-            <div className="flex flex-col items-center justify-center h-screen bg-[#0f1724] text-white px-4">
+            <div className="flex flex-col items-center justify-center h-screen px-4">
               {/* Heading */}
               <div className="text-center mb-8">
-                <h1 className="text-2xl font-semibold mb-2">Chat with AI</h1>
+                <h1 className="text-2xl font-semibold mb-2">What do you want to know?</h1>
                 <p className="text-sm text-gray-400">
                   Ask me anything and I’ll help you explore ideas, explain, or
                   write.

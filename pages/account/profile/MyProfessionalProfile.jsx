@@ -1,39 +1,55 @@
 import {
-    AddPhotoAlternateOutlined,
-    FacebookRounded,
-    Instagram,
-    LinkedIn
+  AddPhotoAlternateOutlined,
+  FacebookRounded,
+  Instagram,
+  LinkedIn,
 } from "@mui/icons-material";
-import { useState } from "react";
-import Button from "../../components/Button";
-import CircularLoading from "../../components/CircularLoading";
-import UploadCoverPhoto from "../../components/teacher/UploadCoverPhoto";
-import { useModalContext } from "../../contexts/ModalContext";
-import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
-import { useUserContext } from "../../contexts/UserContext";
-import { ENDPOINT } from "../../utils/env";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+import Button from "../../../components/Button";
+import CircularLoading from "../../../components/CircularLoading";
+import UploadCoverPhoto from "../../../components/teacher/UploadCoverPhoto";
+import { useModalContext } from "../../../contexts/ModalContext";
+import { useUserContext } from "../../../contexts/UserContext";
+import { ENDPOINT } from "../../../utils/env";
+import { submitRequest } from "../../../utils/submitRequest";
 
-function TeacherProfile() {
+export default function MyProfessionalProfile() {
   document.title = "My Profile - SchoolMummy";
 
   const { user } = useUserContext();
-  const { teacherProfiles, setTeacherProfiles } = useTeacherProfilesContext();
-  const [activeTab, setActiveTab] = useState(0);
   const { setModalStatus } = useModalContext();
   const [showMoreAbout, setShowMoreAbout] = useState(false);
+  const [professionalProfile, setProfessionalProfile] = useState(null);
+  useEffect(() => {
+    submitRequest({
+      url: "/account/professional",
+      method:"GET",
+      onSuccess: (response) => {
+        if (response.status == "success") {
+          setProfessionalProfile(() => response.profile);
+          document.title = `${professionalProfile?.user?.first_name} ${professionalProfile?.user?.last_name} - SchoolMummy`;
+        } else if (response.error) {
+          setProfessionalProfile(() => false);
+          document.title = `Not found - SchoolMummy`;
+        }
+      },
+      onError: (error) => {
+        toast.error("error", error);
+      },
+    });
+  }, []);
+
   return (
     <div className="relative">
-      {teacherProfiles != null ? (
+      {user != null ? (
         <>
           <div className="relative ">
             <div>
-              {teacherProfiles?.professional?.profile.cover_photo ? (
+              {professionalProfile?.cover_photo ? (
                 <div className="md:h-[250px] h-[150px]  overflow-hidden">
                   <img
-                    src={
-                      ENDPOINT +
-                      teacherProfiles?.professional?.profile.cover_photo
-                    }
+                    src={ENDPOINT + professionalProfile?.cover_photo}
                     className=""
                     alt=""
                   />
@@ -46,8 +62,8 @@ function TeacherProfile() {
                         isOpen: true,
                         content: (
                           <UploadCoverPhoto
-                            teacherProfiles={teacherProfiles}
-                            setTeacherProfiles={setTeacherProfiles}
+                            professionalProfile={professionalProfile}
+                            setProfessionalProfile={setProfessionalProfile}
                           />
                         ),
                         title: "Edit About Me",
@@ -77,7 +93,7 @@ function TeacherProfile() {
               )}
             </div>
             <div className="flex justify-end mt-3 md:pr-5 pr-3">
-              <Button to={"/profile/edit"} text={"Edit Profile"} />
+              <Button to={"/profile/professional/edit"} text={"Edit Profile"} />
             </div>
           </div>
 
@@ -98,7 +114,7 @@ function TeacherProfile() {
                       showMoreAbout ? "hidden" : "line-clamp-2"
                     }`}
                   >
-                    {teacherProfiles?.professional.profile.about}
+                    {professionalProfile?.about}
                   </span>
 
                   <button
@@ -114,7 +130,7 @@ function TeacherProfile() {
                       showMoreAbout ? "" : "hidden"
                     }`}
                   >
-                    {teacherProfiles?.professional.profile.about}
+                    {professionalProfile?.about}
                     <button
                       className="text-blue-500 text-sm cursor-pointer inline-block pl-1"
                       onClick={() => setShowMoreAbout((current) => !current)}
@@ -127,14 +143,11 @@ function TeacherProfile() {
               </div>
               <div className="mt-5">
                 <div className="flex flex-col items-center mt-5 w-full">
-                  {teacherProfiles.professional.profile.intro_video ? (
+                  {professionalProfile?.intro_video ? (
                     <video
                       controls
                       className="w-md rounded-2xl"
-                      src={`${
-                        ENDPOINT +
-                        teacherProfiles.professional.profile.intro_video
-                      }`}
+                      src={`${ENDPOINT + professionalProfile?.intro_video}`}
                     />
                   ) : (
                     <p className="text-center">No video uploaded</p>
@@ -144,15 +157,11 @@ function TeacherProfile() {
               <div className="mt-5">
                 <p className="font-semibold text-md">Subjects</p>
                 <div className="flex flex-row flex-wrap gap-2">
-                  {teacherProfiles.professional.profile.subjects.map(
-                    (subject) => (
-                     
-                        <span className="text-xs flex items-center leading-none rounded-full border-1 border-blue-500 px-2 py-1 leading-none">
-                          {subject.name}
-                        </span>
-                     
-                    )
-                  )}
+                  {professionalProfile?.subjects.map((subject) => (
+                    <span className="text-xs flex items-center leading-none rounded-full border-1 border-blue-500 px-2 py-1 leading-none">
+                      {subject.name}
+                    </span>
+                  ))}
                 </div>
               </div>
               <div className="mt-5">
@@ -161,28 +170,28 @@ function TeacherProfile() {
                   <p>
                     <Instagram fontSize="small" className="text-gray-500" />{" "}
                     <a
-                      href={`${teacherProfiles.professional.profile.instagram_page}`}
+                      href={`${professionalProfile?.instagram_page}`}
                       target="_blank"
                     >
-                      {teacherProfiles.professional.profile.instagram_page}
+                      {professionalProfile?.instagram_page}
                     </a>{" "}
                   </p>
                   <p>
                     <FacebookRounded fontSize="small" />{" "}
                     <a
-                      href={`${teacherProfiles.professional.profile.facebook_page}`}
+                      href={`${professionalProfile?.facebook_page}`}
                       target="_blank"
                     >
-                      {teacherProfiles.professional.profile.facebook_page}
+                      {professionalProfile?.facebook_page}
                     </a>{" "}
                   </p>
                   <p>
                     <LinkedIn fontSize="small" />{" "}
                     <a
-                      href={`${teacherProfiles.professional.profile.linkedin_page}`}
+                      href={`${professionalProfile?.linkedin_page}`}
                       target="_blank"
                     >
-                      {teacherProfiles.professional.profile.linkedin_page}
+                      {professionalProfile?.linkedin_page}
                     </a>{" "}
                   </p>
                 </div>
@@ -198,5 +207,3 @@ function TeacherProfile() {
     </div>
   );
 }
-
-export default TeacherProfile;
