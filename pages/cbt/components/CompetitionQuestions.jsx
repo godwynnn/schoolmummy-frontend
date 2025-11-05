@@ -12,13 +12,15 @@ import { motion, AnimatePresence } from "framer-motion";
 import { fetchCompetitionQuestions, fetchCompetitionDetails } from "../../../src/services/questionService";
 import { toast } from "react-hot-toast";
 import { submitRequest } from "../../../utils/submitRequest";
+import { useDispatch,useSelector } from "react-redux";
+import { TestAction } from "../../../src/reducer/reducer";
 
 const CompetitionQuestions = () => {
   const { id } = useParams();
   const navigate = useNavigate();
 
   const [loading, setLoading] = useState(true);
-  const [questions, setQuestions] = useState([]);
+  const [questions, setQuestions] = useState(null);
   const [competition, setCompetition] = useState(null);
   const [started, setStarted] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -27,12 +29,29 @@ const CompetitionQuestions = () => {
   const [timeLeft, setTimeLeft] = useState(null);
   const [initialTime, setInitialTime] = useState(null);
   const timerRef = useRef(null);
+  const dispatch=useDispatch()
+  const TestData=useSelector((state)=>state.testreducer)
 
-  const submitTest = ({ is_user_submitted }) => {
+ 
+
+// console.log(TestData)
+
+useEffect(() => {
+  if (questions) {
+    updateTest()
+    // console.log("User updated:", TestData);
+  }
+}, [questions,TestData]);
+
+
+
+
+
+  const submitTest = () => {
     // Logic to submit the test responses
     submitRequest({
-      url: `/cbt/competition/${id}/submit`,
-      data: { answers: answers, time_taken: initialTime - timeLeft, is_user_submitted: is_user_submitted },
+      url: `/cbt/test/${id}`,
+      data: { response: TestData.answers, countdown: initialTime - timeLeft, auto_save: true,score:totalScore },
       method: "PUT",
       onSuccess: (response) => {
         toast.success("Test submitted successfully!");
@@ -40,35 +59,25 @@ const CompetitionQuestions = () => {
       }
     })
   }
-  const updateTest = () => {
-    // Logic to submit the test responses
-    // console.log(initialTime-timeLeft)
 
+
+
+  const updateTest = () => {
+    
+    // Logic to submit the test responses
     submitRequest({
       url: `/cbt/test/${id}`,
-      data: { response: answers, countdown: Math.floor(timeLeft / 60).toString().padStart(2, "0"), auto_save: true },
+      data: { response: TestData.answers, countdown: initialTime - timeLeft,auto_save: false  },
       method: "PUT",
       onSuccess: (response) => {
-        
+        console.log(response)
+        toast.success("✅ Test submitted successfully!");
         // navigate("/cbt");
       },
     });
-
-    
-    
   }
 
-  useEffect(() => {
 
-    if (started) {
-      setInterval(() => {
-        updateTest()
-      }, 10000);
-
-    }
-
-
-  },)
 
   // 🧩 Load competition details + questions
   useEffect(() => {
@@ -76,12 +85,8 @@ const CompetitionQuestions = () => {
       try {
         setLoading(true);
         const qData = await fetchCompetitionQuestions(id)
-        console.log(qData)
-
         setQuestions(qData.data.questions?.length ? qData.data.questions : [])
         setCompetition(qData.data)
-        setAnswers(qData.submit_data.response)
-
 
         // const [qData,details] = await Promise.all([
         //   // fetchCompetitionDetails(Number(id)),
@@ -105,28 +110,31 @@ const CompetitionQuestions = () => {
         // ]);
 
         // 🕐 Default timer: use backend duration (minutes) or fallback to 5 mins
-        const duration = qData.submit_data?.countdown || 5;
+        const duration = qData.data?.duration || 5;
         setTimeLeft(duration * 60);
 
-        // setInitialTime(qData.data?.duration * 60);
-
+        setInitialTime(duration * 60);
+        dispatch(TestAction.setAnswers({...TestData,answers:qData.submit_data?.response}))
+        setLoading(false);
       } catch (err) {
         console.error(err);
         toast.error("Failed to load competition data");
-      } finally {
-        setLoading(false);
-      }
+      } 
+      
     };
 
     loadData();
   }, [id]);
+
+
+  
 
   // 🕒 Countdown timer
   useEffect(() => {
     if (started && timeLeft > 0) {
       timerRef.current = setInterval(() => {
         setTimeLeft((t) => t - 1);
-      }, 1000);
+      }, 5000);
     } else if (started && timeLeft === 0) {
       clearInterval(timerRef.current);
       handleSubmit(); // auto-submit
@@ -159,23 +167,20 @@ const CompetitionQuestions = () => {
 
   const handleJump = (index) => setCurrentIndex(index);
 
-
-  const totalScore = Object.entries(answers).reduce((score, [qid, ans]) => {
-
-    const q = questions.find((q) => q.id === qid);
-    // console.log(score,qid,ans)
-    return score + (q?.answer === ans ? 1 : 0);
-  }, 0);
-
-
-
   const handleSubmit = () => {
     clearInterval(timerRef.current);
     setShowResults(true);
+    submitTest()
   };
 
-
-
+  
+  const totalScore = Object.entries(TestData.answers).reduce((score, [qid, ans]) => {
+    
+    const q = questions.find((q) => q.id == qid);
+    
+    // console.log(score,qid,ans)
+    return score + (q?.answer == ans ? 1 : 0);
+  }, 0);
 
   const formatTime = (sec) => {
     const m = Math.floor(sec / 60).toString().padStart(2, "0");
@@ -243,7 +248,7 @@ const CompetitionQuestions = () => {
   }
 
   const q = questions[currentIndex];
-  const selected = answers[q.id];
+  const selected = TestData.answers[q.id];
   // console.log(q)
   // console.log(selected)
 
@@ -286,29 +291,29 @@ const CompetitionQuestions = () => {
 
         {/* Options */}
         <div className="space-y-3">
-          {q.options.map((opt, i) => (
+          {(q.options.map((opt, i) => (
             <button
               key={i}
               onClick={() => {
-                setAnswers((prev) => ({
-                  ...prev,
-                  [q.id]: opt
-                  // [q.id]: { selectedOption: opt } 
-                }));
-                // toast.loading('Auto Saving',{
-                //   duration:20
-                // })
-                updateTest();
-                toast.success("✅ Auto Saved");
+                dispatch( TestAction.setAnswers({...TestData,
+                  answers:{...TestData.answers || {}, [q.id]: opt}}))
+                // setAnswers((prev) => ({
+                //   ...prev,
+                //   // selected: opt,
+                //   [q.id]: opt
+
+                // }));
+                //  updateTest()
+
               }}
-              className={`w-full text-left px-4 py-2 rounded-xl border transition ${selected === opt
-                ? "bg-teal-600 text-white border-teal-700"
-                : "bg-gray-100 hover:bg-gray-200 border-gray-300 text-gray-700"
+              className={`w-full text-left px-4 py-2 rounded-xl border transition ${selected == opt
+                  ? "bg-teal-600 text-white border-teal-700"
+                  : "bg-gray-100 hover:bg-gray-200 border-gray-300 text-gray-700"
                 }`}
             >
               {opt}
             </button>
-          ))}
+          )))}
         </div>
       </motion.div>
 
@@ -322,10 +327,10 @@ const CompetitionQuestions = () => {
               key={i}
               onClick={() => handleJump(i)}
               className={`w-8 h-8 rounded-md font-medium text-sm transition ${isActive
-                ? "bg-teal-700 text-white"
-                : answered
-                  ? "bg-green-500 text-white hover:bg-green-600"
-                  : "bg-gray-300 text-gray-700 hover:bg-gray-400"
+                  ? "bg-teal-700 text-white"
+                  : answered
+                    ? "bg-green-500 text-white hover:bg-green-600"
+                    : "bg-gray-300 text-gray-700 hover:bg-gray-400"
                 }`}
             >
               {i + 1}
@@ -340,8 +345,8 @@ const CompetitionQuestions = () => {
           onClick={goPrevious}
           disabled={currentIndex === 0}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition ${currentIndex === 0
-            ? "bg-gray-200 text-gray-400 cursor-not-allowed"
-            : "bg-teal-600 text-white hover:bg-teal-700"
+              ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+              : "bg-teal-600 text-white hover:bg-teal-700"
             }`}
         >
           <ChevronLeft className="w-4 h-4" /> Previous
@@ -385,7 +390,7 @@ const CompetitionQuestions = () => {
               </h2>
               <p className="text-gray-600 mb-2">
                 Time Used:{" "}
-                <strong>{formatTime(timeLeft)}</strong>
+                <strong>{formatTime(initialTime - timeLeft)}</strong>
               </p>
               <p className="text-gray-700 text-lg mb-4">
                 Your Score:{" "}

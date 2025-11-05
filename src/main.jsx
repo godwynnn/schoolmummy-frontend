@@ -19,40 +19,47 @@ import { SubjectsContextProvider } from "../contexts/SubjectsContext.jsx";
 import { TestTypesContextProvider } from "../contexts/TestTypesContext.jsx";
 import { UserContextProvider } from "../contexts/UserContext.jsx";
 import App from "./App.jsx";
+import { Provider } from "react-redux";
+import { store } from "./store/store.js";
+import Persist from "./persist.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <UserContextProvider>
-      <TestTypesContextProvider>
+    <Provider store={store}>
+      <Persist>
+        <UserContextProvider>
+          <TestTypesContextProvider>
             <SchoolProfilesContextProvider>
-        
-        <DashboardContextProvider>
-          <InvoicesContextProvider>
-            <SubjectsContextProvider>
-              <ClassesContextProvider>
-                <SessionsContextProvider>
-                  <ConfirmContextProvider>
-                    <SnackBarContextProvider>
-                      <ModalContextProvider>
-                        <LoadingContextProvider>
-                          <NavContextProvider>
-                            <MTThemeProvider value={customMTTheme}>
-                              <ThemeProvider theme={customTheme}>
-                                <App />
-                              </ThemeProvider>
-                            </MTThemeProvider>
-                          </NavContextProvider>
-                        </LoadingContextProvider>
-                      </ModalContextProvider>
-                    </SnackBarContextProvider>
-                  </ConfirmContextProvider>
-                </SessionsContextProvider>
-              </ClassesContextProvider>
-            </SubjectsContextProvider>
-          </InvoicesContextProvider>
-        </DashboardContextProvider>
-        </SchoolProfilesContextProvider>
-      </TestTypesContextProvider>
-    </UserContextProvider>
+
+              <DashboardContextProvider>
+                <InvoicesContextProvider>
+                  <SubjectsContextProvider>
+                    <ClassesContextProvider>
+                      <SessionsContextProvider>
+                        <ConfirmContextProvider>
+                          <SnackBarContextProvider>
+                            <ModalContextProvider>
+                              <LoadingContextProvider>
+                                <NavContextProvider>
+                                  <MTThemeProvider value={customMTTheme}>
+                                    <ThemeProvider theme={customTheme}>
+                                      <App />
+                                    </ThemeProvider>
+                                  </MTThemeProvider>
+                                </NavContextProvider>
+                              </LoadingContextProvider>
+                            </ModalContextProvider>
+                          </SnackBarContextProvider>
+                        </ConfirmContextProvider>
+                      </SessionsContextProvider>
+                    </ClassesContextProvider>
+                  </SubjectsContextProvider>
+                </InvoicesContextProvider>
+              </DashboardContextProvider>
+            </SchoolProfilesContextProvider>
+          </TestTypesContextProvider>
+        </UserContextProvider>
+      </Persist>
+    </Provider>
   </StrictMode>
 );
