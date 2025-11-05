@@ -221,7 +221,6 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
               setSchoolForm((current) => ({
                 ...current,
                 academic_cycle_type: value,
-                academic_cycle_type: value,
               }));
             }}
           ></CustomSelect>

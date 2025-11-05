@@ -90,7 +90,7 @@ export default function QuestionBank({ testId = 1 }) {
       return
       
     }
-    console.log(newQuestion)
+    // console.log(newQuestion)
     // if (!newQuestion.text.trim()) return;
     const saved = await createQuestion(testId, newQuestion);
     console.log(saved)
