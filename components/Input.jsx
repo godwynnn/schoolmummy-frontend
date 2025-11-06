@@ -10,6 +10,7 @@ function Input({
   disabled,
   onChange,
   id,
+  placeholder,
   name,
   type,
   required,
@@ -166,6 +167,7 @@ function Input({
           disabled={disabled}
           type={currentType || "text"}
           label={label}
+          placeholder={placeholder}
           variant="outlined"
           size="small"
           fullWidth

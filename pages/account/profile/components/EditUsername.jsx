@@ -1,12 +1,12 @@
 import { Cancel, CheckOutlined } from "@mui/icons-material";
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import Button from "../../../../components/Button";
 import Input from "../../../../components/Input";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../contexts/ModalContext";
 import { useUserContext } from "../../../../contexts/UserContext";
-import { POST } from "../../../../utils/request";
-import toastMessage from "../../../../utils/toast";
+import { submitRequest } from "../../../../utils/submitRequest";
 
 function EditUsername({ professionalProfile, setProfessionalProfile }) {
   const [editUsernameForm, setEditUsernameForm] = useState({
@@ -17,7 +17,7 @@ function EditUsername({ professionalProfile, setProfessionalProfile }) {
 
   const [usernameIsAvailable, setUsernameIsAvailable] = useState(null);
   const [btnDisabled, setBtnDisabled] = useState(false);
-  const { setIsLoading } = useLoadingContext();
+  const { setIsLoading, isLoading } = useLoadingContext();
 
   useEffect(() => {
     if (!editUsernameForm.username) setBtnDisabled(() => true);
@@ -26,34 +26,33 @@ function EditUsername({ professionalProfile, setProfessionalProfile }) {
 
   const submitEditUsernameForm = (e) => {
     e.preventDefault();
-    setIsLoading(() => true);
-    POST({
-      url: "/account/professional-profile/change-username",
-      body: editUsernameForm,
-    })
-      .then((response) => {
+    submitRequest({
+      url: "/account/professional",
+      data: editUsernameForm,
+      method:"PUT",
+      setIsLoading,
+      onSuccess: (response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-          toastMessage("success", "Username editted successfully");
-          setUser((_) => response.user);
+          toast.success("Username edited");
+          setProfessionalProfile((_) => response.profile);
           setModalStatus(() => ({ isOpen: false }));
         } else if (response.error == "error") {
-          // toastMessage("error", response["error"]);
+          toast.error(response.error);
         }
-      })
-      .catch((error) => {
-        toastMessage("error", error);
-        setIsLoading(() => false);
-      });
+      },
+      onError: (response) => {
+        toast.error(response.error);
+      },
+    });
   };
   const submitCheckUsernameForm = () => {
-    setIsLoading(() => true);
-    POST({
-      url: "/auth/check-username",
-      body: editUsernameForm,
-    })
-      .then((response) => {
-        setIsLoading(() => false);
+    submitRequest({
+      url: "/account/professional/check-username",
+      data: editUsernameForm,
+      method: "POST",
+      setIsLoading,
+      onSuccess: (response) => {
         if (response["status"] == "success") {
           if (response.exist) {
             setBtnDisabled(true);
@@ -65,16 +64,16 @@ function EditUsername({ professionalProfile, setProfessionalProfile }) {
         } else if (response.error == "error") {
           // toastMessage("error", response["error"]);
         }
-      })
-      .catch((error) => {
-        toastMessage("error", error);
-        setIsLoading(() => false);
-      });
+      },
+      onError: (response) => {
+        toast.error(response.error);
+      },
+    });
   };
 
   useEffect(() => {
-    setUsernameIsAvailable(null)
-    if(editUsernameForm.username) submitCheckUsernameForm();
+    setUsernameIsAvailable(null);
+    if (editUsernameForm.username) submitCheckUsernameForm();
   }, [editUsernameForm.username]);
   return (
     <form
@@ -97,26 +96,28 @@ function EditUsername({ professionalProfile, setProfessionalProfile }) {
               setEditUsernameForm((current) => ({ username: value }))
             }
           />
-          {usernameIsAvailable != null ? (
-            usernameIsAvailable ? (
-              <p className="text-green-600 flex items-center gap-1 text-sm">
-                <i>Username is available</i>
-                <CheckOutlined fontSize={"small"} />{" "}
-              </p>
+          <div className="h-10">
+            {usernameIsAvailable != null ? (
+              usernameIsAvailable ? (
+                <p className="text-green-600 flex items-center gap-1 text-sm">
+                  <i>Username is available</i>
+                  <CheckOutlined fontSize={"small"} />{" "}
+                </p>
+              ) : (
+                <p className="text-red-600 flex items-center gap-1 text-sm">
+                  <i>Username is taken</i>
+                  <Cancel fontSize={"small"} />{" "}
+                </p>
+              )
             ) : (
-              <p className="text-red-600 flex items-center gap-1 text-sm">
-                <i>Username is taken</i>
-                <Cancel fontSize={"small"} />{" "}
-              </p>
-            )
-          ) : (
-            ""
-          )}
+              ""
+            )}
+          </div>
         </div>
       </div>
 
       <div className="text-center pt-6 space-x-3 rtl:space-x-reverse border-t mt-5 border-gray-200 rounded-b ">
-        <Button text={"Save Username"} disabled={btnDisabled} />
+        <Button text={"Save Username"} disabled={btnDisabled || isLoading} />
       </div>
     </form>
   );

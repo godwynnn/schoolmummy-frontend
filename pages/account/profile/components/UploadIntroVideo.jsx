@@ -1,12 +1,12 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useModalContext } from "../../contexts/ModalContext";
-import { useUserContext } from "../../contexts/UserContext";
-import { ENDPOINT } from "../../utils/env";
-import { submitRequest } from "../../utils/submitRequest";
-import Button from "../Button";
-import InputFileUpload from "../InputFileUpload";
+import Button from "../../../../components/Button";
+import InputFileUpload from "../../../../components/InputFileUpload";
+import { useLoadingContext } from "../../../../contexts/LoadingContext";
+import { useModalContext } from "../../../../contexts/ModalContext";
+import { useUserContext } from "../../../../contexts/UserContext";
+import { ENDPOINT } from "../../../../utils/env";
+import { submitRequest } from "../../../../utils/submitRequest";
 
 function UploadIntroVideo({ professionalProfile, setProfessionalProfile }) {
   const { user, setUser } = useUserContext();

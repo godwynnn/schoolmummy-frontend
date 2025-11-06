@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import Button from "../../../../components/Button";
 import Input from "../../../../components/Input";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../contexts/ModalContext";
-import { PUT } from "../../../../utils/request";
-import toastMessage from "../../../../utils/toast";
+import { submitRequest } from "../../../../utils/submitRequest";
 
 function EditAboutMe({ professionalProfile, setProfessionalProfile }) {
   const [editAboutMeForm, setEditAboutMeForm] = useState({
@@ -16,37 +16,32 @@ function EditAboutMe({ professionalProfile, setProfessionalProfile }) {
   const { setIsLoading } = useLoadingContext();
 
   useEffect(() => {
-    if (
-     
-      !editAboutMeForm.about
-    )
-      setBtnDisabled(() => true);
+    if (!editAboutMeForm.about) setBtnDisabled(() => true);
     else setBtnDisabled(() => false);
   }, [editAboutMeForm]);
 
   const submitEditAboutMeForm = (e) => {
     e.preventDefault();
-    setIsLoading(() => true);
-    PUT({
-        url: "/account/professional",
-      body: editAboutMeForm,
-    })
-      .then((response) => {
+    submitRequest({
+      url: "/account/professional",
+      method: "PUT",
+      data: editAboutMeForm,
+      setIsLoading,
+      onSuccess: (response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-          toastMessage("success", "About Me editted successfully");
+          toast.success("About Me edited");
           setProfessionalProfile((_) => response.profile);
-          setModalStatus(()=>({isOpen:false}))
-        } else if (response.error == "error") {
-          // toastMessage("error", response["error"]);
+          setModalStatus(() => ({ isOpen: false }));
+        } else if (response.error) {
+          toast.error(response.error || "Unknown error occurred");
         }
-      })
-      .catch((error) => {
-        toastMessage("error", error);
-        setIsLoading(() => false);
-      });
+      },
+      onError: (response) => {
+        toast.error(response.error || "Unknown error occurred");
+      },
+    });
   };
-
 
   return (
     <form
@@ -62,7 +57,7 @@ function EditAboutMe({ professionalProfile, setProfessionalProfile }) {
             About Me
           </label>
           <Input
-          max_char={999}
+            max_char={999}
             type={"textarea"}
             value={editAboutMeForm?.about}
             onChange={(value) =>

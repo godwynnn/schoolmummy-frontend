@@ -16,7 +16,7 @@ function EditSocial({ professionalProfile, setProfessionalProfile }) {
   const { setModalStatus } = useModalContext();
 
   const [btnDisabled, setBtnDisabled] = useState(false);
-  const { setIsLoading } = useLoadingContext();
+  const { setIsLoading, isLoading } = useLoadingContext();
 
   useEffect(() => {
     if (
@@ -30,23 +30,22 @@ function EditSocial({ professionalProfile, setProfessionalProfile }) {
 
   const submitEditSocialForm = (e) => {
     e.preventDefault();
-    setIsLoading(() => true);
     submitRequest({
       url: "/account/professional",
       data: editSocialForm,
+      setIsLoading,
       method:"PUT",
       onSuccess:(response) => {
-        setIsLoading(() => false);
         if (response["status"] == "success") {
-          toast.success("About Me editted successfully");
-          setProfessionalProfile((_) => response.profiles);
+          toast.success("About edited");
+          setProfessionalProfile((_) => response.profile);
           setModalStatus(() => ({ isOpen: false }));
-        } else if (response.error == "error") {
+        } else if (response.error) {
           toast.error(response["error"]);
         }
       },
       onError:(response) => {
-        toast.error(response.error);
+        toast.error(response.error || 'An error occured');
       }
     })
   };
@@ -124,7 +123,7 @@ function EditSocial({ professionalProfile, setProfessionalProfile }) {
       </div>
 
       <div className="text-center pt-6 space-x-3 rtl:space-x-reverse border-t mt-5 border-gray-200 rounded-b ">
-        <Button text={"Save About Me"} disabled={btnDisabled} />
+        <Button text={"Save About Me"} disabled={btnDisabled || isLoading} />
       </div>
     </form>
   );

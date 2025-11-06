@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
 import InfoCard from "../../../components/InfoCard";
+import InlineItem from "../../../components/InlineItem";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSchoolProfilesContext } from "../../../contexts/school/SchoolProfilesContext";
@@ -102,12 +103,15 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               {" "}
               {teacher.user.first_name} {teacher.user.last_name}
             </p>
+            {
+              teacher?.professional_profile.username && 
             <div className="text-center">
               <Button
                 text={"Professional Profile"}
-                to={`/p/${teacher.user.username}`}
+                to={`/p/${teacher?.professional_profile.username}`}
               />
             </div>
+            }
           </div>
           <div className=" flex flex-col gap-3 mt-5">
             <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
@@ -255,11 +259,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
 
                   <div className="flex flex-row flex-wrap gap-1 leading-none">
                     {teacherAdminCampuses.map((acp, _) => (
-                      <div key={acp.campus} className="items-center">
-                        <span className="text-xs text-white rounded-full bg-black px-2 py-1 leading-none flex items-center">
-                          {school.campuses.find((campus) => campus.id == acp.campus).name}
-                        </span>
-                      </div>
+                      <InlineItem item={school.campuses.find((campus) => campus.id == acp.campus).name} key={acp.id}/>
                     ))}
                   </div>
                 </>

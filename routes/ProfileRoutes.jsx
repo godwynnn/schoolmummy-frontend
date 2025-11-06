@@ -4,6 +4,7 @@ import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import EditProfessionalProfile from "../pages/account/profile/EditProfessionalProfile";
 import EditProfile from "../pages/account/profile/EditProfile";
 import MyProfessionalProfile from "../pages/account/profile/MyProfessionalProfile";
+import ProfessionalProfile from "../pages/account/profile/ProfessionalProfile";
 import Profile from "../pages/account/profile/Profile";
 import UploadProfilePicture from "../pages/account/profile/UploadProfilePicture";
 import ChangeEmail from "../pages/account/security/ChangeEmail";
@@ -16,8 +17,12 @@ import PageNotFound from "../pages/PageNotFound";
 
 const ProfileRoutes = (
   <Route
-    path="/profile"
+    path="/"
     element={<Authenticator element={<MainLayoutWrapper />} />}
+  >
+    <Route path="p/:username" element={<ProfessionalProfile />} />
+  <Route
+    path="/profile"
   >
     <Route index element={<Profile />} />
     <Route path="edit" element={<EditProfile />} />
@@ -31,6 +36,7 @@ const ProfileRoutes = (
     <Route path="email/set" element={<ProfileSetNewEmail />} />
     <Route path="comingsoon" element={<ComingSoon />} />
     <Route path="*" element={<PageNotFound />} />
+  </Route>
   </Route>
 );
 

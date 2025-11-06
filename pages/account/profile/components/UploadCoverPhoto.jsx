@@ -1,11 +1,11 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useModalContext } from "../../contexts/ModalContext";
-import { ENDPOINT } from "../../utils/env";
-import { submitRequest } from "../../utils/submitRequest";
-import Button from "../Button";
-import InputFileUpload from "../InputFileUpload";
+import Button from "../../../../components/Button";
+import InputFileUpload from "../../../../components/InputFileUpload";
+import { useLoadingContext } from "../../../../contexts/LoadingContext";
+import { useModalContext } from "../../../../contexts/ModalContext";
+import { ENDPOINT } from "../../../../utils/env";
+import { submitRequest } from "../../../../utils/submitRequest";
 
 function UploadCoverPhoto({ professionalProfile, setProfessionalProfile }) {
   const [uploadCoverPhotoForm, setUploadCoverPhotoForm] = useState({
@@ -13,7 +13,7 @@ function UploadCoverPhoto({ professionalProfile, setProfessionalProfile }) {
   });
   const { setModalStatus } = useModalContext();
 
-  const { setIsLoading } = useLoadingContext();
+  const { setIsLoading, isLoading } = useLoadingContext();
 
   const submitUploadCoverPhotoForm = (e) => {
     e.preventDefault();
@@ -84,6 +84,7 @@ function UploadCoverPhoto({ professionalProfile, setProfessionalProfile }) {
 
           <p className=" mt-10 text-center">
             <Button
+            disabled={isLoading || !uploadCoverPhotoForm.cover_photo}
               className=""
               name="register"
               value="Register"

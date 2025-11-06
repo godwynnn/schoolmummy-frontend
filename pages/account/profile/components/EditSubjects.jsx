@@ -1,29 +1,28 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import Button from "../../../../components/Button";
 import CustomSelect from "../../../../components/CustomSelect";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../contexts/ModalContext";
 import { useSubjectsContext } from "../../../../contexts/SubjectsContext";
-import { PUT } from "../../../../utils/request";
-import toastMessage from "../../../../utils/toast";
+import { submitRequest } from "../../../../utils/submitRequest";
 
 function EditSubjects({ professionalProfile, setProfessionalProfile }) {
   const [editSubjectForm, setEditSubjectForm] = useState({
-    subjects: professionalProfile?.subjects.map((subject) => subject.id),
+    subjects: professionalProfile?.subjects?.map((subject) => subject.id),
   });
   const { setModalStatus } = useModalContext();
   const { subjects, getSubjects } = useSubjectsContext();
   const [btnDisabled, setBtnDisabled] = useState(false);
-  const { setIsLoading } = useLoadingContext();
+  const { setIsLoading, isLoading } = useLoadingContext();
   const [subjectsList, setSubjectsList] = useState([]);
-
   useEffect(() => {
     if (subjects?.length > 0) {
       setSubjectsList((current) =>
-        subjectsList.push({
-          value: subjects[i].id,
-          title: `${subjects[i].name}`,
-        })
+        subjects.map((subject) => ({
+          value: subject.id,
+          title: subject.name,
+        }))
       );
     }
   }, [subjects]);
@@ -39,25 +38,27 @@ function EditSubjects({ professionalProfile, setProfessionalProfile }) {
 
   const submitEditSubjectForm = (e) => {
     e.preventDefault();
-    setIsLoading(() => true);
-    PUT({
+    submitRequest({
       url: "/account/professional",
-      body: editSubjectForm,
-    })
-      .then((response) => {
+      data: editSubjectForm,
+      method:"PUT",
+      setIsLoading,
+      onSuccess:(response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-          toastMessage("success", "Subjects editted successfully");
+          toast.success("Subjects edited");
           setProfessionalProfile((_) => response.profile);
           setModalStatus(() => ({ isOpen: false }));
         } else if (response.error == "error") {
           // toastMessage("error", response["error"]);
         }
-      })
-      .catch((error) => {
-        toastMessage("error", error);
+      },
+      onError:(response) => {
+        toast.error(response.error || 'Unknown error occured');
         setIsLoading(() => false);
-      });
+      }
+    })
+      
   };
 
   return (
@@ -96,7 +97,7 @@ function EditSubjects({ professionalProfile, setProfessionalProfile }) {
       </div>
 
       <div className="text-center pt-6 space-x-3 rtl:space-x-reverse border-t mt-5 border-gray-200 rounded-b ">
-        <Button text={"Save Subjects"} disabled={btnDisabled} />
+        <Button text={"Save Subjects"} disabled={!editSubjectForm.subjects?.length || isLoading} />
       </div>
     </form>
   );
