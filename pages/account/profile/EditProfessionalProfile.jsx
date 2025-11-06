@@ -1,34 +1,46 @@
-import { FacebookRounded, Instagram, LinkedIn, PictureAsPdfOutlined } from "@mui/icons-material";
-import { AtSign, Book, FileCheck, Image, Info, Link, Video } from "lucide-react";
+import {
+  FacebookRounded,
+  Instagram,
+  LinkedIn,
+  PictureAsPdfOutlined,
+} from "@mui/icons-material";
+import {
+  AtSign,
+  Book,
+  FileCheck,
+  Image,
+  Info,
+  Link,
+  Video,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
+import InlineItem from "../../../components/InlineItem";
 import PDFURLThumbnail from "../../../components/PDFURLThumbnail";
-import UploadCoverPhoto from "../../../components/teacher/UploadCoverPhoto";
-import UploadIntroVideo from "../../../components/teacher/UploadIntroVideo";
-import UploadResume from "../../../components/teacher/UploadResume";
 import { useModalContext } from "../../../contexts/ModalContext";
-import { useUserContext } from "../../../contexts/UserContext";
 import { ENDPOINT } from "../../../utils/env";
 import { submitRequest } from "../../../utils/submitRequest";
 import EditAboutMe from "./components/EditAboutMe";
 import EditSocial from "./components/EditSocial";
 import EditSubjects from "./components/EditSubjects";
 import EditUsername from "./components/EditUsername";
+import UploadCoverPhoto from "./components/UploadCoverPhoto";
+import UploadIntroVideo from "./components/UploadIntroVideo";
+import UploadResume from "./components/UploadResume";
 
 function EditProfessionalProfile() {
-  const { user, setUser } = useUserContext();
   const { setModalStatus } = useModalContext();
   const [professionalProfile, setProfessionalProfile] = useState(null);
+  document.title = `${professionalProfile?.user?.first_name} ${professionalProfile?.user?.last_name} - SchoolMummy`;
   useEffect(() => {
     submitRequest({
       url: "/account/professional",
-      method:'GET',
+      method: "GET",
       onSuccess: (response) => {
         if (response.status == "success") {
           setProfessionalProfile(() => response.profile);
-          document.title = `${professionalProfile?.user?.first_name} ${professionalProfile?.user?.last_name} - SchoolMummy`;
         } else if (response.error) {
           setProfessionalProfile(() => false);
           document.title = `Not found - SchoolMummy`;
@@ -56,8 +68,8 @@ function EditProfessionalProfile() {
                 isOpen: true,
                 content: (
                   <EditUsername
-                   setProfessionalProfile={setProfessionalProfile}
-                   professionalProfile={professionalProfile}
+                    setProfessionalProfile={setProfessionalProfile}
+                    professionalProfile={professionalProfile}
                   />
                 ),
                 title: "Change Username",
@@ -66,13 +78,13 @@ function EditProfessionalProfile() {
           />{" "}
         </div>
         <div className="p-2">
-          <p className="">{user.username}</p>
+          <p className="">{professionalProfile.username}</p>
         </div>
       </div>
       <div className="border-b border-b-neutral-300 pb-3 mt-3">
         <div className=" flex flex-wrap justify-between items-center pb-2 font-semibold">
           <p className="flex gap-2">
-            <Image fontSize={'small'} />
+            <Image fontSize={"small"} />
             <span>Cover Photo</span>
           </p>
           <Button
@@ -93,28 +105,25 @@ function EditProfessionalProfile() {
           />{" "}
         </div>
         <div className="p-2">
-                     {professionalProfile?.cover_photo ? (
-                <div className="md:h-[250px] h-[150px]  overflow-hidden">
-                  <img
-                    src={
-                      ENDPOINT +
-                      professionalProfile?.cover_photo
-                    }
-                    className=""
-                    alt=""
-                  />
-                </div>
-              ) : (
-                <div className="bg-gray-100 h-[150px]  w-full items-center justify-center flex">
-                  <p>No photo uploaded</p>
-                </div>
-              )}
+          {professionalProfile?.cover_photo ? (
+            <div className="md:h-[250px] h-[150px]  overflow-hidden">
+              <img
+                src={ENDPOINT + professionalProfile?.cover_photo}
+                className=""
+                alt=""
+              />
+            </div>
+          ) : (
+            <div className="bg-gray-100 h-[150px]  w-full items-center justify-center flex">
+              <p>No photo uploaded</p>
+            </div>
+          )}
         </div>
       </div>
       <div className="border-b border-b-neutral-300 pb-3 mt-3">
         <div className=" flex flex-wrap justify-between items-center pb-2 font-semibold">
           <p className="flex gap-2">
-            <Info fontSize={'small'} />
+            <Info fontSize={"small"} />
             <span>About Me</span>
           </p>
           <Button
@@ -143,7 +152,7 @@ function EditProfessionalProfile() {
       <div className="border-b border-b-neutral-300 pb-3 mt-3">
         <div className=" flex flex-wrap justify-between items-center pb-2 font-semibold">
           <p className="flex gap-2">
-            <Book fontSize={'small'} />
+            <Book fontSize={"small"} />
             <span>Subjects</span>
           </p>
           <Button
@@ -164,11 +173,9 @@ function EditProfessionalProfile() {
           />{" "}
         </div>
         <div className="p-2 flex flex-row flex-wrap gap-2">
-         {
-          professionalProfile?.subjects.map((subject)=>(
-            <div className="rounded-full border-1 border-blue-500 px-2">
-              <span className="text-xs">{subject.name}</span></div> ))
-         }
+          {professionalProfile?.subjects.map((subject) => (
+            <InlineItem item={subject.name} key={subject.id} />
+          ))}
         </div>
       </div>
 
@@ -202,9 +209,7 @@ function EditProfessionalProfile() {
                 <video
                   controls
                   className="w-full"
-                  src={`${
-                    ENDPOINT + professionalProfile?.intro_video
-                  }`}
+                  src={`${ENDPOINT + professionalProfile?.intro_video}`}
                 />
               ) : (
                 <p className="text-center">No video uploaded</p>
@@ -228,8 +233,8 @@ function EditProfessionalProfile() {
                   isOpen: true,
                   content: (
                     <UploadResume
-                      user={user}
-                      setUser={setUser}
+                      professionalProfile={professionalProfile}
+                      setProfessionalProfile={setProfessionalProfile}
                     />
                   ),
                   title: "Upload Your Resume",
@@ -243,9 +248,7 @@ function EditProfessionalProfile() {
                 <div className="">
                   <div className="shadow-lg relative">
                     <PDFURLThumbnail
-                      pdfUrl={`${
-                        ENDPOINT + professionalProfile?.cv
-                      }`}
+                      pdfUrl={`${ENDPOINT + professionalProfile?.cv}`}
                     />
                     <PictureAsPdfOutlined
                       fontSize="medium"

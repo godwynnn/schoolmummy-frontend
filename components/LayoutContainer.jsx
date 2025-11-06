@@ -26,7 +26,7 @@ function LayoutContainer({
         <Spinner
           loading={isLoading}
           width={headerWidth}
-          className={"lg:ml-56"}
+          className={"lg:ml-56 z-[1000]"}
         />
 
         <div

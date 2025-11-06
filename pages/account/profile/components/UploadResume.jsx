@@ -1,11 +1,11 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useModalContext } from "../../contexts/ModalContext";
-import { useUserContext } from "../../contexts/UserContext";
-import { submitRequest } from "../../utils/submitRequest";
-import Button from "../Button";
-import InputFileUpload from "../InputFileUpload";
+import Button from "../../../../components/Button";
+import InputFileUpload from "../../../../components/InputFileUpload";
+import { useLoadingContext } from "../../../../contexts/LoadingContext";
+import { useModalContext } from "../../../../contexts/ModalContext";
+import { useUserContext } from "../../../../contexts/UserContext";
+import { submitRequest } from "../../../../utils/submitRequest";
 
 function UploadResume({ professionalProfile, setProfessionalProfile }) {
   const { user, setUser } = useUserContext();
@@ -14,29 +14,27 @@ function UploadResume({ professionalProfile, setProfessionalProfile }) {
   });
   const { setModalStatus } = useModalContext();
 
-  const { setIsLoading } = useLoadingContext();
+  const { setIsLoading, isLoading} = useLoadingContext();
 
   const submitUploadResumeForm = (e) => {
     e.preventDefault();
-    const uploadResumeFormData = new FormData();
-    uploadResumeFormData.append("cv", uploadResumeForm.cv);
     submitRequest({
       url: "/account/professional",
-      data: uploadResumeFormData,
+      data: uploadResumeForm,
       method:'PUT',
       asJson:false,
       setIsLoading,
       onSuccess:(response) => {
         if (response["status"] == "success") {
           toast.success("Resume uploaded");
-          setProfessionalProfile((_) => response.profiles);
+          setProfessionalProfile((_) => response.profile);
           setModalStatus(() => ({ isOpen: false }));
         } else if (response["status"] == "error") {
           toast.error(response["error"]);
         }
       },
       onError:(response) => {
-        toast.error(response.error);
+        toast.error(response.error || 'Unknown error occured');
       }
     })
   };
@@ -77,6 +75,7 @@ function UploadResume({ professionalProfile, setProfessionalProfile }) {
 
           <div className="mt-5 text-center">
             <Button
+            disabled={!uploadResumeForm.cv || isLoading}
               className=""
               name="register"
               value="Register"

@@ -4,6 +4,7 @@ import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import EditProfessionalProfile from "../pages/account/profile/EditProfessionalProfile";
 import EditProfile from "../pages/account/profile/EditProfile";
 import MyProfessionalProfile from "../pages/account/profile/MyProfessionalProfile";
+import ProfessionalProfile from "../pages/account/profile/ProfessionalProfile";
 import Profile from "../pages/account/profile/Profile";
 import UploadProfilePicture from "../pages/account/profile/UploadProfilePicture";
 import ChangeEmail from "../pages/account/security/ChangeEmail";
@@ -19,7 +20,7 @@ const ProfileRoutes = (
     path="/"
     element={<Authenticator element={<MainLayoutWrapper />} />}
   >
-    <Route path="p/:username" element={<Teacher />} />
+    <Route path="p/:username" element={<ProfessionalProfile />} />
   <Route
     path="/profile"
   >

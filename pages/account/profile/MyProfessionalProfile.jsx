@@ -8,11 +8,12 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
-import UploadCoverPhoto from "../../../components/teacher/UploadCoverPhoto";
+import InlineItem from "../../../components/InlineItem";
 import { useModalContext } from "../../../contexts/ModalContext";
 import { useUserContext } from "../../../contexts/UserContext";
 import { ENDPOINT } from "../../../utils/env";
 import { submitRequest } from "../../../utils/submitRequest";
+import UploadCoverPhoto from "./components/UploadCoverPhoto";
 
 export default function MyProfessionalProfile() {
   document.title = "My Profile - SchoolMummy";
@@ -24,7 +25,7 @@ export default function MyProfessionalProfile() {
   useEffect(() => {
     submitRequest({
       url: "/account/professional",
-      method:"GET",
+      method: "GET",
       onSuccess: (response) => {
         if (response.status == "success") {
           setProfessionalProfile(() => response.profile);
@@ -103,8 +104,10 @@ export default function MyProfessionalProfile() {
                 <p className="text-xl font-bold leading-none">
                   {user.first_name} {user.last_name}
                 </p>
-                {user?.username && (
-                  <p className="text-gray-600">@{user?.username}</p>
+                {professionalProfile?.username && (
+                  <p className="text-gray-600">
+                    @{professionalProfile?.username}
+                  </p>
                 )}
               </div>
               <div>
@@ -158,9 +161,7 @@ export default function MyProfessionalProfile() {
                 <p className="font-semibold text-md">Subjects</p>
                 <div className="flex flex-row flex-wrap gap-2">
                   {professionalProfile?.subjects.map((subject) => (
-                    <span className="text-xs flex items-center leading-none rounded-full border-1 border-blue-500 px-2 py-1 leading-none">
-                      {subject.name}
-                    </span>
+                    <InlineItem item={subject.name} key={subject.id} />
                   ))}
                 </div>
               </div>
