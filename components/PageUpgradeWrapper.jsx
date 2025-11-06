@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { usePlanContext } from "../contexts/PlanContext";
 import CircularLoading from "./CircularLoading";
 import UpgradeCard from "./UpgradeCard";
 
-function PageUpgradeWrapper({ element, plan, plans, used, text }) {
+function PageUpgradeWrapper({ element, plans, used, text }) {
   const [planObj, setPlanObj] = useState(null);
+  const {plan} = usePlanContext()
   useEffect(() => {
     if (plan) {
       setPlanObj(

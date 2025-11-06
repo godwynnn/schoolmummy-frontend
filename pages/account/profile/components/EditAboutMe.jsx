@@ -1,16 +1,14 @@
-import React, { useEffect, useState } from "react";
-import Input from "../Input";
-import Button from "../Button";
-import CustomSelect from "../CustomSelect";
-import { POST, PUT } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
-import { useModalContext } from "../../contexts/ModalContext";
+import { useEffect, useState } from "react";
+import Button from "../../../../components/Button";
+import Input from "../../../../components/Input";
+import { useLoadingContext } from "../../../../contexts/LoadingContext";
+import { useModalContext } from "../../../../contexts/ModalContext";
+import { PUT } from "../../../../utils/request";
+import toastMessage from "../../../../utils/toast";
 
-function EditAboutMe({ teacherProfiles, setTeacherProfiles }) {
+function EditAboutMe({ professionalProfile, setProfessionalProfile }) {
   const [editAboutMeForm, setEditAboutMeForm] = useState({
-    about: teacherProfiles?.professional.profile.about,
+    about: professionalProfile?.about,
   });
   const { setModalStatus } = useModalContext();
 
@@ -30,14 +28,14 @@ function EditAboutMe({ teacherProfiles, setTeacherProfiles }) {
     e.preventDefault();
     setIsLoading(() => true);
     PUT({
-        url: "/academy/professional",
+        url: "/account/professional",
       body: editAboutMeForm,
     })
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "About Me editted successfully");
-          setTeacherProfiles((_) => response.profiles);
+          setProfessionalProfile((_) => response.profile);
           setModalStatus(()=>({isOpen:false}))
         } else if (response.error == "error") {
           // toastMessage("error", response["error"]);

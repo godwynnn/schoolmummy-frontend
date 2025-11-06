@@ -2,7 +2,7 @@
 import { Route } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
 import TeacherClassRoomLayout from "../layouts/ClassroomLayout";
-import { SchoolWrapper } from "../layouts/SchoolWrapper";
+import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import MarkAttendance from "../pages/attendance/MarkAttendance";
 import ComingSoon from "../pages/ComingSoon";
 import CompetitionComingSoon from "../pages/competition/ComingSoon";
@@ -26,7 +26,6 @@ import Class from "../pages/school/Class";
 import Classes from "../pages/school/Classes";
 import ReportPins from "../pages/school/components/ReportPins";
 import EditCampus from "../pages/school/EditCampus";
-import EditProfessionalProfile from "../pages/school/EditProfessionalProfile";
 import EditSchool from "../pages/school/EditSchool";
 import EditStudent from "../pages/school/EditStudent";
 import InviteTeacher from "../pages/school/InviteTeacher";
@@ -36,6 +35,7 @@ import MakeCampusAdmin from "../pages/school/MakeCampusAdmin";
 import ManageCampusAttendance from "../pages/school/ManageCampusAttendance";
 import ManageSchool from "../pages/school/ManageSchool";
 import School from "../pages/school/School";
+import SchoolIdCards from "../pages/school/SchoolIdCards";
 import SchoolInvitation from "../pages/school/schoolInvitation";
 import SchoolProfile from "../pages/school/SchoolProfile";
 import Schools from "../pages/school/Schools";
@@ -49,7 +49,6 @@ import Student from "../pages/school/Student";
 import StudentReport from "../pages/school/StudentReport";
 import { Subjects } from "../pages/school/Subjects";
 import Teacher from "../pages/school/Teacher";
-import TeacherProfile from "../pages/school/TeacherProfile";
 import { TestTypes } from "../pages/school/TestTypes";
 import UploadCampusPhoto from "../pages/school/UploadCampusPhoto";
 import UploadSchoolLogo from "../pages/school/UploadSchoolLogo";
@@ -58,7 +57,7 @@ const SchoolRoutes = (
   <>
     <Route
       path="/"
-      element={<Authenticator element={<SchoolWrapper />} />}
+      element={<Authenticator element={<MainLayoutWrapper />} />}
     >
       {/* Schools Routes */}
       <Route path="schools">
@@ -100,6 +99,10 @@ const SchoolRoutes = (
           element={<CampusIdCards />}
         />
         <Route
+          path=":sid/manage/cards/"
+          element={<SchoolIdCards />}
+        />
+        <Route
           path="campus/set-location/:sid/:cid"
           element={<SetCampusLocation />}
         />
@@ -131,8 +134,6 @@ const SchoolRoutes = (
       <Route path="view/teacher/:cid/:id" element={<Teacher />} />
       <Route path="class/:sid/:cid/:clid" element={<Class />} />
       <Route path="join-school" element={<JoinSchool />} />
-      <Route path="profile" element={<TeacherProfile />} />
-      <Route path="profile/edit" element={<EditProfessionalProfile />} />
       <Route path="job" element={<Job />} />
       </Route>
      <Route path="attendance" element={<MarkAttendance />} />

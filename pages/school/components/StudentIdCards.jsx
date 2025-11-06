@@ -4,12 +4,12 @@ import IdCard from "./IdCard";
 
 export default function StudentIdCards({ data, school, campus, role }) {
   const [filteredStudents, setFilteredStudents] = useState(data);
-  const [filteredStudentsData, setFilteredStudentsData] = useState(data.map((item, _) => (item.user)));
+  const [filteredStudentsData, setFilteredStudentsData] = useState(data.map((item, _) => ({...item.user,...item.current_class})));
   useEffect(() => {
     filteredStudentsData &&
       setFilteredStudents(
         data.filter((tp) =>
-          filteredStudentsData.map((ftd) => ftd.id).includes(tp.user.id)
+          filteredStudentsData.map((ftd) => ftd.user).includes(tp.user.id)
         )
       );
   }, [filteredStudentsData]);
@@ -17,10 +17,10 @@ export default function StudentIdCards({ data, school, campus, role }) {
     <div>
       <div className="flex justify-center">
         <SearchInput
-          data={data.map((item, _) => (item.user))}
+          data={data.map((item, _) =>  ({...item.user,...item.current_class}))}
           setter={setFilteredStudentsData}
-          attributes={["first_name", "last_name"]}
-          placeholder={"Enter Student name to search"}
+          attributes={["first_name", "last_name","name"]}
+          placeholder={"Enter student's or class name"}
         />
       </div>
       <div className="flex flex-row flex-wrap gap-2  py-5 mt-10">

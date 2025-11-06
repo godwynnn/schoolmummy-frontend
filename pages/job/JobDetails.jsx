@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
-import JobInfo from "../../components/JobInfo";
-import OwnerJobDetails from "../../components/OwnerJobDetails";
 import { useUserContext } from "../../contexts/UserContext";
 import { GET } from "../../utils/request";
 import toastMessage from "../../utils/toast";
+import ApplicantJobDetails from "./components/ApplicantJobDetails";
+import OwnerJobDetails from "./components/OwnerJobDetails";
 
 function JobDetails() {
   const [job, setJob] = useState(null);
@@ -34,7 +34,7 @@ function JobDetails() {
         setJobApplication(
           () =>
             job.applications.filter(
-              (application, _) => application.teacher?.user?.id == user?.id
+              (application, _) => application?.user?.id == user?.id
             )[0]
         );
         setJobApplications(() => job.applications);
@@ -44,12 +44,15 @@ function JobDetails() {
 
   return (
     <div className="">
+      <div className="p-2">
+        <p className="text-sm text-gray-600">Job Details</p>
+      </div>
       {job != null ? (
         <>
-          {job.user.user == user?.user ? (
+          {job.user.id == user?.id ? (
             <OwnerJobDetails job={job} applications={jobApplications} />
           ) : (
-            <JobInfo job={job} jobApplication={jobApplication} />
+            <ApplicantJobDetails job={job} jobApplication={jobApplication} />
           )}
         </>
       ) : (

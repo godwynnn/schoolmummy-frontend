@@ -59,13 +59,7 @@ function UserAccountMenu({ menuItems }) {
                     <Link
                       onClick={close}
                       className="p-2 block hover:bg-gray-100 rounded-2xl"
-                      to={
-                        user?.is_student
-                          ? "/account/profile"
-                          : user?.is_teacher
-                          ? "/profile"
-                          : "/account/profile"
-                      }
+                      to={"/profile/professional"}
                     >
                       <div className="flex flex-row items-center gap-3">
                         <div className="relative">
@@ -106,12 +100,11 @@ function UserAccountMenu({ menuItems }) {
                               {user?.first_name} {user?.last_name}
                             </p>
                           )}
-                          {
-                            user?.username &&
+                          {user?.username && (
                             <p className="text-gray-500 overflow-hidden text-ellipsis w-[90%] text-xs">
                               @{user?.username}
                             </p>
-                          }
+                          )}
                           {/* {
                             <div className="text-xs">
                               <span className="text-blue-500">

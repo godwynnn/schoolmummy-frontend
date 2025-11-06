@@ -13,7 +13,7 @@ import { useUserContext } from "../contexts/UserContext";
 import { menuItems } from "../utils/menuItems";
 import toastMessage from "../utils/toast";
 
-export default function SchoolLayout({ title }) {
+export default function MainLayout({ title }) {
   const { user } = useUserContext();
   const { plan, setPlan } = usePlanContext();
   const navigate = useNavigate();

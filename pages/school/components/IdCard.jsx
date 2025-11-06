@@ -91,8 +91,8 @@ export default function IdCard({ campus, school, user, role, studentClass }) {
       pdf.addPage();
       pdf.addImage(backImg, "PNG", 0, 0, 212, 336);
 
-      pdf.save(`${user.first_name}-${user.last_name}-ID.pdf`);
       setIsProcessing(false)
+      pdf.save(`${user.first_name}-${user.last_name}-ID.pdf`);
     } catch (error) {
       setIsProcessing(false)
       console.error("PDF generation error:", error);

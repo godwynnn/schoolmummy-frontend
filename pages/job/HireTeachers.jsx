@@ -1,9 +1,9 @@
-import { GET } from "../../utils/request";
 import { useEffect, useState } from "react";
-import Teachers from "../../components/job/Teachers";
 import CircularLoading from "../../components/CircularLoading";
 import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
 import { usePlanContext } from "../../contexts/PlanContext";
+import { GET } from "../../utils/request";
+import Teachers from "./components/Teachers";
 
 export default function HireTeachers() {
   const [teachers, setTeachers] = useState(null);

@@ -1,8 +1,8 @@
-import { GET } from "../../utils/request";
 import { useEffect, useState } from "react";
-import toastMessage from "../../utils/toast";
 import CircularLoading from "../../components/CircularLoading";
-import Jobs from "../../components/job/Jobs";
+import { GET } from "../../utils/request";
+import toastMessage from "../../utils/toast";
+import Jobs from "./components/Jobs";
 
 export default function List() {
   const [value, setValue] = useState("1");

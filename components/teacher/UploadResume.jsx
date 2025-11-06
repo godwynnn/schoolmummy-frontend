@@ -1,15 +1,13 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { PUT } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import { useModalContext } from "../../contexts/ModalContext";
-import InputFileUpload from "../InputFileUpload";
-import Button from "../Button";
-import { useUserContext } from "../../contexts/UserContext";
+import { useState } from "react";
+import toast from "react-hot-toast";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { ENDPOINT } from "../../utils/env";
+import { useModalContext } from "../../contexts/ModalContext";
+import { useUserContext } from "../../contexts/UserContext";
+import { submitRequest } from "../../utils/submitRequest";
+import Button from "../Button";
+import InputFileUpload from "../InputFileUpload";
 
-function UploadResume({ teacherProfiles, setTeacherProfiles }) {
+function UploadResume({ professionalProfile, setProfessionalProfile }) {
   const { user, setUser } = useUserContext();
   const [uploadResumeForm, setUploadResumeForm] = useState({
     cv: "",
@@ -19,33 +17,28 @@ function UploadResume({ teacherProfiles, setTeacherProfiles }) {
   const { setIsLoading } = useLoadingContext();
 
   const submitUploadResumeForm = (e) => {
-    setIsLoading(() => true);
     e.preventDefault();
     const uploadResumeFormData = new FormData();
     uploadResumeFormData.append("cv", uploadResumeForm.cv);
-    PUT({
-      url: "/academy/professional",
-      body: uploadResumeFormData,
-      headersObj: {
-        Accept: "application/json",
-        "content-type": "multipart/form-data",
-      },
-    })
-      .then((response) => {
-        setIsLoading(() => false);
-
+    submitRequest({
+      url: "/account/professional",
+      data: uploadResumeFormData,
+      method:'PUT',
+      asJson:false,
+      setIsLoading,
+      onSuccess:(response) => {
         if (response["status"] == "success") {
-          toastMessage("success", "Resume uploaded successfully");
-          setTeacherProfiles((_) => response.profiles);
+          toast.success("Resume uploaded");
+          setProfessionalProfile((_) => response.profiles);
           setModalStatus(() => ({ isOpen: false }));
         } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
+          toast.error(response["error"]);
         }
-      })
-      .catch((error) => {
-        toastMessage("error", error);
-        setIsLoading(() => false);
-      });
+      },
+      onError:(response) => {
+        toast.error(response.error);
+      }
+    })
   };
 
   return (

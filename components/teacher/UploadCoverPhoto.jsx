@@ -1,16 +1,13 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { PUT } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import { useModalContext } from "../../contexts/ModalContext";
-import InputFileUpload from "../InputFileUpload";
-import Button from "../Button";
-import { useUserContext } from "../../contexts/UserContext";
+import { useState } from "react";
+import toast from "react-hot-toast";
 import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useModalContext } from "../../contexts/ModalContext";
 import { ENDPOINT } from "../../utils/env";
+import { submitRequest } from "../../utils/submitRequest";
+import Button from "../Button";
+import InputFileUpload from "../InputFileUpload";
 
-function UploadCoverPhoto({ teacherProfiles, setTeacherProfiles }) {
-  const { user, setUser } = useUserContext();
+function UploadCoverPhoto({ professionalProfile, setProfessionalProfile }) {
   const [uploadCoverPhotoForm, setUploadCoverPhotoForm] = useState({
     cover_photo: "",
   });
@@ -19,36 +16,27 @@ function UploadCoverPhoto({ teacherProfiles, setTeacherProfiles }) {
   const { setIsLoading } = useLoadingContext();
 
   const submitUploadCoverPhotoForm = (e) => {
-    setIsLoading(() => true);
     e.preventDefault();
-    const uploadCoverPhotoFormData = new FormData();
-    uploadCoverPhotoFormData.append(
-      "cover_photo",
-      uploadCoverPhotoForm.cover_photo
-    );
-    PUT({
-      url: "/academy/professional",
-      body: uploadCoverPhotoFormData,
-      headersObj: {
-        Accept: "application/json",
-        "content-type": "multipart/form-data",
-      },
-    })
-      .then((response) => {
-        setIsLoading(() => false);
 
+    submitRequest({
+      url: "/account/professional",
+      data: uploadCoverPhotoForm,
+      method: "PUT",
+      asJson: false,
+      setIsLoading,
+      onSuccess: (response) => {
         if (response["status"] == "success") {
-          toastMessage("success", "Cover Photo uploaded successfully");
-          setTeacherProfiles((_) => response.profiles);
+          toast.success("Cover Photo uploaded");
+          setProfessionalProfile((_) => response.profile);
           setModalStatus(() => ({ isOpen: false }));
         } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
+          toast.error(response["error"]);
         }
-      })
-      .catch((error) => {
-        toastMessage("error", error);
-        setIsLoading(() => false);
-      });
+      },
+      onError: (response) => {
+        toast.error(response.error);
+      },
+    });
   };
 
   return (
@@ -69,7 +57,7 @@ function UploadCoverPhoto({ teacherProfiles, setTeacherProfiles }) {
             src={`${
               uploadCoverPhotoForm.cover_photo
                 ? URL.createObjectURL(uploadCoverPhotoForm.cover_photo)
-                : ENDPOINT + teacherProfiles?.professional.profile.cover_photo
+                : ENDPOINT + professionalProfile.cover_photo
             }`}
           />
         )}

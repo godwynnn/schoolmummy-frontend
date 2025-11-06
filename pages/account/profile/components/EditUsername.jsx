@@ -1,19 +1,16 @@
-import React, { useEffect, useState } from "react";
-import Input from "../Input";
-import Button from "../Button";
-import CustomSelect from "../CustomSelect";
-import { POST, PUT } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
-import { useModalContext } from "../../contexts/ModalContext";
-import { CheckIcon } from "@heroicons/react/24/outline";
 import { Cancel, CheckOutlined } from "@mui/icons-material";
-import { useUserContext } from "../../contexts/UserContext";
+import { useEffect, useState } from "react";
+import Button from "../../../../components/Button";
+import Input from "../../../../components/Input";
+import { useLoadingContext } from "../../../../contexts/LoadingContext";
+import { useModalContext } from "../../../../contexts/ModalContext";
+import { useUserContext } from "../../../../contexts/UserContext";
+import { POST } from "../../../../utils/request";
+import toastMessage from "../../../../utils/toast";
 
-function EditUsername({ teacherProfiles, setTeacherProfiles }) {
+function EditUsername({ professionalProfile, setProfessionalProfile }) {
   const [editUsernameForm, setEditUsernameForm] = useState({
-    username: teacherProfiles?.professional.profile.username,
+    username: professionalProfile.username,
   });
   const { setModalStatus } = useModalContext();
   const { user, setUser } = useUserContext();
@@ -31,7 +28,7 @@ function EditUsername({ teacherProfiles, setTeacherProfiles }) {
     e.preventDefault();
     setIsLoading(() => true);
     POST({
-      url: "/auth/change-username",
+      url: "/account/professional-profile/change-username",
       body: editUsernameForm,
     })
       .then((response) => {

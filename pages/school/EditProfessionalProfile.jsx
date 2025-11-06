@@ -24,15 +24,13 @@ import UploadCoverPhoto from "../../components/teacher/UploadCoverPhoto";
 import UploadIntroVideo from "../../components/teacher/UploadIntroVideo";
 import UploadResume from "../../components/teacher/UploadResume";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useTeacherProfilesContext } from "../../contexts/teacher/TeacherProfiles";
 import { useUserContext } from "../../contexts/UserContext";
 import { ENDPOINT } from "../../utils/env";
 
 function EditProfessionalProfile() {
-  const { teacherProfiles, setTeacherProfiles } = useTeacherProfilesContext();
-  const { user } = useUserContext();
+  const { user, setUser } = useUserContext();
   const { setModalStatus } = useModalContext();
-  return teacherProfiles != null ? (
+  return user != null ? (
     <div className="text-sm md:p-5 p-3">
       <p className="text-xl font-semibold">Professional Profile</p>
       <div className="border-b border-b-neutral-300 pb-3 mt-3">
@@ -49,8 +47,7 @@ function EditProfessionalProfile() {
                 isOpen: true,
                 content: (
                   <EditUsername
-                    teacherProfiles={teacherProfiles}
-                    setTeacherProfiles={setTeacherProfiles}
+                   user={user}
                   />
                 ),
                 title: "Change Username",
@@ -76,8 +73,8 @@ function EditProfessionalProfile() {
                 isOpen: true,
                 content: (
                   <UploadCoverPhoto
-                    teacherProfiles={teacherProfiles}
-                    setTeacherProfiles={setTeacherProfiles}
+                    user={user}
+                    setUser={setUser}
                   />
                 ),
                 title: "Change Username",
@@ -86,12 +83,12 @@ function EditProfessionalProfile() {
           />{" "}
         </div>
         <div className="p-2">
-                     {teacherProfiles?.professional?.profile.cover_photo ? (
+                     {user?.professional?.profile.cover_photo ? (
                 <div className="md:h-[250px] h-[150px]  overflow-hidden">
                   <img
                     src={
                       ENDPOINT +
-                      teacherProfiles?.professional?.profile.cover_photo
+                      user?.professional?.profile.cover_photo
                     }
                     className=""
                     alt=""
@@ -118,8 +115,8 @@ function EditProfessionalProfile() {
                 isOpen: true,
                 content: (
                   <EditAboutMe
-                    teacherProfiles={teacherProfiles}
-                    setTeacherProfiles={setTeacherProfiles}
+                    user={user}
+                    setUser={setUser}
                   />
                 ),
                 title: "Edit About Me",
@@ -129,7 +126,7 @@ function EditProfessionalProfile() {
         </div>
         <div className="p-2">
           <p className="mt-3" style={{ whiteSpace: "pre-wrap" }}>
-            {teacherProfiles.professional.profile.about}
+            {user.professional.profile.about}
           </p>
         </div>
       </div>
@@ -147,8 +144,8 @@ function EditProfessionalProfile() {
                 isOpen: true,
                 content: (
                   <EditSubjects
-                    teacherProfiles={teacherProfiles}
-                    setTeacherProfiles={setTeacherProfiles}
+                    user={user}
+                    setUser={setUser}
                   />
                 ),
                 title: "Edit Subjects",
@@ -158,7 +155,7 @@ function EditProfessionalProfile() {
         </div>
         <div className="p-2 flex flex-row flex-wrap gap-2">
          {
-          teacherProfiles.professional.profile.subjects.map((subject)=>(
+          user.professional.profile.subjects.map((subject)=>(
             <div className="rounded-full border-1 border-blue-500 px-2">
               <span className="text-xs">{subject.name}</span></div> ))
          }
@@ -180,8 +177,8 @@ function EditProfessionalProfile() {
                   isOpen: true,
                   content: (
                     <UploadIntroVideo
-                      teacherProfiles={teacherProfiles}
-                      setTeacherProfiles={setTeacherProfiles}
+                      user={user}
+                      setUser={setUser}
                     />
                   ),
                   title: "Upload Introduction Video",
@@ -191,12 +188,12 @@ function EditProfessionalProfile() {
           </div>
           <div className="p-2">
             <div className="flex mt-5 w-full h-[200px] overflow-y-auto">
-              {teacherProfiles.professional.profile.intro_video ? (
+              {user.professional.profile.intro_video ? (
                 <video
                   controls
                   className="w-full"
                   src={`${
-                    ENDPOINT + teacherProfiles.professional.profile.intro_video
+                    ENDPOINT + user.professional.profile.intro_video
                   }`}
                 />
               ) : (
@@ -221,8 +218,8 @@ function EditProfessionalProfile() {
                   isOpen: true,
                   content: (
                     <UploadResume
-                      teacherProfiles={teacherProfiles}
-                      setTeacherProfiles={setTeacherProfiles}
+                      user={user}
+                      setUser={setUser}
                     />
                   ),
                   title: "Upload Your Resume",
@@ -232,12 +229,12 @@ function EditProfessionalProfile() {
           </div>
           <div className="p-2">
             <div className="flex mt-5">
-              {teacherProfiles.professional.profile.cv ? (
+              {user.professional.profile.cv ? (
                 <div className="">
                   <div className="shadow-lg relative">
                     <PDFURLThumbnail
                       pdfUrl={`${
-                        ENDPOINT + teacherProfiles.professional.profile.cv
+                        ENDPOINT + user.professional.profile.cv
                       }`}
                     />
                     <PictureAsPdfOutlined
@@ -247,8 +244,8 @@ function EditProfessionalProfile() {
                     />
                   </div>
                   <p>
-                    {teacherProfiles.professional.profile.cv &&
-                      teacherProfiles.professional.profile.cv.split("/").at(-1)}
+                    {user.professional.profile.cv &&
+                      user.professional.profile.cv.split("/").at(-1)}
                   </p>
                 </div>
               ) : (
@@ -273,8 +270,8 @@ function EditProfessionalProfile() {
                 isOpen: true,
                 content: (
                   <EditSocial
-                    teacherProfiles={teacherProfiles}
-                    setTeacherProfiles={setTeacherProfiles}
+                    user={user}
+                    setUser={setUser}
                   />
                 ),
                 title: "Edit Social Link",
@@ -289,21 +286,21 @@ function EditProfessionalProfile() {
               {" "}
               <Instagram fontSize="small" /> <strong>Instagram:</strong>
             </span>{" "}
-            {teacherProfiles.professional.profile.instagram_page}
+            {user.professional.profile.instagram_page}
           </p>
           <p className="mt-3">
             <span>
               {" "}
               <LinkedIn fontSize="small" /> <strong>Instagram:</strong>
             </span>{" "}
-            {teacherProfiles.professional.profile.linkedin_page}
+            {user.professional.profile.linkedin_page}
           </p>
           <p className="mt-3">
             <span>
               {" "}
               <FacebookRounded fontSize="small" /> <strong>Instagram:</strong>
             </span>{" "}
-            {teacherProfiles.professional.profile.facebook_page}
+            {user.professional.profile.facebook_page}
           </p>
         </div>
       </div>

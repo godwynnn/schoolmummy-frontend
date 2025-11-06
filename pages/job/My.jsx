@@ -1,6 +1,6 @@
-import MyJobs from "../../components/job/MyJobs";
 import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
 import { usePlanContext } from "../../contexts/PlanContext";
+import MyJobs from "./components/MyJobs";
 
 export default function My() {
     const { plan, setPlan } = usePlanContext();

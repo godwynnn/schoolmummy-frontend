@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import SearchInput from "../../../components/SearchInput";
 import TeacherCard from "./TeacherCard";
-import SearchInput from "../SearchInput";
 
 function Teachers({ teachers }) {
   const [filteredTeachers, setFilteredTeachers] = useState(

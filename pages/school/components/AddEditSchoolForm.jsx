@@ -213,7 +213,6 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
             name={"academic_cycle_type"}
             id={"academic_cycle_type"}
             selected={schoolForm?.academic_cycle_type}
-            
             title={"Select calendar type"}
             options={academic_cycle_types}
             value={schoolForm.academic_cycle_type}
