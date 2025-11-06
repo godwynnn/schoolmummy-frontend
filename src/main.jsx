@@ -22,6 +22,7 @@ import App from "./App.jsx";
 import { Provider } from "react-redux";
 import { store } from "./store/store.js";
 import Persist from "./persist.jsx";
+import AIChatContextProvider from "../contexts/ai/AIChatContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -41,11 +42,13 @@ createRoot(document.getElementById("root")).render(
                             <ModalContextProvider>
                               <LoadingContextProvider>
                                 <NavContextProvider>
+                                  <AIChatContextProvider>
                                   <MTThemeProvider value={customMTTheme}>
                                     <ThemeProvider theme={customTheme}>
                                       <App />
                                     </ThemeProvider>
                                   </MTThemeProvider>
+                                  </AIChatContextProvider>
                                 </NavContextProvider>
                               </LoadingContextProvider>
                             </ModalContextProvider>

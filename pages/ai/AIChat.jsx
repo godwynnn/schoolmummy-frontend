@@ -4,12 +4,24 @@ import useResizeObserver from "use-resize-observer";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import HistorySideBar from "./components/HistorySideBar";
+import { useContext } from "react";
+import AIChatContextProvider from "../../contexts/ai/AIChatContext";
+import { AIChatContext } from "../../contexts/ai/AIChatContext";
+import { useEffect } from "react";
 
 export default function AIChat() {
   const { ref: chatUI, width: chatUIWidth } = useResizeObserver();
   const [newMessage, setNewMessage] = useState({
     text: "",
   });
+  const {FetchRoomName,setRoomName,roomName}=useContext(AIChatContext)
+
+
+
+  useEffect(()=>{
+    FetchRoomName()
+  },[])
+
 
   const sendMessage = () => {
     if (!newMessage.text.trim() && !newMessage.file) return;
