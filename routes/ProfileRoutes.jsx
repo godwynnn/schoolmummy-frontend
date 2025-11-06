@@ -16,8 +16,12 @@ import PageNotFound from "../pages/PageNotFound";
 
 const ProfileRoutes = (
   <Route
-    path="/profile"
+    path="/"
     element={<Authenticator element={<MainLayoutWrapper />} />}
+  >
+    <Route path="p/:username" element={<Teacher />} />
+  <Route
+    path="/profile"
   >
     <Route index element={<Profile />} />
     <Route path="edit" element={<EditProfile />} />
@@ -31,6 +35,7 @@ const ProfileRoutes = (
     <Route path="email/set" element={<ProfileSetNewEmail />} />
     <Route path="comingsoon" element={<ComingSoon />} />
     <Route path="*" element={<PageNotFound />} />
+  </Route>
   </Route>
 );
 

@@ -5,12 +5,12 @@ import {
 } from "@mui/icons-material";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import AutoPlayVideo from "../../components/AutoPlayVideo";
-import CircularLoading from "../../components/CircularLoading";
-import NotFound from "../../components/NotFound";
-import { ENDPOINT } from "../../utils/env";
-import { GET } from "../../utils/request";
-import toastMessage from "../../utils/toast";
+import AutoPlayVideo from "../../../components/AutoPlayVideo";
+import CircularLoading from "../../../components/CircularLoading";
+import NotFound from "../../../components/NotFound";
+import { ENDPOINT } from "../../../utils/env";
+import { GET } from "../../../utils/request";
+import toastMessage from "../../../utils/toast";
 
 
 function ProfessionalProfile() {
