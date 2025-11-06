@@ -1,15 +1,12 @@
-import React, { useEffect } from "react";
-import "react-toastify/dist/ReactToastify.css";
-import { useUserContext } from "../contexts/UserContext";
-import Header from "../components/Header";
 import {
-  Forum,
-  ForumOutlined,
   Home,
   HomeOutlined,
-  PersonOutline,
+  PersonOutline
 } from "@mui/icons-material";
-import LayoutContainer from "../components/community/LayoutContainer";
+// import "react-toastify/dist/ReactToastify.css";
+import Header from "../components/Header";
+import LayoutContainer from "../components/LayoutContainer";
+import { useUserContext } from "../contexts/UserContext";
 
 function CommunityLayout({ title }) {
   const { user } = useUserContext();

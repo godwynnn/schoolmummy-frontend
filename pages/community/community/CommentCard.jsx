@@ -1,6 +1,4 @@
-import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import AutoPlayVideo from "../AutoPlayVideo";
+import { useState } from "react";
 import StatusInsightBar from "./StatusInsightBar";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;

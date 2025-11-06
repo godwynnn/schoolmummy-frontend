@@ -1,17 +1,19 @@
-import React, { useEffect, useState } from "react";
-import { useUserContext } from "../../contexts/UserContext";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import toastMessage from "../../utils/toast";
-import { POST } from "../../utils/request";
 import { ArrowBackOutlined } from "@mui/icons-material";
-import { ENDPOINT } from "../../utils/env";
-import StatusInsightBar from "./StatusInsightBar";
 import { InputBase } from "@mui/material";
-import Button from "../Button";
-import { styles } from "../../utils/styles";
-import CircularLoading from "../CircularLoading";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
+import Button from "../../../components/Button";
+import CircularLoading from "../../../components/CircularLoading";
+import LoginCard from "../../../components/LoginCard";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { useUserContext } from "../../../contexts/UserContext";
+import { ENDPOINT } from "../../../utils/env";
+import { POST } from "../../../utils/request";
+import { styles } from "../../../utils/styles";
+import toastMessage from "../../../utils/toast";
 import ReplyCard from "./ReplyCard";
-import LoginCard from "../LoginCard";
+import StatusInsightBar from "./StatusInsightBar";
 
 function CommentView({
   status,
@@ -32,6 +34,7 @@ function CommentView({
   });
   const [showMoreComment, setShowMoreComment] = useState(false);
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
+  const navigate = useNavigate()
 
   useEffect(() => {
     if (comments) {
@@ -96,13 +99,13 @@ function CommentView({
             text: "",
           }));
           setComments(() => response.comments);
-          toastMessage("success", "Reply posted successfully");
+          toast.success("Reply posted");
         } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
+          toast.error(response["error"]);
         }
       })
-      .catch((error) => {
-        toastMessage("error", error);
+      .catch((response) => {
+        toast.error(response.error || 'An error occured');
         setIsLoading(() => false);
       });
   };
@@ -148,7 +151,7 @@ function CommentView({
         <div className="border-b border-gray-100 pb-3">
           <div
             className="flex flex-row gap-2 flex-wrap items-center relative z-0 cursor-pointer"
-            onClick={() => navigate(`/${status.user.username}`)}
+            onClick={() => navigate(`/p/${status.user.username}`)}
           >
             <div className="">
               {status.user.avatar ? (
@@ -198,7 +201,7 @@ function CommentView({
 
             <div
               className="flex flex-col gap-2 flex-wrap relative z-0 cursor-pointer"
-              onClick={() => navigate(`/${comment.user.username}`)}
+              onClick={() => navigate(`/p/${comment.user.username}`)}
             >
               <p className="font-semibold  text-gray-900 leading-none text-sm hover:underline">
                 {comment.user.first_name} {comment.user.last_name}

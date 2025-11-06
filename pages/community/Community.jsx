@@ -1,9 +1,9 @@
 import { InputBase } from "@mui/material";
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import useResizeObserver from "use-resize-observer";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
-import StatusCard from "../../components/community/StatusCard";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
 import { useUserContext } from "../../contexts/UserContext";
@@ -12,6 +12,7 @@ import { ENDPOINT } from "../../utils/env";
 import { GET, POST } from "../../utils/request";
 import { styles } from "../../utils/styles";
 import toastMessage from "../../utils/toast";
+import StatusCard from "./community/StatusCard";
 
 function Community() {
   const { user } = useUserContext();
@@ -74,20 +75,19 @@ function Community() {
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
+                      setStatuses(() => response.statuses);
+
           setCreateStatusForm((current) => ({
             ...current,
             comment: "",
           }));
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: "Status posted",
-          }));
+          toast.success("Status posted")
         } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
+          toast.error(response["error"]);
         }
       })
-      .catch((error) => {
-        toastMessage("error", error);
+      .catch((response) => {
+        toast.error(response.error || "An error occured");
         setIsLoading(() => false);
       });
   };

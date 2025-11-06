@@ -1,24 +1,20 @@
-import React from "react";
 import { Route } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
+import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import ComingSoon from "../pages/ComingSoon";
 import PageNotFound from "../pages/PageNotFound";
-import Job from "../pages/job/Job";
-import JobDetails from "../pages/job/JobDetails";
-import JobLayoutWrapper from "../layouts/JobLayoutWrapper";
-import List from "../pages/job/List";
-import HireTeachers from "../pages/job/HireTeachers";
-import My from "../pages/job/My";
-import Apply from "../pages/job/Apply";
-import JobApplicationDetails from "../pages/job/JobApplicationDetails";
-import Me from "../pages/job/me";
-import JobApplicationView from "../pages/job/JobApplicationView";
 import Community from "../pages/community/Community";
-import CommunityLayoutWrapper from "../layouts/CommunityLayoutWrapper";
 import Status from "../pages/community/Status";
+import Apply from "../pages/job/Apply";
+import HireTeachers from "../pages/job/HireTeachers";
+import JobApplicationDetails from "../pages/job/JobApplicationDetails";
+import JobApplicationView from "../pages/job/JobApplicationView";
+import List from "../pages/job/List";
+import My from "../pages/job/My";
+import Me from "../pages/job/me";
 
 const CommunityRoutes = (
-  <Route path="/community" element={<CommunityLayoutWrapper />}>
+  <Route path="/community" element={<MainLayoutWrapper />}>
     <Route index element={<Authenticator element={<Community />} />} />
     <Route path=":username/status/:id" element={<Status />} />
     <Route

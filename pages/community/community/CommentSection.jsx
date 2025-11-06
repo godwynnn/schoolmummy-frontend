@@ -1,16 +1,17 @@
-import React, { useEffect, useState } from "react";
-import CircularLoading from "../CircularLoading";
+import { InputBase } from "@mui/material";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+import useResizeObserver from "use-resize-observer";
+import Button from "../../../components/Button";
+import CircularLoading from "../../../components/CircularLoading";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { useSnackBarContext } from "../../../contexts/SnackBarContext";
+import { useUserContext } from "../../../contexts/UserContext";
+import { ENDPOINT } from "../../../utils/env";
+import { GET, POST } from "../../../utils/request";
+import toastMessage from "../../../utils/toast";
 import CommentCard from "./CommentCard";
 import CommentView from "./CommentView";
-import { useUserContext } from "../../contexts/UserContext";
-import { InputBase } from "@mui/material";
-import Button from "../Button";
-import toastMessage from "../../utils/toast";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { GET, POST } from "../../utils/request";
-import { useSnackBarContext } from "../../contexts/SnackBarContext";
-import { styles } from "../../utils/styles";
-import useResizeObserver from "use-resize-observer";
 
 function CommentSection({ status }) {
   const { user } = useUserContext();
@@ -18,7 +19,6 @@ function CommentSection({ status }) {
   const [activeComment, setActiveComment] = useState(null);
   const { setSnackBarContext } = useSnackBarContext();
   const { ref, width, height } = useResizeObserver();
-
 
   useEffect(() => {
     if (status) {
@@ -80,6 +80,15 @@ function CommentSection({ status }) {
   }, [status]);
 
   useEffect(() => {
+    if (user) {
+      setReplyForm((current) => ({
+        ...current,
+        user: user.id,
+      }));
+    }
+  }, [user]);
+
+  useEffect(() => {
     let emptyFields = 0;
     Object.entries(replyForm).forEach((entry) => {
       const [key, value] = entry;
@@ -103,10 +112,7 @@ function CommentSection({ status }) {
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: "Reply posted",
-          }));
+          toast.success("Reply posted");
           setReplyForm((current) => ({
             ...current,
             text: "",
@@ -114,16 +120,14 @@ function CommentSection({ status }) {
           setComments(() => response.comments);
           // toastMessage("success", "Reply posted successfully");
         } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
+          toast.error(response["error"]);
         }
       })
-      .catch((error) => {
-        toastMessage("error", error);
+      .catch((response) => {
+        toast.error(response.error || "An error occured");
         setIsLoading(() => false);
       });
   };
-
-  
 
   return (
     <section className="bg-white antialiased" ref={ref}>
@@ -157,7 +161,7 @@ function CommentSection({ status }) {
               <div className="border-b border-neutral-100">
                 <InputBase
                   value={replyForm.text}
-                  style={{ paddingTop: "10px"}}
+                  style={{ paddingTop: "10px" }}
                   multiline
                   onChange={(event) => {
                     setReplyForm((current) => ({
@@ -182,7 +186,7 @@ function CommentSection({ status }) {
           </div>
         </div>
       )}
-      <div className="max-w-2xl">
+      <div className="w-full">
         {comments != null ? (
           comments.length ? (
             comments.map((comment) => (

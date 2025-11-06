@@ -1,17 +1,16 @@
-import React, { useState } from "react";
 import {
-  ChatBubbleOutline,
   ChatOutlined,
   Favorite,
   FavoriteBorderOutlined,
   LinkOutlined,
-  SensorsOutlined,
+  SensorsOutlined
 } from "@mui/icons-material";
-import { roundUpToOneDecimal } from "../../utils/utils";
-import { useUserContext } from "../../contexts/UserContext";
-import toastMessage from "../../utils/toast";
-import { POST } from "../../utils/request";
-import { useSnackBarContext } from "../../contexts/SnackBarContext";
+import { useState } from "react";
+import toast from "react-hot-toast";
+import { useUserContext } from "../../../contexts/UserContext";
+import { POST } from "../../../utils/request";
+import toastMessage from "../../../utils/toast";
+import { roundUpToOneDecimal } from "../../../utils/utils";
 function StatusInsightBar({
   likes,
   replies,
@@ -29,14 +28,10 @@ function StatusInsightBar({
   const [isLiked, setIsLiked] = useState(
     content.liked_by.includes(user?.user) ? true : false
   );
-  const { setSnackBarContext } = useSnackBarContext();
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(link);
-    setSnackBarContext(() => ({
-      isOpen: true,
-      message: "Link copied",
-    }));
+    toast.success('Link copied')
   };
   const submitReact = (action) => {
     POST({

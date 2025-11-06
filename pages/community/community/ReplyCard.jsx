@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import AutoPlayVideo from "../AutoPlayVideo";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import StatusInsightBar from "./StatusInsightBar";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
@@ -30,7 +29,7 @@ function ReplyCard({ reply }) {
         </div>
         <div className="flex-1 flex-col flex">
           <div className="px-3">
-            <div className="flex-col flex flex-wrap md:gap-1 md:text-lg cursor-pointer"  onClick={() => navigate(`/${reply.user.username}`)}>
+            <div className="flex-col flex flex-wrap md:gap-1 md:text-lg cursor-pointer"  onClick={() => navigate(`/p/${reply.user.username}`)}>
               <p className="font-semibold  text-gray-900 leading-none text-sm hover:underline ">
                 {reply.user.first_name} {reply.user.last_name}
               </p>

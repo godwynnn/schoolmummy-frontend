@@ -1,25 +1,16 @@
-import React, { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
-import { UseStatusesContext } from "../../contexts/community/StatusesContext";
-import CircularLoading from "../../components/CircularLoading";
-import Button from "../../components/Button";
-import { InputBase } from "@mui/material";
-import { styles } from "../../utils/styles";
-import { useUserContext } from "../../contexts/UserContext";
+import { ArrowBackOutlined } from "@mui/icons-material";
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
-import { ArrowBackOutlined, SearchOffOutlined } from "@mui/icons-material";
-import StatusInsightBar from "../../components/community/StatusInsightBar";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { GET, POST } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import CommentCard from "../../components/community/CommentCard";
-import CommentView from "../../components/community/CommentView";
-import { ENDPOINT } from "../../utils/env";
-import { useSnackBarContext } from "../../contexts/SnackBarContext";
+import CircularLoading from "../../components/CircularLoading";
 import LoginCard from "../../components/LoginCard";
-import CommentSection from "../../components/community/CommentSection";
-import StatusBody from "../../components/community/StatusBody";
 import NotFound from "../../components/NotFound";
+import { UseStatusesContext } from "../../contexts/community/StatusesContext";
+import { useUserContext } from "../../contexts/UserContext";
+import { GET } from "../../utils/request";
+import toastMessage from "../../utils/toast";
+import CommentSection from "./community/CommentSection";
+import StatusBody from "./community/StatusBody";
 
 function Status() {
   const [status, setStatus] = useState(null);
