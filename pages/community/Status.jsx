@@ -9,8 +9,8 @@ import { UseStatusesContext } from "../../contexts/community/StatusesContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { GET } from "../../utils/request";
 import toastMessage from "../../utils/toast";
-import CommentSection from "./community/CommentSection";
-import StatusBody from "./community/StatusBody";
+import CommentSection from "./components/CommentSection";
+import StatusBody from "./components/StatusBody";
 
 function Status() {
   const [status, setStatus] = useState(null);

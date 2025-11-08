@@ -2,6 +2,7 @@ import {
   Building2,
   CalendarDays,
   FileQuestion,
+  GraduationCap,
   History,
   IdCard,
   NotebookText,
@@ -37,11 +38,18 @@ export default function ManageSchool() {
       desc: "Class manager - add and remove classes",
     },
     {
-      title: "Classes",
+      title: `${school?.academic_level_name || 'Classes'}`,
       color: "border-green-200",
       icon: School,
       url: `/schools/classes/${schoolId}`,
       desc: "Class manager - add and remove classes",
+    },
+    {
+      title: 'Faculties',
+      color: "border-green-200",
+      icon: GraduationCap,
+      url: `/schools/manage/faculty/${schoolId}`,
+      desc: "Faculty manager - add and remove faculties",
     },
     {
       title: "Subjects",
@@ -90,7 +98,7 @@ export default function ManageSchool() {
       color: "border-gray-200",
       icon: Settings,
       url: `/schools/profile/${schoolId}`,
-      desc: "Change campus profile and other settings",
+      desc: "Change school profile and other settings",
     },
   ];
 

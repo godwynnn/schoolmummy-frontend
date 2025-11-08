@@ -1,4 +1,5 @@
 import { InputBase } from "@mui/material";
+import { MessageCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import useResizeObserver from "use-resize-observer";
@@ -12,11 +13,12 @@ import { ENDPOINT } from "../../utils/env";
 import { GET, POST } from "../../utils/request";
 import { styles } from "../../utils/styles";
 import toastMessage from "../../utils/toast";
-import StatusCard from "./community/StatusCard";
+import StatusCard from "./components/StatusCard";
+import StatusView from "./components/StatusView";
 
 function Community() {
   const { user } = useUserContext();
-  const { ref, width, height } = useResizeObserver();
+  const { ref, width:statusViewWidth, height } = useResizeObserver();
   const [createStatusForm, setCreateStatusForm] = useState({
     comment: "",
     user: user?.user,
@@ -24,7 +26,7 @@ function Community() {
   const { statuses, setStatuses } = UseStatusesContext();
   document.title = "Community - SchoolMummy";
   const { setSnackBarContext } = useSnackBarContext();
-
+  const [activeStatus, setActiveStatus] = useState(null);
   useEffect(() => {
     GET({ url: "/community/all-status" })
       .then((response) => {
@@ -75,13 +77,13 @@ function Community() {
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-                      setStatuses(() => response.statuses);
+          setStatuses(() => response.statuses);
 
           setCreateStatusForm((current) => ({
             ...current,
             comment: "",
           }));
-          toast.success("Status posted")
+          toast.success("Status posted");
         } else if (response["status"] == "error") {
           toast.error(response["error"]);
         }
@@ -91,80 +93,84 @@ function Community() {
         setIsLoading(() => false);
       });
   };
+
   return (
-    <div className="relative " ref={ref}>
-      {user && (
-        <>
-          {/* <div
-            className={`fixed bg-white z-10 md:hidden`}
-            style={{ width: width }}
-          >
-            <div className="border-b border-neutral-200 p-3">
-              <InputBase
-                fullWidth
-                style={{ padding: "5px", ...styles }}
-                className="bg-blue-50 rounded-full"
-                placeholder="Search Community"
-                id="input-with-icon-adornment"
-                startAdornment={
-                  <InputAdornment position="start" className="ml-2">
-                    <SearchOutlined />
-                  </InputAdornment>
-                }
-              />
-            </div>
-          </div> */}
+    <div className="relative lg:grid lg:grid-cols-2">
+      <div className="">
+        {user && (
+          <>
+            <div className="md:p-4 p-2 border-b border-neutral-200 pt-22">
+              <div className="flex flex-row gap-2 ">
+                <div className="">
+                  {user?.avatar ? (
+                    <img
+                      className="md:w-10 md:h-10 w-10 h-10 rounded-full"
+                      src={ENDPOINT + user.avatar}
+                    />
+                  ) : (
+                    <div className="md:w-10 md:h-10 w-10 h-10 rounded-full bg-green-200 text-3xl items-center justify-center flex">
+                      {user?.first_name[0]}
+                    </div>
+                  )}
+                </div>
 
-          <div className="md:p-4 p-2 border-b border-neutral-200 pt-22">
-            <div className="flex flex-row gap-2 ">
-              <div className="">
-                {user?.avatar ? (
-                  <img
-                    className="md:w-10 md:h-10 w-10 h-10 rounded-full"
-                    src={ENDPOINT + user.avatar}
-                  />
-                ) : (
-                  <div className="md:w-10 md:h-10 w-10 h-10 rounded-full bg-green-200 text-3xl items-center justify-center flex">
-                    {user?.first_name[0]}
+                <div className="flex-1">
+                  <div className="border-b border-neutral-200">
+                    <InputBase
+                      style={{ paddingTop: "10px", ...styles }}
+                      multiline
+                      value={createStatusForm.comment}
+                      onChange={(event) => {
+                        setCreateStatusForm((current) => ({
+                          ...current,
+                          comment: event.target.value,
+                        }));
+                      }}
+                      maxRows={10}
+                      placeholder="Share Your Thoughts"
+                      fullWidth
+                    />
                   </div>
-                )}
-              </div>
-
-              <div className="flex-1">
-                <div className="border-b border-neutral-200">
-                  <InputBase
-                    style={{ paddingTop: "10px", ...styles }}
-                    multiline
-                    value={createStatusForm.comment}
-                    onChange={(event) => {
-                      setCreateStatusForm((current) => ({
-                        ...current,
-                        comment: event.target.value,
-                      }));
-                    }}
-                    maxRows={10}
-                    placeholder="Share Your Thoughts"
-                    fullWidth
-                  />
                 </div>
               </div>
+              <div className="flex justify-end mt-3">
+                <Button
+                  text={"Post"}
+                  type={"button"}
+                  onClick={submitCreateStatusForm}
+                  disabled={submitBtnDisabled}
+                />
+              </div>
             </div>
-            <div className="flex justify-end mt-3">
-              <Button
-                text={"Post"}
-                type={"button"}
-                onClick={submitCreateStatusForm}
-                disabled={submitBtnDisabled}
-              />
-            </div>
-          </div>
-        </>
-      )}
-      {statuses != null ? (
-        statuses.map((status) => <StatusCard key={status.id} status={status} />)
-      ) : (
-        <CircularLoading />
-      )}
+          </>
+        )}
+        {statuses != null ? (
+          statuses.map((status) => (
+            <StatusCard
+              setActiveStatus={setActiveStatus}
+              key={status.id}
+              status={status}
+            />
+          ))
+        ) : (
+          <CircularLoading />
+        )}
+      </div>
+      <div
+        className="hidden border-l border-gray-200 lg:block relative"
+        ref={ref}
+      >
+        <div
+          className=" fixed right-0 overflow-auto h-[90%] flex justify-center"
+          style={{ width: statusViewWidth }}
+        >
+          {activeStatus ? (
+            <StatusView status={activeStatus} />
+          ) : (
+            <MessageCircle className="text-gray-200 place-self-center" size={50} />
+          )}
+        </div>
+      </div>
     </div>
   );
 }

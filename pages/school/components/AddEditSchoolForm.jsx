@@ -8,15 +8,17 @@ import InputFileUpload from "../../../components/InputFileUpload";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { ENDPOINT } from "../../../utils/env";
 
-function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
+function AddEditSchoolForm({ onSubmit, setSchoolForm, schoolForm, school }) {
   const countries = Object.entries(getData()).map(([code, country]) => ({
     value: country.name,
-    node: <ReactCountryFlag
-          countryCode={country.code}
-          svg
-          style={{ marginRight: 8 }}
-        />,
-    title:country.name,
+    node: (
+      <ReactCountryFlag
+        countryCode={country.code}
+        svg
+        style={{ marginRight: 8 }}
+      />
+    ),
+    title: country.name,
   }));
   const [btnDisabled, setBtnStatus] = useState(true);
   const { isLoading } = useLoadingContext();
@@ -30,15 +32,29 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
       title: "Semester",
     },
   ];
+  const academic_level_names = [
+    {
+      value: "class",
+      title: "Class (e.g Primary 1)",
+    },
+    {
+      value: "grade",
+      title: "Grade (e.g Grade 1)",
+    },
+    {
+      value: "level",
+      title: "Level (e.g Level 100)",
+    },
+  ];
 
   const session_spans = [
     {
       title: "Cross year (e.g 2024/2025)",
-      value: 'cross',
+      value: "cross",
     },
     {
       title: "Same year",
-      value: 'same',
+      value: "same",
     },
   ];
 
@@ -84,7 +100,7 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
     let emptyFields = 0;
     Object.entries(schoolForm).forEach((entry) => {
       const [key, value] = entry;
-      if (value === '') {
+      if (value === "") {
         emptyFields++;
       }
     });
@@ -134,22 +150,22 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
             }}
           />
         </div>
-        {/* <div className=" mt-4 ">
-                        <Input
-                          type="text"
-                          label={"School Location"}
-                          value={schoolForm.location}
-                          className=""
-                          name="school-location"
-                          required
-                          onChange={(value) => {
-                            setSchoolForm((current) => ({
-                              ...current,
-                              location: value,
-                            }));
-                          }}
-                        />
-                      </div> */}
+        <div className=" mt-4 ">
+          <Input
+            type="text"
+            label={"School Location"}
+            value={schoolForm?.location}
+            className=""
+            name="school-location"
+            required
+            onChange={(value) => {
+              setSchoolForm((current) => ({
+                ...current,
+                location: value,
+              }));
+            }}
+          />
+        </div>
 
         <div className=" mt-4 ">
           <CustomSelect
@@ -171,7 +187,7 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
         </div>
         <div className="mt-4 ">
           <CustomSelect
-          searchable = {true}
+            searchable={true}
             required
             label={"Category"}
             name={"category"}
@@ -209,6 +225,23 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
         <div className="mt-4 ">
           <CustomSelect
             required
+            label={"Preferred hierachy name"}
+            name={"academic_level_name"}
+            id={"academic_level_name"}
+            title={"Select hierachy name"}
+            options={academic_level_names}
+            value={schoolForm.academic_level_name}
+            onChange={(value) => {
+              setSchoolForm((current) => ({
+                ...current,
+                academic_level_name: value,
+              }));
+            }}
+          ></CustomSelect>
+        </div>
+        <div className="mt-4 ">
+          <CustomSelect
+            required
             label={"Academic cycle type"}
             name={"academic_cycle_type"}
             id={"academic_cycle_type"}
@@ -224,7 +257,7 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
             }}
           ></CustomSelect>
         </div>
-                <div className=" mt-4 ">
+        <div className=" mt-4 ">
           <Input
             type="number"
             label={"Academic cycles per year"}
@@ -240,7 +273,7 @@ function AddEditSchoolForm({onSubmit, setSchoolForm, schoolForm, school}) {
             }}
           />
         </div>
-                <div className=" mt-4 ">
+        <div className=" mt-4 ">
           <Input
             type="number"
             label={"Academic cycles per year"}

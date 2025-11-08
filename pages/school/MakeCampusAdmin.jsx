@@ -16,7 +16,7 @@ function MakeCampusAdmin() {
   const { user, setUser } = useUserContext();
   const { campuses } = UseCampusesContext();
   const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
-  const [school, setSchool] = useState(false);
+  const [school, setSchool] = useState(null);
   const [campus, setCampus] = useState(false);
   const [teacherSchoolProfile, setTeacherSchoolProfile] = useState(null);
   const params = useParams();
@@ -30,13 +30,14 @@ function MakeCampusAdmin() {
     school_id: schoolId,
   });
 
+  console.log(teacherSchoolProfile?.teacher_campus_profiles)
   useEffect(() => {
     if (teacherSchoolProfile) {
       setMakeCampusAdminForm((current) => ({
         ...current,
         campus_ids: teacherSchoolProfile?.teacher_campus_profiles
           ?.filter((profile) => profile.is_admin)
-          .map((campus) => campus.campus.id),
+          .map((campus) => campus.campus),
       }));
     }
   }, [teacherSchoolProfile]);
@@ -51,10 +52,10 @@ function MakeCampusAdmin() {
 
 
   useEffect(() => {
-    if (teacherSchoolProfile) {
+    if (teacherSchoolProfile && school) {
       setCampusesList(() =>
-        teacherSchoolProfile.teacher_campus_profiles.map((cp) => {
-          let campus = school.campuses?.find((c) => c.id == cp.campus);
+        teacherSchoolProfile?.teacher_campus_profiles.map((tcp) => {
+          let campus = school.campuses?.find((c) => c.id == tcp.campus);
           return {
             value: campus.id,
             title: campus.name,
@@ -62,7 +63,7 @@ function MakeCampusAdmin() {
         })
       );
     }
-  }, [teacherSchoolProfile]);
+  }, [teacherSchoolProfile, school]);
 
   useEffect(() => {
     submitRequest({
