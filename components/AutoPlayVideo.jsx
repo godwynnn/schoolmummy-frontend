@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const isMobileDevice = () => {
   if (typeof navigator === "undefined") return false;

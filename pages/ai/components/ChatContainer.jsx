@@ -4,13 +4,13 @@ import { Button } from "flowbite-react";
 import { ArrowDownward as ArrowDownwardIcon } from "@mui/icons-material";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
-import { GET, POST } from "../utils/request";
-import toastMessage from "../utils/toast";
-import ChatMessageList from "./ChatMessageList";
-import CircularLoading from "./CircularLoading";
-import ChatInput from "./ChatInput";
-import { ENDPOINT } from "../utils/env";
-import { useUserContext } from "../contexts/UserContext";
+import { POST,GET } from "../../../utils/request";
+import toastMessage from "../../../utils/toast";
+import ChatMessageList from "../../../components/ChatMessageList";
+import CircularLoading from "../../../components/CircularLoading";
+import ChatInput from "../../../components/ChatInput";
+import { ENDPOINT } from "../../../utils/env";
+
 
 const ChatContainer = ({ classroom }) => {
   const { user } = useUserContext();
@@ -105,72 +105,72 @@ const ChatContainer = ({ classroom }) => {
   }, []);
 
   // Poll messages
-  useEffect(() => {
-    if (!classroom) return;
+  // useEffect(() => {
+  //   if (!classroom) return;
 
-    const fetchMessages = () => {
-      GET({
-        url: "/classroom/classroom-messages",
-        params: {
-          classroom_id: classroom.id,
-        },
-      })
-        .then((response) => {
-          if (response.messages) {
-            // If we already have messages and user is not at bottom, compute delta
-            if (messages && !isAtBottom) {
-              const prevLen = Array.isArray(messages) ? messages.length : 0;
-              const newLen = Array.isArray(response.messages)
-                ? response.messages.length
-                : 0;
-              const delta = newLen - prevLen;
-              if (delta > 0) {
-                // Only increment unread when there are *additional* messages
-                setUnreadCount(() => delta);
-              }
-            }
+  //   const fetchMessages = () => {
+  //     GET({
+  //       url: "/classroom/classroom-messages",
+  //       params: {
+  //         classroom_id: classroom.id,
+  //       },
+  //     })
+  //       .then((response) => {
+  //         if (response.messages) {
+  //           // If we already have messages and user is not at bottom, compute delta
+  //           if (messages && !isAtBottom) {
+  //             const prevLen = Array.isArray(messages) ? messages.length : 0;
+  //             const newLen = Array.isArray(response.messages)
+  //               ? response.messages.length
+  //               : 0;
+  //             const delta = newLen - prevLen;
+  //             if (delta > 0) {
+  //               // Only increment unread when there are *additional* messages
+  //               setUnreadCount(() => delta);
+  //             }
+  //           }
 
-            // === preserve your "length check before updating" behavior ===
-            // Only replace local messages when lengths differ (minimally invasive)
-            if (messages) {
-              const prevLen = Array.isArray(messages) ? messages.length : 0;
-              const newLen = Array.isArray(response.messages)
-                ? response.messages.length
-                : 0;
-              if (prevLen < newLen) {
-                setMessages(() => response.messages);
-              }
-              // if same length, we avoid replacing messages to preserve scroll/refs
-            } else {
-              setMessages(() => response.messages);
-            }
+  //           // === preserve your "length check before updating" behavior ===
+  //           // Only replace local messages when lengths differ (minimally invasive)
+  //           if (messages) {
+  //             const prevLen = Array.isArray(messages) ? messages.length : 0;
+  //             const newLen = Array.isArray(response.messages)
+  //               ? response.messages.length
+  //               : 0;
+  //             if (prevLen < newLen) {
+  //               setMessages(() => response.messages);
+  //             }
+  //             // if same length, we avoid replacing messages to preserve scroll/refs
+  //           } else {
+  //             setMessages(() => response.messages);
+  //           }
 
-            // Scroll to bottom only on first load
-            if (!hasScrolledInitially && response.messages.length > 0) {
-              setTimeout(() => {
-                chatRef.current?.scrollTo({
-                  top: chatRef.current.scrollHeight,
-                  behavior: "smooth",
-                });
-                setIsAtBottom(true);
-                setHasScrolledInitially(true);
-              }, 0);
-            }
-          } else if (response.error) {
-            // toastMessage("error", response.error);
-          }
-        })
-        .catch((err) => {
-          // toastMessage("error", err);
-        });
-    };
+  //           // Scroll to bottom only on first load
+  //           if (!hasScrolledInitially && response.messages.length > 0) {
+  //             setTimeout(() => {
+  //               chatRef.current?.scrollTo({
+  //                 top: chatRef.current.scrollHeight,
+  //                 behavior: "smooth",
+  //               });
+  //               setIsAtBottom(true);
+  //               setHasScrolledInitially(true);
+  //             }, 0);
+  //           }
+  //         } else if (response.error) {
+  //           // toastMessage("error", response.error);
+  //         }
+  //       })
+  //       .catch((err) => {
+  //         // toastMessage("error", err);
+  //       });
+  //   };
 
-    // initial fetch + polling
-    fetchMessages();
-    const interval = setInterval(fetchMessages, 5000);
-    return () => clearInterval(interval);
-    // keep messages and isAtBottom in deps so we use latest values when fetchMessages runs
-  }, [classroom, messages, isAtBottom, hasScrolledInitially]);
+  //   // initial fetch + polling
+  //   fetchMessages();
+  //   const interval = setInterval(fetchMessages, 5000);
+  //   return () => clearInterval(interval);
+  //   // keep messages and isAtBottom in deps so we use latest values when fetchMessages runs
+  // }, [classroom, messages, isAtBottom, hasScrolledInitially]);
 
   // Send message (text or file) — keep your original length behavior, but scroll after send
   const sendMessage = () => {

@@ -94,7 +94,7 @@ function EditStudent() {
           }));
           setSchoolProfiles((current) => response.profiles);
           navigate(
-            `/schools/student/profile/${studentProfile.school}/${studentProfile.id}`
+            `/schools/${studentProfile.school}/student/profile/${studentProfile.id}`
           );
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

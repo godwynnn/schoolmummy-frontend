@@ -49,9 +49,9 @@ function Campus() {
   useEffect(() => {
     if (school) {
       setTeachers(
-        (school.teacherProfiles || []).filter((teacher) =>
-          (teacher.teacher_campus_profiles || []).some(
-            (profile) => profile.campus.id == campusId
+        (school.teacher_school_profiles || []).filter((tsp) =>
+          (tsp.teacher_campus_profiles || []).some(
+            (profile) => profile.campus == campusId
           )
         ) || []
       );

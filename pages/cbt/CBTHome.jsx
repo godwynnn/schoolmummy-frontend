@@ -18,9 +18,6 @@ import { submitRequest } from "../../utils/submitRequest";
 import { formatDateTime } from "../../utils/DateTimeFormat";
 import TestCard from "./components/TestCard";
 
-
-
-
 export default function CbtHome() {
   const navigate = useNavigate();
   const [tests, setTests] = useState([]);
@@ -79,9 +76,12 @@ export default function CbtHome() {
         ))}
       </div>
 
-      <TestCard tests={tests}/>
+      {/* My Tests Section */}
+      
+        {/* <TestCard tests={tests}/> */}
+  
 
-    
+
 
       {/* Competitions I Joined Section */}
       <div className="mb-10">

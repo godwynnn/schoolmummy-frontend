@@ -1,7 +1,7 @@
 // routes/MainRoutes.jsx
 import { Route } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
-import { SchoolWrapper } from "../layouts/SchoolWrapper";
+import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import Dashboard from "../pages/dashboard/Dashboard";
 import FeedbackForm from "../pages/FeedbackForm";
 import ForYou from "../pages/school/ForYou";
@@ -10,7 +10,7 @@ export const DashboardRoutes = (
   <>
     <Route
       path="/"
-      element={<Authenticator element={<SchoolWrapper />} />}
+      element={<Authenticator element={<MainLayoutWrapper />} />}
     >
       {/* Teacher/Admin dashboard routes */}
       <Route path="dashboard" element={<Dashboard />} />

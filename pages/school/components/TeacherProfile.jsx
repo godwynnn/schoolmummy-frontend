@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
 import InfoCard from "../../../components/InfoCard";
+import InlineItem from "../../../components/InlineItem";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSchoolProfilesContext } from "../../../contexts/school/SchoolProfilesContext";
@@ -59,7 +60,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
     setIsLoading(() => true);
     submitRequest({
       url: "/academy/remove-teacher",
-      data: { teacher_id: teacher.id, school_id: school.id },
+      data: { teacher_id: teacher.user.id, school_id: school.id },
       method: "DELETE",
       setIsLoading,
       onSuccess: (response) => {
@@ -102,12 +103,15 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               {" "}
               {teacher.user.first_name} {teacher.user.last_name}
             </p>
+            {
+              teacher?.professional_profile.username && 
             <div className="text-center">
               <Button
                 text={"Professional Profile"}
-                to={`/${teacher.user.username}`}
+                to={`/p/${teacher?.professional_profile.username}`}
               />
             </div>
+            }
           </div>
           <div className=" flex flex-col gap-3 mt-5">
             <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
@@ -139,7 +143,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               {schools.length > 1 && (
                 <Button
                   icon={<ArrowForwardOutlined />}
-                  to={`/assign/school/${teacher.id}`}
+                  to={`/assign/school/${teacher.user.id}`}
                   text={`${
                     school ? "Transfer to another School" : "Assign School"
                   }`}
@@ -163,10 +167,10 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               </div>
               <div className={"py-1 mt-5"}>
                 <Button
-                  to={`/schools/assign/campus/${school?.id}/${teacher.id}`}
+                  to={`/schools/assign/campus/${school?.id}/${teacher.user.id}`}
                   text={`${
                     teacherCampusProfiles?.length > 0
-                      ? "Transfer Teacher"
+                      ? "Change campus"
                       : "Assign Campus"
                   }`}
                   className={"py-1 mt-5"}
@@ -189,7 +193,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               {teacherCampusProfiles?.length > 0 ? (
                 <div className={"py-1 mt-5"}>
                   <Button
-                    to={`/schools/assign/class/${school.id}/${teacher.id}`}
+                    to={`/schools/assign/class/${school.id}/${teacher.user.id}`}
                     text={
                       teacherCampusProfiles?.length
                         ? "Change Classes"
@@ -219,7 +223,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               {teacherCampusProfiles?.length ? (
                 <div className={"py-1 mt-5"}>
                   <Button
-                    to={`/schools/assign/subject/${school.id}/${teacher.id}`}
+                    to={`/schools/assign/subject/${school.id}/${teacher.user.id}`}
                     text={
                       teacherSubjects?.length
                         ? "Change Subjects"
@@ -255,11 +259,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
 
                   <div className="flex flex-row flex-wrap gap-1 leading-none">
                     {teacherAdminCampuses.map((acp, _) => (
-                      <div key={acp.campus} className="items-center">
-                        <span className="text-xs text-white rounded-full bg-black px-2 py-1 leading-none flex items-center">
-                          {school.campuses.find((campus) => campus.id == acp.campus).name}
-                        </span>
-                      </div>
+                      <InlineItem item={school.campuses.find((campus) => campus.id == acp.campus).name} key={acp.id}/>
                     ))}
                   </div>
                 </>
@@ -269,7 +269,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               {teacherCampusProfiles?.length ? (
                 <div className={"py-1 mt-5"}>
                   <Button
-                    to={`/schools/make-campus-school/${school.id}/${teacher.id}`}
+                    to={`/schools/make-campus-school/${school.id}/${teacher.user.id}`}
                     text={`${
                       teacherAdminCampuses?.length > 0
                         ? "Change Admin privilege"

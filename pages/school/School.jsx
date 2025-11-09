@@ -59,7 +59,7 @@ function School() {
     {
       label: "Teachers",
       value: "teachers",
-      content: <Teachers teachers={school?.teachers} school={school} />,
+      content: <Teachers teachers={school?.teacher_school_profiles} school={school} />,
     },
     // {
     //   label: "Campuses",
@@ -160,14 +160,14 @@ function School() {
                   />
                   <LargeOverviewCard
                     title={"Teachers"}
-                    number={school?.teachers?.length}
+                    number={school?.teacher_school_profiles?.length}
                     text={
-                      !school?.teachers?.length
+                      !school?.teacher_school_profiles?.length
                         ? "You have not added any teacher."
                         : false
                     }
                     Button={
-                      !school?.teachers?.length ? (
+                      !school?.teacher_school_profiles?.length ? (
                         <Button
                           onClick={() =>
                             setModalStatus(() => ({

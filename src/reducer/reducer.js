@@ -47,19 +47,21 @@ export const ChatSlice = createSlice({
     initialState: chatState,
     reducers: {
         SetQuestionData: (state, action) => {
-            console.log(action.payload.data)
-            state.subject = action.payload.subject
-            state.no_questions = action.payload.no_questions
-            state.class = action.payload.class
-            state.loading = action.payload.loading
-            state.relayed = action.payload.relayed
-            state.prompt_type = action.payload.prompt_type
-
-            if (action.payload.from_ws === true) {
-                console.log('before ', state.data)
-                state.data = [action.payload.data]
-                console.log('after ', state.data)
+            // state.data=[...state.data,action.payload.data]
+            if (action.payload.data === null) {
+                state.data = []
             }
+            else {
+                if (action.payload.data.type === 'chat_message') {
+                    state.data = [...state.data, action.payload.data]
+                } else {
+
+                    state.data = [action.payload.data]
+
+                }
+
+            }
+
 
         }
     }

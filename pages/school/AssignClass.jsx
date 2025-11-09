@@ -7,7 +7,6 @@ import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { ENDPOINT } from "../../utils/env";
 import { POST } from "../../utils/request";
-import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 
 function AssignClass() {
@@ -57,19 +56,26 @@ function AssignClass() {
   }, [school]);
 
   useEffect(() => {
-    submitRequest({
-      url: "/academy/teacher-school-profile",
-      method: "GET",
-      params: { teacher_id: teacherId, school_id: schoolId },
-      setIsLoading,
-      onSuccess: (response) => {
-        setTeacherSchoolProfile(() => response.profile);
-      },
-      onError: (err) => {
-        toastMessage("error", err?.error || "Failed to get teacher profiles");
-      },
-    });
-  }, []);
+    if (school) {
+      setAssignClassForm((current) => ({ ...current, school_id: school.id }));
+      setTeacherSchoolProfile(school.teacher_school_profiles.find((tsp)=>tsp.user.id == teacherId))
+    }
+  }, [school]);
+
+  // useEffect(() => {
+  //   submitRequest({
+  //     url: "/academy/teacher-school-profile",
+  //     method: "GET",
+  //     params: { teacher_id: teacherId, school_id: schoolId },
+  //     setIsLoading,
+  //     onSuccess: (response) => {
+  //       setTeacherSchoolProfile(() => response.profile);
+  //     },
+  //     onError: (err) => {
+  //       toastMessage("error", err?.error || "Failed to get teacher profiles");
+  //     },
+  //   });
+  // }, []);
 
   useEffect(() => {
     if (teacherSchoolProfile) {

@@ -65,22 +65,22 @@ function AddScore({
       onSuccess: (response) => {
         if (response["status"] == "success") {
           toastMessage("success", "Score added successfully");
+
+          setScores((_) => response.scores);
           setAddScoreForm((current) => ({
             ...current,
-            ca: 0,
-            test: 0,
-            mid_term_project: 0,
-            mid_term_exam: 0,
-            final_exam: 0,
+            student_school_profile: "",
+            scores: school.test_types.reduce((acc, t) => {
+              acc[t.code] = 0;
+              return acc;
+            }, {}),
           }));
-          setScores((_) => response.scores);
-          setSelectedStudent(() => []);
-          setStudentsList(() =>
-            students.map((student) => ({
-              value: student.id,
-              title: `${student.user.first_name} ${student.user.last_name}`,
-            }))
-          );
+          // setStudentsList(() =>
+          //   students.map((student) => ({
+          //     value: student.id,
+          //     title: `${student.user.first_name} ${student.user.last_name}`,
+          //   }))
+          // );
         } else if (response.error) {
           toastMessage("error", response["error"]);
         }
@@ -125,33 +125,35 @@ function AddScore({
         </div>
       </div>
       <div className="grid grid-cols-2  md:grid-cols-3 gap-3 mt-3">
-        {school.test_types?.sort((a,b)=>a.code.localeCompare(b.code)).map((st) => (
-          <div>
-            <label
-              for="mid_term_project"
-              title="Mid-Term Project"
-              className="block mb-2 text-sm font-medium text-gray-900 "
-            >
-              {st.code}
-            </label>
-            <Input
-              type={"number"}
-              value={addScoreForm?.scores[st.code]}
-              onChange={(value) =>
-                setAddScoreForm((current) => {
-                  let code = st.code;
-                  return {
-                    ...current,
-                    scores: {
-                      ...current.scores,
-                      [code]: Number(value),
-                    },
-                  };
-                })
-              }
-            />
-          </div>
-        ))}
+        {school.test_types
+          ?.sort((a, b) => a.code.localeCompare(b.code))
+          .map((st) => (
+            <div>
+              <label
+                for="mid_term_project"
+                title="Mid-Term Project"
+                className="block mb-2 text-sm font-medium text-gray-900 "
+              >
+                {st.code}
+              </label>
+              <Input
+                type={"number"}
+                value={addScoreForm?.scores[st.code]}
+                onChange={(value) =>
+                  setAddScoreForm((current) => {
+                    let code = st.code;
+                    return {
+                      ...current,
+                      scores: {
+                        ...current.scores,
+                        [code]: Number(value),
+                      },
+                    };
+                  })
+                }
+              />
+            </div>
+          ))}
 
         {/* <div className="">
           <label
@@ -233,7 +235,7 @@ function AddScore({
       </div>
 
       <div className="text-center pt-6 space-x-3 rtl:space-x-reverse border-t mt-5 border-gray-200 rounded-b ">
-      <Button text={"Save Score"} disabled={btnDisabled} type="submit" />
+        <Button text={"Save Score"} disabled={btnDisabled} type="submit" />
       </div>
     </form>
   );

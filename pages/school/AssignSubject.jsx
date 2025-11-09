@@ -8,7 +8,6 @@ import { UseCampusesContext } from "../../contexts/school/CampusesContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { ENDPOINT } from "../../utils/env";
 import { POST } from "../../utils/request";
-import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 
 function AssignSubject() {
@@ -34,51 +33,60 @@ function AssignSubject() {
   });
 
   useEffect(() => {
-    if (school) {
+    if (school && teacherSchoolProfile) {
       setCampusesList(() =>
-        teacherSchoolProfile.teacher_campus_profiles?.map((cp) =>{
-           let campus = school.campuses?.find((c) => c.id == cp.campus)
-           return ({
-          value: campus.id,
-          title: campus.name,
-        })})
+        teacherSchoolProfile.teacher_campus_profiles?.map((cp) => {
+          let campus = school.campuses?.find((c) => c.id == cp.campus);
+          return {
+            value: campus.id,
+            title: campus.name,
+          };
+        })
       );
     }
-  }, [school]);
+  }, [school, teacherSchoolProfile]);
+
+  // useEffect(() => {
+  //   submitRequest({
+  //     url: "/academy/teacher-school-profile",
+  //     method: "GET",
+  //     params: { teacher_id: teacherId, school_id: schoolId },
+  //     setIsLoading,
+  //     onSuccess: (response) => {
+  //       setTeacherSchoolProfile(() => response.profile);
+  //     },
+  //     onError: (err) => {
+  //       toastMessage("error", err?.error || "Failed to get teacher profiles");
+  //     },
+  //   });
+  // }, []);
 
   useEffect(() => {
-    submitRequest({
-      url: "/academy/teacher-school-profile",
-      method: "GET",
-      params: { teacher_id: teacherId, school_id: schoolId },
-      setIsLoading,
-      onSuccess: (response) => {
-        setTeacherSchoolProfile(() => response.profile);
-      },
-      onError: (err) => {
-        toastMessage("error", err?.error || "Failed to get teacher profiles");
-      },
-    });
-  }, []);
-
-  useEffect(() => {
-    if (schoolProfiles && teacherSchoolProfile) {
+    if (schoolProfiles) {
       setSchool(() =>
         schoolProfiles.find((profile, _) => profile.id == schoolId)
       );
     }
-  }, [schoolProfiles, teacherSchoolProfile]);
+  }, [schoolProfiles]);
 
   useEffect(() => {
     if (school) {
-      setAssignSubjectForm((current) => ({ ...current, school_id: school.id }));
+          setTeacherSchoolProfile(
+        school.teacher_school_profiles.find((tsp) => tsp.user.id == teacherId)
+      );
+
+      setAssignSubjectForm((current) => ({ ...current, school_id: schoolId }));
     }
   }, [school]);
 
   useEffect(() => {
     if (teacherSchoolProfile) {
       let classesList = [];
-      for (let i = 0; i < teacherSchoolProfile.teacher_class_profiles.length; i++) {
+      for (
+        let i = 0;
+        i < teacherSchoolProfile.teacher_class_profiles.length;
+        i++
+      ) {
         classesList.push({
           value: teacherSchoolProfile.teacher_class_profiles[i].class.id,
           title: `${teacherSchoolProfile.teacher_class_profiles[i].class.name}`,
@@ -90,13 +98,9 @@ function AssignSubject() {
 
   useEffect(() => {
     if (teacherSchoolProfile) {
-      setAssignSubjectForm((current) => ({
-        ...current,
-        teacher_id: teacherSchoolProfile.id,
-      }));
-
       setTeacherClasses((current) =>
-        school.teacher_campus_profiles?.find((profile) => profile.campus == assignSubjectForm.campus_id)
+        school.teacher_campus_profiles
+          ?.find((profile) => profile.campus == assignSubjectForm.campus_id)
           ?.teacher_class_profiles.map((clp) => ({
             value: clp.class.id,
             title: clp.class.name,
@@ -158,7 +162,7 @@ function AssignSubject() {
           toastMessage("success", "Subjects assigned successfully");
           setSchoolProfiles((current) => response.profiles);
           navigate(
-            `/schools/teacher/profile/${school.id}/${teacherSchoolProfile.id}`
+            `/schools/teacher/profile/${schoolId}/${teacherId}`
           );
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

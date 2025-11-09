@@ -1,26 +1,24 @@
-import React, { useState, useEffect, useLayoutEffect } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
-  PlusCircle,
-  Edit,
-  Trash2,
-  Save,
-  X,
-  Loader2,
   Brain,
-  Telescope
+  Edit,
+  Loader2,
+  PlusCircle,
+  Save,
+  Telescope,
+  Trash2,
+  X
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useLayoutEffect, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import {
-  fetchQuestions,
   createQuestion,
-  updateQuestion,
   deleteQuestion,
+  fetchQuestions,
   syncQuestions,
-  createAIQuestion,
+  updateQuestion
 } from "../../../src/services/questionService";
 import { submitRequest } from "../../../utils/submitRequest";
-import { useParams } from "react-router-dom";
-import { useNavigate,useLocation } from 'react-router-dom';
 
 
 export default function QuestionBank({ testId = 1 }) {
@@ -92,7 +90,7 @@ export default function QuestionBank({ testId = 1 }) {
       return
       
     }
-    console.log(newQuestion)
+    // console.log(newQuestion)
     // if (!newQuestion.text.trim()) return;
     const saved = await createQuestion(testId, newQuestion);
     console.log(saved)

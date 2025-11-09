@@ -40,20 +40,20 @@ function AssignSchool() {
   });
 
   useEffect(() => {
-    if (schools) {
+    if (schoolProfiles) {
       let schoolList = [];
-      schools.map((school, _) =>
+      schoolProfiles.map((school, _) =>
         schoolList.push({ value: school.id, title: school.name })
       );
       setSchoolList(() => ({ options: schoolList }));
     }
-  }, [schools]);
+  }, [schoolProfiles]);
 
   useEffect(() => {
     if (assignSchoolForm.school_id) {
       setCampusesList(() => ({ options: [] }));
       let campusesList = [];
-      schools
+      schoolProfiles
         .filter((school, _) => school.id == assignSchoolForm.school_id)[0]
         .campuses.map((campus, _) =>
           campusesList.push({ value: campus.id, title: campus.name })
@@ -90,18 +90,18 @@ function AssignSchool() {
   useEffect(() => {
     if (teachers) {
       setTeacher(
-        () => teachers.filter((teacher, _) => teacher.id == teacherId)[0]
+        () => teachers.filter((teacher, _) => teacher.user.id == teacherId)[0]
       );
     }
   }, [teachers]);
 
   useEffect(() => {
-    if (schools && teacher) {
+    if (schoolProfiles && teacher) {
       setSchool(
-        () => schools.filter((school, _) => school.id == teacher.school)[0]
+        () => schoolProfiles.filter((school, _) => school.id == teacher.school)[0]
       );
     }
-  }, [schools]);
+  }, [schoolProfiles]);
 
   useEffect(() => {
     if (teacher) {
@@ -144,7 +144,7 @@ function AssignSchool() {
         if (response["status"] == "success") {
           toastMessage("success", "School assigned successfully");
           setSchoolProfiles((current) => response.profiles);
-          navigate(`/assign/campus/${school.id}/${teacher.id}`,{replace:true});
+          navigate(`/assign/campus/${school.id}/${teacher.user.id}`,{replace:true});
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

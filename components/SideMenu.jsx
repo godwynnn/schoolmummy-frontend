@@ -6,10 +6,11 @@ function SideMenu({ menuItems }) {
   return (
     <ul className="flex flex-col gap-1 p-0 w-max">
       {menuItems?.map((item, index) => {
-        // Exact or partial match (you can adjust this logic)
         const isActive =
-          pathname.toLowerCase() === item.to.toLowerCase() ||
-          pathname.toLowerCase().startsWith(item.to.toLowerCase());
+          item.to === "/"
+            ? pathname === "/"
+            : pathname.toLowerCase().startsWith(item.to.toLowerCase());
+
         const Icon = item.icon;
 
         return (
@@ -33,9 +34,11 @@ function SideMenu({ menuItems }) {
               >
                 {item.title}
               </span>
-              {
-                item.to.includes('comingsoon') ? <span className="absolute text-teal-600 bottom-0 font-normal right-4 text-[8px]">coming soon</span> : ''
-              }
+              {item.to.includes("comingsoon") && (
+                <span className="absolute text-teal-600 bottom-0 font-normal right-4 text-[8px]">
+                  coming soon
+                </span>
+              )}
             </Link>
           </li>
         );

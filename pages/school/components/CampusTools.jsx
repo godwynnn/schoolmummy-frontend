@@ -1,7 +1,9 @@
-import { DirectionsWalk, SettingsOutlined } from "@mui/icons-material";
-import { Link } from "react-router-dom";
+import { Footprints, IdCard, Settings } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import ClickableCard from "../../../components/ClickableCard";
 
 function CampusTools({ campus, school }) {
+  const navigate = useNavigate()
   const tools = [
     // {
     //   title: "Report PINs",
@@ -13,20 +15,20 @@ function CampusTools({ campus, school }) {
     {
       title: "Attendance",
       color: "border-purple-200",
-      icon: <DirectionsWalk className="text-purple-600" />,
+      icon: Footprints,
       url: `/schools/campus/manage/attendance/${school.id}/${campus.id}`,
       desc:"Manage campus attendance settings and records"
     },
-    // {
-    //   title: "Class Manager",
-    //   color: "border-green-200",
-    //   icon: <PeopleOutlined className="text-green-600" />,
-    //   url: `/schools/campus/manage/attendance/${school.id}/${campus.id}`,
-    //   desc:"Class manager - add and remove classes"
-    // },
+    {
+      title: "ID Cards",
+      color: "border-green-200",
+      icon: IdCard,
+      url: `/schools/campus/manage/cards/${school.id}/${campus.id}`,
+      desc:"ID manager - View and download teacher and student ID cards"
+    },
     {
       title: "Settings",
-      icon: <SettingsOutlined className="text-gray-600" />,
+      icon: Settings,
       url: `/schools/campus/manage/settings/${school.id}/${campus.id}`,
       color:'border-gray-200',
       desc:"Change campus profile and other settings"
@@ -34,19 +36,10 @@ function CampusTools({ campus, school }) {
   ];
   return (
     <div>
-      <div className="grid md:grid-cols-3 gap-5 max-w-7xl mx-auto">
+      <div className="grid md:grid-cols-3 gap-5">
         {tools.map((tool, idx) => (
-            <Link
-              to={tool.url}
-              key={idx}
-              className={`relative p-4 rounded-2xl hover:scale-101 transition-transform duration-300 border bg-neutral-50 hover:bg-neutral-100 ${tool.color ? tool.color : 'border-neutral-200'}`}
-            >
-              <p className=""> {tool.icon}</p>
-              <h3 className="text-lg font-semibold text-gray-800">
-                {tool.title}
-              </h3>
-              <p className="text-gray-600 text-xs">{tool.desc}</p>
-            </Link>
+            
+          <ClickableCard idx={idx} onClick={()=>navigate(tool.url)} item={tool} />
         ))}
       </div>
     </div>

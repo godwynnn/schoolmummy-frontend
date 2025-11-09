@@ -10,6 +10,7 @@ function Input({
   disabled,
   onChange,
   id,
+  placeholder,
   name,
   type,
   required,
@@ -106,7 +107,7 @@ function Input({
           name={name}
           required={required}
           autoComplete={autoComplete}
-          rows={5}
+          // rows={5}
           error={showError}
           helperText={showError ? `${label} is required` : ""}
           InputLabelProps={InputLabelProps}
@@ -166,6 +167,7 @@ function Input({
           disabled={disabled}
           type={currentType || "text"}
           label={label}
+          placeholder={placeholder}
           variant="outlined"
           size="small"
           fullWidth

@@ -9,7 +9,6 @@ import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesCo
 import { useUserContext } from "../../contexts/UserContext";
 import { ENDPOINT } from "../../utils/env";
 import { POST } from "../../utils/request";
-import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 
 function AssignCampus() {
@@ -61,6 +60,8 @@ function AssignCampus() {
 
   useEffect(() => {
     if (school) {
+            setTeacherSchoolProfile(school.teacher_school_profiles.find((tsp)=>tsp.user.id == teacherId))
+
       let campusesList = [];
       school.campuses
         .filter((campus, _) => campus.school == schoolId)
@@ -71,20 +72,20 @@ function AssignCampus() {
     }
   }, [school]);
 
-    useEffect(() => {
-      submitRequest({
-        url: "/academy/teacher-school-profile",
-        method: "GET",
-        params: { teacher_id: teacherId,school_id:schoolId },
-        setIsLoading,
-        onSuccess: (response) => {
-          setTeacherSchoolProfile(() => response.profile);
-        },
-        onError: (err) => {
-          toastMessage("error", err?.error || "Failed to get teacher profiles");
-        },
-      });
-    }, []);
+    // useEffect(() => {
+    //   submitRequest({
+    //     url: "/academy/teacher-school-profile",
+    //     method: "GET",
+    //     params: { teacher_id: teacherId,school_id:schoolId },
+    //     setIsLoading,
+    //     onSuccess: (response) => {
+    //       setTeacherSchoolProfile(() => response.profile);
+    //     },
+    //     onError: (err) => {
+    //       toastMessage("error", err?.error || "Failed to get teacher profiles");
+    //     },
+    //   });
+    // }, []);
 
   const navigate = useNavigate();
 
@@ -118,7 +119,7 @@ function AssignCampus() {
         if (response["status"] == "success") {
           toastMessage("success", "Campus assigned successfully");
           setSchoolProfiles((current) => response.profiles);
-          navigate(`/schools/assign/class/${schoolId}/${teacherSchoolProfile.id}`);
+          navigate(`/schools/assign/class/${schoolId}/${teacherSchoolProfile.user.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

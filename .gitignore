@@ -19,9 +19,11 @@ dist-ssr
 .DS_Store
 *.suo
 *.ntvs*
+*.env*
 *.njsproj
 *.sln
 *.sw?
 .vercel
 .env.development
+.env.production
 certs/

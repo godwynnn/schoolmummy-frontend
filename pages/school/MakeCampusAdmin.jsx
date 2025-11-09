@@ -26,8 +26,8 @@ function MakeCampusAdmin() {
   const [teacherAdminCampuses, setTeacherAdminCampuses] = useState("");
   const [makeCampusAdminForm, setMakeCampusAdminForm] = useState({
     campus_ids: "",
-    teacher_id: "",
-    school_id: "",
+    teacher_id: teacherId,
+    school_id: schoolId,
   });
 
   useEffect(() => {
@@ -49,22 +49,6 @@ function MakeCampusAdmin() {
     }
   }, [schoolProfiles]);
 
-  useEffect(() => {
-    if (school) {
-      setMakeCampusAdminForm((current) => ({
-        ...current,
-        school_id: school.id,
-      }));
-    }
-  }, [school]);
-  useEffect(() => {
-    if (teacherSchoolProfile) {
-      setMakeCampusAdminForm((current) => ({
-        ...current,
-        teacher_id: teacherSchoolProfile.id,
-      }));
-    }
-  }, [teacherSchoolProfile]);
 
   useEffect(() => {
     if (teacherSchoolProfile) {
@@ -127,7 +111,7 @@ function MakeCampusAdmin() {
           toastMessage("success", "Admin Privilege changed successfully");
           setSchoolProfiles((current) => response.profiles);
           navigate(
-            `/schools/teacher/profile/${school.id}/${teacherSchoolProfile.id}`
+            `/schools/teacher/profile/${schoolId}/${teacherId}`
           );
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

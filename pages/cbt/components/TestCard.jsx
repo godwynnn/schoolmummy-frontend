@@ -1,7 +1,7 @@
 import { formatDateTime } from "../../../utils/DateTimeFormat"
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom"
 export default function TestCard({tests}) {
-  const navigate = useNavigate();
+  const navigate=useNavigate()
   return (
     <>
     <div className="mb-10">
@@ -21,7 +21,7 @@ export default function TestCard({tests}) {
                 return(
                 <div
                   key={i}
-                  onClick={() => { navigate(`test/${test.id}`)}}
+                  onClick={() => navigate(`test/${test.id}`)}
                   className="cursor-pointer bg-white shadow-md rounded-2xl p-5 border border-teal-100 hover:shadow-lg hover:bg-teal-50 transition"
                 >
                   <div className="flex items-center space-x-3 mb-3">

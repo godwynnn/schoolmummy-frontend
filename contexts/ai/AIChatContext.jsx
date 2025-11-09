@@ -2,7 +2,7 @@ import { createContext, useContext, useState, useLayoutEffect, useRef, useEffect
 import { GET } from "../../utils/request";
 import { submitRequest } from "../../utils/submitRequest";
 import { w3cwebsocket } from 'websocket';
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch,useSelector } from "react-redux";
 import { ChatAction } from "../../src/reducer/reducer";
 import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
@@ -16,17 +16,17 @@ export const AIChatContext = createContext();
 export default function AIChatContextProvider({ children }) {
     const [roomName, setRoomName] = useState('')
     const ws = useRef(null)
-    const [startChatting, setStartChatting] = useState(false)
-    const [chatMessage, setChatMessage] = useState({})
-    const [chatHistory, setChatHistory] = useState(false)
-    const dispatch = useDispatch()
-    const chatData = useSelector((state) => state.chatreducer)
-
+    const [startChatting,setStartChatting]=useState(false)
+    const [chatMessage,setChatMessage]=useState({})
+    const [chatHistory,setChatHistory]=useState(false)
+    const dispatch=useDispatch()
+    const chatData=useSelector((state)=>state.chatreducer)
+   
 
 
     const FetchRoomName = async () => {
         const res = await submitRequest({
-            url: '/ai/room-name',
+            url:'/ai/room-name',
             method: 'GET',
         })
 
@@ -35,7 +35,7 @@ export default function AIChatContextProvider({ children }) {
         }
 
     }
-
+    
     useEffect(() => {
         if (roomName) {
             ws.current = new w3cwebsocket(`${WS_ENDPOINT}${roomName}/`)
@@ -50,18 +50,18 @@ export default function AIChatContextProvider({ children }) {
 
                 // console.log(message)
 
-                dispatch(ChatAction.SetQuestionData({ 'data': message, type: message.type }))
+                if (message.type === 'chat_message') {
+                    dispatch(ChatAction.SetQuestionData({'data':message,type:message.type}))
 
-                setChatMessage(message)
-                // setStartChatting(true)
+                    setChatMessage(message)
+                    // setStartChatting(true)
+                
+                }else{
+                    dispatch(ChatAction.SetQuestionData({'data':message,type:message.type}))
 
+                    setChatMessage(message)
 
-                // else{
-                //     dispatch(ChatAction.SetQuestionData({'data':message,type:message.type}))
-
-                //     setChatMessage(message)
-
-                // }
+                }
             }
         }
 
@@ -69,16 +69,16 @@ export default function AIChatContextProvider({ children }) {
 
 
 
+    
 
-
-    const SendChatData = (e, newMessage) => {
+    const SendChatData=(e,newMessage)=>{
         e.preventDefault()
-        ws.current.send(
+         ws.current.send(
             JSON.stringify({
                 'message': newMessage,
-                'room_name': roomName
+                'room_name':roomName
 
-
+  
             })
         )
 
@@ -86,10 +86,8 @@ export default function AIChatContextProvider({ children }) {
 
 
     return (
-        <AIChatContext.Provider value={{
-            FetchRoomName, setRoomName, roomName,
-            SendChatData, startChatting, chatMessage, setStartChatting, ws, setChatHistory
-        }}>
+        <AIChatContext.Provider value={{ FetchRoomName, setRoomName, roomName,
+        SendChatData,startChatting,chatMessage,setStartChatting,ws,setChatHistory }}>
             {children}
         </AIChatContext.Provider>
     )

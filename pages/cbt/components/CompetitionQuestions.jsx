@@ -248,7 +248,7 @@ useEffect(() => {
   }
 
   const q = questions[currentIndex];
-  const selected = TestData.answers[q.id];
+  const selected = TestData.answer[q.id];
   // console.log(q)
   // console.log(selected)
 

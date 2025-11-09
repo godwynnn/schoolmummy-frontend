@@ -1,35 +1,17 @@
 import { Route } from "react-router-dom";
+import AccountLayoutWrapper from "../layouts/AccountLayoutWrapper";
 import Authenticator from "../layouts/Authenticator";
+import Billing from "../pages/account/billing/Billing";
+import Upgrade from "../pages/account/billing/Upgrade";
 import ComingSoon from "../pages/ComingSoon";
 import PageNotFound from "../pages/PageNotFound";
-import AccountLayoutWrapper from "../layouts/AccountLayoutWrapper";
-import Billing from "../pages/account/billing/Billing";
-import EditProfile from "../pages/account/profile/EditProfile";
-import ChangePassword from "../pages/account/security/ChangePassword";
-import UploadProfilePicture from "../pages/account/profile/UploadProfilePicture";
-import ChangeEmail from "../pages/account/security/ChangeEmail";
-import ProfileConfirmCode from "../pages/account/security/ProfileConfirmCode";
-import ProfileSetNewPassword from "../pages/account/security/ProfileSetNewPassword";
-import ProfileSetNewEmail from "../pages/account/security/ProfileSetNewEmail";
-import Profile from "../pages/account/profile/Profile";
-import Upgrade from "../pages/account/billing/Upgrade";
 
 const AccountRoutes = (
   <Route
     path="/account"
     element={<Authenticator element={<AccountLayoutWrapper />} />}
   >
-    <Route path="profile">
-      <Route index element={<Profile />} />
-      <Route path="edit" element={<EditProfile />} />
-      <Route path="password/change" element={<ChangePassword />} />
-      <Route path="upload-avatar" element={<UploadProfilePicture />} />
-      <Route path="email/change" element={<ChangeEmail />} />
-      <Route path="confirm-code" element={<ProfileConfirmCode />} />
-      <Route path="password/set" element={<ProfileSetNewPassword />} />
-      <Route path="email/set" element={<ProfileSetNewEmail />} />
-    </Route>
-      <Route path="choose-plan" element={<Upgrade />} />
+    <Route path="choose-plan" element={<Upgrade />} />
     <Route path="billing" element={<Billing />} />
     <Route path="comingsoon" element={<ComingSoon />} />
     <Route path="*" element={<PageNotFound />} />
