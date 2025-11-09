@@ -32,7 +32,7 @@ function AddEditSchoolForm({ onSubmit, setSchoolForm, schoolForm, school }) {
       title: "Semester",
     },
   ];
-  const academic_level_names = [
+  const academic_class_names = [
     {
       value: "class",
       title: "Class (e.g Primary 1)",
@@ -42,8 +42,8 @@ function AddEditSchoolForm({ onSubmit, setSchoolForm, schoolForm, school }) {
       title: "Grade (e.g Grade 1)",
     },
     {
-      value: "level",
-      title: "Level (e.g Level 100)",
+      value: "class",
+      title: "class (e.g class 100)",
     },
   ];
 
@@ -226,15 +226,15 @@ function AddEditSchoolForm({ onSubmit, setSchoolForm, schoolForm, school }) {
           <CustomSelect
             required
             label={"Preferred hierachy name"}
-            name={"academic_level_name"}
-            id={"academic_level_name"}
+            name={"academic_class_name"}
+            id={"academic_class_name"}
             title={"Select hierachy name"}
-            options={academic_level_names}
-            value={schoolForm.academic_level_name}
+            options={academic_class_names}
+            value={schoolForm.academic_class_name}
             onChange={(value) => {
               setSchoolForm((current) => ({
                 ...current,
-                academic_level_name: value,
+                academic_class_name: value,
               }));
             }}
           ></CustomSelect>
