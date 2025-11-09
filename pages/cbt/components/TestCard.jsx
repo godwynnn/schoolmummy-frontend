@@ -1,5 +1,7 @@
 import { formatDateTime } from "../../../utils/DateTimeFormat"
+import { useNavigate } from "react-router-dom"
 export default function TestCard({tests}) {
+  const navigate=useNavigate()
   return (
     <>
     <div className="mb-10">

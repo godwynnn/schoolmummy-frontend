@@ -9,6 +9,7 @@ import { formatDateTime } from "../../../utils/DateTimeFormat";
 const TestList = ({tests}) => {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
+  console.log(tests)
 
 
   useEffect(()=>{

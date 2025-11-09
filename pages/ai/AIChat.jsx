@@ -1,5 +1,5 @@
 import { Send } from "lucide-react";
-import { useState } from "react";
+import { useState,useRef,useLayoutEffect } from "react";
 import useResizeObserver from "use-resize-observer";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
@@ -8,19 +8,82 @@ import { useContext } from "react";
 import AIChatContextProvider from "../../contexts/ai/AIChatContext";
 import { AIChatContext } from "../../contexts/ai/AIChatContext";
 import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { w3cwebsocket } from 'websocket';
+import { useDispatch,useSelector } from "react-redux";
+import { ChatAction } from "../../src/reducer/reducer";
+
+let WS_ENDPOINT = import.meta.env.VITE_APP_WS_ENDPOINT;
+
 
 export default function AIChat() {
   const { ref: chatUI, width: chatUIWidth } = useResizeObserver();
   const [newMessage, setNewMessage] = useState({
     text: "",
   });
-  const {FetchRoomName,setRoomName,roomName}=useContext(AIChatContext)
+  // const ws = useRef(null)
+  const navigate=useNavigate()
+  const chatData=useSelector((state)=>state.chatreducer)
+  const dispatch=useDispatch()
+
+  const { FetchRoomName, setRoomName, roomName,
+    startChatting,chatMessage,setStartChatting,ws,setChatHistory } = useContext(AIChatContext)
+
+
+
+  useEffect(() => {
+    FetchRoomName()
+  }, [])
 
 
 
   useEffect(()=>{
-    FetchRoomName()
+     dispatch(ChatAction.SetQuestionData({data:null}))
   },[])
+
+  const SendChatData = (e, newMessage) => {
+    e.preventDefault()
+    setChatHistory(false)
+    
+    ws.current.send(
+      JSON.stringify({
+        'message': newMessage,
+        'room_name': roomName
+
+      })
+    )
+    dispatch(ChatAction.SetQuestionData({
+      data:{message:newMessage,type:'chat_message',sender:'user'}}))
+     navigate(`/c/${roomName}`)
+
+  }
+
+  // useLayoutEffect(() => {
+  //   if (roomName) {
+  //     ws.current = new w3cwebsocket(`${WS_ENDPOINT}${roomName}/?chat_history=${false}`)
+
+  //     ws.current.onopen = () => {
+  //       console.log('open')
+  //     }
+  //     ws.current.onmessage = (event) => {
+
+  //       const message = JSON.parse(event.data)
+
+  //       console.log(message)
+
+  //       if (message.type === 'chat_message') {
+
+  //           navigate(`/c/${roomName}`,{state:{message:message}})
+
+  //       }
+  //     }
+  //   }
+
+  // }, [roomName])
+
+
+
+
 
 
   const sendMessage = () => {
@@ -99,12 +162,12 @@ export default function AIChat() {
         <>
           <div className="md:p-2 p-2 fixed z-10" style={{ width: chatUIWidth }}>
             <div className="flex items-center justify-between ">
-              
-                <div className="text-lg font-semibold">
-                  <img src="/images/wordmark.png" className="w-32" />
-                </div>
-                  <HistorySideBar />
-              
+
+              <div className="text-lg font-semibold">
+                <img src="/images/wordmark.png" className="w-32" />
+              </div>
+              <HistorySideBar />
+
             </div>
 
             <div className="flex flex-col items-center justify-center h-screen px-4">
@@ -120,7 +183,7 @@ export default function AIChat() {
               {/* Input Field */}
               <form
                 className="flex items-center w-full max-w-xl gap-2 border border-white/10 bg-[#0b1220]/70 p-2 rounded-2xl shadow-lg backdrop-blur-md"
-                onSubmit={(e) => sendMessage()}
+                onSubmit={(e) => SendChatData(e, newMessage)}
               >
                 <input
                   type="text"
@@ -132,6 +195,7 @@ export default function AIChat() {
                 <button
                   type="submit"
                   className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-r from-[#7c5cff] to-[#5ac8fa] text-white shadow-md transition hover:opacity-90"
+
                 >
                   <Send className="h-5 w-5" />
                 </button>
