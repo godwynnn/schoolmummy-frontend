@@ -34,7 +34,7 @@ const CompetitionQuestions = () => {
 
  
 
-// console.log(TestData)
+
 
 useEffect(() => {
   if (questions) {

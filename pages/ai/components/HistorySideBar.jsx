@@ -2,6 +2,13 @@ import Box from "@mui/material/Box";
 import SwipeableDrawer from "@mui/material/SwipeableDrawer";
 import { History } from "lucide-react";
 import * as React from "react";
+import { submitRequest } from "../../../utils/submitRequest";
+import { Link, NavLink } from "react-router-dom";
+import { useContext } from "react";
+import { AIChatContext } from "../../../contexts/ai/AIChatContext";
+import { useParams } from 'react-router-dom';
+
+
 
 export default function HistorySideBar({ menuItems }) {
   const [state, setState] = React.useState({
@@ -10,6 +17,29 @@ export default function HistorySideBar({ menuItems }) {
     bottom: false,
     right: false,
   });
+  const { id } = useParams();
+  const [chats, setChats] = React.useState([])
+  const { FetchRoomName, setRoomName, roomName,
+      startChatting,chatMessage,setStartChatting,ws,setChatHistory } = useContext(AIChatContext)
+
+  React.useEffect(() => {
+    const res = submitRequest({
+      url: '/ai/chats',
+      method: 'GET',
+      onSuccess: (response) => {
+        setChats(response.data)
+      }
+    })
+
+
+  }, [])
+
+
+  React.useEffect(()=>{
+    // setChatHistory(true);
+    setRoomName(id)
+
+  },[id])
 
   const toggleDrawer = (anchor, open) => (event) => {
     if (
@@ -23,14 +53,22 @@ export default function HistorySideBar({ menuItems }) {
     setState({ ...state, [anchor]: open });
   };
 
-  const list = (anchor) => (
+  const list = (anchor, chats) => (
     <Box
       sx={{ width: anchor === "top" || anchor === "bottom" ? "auto" : 250 }}
       role="presentation"
       onClick={toggleDrawer(anchor, false)}
       onKeyDown={toggleDrawer(anchor, false)}
     >
-      <div>Some History</div>
+      <div>LOGO</div>
+      {chats.map((val,idx) => {
+        return (
+          <Link key={idx}  to={`/c/${val.id}`}>
+            <p>{val.chats[0].prompt}</p>
+          </Link>
+        )
+      })}
+
     </Box>
   );
 
@@ -50,7 +88,7 @@ export default function HistorySideBar({ menuItems }) {
           onOpen={toggleDrawer("right", true)}
           className=""
         >
-          {list("left")}
+          {list("left", chats)}
         </SwipeableDrawer>
       </React.Fragment>
     </div>
