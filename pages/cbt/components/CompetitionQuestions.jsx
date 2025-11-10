@@ -34,7 +34,7 @@ const CompetitionQuestions = () => {
 
  
 
-// console.log(TestData)
+
 
 useEffect(() => {
   if (questions) {
@@ -248,7 +248,7 @@ useEffect(() => {
   }
 
   const q = questions[currentIndex];
-  const selected = TestData.answer[q.id];
+  const selected = TestData.answers[q.id];
   // console.log(q)
   // console.log(selected)
 

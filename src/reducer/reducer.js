@@ -39,6 +39,7 @@ const chatState = {
     relayed: null,
     prompt_type: 'question',
     data: [],
+    loading:false
 }
 
 
@@ -54,9 +55,11 @@ export const ChatSlice = createSlice({
             else {
                 if (action.payload.data.type === 'chat_message') {
                     state.data = [...state.data, action.payload.data]
+                    state.loading=action.payload.loading
                 } else {
 
                     state.data = [action.payload.data]
+                    state.loading=action.payload.loading
 
                 }
 

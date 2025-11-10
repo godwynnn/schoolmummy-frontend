@@ -51,13 +51,13 @@ export default function AIChatContextProvider({ children }) {
                 // console.log(message)
 
                 if (message.type === 'chat_message') {
-                    dispatch(ChatAction.SetQuestionData({'data':message,type:message.type}))
+                    dispatch(ChatAction.SetQuestionData({'data':message,type:message.type,'loading':false}))
 
                     setChatMessage(message)
                     // setStartChatting(true)
                 
                 }else{
-                    dispatch(ChatAction.SetQuestionData({'data':message,type:message.type}))
+                    dispatch(ChatAction.SetQuestionData({'data':message,type:message.type,'loading':false}))
 
                     setChatMessage(message)
 

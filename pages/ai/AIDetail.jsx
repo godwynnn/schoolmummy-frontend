@@ -48,8 +48,13 @@ function AIDetail() {
       })
     )
     dispatch(ChatAction.SetQuestionData({
+      loading: true,
       data: { message: input, type: 'chat_message', sender: 'user' }
     }))
+
+    dispatch(ChatAction.SetQuestionData({loading:true,
+          data:{type:'chat_message',sender:'system'}}))
+          
     setInput("");
   };
 
@@ -68,81 +73,86 @@ function AIDetail() {
         </div>
 
         {
-          messages.map((msg, index) => (
+          messages.map((msg, index) => {
 
-            msg.type === 'chat_message' ?
-              (
-                <div
-                  key={index}
-                  className={`flex ${msg.sender === "user" ? "justify-end" : "justify-start"
-                    }`}
-                >
+            return (
+
+              msg.type === 'chat_message' ?
+                (
                   <div
-                    className={`w-[75%] md:w-[60%] max-w-[85%] px-4 py-2 rounded-2xl text-white ${msg.sender === "user"
-                      ? "bg-[#7c5cff] rounded-br-none" :
-                      msg.sender === 'ai' ? "bg-[#9ca3af] rounded-bl-none"
-                        :
-                        "bg-[black]"
+                    key={index}
+                    className={`flex ${msg.sender === "user" ? "justify-end" : "justify-start"
                       }`}
                   >
-                    {['user','ai'].includes(msg.sender) ?
-                    <Markdown>
-                      
-                        {msg.message}
-                        
-                    </Markdown>
-                    :
-                     <Dot className="animate-pulse" size={90} color="black"/>
-                     
-                       
-                      }
-
-                  </div>
-                </div>
-              )
-
-              :
-
-
-              msg.message.map((val, idx) => {
-                return (<React.Fragment key={val.id}>
-
-
-                  <div
-
-                    className={`flex ${"justify-end"}`}
-                  >
                     <div
-                      className={`w-[100%] md:w-[60%]  px-4 py-2 rounded-2xl text-white 
-                      ${"bg-[#7c5cff] rounded-br-none"}`}
+                      className={`w-[75%] md:w-[60%] max-w-[85%] px-4 py-2 rounded-2xl text-white 
+                      ${msg.sender === "user"
+                          ? "bg-[#7c5cff] rounded-br-none"
+                          : msg.sender === "ai"
+                            ? "bg-[#9ca3af] rounded-bl-none"
+                            : "bg-none"
+                        }`}
                     >
-                      <Markdown>
-                        {val.prompt}
-
-                      </Markdown>
-
+                      {msg.sender === "user" ? (
+                        // Always show user messages
+                        <Markdown>{msg.message}</Markdown>
+                      ) : (
+                        // AI messages: show loader while loading, then AI text
+                        chatData.loading && index === messages.length - 1 ? (
+                          <div className="flex items-center justify-start min-h-[40px]">
+                            <Dot className="animate-pulse" size={90} color="black" />
+                          </div>
+                        ) : (
+                          <Markdown>{msg.message}</Markdown>
+                        )
+                      )}
                     </div>
                   </div>
-
-                  <div
-
-                    className={`flex ${"justify-start"}`}
-                  >
-                    <div
-                      className={`w-[100%] md:w-[60%] px-4 py-2 rounded-2xl text-white
-                       ${"bg-[#9ca3af] rounded-bl-none"}`}
-                    >
-                      <Markdown>
-                        {val.message}
-                        
-                      </Markdown>
-
-                    </div>
-                  </div>
-                </React.Fragment>
                 )
-              })
-          ))
+
+                :
+
+
+                msg.message.map((val, idx) => {
+                  return (<React.Fragment key={val.id}>
+
+
+                    <div
+
+                      className={`flex ${"justify-end"}`}
+                    >
+                      <div
+                        className={`w-[100%] md:w-[60%]  px-4 py-2 rounded-2xl text-white 
+                      ${"bg-[#7c5cff] rounded-br-none"}`}
+                      >
+                        <Markdown>
+                          {val.prompt}
+
+                        </Markdown>
+
+                      </div>
+                    </div>
+
+                    <div
+
+                      className={`flex ${"justify-start"}`}
+                    >
+                      <div
+                        className={`w-[100%] md:w-[60%] px-4 py-2 rounded-2xl text-white
+                       ${"bg-[#9ca3af] rounded-bl-none"}`}
+                      >
+                        <Markdown>
+                          {val.message}
+
+                        </Markdown>
+
+                      </div>
+                    </div>
+                  </React.Fragment>
+                  )
+                })
+            )
+          })
 
         }
 

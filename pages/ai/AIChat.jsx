@@ -38,7 +38,7 @@ export default function AIChat() {
 
 
   useEffect(()=>{
-     dispatch(ChatAction.SetQuestionData({data:null}))
+     dispatch(ChatAction.SetQuestionData({data:null,loading:false}))
   },[])
 
   const SendChatData = (e, newMessage) => {
@@ -52,8 +52,11 @@ export default function AIChat() {
 
       })
     )
-    dispatch(ChatAction.SetQuestionData({
+    dispatch(ChatAction.SetQuestionData({loading:true,
       data:{message:newMessage,type:'chat_message',sender:'user'}}))
+
+      dispatch(ChatAction.SetQuestionData({loading:true,
+      data:{type:'chat_message',sender:'system'}}))
      navigate(`/c/${roomName}`)
 
   }
