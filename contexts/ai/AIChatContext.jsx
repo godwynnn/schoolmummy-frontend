@@ -30,7 +30,7 @@ export default function AIChatContextProvider({ children }) {
         })
 
         if (res.status === 'success') {
-            setRoomName(res?.room_name)
+            setRoomName(res.room_name)
         }
 
     }
@@ -76,7 +76,7 @@ export default function AIChatContextProvider({ children }) {
 
 
 
-
+    // console.log(roomName)
     const SendChatData = (e, newMessage) => {
         e.preventDefault()
         ws.current.send(
