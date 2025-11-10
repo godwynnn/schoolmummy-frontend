@@ -28,6 +28,13 @@ function AIDetail() {
   const { FetchRoomName, setRoomName, roomName, startChatting, chatMessage, setStartChatting, ws, setChatHistory } = useContext(AIChatContext)
 
 
+  const scrollToBottom=()=>{
+    chatEndRef.current?.scrollIntoView({behavior:'smooth'})
+  }
+
+  useEffect(()=>{
+    scrollToBottom()
+  },[messages])
 
   const handleSend = (e) => {
     HistoryRef.current = false
