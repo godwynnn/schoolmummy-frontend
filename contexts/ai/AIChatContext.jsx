@@ -19,6 +19,7 @@ export default function AIChatContextProvider({ children }) {
     const [chatHistory, setChatHistory] = useState(false)
     const dispatch = useDispatch()
     const chatData = useSelector((state) => state.chatreducer)
+    const [connectStatus,setConnectStatus]=useState(false)
 
 
 
@@ -39,8 +40,9 @@ export default function AIChatContextProvider({ children }) {
             ws.current = new w3cwebsocket(`${WS_ENDPOINT}${roomName}/`)
 
             ws.current.onopen = (event) => {
-
+                setConnectStatus(true)
                 console.log('connected')
+                
             }
             ws.current.onmessage = (event) => {
 
@@ -92,7 +94,7 @@ export default function AIChatContextProvider({ children }) {
     return (
         <AIChatContext.Provider value={{
             FetchRoomName, setRoomName, roomName,
-            SendChatData, startChatting, chatMessage, setStartChatting, ws, setChatHistory
+            SendChatData, startChatting, chatMessage, setStartChatting, ws, setChatHistory,connectStatus
         }}>
             {children}
         </AIChatContext.Provider>
