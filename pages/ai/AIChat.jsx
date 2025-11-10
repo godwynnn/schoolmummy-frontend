@@ -1,5 +1,5 @@
 import { Send } from "lucide-react";
-import { useState,useRef,useLayoutEffect } from "react";
+import { useState, useRef, useLayoutEffect } from "react";
 import useResizeObserver from "use-resize-observer";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
@@ -10,8 +10,9 @@ import { AIChatContext } from "../../contexts/ai/AIChatContext";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { w3cwebsocket } from 'websocket';
-import { useDispatch,useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { ChatAction } from "../../src/reducer/reducer";
+import { Dot } from "lucide-react";
 
 let WS_ENDPOINT = import.meta.env.VITE_APP_WS_ENDPOINT;
 
@@ -22,12 +23,12 @@ export default function AIChat() {
     text: "",
   });
   // const ws = useRef(null)
-  const navigate=useNavigate()
-  const chatData=useSelector((state)=>state.chatreducer)
-  const dispatch=useDispatch()
+  const navigate = useNavigate()
+  const chatData = useSelector((state) => state.chatreducer)
+  const dispatch = useDispatch()
 
   const { FetchRoomName, setRoomName, roomName,
-    startChatting,chatMessage,setStartChatting,ws,setChatHistory } = useContext(AIChatContext)
+    startChatting, chatMessage, setStartChatting, ws, setChatHistory, connectStatus } = useContext(AIChatContext)
 
 
 
@@ -37,14 +38,14 @@ export default function AIChat() {
 
 
 
-  useEffect(()=>{
-     dispatch(ChatAction.SetQuestionData({data:null,loading:false}))
-  },[])
+  useEffect(() => {
+    dispatch(ChatAction.SetQuestionData({ data: null, loading: false }))
+  }, [])
 
   const SendChatData = (e, newMessage) => {
     e.preventDefault()
     setChatHistory(false)
-    
+
     ws.current.send(
       JSON.stringify({
         'message': newMessage,
@@ -52,12 +53,16 @@ export default function AIChat() {
 
       })
     )
-    dispatch(ChatAction.SetQuestionData({loading:true,
-      data:{message:newMessage,type:'chat_message',sender:'user'}}))
+    dispatch(ChatAction.SetQuestionData({
+      loading: true,
+      data: { message: newMessage, type: 'chat_message', sender: 'user' }
+    }))
 
-      dispatch(ChatAction.SetQuestionData({loading:true,
-      data:{type:'chat_message',sender:'system'}}))
-     navigate(`/c/${roomName}`)
+    dispatch(ChatAction.SetQuestionData({
+      loading: true,
+      data: { type: 'chat_message', sender: 'system' }
+    }))
+    navigate(`/c/${roomName}`)
 
   }
 
@@ -164,46 +169,62 @@ export default function AIChat() {
       <section className="h-screen overflow-hidden pt-16 -mt-16" ref={chatUI}>
         <>
           <div className="md:p-2 p-2 fixed z-10" style={{ width: chatUIWidth }}>
-            <div className="flex items-center justify-between ">
 
-              <div className="text-lg font-semibold">
-                <img src="/images/wordmark.png" className="w-32" />
+
+            {connectStatus ?
+              <>
+                <div className="flex items-center justify-between ">
+
+                  <div className="text-lg font-semibold">
+                    <img src="/images/wordmark.png" className="w-32" />
+                  </div>
+                  <HistorySideBar />
+
+                </div>
+
+
+                <div className="flex flex-col items-center justify-center h-screen px-4">
+                  {/* Heading */}
+                  <div className="text-center mb-8">
+                    <h1 className="text-2xl font-semibold mb-2">What do you want to know?</h1>
+                    <p className="text-sm text-gray-400">
+                      Ask me anything and I’ll help you explore ideas, explain, or
+                      write.
+                    </p>
+                  </div>
+
+                  {/* Input Field */}
+                  <form
+                    className="flex items-center w-full max-w-xl gap-2 border border-white/10 bg-[#0b1220]/70 p-2 rounded-2xl shadow-lg backdrop-blur-md"
+                    onSubmit={(e) => SendChatData(e, newMessage)}
+                  >
+                    <input
+                      type="text"
+                      placeholder="Send a message..."
+                      value={newMessage.text}
+                      onChange={(e) => setNewMessage(e.target.value)}
+                      className="flex-1 rounded-xl bg-transparent px-4 py-3 text-sm text-white placeholder-gray-400 outline-none focus:ring-0"
+                    />
+                    <button
+                      type="submit"
+                      className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-r from-[#7c5cff] to-[#5ac8fa] text-white shadow-md transition hover:opacity-90"
+
+                    >
+                      <Send className="h-5 w-5" />
+                    </button>
+                  </form>
+                </div>
+              </>
+              :
+              <div className="flex flex-col items-center justify-center w-full h-[90vh]">
+                <Dot className="animate-pulse" size={400} color="gray" />
+
               </div>
-              <HistorySideBar />
 
-            </div>
+            }
 
-            <div className="flex flex-col items-center justify-center h-screen px-4">
-              {/* Heading */}
-              <div className="text-center mb-8">
-                <h1 className="text-2xl font-semibold mb-2">What do you want to know?</h1>
-                <p className="text-sm text-gray-400">
-                  Ask me anything and I’ll help you explore ideas, explain, or
-                  write.
-                </p>
-              </div>
 
-              {/* Input Field */}
-              <form
-                className="flex items-center w-full max-w-xl gap-2 border border-white/10 bg-[#0b1220]/70 p-2 rounded-2xl shadow-lg backdrop-blur-md"
-                onSubmit={(e) => SendChatData(e, newMessage)}
-              >
-                <input
-                  type="text"
-                  placeholder="Send a message..."
-                  value={newMessage.text}
-                  onChange={(e) => setNewMessage(e.target.value)}
-                  className="flex-1 rounded-xl bg-transparent px-4 py-3 text-sm text-white placeholder-gray-400 outline-none focus:ring-0"
-                />
-                <button
-                  type="submit"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-r from-[#7c5cff] to-[#5ac8fa] text-white shadow-md transition hover:opacity-90"
 
-                >
-                  <Send className="h-5 w-5" />
-                </button>
-              </form>
-            </div>
           </div>
         </>
       </section>
