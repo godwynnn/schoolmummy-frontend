@@ -11,6 +11,9 @@ import Markdown from 'react-markdown'
 import HistorySideBar from "./components/HistorySideBar";
 import { Send } from "lucide-react";
 import { Dot } from "lucide-react";
+import { motion } from "framer-motion";
+
+
 function AIDetail() {
 
   const chatData = useSelector((state) => state.chatreducer)
@@ -52,9 +55,11 @@ function AIDetail() {
       data: { message: input, type: 'chat_message', sender: 'user' }
     }))
 
-    dispatch(ChatAction.SetQuestionData({loading:true,
-          data:{type:'chat_message',sender:'system'}}))
-          
+    dispatch(ChatAction.SetQuestionData({
+      loading: true,
+      data: { type: 'chat_message', sender: 'system' }
+    }))
+
     setInput("");
   };
 
@@ -84,7 +89,10 @@ function AIDetail() {
                     className={`flex ${msg.sender === "user" ? "justify-end" : "justify-start"
                       }`}
                   >
-                    <div
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.4 }}
                       className={`w-[75%] md:w-[60%] max-w-[85%] px-4 py-2 rounded-2xl text-white 
                       ${msg.sender === "user"
                           ? "bg-[#7c5cff] rounded-br-none"
@@ -106,7 +114,7 @@ function AIDetail() {
                           <Markdown>{msg.message}</Markdown>
                         )
                       )}
-                    </div>
+                    </motion.div>
                   </div>
                 )
 
@@ -156,7 +164,7 @@ function AIDetail() {
 
         }
 
-        {/* <div ref={chatEndRef} /> */}
+        <div ref={chatEndRef} />
       </div>
 
       <div className="flex fixed bottom-0  w-full md:w-[80%] p-2 border-t border-gray-300 bg-white">
@@ -165,7 +173,7 @@ function AIDetail() {
           placeholder="Type your message..."
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && handleSend()}
+          onKeyDown={(e) => e.key === "Enter" && handleSend(e)}
           className="flex-1 border border-gray-300 rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-[#7c5cff]"
         />
         <button
