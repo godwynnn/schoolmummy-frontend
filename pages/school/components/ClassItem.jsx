@@ -1,5 +1,6 @@
-import { RemoveOutlined } from "@mui/icons-material";
 import { IconButton } from "@mui/material";
+import { Trash } from "lucide-react";
+import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSchoolProfilesContext } from "../../../contexts/school/SchoolProfilesContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
@@ -34,14 +35,34 @@ function ClassItem({ school, school_class }) {
       },
     });
   };
+
+  const { setConfirmStatus } = useConfirmContext();
+
   return (
     <div
       key={school_class.id}
       className="flex justify-between items-center bg-white shadow p-4 rounded-lg"
     >
       <span className="text-lg font-medium">{school_class.name}</span>
-      <IconButton aria-label="delete" color="error" onClick={submitRemoveClass}>
-        <RemoveOutlined />
+      <IconButton
+        aria-label="delete"
+        color="error"
+        onClick={() =>
+          setConfirmStatus(() => ({
+            onAccept: submitRemoveClass,
+            isOpen: true,
+            title: "Are you sure you want to remove this class?",
+            message: (
+              <p>
+                This class will be removed from <strong>{school.name}</strong>.
+                This action cannot be undone.
+              </p>
+            ),
+            status: "danger",
+          }))
+        }
+      >
+        <Trash />
       </IconButton>
     </div>
   );

@@ -44,7 +44,7 @@ function UserAccountMenu({ menuItems }) {
                   />
                 ) : (
                   <div className="md:w-10 md:h-10 h-10 w-10 rounded-full bg-blue-50 border-3 border-gray-100 items-center justify-center flex">
-                    <span className="text-2xl">{user?.first_name[0]}</span>
+                    <span className="text-2xl">{user?.first_name?user?.first_name[0]:'SM'}</span>
                   </div>
                 )}
               </div>

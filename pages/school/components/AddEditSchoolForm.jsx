@@ -22,79 +22,7 @@ function AddEditSchoolForm({ onSubmit, setSchoolForm, schoolForm, school }) {
   }));
   const [btnDisabled, setBtnStatus] = useState(true);
   const { isLoading } = useLoadingContext();
-  const academic_cycle_types = [
-    {
-      value: "term",
-      title: "Term",
-    },
-    {
-      value: "semester",
-      title: "Semester",
-    },
-  ];
-  const academic_class_names = [
-    {
-      value: "Classes",
-      title: "Classes (e.g Primary 1)",
-    },
-    {
-      value: "Grades",
-      title: "Grades (e.g Grade 1)",
-    },
-    {
-      value: "Levels",
-      title: "Levels (e.g Level 100)",
-    },
-  ];
 
-  const session_spans = [
-    {
-      title: "Cross year (e.g 2024/2025)",
-      value: "cross",
-    },
-    {
-      title: "Same year",
-      value: "same",
-    },
-  ];
-
-  const categories = [
-    {
-      value: "basic",
-      title: "Basic Education (Nursery - Secondary)",
-    },
-    {
-      value: "university",
-      title: "University",
-    },
-    {
-      value: "polytechnic",
-      title: "Polytechnic",
-    },
-    {
-      value: "college",
-      title: "College",
-    },
-    {
-      value: "other",
-      title: "Other",
-    },
-  ];
-
-  const delivery_modes = [
-    {
-      value: "onsite",
-      title: "Onsite",
-    },
-    {
-      value: "online",
-      title: "Online",
-    },
-    {
-      value: "hybrid",
-      title: "Hybrid",
-    },
-  ];
 
   useEffect(() => {
     let emptyFields = 0;
@@ -124,7 +52,7 @@ function AddEditSchoolForm({ onSubmit, setSchoolForm, schoolForm, school }) {
             label={"School Name"}
             className=""
             name="school-name"
-            required
+            
             value={schoolForm.name}
             onChange={(value) => {
               setSchoolForm((current) => ({
@@ -141,7 +69,7 @@ function AddEditSchoolForm({ onSubmit, setSchoolForm, schoolForm, school }) {
             value={schoolForm.motto}
             className=""
             name="school-motto"
-            required
+            
             onChange={(value) => {
               setSchoolForm((current) => ({
                 ...current,
@@ -157,7 +85,7 @@ function AddEditSchoolForm({ onSubmit, setSchoolForm, schoolForm, school }) {
             value={schoolForm?.location}
             className=""
             name="school-location"
-            required
+            
             onChange={(value) => {
               setSchoolForm((current) => ({
                 ...current,
@@ -169,7 +97,7 @@ function AddEditSchoolForm({ onSubmit, setSchoolForm, schoolForm, school }) {
 
         <div className=" mt-4 ">
           <CustomSelect
-            required
+            
             label={"Country"}
             name={"country"}
             id={"country"}
@@ -185,113 +113,7 @@ function AddEditSchoolForm({ onSubmit, setSchoolForm, schoolForm, school }) {
             }}
           ></CustomSelect>
         </div>
-        <div className="mt-4 ">
-          <CustomSelect
-            searchable={true}
-            required
-            label={"Category"}
-            name={"category"}
-            id={"category"}
-            title={"Select Category"}
-            options={categories}
-            selected={schoolForm?.category}
-            value={schoolForm.category}
-            onChange={(value) => {
-              setSchoolForm((current) => ({
-                ...current,
-                category: value,
-              }));
-            }}
-          ></CustomSelect>
-        </div>
-        <div className="mt-4 ">
-          <CustomSelect
-            required
-            label={"Delivery mode"}
-            name={"delivery_mode"}
-            id={"delivery_mode"}
-            title={"Select mode"}
-            options={delivery_modes}
-            selected={schoolForm?.delivery_mode}
-            value={schoolForm.delivery_mode}
-            onChange={(value) => {
-              setSchoolForm((current) => ({
-                ...current,
-                delivery_mode: value,
-              }));
-            }}
-          ></CustomSelect>
-        </div>
-        <div className="mt-4 ">
-          <CustomSelect
-            required
-            label={"Preferred class name"}
-            name={"academic_class_name"}
-            id={"academic_class_name"}
-            title={"Select class name"}
-            options={academic_class_names}
-            value={schoolForm.academic_class_name}
-            onChange={(value) => {
-              setSchoolForm((current) => ({
-                ...current,
-                academic_class_name: value,
-              }));
-            }}
-          ></CustomSelect>
-        </div>
-        <div className="mt-4 ">
-          <CustomSelect
-            required
-            label={"Academic cycle type"}
-            name={"academic_cycle_type"}
-            id={"academic_cycle_type"}
-            selected={schoolForm?.academic_cycle_type}
-            title={"Select calendar type"}
-            options={academic_cycle_types}
-            value={schoolForm.academic_cycle_type}
-            onChange={(value) => {
-              setSchoolForm((current) => ({
-                ...current,
-                academic_cycle_type: value,
-              }));
-            }}
-          ></CustomSelect>
-        </div>
-        <div className=" mt-4 ">
-          <Input
-            type="number"
-            label={"Academic cycles per year"}
-            value={schoolForm.academic_cycles_per_year}
-            className=""
-            name="academic_cycles_per_year"
-            required
-            onChange={(value) => {
-              setSchoolForm((current) => ({
-                ...current,
-                academic_cycles_per_year: value,
-              }));
-            }}
-          />
-        </div>
 
-        <div className="mt-4 ">
-          <CustomSelect
-            required
-            label={"Session span"}
-            name={"session_span"}
-            id={"session_span"}
-            selected={schoolForm?.session_span}
-            title={"Select session span"}
-            options={session_spans}
-            value={schoolForm.session_span}
-            onChange={(value) => {
-              setSchoolForm((current) => ({
-                ...current,
-                session_span: value,
-              }));
-            }}
-          ></CustomSelect>
-        </div>
         <div className="flex flex-col items-center justify-center mt-10">
           {school?.logo && (
             <>

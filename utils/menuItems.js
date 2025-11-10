@@ -1,9 +1,9 @@
 import {
   BarChart3,
+  BrainCircuit,
   Briefcase,
   Building2,
   ClipboardList,
-  Edit,
   Footprints,
   Gamepad2,
   LayoutDashboard,
@@ -15,7 +15,7 @@ import {
 export const menuItems = (group) => {
   if (group === "main") {
     return [
-      { title: "Chat", icon: Edit, to: "/" },
+      { title: "Learn", icon: BrainCircuit, to: "/" },
       { title: "Dashboard", icon: LayoutDashboard, to: "/dashboard" },
       { title: "Reports", icon: BarChart3, to: "/reports" },
       { title: "Classrooms", icon: Video, to: "/classrooms" },
@@ -29,6 +29,8 @@ export const menuItems = (group) => {
     ];
   } else if (group === "student") {
     return [
+      { title: "Learn", icon: BrainCircuit, to: "/" },
+
       { title: "Dashboard", icon: LayoutDashboard, to: "/dashboard" },
       { title: "Reports", icon: BarChart3, to: "/reports" },
       { title: "Classrooms", icon: Video, to: "/classrooms" },

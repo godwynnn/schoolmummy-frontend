@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
+import Input from "../../components/Input";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
@@ -14,6 +15,81 @@ function BasicEducationSetup() {
   const [school, setSchool] = useState(false);
   const params = useParams();
   const schoolId = params.id;
+
+
+    const academic_cycle_types = [
+      {
+        value: "term",
+        title: "Term",
+      },
+      {
+        value: "semester",
+        title: "Semester",
+      },
+    ];
+    const academic_class_names = [
+      {
+        value: "Classes",
+        title: "Classes (e.g Primary 1)",
+      },
+      {
+        value: "Grades",
+        title: "Grades (e.g Grade 1)",
+      },
+      {
+        value: "Levels",
+        title: "Levels (e.g Level 100)",
+      },
+    ];
+  
+    const session_spans = [
+      {
+        title: "Cross year (e.g 2024/2025)",
+        value: "cross",
+      },
+      {
+        title: "Same year",
+        value: "same",
+      },
+    ];
+  
+    const categories = [
+      {
+        value: "basic",
+        title: "Basic Education (Nursery - Secondary)",
+      },
+      {
+        value: "university",
+        title: "University",
+      },
+      {
+        value: "polytechnic",
+        title: "Polytechnic",
+      },
+      {
+        value: "college",
+        title: "College",
+      },
+      {
+        value: "other",
+        title: "Other",
+      },
+    ];
+  
+    const delivery_modes = [
+      {
+        value: "onsite",
+        title: "Onsite",
+      },
+      {
+        value: "online",
+        title: "Online",
+      },
+      {
+        value: "hybrid",
+        title: "Hybrid",
+      },
+    ];
 
   const curriculums = [
     {
@@ -92,6 +168,12 @@ function BasicEducationSetup() {
         curriculum: school?.curriculum || '',
         school_id: school?.id,
         auto_promote_all: school?.auto_promote_all || true,
+  academic_class_name:school.academic_class_name,
+        session_span: school?.session_span,
+        academic_cycles_per_year: school?.academic_cycles_per_year,
+        academic_cycle_type: school?.academic_cycle_type,
+        category:school?.category,
+        delivery_mode:school?.delivery_mode,
       }));
     }
   }, [school]);
@@ -230,6 +312,113 @@ function BasicEducationSetup() {
                         }}
                       ></CustomSelect>
                     </div>
+                            <div className="mt-4 ">
+          <CustomSelect
+            searchable={true}
+            required
+            label={"Category"}
+            name={"category"}
+            id={"category"}
+            title={"Select Category"}
+            options={categories}
+            selected={editSchoolForm?.category}
+            value={editSchoolForm.category}
+            onChange={(value) => {
+              setEditSchoolForm((current) => ({
+                ...current,
+                category: value,
+              }));
+            }}
+          ></CustomSelect>
+        </div>
+        <div className="mt-4 ">
+          <CustomSelect
+            required
+            label={"Delivery mode"}
+            name={"delivery_mode"}
+            id={"delivery_mode"}
+            title={"Select mode"}
+            options={delivery_modes}
+            selected={editSchoolForm?.delivery_mode}
+            value={editSchoolForm.delivery_mode}
+            onChange={(value) => {
+              setEditSchoolForm((current) => ({
+                ...current,
+                delivery_mode: value,
+              }));
+            }}
+          ></CustomSelect>
+        </div>
+        <div className="mt-4 ">
+          <CustomSelect
+            required
+            label={"Preferred class name"}
+            name={"academic_class_name"}
+            id={"academic_class_name"}
+            title={"Select class name"}
+            options={academic_class_names}
+            value={editSchoolForm.academic_class_name}
+            onChange={(value) => {
+              setEditSchoolForm((current) => ({
+                ...current,
+                academic_class_name: value,
+              }));
+            }}
+          ></CustomSelect>
+        </div>
+        <div className="mt-4 ">
+          <CustomSelect
+            required
+            label={"Academic cycle type"}
+            name={"academic_cycle_type"}
+            id={"academic_cycle_type"}
+            selected={editSchoolForm?.academic_cycle_type}
+            title={"Select calendar type"}
+            options={academic_cycle_types}
+            value={editSchoolForm.academic_cycle_type}
+            onChange={(value) => {
+              setEditSchoolForm((current) => ({
+                ...current,
+                academic_cycle_type: value,
+              }));
+            }}
+          ></CustomSelect>
+        </div>
+        <div className=" mt-4 ">
+          <Input
+            type="number"
+            label={"Academic cycles per year"}
+            value={editSchoolForm.academic_cycles_per_year}
+            className=""
+            name="academic_cycles_per_year"
+            required
+            onChange={(value) => {
+              setEditSchoolForm((current) => ({
+                ...current,
+                academic_cycles_per_year: value,
+              }));
+            }}
+          />
+        </div>
+
+        <div className="mt-4 ">
+          <CustomSelect
+            required
+            label={"Session span"}
+            name={"session_span"}
+            id={"session_span"}
+            selected={editSchoolForm?.session_span}
+            title={"Select session span"}
+            options={session_spans}
+            value={editSchoolForm.session_span}
+            onChange={(value) => {
+              setEditSchoolForm((current) => ({
+                ...current,
+                session_span: value,
+              }));
+            }}
+          ></CustomSelect>
+        </div>
                   </div>
 
                   <p className=" mt-10 text-center">

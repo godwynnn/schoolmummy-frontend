@@ -32,15 +32,9 @@ function EditSchool() {
         // ...current,
         name: school?.name,
         location: school?.location,
-        academic_class_name:school.academic_class_name,
-        session_span: school?.session_span,
-        academic_cycles_per_year: school?.academic_cycles_per_year,
-        academic_cycle_type: school?.academic_cycle_type,
         motto: school?.motto,
         country:school?.country,
         school_id: school?.id,
-        category:school?.category,
-        delivery_mode:school?.delivery_mode,
       }));
     }
   }, [school]);

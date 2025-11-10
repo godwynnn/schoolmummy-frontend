@@ -18,13 +18,12 @@ function AddSchool() {
 
   const [addSchoolForm, setAddSchoolForm] = useState({
     name: "",
-    category: "",
-    motto: "",
-    academic_cycles_per_year: "",
-    academic_cycle_type: "",
-    session_span: "",
-    delivery_mode: "",
-    logo: "",
+    // category: "",
+    // motto: "",
+    // academic_cycles_per_year: "",
+    // academic_cycle_type: "",
+    // session_span: "",
+    // delivery_mode: "",
   });
 
   const { setIsLoading } = useLoadingContext();

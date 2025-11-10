@@ -1,4 +1,5 @@
 import { useState } from "react";
+import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import Button from "../../components/Button";
 import Input from "../../components/Input";
@@ -12,7 +13,7 @@ import toastMessage from "../../utils/toast";
 function VerifyEmail() {
   document.title = "Verify Your Email - SchoolMummy";
 
-  const { setIsLoading } = useLoadingContext();
+  const { setIsLoading, isLoading } = useLoadingContext();
   const { setUser } = useUserContext();
   const { anonymousUser } = useAnonymousUserContext();
   const navigate = useNavigate();
@@ -32,10 +33,7 @@ function VerifyEmail() {
       setIsLoading(() => false);
 
       if (response.status == "success") {
-        setSnackBarContext(() => ({
-          isOpen: true,
-          message: "Email verified",
-        }));
+        toast.success('Email verified')
         setIsLoading(() => true);
         POST({
           url: "/auth/token",
@@ -130,6 +128,7 @@ function VerifyEmail() {
 
           <div>
             <Button
+            disabled={!(verifyEmailForm.code && verifyEmailForm.email) || isLoading}
               type={"submit"}
               text={"Confirm code"}
               className={"w-full"}

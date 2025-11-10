@@ -9,7 +9,7 @@ export default function ClickableCard({ item, idx, onClick }) {
         <item.icon className="w-5 h-5 text-teal-700" />
         <div>
           <h2 className="text-md font-medium text-teal-700 capitalize">{item.title}</h2>
-          <p className="text-gray-500 text-xs capitalize">{item.desc}</p>
+          <p className="text-gray-500 text-xs">{item.desc}</p>
         </div>
       </div>
     </div>
