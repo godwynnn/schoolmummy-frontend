@@ -4,9 +4,11 @@ import {
   LinkedIn,
   PictureAsPdfOutlined,
 } from "@mui/icons-material";
+import { Switch } from "@mui/material";
 import {
   AtSign,
   Book,
+  Eye,
   FileCheck,
   Image,
   Info,
@@ -51,9 +53,47 @@ function EditProfessionalProfile() {
       },
     });
   }, []);
+  const changeVisibility = (visible) => {
+    submitRequest({
+      url: "/account/professional",
+      method: "PUT",
+      data: { is_visible: visible },
+      onSuccess: (response) => {
+        if (response.status == "success") {
+          toast.success("Visibility updated");
+          setProfessionalProfile(() => response.profile);
+        } else if (response.error) {
+          document.title = `Not found - SchoolMummy`;
+        }
+      },
+      onError: (response) => {
+        toast.error( response.error || 'An error occured');
+      },
+    });
+  };
+
   return professionalProfile != null ? (
     <div className="text-sm md:p-5 p-3">
       <p className="text-xl font-semibold">Professional Profile</p>
+      <div className="border-b border-b-neutral-300 pb-3 mt-3">
+        <div className=" flex flex-wrap justify-between items-center pb-2 font-semibold">
+          <p className="flex gap-2">
+            <Eye width={20} />
+            <span>Profile Visibility</span>
+          </p>
+
+          <Switch
+            checked={professionalProfile?.is_visible}
+            onChange={(e)=>changeVisibility(e.target.checked)}
+            defaultChecked={professionalProfile?.is_visible}
+          />
+        </div>
+        <div className="p-2">
+          <p className="">
+            {professionalProfile.is_visible ? "Visible" : "Not visible"}
+          </p>
+        </div>
+      </div>
       <div className="border-b border-b-neutral-300 pb-3 mt-3">
         <div className=" flex flex-wrap justify-between items-center pb-2 font-semibold">
           <p className="flex gap-2">

@@ -108,6 +108,10 @@ export default function SchoolProfile() {
           <p>{school?.academic_cycles_per_year}</p>
         </div>
         <div className="flex flex-wrap gap-5 ">
+          <p className="font-semibold ">Preferred class name:</p>{" "}
+          <p>{school?.academic_class_name}</p>
+        </div>
+        <div className="flex flex-wrap gap-5 ">
           <p className="font-semibold ">Academic cycle type:</p>{" "}
           <p>{school?.academic_cycle_type}</p>
         </div>

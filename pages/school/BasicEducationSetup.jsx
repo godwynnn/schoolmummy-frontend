@@ -88,10 +88,10 @@ function BasicEducationSetup() {
   useEffect(() => {
     if (school) {
       setEditSchoolForm((current) => ({
-        mode: school?.mode,
-        curriculum: school?.curriculum,
+        mode: school?.mode || '',
+        curriculum: school?.curriculum || '',
         school_id: school?.id,
-        auto_promote_all: school?.auto_promote_all,
+        auto_promote_all: school?.auto_promote_all || true,
       }));
     }
   }, [school]);
@@ -99,22 +99,22 @@ function BasicEducationSetup() {
   const navigate = useNavigate();
 
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
-  const { setIsLoading } = useLoadingContext();
+  const { setIsLoading, isLoading } = useLoadingContext();
 
-  useEffect(() => {
-    if (editSchoolForm) {
-      let emptyFields = 0;
-      Object.entries(editSchoolForm).forEach((entry) => {
-        const [key, value] = entry;
-        if (value === "") {
-          emptyFields++;
-        }
-      });
+  // useEffect(() => {
+  //   if (editSchoolForm) {
+  //     let emptyFields = 0;
+  //     Object.entries(editSchoolForm).forEach((entry) => {
+  //       const [key, value] = entry;
+  //       if (value === "" && key == 'auto_promote_all') {
+  //         emptyFields++;
+  //       }
+  //     });
 
-      if (emptyFields) setSubmitBtnStatus(() => true);
-      else setSubmitBtnStatus(() => false);
-    }
-  }, [editSchoolForm]);
+  //     if (emptyFields) setSubmitBtnStatus(() => true);
+  //     else setSubmitBtnStatus(() => false);
+  //   }
+  // }, [editSchoolForm]);
   const { setSnackBarContext } = useSnackBarContext();
 
   const submitEditSchoolForm = async (e) => {
@@ -234,7 +234,7 @@ function BasicEducationSetup() {
 
                   <p className=" mt-10 text-center">
                     <Button
-                      disabled={submitBtnDisabled}
+                      disabled={isLoading}
                       className=""
                       name="register"
                       value="Register"

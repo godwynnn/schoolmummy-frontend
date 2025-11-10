@@ -52,11 +52,11 @@ const Classes = () => {
                       setSchoolProfiles={setSchoolProfiles}
                     />
                   ),
-                  title: "Add Class",
+                  title: `Add ${school?.academic_class_name || 'Class'}`,
                 }))
               }
               className=""
-              text={"+ Add Class"}
+              text={`+ Add ${school?.academic_class_name || 'Class' } `}
             ></Button>
           </div>
 

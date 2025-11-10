@@ -3,8 +3,6 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import BasicEducationSetup from "./BasicEducationSetup";
-import OtherSchoolSetup from "./OtherSchoolSetup";
-import UniversitySetup from "./UniversitySetup";
 
 function SetUpSchool() {
   const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
@@ -22,13 +20,13 @@ function SetUpSchool() {
   }, [schoolId, schoolProfiles]);
 
   return school != null ? (
-    school.category == "basic" ? (
+    // school.category == "basic" ? (
       <BasicEducationSetup />
-    ) : school.category == "university" || school.category == "polytechnic" ? (
-      <UniversitySetup />
-    ) : (
-      <OtherSchoolSetup />
-    )
+    // ) : school.category == "university" || school.category == "polytechnic" ? (
+    //   <UniversitySetup />
+    // ) : (
+    //   <OtherSchoolSetup />
+    // )
   ) : (
     <p className="text-center">
       <CircularProgress />

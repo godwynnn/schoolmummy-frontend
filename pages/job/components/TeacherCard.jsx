@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import AutoPlayVideo from "../../../components/AutoPlayVideo";
+import InlineItem from "../../../components/InlineItem";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
@@ -38,9 +39,7 @@ function TeacherCard({ teacher }) {
 
               <div className="flex flex-row flex-wrap gap-1 leading-none">
                 {teacher.subjects.slice(0, 3).map((subject) => (
-                  <span className="text-xs leading-none text-white rounded-full bg-teal-400 px-2 py-1 leading-none flex items-center">
-                    {subject}
-                  </span>
+                  <InlineItem item={subject} key={subject.id} />
                 ))}
 
                 {teacher.subjects.length ? (

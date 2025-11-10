@@ -35,56 +35,56 @@ export default function ManageSchool() {
       color: "border-green-200",
       icon: Users,
       url: `/schools/teachers/${schoolId}`,
-      desc: "Class manager - add and remove classes",
+      desc: "Teachers manager - add and remove classes",
     },
     {
-      title: `${school?.academic_level_name || 'Classes'}`,
+      title: `${school?.academic_class_name || 'Classes'}`,
       color: "border-green-200",
       icon: School,
-      url: `/schools/classes/${schoolId}`,
-      desc: "Class manager - add and remove classes",
+      url: `/schools/${school?.academic_class_name}/manage/${schoolId}`,
+      desc: `${school?.academic_class_name || 'Class'} manager - add and remove ${school?.academic_class_name || 'classes'} `,
     },
     {
       title: 'Faculties',
       color: "border-green-200",
       icon: GraduationCap,
       url: `/schools/manage/faculty/${schoolId}`,
-      desc: "Faculty manager - add and remove faculties",
+      desc: "Faculties manager - add and remove faculties",
     },
     {
       title: "Subjects",
       color: "border-purple-200",
       icon: NotebookText,
       url: `/schools/subjects/${schoolId}`,
-      desc: "Subject manager - add and remove subjects",
+      desc: "Subjects manager - add and remove subjects",
     },
     {
       title: "Sessions",
       color: "border-purple-200",
       icon: CalendarDays,
       url: `/schools/sessions/${schoolId}`,
-      desc: "Session manager - add and remove session",
+      desc: "Sessions manager - add and remove session",
     },
     {
       title: "Academic Cycle",
       color: "border-purple-200",
       icon: History,
       url: `/schools/academic-cycles/${schoolId}`,
-      desc: "Academic cycle manager - add and remove terms/semesters",
+      desc: "Academic cycles manager - add and remove terms/semesters",
     },
     {
       title: "Campuses",
       color: "border-purple-200",
       icon: Building2,
       url: `/schools/campuses/${schoolId}`,
-      desc: "Campus manager - add and remove campuses, etc",
+      desc: "Campuses manager - add and remove campuses, etc",
     },
     {
       title: "Test Types",
       color: "border-purple-200",
       icon: FileQuestion,
       url: `/schools/tests/${schoolId}`,
-      desc: "Test manager - add and remove test types like tests, exams etc",
+      desc: "Tests manager - add and remove test types like tests, exams etc",
     },
     {
       title: "ID Cards",
@@ -111,7 +111,7 @@ export default function ManageSchool() {
         <p className="text-xl font-semibold">{school?.name}</p>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-5 max-w-7xl mx-auto mt-5">
+      <div className="grid sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 max-w-7xl mx-auto mt-5">
         {tools.map((tool, idx) => (
           <ClickableCard
             key={idx}

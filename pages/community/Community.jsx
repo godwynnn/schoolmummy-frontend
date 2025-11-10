@@ -167,7 +167,11 @@ function Community() {
           {activeStatus ? (
             <StatusView status={activeStatus} />
           ) : (
-            <MessageCircle className="text-gray-200 place-self-center" size={50} />
+            <div className="flex items-center flex-col justify-center">
+
+              <MessageCircle className="text-gray-200 place-self-center" size={50} />
+              <p className="text-gray-300 text-sm">No comment. Select a status</p>
+            </div>
           )}
         </div>
       </div>

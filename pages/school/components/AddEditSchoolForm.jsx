@@ -34,16 +34,16 @@ function AddEditSchoolForm({ onSubmit, setSchoolForm, schoolForm, school }) {
   ];
   const academic_class_names = [
     {
-      value: "class",
-      title: "Class (e.g Primary 1)",
+      value: "Classes",
+      title: "Classes (e.g Primary 1)",
     },
     {
-      value: "grade",
-      title: "Grade (e.g Grade 1)",
+      value: "Grades",
+      title: "Grades (e.g Grade 1)",
     },
     {
-      value: "class",
-      title: "class (e.g class 100)",
+      value: "Levels",
+      title: "Levels (e.g Level 100)",
     },
   ];
 
@@ -225,10 +225,10 @@ function AddEditSchoolForm({ onSubmit, setSchoolForm, schoolForm, school }) {
         <div className="mt-4 ">
           <CustomSelect
             required
-            label={"Preferred hierachy name"}
+            label={"Preferred class name"}
             name={"academic_class_name"}
             id={"academic_class_name"}
-            title={"Select hierachy name"}
+            title={"Select class name"}
             options={academic_class_names}
             value={schoolForm.academic_class_name}
             onChange={(value) => {
@@ -256,22 +256,6 @@ function AddEditSchoolForm({ onSubmit, setSchoolForm, schoolForm, school }) {
               }));
             }}
           ></CustomSelect>
-        </div>
-        <div className=" mt-4 ">
-          <Input
-            type="number"
-            label={"Academic cycles per year"}
-            value={schoolForm.academic_cycles_per_year}
-            className=""
-            name="academic_cycles_per_year"
-            required
-            onChange={(value) => {
-              setSchoolForm((current) => ({
-                ...current,
-                academic_cycles_per_year: value,
-              }));
-            }}
-          />
         </div>
         <div className=" mt-4 ">
           <Input

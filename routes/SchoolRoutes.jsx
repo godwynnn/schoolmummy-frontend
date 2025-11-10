@@ -63,7 +63,7 @@ const SchoolRoutes = (
       <Route path="schools">
         <Route index element={<Schools />} />
         <Route path="sms" element={<SMS />} />
-        <Route path="classes/:sid" element={<Classes />} />
+        <Route path=":level_name/manage/:sid" element={<Classes />} />
         <Route path="tests/:sid" element={<TestTypes />} />
         <Route path="sessions/:sid" element={<SessionsManager />} />
         <Route path="academic-cycles/:sid" element={<AcademicCycleManager />} />

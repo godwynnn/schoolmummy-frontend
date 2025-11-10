@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import Button from "../../../components/Button";
-import CustomSelect from "../../../components/CustomSelect";
+import Input from "../../../components/Input";
 import { UseClassesContext } from "../../../contexts/ClassesContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
@@ -8,38 +9,39 @@ import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
-function AddClassesForm({ school, setSchoolProfiles }) {
-
+function AddClassForm({ school, setSchoolProfiles }) {
   const [btnDisabled, setBtnStatus] = useState(true);
   const { classes, getClasses } = UseClassesContext();
   const { isLoading } = useLoadingContext();
-  const [classesForm, setClassesForm] = useState(
-    school.classes.map((school_class) => school_class.id)
+  const [classForm, setClassForm] = useState(
+    // school.classes.map((school_class) => school_class.id)
+    {
+      school: school?.id,
+      name: "",
+      index: "",
+    }
   );
   const { setModalStatus } = useModalContext();
 
   const { setIsLoading } = useLoadingContext();
 
   const { setSnackBarContext } = useSnackBarContext();
-  const submitClassesForm = async (e) => {
+  const submitClassForm = async (e) => {
     e.preventDefault();
-    setIsLoading(() => true);
     submitRequest({
-      url: "/academy/schools",
-      data: { classes: classesForm, school_id: school.id },
-      method: "PUT",
+      url: "/academy/add-class",
+      data: classForm,
+      method: "POST",
       setIsLoading,
       onSuccess: (response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: "Classes added",
-          }));
+          toast.success(`${school?.academic_class_name || "Class"} added`);
+
           setSchoolProfiles((_) => response.profiles);
           setModalStatus(() => ({
             isOpen: false,
-            content:'',
+            content: "",
             title: "",
           }));
         } else if (response["status"] == "error") {
@@ -53,12 +55,20 @@ function AddClassesForm({ school, setSchoolProfiles }) {
     });
   };
   useEffect(() => {
-    if (classesForm?.length) setBtnStatus(() => false);
-    else setBtnStatus(() => true);
-  }, [classesForm]);
-  useEffect(() => {
-    getClasses();
-  }, []);
+    let emptyFields = 0;
+    Object.entries(classForm).forEach((entry) => {
+      const [key, value] = entry;
+      if (value === "") {
+        emptyFields++;
+      }
+    });
+
+    if (emptyFields) setBtnStatus(() => true);
+    else setBtnStatus(() => false);
+  }, [classForm]);
+  // useEffect(() => {
+  //   getClasses();
+  // }, []);
 
   return (
     <form
@@ -66,40 +76,53 @@ function AddClassesForm({ school, setSchoolProfiles }) {
       id="application-form"
       encType="multipart/form-data"
       className="register"
-      onSubmit={submitClassesForm}
+      onSubmit={submitClassForm}
     >
       <div className="">
         <div className=" mt-4 ">
-          <CustomSelect
+          <Input
+            type="text"
+            label={"Name"}
+            value={classForm?.name}
+            className=""
+            name="name"
             required
-            multiple
-            label={"Classes"}
-            name={"classes"}
-            id={"classes"}
-            title={"Select class(es)"}
-            selected={classesForm}
-            value={classesForm}
-            options={classes?.map((cls) => ({
-              value: cls.id,
-              title: cls.name,
-            }))}
             onChange={(value) => {
-              setClassesForm((current) => value);
+              setClassForm((current) => ({
+                ...current,
+                name: value,
+              }));
             }}
-          ></CustomSelect>
+          />
+        </div>
+        <div className=" mt-4 ">
+          <Input
+            type="number"
+            label={"Index"}
+            placeholder={'e.g 1 for grade 1, 2 for grade 2'}
+            value={classForm?.index}
+            className=""
+            name="school_class"
+            required
+            onChange={(value) => {
+              setClassForm((current) => ({
+                ...current,
+                index: value,
+              }));
+            }}
+          />
         </div>
       </div>
 
       <p className=" mt-10 text-center">
         <Button
-          // className=""
           disabled={btnDisabled || isLoading}
           variant={"filled"}
-          text={"Add classes"}
+          text={`${school?.academic_class_name || "Class"}`}
         />
       </p>
     </form>
   );
 }
 
-export default AddClassesForm;
+export default AddClassForm;
