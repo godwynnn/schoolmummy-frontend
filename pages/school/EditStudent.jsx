@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
-import { useSnackBarContext } from "../../contexts/SnackBarContext";
 import { submitRequest } from "../../utils/submitRequest";
-import toastMessage from "../../utils/toast";
 import { AddEditStudentForm } from "./components/AddEditStudentForm";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
@@ -18,8 +17,6 @@ function EditStudent() {
   const schoolId = params.scid;
   const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
   const [school, setSchool] = useState(false);
-  const { setSnackBarContext } = useSnackBarContext();
-
   useEffect(() => {
     if (school && studentId) {
       setStudentProfle((_) =>
@@ -87,21 +84,17 @@ function EditStudent() {
       setIsLoading,
       onSuccess: (response) => {
         if (response["status"] == "success") {
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: "Profile edited",
-          }));
+          toast.success("Profile edited");
           setSchoolProfiles((current) => response.profiles);
           navigate(
-            `/schools/${studentProfile.school}/student/profile/${studentProfile.id}`
+            `/schools/${studentProfile.school}/student/profile/${studentProfile.user.id}`
           );
-        } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
+        } else if (response.error) {
+          toast.error(response["error"]);
         }
       },
-      onError: (error) => {
-        toastMessage("error", error.error);
-        setIsLoading(() => false);
+      onError: (response) => {
+        toast.error(response.error);
       },
     });
   };
