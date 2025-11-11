@@ -2,11 +2,10 @@ import Box from "@mui/material/Box";
 import SwipeableDrawer from "@mui/material/SwipeableDrawer";
 import { History } from "lucide-react";
 import * as React from "react";
-import { submitRequest } from "../../../utils/submitRequest";
-import { Link, NavLink } from "react-router-dom";
 import { useContext } from "react";
+import { Link } from "react-router-dom";
 import { AIChatContext } from "../../../contexts/ai/AIChatContext";
-import { useParams } from 'react-router-dom';
+import { submitRequest } from "../../../utils/submitRequest";
 
 
 
@@ -17,7 +16,6 @@ export default function HistorySideBar({ menuItems }) {
     bottom: false,
     right: false,
   });
-  const { id } = useParams();
   const [chats, setChats] = React.useState([])
   const { FetchRoomName, setRoomName, roomName,
       startChatting,chatMessage,setStartChatting,ws,setChatHistory } = useContext(AIChatContext)
@@ -30,16 +28,10 @@ export default function HistorySideBar({ menuItems }) {
         setChats(response.data)
       }
     })
-
-
   }, [])
 
 
-  React.useEffect(()=>{
-    // setChatHistory(true);
-    setRoomName(id)
 
-  },[id])
 
   const toggleDrawer = (anchor, open) => (event) => {
     if (

@@ -1,4 +1,4 @@
-import { createContext, useEffect, useRef, useState } from "react";
+import { createContext, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import { w3cwebsocket } from "websocket";
 import { ChatAction } from "../../src/reducer/reducer";
@@ -17,7 +17,7 @@ export default function AIChatContextProvider({ children }) {
   const [attempting, setAttempting] = useState(false); // to prevent multiple retries
   const dispatch = useDispatch();
 
-  
+
   // Fetch room name from backend
   const FetchRoomName = async () => {
     try {
@@ -35,7 +35,7 @@ export default function AIChatContextProvider({ children }) {
   };
 
   // Connect WebSocket safely
-  const connectWS = () => {
+  const connectWS = (roomName) => {
     if (!roomName || !WS_ENDPOINT) return;
     if (attempting) return; // prevent multiple parallel attempts
     setAttempting(true);
@@ -78,16 +78,15 @@ export default function AIChatContextProvider({ children }) {
   };
 
   // Whenever roomName changes, try to connect
-  useEffect(() => {
-    if (roomName) {
-      connectWS();
-    }
-  }, [roomName]);
+  // useEffect(() => {
+  //   if (roomName) {
+  //     connectWS();
+  //   }
+  // }, [roomName]);
 
   // Send message utility
-  const SendChatData = (e, newMessage) => {
-    e.preventDefault();
-    if (!ws.current || ws.current.readyState !== 1) return;
+  const SendChatData = (newMessage) => {
+    if (!ws.current || ws.current.readyState !== 1 || !newMessage) return;
 
     ws.current.send(
       JSON.stringify({
@@ -107,6 +106,7 @@ export default function AIChatContextProvider({ children }) {
         chatMessage,
         ws,
         connectStatus,
+        connectWS
       }}
     >
       {children}

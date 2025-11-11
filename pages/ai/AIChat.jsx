@@ -18,47 +18,59 @@ export default function AIChat() {
   const {
     FetchRoomName,
     SendChatData,
-    roomName,
     ws,
+    connectWS,
     connectStatus,
-    setRoomName,
   } = useContext(AIChatContext);
 
+  const [roomName, setRoomName] = useState('')
   // Fetch room name once on mount
+  const establishAndSend = () => {
+    connectWS(roomName);
+    dispatch(
+      ChatAction.SetQuestionData({
+        loading: true,
+        data: {
+          message: newMessage,
+          type: "chat_message",
+          sender: "user",
+        },
+      })
+    );
+  };
   useEffect(() => {
     // FetchRoomName();
     dispatch(ChatAction.SetQuestionData({ data: null, loading: false }));
   }, []);
 
+  useEffect(() => {
+    // FetchRoomName();
+    setRoomName(() => "");
+    setNewMessage(() => "");
+  }, []);
+
+  useEffect(() => {
+    if (ws?.current || (ws?.current?.readyState == 1 && newMessage)) {
+      SendChatData(newMessage);
+      setNewMessage("");
+      if (roomName) navigate(`/c/${roomName}`);
+    }
+  }, [ws.current]);
+
   // Handle sending messages
   const handleSendMessage = (e) => {
     e.preventDefault();
     if (!newMessage.trim())
-    // if (!newMessage.trim() || !ws.current || ws.current.readyState !== 1)
+      // if (!newMessage.trim() || !ws.current || ws.current.readyState !== 1)
       return;
 
     submitRequest({
       url: "/ai/room-name",
       method: "GET",
       onSuccess: (res) => {
-        alert('Here')
         if (res.status === "success" && res?.room_name) {
-          setRoomName(res.room_name);
-          // Optimistic update
-          dispatch(
-            ChatAction.SetQuestionData({
-              loading: true,
-              data: {
-                message: newMessage,
-                type: "chat_message",
-                sender: "user",
-              },
-            })
-          );
-
-          SendChatData(e, newMessage);
-          setNewMessage("");
-          if (res?.room_name) navigate(`/c/${res?.room_name}`);
+          setRoomName(()=>res?.room_name)
+          establishAndSend();
         }
       },
       onError: (response) => {
