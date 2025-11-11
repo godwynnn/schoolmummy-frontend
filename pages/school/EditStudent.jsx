@@ -20,14 +20,12 @@ function EditStudent() {
   const [school, setSchool] = useState(false);
   const { setSnackBarContext } = useSnackBarContext();
 
-
   useEffect(() => {
-    if (school) {
-      setStudentProfle(
-        (_) =>
-          school.students.filter(
-            (studentProfile) => studentProfile.id == studentId
-          )[0]
+    if (school && studentId) {
+      setStudentProfle((_) =>
+        school.students.find(
+          (studentProfile) => studentProfile.user.id == studentId
+        )
       );
     }
   }, [school, studentId]);
@@ -64,6 +62,7 @@ function EditStudent() {
         // mode: studentProfile.student?.mode,
         gender: studentProfile.user?.gender,
         campus: studentProfile.campus,
+        department: studentProfile.department,
         user: studentProfile.user?.id,
         student_id: studentId,
         school_id: schoolId,
@@ -127,7 +126,7 @@ function EditStudent() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {campus ? (
+              {studentProfile ? (
                 <AddEditStudentForm
                   school={school}
                   // campus={campus}

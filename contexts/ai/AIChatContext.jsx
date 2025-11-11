@@ -17,6 +17,7 @@ export default function AIChatContextProvider({ children }) {
   const [attempting, setAttempting] = useState(false); // to prevent multiple retries
   const dispatch = useDispatch();
 
+  
   // Fetch room name from backend
   const FetchRoomName = async () => {
     try {

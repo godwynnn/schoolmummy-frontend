@@ -55,10 +55,10 @@ function StudentProfile({ studentProfile, school, campus }) {
       <div className="w-full">
         <div className="flex flex-row gap-2">
           <div>
-            {studentProfile.student.passport_photograph ? (
+            {studentProfile.user.avatar ? (
               <img
                 className="md:w-15 md:h-15 h-15 w-15 mx-auto rounded-full"
-                src={ENDPOINT + studentProfile.student.passport_photograph}
+                src={ENDPOINT + studentProfile.user.avatar}
                 alt={studentProfile.user.first_name[0]}
               />
             ) : (
@@ -94,7 +94,7 @@ function StudentProfile({ studentProfile, school, campus }) {
           </div>
           <div>
             <Button
-              to={`/schools/student/profile/edit/${school.id}/${studentProfile.id}`}
+              to={`/schools/student/profile/edit/${school.id}/${studentProfile.user.id}`}
               text={"Edit Student Profile"}
             />
           </div>
@@ -107,7 +107,7 @@ function StudentProfile({ studentProfile, school, campus }) {
           <div className="">
             <p className="flex flex-col gap-2">
               <span className="font-semibold"> Password</span>{" "}
-              <span>{studentProfile?.student?.password}</span>
+              <span>{studentProfile?.password}</span>
               {/* <Button
                 to={`/profile/password/change`}
                 text={"Change Password"}
@@ -119,7 +119,7 @@ function StudentProfile({ studentProfile, school, campus }) {
           <div className="mt-5">
             <p className="flex flex-col gap-2">
               <span className="font-semibold"> SIDN:</span>
-              <span className="lowercase"> {studentProfile.student?.sidn}</span>
+              <span className="lowercase"> {studentProfile?.sidn}</span>
             </p>
           </div>
 

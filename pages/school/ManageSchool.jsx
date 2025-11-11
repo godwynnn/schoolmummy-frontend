@@ -2,6 +2,7 @@ import {
   Building2,
   CalendarDays,
   FileQuestion,
+  GitBranch,
   GraduationCap,
   History,
   IdCard,
@@ -50,6 +51,13 @@ export default function ManageSchool() {
       icon: GraduationCap,
       url: `/schools/manage/faculties/${schoolId}`,
       desc: "Faculties manager - add and remove faculties",
+    },
+    {
+      title: 'Departments',
+      color: "border-green-200",
+      icon: GitBranch,
+      url: `/schools/manage/departments/${schoolId}`,
+      desc: "Departments manager - add and remove departments",
     },
     {
       title: "Subjects",

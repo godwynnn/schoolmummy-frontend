@@ -82,50 +82,56 @@ export function AddEditStudentForm({
           />
         </div>
 
+        {school.campuses?.length ? (
+          <div className=" mt-4 ">
+            <CustomSelect
+              required
+              label={"Campus"}
+              name={"campus"}
+              id={"campus"}
+              title={"Select campus"}
+              value={form.campus}
+              options={school?.campuses.map((campus) => ({
+                title: campus.name,
+                value: campus.id,
+              }))}
+              onChange={(value) => {
+                setForm((current) => ({
+                  ...current,
+                  campus: value,
+                }));
+              }}
+            ></CustomSelect>
+          </div>
+        ) : (
+          false
+        )}
 
-        <div className=" mt-4 ">
-          <CustomSelect
-            required
-            label={"Campus"}
-            name={"campus"}
-            id={"campus"}
-            title={"Select campus"}
-            value={form.campus}
-            options={school?.campuses.map((campus) => ({
-              title: campus.name,
-              value: campus.id,
-            }))}
-            onChange={(value) => {
-              setForm((current) => ({
-                ...current,
-                campus: value,
-              }));
-            }}
-          ></CustomSelect>
-        </div>
-        
-          
-        <div className=" mt-4 ">
-          <CustomSelect
-            required
-            multiple={0}
-            label={"Class"}
-            name={"class"}
-            id={"class"}
-            title={"Select Class"}
-            value={form.current_class}
-            options={school?.classes.map((cls) => ({
-              title: cls.name,
-              value: cls.id,
-            }))}
-            onChange={(value) => {
-              setForm((current) => ({
-                ...current,
-                current_class: value,
-              }));
-            }}
-          ></CustomSelect>
-        </div>
+        {school.classes?.length ? (
+          <div className=" mt-4 ">
+            <CustomSelect
+              required
+              multiple={0}
+              label={"Class"}
+              name={"class"}
+              id={"class"}
+              title={"Select Class"}
+              value={form.student_class}
+              options={school?.classes.map((cls) => ({
+                title: cls.name,
+                value: cls.id,
+              }))}
+              onChange={(value) => {
+                setForm((current) => ({
+                  ...current,
+                  student_class: value,
+                }));
+              }}
+            ></CustomSelect>
+          </div>
+        ) : (
+          false
+        )}
         <div className="mt-4 ">
           <CustomSelect
             label={"Gender"}
@@ -143,13 +149,38 @@ export function AddEditStudentForm({
             }}
           ></CustomSelect>
         </div>
+        {school?.departments?.length? <div className="mt-4 ">
+          <CustomSelect
+            label={"Department"}
+            required
+            name={"department"}
+            id={"department"}
+            title={"Select department"}
+            options={school?.departments.map((dpt) => ({
+                title: dpt.name,
+                value: dpt.id,
+              }))}
+            value={form.department}
+            onChange={(value) => {
+              setForm((current) => ({
+                ...current,
+                department: value,
+              }));
+            }}
+          ></CustomSelect>
+        </div>
+        :
+        false}
         <div className="mt-4 border border-neutral-300 p-3 rounded-md">
           <p className="text-sm text-gray-600">Profile Picture</p>
 
           <div className="flex flex-col items-center justify-center mt-5">
             {student?.user.avatar && (
               <>
-                <img className="h-20" src={`${ENDPOINT}${student?.user.avatar}`} />
+                <img
+                  className="h-20"
+                  src={`${ENDPOINT}${student?.user.avatar}`}
+                />
                 <p className="text-sm text-gray-600">Current</p>
               </>
             )}

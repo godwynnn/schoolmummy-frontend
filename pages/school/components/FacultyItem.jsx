@@ -12,7 +12,7 @@ export default function FacultyItem({ school, faculty }) {
   const { setIsLoading } = useLoadingContext();
   const { setSchoolProfiles } = useSchoolProfilesContext();
 
-  const submitRemoveClass = () => {
+  const submitRemoveFaculty = () => {
     submitRequest({
       url: "/academy/faculty",
       method: "DELETE",
@@ -20,7 +20,7 @@ export default function FacultyItem({ school, faculty }) {
       setIsLoading,
       onSuccess: (response) => {
         if (response.status == "success") {
-          toast.success("Facult removed");
+          toast.success("Faculty removed");
           setSchoolProfiles(response.profiles);
         }
       },
@@ -43,7 +43,7 @@ export default function FacultyItem({ school, faculty }) {
         color="error"
         onClick={() =>
           setConfirmStatus(() => ({
-            onAccept: submitRemoveClass,
+            onAccept: submitRemoveFaculty,
             isOpen: true,
             title: "Are you sure you want to remove this class?",
             message: (

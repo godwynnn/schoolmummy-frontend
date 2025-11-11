@@ -33,6 +33,7 @@ import JoinRequest from "../pages/school/JoinRequest";
 import JoinSchool from "../pages/school/JoinSchool";
 import MakeCampusAdmin from "../pages/school/MakeCampusAdmin";
 import ManageCampusAttendance from "../pages/school/ManageCampusAttendance";
+import ManageDepartments from "../pages/school/ManageDepartments";
 import ManageFaculties from "../pages/school/ManageFaculties";
 import ManageSchool from "../pages/school/ManageSchool";
 import School from "../pages/school/School";
@@ -66,6 +67,7 @@ const SchoolRoutes = (
         <Route path="sms" element={<SMS />} />
         <Route path="manage/:level_name/:sid" element={<Classes />} />
         <Route path="manage/faculties/:sid" element={<ManageFaculties />} />
+        <Route path="manage/departments/:sid" element={<ManageDepartments />} />
         <Route path="tests/:sid" element={<TestTypes />} />
         <Route path="sessions/:sid" element={<SessionsManager />} />
         <Route path="academic-cycles/:sid" element={<AcademicCycleManager />} />

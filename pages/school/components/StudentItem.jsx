@@ -20,10 +20,10 @@ function StudentItem({ studentProfile }) {
           </div>
           <div className="flex-1 min-w-0 ms-4">
             <p className="text-sm font-medium text-gray-900 truncate ">
-              {studentProfile.student.user.first_name} {studentProfile.student.user.last_name}
+              {studentProfile.user.first_name} {studentProfile.user.last_name}
             </p>
             <p className="text-sm text-gray-500 truncate ">
-              {studentProfile.current_class.name}
+              {studentProfile.current_class?.name}
             </p>
           </div>
         </div>
