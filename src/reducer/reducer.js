@@ -48,12 +48,15 @@ export const ChatSlice = createSlice({
     initialState: chatState,
     reducers: {
         SetQuestionData: (state, action) => {
+            console.log(action.payload.data)
+           
             // state.data=[...state.data,action.payload.data]
             if (action.payload.data === null) {
                 state.data = []
             }
             else {
                 if (action.payload.data.type === 'chat_message') {
+                     console.log(action.payload.data.type)
                     state.data = [...state.data, action.payload.data]
                     state.loading=action.payload.loading
                 } else {

@@ -39,8 +39,8 @@ function Student() {
   }, [school, studentProfile]);
 
   useEffect(() => {
-    if (school) {
-      setStudentProfile(school.students.find((s) => s.id == studentId) || null);
+    if (school && studentId) {
+      setStudentProfile(school.students.find((s) => s.user.id == studentId) || null);
     }
   }, [school, studentId]);
 
@@ -54,7 +54,7 @@ function Student() {
 
   useEffect(() => {
     if (studentProfile) {
-      document.title = `${studentProfile?.student?.user?.first_name} ${studentProfile?.student?.user?.last_name} - SchoolMummy`;
+      document.title = `${studentProfile?.user?.first_name} ${studentProfile?.user?.last_name} - SchoolMummy`;
 
       submitRequest({
         url: "/academy/student/reports",
@@ -77,6 +77,8 @@ function Student() {
     }
   }, [activeTab, tabFromUrl, setSearchParams]);
 
+  console.log(studentProfile)
+  console.log(school)
   const [tabData, setTabData] = useState([]);
   useEffect(() => {
     setTabData([
@@ -84,7 +86,7 @@ function Student() {
         label: "Profile",
         value: "profile",
         content:
-          studentProfile && campus ? (
+          studentProfile ? (
             <StudentProfile
               studentProfile={studentProfile}
               school={school}

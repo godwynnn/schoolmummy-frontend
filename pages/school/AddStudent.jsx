@@ -19,8 +19,9 @@ function AddStudent() {
   const [AddStudentForm, setAddStudentForm] = useState({
     first_name: "",
     last_name: "",
-    current_class: "",
+    // current_class: "",
     // mode: "",
+    school:schoolId,
     gender: "",
     avatar: "",
     campus_id: campusId,
