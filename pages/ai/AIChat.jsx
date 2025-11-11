@@ -28,13 +28,23 @@ export default function AIChat() {
   const dispatch = useDispatch()
 
   const { FetchRoomName, setRoomName, roomName,
-    startChatting, chatMessage, setStartChatting, ws, setChatHistory, connectStatus } = useContext(AIChatContext)
+    startChatting, chatMessage, setStartChatting, ws, setChatHistory, connectStatus,connectWS } = useContext(AIChatContext)
 
 
 
   useEffect(() => {
     FetchRoomName()
+
+    // if(roomName != null){
+    // setTimeout(
+    //     connectWS()
+    //   ,5000)
+    // }
+    
+   
   }, [])
+
+  
 
 
 
@@ -44,7 +54,7 @@ export default function AIChat() {
 
   const SendChatData = (e, newMessage) => {
     e.preventDefault()
-    setChatHistory(false)
+    // setChatHistory(false)
     if (!newMessage.trim() || !ws.current || ws.current.readyState !== 1) return;
 
 
