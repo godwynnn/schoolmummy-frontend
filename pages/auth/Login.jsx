@@ -1,13 +1,13 @@
-import React, { useEffect, useState } from "react";
-import Input from "../../components/Input";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router-dom";
-import { GET, POST } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useUserContext } from "../../contexts/UserContext";
-import { useNavContext } from "../../contexts/NavContext";
 import Button from "../../components/Button";
+import Input from "../../components/Input";
 import { useAnonymousUserContext } from "../../contexts/AnonymousUserContext";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useNavContext } from "../../contexts/NavContext";
+import { useUserContext } from "../../contexts/UserContext";
+import { submitRequest } from "../../utils/submitRequest";
 
 function Login() {
   const { setIsLoading } = useLoadingContext();
@@ -26,36 +26,37 @@ function Login() {
   const navigate = useNavigate();
   const { navProp, setNavProp } = useNavContext();
   const submitLogin = async (e) => {
-    setIsLoading(() => true);
     e.preventDefault();
-    POST({ url: "/auth/token", body: loginForm })
-      .then((response) => {
-        setIsLoading(() => false);
+    submitRequest({
+      url: "/auth/token",
+      data: loginForm,
+      setIsLoading,
+      onSuccess: (response) => {
         if (response.status == "success") {
-          // localStorage.setItem("user", JSON.stringify(response.user));
           setUser(() => response.user);
-          GET({ url: "/auth/set-csrf" }).then((response) => {
-            if (response.csrftoken)
-              localStorage.setItem("csrfToken", response.csrftoken);
+          submitRequest({
+            url: "/auth/set-csrf",
+            method: "GET",
+            setIsLoading,
+            onSuccess: (response) => {
+              if (response.csrftoken)
+                localStorage.setItem("csrfToken", response.csrftoken);
+            },
           });
-          toastMessage("success", "Logged in successfully");
+          toast.success("Logged in");
           navigate("/");
-          setIsLoading(() => false);
-        }
-        else if(response.error) toastMessage("error",response.error);
+        } else if (response.error) toast.error(response.error);
         else if (response.in_active) {
-          setAnonymousUser(()=>loginForm)
-          navigate("/auth/verify-email",);
+          setAnonymousUser(() => loginForm);
+          navigate("/auth/verify-email");
         } else if (response.error) {
-          // toastMessage("error", response.error);
-          // setIsLoading(() => false);
+          toast.error(response.error);
         }
-      })
-      .catch((error) => {
-        
-        toastMessage("error", error);
-        setIsLoading(() => false);
-      });
+      },
+      onError: (response) => {
+        toast.error(response.error || "An error occured. Try again later");
+      },
+    });
   };
 
   return (
@@ -114,7 +115,6 @@ function Login() {
                 onClick={() => navigate("/auth/signup")}
                 variant="ghost"
                 text={"Create account"}
-
               />
             </div>
             <div>

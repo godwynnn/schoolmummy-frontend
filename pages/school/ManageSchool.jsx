@@ -41,14 +41,14 @@ export default function ManageSchool() {
       title: `${school?.academic_class_name || 'Classes'}`,
       color: "border-green-200",
       icon: School,
-      url: `/schools/${school?.academic_class_name}/manage/${schoolId}`,
+      url: `/schools/manage/${school?.academic_class_name}/${schoolId}`,
       desc: `${school?.academic_class_name || 'Class'} manager - add and remove ${school?.academic_class_name || 'classes'} `,
     },
     {
       title: 'Faculties',
       color: "border-green-200",
       icon: GraduationCap,
-      url: `/schools/manage/faculty/${schoolId}`,
+      url: `/schools/manage/faculties/${schoolId}`,
       desc: "Faculties manager - add and remove faculties",
     },
     {

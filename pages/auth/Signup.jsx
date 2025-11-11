@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import Input from "../../components/Input";
 import { useAnonymousUserContext } from "../../contexts/AnonymousUserContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { POST } from "../../utils/request";
-import toastMessage from "../../utils/toast";
+import { submitRequest } from "../../utils/submitRequest";
 
 function Signup() {
-  const { setIsLoading } = useLoadingContext();
   document.title = "SignUp - SchoolMummy";
+  const { setIsLoading, isLoading } = useLoadingContext();
   const { setAnonymousUser } = useAnonymousUserContext();
 
   const [signupForm, setSignupForm] = useState({
@@ -19,20 +19,18 @@ function Signup() {
     password: "",
     email: "",
     gender: "",
-    date_of_birth:''
+    date_of_birth: "",
   });
-  const [gender, setGenders] = useState(
-    [
-      {
-        value: "male",
-        title: "Male",
-      },
-      {
-        value: "female",
-        title: "Female",
-      },
-    ],
-  );
+  const [gender, setGenders] = useState([
+    {
+      value: "male",
+      title: "Male",
+    },
+    {
+      value: "female",
+      title: "Female",
+    },
+  ]);
 
   const [btnDisabled, setBtnStatus] = useState(true);
 
@@ -51,22 +49,25 @@ function Signup() {
 
   const navigate = useNavigate();
   const submitSignupForm = async (e) => {
-    setIsLoading(() => true);
     e.preventDefault();
-    POST({ url: "/auth/signup", body: signupForm })
-      .then((response) => {
+    submitRequest({
+      url: "/auth/signup",
+      data: signupForm,
+      method:"POST",
+      setIsLoading,
+      onSuccess: (response) => {
         if (response.status == "success") {
-          setAnonymousUser(()=>signupForm)
+          setAnonymousUser(() => signupForm);
           navigate("/auth/verify-email");
-          toastMessage("success", "Account created successfully");
+          toast.success("Account created");
         } else if (response.error) {
-          toastMessage("error", response.error);
+          toast.error(response.error);
         }
-        setIsLoading(() => false);
-      })
-      .catch(() => {
-        setIsLoading(() => false);
-      });
+      },
+      onError:(response)=>{
+        toast.error(response.error || "An error occured. Try again later")
+      }
+    })
   };
   return (
     <>
@@ -181,7 +182,7 @@ function Signup() {
         </div>
         <div className="text-center">
           <Button
-            disabled={btnDisabled}
+            disabled={btnDisabled || isLoading}
             text={"Sign up"}
             type="submit"
             className={"w-full"}

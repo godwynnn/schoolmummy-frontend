@@ -1,12 +1,10 @@
 import { createContext, useEffect, useRef, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { w3cwebsocket } from 'websocket';
+import { useDispatch } from "react-redux";
+import { w3cwebsocket } from "websocket";
 import { ChatAction } from "../../src/reducer/reducer";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 
-
-let ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 let WS_ENDPOINT = import.meta.env.VITE_APP_WS_ENDPOINT;
 
 export const AIChatContext = createContext();
@@ -30,7 +28,7 @@ export default function AIChatContextProvider({ children }) {
         })
 
         if (res.status === 'success') {
-            setRoomName(res.room_name)
+            setRoomName(res?.room_name)
         }
 
     }
@@ -76,7 +74,7 @@ export default function AIChatContextProvider({ children }) {
 
 
 
-    // console.log(roomName)
+
     const SendChatData = (e, newMessage) => {
         e.preventDefault()
         ws.current.send(
@@ -91,12 +89,19 @@ export default function AIChatContextProvider({ children }) {
     }
 
 
-    return (
-        <AIChatContext.Provider value={{
-            FetchRoomName, setRoomName, roomName,
-            SendChatData, startChatting, chatMessage, setStartChatting, ws, setChatHistory,connectStatus
-        }}>
-            {children}
-        </AIChatContext.Provider>
-    )
+  return (
+    <AIChatContext.Provider
+      value={{
+        FetchRoomName,
+        roomName,
+        setRoomName,
+        SendChatData,
+        chatMessage,
+        ws,
+        connectStatus,
+      }}
+    >
+      {children}
+    </AIChatContext.Provider>
+  );
 }
