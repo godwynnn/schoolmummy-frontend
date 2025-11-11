@@ -12,6 +12,7 @@ export default function AIChat() {
   const [newMessage, setNewMessage] = useState("");
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  document.title = "AI - SchoolMummy"
 
   const { FetchRoomName, SendChatData, roomName, ws, connectStatus } =
     useContext(AIChatContext);

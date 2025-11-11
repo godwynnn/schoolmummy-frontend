@@ -4,6 +4,7 @@ import React, { useContext, useEffect, useRef, useState } from "react";
 import Markdown from 'react-markdown';
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from 'react-router-dom';
+import useResizeObserver from "use-resize-observer";
 import { AIChatContext } from "../../contexts/ai/AIChatContext";
 import { ChatAction } from "../../src/reducer/reducer";
 import HistorySideBar from "./components/HistorySideBar";
@@ -66,11 +67,13 @@ function AIDetail() {
   };
 
 
-  return (
-    <div className="flex flex-col  relative h-screen w-full bg-gray-50">
+  const {ref, width,} = useResizeObserver()
 
-      <div className="flex-1  p-4 pb-[10%] space-y-3 ">
-        <div className="flex top-0 left-0 items-center justify-between ">
+
+  return (
+    <div className="flex flex-col  relative h-screen w-full" ref={ref}>
+
+        <div className="flex items-center justify-between fixed p-2 bg-white " style={{width:width}}>
 
           <div className="text-lg font-semibold">
             <img src="/images/wordmark.png" className="w-32" />
@@ -78,6 +81,7 @@ function AIDetail() {
           <HistorySideBar />
 
         </div>
+      <div className="p-4 pb-[10%] space-y-3 pt-20 ">
 
         {
           messages.map((msg, index) => {
