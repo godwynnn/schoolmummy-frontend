@@ -33,7 +33,6 @@ export default function AIChat() {
   // Handle sending messages
   const handleSendMessage = (e) => {
     e.preventDefault();
-    alert('Home')
     if (!newMessage.trim())
     // if (!newMessage.trim() || !ws.current || ws.current.readyState !== 1)
       return;
