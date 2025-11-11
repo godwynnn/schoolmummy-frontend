@@ -1,17 +1,12 @@
-import ClassroomContainer from "./components/AIChatContainer";
-import React from "react";
-import { useLocation } from 'react-router-dom';
-import { formatDateTime } from "../../utils/DateTimeFormat";
-import { useState, useEffect, useRef } from "react";
-import { useSelector, useDispatch } from "react-redux";
-import { AIChatContext } from "../../contexts/ai/AIChatContext";
-import { useContext } from "react";
-import { ChatAction } from "../../src/reducer/reducer";
-import Markdown from 'react-markdown'
-import HistorySideBar from "./components/HistorySideBar";
-import { Send } from "lucide-react";
-import { Dot } from "lucide-react";
 import { motion } from "framer-motion";
+import { Dot, Send } from "lucide-react";
+import React, { useContext, useEffect, useRef, useState } from "react";
+import Markdown from 'react-markdown';
+import { useDispatch, useSelector } from "react-redux";
+import { useLocation } from 'react-router-dom';
+import { AIChatContext } from "../../contexts/ai/AIChatContext";
+import { ChatAction } from "../../src/reducer/reducer";
+import HistorySideBar from "./components/HistorySideBar";
 
 
 function AIDetail() {

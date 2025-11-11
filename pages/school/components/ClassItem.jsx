@@ -62,7 +62,7 @@ function ClassItem({ school, school_class }) {
           }))
         }
       >
-        <Trash />
+        <Trash size={15} />
       </IconButton>
     </div>
   );

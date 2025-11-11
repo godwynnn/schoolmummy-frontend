@@ -14,8 +14,8 @@ export default function FacultyItem({ school, faculty }) {
 
   const submitRemoveClass = () => {
     submitRequest({
-      url: "/academy/remove-faculty",
-      method: "PUT",
+      url: "/academy/faculty",
+      method: "DELETE",
       data: { school_id: school.id, faculty_id: faculty.id },
       setIsLoading,
       onSuccess: (response) => {
@@ -56,7 +56,7 @@ export default function FacultyItem({ school, faculty }) {
           }))
         }
       >
-        <Trash />
+        <Trash size={15} />
       </IconButton>
     </div>
   );

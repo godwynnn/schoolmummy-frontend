@@ -5,7 +5,7 @@ import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import { useModalContext } from "../../contexts/ModalContext";
 import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
-import AddClassesForm from "./components/AddClassesForm";
+import AddFacultyForm from "./components/AddFacultyForm";
 import FacultyItem from "./components/FacultyItem";
 
 export default function ManageFaculties () {
@@ -47,7 +47,7 @@ export default function ManageFaculties () {
                 setModalStatus(() => ({
                   isOpen: true,
                   content: (
-                    <AddClassesForm
+                    <AddFacultyForm
                       school={school}
                       setSchoolProfiles={setSchoolProfiles}
                     />
@@ -61,8 +61,8 @@ export default function ManageFaculties () {
 
           {/* Classes List */}
           <div className="grid gap-4">
-            {school.faculties.length > 0 ? (
-              school.faculties.map((faculty) => (
+            {school?.faculties?.length > 0 ? (
+              school?.faculties.map((faculty) => (
              <FacultyItem school={school} faculty={faculty} />
               ))
             ) : (

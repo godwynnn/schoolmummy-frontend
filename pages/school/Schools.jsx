@@ -22,7 +22,7 @@ function Schools() {
         {schoolProfiles != null ? (
           schoolProfiles?.length > 0 ? (
             <div>
-              <div className="flex justify-end">
+              <div className="flex">
                 <UpgradeWrapper
                   defaultPlan={plan}
                   used={
