@@ -45,7 +45,7 @@ export default function AIChat() {
       (ws?.current?.readyState == 1 && newMessage && roomName)
     ) {
       SendChatData(newMessage);
-      setNewMessage("");
+      // setNewMessage("");
 
       if (roomName) navigate(`/c/${roomName}`);
     }
