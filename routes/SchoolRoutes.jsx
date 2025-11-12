@@ -1,11 +1,12 @@
 // routes/MainRoutes.jsx
 import { Route } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
+import { BusinessLayoutWrapper } from "../layouts/BusinessLayoutWrapper";
 import TeacherClassRoomLayout from "../layouts/ClassroomLayout";
-import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import MarkAttendance from "../pages/attendance/MarkAttendance";
 import ComingSoon from "../pages/ComingSoon";
 import CompetitionComingSoon from "../pages/competition/ComingSoon";
+import Dashboard from "../pages/dashboard/Dashboard";
 import Job from "../pages/job/Job";
 import PageNotFound from "../pages/PageNotFound";
 import { AcademicCycleManager } from "../pages/school/AcademicCycleManager";
@@ -46,7 +47,6 @@ import SchoolTeachers from "../pages/school/SchoolTeachers";
 import { SessionsManager } from "../pages/school/SessionsManager";
 import SetCampusLocation from "../pages/school/SetCampusLocation";
 import SetUpSchool from "../pages/school/SetupSchool";
-import { SMS } from "../pages/school/sms";
 import Student from "../pages/school/Student";
 import StudentReport from "../pages/school/StudentReport";
 import { Subjects } from "../pages/school/Subjects";
@@ -59,12 +59,14 @@ const SchoolRoutes = (
   <>
     <Route
       path="/"
-      element={<Authenticator element={<MainLayoutWrapper />} />}
+      element={<Authenticator element={<BusinessLayoutWrapper />} />}
     >
       {/* Schools Routes */}
+      <Route path="professional-dashboard">
+        <Route index element={<Dashboard />} />
+      </Route>
       <Route path="schools">
         <Route index element={<Schools />} />
-        <Route path="sms" element={<SMS />} />
         <Route path="manage/:level_name/:sid" element={<Classes />} />
         <Route path="manage/faculties/:sid" element={<ManageFaculties />} />
         <Route path="manage/departments/:sid" element={<ManageDepartments />} />
@@ -102,10 +104,7 @@ const SchoolRoutes = (
           path="campus/manage/cards/:sid/:cid"
           element={<CampusIdCards />}
         />
-        <Route
-          path=":sid/manage/cards/"
-          element={<SchoolIdCards />}
-        />
+        <Route path=":sid/manage/cards/" element={<SchoolIdCards />} />
         <Route
           path="campus/set-location/:sid/:cid"
           element={<SetCampusLocation />}
@@ -134,13 +133,16 @@ const SchoolRoutes = (
         <Route path="invite/:iid" element={<SchoolInvitation />} />
         <Route path="profile" element={<AdminProfile />} />
         <Route path="comingsoon" element={<ComingSoon />} />
-      <Route path="school/student/profile/:caid/:stid" element={<Student />} />
-      <Route path="view/teacher/:cid/:id" element={<Teacher />} />
-      <Route path="class/:sid/:cid/:clid" element={<Class />} />
-      <Route path="join-school" element={<JoinSchool />} />
-      <Route path="job" element={<Job />} />
+        <Route
+          path="school/student/profile/:caid/:stid"
+          element={<Student />}
+        />
+        <Route path="view/teacher/:cid/:id" element={<Teacher />} />
+        <Route path="class/:sid/:cid/:clid" element={<Class />} />
+        <Route path="join-school" element={<JoinSchool />} />
+        <Route path="job" element={<Job />} />
       </Route>
-     <Route path="attendance" element={<MarkAttendance />} />
+      <Route path="attendance" element={<MarkAttendance />} />
 
       {/* Teacher routes */}
 

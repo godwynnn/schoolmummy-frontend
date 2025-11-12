@@ -15,47 +15,38 @@ export default function AIChat() {
   const navigate = useNavigate();
   document.title = "AI - SchoolMummy";
 
-  const {
-    FetchRoomName,
-    SendChatData,
-    ws,
-    connectWS,
-    connectStatus,
-  } = useContext(AIChatContext);
+  const { FetchRoomName, SendChatData, ws, connectWS, connectStatus } =
+    useContext(AIChatContext);
 
-  const [roomName, setRoomName] = useState('')
+  const [roomName, setRoomName] = useState("");
   // Fetch room name once on mount
-  const establishAndSend = () => {
-    connectWS(roomName);
-    dispatch(
-      ChatAction.SetQuestionData({
-        loading: true,
-        data: {
-          message: newMessage,
-          type: "chat_message",
-          sender: "user",
-        },
-      })
-    );
-  };
+
+  useEffect(() => {});
   useEffect(() => {
     // FetchRoomName();
     dispatch(ChatAction.SetQuestionData({ data: null, loading: false }));
   }, []);
 
   useEffect(() => {
-    // FetchRoomName();
-    setRoomName(() => "");
-    setNewMessage(() => "");
-  }, []);
-
-  useEffect(() => {
-    if (ws?.current || (ws?.current?.readyState == 1 && newMessage)) {
+    if (
+      ws?.current ||
+      (ws?.current?.readyState == 1 && newMessage && roomName)
+    ) {
+      dispatch(
+        ChatAction.SetQuestionData({
+          loading: true,
+          data: {
+            message: newMessage,
+            type: "chat_message",
+            sender: "user",
+          },
+        })
+      );
       SendChatData(newMessage);
       setNewMessage("");
       if (roomName) navigate(`/c/${roomName}`);
     }
-  }, [ws.current]);
+  }, [ws, roomName, newMessage]);
 
   // Handle sending messages
   const handleSendMessage = (e) => {
@@ -69,7 +60,9 @@ export default function AIChat() {
       method: "GET",
       onSuccess: (res) => {
         if (res.status === "success" && res?.room_name) {
-          setRoomName(()=>res?.room_name)
+          connectWS(res?.room_name);
+
+          setRoomName(() => res?.room_name);
           establishAndSend();
         }
       },
@@ -108,7 +101,7 @@ export default function AIChat() {
               </div>
 
               <form
-                className="flex items-center w-full max-w-xl gap-2 border border-white/10 bg-[#0b1220]/70 p-2 rounded-2xl shadow-lg backdrop-blur-md"
+                className="flex items-center w-full md:max-w-3xl gap-2 group p-2 shadow-sm bg-transparent  rounded-full border border-gray-200"
                 onSubmit={handleSendMessage}
               >
                 <input
@@ -116,12 +109,12 @@ export default function AIChat() {
                   placeholder="Send a message..."
                   value={newMessage}
                   onChange={(e) => setNewMessage(e.target.value)}
-                  className="flex-1 rounded-xl bg-transparent px-4 py-3 text-sm text-white placeholder-gray-400 outline-none focus:ring-0"
+                  className="flex-1 rounded-xl bg-transparent text-sm placeholder-gray-400 outline-none pl-2 "
                 />
                 <button
                   type="submit"
                   disabled={!newMessage.trim()}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-r from-[#7c5cff] to-[#5ac8fa] text-white shadow-md transition hover:opacity-90 disabled:opacity-50"
+                  className="flex h-10 w-10 items-center justify-center cursor-pointer disabled:cursor-auto rounded-full bg-teal-600 text-white shadow-md transition hover:opacity-90 disabled:opacity-50"
                 >
                   <Send className="h-5 w-5" />
                 </button>

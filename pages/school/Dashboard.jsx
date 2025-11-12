@@ -1,5 +1,5 @@
 import {
-    BuildingOfficeIcon,
+  BuildingOfficeIcon,
 } from "@heroicons/react/24/outline";
 import CircularLoading from "../../components/CircularLoading";
 import OverviewCard from "../../components/OverviewCard";
