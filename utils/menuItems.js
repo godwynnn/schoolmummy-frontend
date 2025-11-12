@@ -3,13 +3,15 @@ import {
   BrainCircuit,
   Briefcase,
   Building2,
+  ChartBar,
   ClipboardList,
   Footprints,
   Gamepad2,
+  Home,
   LayoutDashboard,
   MessageCircle,
   MessageSquare,
-  Video,
+  Video
 } from "lucide-react";
 
 export const menuItems = (group) => {
@@ -19,15 +21,34 @@ export const menuItems = (group) => {
       { title: "Dashboard", icon: LayoutDashboard, to: "/dashboard" },
       { title: "Reports", icon: BarChart3, to: "/reports" },
       { title: "Classrooms", icon: Video, to: "/classrooms" },
+      { title: "Community", icon: MessageSquare, to: "/community" },
+      { title: "Games for kids", icon: Gamepad2, to: "/games" },
+      { title: "CBT", icon: ClipboardList, to: "/cbt" },
+      { title: "Jobs", icon: Briefcase, to: "/job/market" },
+      { title: "Professional tools", icon: ChartBar, to: "/professional-dashboard" },
+      { title: "Feedback", icon: MessageCircle, to: "/feedback" },
+      // { title: "Manage Schools", icon: Building2, to: "/schools" },
+      // { title: "Attendance", icon: Footprints, to: "/attendance" },
+    ];
+  } 
+  else  if (group === "business") {
+    return [
+      // { title: "Learn", icon: BrainCircuit, to: "/" },
+      { title: "Home", id:'professional-dashboard', icon: Home, to: "/professional-dashboard" },
+      // { title: "Reports", icon: BarChart3, to: "/reports" },
+      // { title: "Classrooms", icon: Video, to: "/classrooms" },
+      // { title: "Community", icon: MessageSquare, to: "/community" },
+
+      { title: "CBT", icon: ClipboardList, to: "/cbt" },
+      { title: "Jobs", icon: Briefcase, to: "/job/market" },
+      // { title: "Business tools", icon: ChartBar, to: "/cbt" },
       { title: "Manage Schools", icon: Building2, to: "/schools" },
       { title: "Attendance", icon: Footprints, to: "/attendance" },
-      { title: "Community", icon: MessageSquare, to: "/community" },
-      { title: "Jobs", icon: Briefcase, to: "/job/market" },
-      { title: "CBT", icon: ClipboardList, to: "/cbt" },
-      { title: "Game", icon: Gamepad2, to: "/games" },
       { title: "Feedback", icon: MessageCircle, to: "/feedback" },
     ];
-  } else if (group === "student") {
+  } 
+  
+  else if (group === "student") {
     return [
       { title: "Learn", icon: BrainCircuit, to: "/" },
 

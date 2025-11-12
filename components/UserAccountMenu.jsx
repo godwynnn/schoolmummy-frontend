@@ -51,7 +51,7 @@ function UserAccountMenu({ menuItems }) {
             </PopoverButton>
             <PopoverPanel
               transition
-              className="overflow-y-auto overflow-hidden absolute z-10 bg-gray-100 w-[300px] drop-shadow-2xl border-gray-200 border-4 flex-col mt-2 rounded-3xl flex right-5 transition data-closed:translate-y-1 data-closed:opacity-0 data-enter:duration-200 data-enter:ease-out data-leave:duration-150 data-leave:ease-in"
+              className="overflow-y-auto overflow-hidden absolute z-10 w-[300px] shadow-xl flex-col mt-2 rounded-3xl flex right-5 transition data-closed:translate-y-1 data-closed:opacity-0 data-enter:duration-200 data-enter:ease-out data-leave:duration-150 data-leave:ease-in"
             >
               {({ close }) => (
                 <div className="">

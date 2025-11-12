@@ -174,7 +174,7 @@ function School() {
       {school != null ? (
         school.id ? (
           <>
-            <div className="border-b border-gray-200 p-2 pb-1">
+            <div className="border-b border-gray-200 p-2 pb-1 bg-white z-10 relative">
               <div className="flex flex-row justify-between">
                 <div>
                   <span className="text-gray-500 text-xs">School</span>
@@ -188,38 +188,7 @@ function School() {
                       <SettingsOutlined fontSize="small" title={"Manage"} />{" "}
                       <span className="hidden md:inline text-sm">Manage</span>
                     </Link>
-                    {/* <Dropdown
-                    label={
-                      <Button
-                        useDefault
-                        variant="ghost"
-                        className="cursor-pointer border-0 hover:bg-gray-200 hover:text-black h-8 w-8 rounded-full p-0"
-                        text={
-                          <MoreVertOutlined
-                            fontSize="small"
-                            className="text-gray-400"
-                          />
-                        }
-                      />
-                    }
-                    arrowIcon={false}
-                    inline
-                  >
-                    <DropdownItem
-                      className="flex items-center gap-2"
-                      onClick={() => navigate(`/schools/manage/${school.id}`)}
-                    >
                    
-                     <SettingsOutlined fontSize="small" /> <span>Manage school</span>
-                    </DropdownItem>
-                    <DropdownItem
-                      className="flex items-center gap-2"
-                      onClick={() => navigate(`/schools/profile/${school.id}`)}
-                    >
-             
-                      <span>Profile</span>
-                    </DropdownItem>
-                  </Dropdown> */}
                   </div>
                 )}
               </div>
@@ -286,15 +255,15 @@ function School() {
                       }
                     />
                   </div>
-                  <div className="w-16 border-l border-gray-200 h-screen fixed right-0 top-36 pt-4 hidden md:block">
+                  <div className="w-16 border-l border-gray-200 h-screen pt-44 fixed right-0 top-0 hidden md:block overflow-y-auto">
                     
-                      <div className="gap-2 items-center justify-center flex flex-col ">
+                      <div className="gap-2 items-center justify-center flex flex-col h-max">
                         {tools.map((tool, idx) => (
-                          <span className="group group-hover:text-teal-600 p-2 hover:bg-gray-200 rounded-lg cursor-pointer">
+                          <span title={tool.title} className="group p-2 hover:bg-gray-200 rounded-lg cursor-pointer">
                             <tool.icon
                              className="text-gray-800 group-hover:text-teal-600"
                              size={20}
-                              title={`${tool.title}`}
+                              title={tool.title}
                               key={idx}
                               onClick={() => navigate(tool.url)}
                             />

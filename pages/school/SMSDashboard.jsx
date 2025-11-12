@@ -1,5 +1,5 @@
 import {
-    BuildingOfficeIcon,
+  BuildingOfficeIcon,
 } from "@heroicons/react/24/outline";
 import { PersonOutline, School } from "@mui/icons-material";
 import Button from "../../components/Button";
@@ -12,7 +12,7 @@ import { UseStudentsContext } from "../../contexts/school/StudentsContext";
 import { useTeacherSchoolProfilesContext } from "../../contexts/school/TeacherSchoolProfilesContext";
 import { useUserContext } from "../../contexts/UserContext";
 
-function Dashboard() {
+export default function SMSDashboard() {
   document.title = "Dashboard - SchoolMummy";
 
   const { plan } = usePlanContext();
@@ -91,5 +91,3 @@ function Dashboard() {
     </div>
   );
 }
-
-export { Dashboard };
