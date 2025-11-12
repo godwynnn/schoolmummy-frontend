@@ -77,8 +77,6 @@ function Student() {
     }
   }, [activeTab, tabFromUrl, setSearchParams]);
 
-  console.log(studentProfile)
-  console.log(school)
   const [tabData, setTabData] = useState([]);
   useEffect(() => {
     setTabData([
