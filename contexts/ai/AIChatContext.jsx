@@ -10,14 +10,14 @@ let WS_ENDPOINT = import.meta.env.VITE_APP_WS_ENDPOINT;
 export const AIChatContext = createContext();
 
 export default function AIChatContextProvider({ children }) {
-    const [roomName, setRoomName] = useState(null);
-    const ws = useRef(null);
-    const [chatMessage, setChatMessage] = useState({});
-    const [connectStatus, setConnectStatus] = useState(false);
-    const [attempting, setAttempting] = useState(false); // to prevent multiple retries
-    const dispatch = useDispatch();
+  const [roomName, setRoomName] = useState(null);
+  const ws = useRef(null);
+  const [chatMessage, setChatMessage] = useState({});
+  const [connectStatus, setConnectStatus] = useState(false);
+  const [attempting, setAttempting] = useState(false); // to prevent multiple retries
+  const dispatch = useDispatch();
 
-  
+
 
   // Fetch room name from backend
   const FetchRoomName = async () => {
@@ -45,40 +45,34 @@ export default function AIChatContextProvider({ children }) {
     ws.current = new w3cwebsocket(`${WS_ENDPOINT}${roomName}/`);
 
     ws.current.onopen = () => {
+
       setConnectStatus(true);
       setAttempting(false);
       console.log("WS connected");
     };
 
-    // Connect WebSocket safely
-    
-
-    // Whenever roomName changes, try to connect
-    
-   
-    // useEffect(() => {
-      
-    //     if (roomName !== undefined) {
-    //         connectWS();
-    //     }
-    // }, [roomName]);
 
 
+    ws.current.onmessage = (event) => {
+      const message = JSON.parse(event.data);
+      console.log(message)
 
 
-    
-    // Send message utility
-    const SendChatData = (e, newMessage) => {
-        e.preventDefault();
-        if (!ws.current || ws.current.readyState !== 1) return;
+      dispatch(
+        ChatAction.SetQuestionData({
+          loading: false,
+          data: message,
+          type: 'chat_message',
+          loading: false,
+        })
+      );
+      setChatMessage(message);
 
-        ws.current.send(
-            JSON.stringify({
-                message: newMessage,
-                room_name: roomName,
-            })
-        );
+
+
     };
+
+
 
     ws.current.onclose = () => {
       setConnectStatus(false);
@@ -92,70 +86,22 @@ export default function AIChatContextProvider({ children }) {
 
 
 
-  // const connectWS = () => {
-  //       if (!roomName || !WS_ENDPOINT) return;
-  //       if (attempting) return; // prevent multiple parallel attempts
-  //       setAttempting(true);
-  //       console.log(roomName)
 
-  //       if(![undefined,null].includes(roomName)){
-  //            ws.current = new w3cwebsocket(`${WS_ENDPOINT}${roomName}/`);
 
-  //       ws.current.onopen = () => {
-  //           setConnectStatus(true);
-  //           setAttempting(false);
-  //           console.log("WS connected");
-  //       };
 
-  //       ws.current.onmessage = (event) => {
-  //           const message = JSON.parse(event.data);
-
-  //           dispatch(
-  //               ChatAction.SetQuestionData({
-  //                   data: message,
-  //                   type: message.type,
-  //                   loading: false,
-  //               })
-  //           );
-  //           setChatMessage(message);
-  //       };
-
-  //       ws.current.onerror = () => {
-  //           setConnectStatus(false);
-  //           setAttempting(false);
-  //           console.error("WS error occurred");
-  //       };
-
-  //       ws.current.onclose = () => {
-  //           setConnectStatus(false);
-  //           setAttempting(false);
-  //           console.warn("WS closed, retrying in 2s...");
-  //           setTimeout(() => {
-  //               connectWS();
-  //           }, 2000);
-  //       };
-  //       }
-
-       
-  //   };
-
-  // Whenever roomName changes, try to connect
-  // useEffect(() => {
-  //   if (roomName) {
-  //     connectWS();
-  //   }
-  // }, [roomName]);
-
-  // Send message utility
- 
- 
- 
- 
- 
- 
   const SendChatData = (newMessage) => {
-    if (!ws.current || ws.current.readyState !== 1 || !newMessage) return;
-
+    // if ( ws.current.readyState !== 1 && !newMessage) return;
+    dispatch(
+            ChatAction.SetQuestionData({
+              loading: true,
+              data: {
+                message: newMessage,
+                type: "chat_message",
+                sender: "user",
+              },
+            })
+          );
+    console.log(newMessage)
     ws.current.send(
       JSON.stringify({
         message: newMessage,

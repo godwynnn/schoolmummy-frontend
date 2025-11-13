@@ -28,38 +28,15 @@ export default function AIChat() {
 
   const [roomName, setRoomName] = useState("");
   // Fetch room name once on mount
-  const establishAndSend = (room_name) => {
-    connectWS(room_name);
-    dispatch(
-      ChatAction.SetQuestionData({
-        loading: true,
-        data: {
-          message: newMessage,
-          type: "chat_message",
-          sender: "user",
-        },
-      })
-    );
-  };
+  
 
   useEffect(() => {
     // FetchRoomName();
-    ws.current=null
+    // ws.current=null
     dispatch(ChatAction.SetQuestionData({ data: null, loading: false }));
   }, []);
 
-  useEffect(() => {
-    if (
-      ws?.current ||
-      (ws?.current?.readyState == 1 && newMessage && roomName)
-    ) {
-      SendChatData(newMessage);
-      // setNewMessage("");
-
-      if (roomName) navigate(`/c/${roomName}`);
-    }
-  }, [ws.current, roomName, newMessage]);
-
+  
   // Handle sending messages
   const handleSendMessage = (e) => {
     e.preventDefault();
@@ -72,8 +49,9 @@ export default function AIChat() {
       method: "GET",
       onSuccess: (res) => {
         if (res.status === "success" && res?.room_name) {
-          setRoomName(() => res?.room_name);
-          establishAndSend(res?.room_name);
+          // setRoomName(() => res?.room_name);
+         navigate(`/c/${res?.room_name}`,{state:{'message':newMessage}});
+          // establishAndSend(res?.room_name);
         }
       },
       onError: (response) => {

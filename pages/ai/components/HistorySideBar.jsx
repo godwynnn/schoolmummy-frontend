@@ -6,6 +6,7 @@ import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { AIChatContext } from "../../../contexts/ai/AIChatContext";
 import { submitRequest } from "../../../utils/submitRequest";
+import { useParams } from 'react-router-dom';
 
 
 
@@ -16,9 +17,10 @@ export default function HistorySideBar({ menuItems }) {
     bottom: false,
     right: false,
   });
+  const { id } = useParams();
   const [chats, setChats] = React.useState([])
   const { FetchRoomName, setRoomName, roomName,
-      startChatting,chatMessage,setStartChatting,ws,setChatHistory } = useContext(AIChatContext)
+      startChatting,chatMessage,setStartChatting,ws,setChatHistory,connectWS } = useContext(AIChatContext)
 
   React.useEffect(() => {
     const res = submitRequest({
@@ -29,6 +31,13 @@ export default function HistorySideBar({ menuItems }) {
       }
     })
   }, [])
+
+
+  //  React.useEffect(()=>{
+  //   // setChatHistory(true);
+  //    connectWS(id);
+
+  // },[id])
 
 
 

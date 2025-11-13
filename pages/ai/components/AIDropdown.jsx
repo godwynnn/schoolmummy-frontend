@@ -41,13 +41,13 @@ export default function AIDropdown() {
     setNewMessage(() => "");
   }, []);
 
-  useEffect(() => {
-    if (ws?.current || (ws?.current?.readyState == 1 && newMessage)) {
-      SendChatData(newMessage);
-      setNewMessage("");
-      if (roomName) navigate(`/c/${roomName}`);
-    }
-  }, [ws.current]);
+  // useEffect(() => {
+  //   if (ws?.current || (ws?.current?.readyState == 1 && newMessage)) {
+  //     SendChatData(newMessage);
+  //     setNewMessage("");
+  //     if (roomName) navigate(`/c/${roomName}`);
+  //   }
+  // }, [ws.current]);
 
   // Handle sending messages
   const handleSendMessage = (e) => {
@@ -62,7 +62,7 @@ export default function AIDropdown() {
       onSuccess: (res) => {
         if (res.status === "success" && res?.room_name) {
           setRoomName(() => res?.room_name);
-          establishAndSend();
+          // establishAndSend();
         }
       },
       onError: (response) => {
