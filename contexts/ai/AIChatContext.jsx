@@ -1,4 +1,4 @@
-import { createContext, useRef, useState } from "react";
+import { createContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import { w3cwebsocket } from "websocket";
 import { ChatAction } from "../../src/reducer/reducer";
@@ -49,11 +49,17 @@ export default function AIChatContextProvider({ children }) {
   //   }
   // };
 
+
+
+
+
   // Connect WebSocket safely
   const connectWS = (roomName = null) => {
-    if (ws.current) {
-      ws.current.close();
-    }
+
+    if (ws.current) return; // Already connected
+    // if (ws.current) {
+    //   ws.current.close();
+    // }
 
 
     ws.current = new w3cwebsocket(`${WS_ENDPOINT}${1000}/`);
@@ -64,11 +70,11 @@ export default function AIChatContextProvider({ children }) {
       setAttempting(false);
       console.log("WS connected");
 
-      if (roomName !== null && ws?.current?.readyState === 1) {
-        console.log(roomName)
+      // if (roomName !== null && ws?.current?.readyState === 1) {
+      //   console.log(roomName)
       
-        SendChatData(null, roomName);
-      }
+      //   SendChatData(null, roomName);
+      // }
 
     };
 
@@ -76,7 +82,7 @@ export default function AIChatContextProvider({ children }) {
 
     ws.current.onmessage = (event) => {
       const message = JSON.parse(event.data);
-      console.log(message)
+      // console.log(message)
 
 
       dispatch(
@@ -93,6 +99,8 @@ export default function AIChatContextProvider({ children }) {
 
     };
 
+    
+  
 
 
     ws.current.onclose = () => {

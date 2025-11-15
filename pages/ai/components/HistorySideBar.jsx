@@ -22,6 +22,12 @@ export default function HistorySideBar({ menuItems }) {
   const [chats, setChats] = React.useState([])
    const chatData = useSelector((state) => state.chatreducer)
   const dispatch = useDispatch()
+
+
+  const {
+      // FetchRoomName,
+      SendChatData, ws, connectWS, connectStatus } =
+      useContext(AIChatContext);
  
   React.useEffect(() => {
 
@@ -38,11 +44,9 @@ export default function HistorySideBar({ menuItems }) {
 
 
 
-  //  React.useEffect(()=>{
-  //   // setChatHistory(true);
-  //    connectWS(id);
-
-  // },[id])
+  React.useEffect(()=>{
+    connectWS()
+  },[])
 
 
 
@@ -65,14 +69,15 @@ export default function HistorySideBar({ menuItems }) {
       role="presentation"
       onClick={toggleDrawer(anchor, false)}
       onKeyDown={toggleDrawer(anchor, false)}
+      padding={1}
     >
       <div>LOGO</div>
 
       {!loading?
       chats.map((val,idx) => {
         return (
-          <Link key={idx}  to={`/c/${val.id}`} onClick={()=>dispatch(ChatAction.SetQuestionData({ data: null, loading: false }))}>
-            <p>chat</p>
+          <Link key={idx}   to={`/c/${val.id}`} onClick={()=>dispatch(ChatAction.SetQuestionData({ data: null, loading: false }))}>
+            <p className="font-light text-sm">{val.title}</p>
           </Link>
         )
       })

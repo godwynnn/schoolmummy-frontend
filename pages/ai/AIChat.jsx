@@ -39,22 +39,22 @@ export default function AIChat() {
 
   useEffect(() => {
     dispatch(ChatAction.SetQuestionData({ data: null, loading: false }));
-    connectWS()
     
   }, []);
 
 
 
   // Handle sending messages
-  const handleSendMessage = async (e) => {
+  const handleSendMessage =  (e) => {
     e.preventDefault();
 
 
    
 
-      const res = await submitRequest({
+      const res =  submitRequest({
         url: "/ai/room-name",
-        method: "GET",
+        method: "POST",
+        data:{'title':newMessage},
         onSuccess: (res) => {
           if (res.status === "success" && res?.room_name) {
             // setRoomName(() => res?.room_name);
