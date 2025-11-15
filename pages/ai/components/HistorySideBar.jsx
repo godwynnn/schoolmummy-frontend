@@ -7,7 +7,8 @@ import { Link } from "react-router-dom";
 import { AIChatContext } from "../../../contexts/ai/AIChatContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import { useParams } from 'react-router-dom';
-
+import { useDispatch,useSelector } from "react-redux";
+import { ChatAction } from "../../../src/reducer/reducer";
 
 
 export default function HistorySideBar({ menuItems }) {
@@ -17,20 +18,24 @@ export default function HistorySideBar({ menuItems }) {
     bottom: false,
     right: false,
   });
-  const { id } = useParams();
+  const[loading,setLoading]=React.useState(true)
   const [chats, setChats] = React.useState([])
-  const { FetchRoomName, setRoomName, roomName,
-      startChatting,chatMessage,setStartChatting,ws,setChatHistory,connectWS } = useContext(AIChatContext)
-
+   const chatData = useSelector((state) => state.chatreducer)
+  const dispatch = useDispatch()
+ 
   React.useEffect(() => {
+
+    setLoading(true)
     const res = submitRequest({
       url: '/ai/chats',
       method: 'GET',
       onSuccess: (response) => {
         setChats(response.data)
+        setLoading(false)
       }
     })
   }, [])
+
 
 
   //  React.useEffect(()=>{
@@ -62,13 +67,19 @@ export default function HistorySideBar({ menuItems }) {
       onKeyDown={toggleDrawer(anchor, false)}
     >
       <div>LOGO</div>
-      {chats.map((val,idx) => {
+
+      {!loading?
+      chats.map((val,idx) => {
         return (
-          <Link key={idx}  to={`/c/${val.id}`}>
-            <p>{val.chats[0].prompt}</p>
+          <Link key={idx}  to={`/c/${val.id}`} onClick={()=>dispatch(ChatAction.SetQuestionData({ data: null, loading: false }))}>
+            <p>chat</p>
           </Link>
         )
-      })}
+      })
+      :
+      ''
+      }
+      
 
     </Box>
   );

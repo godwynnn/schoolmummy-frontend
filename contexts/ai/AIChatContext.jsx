@@ -4,6 +4,7 @@ import { w3cwebsocket } from "websocket";
 import { ChatAction } from "../../src/reducer/reducer";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
+import { useParams } from 'react-router-dom';
 
 let WS_ENDPOINT = import.meta.env.VITE_APP_WS_ENDPOINT;
 
@@ -16,39 +17,59 @@ export default function AIChatContextProvider({ children }) {
   const [connectStatus, setConnectStatus] = useState(false);
   const [attempting, setAttempting] = useState(false); // to prevent multiple retries
   const dispatch = useDispatch();
+  const { id } = useParams();
 
+
+
+
+  const SendChatData = (newMessage, room_name) => {
+    // if ( ws.current.readyState !== 1 && !newMessage) return;
+    ws.current.send(
+      JSON.stringify({
+        message: newMessage,
+        chat_id: room_name,
+      })
+    );
+  };
 
 
   // Fetch room name from backend
-  const FetchRoomName = async () => {
-    try {
-      const res = await submitRequest({
-        url: "/ai/room-name",
-        method: "GET",
-      });
-      if (res.status === "success" && res?.room_name) {
-        setRoomName(res.room_name);
-      }
-    } catch (err) {
-      console.error("Failed to fetch room name", err);
-      toastMessage("error", "Could not get room name from server");
-    }
-  };
+  // const FetchRoomName = async () => {
+  //   try {
+  //     const res = await submitRequest({
+  //       url: "/ai/room-name",
+  //       method: "GET",
+  //     });
+  //     if (res.status === "success" && res?.room_name) {
+  //       setRoomName(res.room_name);
+  //     }
+  //   } catch (err) {
+  //     console.error("Failed to fetch room name", err);
+  //     toastMessage("error", "Could not get room name from server");
+  //   }
+  // };
 
   // Connect WebSocket safely
-  const connectWS = (roomName) => {
-    console.log(roomName)
-    if (!roomName || !WS_ENDPOINT) return;
-    if (attempting) return; // prevent multiple parallel attempts
-    setAttempting(true);
+  const connectWS = (roomName = null) => {
+    if (ws.current) {
+      ws.current.close();
+    }
 
-    ws.current = new w3cwebsocket(`${WS_ENDPOINT}${roomName}/`);
+
+    ws.current = new w3cwebsocket(`${WS_ENDPOINT}${1000}/`);
 
     ws.current.onopen = () => {
 
       setConnectStatus(true);
       setAttempting(false);
       console.log("WS connected");
+
+      if (roomName !== null && ws?.current?.readyState === 1) {
+        console.log(roomName)
+      
+        SendChatData(null, roomName);
+      }
+
     };
 
 
@@ -78,9 +99,7 @@ export default function AIChatContextProvider({ children }) {
       setConnectStatus(false);
       setAttempting(false);
       console.warn("WS closed, retrying in 2s...");
-      setTimeout(() => {
-        connectWS();
-      }, 2000);
+
     };
   };
 
@@ -89,31 +108,11 @@ export default function AIChatContextProvider({ children }) {
 
 
 
-  const SendChatData = (newMessage) => {
-    // if ( ws.current.readyState !== 1 && !newMessage) return;
-    dispatch(
-            ChatAction.SetQuestionData({
-              loading: true,
-              data: {
-                message: newMessage,
-                type: "chat_message",
-                sender: "user",
-              },
-            })
-          );
-    console.log(newMessage)
-    ws.current.send(
-      JSON.stringify({
-        message: newMessage,
-        room_name: roomName,
-      })
-    );
-  };
 
   return (
     <AIChatContext.Provider
       value={{
-        FetchRoomName,
+        // FetchRoomName,
         roomName,
         setRoomName,
         SendChatData,

@@ -21,44 +21,69 @@ export default function AIChat() {
   const [newMessage, setNewMessage] = useState("");
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const [newChat, setNewChat] = useState(true)
   document.title = "AI - SchoolMummy";
 
-  const { FetchRoomName, SendChatData, ws, connectWS, connectStatus } =
+  const {
+    // FetchRoomName,
+    SendChatData, ws, connectWS, connectStatus } =
     useContext(AIChatContext);
 
   const [roomName, setRoomName] = useState("");
   // Fetch room name once on mount
-  
+
+
+
+
+
 
   useEffect(() => {
-    // FetchRoomName();
-    // ws.current=null
     dispatch(ChatAction.SetQuestionData({ data: null, loading: false }));
+    connectWS()
+    
   }, []);
 
-  
-  // Handle sending messages
-  const handleSendMessage = (e) => {
-    e.preventDefault();
-    if (!newMessage.trim())
-      // if (!newMessage.trim() || !ws.current || ws.current.readyState !== 1)
-      return;
 
-    submitRequest({
-      url: "/ai/room-name",
-      method: "GET",
-      onSuccess: (res) => {
-        if (res.status === "success" && res?.room_name) {
-          // setRoomName(() => res?.room_name);
-         navigate(`/c/${res?.room_name}`,{state:{'message':newMessage}});
-          // establishAndSend(res?.room_name);
-        }
-      },
-      onError: (response) => {
-        console.error("Failed to fetch room name", response.err);
-        toastMessage("error", "Could not get room name from server");
-      },
-    });
+
+  // Handle sending messages
+  const handleSendMessage = async (e) => {
+    e.preventDefault();
+
+
+   
+
+      const res = await submitRequest({
+        url: "/ai/room-name",
+        method: "GET",
+        onSuccess: (res) => {
+          if (res.status === "success" && res?.room_name) {
+            // setRoomName(() => res?.room_name);
+            SendChatData(newMessage, res?.room_name)
+            //  setNewChat(false)
+            dispatch(
+              ChatAction.SetQuestionData({
+                loading: true,
+                data: {
+                  message: newMessage,
+                  type: "chat_message",
+                  sender: "user",
+                },
+              })
+            );
+            setNewMessage(null);
+
+            navigate(`/c/${res?.room_name}`, { state: { 'new_chat': true } });
+
+            // establishAndSend(res?.room_name);
+          }
+        },
+        onError: (response) => {
+          console.error("Failed to fetch room name", response.err);
+          toastMessage("error", "Could not get room name from server");
+        },
+      });
+   
+
   };
 
   return (

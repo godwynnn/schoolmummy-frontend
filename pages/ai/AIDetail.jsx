@@ -1,6 +1,6 @@
 import ClassroomContainer from "./components/AIChatContainer";
 import React from "react";
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { formatDateTime } from "../../utils/DateTimeFormat";
 import { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
@@ -27,57 +27,41 @@ function AIDetail() {
   const HistoryRef = useRef(true)
   const { state } = location; // Destructure the state object
   const { id } = useParams();
-
-  console.log(messages)
-
-  
-
-  const { FetchRoomName, setRoomName, roomName, startChatting,
-    SendChatData,connectWS,
-     chatMessage, setStartChatting, ws, setChatHistory, } = useContext(AIChatContext)
+  const navigate = useNavigate();
 
 
-  const scrollToBottom=()=>{
-    chatEndRef.current?.scrollIntoView({behavior:'smooth'})
+
+
+  const {
+    // FetchRoomName,
+    setRoomName, roomName, startChatting,
+    SendChatData, connectWS,
+    chatMessage, setStartChatting, ws, setChatHistory, } = useContext(AIChatContext)
+
+
+  const scrollToBottom = () => {
+    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }
 
-  useEffect(()=>{
+  useEffect(() => {
+    navigate(location.pathname, { replace: true, state: { 'new_chat': false } })
+
+  }, [])
+
+  useEffect(() => {
     scrollToBottom()
-  },[messages])
-
-
-  const establishAndSend = (room_name) => {
-      console.log(room_name)
-      connectWS(room_name);
-  
-    };
-
-
-
-    useEffect(()=>{
-      dispatch(ChatAction.SetQuestionData({ data: null, loading: false }));
-      establishAndSend(id)
-    },[id])
-
+  }, [messages])
 
 
   useEffect(() => {
-    console.log(ws?.current?.readyState)
-      if (
-  
-        ws?.current?.readyState === 1 && id
-      ) {
-        console.log(ws?.current?.readyState)
-        console.log(state)
+    // dispatch(ChatAction.SetQuestionData({ data: null, loading: false }));
+    // console.log(state?.new_chat)
+    if (state?.new_chat) return
+    
+    connectWS(id)
 
-        if(!state?.message) return  
-        SendChatData(state?.message);
-        // setNewMessage("");
-  
-        
-      }
-    }, [ws?.current?.readyState,id]);
-  
+  }, [id]);
+
 
 
 
@@ -98,7 +82,7 @@ function AIDetail() {
     ws.current.send(
       JSON.stringify({
         'message': input,
-        'room_name': roomName
+        'chat_id': id
 
       })
     )
