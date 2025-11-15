@@ -1,9 +1,9 @@
 import {
-  Tab,
-  TabPanel,
-  Tabs,
-  TabsBody,
-  TabsHeader,
+    Tab,
+    TabPanel,
+    Tabs,
+    TabsBody,
+    TabsHeader,
 } from "@material-tailwind/react";
 import { DeleteOutline, MoreVertOutlined } from "@mui/icons-material";
 import PersonAddIcon from "@mui/icons-material/PersonAdd";
@@ -15,10 +15,10 @@ import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../components/CircularLoading";
 import ClassroomContainer from "../../components/ClassroomContainer";
 import NotFound from "../../components/NotFound";
+import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { submitRequest } from "../../utils/submitRequest";

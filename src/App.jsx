@@ -17,6 +17,7 @@ import AccountRoutes from "../routes/AccountRoutes";
 import AdminJobRoutes from "../routes/AdminJobRoute";
 import { AIRoutes } from "../routes/AIRoutes";
 import AuthRoutes from "../routes/AuthRoutes";
+import BusinessRoutes from "../routes/BusinessRoutes";
 import CBTRoutes from "../routes/CBTRoutes";
 import ClassroomRoutes from "../routes/ClassroomRoutes";
 import CommunityRoutes from "../routes/CommunityRoutes";
@@ -25,7 +26,6 @@ import GameRoutes from "../routes/GameRoutes";
 import JobRoutes from "../routes/JobRoutes";
 import PaymentRoutes from "../routes/PaymentRoutes";
 import ProfileRoutes from "../routes/ProfileRoutes";
-import SchoolRoutes from "../routes/SchoolRoutes";
 import StudentRoutes from "../routes/StudentRoutes";
 import TeacherJobRoutes from "../routes/TeacherJobRoutes";
 import { GET } from "../utils/request";
@@ -69,7 +69,7 @@ function App() {
               </Route>
             </Route>
             {AccountRoutes}
-            {SchoolRoutes}
+            {BusinessRoutes}
             {ClassroomRoutes}
             {AdminJobRoutes}
             {JobRoutes}

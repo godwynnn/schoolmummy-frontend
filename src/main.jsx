@@ -7,6 +7,8 @@ import { Provider } from "react-redux";
 import { customMTTheme } from "../components/CustomMTTheme.js";
 import { customTheme } from "../components/CustomMUITheme";
 import AIChatContextProvider from "../contexts/ai/AIChatContext.jsx";
+import { SchoolProfilesContextProvider } from "../contexts/business/school//SchoolProfilesContext.jsx";
+import { ClassroomContextProvider } from "../contexts/business/school/ClassroomsContext.jsx";
 import { ClassesContextProvider } from "../contexts/ClassesContext.jsx";
 import { ConfirmContextProvider } from "../contexts/ConfirmDialogContext.jsx";
 import { DashboardContextProvider } from "../contexts/DashboardContext.jsx";
@@ -14,7 +16,6 @@ import { InvoicesContextProvider } from "../contexts/InvoicesContext.jsx";
 import LoadingContextProvider from "../contexts/LoadingContext.jsx";
 import { ModalContextProvider } from "../contexts/ModalContext.jsx";
 import { NavContextProvider } from "../contexts/NavContext.jsx";
-import { SchoolProfilesContextProvider } from "../contexts/school/SchoolProfilesContext.jsx";
 import { SessionsContextProvider } from "../contexts/SessionsContext.jsx";
 import { SnackBarContextProvider } from "../contexts/SnackBarContext.jsx";
 import { SubjectsContextProvider } from "../contexts/SubjectsContext.jsx";
@@ -42,11 +43,13 @@ createRoot(document.getElementById("root")).render(
                               <LoadingContextProvider>
                                 <NavContextProvider>
                                   <AIChatContextProvider>
-                                    <MTThemeProvider value={customMTTheme}>
-                                      <ThemeProvider theme={customTheme}>
-                                        <App />
-                                      </ThemeProvider>
-                                    </MTThemeProvider>
+                                    <ClassroomContextProvider>
+                                      <MTThemeProvider value={customMTTheme}>
+                                        <ThemeProvider theme={customTheme}>
+                                          <App />
+                                        </ThemeProvider>
+                                      </MTThemeProvider>
+                                    </ClassroomContextProvider>
                                   </AIChatContextProvider>
                                 </NavContextProvider>
                               </LoadingContextProvider>

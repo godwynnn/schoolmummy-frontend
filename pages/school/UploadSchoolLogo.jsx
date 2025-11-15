@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import InputFileUpload from "../../components/InputFileUpload";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
+import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
 import { PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 
@@ -41,7 +41,7 @@ export default function UploadSchoolLogo() {
         if (response["status"] == "success") {
           toastMessage("success", "Logo uploaded successfully");
           setSchoolProfiles((current) => response.profiles);
-          navigate(`/schools/${schoolId}`);
+          navigate(`/business/school/${schoolId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -114,7 +114,7 @@ export default function UploadSchoolLogo() {
                 />
 
                 <Button
-                  onClick={() => navigate(`/school/${schoolId}`)}
+                  onClick={() => navigate(`/business/school//${schoolId}`)}
                   variant={"ghost"}
                   text={"Skip"}
                   type={"button"}

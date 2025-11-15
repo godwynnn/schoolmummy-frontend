@@ -17,25 +17,25 @@ function SideMenu({ menuItems }) {
           <li key={index}>
             <Link
               to={item.to}
-              className={`flex flex-row items-center gap-2 w-[200px] rounded-full p-1 px-4 relative transition-all duration-200 
+              className={`flex flex-row items-center gap-2 w-[200px] rounded-lg p-1 px-4 relative transition-all duration-200 
                 ${isActive ? "bg-teal-50 font-semibold" : "hover:bg-teal-50"}`}
             >
               {Icon && (
                 <Icon
                   size={17}
                   strokeWidth={isActive ? 2.5 : 2}
-                  className={isActive ? "text-teal-700" : "text-gray-600"}
+                  className={isActive ? "text-teal-700" : "text-black"}
                 />
               )}
               <span
                 className={`text-md ${
-                  isActive ? "text-teal-800" : "text-gray-700"
+                  isActive ? "text-teal-800" : "text-black"
                 }`}
               >
                 {item.title}
               </span>
               {item.to.includes("comingsoon") && (
-                <span className="absolute text-teal-600 bottom-0 font-normal right-4 text-[8px]">
+                <span className="absolute text-teal-800 bottom-0 font-normal right-4 text-[8px]">
                   coming soon
                 </span>
               )}

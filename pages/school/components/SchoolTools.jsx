@@ -1,8 +1,8 @@
 import {
-  CalendarMonthOutlined,
-  NoteOutlined,
-  PeopleOutlined,
-  SettingsOutlined,
+    CalendarMonthOutlined,
+    NoteOutlined,
+    PeopleOutlined,
+    SettingsOutlined,
 } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import ClickableCard from "../../../components/ClickableCard";
@@ -15,27 +15,27 @@ export default function SchoolTools({ school }) {
       title: "Class Manager",
       color: "border-green-200",
       icon: PeopleOutlined,
-      url: `/schools/classes/${school.id}`,
+      url: `/business/school/classes/${school.id}`,
       desc: "Class manager - add and remove classes",
     },
     {
       title: "Subject Manager",
       color: "border-purple-200",
       icon: NoteOutlined,
-      url: `/schools/subjects/${school.id}`,
+      url: `/business/school/subjects/${school.id}`,
       desc: "Subject manager - add and remove subjects",
     },
     {
       title: "Session Manager",
       color: "border-purple-200",
       icon: CalendarMonthOutlined,
-      url: `/schools/sessions/${school.id}`,
+      url: `/business/school/sessions/${school.id}`,
       desc: "Session manager - add and remove subjects",
     },
     {
       title: "Profile",
       icon: SettingsOutlined,
-      url: `/schools/profile/${school.id}`,
+      url: `/business/school/profile/${school.id}`,
       color: "border-gray-200",
       desc: "Change campus profile and other settings",
     },

@@ -11,6 +11,7 @@ import {
   LayoutDashboard,
   MessageCircle,
   MessageSquare,
+  School2,
   Video
 } from "lucide-react";
 
@@ -20,12 +21,13 @@ export const menuItems = (group) => {
       { title: "Learn", icon: BrainCircuit, to: "/" },
       { title: "Dashboard", icon: LayoutDashboard, to: "/dashboard" },
       { title: "Reports", icon: BarChart3, to: "/reports" },
+      { title: "Schools", icon: School2, to: "/Schools" },
       { title: "Classrooms", icon: Video, to: "/classrooms" },
       { title: "Community", icon: MessageSquare, to: "/community" },
       { title: "Games for kids", icon: Gamepad2, to: "/games" },
       { title: "CBT", icon: ClipboardList, to: "/cbt" },
       { title: "Jobs", icon: Briefcase, to: "/job/market" },
-      { title: "Professional tools", icon: ChartBar, to: "/professional-dashboard" },
+      { title: "Business tools", icon: ChartBar, to: "/business" },
       { title: "Feedback", icon: MessageCircle, to: "/feedback" },
       // { title: "Manage Schools", icon: Building2, to: "/schools" },
       // { title: "Attendance", icon: Footprints, to: "/attendance" },
@@ -34,16 +36,16 @@ export const menuItems = (group) => {
   else  if (group === "business") {
     return [
       // { title: "Learn", icon: BrainCircuit, to: "/" },
-      { title: "Home", id:'professional-dashboard', icon: Home, to: "/professional-dashboard" },
+      { title: "Home", tag:'business', icon: Home, to: "/business" },
       // { title: "Reports", icon: BarChart3, to: "/reports" },
       // { title: "Classrooms", icon: Video, to: "/classrooms" },
       // { title: "Community", icon: MessageSquare, to: "/community" },
 
-      { title: "CBT", icon: ClipboardList, to: "/cbt" },
-      { title: "Jobs", icon: Briefcase, to: "/job/market" },
+      { title: "CBT", icon: ClipboardList, to: "/business/cbt" },
+      { title: "Jobs", icon: Briefcase, to: "/business/job/market" },
       // { title: "Business tools", icon: ChartBar, to: "/cbt" },
-      { title: "Manage Schools", icon: Building2, to: "/schools" },
-      { title: "Attendance", icon: Footprints, to: "/attendance" },
+      { title: "Manage Schools", icon: Building2, to: "/business/school/s" },
+      { title: "Attendance", icon: Footprints, to: "/business/attendance" },
       { title: "Feedback", icon: MessageCircle, to: "/feedback" },
     ];
   } 

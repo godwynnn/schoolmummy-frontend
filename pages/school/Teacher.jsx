@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
+import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 import TeacherProfile from "./components/TeacherProfile";

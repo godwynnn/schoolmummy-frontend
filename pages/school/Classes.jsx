@@ -4,7 +4,7 @@ import { useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
+import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
 import AddClassesForm from "./components/AddClassesForm";
 import ClassItem from "./components/ClassItem";
 

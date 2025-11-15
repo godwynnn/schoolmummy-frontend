@@ -2,9 +2,9 @@ import { XMarkIcon } from "@heroicons/react/24/outline";
 import { useNavigate } from "react-router-dom";
 import Button from "../../../components/Button";
 import InfoCard from "../../../components/InfoCard";
+import { useSchoolProfilesContext } from "../../../contexts/business/school//SchoolProfilesContext";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../../contexts/school/SchoolProfilesContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
@@ -37,7 +37,7 @@ function StudentProfile({ studentProfile, school, campus }) {
             isOpen: true,
             message: "Student removed",
           }))
-          navigate(`/schools/${school.id}`);
+          navigate(`/business/school/${school.id}`);
           setSchoolProfiles(response.profiles)
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
@@ -94,7 +94,7 @@ function StudentProfile({ studentProfile, school, campus }) {
           </div>
           <div>
             <Button
-              to={`/schools/student/profile/edit/${school.id}/${studentProfile.user.id}`}
+              to={`/business/school/student/profile/edit/${school.id}/${studentProfile.user.id}`}
               text={"Edit Student Profile"}
             />
           </div>

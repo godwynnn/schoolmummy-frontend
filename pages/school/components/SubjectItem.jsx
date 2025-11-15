@@ -1,7 +1,7 @@
 import { RemoveOutlined } from "@mui/icons-material";
 import { IconButton } from "@mui/material";
+import { useSchoolProfilesContext } from "../../../contexts/business/school//SchoolProfilesContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../../contexts/school/SchoolProfilesContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";

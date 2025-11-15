@@ -17,6 +17,20 @@ export default withMT({
         sans: ["sans-serif"],
         poppins: ["Poppins"],
       },
+      keyframes: {
+        typing: {
+          "0%": { width: "0%" },
+          "100%": { width: "100%" },
+        },
+        blink: {
+          "0%, 100%": { borderColor: "transparent" },
+          "50%": { borderColor: "currentColor" },
+        },
+      },
+      animation: {
+        typing: "typing var(--duration) steps(var(--steps)) forwards",
+        blink: "blink 1s step-end infinite",
+      },
     },
   },
   plugins: [require("@tailwindcss/line-clamp", flowbite)],

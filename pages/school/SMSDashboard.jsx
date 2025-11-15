@@ -1,15 +1,15 @@
 import {
-  BuildingOfficeIcon,
+    BuildingOfficeIcon,
 } from "@heroicons/react/24/outline";
 import { PersonOutline, School } from "@mui/icons-material";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import OverviewCard from "../../components/OverviewCard";
 import UpgradeButton from "../../components/UpgradeButton";
+import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { UseStudentsContext } from "../../contexts/business/school//StudentsContext";
+import { useTeacherSchoolProfilesContext } from "../../contexts/business/school//TeacherSchoolProfilesContext";
 import { usePlanContext } from "../../contexts/PlanContext";
-import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
-import { UseStudentsContext } from "../../contexts/school/StudentsContext";
-import { useTeacherSchoolProfilesContext } from "../../contexts/school/TeacherSchoolProfilesContext";
 import { useUserContext } from "../../contexts/UserContext";
 
 export default function SMSDashboard() {

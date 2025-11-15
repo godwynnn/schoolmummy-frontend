@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import InputFileUpload from "../../components/InputFileUpload";
+import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { ENDPOINT } from "../../utils/env";
 import { PUT } from "../../utils/request";
@@ -51,7 +51,7 @@ function ChangeSchoolLogo() {
         if (response["status"] == "success") {
           toastMessage("success", "Logo uploaded successfully");
           setSchoolProfiles((current) => response.profiles);
-          navigate(`/schools/${schoolId}`);
+          navigate(`/business/school/${schoolId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

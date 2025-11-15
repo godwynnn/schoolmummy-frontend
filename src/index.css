@@ -20,3 +20,49 @@
     }
     
   }
+/* Soft rainbow glow (no visible border line) */
+
+/* Subtle rainbow border glow */
+@keyframes borderGlow {
+  0% {
+    border-color: #14b8a6; /* teal */
+  }
+  20% {
+    border-color: #3b82f6; /* blue */
+  }
+  40% {
+    border-color: #9333ea; /* purple */
+  }
+  60% {
+    border-color: #f59e0b; /* amber */
+  }
+  80% {
+    border-color: #ef4444; /* red */
+  }
+  100% {
+    border-color: #14b8a6; /* teal again */
+  }
+}
+
+@keyframes borderGlowFocus {
+  0% {
+    border-color: #14b8a6;
+  }
+  50% {
+    border-color: #3b82f6;
+  }
+  100% {
+    border-color: #9333ea;
+  }
+}
+
+.border-glow {
+  border: 3px solid #14b8a6; /* initial border color */
+  border-radius: 1.5rem;      /* match rounded-3xl */
+  animation: borderGlow 5s linear infinite;
+  transition: border-color 0.3s ease;
+}
+
+.border-glow:focus-within {
+  animation: borderGlowFocus 2s linear infinite;
+}

@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
+import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
@@ -84,7 +84,7 @@ function AddStudent() {
             message: "Student added",
           }));
           setSchoolProfiles((current) => response.profiles);
-          navigate(`/schools/${school?.id}/student/profile/${response.student_school_profile.id}`);
+          navigate(`/business/school/${school?.id}/student/profile/${response.student_school_profile.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

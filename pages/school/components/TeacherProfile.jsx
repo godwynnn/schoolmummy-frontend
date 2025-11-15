@@ -5,9 +5,9 @@ import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
 import InfoCard from "../../../components/InfoCard";
 import InlineItem from "../../../components/InlineItem";
+import { useSchoolProfilesContext } from "../../../contexts/business/school//SchoolProfilesContext";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../../contexts/school/SchoolProfilesContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
@@ -71,7 +71,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
             message: "Teacher removed",
           }));
           setSchoolProfiles((current) => response.profiles);
-          navigate(`/schools/${school.id}`);
+          navigate(`/business/school/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -143,7 +143,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               {schools.length > 1 && (
                 <Button
                   icon={<ArrowForwardOutlined />}
-                  to={`/assign/school/${teacher.user.id}`}
+                  to={`/assign/business/school//${teacher.user.id}`}
                   text={`${
                     school ? "Transfer to another School" : "Assign School"
                   }`}
@@ -167,7 +167,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               </div>
               <div className={"py-1 mt-5"}>
                 <Button
-                  to={`/schools/assign/campus/${school?.id}/${teacher.user.id}`}
+                  to={`/business/school/assign/campus/${school?.id}/${teacher.user.id}`}
                   text={`${
                     teacherCampusProfiles?.length > 0
                       ? "Change campus"
@@ -193,7 +193,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               {teacherCampusProfiles?.length > 0 ? (
                 <div className={"py-1 mt-5"}>
                   <Button
-                    to={`/schools/assign/class/${school.id}/${teacher.user.id}`}
+                    to={`/business/school/assign/class/${school.id}/${teacher.user.id}`}
                     text={
                       teacherCampusProfiles?.length
                         ? "Change Classes"
@@ -223,7 +223,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               {teacherCampusProfiles?.length ? (
                 <div className={"py-1 mt-5"}>
                   <Button
-                    to={`/schools/assign/subject/${school.id}/${teacher.user.id}`}
+                    to={`/business/school/assign/subject/${school.id}/${teacher.user.id}`}
                     text={
                       teacherSubjects?.length
                         ? "Change Subjects"
@@ -269,7 +269,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               {teacherCampusProfiles?.length ? (
                 <div className={"py-1 mt-5"}>
                   <Button
-                    to={`/schools/make-campus-school/${school.id}/${teacher.user.id}`}
+                    to={`/business/school/make-campus-school/${school.id}/${teacher.user.id}`}
                     text={`${
                       teacherAdminCampuses?.length > 0
                         ? "Change Admin privilege"

@@ -1,6 +1,6 @@
 import { createContext, useContext, useState } from "react";
-import { GET } from "../../utils/request";
-import { useUserContext } from "../UserContext";
+import { GET } from "../../../utils/request";
+import { useUserContext } from "../../UserContext";
 
 const DashboardContext = createContext();
 export const useDashboardContext = () => useContext(DashboardContext);

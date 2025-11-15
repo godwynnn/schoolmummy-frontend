@@ -1,4 +1,5 @@
 import AIDropdown from "../pages/ai/components/AIDropdown";
+import BusinessToolsDropdown from "./BusinessToolsDropdown";
 import MobileSideBar from "./MobileSideBar";
 import UserAccountMenu from "./UserAccountMenu";
 export default function Header({
@@ -18,6 +19,7 @@ export default function Header({
         <div className=" rounded-full text-xs p-1 text-gray-600 px-2 bg-teal-50">
           Beta
         </div>
+        <BusinessToolsDropdown />
         </div>
         {rightComponent && (
           <div className="text-xs  flex items-center ml-10 md:ml-0">

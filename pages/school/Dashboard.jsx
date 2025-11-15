@@ -1,9 +1,9 @@
 import {
-  BuildingOfficeIcon,
+    BuildingOfficeIcon,
 } from "@heroicons/react/24/outline";
 import CircularLoading from "../../components/CircularLoading";
 import OverviewCard from "../../components/OverviewCard";
-import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
+import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
 
 function Dashboard() {
   const { schoolProfiles } = useSchoolProfilesContext();

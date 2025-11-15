@@ -5,8 +5,8 @@ import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import Input from "../../components/Input";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
-import { useSectionsContext } from "../../contexts/school/SectionsContext";
+import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSectionsContext } from "../../contexts/business/school//SectionsContext";
 import { PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 
@@ -133,7 +133,7 @@ function OtherSchoolSetup() {
         if (response["status"] == "success") {
           toastMessage("success", "School edited successfully");
           setSchoolProfiles((current) => response.profiles);
-          navigate(`/schools/${school.id}`);
+          navigate(`/business/school/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

@@ -2,9 +2,9 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
+import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { usePlanContext } from "../../contexts/PlanContext";
-import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { submitRequest } from "../../utils/submitRequest";
@@ -47,7 +47,7 @@ function AddSchool() {
             message: "School added",
           }));
           setSchoolProfiles((_) => response.profiles);
-          navigate(`/schools/setup/${response.school.id}`);
+          navigate(`/business/school/setup/${response.school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

@@ -1,7 +1,7 @@
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import LargeOverviewCard from "../../components/LargeOverviewCard";
-import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
+import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
 
 function Dashboard() {
   const { schoolProfiles } = useSchoolProfilesContext();
@@ -31,13 +31,13 @@ function Dashboard() {
                   !schoolProfiles?.length ? (
                     <Button
                       size="sm"
-                      to={`/schools/add-school`}
+                      to={`/business/school/add-school`}
                       text={"+ Add school"}
                     />
                   ) : (
                     <Button
                       size="sm"
-                      to={`/schools`}
+                      to={`/business/schools`}
                       text={"View schools"}
                     />
                   )

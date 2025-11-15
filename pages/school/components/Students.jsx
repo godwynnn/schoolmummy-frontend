@@ -31,7 +31,7 @@ function Students({ students, campus }) {
             <div className="mt-5 flex">
               <Button
                 size="sm"
-                to={`/schools/add-student/${campus?.school}/${campus?.id}`}
+                to={`/business/school/add-student/${campus?.school}/${campus?.id}`}
                 text={"+ Add Student"}
               />
             </div>
@@ -72,7 +72,7 @@ function Students({ students, campus }) {
             <div className="mt-5">
               <Button
                 text="Add Student"
-                to={`/schools/add-student/${campus?.school}/${campus?.id}`}
+                to={`/business/school/add-student/${campus?.school}/${campus?.id}`}
               />
             </div>
           )}

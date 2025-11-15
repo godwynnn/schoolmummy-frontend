@@ -1,8 +1,8 @@
 import { CircularProgress } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
@@ -63,7 +63,7 @@ function EditSchool() {
             message: "School edited",
           }));
           setSchoolProfiles((_) => response.profiles);
-          navigate(`/schools/${schoolId}`);
+          navigate(`/business/school/${schoolId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

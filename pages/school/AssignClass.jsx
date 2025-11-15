@@ -4,7 +4,7 @@ import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import CustomSelect from "../../components/CustomSelect";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
+import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
 import { ENDPOINT } from "../../utils/env";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
@@ -125,7 +125,7 @@ function AssignClass() {
         if (response["status"] == "success") {
           toastMessage("success", "Class assigned successfully");
           setSchoolProfiles((current) => response.profiles);
-          navigate(`/schools/assign/subject/${schoolId}/${teacherId}`);
+          navigate(`/business/school/assign/subject/${schoolId}/${teacherId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

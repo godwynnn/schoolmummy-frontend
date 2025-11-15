@@ -4,7 +4,7 @@ import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import SearchInput from "../../components/SearchInput";
 import { usePlanContext } from "../../contexts/PlanContext";
-import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
+import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
 import StudentItem from "./components/StudentItem";
 
 export default function SchoolStudents() {
@@ -44,7 +44,7 @@ export default function SchoolStudents() {
             <div className="mt-5 flex justify-end">
               <Button
                 size="sm"
-                to={`/schools/add-student/${school.id}`}
+                to={`/business/school/add-student/${school.id}`}
                 text={"+ Add Student"}
               />
             </div>
@@ -79,7 +79,7 @@ export default function SchoolStudents() {
               <div className="mt-5">
                 <Button
                   text={"Add Student"}
-                  to={`/schools/add-student/${school?.id}`}
+                  to={`/business/school/add-student/${school?.id}`}
                 />
               </div>
             </div>

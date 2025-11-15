@@ -1,5 +1,5 @@
 import { useState } from "react";
-import StudentItem from "../../pages/school/components/StudentItem";
+import StudentItem from "../../pages/school//components/StudentItem";
 import Button from "../Button";
 import SearchInput from "../SearchInput";
 import UpgradeWrapper from "../UpgradeWrapper";

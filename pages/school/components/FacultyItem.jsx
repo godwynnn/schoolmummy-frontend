@@ -1,9 +1,9 @@
 import { IconButton } from "@mui/material";
 import { Trash } from "lucide-react";
 import toast from "react-hot-toast";
+import { useSchoolProfilesContext } from "../../../contexts/business/school//SchoolProfilesContext";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../../contexts/school/SchoolProfilesContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 

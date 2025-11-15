@@ -21,7 +21,6 @@ function Community() {
   const { ref, width:statusViewWidth, height } = useResizeObserver();
   const [createStatusForm, setCreateStatusForm] = useState({
     comment: "",
-    user: user?.user,
   });
   const { statuses, setStatuses } = UseStatusesContext();
   document.title = "Community - SchoolMummy";
@@ -56,14 +55,6 @@ function Community() {
     else setSubmitBtnStatus(() => false);
   }, [createStatusForm]);
 
-  useEffect(() => {
-    if (user) {
-      setCreateStatusForm((current) => ({
-        ...current,
-        user: user.user,
-      }));
-    }
-  }, [user]);
 
   const { setIsLoading } = useLoadingContext();
 
@@ -157,11 +148,11 @@ function Community() {
         )}
       </div>
       <div
-        className="hidden border-l border-gray-200 lg:block relative"
+        className="hidden lg:block relative"
         ref={ref}
       >
         <div
-          className=" fixed right-0 overflow-auto h-[90%] flex justify-center"
+          className=" fixed overflow-auto h-[90%] flex justify-center border-l border-gray-200"
           style={{ width: statusViewWidth }}
         >
           {activeStatus ? (

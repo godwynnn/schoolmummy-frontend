@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { submitRequest } from "../../utils/submitRequest";
-import { useUserContext } from "../UserContext";
+import { submitRequest } from "../../../utils/submitRequest";
+import { useUserContext } from "../../UserContext";
 
 const SchoolProfilesContext = createContext();
 export const useSchoolProfilesContext = () => useContext(SchoolProfilesContext);
@@ -22,15 +22,6 @@ export const SchoolProfilesContextProvider = ({ children }) => {
           setSchoolProfiles([]);
         },
       });
-      // GET({ url: "/academy/school-profiles" })
-      //   .then((response) => {
-      //     if (response.status == "success") {
-      //       setSchoolProfiles(() => response.profiles);
-      //     } else setSchoolProfiles([]);
-      //   })
-      //   .catch((error) => {
-      //     setSchoolProfiles([]);
-      //   });
     }
   };
 

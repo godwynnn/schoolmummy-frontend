@@ -14,7 +14,10 @@ import TeacherAssignmentsList from "../pages/classroom/TeacherAssignmentsList";
 
 const ClassroomRoutes = (
   <>
-      <Route path="classrooms"    element={<Authenticator element={<ClassroomLayout />} />}>
+      <Route path="business"    element={<Authenticator element={<ClassroomLayout />} />}>
+      <Route path="classrooms" element={<Classrooms />} >
+        </Route>
+      <Route path="classroom" >
         <Route index element={<Classrooms />} />
         <Route path="create" element={<CreateClassroom />} />
         <Route path=":clid" element={<Classroom />} />
@@ -29,6 +32,7 @@ const ClassroomRoutes = (
           path="assignment/submission/:asid/:stid"
           element={<AssignmentSubmissions />}
         />
+      </Route>
       </Route>
       <Route path="*" element={<PageNotFound />} />
 

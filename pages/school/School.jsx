@@ -20,8 +20,8 @@ import CircularLoading from "../../components/CircularLoading";
 import InfoCard from "../../components/InfoCard";
 import LargeOverviewCard from "../../components/LargeOverviewCard";
 import NotFound from "../../components/NotFound";
+import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
 import { useUserContext } from "../../contexts/UserContext";
 import AdminCampusUI from "./components/AdminCampusUI";
 import CampusCard from "./components/CampusCard";
@@ -72,14 +72,14 @@ function School() {
       title: "Teachers",
       color: "border-green-200",
       icon: Users,
-      url: `/schools/teachers/${schoolId}`,
+      url: `/business/school/teachers/${schoolId}`,
       desc: "Teachers manager - add and remove classes",
     },
     {
       title: `${school?.academic_class_name || "Classes"}`,
       color: "border-green-200",
       icon: School2,
-      url: `/schools/manage/${school?.academic_class_name}/${schoolId}`,
+      url: `/business/school/manage/${school?.academic_class_name}/${schoolId}`,
       desc: `${
         school?.academic_class_name || "Class"
       } manager - add and remove ${school?.academic_class_name || "classes"} `,
@@ -88,63 +88,64 @@ function School() {
       title: "Faculties",
       color: "border-green-200",
       icon: GraduationCap,
-      url: `/schools/manage/faculties/${schoolId}`,
+      url: `/business/school/manage/faculties/${schoolId}`,
       desc: "Faculties manager - add and remove faculties",
     },
     {
       title: "Departments",
       color: "border-green-200",
       icon: GitBranch,
-      url: `/schools/manage/departments/${schoolId}`,
+      url: `/business/school/manage/departments/${schoolId}`,
       desc: "Departments manager - add and remove departments",
     },
     {
       title: "Subjects",
       color: "border-purple-200",
       icon: NotebookText,
-      url: `/schools/subjects/${schoolId}`,
+      url: `/business/school/subjects/${schoolId}`,
       desc: "Subjects manager - add and remove subjects",
     },
     {
       title: "Sessions",
       color: "border-purple-200",
       icon: CalendarDays,
-      url: `/schools/sessions/${schoolId}`,
+      url: `/business/school/sessions/${schoolId}`,
       desc: "Sessions manager - add and remove session",
     },
     {
-      title: "Academic Cycle",
+      title: "Cycles",
+      label: "Academic Cycles",
       color: "border-purple-200",
       icon: History,
-      url: `/schools/academic-cycles/${schoolId}`,
+      url: `/business/school/academic-cycles/${schoolId}`,
       desc: "Academic cycles manager - add and remove terms/semesters",
     },
     {
       title: "Campuses",
       color: "border-purple-200",
       icon: Building2,
-      url: `/schools/campuses/${schoolId}`,
+      url: `/business/school/campuses/${schoolId}`,
       desc: "Campuses manager - add and remove campuses, etc",
     },
     {
       title: "Test Types",
       color: "border-purple-200",
       icon: FileQuestion,
-      url: `/schools/tests/${schoolId}`,
+      url: `/business/school/tests/${schoolId}`,
       desc: "Tests manager - add and remove test types like tests, exams etc",
     },
     {
       title: "ID Cards",
       color: "border-purple-200",
       icon: IdCard,
-      url: `/schools/${schoolId}/manage/cards`,
+      url: `/business/school/${schoolId}/manage/cards`,
       desc: "ID manager - View and download teacher and student ID cards",
     },
     {
       title: "Profile",
       color: "border-gray-200",
       icon: Settings,
-      url: `/schools/profile/${schoolId}`,
+      url: `/business/school/profile/${schoolId}`,
       desc: "Change school profile and other settings",
     },
   ];
@@ -175,31 +176,54 @@ function School() {
         school.id ? (
           <>
             <div className="border-b border-gray-200 p-2 pb-1 bg-white z-10 relative">
-              <div className="flex flex-row justify-between">
-                <div>
+              <div className="flex flex-row justify-between items-center flex-wrap">
+                {/* <div>
                   <span className="text-gray-500 text-xs">School</span>
-                </div>
+                </div> */}
+                <div className="">
+                  <p className="font-medium  text-sm ">{school?.name}</p>
+                </div>{" "}
                 {school.user.id == user.id && (
                   <div title={"Manage"} className="inline md:hidden">
                     <Link
-                      to={`/schools/manage/${school.id}`}
+                      to={`/business/school/manage/${school.id}`}
                       className="flex flex-row gap-2 items-center p-2 px-3 rounded-xl hover:bg-teal-50"
                     >
                       <SettingsOutlined fontSize="small" title={"Manage"} />{" "}
                       <span className="hidden md:inline text-sm">Manage</span>
                     </Link>
-                   
                   </div>
                 )}
-              </div>
-              <div className="">
-                <p className="font-medium ">{school?.name}</p>
               </div>
             </div>
             {school.user.id == user.id ? (
               <>
-                <div className="md:flex md:flex-row relative">
-                  <div className="flex-1 grid md:grid-cols-2 mt-10 gap-5 p-2 md:pr-20">
+                <div className="md:flex md:flex-row">
+                  <div className="w-24 hidden md:block relative">
+                    <div className="w-24 border-r border-gray-200  fixed h-screen pb-28">
+                      <div className="items-center justify-center flex flex-col p-1 h-full overflow-y-auto ">
+                        {tools.map((tool, idx) => (
+                          <div
+                            onClick={() => navigate(tool.url)}
+                            className="flex flex-col items-center text-gray-500 justify-center hover:bg-gray-200 group h-12 w-full rounded-lg cursor-pointer"
+                            title={tool.title}
+                          >
+                            <span className="hover:bg-gray-200">
+                              <tool.icon
+                                className="text-gray-500 group-hover:text-teal-600"
+                                size={15}
+                                key={idx}
+                              />
+                            </span>
+                            <span className="text-[10px] group-hover:text-teal-600">
+                              {(tool.title || tool.label).slice(0, 10)}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex-1 grid border-gray-200 md:grid-cols-2 gap-5 p-2">
                     <LargeOverviewCard
                       title={"Students"}
                       number={school?.students?.length}
@@ -212,13 +236,13 @@ function School() {
                         !school?.students?.length ? (
                           <Button
                             size="sm"
-                            to={`/schools/add-student/${school?.id}`}
+                            to={`/business/school/add-student/${school?.id}`}
                             text={"+ Add Student"}
                           />
                         ) : (
                           <Button
                             size="sm"
-                            to={`/schools/students/${school?.id}`}
+                            to={`/business/school/students/${school?.id}`}
                             text={"View students"}
                           />
                         )
@@ -248,29 +272,12 @@ function School() {
                         ) : (
                           <Button
                             size="sm"
-                            to={`/schools/teachers/${school?.id}`}
+                            to={`/business/school/teachers/${school?.id}`}
                             text={"View teachers"}
                           />
                         )
                       }
                     />
-                  </div>
-                  <div className="w-16 border-l border-gray-200 h-screen pt-44 fixed right-0 top-0 hidden md:block overflow-y-auto">
-                    
-                      <div className="gap-2 items-center justify-center flex flex-col h-max">
-                        {tools.map((tool, idx) => (
-                          <span title={tool.title} className="group p-2 hover:bg-gray-200 rounded-lg cursor-pointer">
-                            <tool.icon
-                             className="text-gray-800 group-hover:text-teal-600"
-                             size={20}
-                              title={tool.title}
-                              key={idx}
-                              onClick={() => navigate(tool.url)}
-                            />
-                          </span>
-                        ))}
-                      
-                    </div>
                   </div>
                 </div>
               </>

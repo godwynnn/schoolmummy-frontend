@@ -38,7 +38,7 @@ function ClassCard({
         </Link>
       ) : (
         <Link
-          to={`/schools/class/${school?.id}/${campus?.id}/${cls?.id}`}
+          to={`/business/school/class/${school?.id}/${campus?.id}/${cls?.id}`}
           className="text-black block lg:p-6 p-5 "
         >
           <div className="flex flex-col">

@@ -16,20 +16,20 @@ function CampusTools({ campus, school }) {
       title: "Attendance",
       color: "border-purple-200",
       icon: Footprints,
-      url: `/schools/campus/manage/attendance/${school.id}/${campus.id}`,
+      url: `/business/school/campus/manage/attendance/${school.id}/${campus.id}`,
       desc:"Manage campus attendance settings and records"
     },
     {
       title: "ID Cards",
       color: "border-green-200",
       icon: IdCard,
-      url: `/schools/campus/manage/cards/${school.id}/${campus.id}`,
+      url: `/business/school/campus/manage/cards/${school.id}/${campus.id}`,
       desc:"ID manager - View and download teacher and student ID cards"
     },
     {
       title: "Settings",
       icon: Settings,
-      url: `/schools/campus/manage/settings/${school.id}/${campus.id}`,
+      url: `/business/school/campus/manage/settings/${school.id}/${campus.id}`,
       color:'border-gray-200',
       desc:"Change campus profile and other settings"
     },

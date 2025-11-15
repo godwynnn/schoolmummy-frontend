@@ -60,6 +60,7 @@ export default function BusinessLayout({ title }) {
       <LayoutContainer
         menuItems={menuItems('business')}
         Header={Header}
+        menuHeader={'Business tools'}
         userAccountMenuItems={userAccountMenuItems}
       />
     </>

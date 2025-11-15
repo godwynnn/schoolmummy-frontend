@@ -6,7 +6,7 @@ import Button from "../../components/Button";
 import InfoCard from "../../components/InfoCard";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../contexts/school/SchoolProfilesContext";
+import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
 import { ENDPOINT } from "../../utils/env";
 import { PUT } from "../../utils/request";
 import { submitRequest } from "../../utils/submitRequest";
@@ -62,7 +62,7 @@ export default function SchoolProfile() {
         if (response["status"] == "success") {
           // toastMessage("success", "School edited successfully");
           setSchoolProfiles((current) => response.profiles);
-          // navigate(`/school/${school?.id}`);
+          // navigate(`/business/school//${school?.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -131,7 +131,7 @@ export default function SchoolProfile() {
                     src={ENDPOINT + school?.logo}
                   />
                   <Link
-                    to={`/schools/change-logo/${school?.id}`}
+                    to={`/business/school/change-logo/${school?.id}`}
                     className={
                       "bg-transparent border border-blue-600 rounded-lg text-sm  p-2 text-blue-600 hover:bg-blue-50"
                     }
@@ -142,7 +142,7 @@ export default function SchoolProfile() {
               </>
             ) : (
               <Link
-                to={`/schools/change-logo/${school?.id}`}
+                to={`/business/school/change-logo/${school?.id}`}
                 className={
                   "bg-transparent border border-blue-600 rounded-lg text-sm  p-2 text-blue-600 hover:bg-blue-50"
                 }
@@ -153,7 +153,7 @@ export default function SchoolProfile() {
           </p>
         </div>
         <div>
-          <Button to={`/schools/edit/${school?.id}`} text={"Edit Profile"} />
+          <Button to={`/business/school/edit/${school?.id}`} text={"Edit Profile"} />
         </div>
       </div>
 

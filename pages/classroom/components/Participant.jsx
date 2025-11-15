@@ -40,7 +40,7 @@ function Participant({
   return (
     <div className="p-2 hover:bg-gray-50 flex justify-between items-center transition-colors duration-150 rounded-md">
       {/* PARTICIPANT INFO */}
-      <Link className="flex-1" to={`/${participant.username}`}>
+      <Link className="flex-1" to={`/p/${participant.username}`}>
         <div className="flex flex-row items-center gap-3">
           <div className="relative">
             {participant.avatar ? (

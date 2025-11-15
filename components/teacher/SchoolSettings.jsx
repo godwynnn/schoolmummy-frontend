@@ -5,7 +5,7 @@ function SchoolSettings({ school }) {
     <section>
       <div className="bg-gray-50 border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize">
         <div className="flex flex-row justify-between items-center border-b border-b-gray-400 pb-2">
-          <p className="font-semibold text-lg text-gray-600">Profile</p> <Button to={`/school/edit/${school.id}`} text={'Edit Profile'}  />
+          <p className="font-semibold text-lg text-gray-600">Profile</p> <Button to={`/business/school//edit/${school.id}`} text={'Edit Profile'}  />
         </div>
         <div className="flex flex-wrap gap-5">
           <p className="font-semibold">Name:</p> <p>{school?.name}</p>
