@@ -39,7 +39,7 @@ const chatState = {
     relayed: null,
     prompt_type: 'question',
     data: [],
-    loading:false
+    loading: false
 }
 
 
@@ -49,21 +49,36 @@ export const ChatSlice = createSlice({
     reducers: {
         SetQuestionData: (state, action) => {
             // state.data=[...state.data,action.payload.data]
+            // console.log(action.payload.data)
             if (action.payload.data === null) {
                 state.data = []
-            }
-            else {
-                if (action.payload.data.type === 'chat_message') {
-                    state.data = [...state.data, action.payload.data]
-                    state.loading=action.payload.loading
-                } else {
+            } else {
 
-                    state.data = [action.payload.data]
-                    state.loading=action.payload.loading
 
+                if (Array.isArray(action.payload.data)) {
+                    state.data = [state.data, ...action.payload.data]
+                }else{
+                    state.data = [...state.data,action.payload.data]
                 }
 
+                state.loading = action.payload.loading
+
+
             }
+
+
+            // else {
+            //     if (action.payload.data.type === 'chat_message') {
+            //         state.data = [...state.data, action.payload.data]
+            //         state.loading=action.payload.loading
+            //     } else {
+
+            //         state.data = [action.payload.data]
+            //         state.loading=action.payload.loading
+
+            //     }
+
+            // }
 
 
         }

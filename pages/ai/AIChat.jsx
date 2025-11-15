@@ -1,77 +1,89 @@
-import { Send } from "lucide-react";
-import { useContext, useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { Send, WifiZero } from "lucide-react";
+import { useState, useRef, useLayoutEffect } from "react";
 import useResizeObserver from "use-resize-observer";
 import { AIChatContext } from "../../contexts/ai/AIChatContext";
 import { ChatAction } from "../../src/reducer/reducer";
 import { submitRequest } from "../../utils/submitRequest";
 import HistorySideBar from "./components/HistorySideBar";
+import { useContext } from "react";
+import AIChatContextProvider from "../../contexts/ai/AIChatContext";
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { w3cwebsocket } from 'websocket';
+import { useDispatch, useSelector } from "react-redux";
+import { Dot } from "lucide-react";
+
+let WS_ENDPOINT = import.meta.env.VITE_APP_WS_ENDPOINT;
+
 
 export default function AIChat() {
   const { ref: chatUI, width: chatUIWidth } = useResizeObserver();
   const [newMessage, setNewMessage] = useState("");
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const [newChat, setNewChat] = useState(true)
   document.title = "AI - SchoolMummy";
 
-  const { FetchRoomName, SendChatData, ws, connectWS, connectStatus } =
+  const {
+    // FetchRoomName,
+    SendChatData, ws, connectWS, connectStatus } =
     useContext(AIChatContext);
 
   const [roomName, setRoomName] = useState("");
   // Fetch room name once on mount
-  const establishAndSend = (room_name) => {
-    connectWS(room_name);
-    dispatch(
-      ChatAction.SetQuestionData({
-        loading: true,
-        data: {
-          message: newMessage,
-          type: "chat_message",
-          sender: "user",
-        },
-      })
-    );
-  };
+
+
+
+
+
 
   useEffect(() => {
-    // FetchRoomName();
     dispatch(ChatAction.SetQuestionData({ data: null, loading: false }));
+    
   }, []);
 
-  useEffect(() => {
-    if (
-      ws?.current ||
-      (ws?.current?.readyState == 1 && newMessage && roomName)
-    ) {
-      SendChatData(newMessage);
-      // setNewMessage("");
 
-      if (roomName) navigate(`/c/${roomName}`);
-    }
-  }, [ws.current, roomName, newMessage]);
 
   // Handle sending messages
-  const handleSendMessage = (e) => {
+  const handleSendMessage =  (e) => {
     e.preventDefault();
-    if (!newMessage.trim())
-      // if (!newMessage.trim() || !ws.current || ws.current.readyState !== 1)
-      return;
 
-    submitRequest({
-      url: "/ai/room-name",
-      method: "GET",
-      onSuccess: (res) => {
-        if (res.status === "success" && res?.room_name) {
-          setRoomName(() => res?.room_name);
-          establishAndSend(res?.room_name);
-        }
-      },
-      onError: (response) => {
-        console.error("Failed to fetch room name", response.err);
-        toastMessage("error", "Could not get room name from server");
-      },
-    });
+
+   
+
+      const res =  submitRequest({
+        url: "/ai/room-name",
+        method: "POST",
+        data:{'title':newMessage},
+        onSuccess: (res) => {
+          if (res.status === "success" && res?.room_name) {
+            // setRoomName(() => res?.room_name);
+            SendChatData(newMessage, res?.room_name)
+            //  setNewChat(false)
+            dispatch(
+              ChatAction.SetQuestionData({
+                loading: true,
+                data: {
+                  message: newMessage,
+                  type: "chat_message",
+                  sender: "user",
+                },
+              })
+            );
+            setNewMessage(null);
+
+            navigate(`/c/${res?.room_name}`, { state: { 'new_chat': true } });
+
+            // establishAndSend(res?.room_name);
+          }
+        },
+        onError: (response) => {
+          console.error("Failed to fetch room name", response.err);
+          toastMessage("error", "Could not get room name from server");
+        },
+      });
+   
+
   };
 
   return (

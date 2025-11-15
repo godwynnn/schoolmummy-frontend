@@ -6,7 +6,9 @@ import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { AIChatContext } from "../../../contexts/ai/AIChatContext";
 import { submitRequest } from "../../../utils/submitRequest";
-
+import { useParams } from 'react-router-dom';
+import { useDispatch,useSelector } from "react-redux";
+import { ChatAction } from "../../../src/reducer/reducer";
 
 
 export default function HistorySideBar({ menuItems }) {
@@ -16,19 +18,35 @@ export default function HistorySideBar({ menuItems }) {
     bottom: false,
     right: false,
   });
+  const[loading,setLoading]=React.useState(true)
   const [chats, setChats] = React.useState([])
-  const { FetchRoomName, setRoomName, roomName,
-      startChatting,chatMessage,setStartChatting,ws,setChatHistory } = useContext(AIChatContext)
+   const chatData = useSelector((state) => state.chatreducer)
+  const dispatch = useDispatch()
 
+
+  const {
+      // FetchRoomName,
+      SendChatData, ws, connectWS, connectStatus } =
+      useContext(AIChatContext);
+ 
   React.useEffect(() => {
+
+    setLoading(true)
     const res = submitRequest({
       url: '/ai/chats',
       method: 'GET',
       onSuccess: (response) => {
         setChats(response.data)
+        setLoading(false)
       }
     })
   }, [])
+
+
+
+  React.useEffect(()=>{
+    connectWS()
+  },[])
 
 
 
@@ -51,15 +69,22 @@ export default function HistorySideBar({ menuItems }) {
       role="presentation"
       onClick={toggleDrawer(anchor, false)}
       onKeyDown={toggleDrawer(anchor, false)}
+      padding={1}
     >
       <div>LOGO</div>
-      {chats.map((val,idx) => {
+
+      {!loading?
+      chats.map((val,idx) => {
         return (
-          <Link key={idx}  to={`/c/${val.id}`}>
-            <p>{val.chats[0].prompt}</p>
+          <Link key={idx}   to={`/c/${val.id}`} onClick={()=>dispatch(ChatAction.SetQuestionData({ data: null, loading: false }))}>
+            <p className="font-light text-sm">{val.title}</p>
           </Link>
         )
-      })}
+      })
+      :
+      ''
+      }
+      
 
     </Box>
   );

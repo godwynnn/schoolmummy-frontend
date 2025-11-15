@@ -1,54 +1,143 @@
-import { motion } from "framer-motion";
-import { Dot, Send } from "lucide-react";
-import React, { useContext, useEffect, useRef, useState } from "react";
-import Markdown from "react-markdown";
-import { useDispatch, useSelector } from "react-redux";
-import { useLocation, useParams } from "react-router-dom";
-import useResizeObserver from "use-resize-observer";
+import ClassroomContainer from "./components/AIChatContainer";
+import React from "react";
+import { useLocation, useNavigate } from 'react-router-dom';
+import { formatDateTime } from "../../utils/DateTimeFormat";
+import { useState, useEffect, useRef } from "react";
+import { useSelector, useDispatch } from "react-redux";
 import { AIChatContext } from "../../contexts/ai/AIChatContext";
+import { useContext } from "react";
 import { ChatAction } from "../../src/reducer/reducer";
+import Markdown from 'react-markdown'
 import HistorySideBar from "./components/HistorySideBar";
+import { Send } from "lucide-react";
+import { Dot } from "lucide-react";
+import { motion } from "framer-motion";
+import { useParams } from 'react-router-dom';
+import { submitRequest } from "../../utils/submitRequest";
+
+
+
+
+export function ChatMessages({ messages, chatData }) {
+  // console.log(messages)
+  return (
+    messages.map((msg, index) => {
+
+      return (
+
+
+
+        <div
+          key={index}
+          className={`flex ${msg.sender === "user" ? "justify-end" : "justify-start"
+            }`}
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className={`w-[75%] md:w-[60%] max-w-[85%] px-4 py-2 rounded-2xl text-white 
+                      ${msg.sender === "user"
+                ? "bg-[#7c5cff] rounded-br-none"
+                : msg.sender === "ai"
+                  ? "bg-[#9ca3af] rounded-bl-none"
+                  : "bg-none"
+              }`}
+          >
+            {msg.sender === "user" ? (
+              // Always show user messages
+              <Markdown>{msg.message}</Markdown>
+            ) : (
+              // AI messages: show loader while loading, then AI text
+              chatData.loading && index === messages.length - 1 ? (
+                <div className="flex items-center justify-start min-h-[40px]">
+                  <Dot className="animate-pulse" size={90} color="black" />
+                </div>
+              ) : (
+                <Markdown>{msg.message}</Markdown>
+              )
+            )}
+          </motion.div>
+        </div>
+
+
+
+      )
+    })
+  )
+}
+
+
+
 
 function AIDetail() {
-  const { id } = useParams();
 
-  const chatData = useSelector((state) => state.chatreducer);
+  const chatData = useSelector((state) => state.chatreducer)
   const location = useLocation();
   const messages = chatData.data || []; // Destructure with a default empty object for safety
   // console.log(messages)
   const [input, setInput] = useState("");
   const chatEndRef = useRef(null);
-  const dispatch = useDispatch();
-  const HistoryRef = useRef(true);
+  const dispatch = useDispatch()
+  const HistoryRef = useRef(true)
+  const { state } = location; // Destructure the state object
+  const { id } = useParams();
+  const navigate = useNavigate();
+
+
+
 
   const {
-    FetchRoomName,
-    setRoomName,
-    roomName,
-    startChatting,
-    chatMessage,
-    setStartChatting,
-    ws,
-    setChatHistory,
-    connectWS,
-  } = useContext(AIChatContext);
+    // FetchRoomName,
+    setRoomName, roomName, startChatting,
+    SendChatData, connectWS,
+    chatMessage, setStartChatting, ws, setChatHistory, } = useContext(AIChatContext)
+
 
   const scrollToBottom = () => {
-    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
+    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }
 
   useEffect(() => {
-    scrollToBottom();
-  }, [messages]);
 
-  React.useEffect(() => {
-    if(id){
-      connectWS(id)
-    }
-  }, [id]);
+    // console.log(state)
+    if (state?.new_chat) return
+    dispatch(ChatAction.SetQuestionData({ data: null, loading: true }));
+    const res = submitRequest({
+      url: `/ai/room-chats/${id}`,
+      method: 'GET',
+      onSuccess: ((res) => {
+        // console.log('CHAT Data', res)
+        dispatch(
+          ChatAction.SetQuestionData({
+            loading: false,
+            data: res.data,
+            type: 'chat_message',
+            loading: false,
+          })
+        );
+      })
+    })
+
+
+  }, [id])
+
+  useEffect(() => {
+    scrollToBottom()
+  }, [messages])
+
+
+  useEffect(() => {
+    navigate(location.pathname, { replace: true, state: { 'new_chat': false } })
+    // connectWS()
+
+
+  }, []);
+
+
 
   const handleSend = (e) => {
-    HistoryRef.current = false;
+    HistoryRef.current = false
 
     // // Simulate AI response
     // setTimeout(() => {
@@ -58,107 +147,47 @@ function AIDetail() {
     //   ]);
     // }, 800);
 
-    e.preventDefault();
+    e.preventDefault()
+
 
     ws.current.send(
       JSON.stringify({
-        message: input,
-        room_name: roomName,
-      })
-    );
-    dispatch(
-      ChatAction.SetQuestionData({
-        loading: true,
-        data: { message: input, type: "chat_message", sender: "user" },
-      })
-    );
+        'message': input,
+        'chat_id': id
 
-    dispatch(
-      ChatAction.SetQuestionData({
-        loading: true,
-        data: { type: "chat_message", sender: "system" },
       })
-    );
+    )
+    dispatch(ChatAction.SetQuestionData({
+      loading: true,
+      data: { message: input, type: 'chat_message', sender: 'user' }
+    }))
+
+    dispatch(ChatAction.SetQuestionData({
+      loading: true,
+      data: { type: 'chat_message', sender: 'system' }
+    }))
 
     setInput("");
   };
 
-  const { ref, width } = useResizeObserver();
 
   return (
-    <div className="flex flex-col  relative h-screen w-full" ref={ref}>
-      <div
-        className="flex items-center justify-between fixed p-2 bg-white "
-        style={{ width: width }}
-      >
-        <div className="text-lg font-semibold">
-          <img src="/images/wordmark.png" className="w-32" />
+    <div className="flex flex-col  relative h-screen w-full bg-gray-50">
+
+      <div className="flex-1  p-4 pb-[10%] space-y-3 ">
+        <div className="flex top-0 left-0 items-center justify-between ">
+
+          <div className="text-lg font-semibold">
+            <img src="/images/wordmark.png" className="w-32" />
+          </div>
+          <HistorySideBar />
+
         </div>
-        <HistorySideBar />
-      </div>
-      <div className="p-4 pb-[10%] space-y-3 pt-20 ">
-        {messages.map((msg, index) => {
-          return msg.type === "chat_message" ? (
-            <div
-              key={index}
-              className={`flex ${
-                msg.sender === "user" ? "justify-end" : "justify-start"
-              }`}
-            >
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4 }}
-                className={`w-[75%] md:w-[60%] max-w-[85%] px-4 py-2 rounded-2xl text-white 
-                      ${
-                        msg.sender === "user"
-                          ? "bg-[#7c5cff] rounded-br-none"
-                          : msg.sender === "ai"
-                          ? "bg-[#9ca3af] rounded-bl-none"
-                          : "bg-none"
-                      }`}
-              >
-                {msg.sender === "user" ? (
-                  // Always show user messages
-                  <Markdown>{msg.message}</Markdown>
-                ) : // AI messages: show loader while loading, then AI text
-                chatData.loading && index === messages.length - 1 ? (
-                  <div className="flex items-center justify-start min-h-[40px]">
-                    <Dot className="animate-pulse" size={90} color="black" />
-                  </div>
-                ) : (
-                  <Markdown>{msg.message}</Markdown>
-                )}
-              </motion.div>
-            </div>
-          ) : (
-            msg.message.map((val, idx) => {
-              return (
-                <React.Fragment key={val.id}>
-                  <div className={`flex ${"justify-end"}`}>
-                    <div
-                      className={`w-[100%] md:w-[60%]  px-4 py-2 rounded-2xl text-white 
-                      ${"bg-[#7c5cff] rounded-br-none"}`}
-                    >
-                      <Markdown>{val.prompt}</Markdown>
-                    </div>
-                  </div>
 
-                  <div className={`flex ${"justify-start"}`}>
-                    <div
-                      className={`w-[100%] md:w-[60%] px-4 py-2 rounded-2xl text-white
-                       ${"bg-[#9ca3af] rounded-bl-none"}`}
-                    >
-                      <Markdown>{val.message}</Markdown>
-                    </div>
-                  </div>
-                </React.Fragment>
-              );
-            })
-          );
-        })}
 
+        <ChatMessages messages={messages} chatData={chatData} />
         <div ref={chatEndRef} />
+
       </div>
 
       <div className="flex fixed bottom-0  w-full md:w-[80%] p-2 border-t border-gray-300 bg-white">
@@ -181,4 +210,4 @@ function AIDetail() {
   );
 }
 
-export default AIDetail;
+export default AIDetail
