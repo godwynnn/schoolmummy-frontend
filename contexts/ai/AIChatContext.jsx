@@ -1,10 +1,9 @@
-import { createContext, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createContext, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
+import { useParams } from 'react-router-dom';
 import { w3cwebsocket } from "websocket";
 import { ChatAction } from "../../src/reducer/reducer";
-import { submitRequest } from "../../utils/submitRequest";
-import toastMessage from "../../utils/toast";
-import { useParams } from 'react-router-dom';
+import { useUserContext } from "../UserContext";
 
 let WS_ENDPOINT = import.meta.env.VITE_APP_WS_ENDPOINT;
 
@@ -18,6 +17,7 @@ export default function AIChatContextProvider({ children }) {
   const [attempting, setAttempting] = useState(false); // to prevent multiple retries
   const dispatch = useDispatch();
   const { id } = useParams();
+  const {user} = useUserContext()
 
 
 
@@ -62,7 +62,7 @@ export default function AIChatContextProvider({ children }) {
     // }
 
 
-    ws.current = new w3cwebsocket(`${WS_ENDPOINT}${1000}/`);
+    ws.current = new w3cwebsocket(`${WS_ENDPOINT}${user?.id}/`);
 
     ws.current.onopen = () => {
 
