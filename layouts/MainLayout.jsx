@@ -13,7 +13,7 @@ import { useUserContext } from "../contexts/UserContext";
 import { menuItems } from "../utils/menuItems";
 import toastMessage from "../utils/toast";
 
-export default function MainLayout({ title }) {
+export default function MainLayout({ rightSidebarComponent }) {
   const { user } = useUserContext();
   const { plan, setPlan } = usePlanContext();
   const navigate = useNavigate();
@@ -59,6 +59,7 @@ export default function MainLayout({ title }) {
     <>
       <LayoutContainer
         menuItems={menuItems('main')}
+        rightSidebarComponent = {rightSidebarComponent}
         Header={Header}
         userAccountMenuItems={userAccountMenuItems}
       />

@@ -3,13 +3,11 @@ import SwipeableDrawer from "@mui/material/SwipeableDrawer";
 import { History } from "lucide-react";
 import * as React from "react";
 import { useContext } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { AIChatContext } from "../../../contexts/ai/AIChatContext";
-import { submitRequest } from "../../../utils/submitRequest";
-import { useParams } from 'react-router-dom';
-import { useDispatch,useSelector } from "react-redux";
 import { ChatAction } from "../../../src/reducer/reducer";
-
+import { submitRequest } from "../../../utils/submitRequest";
 
 export default function HistorySideBar({ menuItems }) {
   const [state, setState] = React.useState({
@@ -18,38 +16,34 @@ export default function HistorySideBar({ menuItems }) {
     bottom: false,
     right: false,
   });
-  const[loading,setLoading]=React.useState(true)
-  const [chats, setChats] = React.useState([])
-   const chatData = useSelector((state) => state.chatreducer)
-  const dispatch = useDispatch()
-
+  const [loading, setLoading] = React.useState(true);
+  const [chats, setChats] = React.useState([]);
+  const chatData = useSelector((state) => state.chatreducer);
+  const dispatch = useDispatch();
 
   const {
-      // FetchRoomName,
-      SendChatData, ws, connectWS, connectStatus } =
-      useContext(AIChatContext);
- 
+    // FetchRoomName,
+    SendChatData,
+    ws,
+    connectWS,
+    connectStatus,
+  } = useContext(AIChatContext);
+
   React.useEffect(() => {
-
-    setLoading(true)
+    setLoading(true);
     const res = submitRequest({
-      url: '/ai/chats',
-      method: 'GET',
+      url: "/ai/chats",
+      method: "GET",
       onSuccess: (response) => {
-        setChats(response.data)
-        setLoading(false)
-      }
-    })
-  }, [])
+        setChats(response.data);
+        setLoading(false);
+      },
+    });
+  }, []);
 
-
-
-  React.useEffect(()=>{
-    connectWS()
-  },[])
-
-
-
+  React.useEffect(() => {
+    connectWS();
+  }, []);
 
   const toggleDrawer = (anchor, open) => (event) => {
     if (
@@ -73,19 +67,23 @@ export default function HistorySideBar({ menuItems }) {
     >
       <div>LOGO</div>
 
-      {!loading?
-      chats.map((val,idx) => {
-        return (
-          <Link key={idx}   to={`/c/${val.id}`} onClick={()=>dispatch(ChatAction.SetQuestionData({ data: null, loading: false }))}>
-            <p className="font-light text-sm">{val.title}</p>
-          </Link>
-        )
-      })
-      :
-      ''
-      }
-      
-
+      {!loading
+        ? chats.map((val, idx) => {
+            return (
+              <Link
+                key={idx}
+                to={`/c/${val.id}`}
+                onClick={() =>
+                  dispatch(
+                    ChatAction.SetQuestionData({ data: null, loading: false })
+                  )
+                }
+              >
+                <p className="font-light text-sm">{val.title}</p>
+              </Link>
+            );
+          })
+        : ""}
     </Box>
   );
 

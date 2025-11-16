@@ -8,6 +8,7 @@ function LayoutContainer({
   menuItems,
   menuHeader,
   userAccountMenuItems,
+  rightSidebarComponent,
   Header,
   hideSideBar,
   className,
@@ -37,29 +38,29 @@ function LayoutContainer({
         </div>
         <div className="flex flex-col relative flex-1">
           <div className=" relative flex-1">
-              <div className={`${className} md:flex md:flex-row relative `} >
-                <div className="flex-1 relative flex-col" ref={headerWidthRef}>
-                  <div className="h-16">
-
-                  <div
-                    className="fixed z-40"
-                    style={{
-                      width: headerWidth,
-                    }}
-                  >
-                    <Header
-                      menuItems={menuItems}
-                      userAccountMenuItems={userAccountMenuItems}
-                      hideSideBar={hideSideBar}
-                    />
-                  </div>
-                  </div>
-
-                  <Outlet></Outlet>
+            <div className={`${className} md:flex md:flex-row relative `}>
+              <div className="h-16">
+                <div
+                  className="fixed z-40"
+                  style={{
+                    width: headerWidth,
+                  }}
+                >
+                  <Header
+                    menuItems={menuItems}
+                    userAccountMenuItems={userAccountMenuItems}
+                    hideSideBar={hideSideBar}
+                  />
                 </div>
-                <div className="w-72 hidden xl:block border-r border-green-400 h-56 ">
-                  <div className="border-l border-gray-200 h-screen fixed overflow-y-auto "></div>
+              </div>
+              <div className="flex-1 relative flex-row flex" ref={headerWidthRef}>
+                <Outlet></Outlet>
+                <div className="w-80 hidden xl:block relative">
+                  <div className="border-l border-gray-200 h-screen fixed pt-16 overflow-y-auto ">
+                    {rightSidebarComponent}
+                  </div>
                 </div>
+              </div>
             </div>
             {/* <Footer></Footer> */}
           </div>
