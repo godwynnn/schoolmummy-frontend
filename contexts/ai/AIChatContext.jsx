@@ -27,6 +27,9 @@ export default function AIChatContextProvider({ children }) {
 };
 
 
+useEffect(()=>{
+  console.log(encryptText(user?.id,ENCRYPT_SECRET_KEY))
+},[])
 
   const SendChatData = (newMessage, room_name) => {
     // if ( ws.current.readyState !== 1 && !newMessage) return;
@@ -68,7 +71,7 @@ export default function AIChatContextProvider({ children }) {
     // }
 
 
-    ws.current = new w3cwebsocket(`${WS_ENDPOINT}${encryptText(user?.id,ENCRYPT_SECRET_KEY)}/`);
+    ws.current = new w3cwebsocket(`${WS_ENDPOINT}${user?.id}/`);
 
     ws.current.onopen = () => {
 
