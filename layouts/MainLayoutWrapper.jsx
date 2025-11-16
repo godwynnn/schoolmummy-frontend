@@ -13,32 +13,31 @@ import { TeacherProfilesContextProvider } from "../contexts/teacher/TeacherProfi
 import { TermsContextProvider } from "../contexts/TermsContext";
 import MainLayout from "./MainLayout";
 
-export function MainLayoutWrapper() {
+export function MainLayoutWrapper({rightSidebarComponents}) {
   return (
     <>
       <SchoolProfilesContextProvider>
         <TeachersContextProvider>
           <TeacherProfilesContextProvider>
-              <SessionsContextProvider>
-            <ClassesContextProvider>
+            <SessionsContextProvider>
+              <ClassesContextProvider>
                 <TermsContextProvider>
                   <SubjectsContextProvider>
                     <CampusesContextProvider>
-                            <StatusesContextProvider>
-
-                      <DashboardContextProvider>
-                        <InvoicesContextProvider>
-                          <PlanContextProvider>
-                            <MainLayout />
-                          </PlanContextProvider>
-                        </InvoicesContextProvider>
-                      </DashboardContextProvider>
+                      <StatusesContextProvider>
+                        <DashboardContextProvider>
+                          <InvoicesContextProvider>
+                            <PlanContextProvider>
+                              <MainLayout rightSidebarComponent={rightSidebarComponents} />
+                            </PlanContextProvider>
+                          </InvoicesContextProvider>
+                        </DashboardContextProvider>
                       </StatusesContextProvider>
                     </CampusesContextProvider>
                   </SubjectsContextProvider>
                 </TermsContextProvider>
-            </ClassesContextProvider>
-              </SessionsContextProvider>
+              </ClassesContextProvider>
+            </SessionsContextProvider>
           </TeacherProfilesContextProvider>
         </TeachersContextProvider>
       </SchoolProfilesContextProvider>

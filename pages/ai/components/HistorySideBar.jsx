@@ -3,14 +3,12 @@ import SwipeableDrawer from "@mui/material/SwipeableDrawer";
 import { History } from "lucide-react";
 import * as React from "react";
 import { useContext } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { AIChatContext } from "../../../contexts/ai/AIChatContext";
-import { submitRequest } from "../../../utils/submitRequest";
-import { useParams } from 'react-router-dom';
-import { useDispatch,useSelector } from "react-redux";
 import { ChatAction } from "../../../src/reducer/reducer";
 import { useInView } from 'react-intersection-observer'
-
+import { submitRequest } from "../../../utils/submitRequest";
 
 export default function HistorySideBar({ menuItems }) {
   const [state, setState] = React.useState({
@@ -19,38 +17,72 @@ export default function HistorySideBar({ menuItems }) {
     bottom: false,
     right: false,
   });
-  const[loading,setLoading]=React.useState(true)
+  const [loading, setLoading] = React.useState(true)
   const [chats, setChats] = React.useState([])
-   const chatData = useSelector((state) => state.chatreducer)
+  const chatData = useSelector((state) => state.chatreducer)
   const dispatch = useDispatch()
   const { ref, inView } = useInView()
   const Entries = 5
-  const [offset, setOffset] = useState(Entries)
+  const [offset, setOffset] = React.useState(Entries)
 
 
   const {
-      // FetchRoomName,
-      SendChatData, ws, connectWS, connectStatus } =
-      useContext(AIChatContext);
- 
+    // FetchRoomName,
+    SendChatData,
+    ws,
+    connectWS,
+    connectStatus,
+  } = useContext(AIChatContext);
+
   React.useEffect(() => {
-
-    setLoading(true)
+    setLoading(true);
     const res = submitRequest({
-      url: '/ai/chats',
-      method: 'GET',
+      url: "/ai/chats",
+      method: "GET",
+      params: { 'limit': 5, 'offset': 0 },
       onSuccess: (response) => {
-        setChats(response.data)
-        setLoading(false)
-      }
-    })
-  }, [])
+        setChats(response.data);
+        setLoading(false);
+      },
+    });
+  }, []);
+
+  const loadMoreEntries =  () => {
+
+    const result = []
+    const res =  submitRequest({
+      url: "/ai/chats",
+      method: "GET",
+      params: { 'limit': 5, 'offset': 0 },
+      onSuccess: (response) => {
+        setChats(prev => [...prev, ...response.data])
+        setOffset(offset => offset + Entries)
+      },
+    });
+    // res.data.forEach((val, idx) => {
+    //   console.log(val)
+    //   if (val.questions.length > 0) {
+    //     result.push(val)
+    //   }
+    // })
+
+
+  }
+
+  useEffect(() => {
+    if (inView) {
+      loadMoreEntries()
+    }
+  }, [inView])
 
 
 
-  React.useEffect(()=>{
-    connectWS()
-  },[])
+  React.useEffect(() => {
+    connectWS();
+  }, []);
+
+
+
 
 
 
@@ -77,19 +109,23 @@ export default function HistorySideBar({ menuItems }) {
     >
       <div>LOGO</div>
 
-      {!loading?
-      chats.map((val,idx) => {
-        return (
-          <Link key={idx}   to={`/c/${val.id}`} onClick={()=>dispatch(ChatAction.SetQuestionData({ data: null, loading: false }))}>
-            <p className="font-light text-sm">{val.title}</p>
-          </Link>
-        )
-      })
-      :
-      ''
-      }
-      
-
+      {!loading
+        ? chats.map((val, idx) => {
+          return (
+            <Link
+              key={idx}
+              to={`/c/${val.id}`}
+              onClick={() =>
+                dispatch(
+                  ChatAction.SetQuestionData({ data: null, loading: false })
+                )
+              }
+            >
+              <p className="font-light text-sm">{val.title}</p>
+            </Link>
+          );
+        })
+        : ""}
     </Box>
   );
 
@@ -97,7 +133,7 @@ export default function HistorySideBar({ menuItems }) {
     <div className="">
       <React.Fragment key={"left"}>
         <div
-          className="h-7 w-7 rounded-lg hover:bg-gray-100 flex items-center justify-center cursor-pointer"
+          className="h-7 w-7 rounded-lg hover:bg-gray-100 flex xl:hidden items-center justify-center cursor-pointer"
           onClick={toggleDrawer("right", true)}
         >
           <History color="black" size={20} />
