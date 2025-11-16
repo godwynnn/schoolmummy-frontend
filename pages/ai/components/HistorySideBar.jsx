@@ -9,6 +9,7 @@ import { submitRequest } from "../../../utils/submitRequest";
 import { useParams } from 'react-router-dom';
 import { useDispatch,useSelector } from "react-redux";
 import { ChatAction } from "../../../src/reducer/reducer";
+import { useInView } from 'react-intersection-observer'
 
 
 export default function HistorySideBar({ menuItems }) {
@@ -22,6 +23,9 @@ export default function HistorySideBar({ menuItems }) {
   const [chats, setChats] = React.useState([])
    const chatData = useSelector((state) => state.chatreducer)
   const dispatch = useDispatch()
+  const { ref, inView } = useInView()
+  const Entries = 5
+  const [offset, setOffset] = useState(Entries)
 
 
   const {
