@@ -36,36 +36,36 @@ function LayoutContainer({
             <SideNav menuItems={menuItems} menuHeader={menuHeader}></SideNav>
           </div>
         </div>
-        <div className="flex flex-col relative flex-1">
-          <div className=" relative flex-1">
-            <div className={`${className} md:flex md:flex-row relative `}>
-              <div className="h-16">
-                <div
-                  className="fixed z-40"
-                  style={{
-                    width: headerWidth,
-                  }}
-                >
-                  <Header
-                    menuItems={menuItems}
-                    userAccountMenuItems={userAccountMenuItems}
-                    hideSideBar={hideSideBar}
-                  />
-                </div>
+        <div className="flex flex-col relative flex-1" ref={headerWidthRef}>
+            <div className="h-16">
+              <div
+                className="fixed z-40"
+                style={{
+                  width: headerWidth,
+                }}
+              >
+                <Header
+                  menuItems={menuItems}
+                  userAccountMenuItems={userAccountMenuItems}
+                  hideSideBar={hideSideBar}
+                />
               </div>
-              <div className="flex-1 relative flex-row flex" ref={headerWidthRef}>
-                <Outlet></Outlet>
-                <div className="w-80 hidden xl:block relative">
-                  <div className="border-l border-gray-200 h-screen fixed pt-16 overflow-y-auto ">
-                    {rightSidebarComponent}
-                  </div>
+            </div>
+            <div className={`${className} md:flex md:flex-row relative flex-1 `}>
+              <div className="flex-1">
+
+              <Outlet></Outlet>
+              </div>
+              <div className="w-64 hidden xl:block relative">
+                <div className="border-l border-gray-200 h-screen fixed pt-16 overflow-y-auto ">
+                  {rightSidebarComponent}
                 </div>
               </div>
             </div>
             {/* <Footer></Footer> */}
           </div>
         </div>
-      </div>
+      
     </div>
   );
 }

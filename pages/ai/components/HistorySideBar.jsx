@@ -91,7 +91,7 @@ export default function HistorySideBar({ menuItems }) {
     <div className="">
       <React.Fragment key={"left"}>
         <div
-          className="h-7 w-7 rounded-lg hover:bg-gray-100 flex items-center justify-center cursor-pointer"
+          className="h-7 w-7 rounded-lg hover:bg-gray-100 flex xl:hidden items-center justify-center cursor-pointer"
           onClick={toggleDrawer("right", true)}
         >
           <History color="black" size={20} />

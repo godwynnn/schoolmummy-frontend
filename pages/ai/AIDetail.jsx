@@ -24,10 +24,10 @@ export function ChatMessages({ messages, chatData }) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className={`w-[75%] md:w-[60%] max-w-[85%] px-4 py-2 rounded-2xl text-gray-800
+          className={`px-4 py-2 rounded-2xl text-gray-800
                       ${
                         msg.sender === "user"
-                          ? "bg-[#f3f4f6]"
+                          ? "bg-[#f3f4f6] w-[75%] md:w-[60%] max-w-[85%] "
                           : msg.sender === "ai"
                           ? "bg-white"
                           : "bg-none"
@@ -149,7 +149,7 @@ function AIDetail() {
   const {ref, width:chatUIWidth} = useResizeObserver()
 
   return (
-    <div className="flex flex-col  relative h-screen w-full bg-white" ref={ref} >
+    <div className="flex flex-col  relative h-screen w-full xl:px-20 bg-white" ref={ref} >
       <div className="flex-1  p-4 pb-[10%] space-y-3 ">
         <div className="flex top-0 left-0 items-center justify-between ">
           <div className="text-lg font-semibold">
