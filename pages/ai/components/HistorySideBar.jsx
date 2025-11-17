@@ -3,11 +3,11 @@ import SwipeableDrawer from "@mui/material/SwipeableDrawer";
 import { History } from "lucide-react";
 import * as React from "react";
 import { useContext } from "react";
+import { useInView } from 'react-intersection-observer';
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { AIChatContext } from "../../../contexts/ai/AIChatContext";
 import { ChatAction } from "../../../src/reducer/reducer";
-import { useInView } from 'react-intersection-observer'
 import { submitRequest } from "../../../utils/submitRequest";
 
 export default function HistorySideBar({ menuItems }) {
@@ -80,9 +80,9 @@ export default function HistorySideBar({ menuItems }) {
 
 
 
-  React.useEffect(() => {
-    connectWS();
-  }, []);
+  // React.useEffect(() => {
+  //   connectWS();
+  // }, []);
 
 
 

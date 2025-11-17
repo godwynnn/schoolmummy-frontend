@@ -1,10 +1,10 @@
+import CryptoJS from "crypto-js";
 import { createContext, useEffect, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import { useParams } from 'react-router-dom';
 import { w3cwebsocket } from "websocket";
 import { ChatAction } from "../../src/reducer/reducer";
 import { useUserContext } from "../UserContext";
-import CryptoJS from "crypto-js";
 
 let WS_ENDPOINT = import.meta.env.VITE_APP_WS_ENDPOINT;
 let ENCRYPT_SECRET_KEY=import.meta.env.VITE_APP_ENCRYPT_SECRET_KEY;
@@ -121,6 +121,9 @@ useEffect(()=>{
   };
 
 
+  useEffect(()=>{
+    if(user) connectWS()
+  },[user])
 
 
 

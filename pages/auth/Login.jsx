@@ -5,7 +5,6 @@ import Button from "../../components/Button";
 import Input from "../../components/Input";
 import { useAnonymousUserContext } from "../../contexts/AnonymousUserContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useNavContext } from "../../contexts/NavContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { submitRequest } from "../../utils/submitRequest";
 
@@ -24,7 +23,6 @@ function Login() {
     email: "",
   });
   const navigate = useNavigate();
-  const { navProp, setNavProp } = useNavContext();
   const submitLogin = async (e) => {
     e.preventDefault();
     submitRequest({
