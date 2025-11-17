@@ -8,6 +8,8 @@
 /* @tailwind base; */
 /* @tailwind components;
 @tailwind utilities; */
+.direction-rtl { direction: rtl; }
+.direction-ltr { direction: ltr; }
 
 
 @layer base {

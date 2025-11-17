@@ -39,7 +39,7 @@ export default function HistorySideBar({ menuItems }) {
     const res = submitRequest({
       url: "/ai/chats",
       method: "GET",
-      params: { 'limit': 5, 'offset': 0 },
+      params: { limit: 5, offset: 0 },
       onSuccess: (response) => {
         setChats(response.data);
         setLoading(false);
@@ -47,13 +47,16 @@ export default function HistorySideBar({ menuItems }) {
     });
   }, []);
 
-  const loadMoreEntries =  () => {
+
+
+
+  const loadMoreEntries = () => {
 
     const result = []
-    const res =  submitRequest({
+    const res = submitRequest({
       url: "/ai/chats",
       method: "GET",
-      params: { 'limit': 5, 'offset': 0 },
+      params: { limit: Entries, offset: offset },
       onSuccess: (response) => {
         setChats(prev => [...prev, ...response.data])
         setOffset(offset => offset + Entries)
@@ -69,7 +72,7 @@ export default function HistorySideBar({ menuItems }) {
 
   }
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (inView) {
       loadMoreEntries()
     }
@@ -126,6 +129,11 @@ export default function HistorySideBar({ menuItems }) {
           );
         })
         : ""}
+
+
+      <div ref={ref}>
+
+      </div>
     </Box>
   );
 

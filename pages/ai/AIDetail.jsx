@@ -150,7 +150,7 @@ function AIDetail() {
 
   return (
     <div className="flex flex-col  relative h-screen w-full xl:px-20 bg-white" ref={ref} >
-      <div className="flex-1  p-4 pb-[10%] space-y-3 ">
+      <div className="flex-1  p-4 pb-[10%] space-y-3 relative">
         <div className="flex top-0 left-0 items-center justify-between ">
           <div className="text-lg font-semibold">
             <img src="/images/wordmark.png" className="w-32" />

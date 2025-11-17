@@ -3,6 +3,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import CircularLoading from "../../../components/CircularLoading";
 import { submitRequest } from "../../../utils/submitRequest";
+import { useInView } from 'react-intersection-observer'
+import { MessageCirclePlusIcon } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function ChatHistory() {
   const [chats, setChats] = useState(null);
@@ -10,46 +13,97 @@ export default function ChatHistory() {
   const chatData = useSelector((state) => state.chatreducer);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
-  useEffect(() => {
-    setLoading(true);
+  const { ref, inView } = useInView()
+  const Entries = 5
+  const [offset, setOffset] = useState(Entries)
+
+
+
+   useEffect(() => {
+      setLoading(true);
+      const res = submitRequest({
+        url: "/ai/chats",
+        method: "GET",
+        params: { limit: 10, offset: 0 },
+        onSuccess: (response) => {
+          setChats(response.data);
+          setLoading(false);
+        },
+      });
+    }, []);
+  
+
+
+
+
+  const loadMoreEntries = () => {
+
+    const result = []
     const res = submitRequest({
       url: "/ai/chats",
       method: "GET",
+      params: { limit: Entries, offset: offset },
       onSuccess: (response) => {
-        setChats(response.data);
-        setLoading(false);
+        setChats(prev => [...prev, ...response.data])
+        setOffset(offset => offset + Entries)
       },
     });
-  }, []);
+    // res.data.forEach((val, idx) => {
+    //   console.log(val)
+    //   if (val.questions.length > 0) {
+    //     result.push(val)
+    //   }
+    // })
+
+
+  }
+
+  useEffect(() => {
+    if (inView) {
+      loadMoreEntries()
+    }
+  }, [inView])
+
+
   return (
-    <div className="flex flex-col items-center justify-center p-1">
-      {chats != null ? (
-        chats.length ? (
-          <div className="flex flex-col">
-            {chats.map((val, idx) => (
-              <div
-                className="hover:bg-gray-200 rounded-xl p-2 cursor-pointer relative"
-                key={idx}
-                // to={`/c/${val.id}`}
-                onClick={() => {
-                  navigate(`/c/${val.id}`);
-                  dispatch(
-                    ChatAction.SetQuestionData({ data: null, loading: false })
-                  );
-                }}
-              >
-                <p className="truncate overflow-hidden text-ellipsis whitespace-nowrap w-[90%] text-sm">
-                  {val.title}
-                </p>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <p>No chat history</p>
-        )
-      ) : (
-        <CircularLoading />
-      )}
-    </div>
+    <div className="relative justify-center w-full p-1 pl-2">
+      <div className=" fixed w-[20%] top-[12%] " >
+              <Link to={'/'} className="w-[80%] cursor-pointer rounded-xl p-2 flex gap-1 items-center bg-gray-200 hover:text-white hover:bg-gray-500">
+                <MessageCirclePlusIcon size={20}/>  New Chat
+                </Link>
+
+      </div>
+  {chats != null ? (
+    chats.length ? (
+      <div className="flex flex-col relative overflow-y-auto h-[500px] w-[50%] direction-rtl">
+        <div className="direction-ltr">
+          {chats.map((val, idx) => (
+            <div
+              className="hover:bg-gray-200 rounded-xl p-2 cursor-pointer"
+              key={idx}
+              onClick={() => {
+                navigate(`/c/${val.id}`);
+                dispatch(
+                  ChatAction.SetQuestionData({ data: null, loading: false })
+                );
+              }}
+            >
+              <p  className="truncate  overflow-hidden text-ellipsis whitespace-nowrap w-[60%] text-sm">
+                {val.title}
+              </p>
+            </div>
+          ))}
+
+          <div ref={ref}></div>
+        </div>
+      </div>
+    ) : (
+      <p>No chat history</p>
+    )
+  ) : (
+    <CircularLoading />
+  )}
+</div>
+
   );
 }
