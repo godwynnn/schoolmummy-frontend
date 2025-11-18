@@ -9,6 +9,6 @@ import ChatHistory from "../pages/ai/components/ChatHistory";
 export const AIRoutes = (
   <Route path="/" element={<Authenticator element={<MainLayoutWrapper rightSidebarComponents={<ChatHistory />}  />} />}>
     <Route index element={<AIChat />} />
-    <Route path="c/:id" element={<AIDetail />} />
+    <Route path="c/:RoomId" element={<AIDetail />} />
   </Route>
 );

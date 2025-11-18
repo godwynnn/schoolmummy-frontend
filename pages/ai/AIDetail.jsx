@@ -60,7 +60,7 @@ function AIDetail() {
   const dispatch = useDispatch();
   const HistoryRef = useRef(true);
   const { state } = location; // Destructure the state object
-  const { id } = useParams();
+  const { RoomId } = useParams();
   const navigate = useNavigate();
 
   const {
@@ -85,7 +85,7 @@ function AIDetail() {
     if (state?.new_chat) return;
     dispatch(ChatAction.SetQuestionData({ data: null, loading: true }));
     const res = submitRequest({
-      url: `/ai/room-chats/${id}`,
+      url: `/ai/room-chats/${RoomId}`,
       method: "GET",
       onSuccess: (res) => {
         // console.log('CHAT Data', res)
@@ -99,7 +99,7 @@ function AIDetail() {
         );
       },
     });
-  }, [id]);
+  }, [RoomId]);
 
   useEffect(() => {
     scrollToBottom();
@@ -126,7 +126,7 @@ function AIDetail() {
     ws.current.send(
       JSON.stringify({
         message: input,
-        chat_id: id,
+        chat_id: RoomId,
       })
     );
     dispatch(

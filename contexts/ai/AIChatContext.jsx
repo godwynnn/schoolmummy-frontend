@@ -17,7 +17,7 @@ export default function AIChatContextProvider({ children }) {
   const [connectStatus, setConnectStatus] = useState(false);
   const [attempting, setAttempting] = useState(false); // to prevent multiple retries
   const dispatch = useDispatch();
-  const { id } = useParams();
+  const { RoomId } = useParams();
   const { user } = useUserContext()
 
 

@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate,useLocation } from "react-router-dom";
 import CircularLoading from "../../../components/CircularLoading";
 import { submitRequest } from "../../../utils/submitRequest";
 import { useInView } from 'react-intersection-observer'
 import { MessageCirclePlusIcon } from "lucide-react";
 import { Link } from "react-router-dom";
+import { ChatAction } from "../../../src/reducer/reducer";
 
 export default function ChatHistory() {
   const [chats, setChats] = useState(null);
@@ -16,8 +17,11 @@ export default function ChatHistory() {
   const { ref, inView } = useInView()
   const Entries = 5
   const [offset, setOffset] = useState(Entries)
+  const location = useLocation();
+  const { state } = location; // Destructure the state object
 
 
+  console.log(state)
 
    useEffect(() => {
       setLoading(true);
@@ -75,7 +79,7 @@ export default function ChatHistory() {
       </div>
   {chats != null ? (
     chats.length ? (
-      <div className="flex flex-col relative overflow-y-auto h-[500px] w-[50%] direction-rtl">
+      <div className="flex flex-col relative overflow-y-auto h-[500px] w-[100%] direction-rtl">
         <div className="direction-ltr">
           {chats.map((val, idx) => (
             <div
@@ -88,7 +92,7 @@ export default function ChatHistory() {
                 );
               }}
             >
-              <p  className="truncate  overflow-hidden text-ellipsis whitespace-nowrap w-[60%] text-sm">
+              <p  className="truncate  overflow-hidden text-ellipsis whitespace-nowrap w-[100%] text-sm">
                 {val.title}
               </p>
             </div>

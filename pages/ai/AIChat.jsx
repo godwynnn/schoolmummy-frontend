@@ -29,13 +29,14 @@ export default function AIChat() {
   const [roomName, setRoomName] = useState("");
   // Fetch room name once on mount
 
-  useEffect(() => {
-    dispatch(ChatAction.SetQuestionData({ data: null, loading: false }));
-  }, []);
+  // useEffect(() => {
+  //   dispatch(ChatAction.SetQuestionData({ data: null, loading: false }));
+  // }, []);
 
   // Handle sending messages
   const handleSendMessage = (e) => {
     e.preventDefault();
+    dispatch(ChatAction.SetQuestionData({ data: null, loading: false }));
     const res = submitRequest({
       url: "/ai/room-name",
       method: "POST",
@@ -57,7 +58,7 @@ export default function AIChat() {
           );
           setNewMessage(null);
 
-          navigate(`/c/${res?.room_name}`, { state: { new_chat: true } });
+          navigate(`/c/${res?.room_name}`, { state: { new_chat: true, title: newMessage, RoomId: res?.room_name } });
 
           // establishAndSend(res?.room_name);
         }
