@@ -12,6 +12,15 @@
 .direction-ltr { direction: ltr; }
 
 
+/* Hide scrollbar but keep scrolling functionality */
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;             /* Chrome, Safari, Opera */
+}
+
 @layer base {
     html {
       font-family: 'Poppins', sans-serif !important;

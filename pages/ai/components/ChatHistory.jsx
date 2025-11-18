@@ -2,8 +2,9 @@ import { MessageCirclePlusIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
 import { useDispatch, useSelector } from "react-redux";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import CircularLoading from "../../../components/CircularLoading";
+import { ChatAction } from "../../../src/reducer/reducer";
 import { submitRequest } from "../../../utils/submitRequest";
 
 export default function ChatHistory() {
@@ -12,9 +13,14 @@ export default function ChatHistory() {
   const chatData = useSelector((state) => state.chatreducer);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
-  const { ref, inView } = useInView();
-  const Entries = 5;
-  const [offset, setOffset] = useState(Entries);
+  const { ref, inView } = useInView()
+  const Entries = 5
+  const [offset, setOffset] = useState(Entries)
+  const location = useLocation();
+  const { state } = location; // Destructure the state object
+
+
+  console.log(state)
 
   useEffect(() => {
     setLoading(true);
@@ -64,26 +70,26 @@ export default function ChatHistory() {
           <MessageCirclePlusIcon size={20} /> New Chat
         </Link>
       </div>
-      {chats != null ? (
-        chats.length ? (
-          <div className="flex flex-col relative overflow-y-auto h-[500px] w-full direction-rtl">
-            <div className="direction-ltr">
-              {chats.map((val, idx) => (
-                <div
-                  className="hover:bg-gray-200 rounded-xl p-2 cursor-pointer"
-                  key={idx}
-                  onClick={() => {
-                    navigate(`/c/${val.id}`);
-                    dispatch(
-                      ChatAction.SetQuestionData({ data: null, loading: false })
-                    );
-                  }}
-                >
-                  <p className="truncate  overflow-hidden text-ellipsis whitespace-nowrap w-[90%] text-sm">
-                    {val.title}
-                  </p>
-                </div>
-              ))}
+  {chats != null ? (
+    chats.length ? (
+      <div className="flex flex-col relative overflow-y-auto h-[500px] w-[100%] direction-rtl">
+        <div className="direction-ltr">
+          {chats.map((val, idx) => (
+            <div
+              className="hover:bg-gray-200 rounded-xl p-2 cursor-pointer"
+              key={idx}
+              onClick={() => {
+                navigate(`/c/${val.id}`);
+                dispatch(
+                  ChatAction.SetQuestionData({ data: null, loading: false })
+                );
+              }}
+            >
+              <p  className="truncate  overflow-hidden text-ellipsis whitespace-nowrap w-[100%] text-sm">
+                {val.title}
+              </p>
+            </div>
+          ))}
 
               <div ref={ref}></div>
             </div>
