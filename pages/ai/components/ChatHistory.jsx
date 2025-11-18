@@ -72,7 +72,7 @@ export default function ChatHistory() {
       </div>
   {chats != null ? (
     chats.length ? (
-      <div className="flex flex-col relative overflow-y-auto h-[500px] w-[100%] direction-rtl">
+      <div className="flex flex-col relative overflow-y-auto hide-scrollbar h-[500px] w-[100%] direction-rtl">
         <div className="direction-ltr">
           {chats.map((val, idx) => (
             <div
