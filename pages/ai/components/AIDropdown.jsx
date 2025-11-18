@@ -54,7 +54,9 @@ export default function AIDropdown() {
 
   // Handle sending messages
   const handleSendMessage = (e) => {
+    
     e.preventDefault();
+    dispatch(ChatAction.SetQuestionData({ data: null, loading: false }));
     const res = submitRequest({
       url: "/ai/room-name",
       method: "POST",
