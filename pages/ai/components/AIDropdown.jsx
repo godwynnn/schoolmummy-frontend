@@ -261,10 +261,11 @@ export default function AIDropdown() {
                   :
                   <>
 
-                    <ChatMessages messages={messages} chatData={chatData} />
+                    <div className="flex-1 overflow-y-auto hide-scrollbar px-4 pt-4 pb-20">
+                      <ChatMessages messages={messages} chatData={chatData} />
+                    </div>
 
-
-                    <div className="fixed -bottom-0 left-0">
+                    <div className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[100%] px-4 z-10">
 
                       <form
                         className="flex   items-center w-full gap-2 group p-2 shadow-sm  rounded-full bg-white border border-gray-200"
