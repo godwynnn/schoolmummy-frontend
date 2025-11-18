@@ -98,7 +98,8 @@ export default function AIDropdown() {
 
 
   const handleSend = (e) => {
-    HistoryRef.current = false;
+    e.preventDefault();
+    // HistoryRef.current = false;
 
     // // Simulate AI response
     // setTimeout(() => {
@@ -108,12 +109,12 @@ export default function AIDropdown() {
     //   ]);
     // }, 800);
 
-    e.preventDefault();
+   
 
     ws.current.send(
       JSON.stringify({
         message: input,
-        chat_id: RoomId,
+        chat_id: params.RoomId,
       })
     );
     dispatch(
@@ -179,7 +180,7 @@ export default function AIDropdown() {
                     <div className="fixed bottom-0 w-full p-2">
                       <form
                         className="flex items-center w-full gap-2 group p-2 py-3 shadow-2xl bg-transparent  rounded-3xl border border-gray-200 relative"
-                        onSubmit={handleSendMessage}
+                        onSubmit={(e)=>handleSendMessage(e)}
                       >
                         <textarea
                           // hide the native resize handle
@@ -227,7 +228,6 @@ export default function AIDropdown() {
                           }}
                           onKeyDown={(e) => {
                             if (e.key === "Enter" && !e.shiftKey) {
-                              e.preventDefault();
                               handleSendMessage(e);
                             }
                           }}
@@ -271,7 +271,7 @@ export default function AIDropdown() {
 
                       <form
                         className="flex   items-center w-full gap-2 group p-2 shadow-sm  rounded-full bg-white border border-gray-200"
-                        onSubmit={handleSend}
+                        onSubmit={(e)=>handleSend(e)}
                       >
                         <input
                           type="text"
