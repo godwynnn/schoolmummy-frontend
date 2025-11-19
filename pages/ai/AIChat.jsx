@@ -26,7 +26,7 @@ export default function AIChat() {
     connectStatus,
   } = useContext(AIChatContext);
 
-  const [roomName, setRoomName] = useState("");
+  // const [roomName, setRoomName] = useState("");
   // Fetch room name once on mount
 
   // useEffect(() => {

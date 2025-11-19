@@ -7,9 +7,11 @@ import { useInView } from 'react-intersection-observer'
 import { MessageCirclePlusIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ChatAction } from "../../../src/reducer/reducer";
+import { AIChatContext } from "../../../contexts/ai/AIChatContext";
+import { useContext } from "react";
 
 export default function ChatHistory() {
-  const [chats, setChats] = useState(null);
+  
   const dispatch = useDispatch();
   const chatData = useSelector((state) => state.chatreducer);
   const [loading, setLoading] = useState(true);
@@ -19,9 +21,17 @@ export default function ChatHistory() {
   const [offset, setOffset] = useState(Entries)
   const location = useLocation();
   const { state } = location; // Destructure the state object
+  const {
+    // FetchRoomName,
+    SendChatData,
+    ws,
+    connectWS,
+    connectStatus,
+    chats, setChats
+  } = useContext(AIChatContext);
 
 
-  console.log(state)
+  // console.log(state)
 
    useEffect(() => {
       setLoading(true);
@@ -79,11 +89,11 @@ export default function ChatHistory() {
       </div>
   {chats != null ? (
     chats.length ? (
-      <div className="flex flex-col relative overflow-y-auto hide-scrollbar h-[500px] w-[100%] direction-rtl">
-        <div className="direction-ltr">
+      <div className="flex flex-col relative overflow-y-auto hide-scrollbar h-[500px] w-[200px] direction-rtl">
+        <div className="direction-ltr w-full">
           {chats.map((val, idx) => (
             <div
-              className="hover:bg-gray-200 rounded-xl p-2 cursor-pointer"
+              className="hover:bg-gray-200 rounded-xl p-2 cursor-pointer w-[100%]"
               key={idx}
               onClick={() => {
                 navigate(`/c/${val.id}`);

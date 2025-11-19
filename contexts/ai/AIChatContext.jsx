@@ -19,6 +19,7 @@ export default function AIChatContextProvider({ children }) {
   const dispatch = useDispatch();
   const { RoomId } = useParams();
   const { user } = useUserContext()
+  const [chats, setChats] = useState(null);
 
 
 
@@ -31,15 +32,7 @@ useEffect(()=>{
   console.log(encryptText(user?.id,ENCRYPT_SECRET_KEY))
 },[])
 
-  const SendChatData = (newMessage, room_name) => {
-    // if ( ws.current.readyState !== 1 && !newMessage) return;
-    ws.current.send(
-      JSON.stringify({
-        message: newMessage,
-        chat_id: room_name,
-      })
-    );
-  };
+  
 
 
   // Fetch room name from backend
@@ -61,6 +54,20 @@ useEffect(()=>{
 
 
 
+
+
+
+// Send Data to websocket
+
+  const SendChatData = (newMessage, room_name) => {
+    // if ( ws.current.readyState !== 1 && !newMessage) return;
+    ws.current.send(
+      JSON.stringify({
+        message: newMessage,
+        chat_id: room_name,
+      })
+    );
+  };
 
   // Connect WebSocket safely
   const connectWS = (roomName = null) => {
@@ -109,9 +116,6 @@ useEffect(()=>{
     };
 
 
-
-
-
     ws.current.onclose = () => {
       setConnectStatus(false);
       setAttempting(false);
@@ -119,7 +123,6 @@ useEffect(()=>{
 
     };
   };
-
 
   useEffect(()=>{
     if(user) connectWS()
@@ -139,7 +142,8 @@ useEffect(()=>{
         chatMessage,
         ws,
         connectStatus,
-        connectWS
+        connectWS,
+        chats, setChats
       }}
     >
       {children}
