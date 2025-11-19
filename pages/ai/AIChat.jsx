@@ -24,6 +24,7 @@ export default function AIChat() {
     ws,
     connectWS,
     connectStatus,
+    chats, setChats
   } = useContext(AIChatContext);
 
   // const [roomName, setRoomName] = useState("");
@@ -57,7 +58,7 @@ export default function AIChat() {
             })
           );
           setNewMessage(null);
-
+          setChats((prev)=>[...prev,res])
           navigate(`/c/${res?.room_name}`, { state: { new_chat: true, title: newMessage, RoomId: res?.room_name } });
 
           // establishAndSend(res?.room_name);
