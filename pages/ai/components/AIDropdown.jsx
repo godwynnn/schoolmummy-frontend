@@ -58,9 +58,9 @@ export default function AIDropdown() {
       method: "POST",
       data: { title: newMessage },
       onSuccess: (res) => {
-        if (res.status === "success" && res?.room_name) {
+        if (res.status === "success" && res?.id) {
           // setRoomName(() => res?.room_name);
-          SendChatData(newMessage, res?.room_name);
+          SendChatData(newMessage, res?.id);
           //  setNewChat(false)
           dispatch(
             ChatAction.SetQuestionData({
@@ -73,7 +73,7 @@ export default function AIDropdown() {
             })
           );
           
-          setRoomName(res?.room_name);
+          setRoomName(res?.id);
           setChats((prev)=>[...prev,res])
           setNewMessage('')
 
