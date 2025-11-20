@@ -1,5 +1,5 @@
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
-import { Send } from "lucide-react";
+import { Send, PowerOff, PowerIcon } from "lucide-react";
 import { useContext, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
@@ -10,19 +10,21 @@ import { submitRequest } from "../../../utils/submitRequest";
 import { ChatMessages } from "../AIDetail";
 import AIDetail from "../AIDetail";
 import { useRef } from "react";
+import { motion } from "framer-motion";
 
 export default function AIDropdown() {
   const [newMessage, setNewMessage] = useState("");
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { FetchRoomName, SendChatData, ws, connectWS, connectStatus } =
-    useContext(AIChatContext);
+  const { roomName, setRoomName, FetchRoomName, SendChatData, ws, connectWS,
+     connectStatus,chats, setChats } = useContext(AIChatContext);
   const chatData = useSelector((state) => state.chatreducer);
   const messages = chatData.data || []; // Destructure with a default empty object for safety
   const chatEndRef = useRef(null);
   const [input, setInput] = useState("");
+  const roomRef = useRef(null)
 
-  const [roomName, setRoomName] = useState(null);
+  // const [roomName, setRoomName] = useState(null);
   const params = useParams()
 
 
@@ -38,23 +40,17 @@ export default function AIDropdown() {
 
 
 
-  console.log(roomName)
-  useEffect(() => {
-    if (params.RoomId) setRoomName(params.RoomId);
-  }, [params.RoomId]);
-
-  console.log(roomName)
-
   // useEffect(() => {
-  //   // FetchRoomName();
-  //   setRoomName(() => "");
-  //   setNewMessage(() => "");
-  // }, []);
+  //   if (params?.RoomId) setRoomName(params.RoomId);
+  // }, [params.RoomId]);
 
+  console.log(chats)
+
+ 
 
   // Handle sending messages
   const handleSendMessage = (e) => {
-    
+
     e.preventDefault();
     dispatch(ChatAction.SetQuestionData({ data: null, loading: false }));
     const res = submitRequest({
@@ -62,9 +58,9 @@ export default function AIDropdown() {
       method: "POST",
       data: { title: newMessage },
       onSuccess: (res) => {
-        if (res.status === "success" && res?.room_name) {
+        if (res.status === "success" && res?.id) {
           // setRoomName(() => res?.room_name);
-          SendChatData(newMessage, res?.room_name);
+          SendChatData(newMessage, res?.id);
           //  setNewChat(false)
           dispatch(
             ChatAction.SetQuestionData({
@@ -76,7 +72,10 @@ export default function AIDropdown() {
               },
             })
           );
-          setRoomName(res?.room_name);
+          
+          setRoomName(res?.id);
+          setChats((prev)=>[...prev,res])
+          setNewMessage('')
 
           // navigate(`/c/${res?.room_name}`, { state: { new_chat: true,title:newMessage,RoomId:res?.room_name } });
 
@@ -109,7 +108,7 @@ export default function AIDropdown() {
     //   ]);
     // }, 800);
 
-   
+
 
     ws.current.send(
       JSON.stringify({
@@ -155,9 +154,11 @@ export default function AIDropdown() {
           ref={chatUI}
           className="overflow-y-auto h-[80vh]
           hide-scrollbar
+          pt-9
           
           bg-white border-glow absolute z-10 w-[300px] shadow-xl drop-shadow-2xl flex-col mt-2 rounded-3xl flex right-5 transition data-closed:translate-y-1 data-closed:opacity-0 data-enter:duration-200 data-enter:ease-out data-leave:duration-150 data-leave:ease-in"
         >
+
           {({ close }) => (
             <div className=" relative h-full">
 
@@ -180,7 +181,7 @@ export default function AIDropdown() {
                     <div className="fixed bottom-0 w-full p-2">
                       <form
                         className="flex items-center w-full gap-2 group p-2 py-3 shadow-2xl bg-transparent  rounded-3xl border border-gray-200 relative"
-                        onSubmit={(e)=>handleSendMessage(e)}
+                        onSubmit={(e) => handleSendMessage(e)}
                       >
                         <textarea
                           // hide the native resize handle
@@ -262,6 +263,12 @@ export default function AIDropdown() {
 
                   :
                   <>
+                    <motion.div
+                      initial={{ opacity: 0, y: -5 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.4 }} onClick={() => setRoomName(null)} className="fixed left-[45%] top-1 bg-gray-200 hover:bg-gray-600 hover:text-white p-2 rounded-2xl cursor-pointer">
+                      <PowerIcon size={20} />
+                    </motion.div>
 
                     <div className="flex-1 overflow-y-auto hide-scrollbar px-4 pt-4 pb-20">
                       <ChatMessages messages={messages} chatData={chatData} />
@@ -271,7 +278,7 @@ export default function AIDropdown() {
 
                       <form
                         className="flex   items-center w-full gap-2 group p-2 shadow-sm  rounded-full bg-white border border-gray-200"
-                        onSubmit={(e)=>handleSend(e)}
+                        onSubmit={(e) => handleSend(e)}
                       >
                         <input
                           type="text"

@@ -18,7 +18,6 @@ export default function HistorySideBar({ menuItems }) {
     right: false,
   });
   const [loading, setLoading] = React.useState(true)
-  const [chats, setChats] = React.useState([])
   const chatData = useSelector((state) => state.chatreducer)
   const dispatch = useDispatch()
   const { ref, inView } = useInView()
@@ -32,6 +31,7 @@ export default function HistorySideBar({ menuItems }) {
     ws,
     connectWS,
     connectStatus,
+    chats, setChats
   } = useContext(AIChatContext);
 
   React.useEffect(() => {
@@ -118,11 +118,7 @@ export default function HistorySideBar({ menuItems }) {
             <Link
               key={idx}
               to={`/c/${val.id}`}
-              onClick={() =>
-                dispatch(
-                  ChatAction.SetQuestionData({ data: null, loading: false })
-                )
-              }
+              
             >
               <p className="font-light text-sm">{val.title}</p>
             </Link>
