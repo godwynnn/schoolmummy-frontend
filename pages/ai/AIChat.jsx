@@ -57,8 +57,9 @@ export default function AIChat() {
               },
             })
           );
-          setNewMessage(null);
           setChats((prev)=>[...prev,res])
+          setNewMessage(null);
+          
           navigate(`/c/${res?.room_name}`, { state: { new_chat: true, title: newMessage, RoomId: res?.room_name } });
 
           // establishAndSend(res?.room_name);
