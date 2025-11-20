@@ -97,9 +97,7 @@ export default function ChatHistory() {
               key={idx}
               onClick={() => {
                 navigate(`/c/${val.id}`);
-                dispatch(
-                  ChatAction.SetQuestionData({ data: null, loading: false })
-                );
+                
               }}
             >
               <p  className="truncate  overflow-hidden text-ellipsis whitespace-nowrap w-[100%] text-sm">

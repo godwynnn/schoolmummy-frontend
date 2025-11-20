@@ -118,11 +118,7 @@ export default function HistorySideBar({ menuItems }) {
             <Link
               key={idx}
               to={`/c/${val.id}`}
-              onClick={() =>
-                dispatch(
-                  ChatAction.SetQuestionData({ data: null, loading: false })
-                )
-              }
+              
             >
               <p className="font-light text-sm">{val.title}</p>
             </Link>
