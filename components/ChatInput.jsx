@@ -14,7 +14,7 @@ const ChatInput = ({
 
   return (
     <div
-      className="bg-white p-3 flex flex-col gap-2 fixed bottom-0 shadow-md"
+      className="bg-white p-3 flex flex-col gap-2 fixed bottom-0 shadow-md border-t border-gray-200"
       style={{ width: chatUIWidth }}
     >
       {/* FILE PREVIEW */}

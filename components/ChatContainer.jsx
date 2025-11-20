@@ -1,18 +1,17 @@
-import React, { useState, useEffect, useRef } from "react";
-import useResizeObserver from "use-resize-observer";
-import { Button } from "flowbite-react";
 import { ArrowDownward as ArrowDownwardIcon } from "@mui/icons-material";
+import { Button } from "flowbite-react";
+import { useEffect, useRef, useState } from "react";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
+import { useUserContext } from "../contexts/UserContext";
+import { ENDPOINT } from "../utils/env";
 import { GET, POST } from "../utils/request";
 import toastMessage from "../utils/toast";
+import ChatInput from "./ChatInput";
 import ChatMessageList from "./ChatMessageList";
 import CircularLoading from "./CircularLoading";
-import ChatInput from "./ChatInput";
-import { ENDPOINT } from "../utils/env";
-import { useUserContext } from "../contexts/UserContext";
 
-const ChatContainer = ({ classroom }) => {
+const ChatContainer = ({ classroom, chatUIWidth }) => {
   const { user } = useUserContext();
   const [messages, setMessages] = useState(null);
   const [file, setFile] = useState(null);
@@ -26,8 +25,6 @@ const ChatContainer = ({ classroom }) => {
   const [unreadCount, setUnreadCount] = useState(0);
   const [isAtBottom, setIsAtBottom] = useState(true);
   const [hasScrolledInitially, setHasScrolledInitially] = useState(false);
-
-  const { ref: chatUI, width: chatUIWidth } = useResizeObserver();
 
   // Lightbox state
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -253,7 +250,7 @@ const ChatContainer = ({ classroom }) => {
   };
 
   return (
-    <div className="h-screen overflow-hidden" ref={chatUI}>
+    <div className="h-screen overflow-hidden">
       <div
         ref={chatRef}
         onScroll={(e) => {
@@ -262,7 +259,7 @@ const ChatContainer = ({ classroom }) => {
           setIsAtBottom(atBottom);
           if (atBottom) setUnreadCount(0);
         }}
-        className="flex-1 overflow-y-auto p-4 space-y-3 fixed bottom-17 top-[140px]"
+        className="flex-1 overflow-y-auto p-4 space-y-3 fixed bottom-17 top-[110px]"
         style={{ width: chatUIWidth }}
       >
         {messages ? (

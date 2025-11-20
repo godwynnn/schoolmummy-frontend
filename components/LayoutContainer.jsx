@@ -18,54 +18,60 @@ function LayoutContainer({
     width: headerWidth,
     height: headerHeight,
   } = useResizeObserver();
+
   const { isLoading } = useLoadingContext();
 
   return (
-    <div className={``} aria-disabled={1}>
+    <div>
       <Spinner loading={isLoading} width={headerWidth} className={"z-[1000]"} />
-      <div className="w-full flex flex-row">
-        <div
-          className={`${
-            hideSideBar ? "hidden" : "hidden lg:block w-64 min-h-screen "
-          } z-40`}
-        >
-          <div
-            className={`hidden lg:block w-64 bg- min-h-screen  md:border-r md:border-r-neutral-200
-          } fixed z-40`}
-          >
-            <SideNav menuItems={menuItems} menuHeader={menuHeader}></SideNav>
-          </div>
-        </div>
-        <div className="flex flex-col relative flex-1" ref={headerWidthRef}>
-            <div className="h-16">
-              <div
-                className="fixed z-40"
-                style={{
-                  width: headerWidth,
-                }}
-              >
-                <Header
-                  menuItems={menuItems}
-                  userAccountMenuItems={userAccountMenuItems}
-                  hideSideBar={hideSideBar}
-                />
-              </div>
-            </div>
-            <div className={`${className} md:flex md:flex-row relative flex-1 `}>
-              <div className="flex-1">
 
-              <Outlet></Outlet>
-              </div>
-              <div className="w-64 hidden xl:block relative">
-                <div className="border-l border-gray-200 h-screen fixed pt-16 overflow-y-auto ">
-                  {rightSidebarComponent}
-                </div>
+      <div className="w-full flex flex-row">
+        {/* LEFT SIDEBAR */}
+        {!hideSideBar && (
+          <div className="hidden lg:block w-64 min-h-screen fixed z-40 border-r border-neutral-200">
+            <SideNav menuItems={menuItems} menuHeader={menuHeader} />
+          </div>
+        )}
+
+        {/* MAIN CONTENT AREA */}
+        <div
+          className={`flex flex-col relative flex-1 ${
+            hideSideBar ? "" : "lg:ml-64"
+          }`}
+          ref={headerWidthRef}
+        >
+          {/* HEADER */}
+          <div className="h-16">
+            <div
+              className="fixed z-40"
+              style={{
+                width: headerWidth,
+              }}
+            >
+              <Header
+                menuItems={menuItems}
+                userAccountMenuItems={userAccountMenuItems}
+                hideSideBar={hideSideBar}
+              />
+            </div>
+          </div>
+
+          {/* BODY WITH OUTLET + SIDEBAR */}
+          <div className={`${className} flex flex-row flex-1 relative`}>
+            {/* OUTLET LEFT SIDE */}
+            <div className="flex-1 min-w-0 pt-4">
+              <Outlet />
+            </div>
+
+            {/* RIGHT SIDEBAR */}
+            <div className="hidden xl:block w-64 relative">
+              <div className="border-l border-gray-200 h-screen sticky top-16 overflow-y-auto">
+                {rightSidebarComponent}
               </div>
             </div>
-            {/* <Footer></Footer> */}
           </div>
         </div>
-      
+      </div>
     </div>
   );
 }

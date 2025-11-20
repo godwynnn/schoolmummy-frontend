@@ -1,8 +1,8 @@
+import CircularLoading from "../../../components/CircularLoading";
 import PersonalDetails from "../../../components/PersonalDetails";
 import { useUserContext } from "../../../contexts/UserContext";
-import CircularLoading from "../../../components/CircularLoading";
 
-function AdminProfile() {
+function Profile() {
   const { user } = useUserContext();
 
   return (
@@ -22,4 +22,4 @@ function AdminProfile() {
   );
 }
 
-export default AdminProfile;
+export default Profile;

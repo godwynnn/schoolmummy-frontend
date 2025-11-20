@@ -46,7 +46,7 @@ function Classrooms() {
         <span className="text-gray-600 font-semibold">Classrooms</span>
       </div>
       <div className="flex flex-row justify-end">
-        <Button text={"Create e-classroom"} to={"/classrooms/create"} />
+        <Button text={"Create e-classroom"} to={"/business/classroom/create"} />
       </div>
       <div className="mt-10">
         <div className="mt-10 w-full">

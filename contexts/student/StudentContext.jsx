@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useState } from "react";
 import { GET } from "../../utils/request";
 import { useUserContext } from "../UserContext";
 
@@ -15,14 +15,14 @@ export const StudentProfileContextProvider = ({ children }) => {
     }
   };
 
-  useEffect(() => {
-    if (user) {
-      getStudent();
-    }
-  }, []);
+  // useEffect(() => {
+  //   if (user) {
+  //     getStudent();
+  //   }
+  // }, []);
 
   return (
-    <studentProfileContext.Provider value={{ studentProfile,setStudentProfile }}>
+    <studentProfileContext.Provider value={{ studentProfile,setStudentProfile, getStudent }}>
       {children}
     </studentProfileContext.Provider>
   );

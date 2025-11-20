@@ -19,7 +19,7 @@ export const menuItems = (group) => {
   if (group === "main") {
     return [
       { title: "Learn", icon: BrainCircuit, to: "/" },
-      { title: "Dashboard", icon: LayoutDashboard, to: "/dashboard" },
+      // { title: "Dashboard", icon: LayoutDashboard, to: "/dashboard" },
       { title: "Reports", icon: BarChart3, to: "/reports" },
       { title: "Schools", icon: School2, to: "/Schools" },
       { title: "Classrooms", icon: Video, to: "/classrooms" },
@@ -36,15 +36,15 @@ export const menuItems = (group) => {
   else  if (group === "business") {
     return [
       // { title: "Learn", icon: BrainCircuit, to: "/" },
-      { title: "Home", tag:'business', icon: Home, to: "/business" },
+      { title: "Home", tag:'business', icon: Home, to: "/business-dashboard" },
       // { title: "Reports", icon: BarChart3, to: "/reports" },
-      // { title: "Classrooms", icon: Video, to: "/classrooms" },
+      { title: "Classrooms", icon: Video, to: "/business/classrooms" },
       // { title: "Community", icon: MessageSquare, to: "/community" },
 
       { title: "CBT", icon: ClipboardList, to: "/business/cbt" },
       { title: "Jobs", icon: Briefcase, to: "/business/job/market" },
       // { title: "Business tools", icon: ChartBar, to: "/cbt" },
-      { title: "Manage Schools", icon: Building2, to: "/business/school/s" },
+      { title: "Manage Schools", icon: Building2, to: "/business/schools" },
       { title: "Attendance", icon: Footprints, to: "/business/attendance" },
       { title: "Feedback", icon: MessageCircle, to: "/feedback" },
     ];

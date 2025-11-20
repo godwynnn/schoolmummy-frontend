@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from "react";
-import { Card, Button } from "flowbite-react";
+import { Button, Card } from "flowbite-react";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import Input from "../components/Input"; // your custom Input
+import { ENDPOINT } from "../utils/env";
 import { GET } from "../utils/request";
 import { submitRequest } from "../utils/submitRequest";
-import { useParams, useNavigate } from "react-router-dom";
-import { ENDPOINT } from "../utils/env";
 import toastMessage from "../utils/toast";
 
 export default function SubmissionDetails({ profile }) {

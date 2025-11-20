@@ -18,8 +18,7 @@ function Classrooms() {
       method: "GET",
       setIsLoading,
       onSuccess: (response) => {
-        setClassrooms(()=>response.classrooms);
-
+        setClassrooms(()=>response.e_classrooms);
       },
       onError: (err) => {
         toast.error(err?.error || "Failed to load classrooms");

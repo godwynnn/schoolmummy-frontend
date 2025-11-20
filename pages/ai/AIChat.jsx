@@ -1,5 +1,5 @@
 import { Send } from "lucide-react";
-import { useContext, useEffect, useState } from "react";
+import { useContext, useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
@@ -43,9 +43,9 @@ export default function AIChat() {
       method: "POST",
       data: { title: newMessage },
       onSuccess: (res) => {
-        if (res.status === "success" && res?.id) {
+        if (res.status === "success" && res?.room_name) {
           // setRoomName(() => res?.room_name);
-          SendChatData(newMessage, res?.id);
+          SendChatData(newMessage, res?.room_name);
           //  setNewChat(false)
           dispatch(
             ChatAction.SetQuestionData({
@@ -60,7 +60,7 @@ export default function AIChat() {
           setChats((prev)=>[...prev,res])
           setNewMessage(null);
           
-          navigate(`/c/${res?.id}`, { state: { new_chat: true, title: newMessage, RoomId: res?.id } });
+          navigate(`/c/${res?.room_name}`, { state: { new_chat: true, title: newMessage, RoomId: res?.room_name } });
 
           // establishAndSend(res?.room_name);
         }

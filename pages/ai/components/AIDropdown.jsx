@@ -1,16 +1,14 @@
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
-import { Send, PowerOff, PowerIcon } from "lucide-react";
-import { useContext, useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { Edit3, Send } from "lucide-react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import { AIChatContext } from "../../../contexts/ai/AIChatContext";
 import { ChatAction } from "../../../src/reducer/reducer";
 import { submitRequest } from "../../../utils/submitRequest";
-import { ChatMessages } from "../AIDetail";
-import AIDetail from "../AIDetail";
-import { useRef } from "react";
-import { motion } from "framer-motion";
+import { MiniChatMessages } from "./MiniChatMessages";
 
 export default function AIDropdown() {
   const [newMessage, setNewMessage] = useState("");
@@ -44,9 +42,6 @@ export default function AIDropdown() {
   //   if (params?.RoomId) setRoomName(params.RoomId);
   // }, [params.RoomId]);
 
-  console.log(chats)
-
- 
 
   // Handle sending messages
   const handleSendMessage = (e) => {
@@ -58,9 +53,11 @@ export default function AIDropdown() {
       method: "POST",
       data: { title: newMessage },
       onSuccess: (res) => {
-        if (res.status === "success" && res?.id) {
+        console.log(res)
+        if (res.status === "success" && res?.room_name) {
+          console.log(res)
           // setRoomName(() => res?.room_name);
-          SendChatData(newMessage, res?.id);
+          SendChatData(newMessage, res?.room_name);
           //  setNewChat(false)
           dispatch(
             ChatAction.SetQuestionData({
@@ -73,7 +70,7 @@ export default function AIDropdown() {
             })
           );
           
-          setRoomName(res?.id);
+          setRoomName(res?.room_name);
           setChats((prev)=>[...prev,res])
           setNewMessage('')
 
@@ -165,7 +162,6 @@ export default function AIDropdown() {
 
               <section className=" h-full flex flex-col">
                 {!roomName ?
-
                   <>
                     <div className="md:p-2 p-2 h-full flex flex-col items-center justify-center gap-5">
                       <img
@@ -260,24 +256,21 @@ export default function AIDropdown() {
                       </form>
                     </div>
                   </>
-
                   :
                   <>
                     <motion.div
                       initial={{ opacity: 0, y: -5 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.4 }} onClick={() => setRoomName(null)} className="fixed left-[45%] top-1 bg-gray-200 hover:bg-gray-600 hover:text-white p-2 rounded-2xl cursor-pointer">
-                      <PowerIcon size={20} />
+                      transition={{ duration: 0.4 }} onClick={() => setRoomName(null)} className="fixed left-2 top-2 bg-gray-200 hover:bg-gray-600 hover:text-white p-2 rounded-2xl cursor-pointer">
+                      <Edit3 size={12} />
                     </motion.div>
 
-                    <div className="flex-1 overflow-y-auto hide-scrollbar px-4 pt-4 pb-20">
-                      <ChatMessages messages={messages} chatData={chatData} />
-                    </div>
+                      <MiniChatMessages messages={messages} chatData={chatData} />
 
                     <div className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[100%] px-4 z-10">
 
                       <form
-                        className="flex   items-center w-full gap-2 group p-2 shadow-sm  rounded-full bg-white border border-gray-200"
+                        className="flex   items-center w-full gap-2 group p-2  rounded-full bg-white border border-gray-200"
                         onSubmit={(e) => handleSend(e)}
                       >
                         <input

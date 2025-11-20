@@ -1,62 +1,52 @@
 import { Button, Card } from "flowbite-react";
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import toast from "react-hot-toast";
 import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useModalContext } from "../../contexts/ModalContext";
 import { submitRequest } from "../../utils/submitRequest";
-import toastMessage from "../../utils/toast";
+import CreateAssignment from "./CreateAssignment";
 
-export default function TeacherAssignmentsList() {
+export default function TeacherAssignmentsList({ classroom }) {
   const [assignments, setAssignments] = useState(null);
-  const params = useParams();
-  const navigate = useNavigate();
-  const classId = params.clid;
-  const [classroom, setClassroom] = useState(null);
   const { isLoading, setIsLoading } = useLoadingContext();
-
-  document.title = `Assignments - ${classroom?.name} - SchoolMummy`;
+  const { setModalStatus } = useModalContext();
 
   useEffect(() => {
     submitRequest({
       url: "/classroom/assignments",
       method: "GET",
-      params: { classroom_id: classId },
+      params: { classroom_id: classroom?.id },
       setIsLoading,
       onSuccess: (response) => {
-        setClassroom(() => response.classroom);
         setAssignments(() => response.assignments);
       },
       onError: (err) => {
-        toastMessage("error", err?.error || "Failed to load assignments");
+        toast.error(err?.error || "Failed to load assignments");
       },
     });
   }, []);
 
   return (
     <section className="md:p-5 p-2">
-      <div className="container pb-3">
+      {/* <div className="container pb-3">
         <span className="text-sm font-semibold">Assignments</span>
-      </div>
+      </div> */}
 
       {classroom ? (
         <>
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
-            <div>
-              <div className="text-lg font-semibold">{classroom?.name}</div>
-              {classroom?.campus && (
-                <div className="text-xs text-gray-500">
-                  {classroom?.campus.name} - {classroom?.school.name}
-                </div>
-              )}
-            </div>
-
+          <div className="flex flex-col md:flex-row justify-end items-start md:items-center gap-4 mb-6">
             <Button
               size="sm"
               pill
               color="teal"
               className="cursor-pointer"
               onClick={() =>
-                navigate(`/classrooms/assignment/create/${classroom?.id}`)
+                setModalStatus(() => ({
+                  isOpen: true,
+                  content: <CreateAssignment classroom={classroom} />,
+                  title: "Create Assignment",
+                }))
               }
             >
               + Create Assignment

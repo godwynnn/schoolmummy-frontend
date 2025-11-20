@@ -1,7 +1,8 @@
 import { Route } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
+import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import ClassRoomLayout from "../layouts/StudentClassroomLayout";
-import StudentLayout from "../layouts/StudentLayout";
+import Classroom from "../pages/classroom/Classroom";
 import ComingSoon from "../pages/ComingSoon";
 import PageNotFound from "../pages/PageNotFound";
 import Admission from "../pages/students/Admission";
@@ -18,10 +19,7 @@ import StudentDashboard from "../pages/students/SudentDashboard";
 
 const StudentRoutes = (
   <>
-    <Route
-      path="/"
-      element={<Authenticator element={<StudentLayout />} />}
-    >
+    <Route path="/" element={<Authenticator element={<MainLayoutWrapper />} />}>
       <Route path="reports" element={<Reports />} />
       <Route path="report/:id" element={<Report />} />
       <Route index element={<StudentDashboard />} />
@@ -29,10 +27,14 @@ const StudentRoutes = (
       <Route path="admission" element={<Admission />} />
       <Route path="apply/:id" element={<Apply />} />
       <Route path="select-school" element={<SelectSchool />} />
+
       <Route path="profile" element={<StudentProfile />} />
       <Route path="classrooms" element={<Classrooms />} />
-      <Route path="classroom/assignments" element={<StudentAssignmentsList />} />
-      <Route path="classroom/assignment/:asid" element={<StudentAssignmentDetails />} />
+      <Route path="classroom">
+        <Route path=":clid" element={<Classroom />} />
+        <Route path="assignments" element={<StudentAssignmentsList />} />
+        <Route path="assignment/:asid" element={<StudentAssignmentDetails />} />
+      </Route>
       <Route path="comingsoon" element={<ComingSoon />} />
       <Route path="*" element={<PageNotFound />} />
     </Route>

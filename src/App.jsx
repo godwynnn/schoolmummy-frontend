@@ -19,7 +19,6 @@ import { AIRoutes } from "../routes/AIRoutes";
 import AuthRoutes from "../routes/AuthRoutes";
 import BusinessRoutes from "../routes/BusinessRoutes";
 import CBTRoutes from "../routes/CBTRoutes";
-import ClassroomRoutes from "../routes/ClassroomRoutes";
 import CommunityRoutes from "../routes/CommunityRoutes";
 import { DashboardRoutes } from "../routes/DashboardRoutes";
 import GameRoutes from "../routes/GameRoutes";
@@ -70,7 +69,7 @@ function App() {
             </Route>
             {AccountRoutes}
             {BusinessRoutes}
-            {ClassroomRoutes}
+            {/* {ClassroomRoutes} */}
             {AdminJobRoutes}
             {JobRoutes}
             {CommunityRoutes}

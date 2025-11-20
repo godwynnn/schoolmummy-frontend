@@ -1,14 +1,12 @@
 import { Button } from "flowbite-react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import CustomSelect from "../../../components/CustomSelect";
 import Input from "../../../components/Input";
 import { ENDPOINT } from "../../../utils/env";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
 export default function AssignmentForm({
-  profile,
   initialValues = {},
   isEdit = false,
   teacherSubjects = null,
@@ -126,7 +124,7 @@ export default function AssignmentForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <CustomSelect
+      {/* <CustomSelect
         label="Subject"
         required
         name="subject"
@@ -139,7 +137,7 @@ export default function AssignmentForm({
         setOptions={() => {}}
         value={form.subject}
         onChange={(value) => handleChange("subject", value)}
-      />
+      /> */}
       <Input
         label="Title"
         value={form.title}
