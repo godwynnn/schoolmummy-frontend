@@ -116,7 +116,15 @@ const connectWS = (roomName = null) => {
       );
       setChatMessage(message);
     } else {
+      dispatch(
+        ChatAction.SetQuestionData({
+          loading: false,
+          data: { type: "chat_message", sender: "system" },
+       
+        })
+      );
       toastMessage("error", message.message);
+      
       setTryAgain(true);
     }
   };
@@ -162,7 +170,8 @@ const connectWS = (roomName = null) => {
         ws,
         connectStatus,
         connectWS,
-        chats, setChats
+        chats, setChats,
+        tryAgain,setTryAgain
       }}
     >
       {children}
