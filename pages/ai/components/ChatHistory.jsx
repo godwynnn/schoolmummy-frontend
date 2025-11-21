@@ -17,7 +17,7 @@ export default function ChatHistory() {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
   const { ref, inView } = useInView()
-  const Entries = 5
+  const Entries = 10
   const [offset, setOffset] = useState(Entries)
   const location = useLocation();
   const { state } = location; // Destructure the state object
