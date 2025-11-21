@@ -1,18 +1,22 @@
 import { Button } from "flowbite-react";
 import { useEffect, useRef, useState } from "react";
+import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import Input from "../../../components/Input";
+import { useModalContext } from "../../../contexts/ModalContext";
 import { ENDPOINT } from "../../../utils/env";
 import { submitRequest } from "../../../utils/submitRequest";
-import toastMessage from "../../../utils/toast";
 
 export default function AssignmentForm({
   initialValues = {},
   isEdit = false,
+  classroom,
+  setAssignments,
   teacherSubjects = null,
 }) {
   const navigate = useNavigate();
   const fileInputRef = useRef(null);
+  const { setModalStatus } = useModalContext();
 
   const normalizeDateTime = (datetime) => {
     if (!datetime) return "";
@@ -22,6 +26,7 @@ export default function AssignmentForm({
   const [form, setForm] = useState({
     title: "",
     description: "",
+    classroom: classroom?.id,
     week: "",
     subject: null,
     remove_attachment: false,
@@ -29,6 +34,8 @@ export default function AssignmentForm({
     attachment: null, // will only hold a new uploaded file
     due_date: normalizeDateTime(initialValues?.due_date),
   });
+
+  console.log(form);
 
   const [previewUrl, setPreviewUrl] = useState(null);
   const [previewFileName, setPreviewFileName] = useState(null);
@@ -86,40 +93,40 @@ export default function AssignmentForm({
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    try {
-      const response = await submitRequest({
-        url: "/classroom/teacher/assignments",
-        method: isEdit ? "PUT" : "POST",
-        data: form,
-        isMultipart: true,
-        setIsLoading: setIsSubmitting,
-      });
 
-      if (response.status === "success") {
-        toastMessage(
-          "success",
-          `Assignment ${isEdit ? "updated" : "created"} successfully`
-        );
-        navigate(
-          isEdit
-            ? `/classroom/assignment/${initialValues.id}`
-            : `/classroom/assignment/${response.assignment?.id}`
-        );
-      } else {
-        toastMessage("error", response.error || "An error occured. Try again later");
-      }
-    } catch (error) {
-      toastMessage("error", error.message || "An error occured. Try again later");
-    } finally {
-      setIsSubmitting(false);
-    }
+    submitRequest({
+      url: "/classroom/assignments",
+      method: isEdit ? "PUT" : "POST",
+      data: form,
+      asJson: false,
+      setIsLoading: setIsSubmitting,
+      onSuccess: (response) => {
+        if (response.status === "success") {
+          setAssignments((prev) => [
+            ...prev.filter((asg) => asg.id != response.assignment.id),
+            response.assignment,
+          ]);
+          setModalStatus(() => ({
+            isOpen: false,
+          }));
+          toast.success(
+            `Assignment ${isEdit ? "updated" : "created"} successfully`
+          );
+        } else {
+          toast.error(response.error || "An error occured. Try again later");
+        }
+      },
+      onError: (response) => {
+        toast.error(response.error || "An error occured. Try again later");
+      },
+    });
   };
 
   const isFormInvalid =
     !form.title ||
     !form.description ||
     !form.due_date ||
-    !form.subject ||
+    // !form.subject ||
     isSubmitting;
 
   return (

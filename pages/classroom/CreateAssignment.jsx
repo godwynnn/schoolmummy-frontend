@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useSubjectsContext } from "../../contexts/SubjectsContext";
 import AssignmentForm from "./components/AssignmentForm";
 
-function CreateAssignment({classroom}) {
+function CreateAssignment({classroom, setAssignments}) {
   const { subjects } = useSubjectsContext();
   const [teacherSubjects, setTeacherSubjects] = useState(null);
 
@@ -43,8 +43,10 @@ function CreateAssignment({classroom}) {
         <AssignmentForm
           isEdit={false}
           initialValues={{
-            classroom_class: classroom.id,
+            classroom: classroom.id,
           }}
+          setAssignments={setAssignments}
+          classroom={classroom}
         />
       </div>
     </section>

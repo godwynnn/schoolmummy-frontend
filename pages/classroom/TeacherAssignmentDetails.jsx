@@ -29,6 +29,7 @@ import StudentSubmissionCard from "./components/StudentSubmissionCard";
 export default function TeacherAssignmentDetails() {
   const params = useParams();
   const assignmentId = params.asid;
+  const classroomId = params.clid;
 
   const [assignment, setAssignment] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -43,10 +44,11 @@ export default function TeacherAssignmentDetails() {
     const fetchAssignment = async () => {
       try {
         const res = await submitRequest({
-          url: `/classroom/teacher/assignment`,
+          url: `/classroom/assignment`,
           method: "GET",
           params: {
             assignment_id: assignmentId,
+            classroom_id:classroomId,
           },
         });
         if (res.status === "success") {

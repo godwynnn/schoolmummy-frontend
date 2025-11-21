@@ -157,7 +157,7 @@ export default (
         <Route path=":clid" element={<Classroom />} />
         <Route path="assignments/:clid" element={<TeacherAssignmentsList />} />
         <Route path="assignment/create/:clid" element={<CreateAssignment />} />
-        <Route path="assignment/:asid" element={<TeacherAssignmentDetails />} />
+        <Route path=":clid/assignment/:asid" element={<TeacherAssignmentDetails />} />
         <Route
           path="assignment/edit/:sid/:cpid/:clid/:asid"
           element={<EditAssignment />}

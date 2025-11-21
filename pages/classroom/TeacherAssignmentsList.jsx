@@ -1,6 +1,7 @@
 import { Button, Card } from "flowbite-react";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
@@ -11,6 +12,7 @@ export default function TeacherAssignmentsList({ classroom }) {
   const [assignments, setAssignments] = useState(null);
   const { isLoading, setIsLoading } = useLoadingContext();
   const { setModalStatus } = useModalContext();
+  const navigate = useNavigate()
 
   useEffect(() => {
     submitRequest({
@@ -44,7 +46,7 @@ export default function TeacherAssignmentsList({ classroom }) {
               onClick={() =>
                 setModalStatus(() => ({
                   isOpen: true,
-                  content: <CreateAssignment classroom={classroom} />,
+                  content: <CreateAssignment classroom={classroom} setAssignments= {setAssignments} />,
                   title: "Create Assignment",
                 }))
               }
@@ -60,7 +62,7 @@ export default function TeacherAssignmentsList({ classroom }) {
                   <Card
                     key={a.id}
                     className="flex flex-col justify-between h-full cursor-pointer hover:shadow-lg transition"
-                    onClick={() => navigate(`/classroom/assignment/${a.id}`)}
+                    onClick={() => navigate(`/business/classroom/${classroom.id}/assignment/${a.id}`)}
                   >
                     <div>
                       <h3 className="font-medium">{a.title}</h3>

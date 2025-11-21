@@ -173,7 +173,7 @@ export default function Classroom() {
         },
         {
           label: "Assignments",
-          value: "assingment",
+          value: "assignment",
           Icon: File,
           content: (
             <div>
@@ -242,12 +242,12 @@ export default function Classroom() {
         (participant) => participant.id == user.id
       ) ? (
         <section
-          className="h-screen overflow-hidden  -mt-16"
+          className="h-screen overflow-hidden -mt-4"
           ref={chatContianerUI}
         >
-          <div className="flex flex-col mt-16 relative ">
+          <div className="flex flex-col relative ">
             <div
-              className="fixed h-12 flex items-center z-10 bg-white "
+              className="fixed h-12 flex items-center z-10 "
               style={{ width: chatContainerUIWidth }}
             >
               <div className="flex-1 p-2">
@@ -323,12 +323,12 @@ export default function Classroom() {
             {tabsData ? (
               <div
                 style={{ width: chatContainerUIWidth }}
-                className="mt-11 border-t border-gray-200 fixed "
+                className="mt-12  fixed "
               >
                 <Tabs
                   key={activeTab}
                   value={activeTab}
-                  className={"flex flex-col md:flex-row w-full "}
+                  className={"flex flex-col md:flex-row w-full mt-0 border-t border-gray-200 "}
                 >
                   <div className="md:w-24 w-full md:block z-50 relative overflow-hidden">
                     <TabsHeader
