@@ -1,67 +1,103 @@
-import { Button, Card } from "flowbite-react";
+import { Card } from "flowbite-react";
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
-import Input from "../components/Input"; // your custom Input
-import { ENDPOINT } from "../utils/env";
-import { GET } from "../utils/request";
-import { submitRequest } from "../utils/submitRequest";
-import toastMessage from "../utils/toast";
+import AttachmentLightbox from "../../components/AttachmentLightbox";
+import Button from "../../components/Button";
+import CircularLoading from "../../components/CircularLoading";
+import Input from "../../components/Input"; // your custom Input
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import { ENDPOINT } from "../../utils/env";
+import { submitRequest } from "../../utils/submitRequest";
 
-export default function SubmissionDetails({ profile }) {
-  const { assignmentId, submissionId } = useParams();
+export default function SubmissionDetails() {
+  const {
+    asid: assignmentId,
+    subid: submissionId,
+    clid: classroomId,
+  } = useParams();
   const [submission, setSubmission] = useState(null);
+  const [assignment, setAssignment] = useState(null);
   const [isLatest, setIsLatest] = useState(false);
   const [gradeForm, setGradeForm] = useState({
+    classroom:classroomId,
+    assignment:assignmentId,
+    id:submissionId,
     score: "",
     feedback: "",
-    teacher: profile.user.id,
   });
-  const [isLoading, setIsLoading] = useState(false);
-
+  const {isLoading, setIsLoading} = useLoadingContext();
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState("");
   const navigate = useNavigate();
 
   useEffect(() => {
-    GET({ url: `/assignments/${assignmentId}/submissions/${submissionId}` })
-      .then((res) => {
-        if (res.status === "success") {
-          setSubmission(res.submission);
-          setIsLatest(res.submission.is_latest || false);
-          setGradeForm((prev) => ({
-            ...prev,
-            score: res.submission.score || "",
-            feedback: res.submission.feedback || "",
-          }));
-        } else toastMessage("error", res.error);
-      })
-      .catch((err) => toastMessage("error", err));
-  }, [assignmentId, submissionId]);
+    if (assignment) {
+      setSubmission(
+        assignment.submissions.find((sub) => sub.id == submissionId)
+      );
+    }
+  }, [assignment]);
+
+  useEffect(() => {
+    if (submission) {
+      setGradeForm((curr)=>({
+        ...curr,score:submission.score,feedback:submission.feedback
+      }) );
+    }
+  }, [submission]);
+
+  useEffect(() => {
+    submitRequest({
+      url: `/classroom/assignment`,
+      method: "GET",
+      params: {
+        assignment_id: assignmentId,
+        classroom_id: classroomId,
+      },
+      onSuccess: (response) => {
+        if (response.status === "success") {
+          setAssignment(response.assignment);
+          document.title = `${response.assignment.title} - Assignment Details - SchoolMummy`;
+        } else {
+          toast.error(response.error || "Failed to load assignment");
+        }
+      },
+      onError: (response) => {
+        toast.error(response.error || "An error occured. Try again later");
+      },
+    });
+  }, []);
 
   const saveGrade = () => {
     if (!gradeForm.score) {
-      toastMessage("error", "Score is required");
+      toast.error("Score is required");
       return;
     }
 
     submitRequest({
-      url: `/assignments/${assignmentId}/submissions/${submissionId}/grade`,
-      method: "POST",
+      url: `/classroom/grade-submission`,
+      method: "PUT",
       data: gradeForm,
       setIsLoading,
       onSuccess: () => {
-        toastMessage("success", "Grade saved");
-        navigate(-1);
+        toast.success("Grade saved");
+        navigate(`/business/classroom/assignment/${assignmentId}/submissions/${submission.user.id}`);
       },
+      onError:(response)=>{
+        toast.error(response.error || "An error occured")
+      }
     });
   };
 
-  if (!submission) return <div className="p-4">Loading...</div>;
+  if (!submission) return <CircularLoading />;
 
   return (
     <div className="p-4 space-y-4">
-      {/* Student Info */}
+      {/* user Info */}
       <Card>
         <h2 className="text-lg font-semibold text-teal-700">
-          {submission.student?.first_name} {submission.student?.last_name}
+          {submission.user?.first_name} {submission.user?.last_name}
         </h2>
         <p className="text-sm text-gray-500">
           Submitted on {new Date(submission.date_time_added).toLocaleString()}
@@ -76,7 +112,7 @@ export default function SubmissionDetails({ profile }) {
         </p>
       </Card>
 
-      {/* Student Response */}
+      {/* user Response */}
       <Card>
         <h3 className="font-medium">Response</h3>
         {submission.text ? (
@@ -85,65 +121,74 @@ export default function SubmissionDetails({ profile }) {
           <p className="text-gray-400">No written response.</p>
         )}
 
-        {submission.file && (
+        {submission.attachment && (
           <div className="mt-3">
-            <a
-              href={ENDPOINT + submission.file}
+            {submission.attachment &&
+              /\.(jpg|jpeg|png|gif)$/i.test(submission.attachment) && (
+                <>
+                  <img
+                    src={ENDPOINT + submission.attachment}
+                    alt="Submission"
+                    className="w-40 h-40 object-cover cursor-pointer rounded-md border"
+                    onClick={() => {
+                      setLightboxImage(ENDPOINT + submission.attachment);
+                      setLightboxOpen(true);
+                    }}
+                  />
+                </>
+              )}
+            <p>{submission.attachment?.split("/").pop()}</p>
+            <Button
+              to={ENDPOINT + submission.attachment}
               target="_blank"
               rel="noreferrer"
-              className="text-teal-600 underline"
-            >
-              Download Attachment
-            </a>
+              text={"Download Attachment"}
+            ></Button>
           </div>
         )}
       </Card>
 
       {/* Grade Section */}
-      {isLatest ? (
-        <Card>
-          <h3 className="font-medium mb-2 text-teal-700">
-            Grade & Feedback
-          </h3>
 
-          <div className="space-y-4">
-            <Input
-              type="number"
-              label="Score"
-              value={gradeForm.score}
-              name="score"
-              required
-              onChange={(value) =>
-                setGradeForm((prev) => ({ ...prev, score: value }))
-              }
-            />
+      <Card>
+        <h3 className="font-medium mb-2 text-teal-700">Grade & Feedback</h3>
 
-            <Input
-              type="textarea"
-              label="Feedback"
-              value={gradeForm.feedback}
-              name="feedback"
-              onChange={(value) =>
-                setGradeForm((prev) => ({ ...prev, feedback: value }))
-              }
-              max_char={500}
-            />
+        <div className="space-y-4">
+          <Input
+            type="number"
+            label="Score"
+            value={gradeForm.score}
+            name="score"
+            required
+            onChange={(value) =>
+              setGradeForm((prev) => ({ ...prev, score: value }))
+            }
+          />
 
-            <Button
-              className="w-full rounded-full bg-teal-600 hover:bg-teal-700 cursor-pointer"
-              isProcessing={isLoading}
-              onClick={saveGrade}
-            >
-              Save Grade
-            </Button>
-          </div>
-        </Card>
-      ) : (
-        <Card>
-          <p className="text-gray-500 italic">
-            This is an older attempt. Only the latest attempt can be graded.
-          </p>
-        </Card>
+          <Input
+            type="textarea"
+            label="Feedback"
+            value={gradeForm.feedback}
+            name="feedback"
+            onChange={(value) =>
+              setGradeForm((prev) => ({ ...prev, feedback: value }))
+            }
+            max_char={500}
+          />
+
+          <Button
+            disabled={isLoading}
+            onClick={saveGrade}
+            text={"Save Grade"}
+         />
+        </div>
+      </Card>
+      {lightboxOpen && (
+        <AttachmentLightbox
+          isOpen={lightboxOpen}
+          onClose={() => setLightboxOpen(false)}
+          src={lightboxImage}
+        />
       )}
     </div>
   );

@@ -33,7 +33,7 @@ const StudentRoutes = (
       <Route path="classroom">
         <Route path=":clid" element={<Classroom />} />
         <Route path="assignments" element={<StudentAssignmentsList />} />
-        <Route path="assignment/:asid" element={<StudentAssignmentDetails />} />
+        <Route path=":clid/assignment/:asid" element={<StudentAssignmentDetails />} />
       </Route>
       <Route path="comingsoon" element={<ComingSoon />} />
       <Route path="*" element={<PageNotFound />} />

@@ -4,21 +4,21 @@ import { DELETE, GET, POST, PUT } from "./request"; // your request layers
 // Normalize URL: remove leading/trailing slashes
 const normalizeUrl = (url) => {
   if (!url) return "";
-  return url.replace(/^\/+|\/+$/g, ""); // strip leading + trailing slashes
+  return url.replace(/^\/+|\/+$/g, "");
 };
 
 export const submitRequest = async ({
   url,
-  method = "POST", // GET, POST, PUT, PATCH, DELETE
+  method = "POST",
   data = null,
-  params = null, // query params for GET
-  asJson = true, // toggle JSON vs FormData
+  params = null,
+  asJson = true,
   onSuccess,
   onError,
   setIsLoading,
   navigate,
-  retries = 1, // retry attempts
-  retryDelay = 1000, // delay between retries (ms)
+  retries = 1,
+  retryDelay = 1000,
 }) => {
   const attemptRequest = async (attempt = 0) => {
     try {
@@ -27,14 +27,13 @@ export const submitRequest = async ({
       let payload = null;
       let headersObj = { Accept: "application/json" };
 
-      // Normalize URL before processing
-      let normalizedUrl = "/" + normalizeUrl(url);
+      const normalizedUrl = "/" + normalizeUrl(url);
 
       // Handle GET query params
+      let finalUrl = normalizedUrl;
       if (method === "GET" && params) {
         const query = new URLSearchParams(params).toString();
-        normalizedUrl += (normalizedUrl.includes("?") ? "&" : "?") + query;
-        
+        finalUrl += (finalUrl.includes("?") ? "&" : "?") + query;
       }
 
       // Handle payload for POST, PUT, PATCH, DELETE
@@ -43,30 +42,29 @@ export const submitRequest = async ({
           payload = JSON.stringify(data);
           headersObj["Content-Type"] = "application/json";
         } else {
+          // Build FormData (for files)
           payload = buildFormData(data);
+          // Do NOT set Content-Type manually, Axios will handle it
         }
       }
 
-      // Pick correct request method
       const requestMethod = { GET, POST, PUT, DELETE }[method] || POST;
 
       const response = await requestMethod({
-        url: normalizedUrl,
+        url: finalUrl,
         body: payload,
         headersObj,
         params,
       });
-      
 
       if (response?.status === "success") {
-        
         onSuccess?.(response);
       } else {
         onError?.(response);
       }
+
       return response;
     } catch (error) {
-      // Retry only for network or 5xx errors
       const shouldRetry =
         (!error.response ||
           (error.response.status >= 500 && error.response.status < 600)) &&

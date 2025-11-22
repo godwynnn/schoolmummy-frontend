@@ -2,11 +2,11 @@ import { Button, Card } from "flowbite-react";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
-import CircularLoading from "../../components/CircularLoading";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useModalContext } from "../../contexts/ModalContext";
-import { submitRequest } from "../../utils/submitRequest";
-import CreateAssignment from "./CreateAssignment";
+import CircularLoading from "../../../components/CircularLoading";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { useModalContext } from "../../../contexts/ModalContext";
+import { submitRequest } from "../../../utils/submitRequest";
+import CreateAssignment from "../CreateAssignment";
 
 export default function TeacherAssignmentsList({ classroom }) {
   const [assignments, setAssignments] = useState(null);

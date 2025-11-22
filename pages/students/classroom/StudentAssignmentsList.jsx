@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from "react";
 import { Card } from "flowbite-react";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import CircularLoading from "../../../components/CircularLoading";
 import { GET } from "../../../utils/request";
 import toastMessage from "../../../utils/toast";
-import CircularLoading from "../../../components/CircularLoading";
 
-export default function StudentAssignmentsList() {
+export default function StudentAssignmentsList({ classroom }) {
   const [assignments, setAssignments] = useState(null);
   const [filteredAssignments, setFilteredAssignments] = useState(null);
   const [subjects, setSubjects] = useState([]);
@@ -21,6 +21,7 @@ export default function StudentAssignmentsList() {
   useEffect(() => {
     GET({
       url: "/student/assignments",
+      params: { classroom_id: classroom?.id },
     })
       .then((res) => {
         if (res.status === "success") {
@@ -74,7 +75,7 @@ export default function StudentAssignmentsList() {
     const now = new Date();
     const dueDate = new Date(assignment.due_date);
 
-    if (assignment.submitted ) {
+    if (assignment.submitted) {
       return { label: "Submitted", color: "text-green-600" };
     } else if (dueDate < now) {
       return { label: "Overdue", color: "text-red-600" };
@@ -128,9 +129,7 @@ export default function StudentAssignmentsList() {
                   key={a.id}
                   className="flex flex-col justify-between h-full cursor-pointer hover:shadow-lg transition"
                   onClick={() =>
-                    navigate(
-                      `/student/classroom/assignment/${a.id}`
-                    )
+                    navigate(`/classroom/${classroom.id}/assignment/${a.id}`)
                   }
                 >
                   <div>
