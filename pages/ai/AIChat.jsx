@@ -7,6 +7,7 @@ import { AIChatContext } from "../../contexts/ai/AIChatContext";
 import { ChatAction } from "../../src/reducer/reducer";
 import { submitRequest } from "../../utils/submitRequest";
 import HistorySideBar from "./components/HistorySideBar";
+import toastMessage from "../../utils/toast";
 
 let WS_ENDPOINT = import.meta.env.VITE_APP_WS_ENDPOINT;
 
@@ -43,9 +44,11 @@ export default function AIChat() {
       method: "POST",
       data: { title: newMessage },
       onSuccess: (res) => {
-        if (res.status === "success" && res?.room_name) {
+        
+        if (res.status === "success" && res?.id) {
+          console.log(res)
           // setRoomName(() => res?.room_name);
-          SendChatData(newMessage, res?.room_name);
+          SendChatData(newMessage, res?.id);
           //  setNewChat(false)
           dispatch(
             ChatAction.SetQuestionData({
@@ -60,7 +63,7 @@ export default function AIChat() {
           setChats((prev)=>[...prev,res])
           setNewMessage(null);
           
-          navigate(`/c/${res?.room_name}`, { state: { new_chat: true, title: newMessage, RoomId: res?.room_name } });
+          navigate(`/c/${res?.id}`, { state: { new_chat: true, title: newMessage, RoomId: res?.id } });
 
           // establishAndSend(res?.room_name);
         }
@@ -101,7 +104,7 @@ export default function AIChat() {
 
               <form
                 className="flex items-center w-full md:max-w-3xl gap-2 group p-2 shadow-sm bg-transparent  rounded-full border border-gray-200"
-                onSubmit={handleSendMessage}
+                onSubmit={(e)=>handleSendMessage(e)}
               >
                 <input
                   type="text"

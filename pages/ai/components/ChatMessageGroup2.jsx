@@ -1,5 +1,5 @@
 import React from "react";
-import ChatMessage from "./ChatMessage";
+import ChatMessage from "./ChatMessage2";
 
 const ChatMessageGroup = ({ messages, profile }) => {
   const userLocale = navigator.language || "en-US";
