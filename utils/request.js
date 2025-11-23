@@ -150,8 +150,4 @@ export const DELETE = async ({
       data: body,
     })
   );
-<<<<<<< HEAD
 };
-=======
-};
->>>>>>> 2f0854d80ac206f687a9475367fb57d977df09fb
