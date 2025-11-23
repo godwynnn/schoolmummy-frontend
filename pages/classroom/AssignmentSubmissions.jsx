@@ -1,6 +1,7 @@
 import { Card } from "flowbite-react";
+import { Paperclip } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import AttachmentLightbox from "../../components/AttachmentLightbox";
 import CircularLoading from "../../components/CircularLoading";
 import { ENDPOINT } from "../../utils/env";
@@ -17,13 +18,16 @@ export default function AssignmentSubmissions() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxImage, setLightboxImage] = useState("");
   const [loading, setLoading] = useState(true);
-  document.title = `${ assignment ? assignment.subject.name  : ''} Assignment - SchoolMummy`
 
+  document.title = `${
+    assignment ? assignment.subject.name : ""
+  } Assignment - SchoolMummy`;
+  const navigate = useNavigate();
   useEffect(() => {
     async function fetchAssignment() {
       try {
         const res = await submitRequest({
-          url: `/classroom/teacher/assignment`,
+          url: `/classroom/assignment`,
           method: "GET",
           params: { assignment_id: asid },
         });
@@ -33,19 +37,22 @@ export default function AssignmentSubmissions() {
 
           if (res.assignment.submissions) {
             const filtered = res.assignment.submissions.filter(
-              (s) => String(s.student?.id) === String(stid)
+              (s) => String(s.user?.id) === String(stid)
             );
             setSubmissions(filtered);
 
             if (filtered.length > 0) {
-              setStudent(filtered[0].student);
+              setStudent(filtered[0].user);
             }
           }
         } else {
           toastMessage("error", res.error || "Failed to load assignment");
         }
       } catch (err) {
-        toastMessage("error", err.message || "An error occured. Try again later");
+        toastMessage(
+          "error",
+          err.message || "An error occured. Try again later"
+        );
       } finally {
         setLoading(false);
       }
@@ -73,27 +80,25 @@ export default function AssignmentSubmissions() {
         <div className="flex items-center gap-3 bg-gray-50 border border-gray-100 rounded-lg px-4 py-2 w-full md:w-2/3 lg:w-1/2">
           <img
             src={
-              student.passport_photograph
-                ? ENDPOINT + student.passport_photograph
-                : "/default-avatar.png"
+              student.avatar ? ENDPOINT + student.avatar : "/default-avatar.png"
             }
-            alt={`${student.user?.first_name} ${student.user?.last_name}`}
+            alt={`${student?.first_name} ${student?.last_name}`}
             className="w-12 h-12 rounded-full object-cover"
           />
-          <div>
-            <h3 className="font-semibold flex items-center gap-2">
-              {student.user?.first_name} {student.user?.last_name}
-              <span className="bg-blue-100 text-blue-600 text-xs px-2 py-0.5 rounded-full">
-                {submissions.length} submissions
-              </span>
+          <div className="flex gap-0 flex-col">
+            <h3 className="font-semibold ">
+              {student?.first_name} {student?.last_name}
             </h3>
+            <p className="bg-blue-100 text-blue-600 w-max text-xs px-2 py-0.5 rounded-full">
+              {submissions.length} submissions
+            </p>
           </div>
         </div>
       )}
 
       {/* Submissions List */}
       {submissions.length === 0 ? (
-        <p className="text-gray-500">No submissions found for this student.</p>
+        <p className="text-gray-500">No submissions found for this student</p>
       ) : (
         submissions.map((submission, index) => {
           const isExpanded = expanded[index];
@@ -106,8 +111,21 @@ export default function AssignmentSubmissions() {
           return (
             <Card
               key={submission.id || index}
-              className="w-full md:w-2/3 lg:w-1/2"
+              className="w-full md:w-2/3 lg:w-1/2 cursor-pointer relative"
+              onClick={() =>
+                navigate(
+                  `/business/classroom/${assignment.classroom}/assignment/${submission.assignment}/submission/${submission.id}/grade`
+                )
+              }
             >
+              {submission.attachment && (
+                <span
+                  className="absolute right-2 top-2"
+                  title="Submission has attachment"
+                >
+                  <Paperclip className="text-gray-600" size={15} />
+                </span>
+              )}
               <div className="flex flex-col gap-3">
                 {/* Submission Date */}
                 <p className="text-xs text-gray-500">
@@ -147,34 +165,6 @@ export default function AssignmentSubmissions() {
                       </button>
                     )}
                   </p>
-                )}
-
-                {/* Attachment */}
-                {submission.attachment && (
-                  <div className="flex flex-col items-start gap-2">
-                    {isImage && (
-                      <>
-                        <img
-                          src={fileUrl}
-                          alt="Submission"
-                          className="w-40 h-40 object-cover cursor-pointer rounded-md border"
-                          onClick={() => {
-                            setLightboxImage(fileUrl);
-                            setLightboxOpen(true);
-                          }}
-                        />
-                      </>
-                    )}
-
-                    <a
-                      href={fileUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm text-blue-600 underline"
-                    >
-                      {fileName}
-                    </a>
-                  </div>
                 )}
               </div>
             </Card>

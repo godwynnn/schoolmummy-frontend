@@ -10,8 +10,8 @@ import Classrooms from "../pages/classroom/Classrooms";
 import CreateAssignment from "../pages/classroom/CreateAssignment";
 import CreateClassroom from "../pages/classroom/CreateClassroom";
 import EditAssignment from "../pages/classroom/EditAssignment";
+import SubmissionDetails from "../pages/classroom/SubmissionDetails";
 import TeacherAssignmentDetails from "../pages/classroom/TeacherAssignmentDetails";
-import TeacherAssignmentsList from "../pages/classroom/TeacherAssignmentsList";
 import ComingSoon from "../pages/ComingSoon";
 import CompetitionComingSoon from "../pages/competition/ComingSoon";
 import Dashboard from "../pages/dashboard/Dashboard";
@@ -155,7 +155,7 @@ export default (
       <Route path="classroom">
         <Route path="create" element={<CreateClassroom />} />
         <Route path=":clid" element={<Classroom />} />
-        <Route path="assignments/:clid" element={<TeacherAssignmentsList />} />
+        {/* <Route path="assignments/:clid" element={<TeacherAssignmentsList />} /> */}
         <Route path="assignment/create/:clid" element={<CreateAssignment />} />
         <Route path=":clid/assignment/:asid" element={<TeacherAssignmentDetails />} />
         <Route
@@ -163,7 +163,11 @@ export default (
           element={<EditAssignment />}
         />
         <Route
-          path="assignment/submission/:asid/:stid"
+          path=":clid/assignment/:asid/submission/:subid/grade"
+          element={<SubmissionDetails />}
+        />
+        <Route
+          path="assignment/:asid/submissions/:stid"
           element={<AssignmentSubmissions />}
         />
       </Route>

@@ -8,7 +8,7 @@ import {
 import { DeleteOutline, MoreVertOutlined } from "@mui/icons-material";
 import PersonAddIcon from "@mui/icons-material/PersonAdd";
 import { Button, Dropdown, DropdownItem } from "flowbite-react";
-import { File, MessageCircle, Users2, Video } from "lucide-react";
+import { Book, File, MessageCircle, Users2, Video } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
@@ -23,11 +23,11 @@ import { useModalContext } from "../../contexts/ModalContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
-import Assignments from "./Assignments";
+import StudentAssignmentsList from "../students/classroom/StudentAssignmentsList";
 import InviteParticipants from "./components/InviteParticipants";
 import Participants from "./components/Participants";
+import TeacherAssignmentsList from "./components/TeacherAssignmentsList";
 import JoinClassroom from "./JoinClassroom";
-import TeacherAssignmentsList from "./TeacherAssignmentsList";
 
 export default function Classroom() {
   const { setConfirmStatus } = useConfirmContext();
@@ -82,18 +82,20 @@ export default function Classroom() {
 
   // --- fetch classroom (keeps your original API call) ---
   useEffect(() => {
-    submitRequest({
-      url: "/classroom/classroom",
-      method: "GET",
-      params: { classroom_id: classId },
-      setIsLoading,
-      onSuccess: (response) => {
-        setClassroom(() => response.classroom);
-      },
-      onError: (err) => {
-        toastMessage("error", err?.error || "Failed to load classroom");
-      },
-    });
+    if (classId && setIsLoading) {
+      submitRequest({
+        url: "/classroom/classroom",
+        method: "GET",
+        params: { classroom_id: classId },
+        setIsLoading,
+        onSuccess: (response) => {
+          setClassroom(() => response.classroom);
+        },
+        onError: (err) => {
+          toastMessage("error", err?.error || "Failed to load classroom");
+        },
+      });
+    }
   }, [classId, setIsLoading]);
 
   // --- sync activeTab when URL changes (back/forward/refresh) ---
@@ -180,21 +182,29 @@ export default function Classroom() {
               {classroom?.user.id == user?.id ? (
                 <TeacherAssignmentsList classroom={classroom} />
               ) : (
-                <Assignments />
+                <StudentAssignmentsList classroom={classroom} />
               )}
             </div>
           ),
         },
-        {
-          label: "Tests",
-          value: "Tests",
-          Icon: Video,
-          content: <div>Tests</div>,
-        },
+        // {
+        //   label: "Tests",
+        //   value: "Tests",
+        //   Icon: Video,
+        //   content: <div>Tests</div>,
+        // },
         {
           label: "Participants",
           value: "participants",
           Icon: Users2,
+          content: (
+            <Participants classroom={classroom} setClassroom={setClassroom} />
+          ),
+        },
+        {
+          label: "Topics",
+          value: "topics",
+          Icon: Book,
           content: (
             <Participants classroom={classroom} setClassroom={setClassroom} />
           ),
@@ -323,16 +333,18 @@ export default function Classroom() {
             {tabsData ? (
               <div
                 style={{ width: chatContainerUIWidth }}
-                className="mt-12  fixed "
+                className="mt-11  fixed "
               >
                 <Tabs
                   key={activeTab}
                   value={activeTab}
-                  className={"flex flex-col md:flex-row w-full mt-0 border-t border-gray-200 "}
+                  className={
+                    "flex flex-col w-full mt-0 border-t border-gray-200 "
+                  }
                 >
-                  <div className="md:w-24 w-full md:block z-50 relative overflow-hidden">
+                  <div className="w-full md:block z-50 relative overflow-hidden">
                     <TabsHeader
-                      className="rounded-none  border-gray-200 bg-gray-100 p-1 flex flex-row md:flex-col gap-1 md:w-24 w-full md:border-r md:fixed md:h-screen md:pb-28"
+                      className="rounded-none  border-gray-200 bg-white border-b p-1 flex flex-row gap-1 w-full"
                       indicatorProps={{
                         className:
                           "bg-transparent shadow-none rounded-none w-full",
@@ -347,13 +359,13 @@ export default function Classroom() {
                             activeTab === value
                               ? "text-teal-600 font-medium"
                               : "text-gray-700"
-                          } text-sm p-2 w-full flex flex-col items-center text-gray-500 justify-center hover:bg-gray-200 group h-12 rounded-lg cursor-pointer`}
+                          } text-sm p-2 w-full flex flex-col items-center text-gray-500 justify-center hover:bg-gray-100 group  rounded-lg cursor-pointer`}
                         >
                           <div
                             className=" flex md:hidden flex-col items-center justify-center"
                             title={label}
                           >
-                            <span className="hover:bg-gray-200">
+                            <span className="">
                               <Icon
                                 className={`${
                                   activeTab === value
@@ -377,7 +389,7 @@ export default function Classroom() {
                             className=" hidden flex-col items-center justify-center md:flex"
                             title={label}
                           >
-                            <span className="hover:bg-gray-200">
+                            <span className="">
                               <Icon
                                 className={`${
                                   activeTab === value

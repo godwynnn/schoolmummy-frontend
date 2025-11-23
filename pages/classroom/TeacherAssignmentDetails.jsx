@@ -37,7 +37,7 @@ export default function TeacherAssignmentDetails() {
   const [deleting, setDeleting] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   document.title = `${ assignment ? assignment.subject.name  : ''} Assignment - SchoolMummy`
-
+console.log(assignment)
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -72,7 +72,7 @@ export default function TeacherAssignmentDetails() {
     setDeleting(true);
     try {
       const res = await submitRequest({
-        url: `/classroom/teacher/assignment`,
+        url: `/classroom/assignment`,
         method: "DELETE",
         data: {
           assignment_id: assignmentId,
@@ -197,7 +197,7 @@ export default function TeacherAssignmentDetails() {
               <div className="flex flex-col gap-4 items-start">
                 {Object.values(
                   assignment.submissions.reduce((acc, sub) => {
-                    const key = sub.student.id;
+                    const key = sub.user.id;
                     if (!acc[key]) {
                       acc[key] = {
                         student_id: sub.student_id,
@@ -209,8 +209,8 @@ export default function TeacherAssignmentDetails() {
                     acc[key].submissions.push(sub);
                     return acc;
                   }, {})
-                ).map((student, i) => (
-                  <StudentSubmissionCard key={i} student={student} />
+                ).map((user, i) => (
+                  <StudentSubmissionCard key={i} user={user} />
                 ))}
               </div>
             ) : (

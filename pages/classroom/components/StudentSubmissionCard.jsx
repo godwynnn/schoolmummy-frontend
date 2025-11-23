@@ -1,30 +1,31 @@
 import { Badge, Card } from "flowbite-react";
 import { useNavigate } from "react-router-dom";
+import CustomBadge from "../../../components/CustomBadge";
 import { ENDPOINT } from "../../../utils/env";
 
-export default function StudentSubmissionCard({ student }) {
-  const { submissions } = student;
+export default function StudentSubmissionCard({ user }) {
+  const { submissions } = user;
   const latest = submissions[submissions.length - 1];
 const navigate = useNavigate() 
   return (
     <Card className="flex w-full md:w-2/3 lg:w-1/2 relative cursor-pointer" onClick={()=>
-        navigate(`/classroom/assignment/submission/${latest.assignment}/${latest.student.id}`)
+        navigate(`/business/classroom/assignment/${latest.assignment}/submissions/${latest.user.id}`)
     }>
       <div className="flex flex-row gap-4 w-full items-center">
         <div className="relative">
             {
-                latest?.student?.passport_photograph?
+                latest?.user?.avatar?
                 <img
                   src={
-                    ENDPOINT + (latest?.student?.passport_photograph || "")
+                    ENDPOINT + (latest?.user?.avatar || "")
                   }
-                  alt={latest?.student?.user?.first_name}
+                  alt={latest?.user?.first_name}
                   className="w-10 h-10 rounded-full object-cover"
                   onError={(e) => (e.target.src = "")}
                 />
                 :
                   <div  className="w-10 h-10 rounded-full items-center justify-center flex bg-blue-50">
-                    <p>{latest.student.user?.first_name[0] || 'SM'}</p>
+                    <p>{latest.user?.first_name[0] || 'SM'}</p>
                   </div>
 
             }
@@ -38,10 +39,10 @@ const navigate = useNavigate()
           )}
         </div>
 
-        <div>
+        <div className="flex flex-col gap-1">
           <h3 className="text-sm font-semibold">
-            {latest?.student?.user?.first_name}{" "}
-            {latest?.student?.user?.last_name}
+            {latest?.user?.first_name}{" "}
+            {latest?.user?.last_name}
           </h3>
           <p className="text-xs text-gray-500">
             Last submitted on{" "}
@@ -53,6 +54,10 @@ const navigate = useNavigate()
               minute: "2-digit",
               hour12: true,
             })}
+          </p>
+          <p className="text-xs text-gray-500 mt-1">
+            
+            {submissions.find((sub)=>sub.is_graded) ?<CustomBadge text={'Graded'} status={'success'} />:<CustomBadge text={"Not grade"} status="danger" />}
           </p>
         </div>
       </div>

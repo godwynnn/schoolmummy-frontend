@@ -1,20 +1,26 @@
-import React, { useEffect, useState, useCallback } from "react";
-import { useParams } from "react-router-dom";
-import { Button } from "flowbite-react";
-import { submitRequest } from "../../../utils/submitRequest";
-import Input from "../../../components/Input";
-import { ENDPOINT } from "../../../utils/env";
 import { Close } from "@mui/icons-material";
+import { Button } from "flowbite-react";
+import { useCallback, useEffect, useState } from "react";
+import toast from "react-hot-toast";
+import { useParams } from "react-router-dom";
 import CircularLoading from "../../../components/CircularLoading";
+import Input from "../../../components/Input";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
+import { ENDPOINT } from "../../../utils/env";
+import { submitRequest } from "../../../utils/submitRequest";
 
 export default function AssignmentDetails() {
-  const { asid } = useParams();
+  const params = useParams();
   const [assignment, setAssignment] = useState(null);
+  const { setIsLoading } = useLoadingContext();
+  const assignmentId = params.asid;
+  const classroomId = params.clid;
   const [form, setForm] = useState({
     text: "",
     attachment: null,
-    assignment_id: asid,
+    assignment: assignmentId,
+    classroom: classroomId,
   });
   const [previewUrl, setPreviewUrl] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -22,7 +28,9 @@ export default function AssignmentDetails() {
 
   // Lightbox state
   const [lightboxUrl, setLightboxUrl] = useState(null);
-  document.title = `${ assignment ? assignment.subject.name  : ''} Assignment - SchoolMummy`
+  document.title = `${
+    assignment ? assignment.subject.name : ""
+  } Assignment - SchoolMummy`;
   // Handle Esc key for lightbox close
   const handleKeyDown = useCallback((e) => {
     if (e.key === "Escape") setLightboxUrl(null);
@@ -40,13 +48,15 @@ export default function AssignmentDetails() {
   // Load assignment with submissions
   useEffect(() => {
     loadAssignment();
-  }, [asid]);
+  }, [assignmentId]);
+
+  console.log(assignment);
 
   const loadAssignment = async () => {
     const res = await submitRequest({
       url: `/student/assignment`,
       method: "GET",
-      params: { assignment_id: asid },
+      params: { assignment_id: assignmentId, classroom_id: classroomId },
     });
     if (res) setAssignment(res.assignment);
   };
@@ -68,22 +78,26 @@ export default function AssignmentDetails() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
 
-    await submitRequest({
+    submitRequest({
       url: `/student/assignment/submit`,
       method: "POST",
       data: form,
+      asJson:false,
+      setIsLoading,
+      onSuccess: (response) => {
+        if (response.status == "success") {
+          toast.success("Response submitted");
+          loadAssignment()
+          setForm((prev) => ({ ...prev, text: "", attachment: null }));
+          setPreviewUrl(null);
+        }
+      },
+      onError: (response) => {
+        toast.error(response.error || "An error occured");
+      },
     });
-    setSnackBarContext(() => ({
-      isOpen: true,
-      message: "Response submited",
-    }));
-    await loadAssignment(); // refresh assignment and submissions
-
-    setForm((prev) => ({ ...prev, text: "", attachment: null }));
-    setPreviewUrl(null);
-    setLoading(false);
+    // refresh assignment and submissions
   };
 
   if (!assignment) return <CircularLoading />;
@@ -164,7 +178,6 @@ export default function AssignmentDetails() {
               label="Your Response"
               type="textarea"
               value={form.text}
-              
               onChange={(val) => handleChange("text", val)}
               max_char={1000}
             />
