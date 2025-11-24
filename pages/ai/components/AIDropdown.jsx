@@ -93,7 +93,6 @@ export default function AIDropdown() {
 
 
 
-
   const handleSend = (e) => {
     e.preventDefault();
     // HistoryRef.current = false;
@@ -266,7 +265,7 @@ export default function AIDropdown() {
                       <Edit3 size={12} />
                     </motion.div>
 
-                      <MiniChatMessages messages={messages} chatData={chatData} RoomId={params.RoomId} />
+                      <MiniChatMessages messages={messages} chatData={chatData} RoomId={roomName} />
 
                     <div className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[100%] px-4 z-10">
 

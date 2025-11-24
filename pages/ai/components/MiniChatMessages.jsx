@@ -9,6 +9,8 @@ import { ChatAction } from "../../../src/reducer/reducer";
 
 export function MiniChatMessages({ messages, chatData,RoomId }) {
 
+
+  console.log(RoomId)
   const dispatch = useDispatch();
     const {
       // FetchRoomName,
@@ -30,6 +32,7 @@ export function MiniChatMessages({ messages, chatData,RoomId }) {
         return val.sender === 'user'
       })
       const msg = sent_by_user[sent_by_user.length - 1]
+      
       ws.current.send(
         JSON.stringify({
           message: msg?.message,
