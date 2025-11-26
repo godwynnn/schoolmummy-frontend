@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useParams } from "react-router-dom";
 import CircularLoading from "../../../components/CircularLoading";
+import CustomBadge from "../../../components/CustomBadge";
 import Input from "../../../components/Input";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
@@ -24,6 +25,7 @@ export default function AssignmentDetails() {
   });
   const [previewUrl, setPreviewUrl] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState("");
   const { setSnackBarContext } = useSnackBarContext();
 
   // Lightbox state
@@ -44,6 +46,25 @@ export default function AssignmentDetails() {
     }
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [lightboxUrl, handleKeyDown]);
+
+  useEffect(() => {
+    if (assignment) {
+      const now = new Date();
+      const dueDate = new Date(assignment.due_date);
+      let status;
+      if (assignment.submissions.find((sub) => sub.is_graded)) {
+        status = { label: "Graded", color: "green" };
+      } else if (assignment.submitted) {
+        status = { label: "Submitted", color: "blue" };
+      } else if (dueDate < now) {
+        status = { label: "Overdue", color: "red" };
+      } else {
+        status = { label: "Pending", color: "yellow" };
+      }
+
+      setStatus(status);
+    }
+  }, [assignment]);
 
   // Load assignment with submissions
   useEffect(() => {
@@ -83,12 +104,12 @@ export default function AssignmentDetails() {
       url: `/student/assignment/submit`,
       method: "POST",
       data: form,
-      asJson:false,
+      asJson: false,
       setIsLoading,
       onSuccess: (response) => {
         if (response.status == "success") {
           toast.success("Response submitted");
-          loadAssignment()
+          loadAssignment();
           setForm((prev) => ({ ...prev, text: "", attachment: null }));
           setPreviewUrl(null);
         }
@@ -113,18 +134,20 @@ export default function AssignmentDetails() {
     <div className="p-6 max-w-3xl mx-auto space-y-6">
       {/* Assignment Info */}
       <div>
-        <p className="text-lg">{assignment.subject.name}</p>
         <p className="text-sm text-gray-600">
-          <span>{assignment.school?.name} - </span>
-          {assignment.campus?.name}
+          <span>{assignment?.classroom?.name}</span>
+
         </p>
       </div>
-      <div className="bg-white p-4 rounded-lg shadow">
+      <div className="bg-white p-4 rounded-lg shadow relative">
+          <div className="absolute top-2 right-2">
+            <CustomBadge
+              text={status.label}
+              status={"success"}
+              color={status.color}
+            />
+          </div>
         <h1 className="text-xl font-semibold">{assignment.title}</h1>
-        {assignment.week && (
-          <h1 className="font-semibold">Week {assignment.week}</h1>
-        )}
-        <p className="text-gray-600">{assignment.description}</p>
         <p className="text-sm text-gray-500">
           Due:{" "}
           {new Date(assignment.due_date).toLocaleString(undefined, {
@@ -135,14 +158,19 @@ export default function AssignmentDetails() {
             minute: "2-digit",
             hour12: true,
           })}
-          {isDeadlinePast && (
-            <span
-              className={`text-xs font-semibold px-2 py-1 rounded text-red-600`}
-            >
-              Overdue
-            </span>
-          )}
-        </p>
+          </p>
+          <p className="text-xs">
+            <span className="font-medium">Grade:</span>{" "}
+            {assignment.submissions.find((sub) => sub.is_graded)?.score}{" "}
+          </p>
+      
+        {assignment.week && (
+          <h1 className="font-semibold">Week {assignment.week}</h1>
+        )}
+        <div className="mt-5">
+          <p className="font-medium text-lg">Instruction</p>
+
+        <p className="text-gray-600">{assignment.description}</p>
 
         {assignment.attachment && (
           <div className="mt-2">
@@ -167,10 +195,11 @@ export default function AssignmentDetails() {
             )}
           </div>
         )}
+        </div>
       </div>
 
       {/* Submission Form (hidden if deadline passed) */}
-      {!isDeadlinePast && (
+      {!isDeadlinePast && !assignment?.submissions.find((sub) => sub.is_graded) && (
         <div className="bg-white p-4 rounded-lg shadow">
           <h2 className="text-lg font-semibold mb-4">Submit Your Work</h2>
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -267,7 +296,15 @@ export default function AssignmentDetails() {
           <h2 className="text-lg font-semibold mb-4">Past Submissions</h2>
           <ul className="space-y-3">
             {assignment.submissions.map((s, i) => (
-              <li key={i} className="border border-gray-300 p-3 rounded-md">
+              <li
+                key={i}
+                className="border border-gray-300 p-3 rounded-md relative"
+              >
+                {s.is_graded && (
+                  <div className="absolute top-2 right-2">
+                    <CustomBadge text={"Graded"} status={"success"} />
+                  </div>
+                )}
                 <p className="text-sm text-gray-900">{s.text}</p>
                 {s.attachment && (
                   <div className="mt-2">

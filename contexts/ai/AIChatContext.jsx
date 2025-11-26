@@ -4,8 +4,9 @@ import { useDispatch } from "react-redux";
 import { useParams } from 'react-router-dom';
 import { w3cwebsocket } from "websocket";
 import { ChatAction } from "../../src/reducer/reducer";
-import { useUserContext } from "../UserContext";
 import toastMessage from "../../utils/toast";
+import { useTokenContext } from "../TokenContext";
+import { useUserContext } from "../UserContext";
 
 let WS_ENDPOINT = import.meta.env.VITE_APP_WS_ENDPOINT;
 let ENCRYPT_SECRET_KEY = import.meta.env.VITE_APP_ENCRYPT_SECRET_KEY;
@@ -21,6 +22,7 @@ export default function AIChatContextProvider({ children }) {
   const dispatch = useDispatch();
   const { RoomId } = useParams();
   const { user } = useUserContext()
+  const { token } = useTokenContext()
   const [chats, setChats] = useState(null);
 
 

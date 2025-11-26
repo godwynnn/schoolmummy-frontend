@@ -1,67 +1,69 @@
 // routes/MainRoutes.jsx
 import { Route } from "react-router-dom";
-import Authenticator from "../layouts/Authenticator";
-import { BusinessLayoutWrapper } from "../layouts/BusinessLayoutWrapper";
-import TeacherClassRoomLayout from "../layouts/ClassroomLayout";
-import MarkAttendance from "../pages/attendance/MarkAttendance";
-import AssignmentSubmissions from "../pages/classroom/AssignmentSubmissions";
-import Classroom from "../pages/classroom/Classroom";
-import Classrooms from "../pages/classroom/Classrooms";
-import CreateAssignment from "../pages/classroom/CreateAssignment";
-import CreateClassroom from "../pages/classroom/CreateClassroom";
-import EditAssignment from "../pages/classroom/EditAssignment";
-import SubmissionDetails from "../pages/classroom/SubmissionDetails";
-import TeacherAssignmentDetails from "../pages/classroom/TeacherAssignmentDetails";
-import ComingSoon from "../pages/ComingSoon";
-import CompetitionComingSoon from "../pages/competition/ComingSoon";
-import Dashboard from "../pages/dashboard/Dashboard";
-import Job from "../pages/job/Job";
-import PageNotFound from "../pages/PageNotFound";
-import { AcademicCycleManager } from "../pages/school//AcademicCycleManager";
-import AddCampus from "../pages/school//AddCampus";
-import AddSchool from "../pages/school//AddSchool";
-import AddStudent from "../pages/school//AddStudent";
-import AdminProfile from "../pages/school//AdminProfile";
-import AssignCampus from "../pages/school//AssignCampus";
-import AssignClass from "../pages/school//AssignClass";
-import AssignSchool from "../pages/school//AssignSchool";
-import AssignSubject from "../pages/school//AssignSubject";
-import Campus from "../pages/school//campus";
-import Campuses from "../pages/school//Campuses";
-import CampusIdCards from "../pages/school//CampusIdCards";
-import CampusSettings from "../pages/school//CampusSettings";
-import ChangeSchoolLogo from "../pages/school//ChangeSchoolLogo";
-import Class from "../pages/school//Class";
-import Classes from "../pages/school//Classes";
-import ReportPins from "../pages/school//components/ReportPins";
-import EditCampus from "../pages/school//EditCampus";
-import EditSchool from "../pages/school//EditSchool";
-import EditStudent from "../pages/school//EditStudent";
-import InviteTeacher from "../pages/school//InviteTeacher";
-import JoinRequest from "../pages/school//JoinRequest";
-import JoinSchool from "../pages/school//JoinSchool";
-import MakeCampusAdmin from "../pages/school//MakeCampusAdmin";
-import ManageCampusAttendance from "../pages/school//ManageCampusAttendance";
-import ManageDepartments from "../pages/school//ManageDepartments";
-import ManageFaculties from "../pages/school//ManageFaculties";
-import ManageSchool from "../pages/school//ManageSchool";
-import School from "../pages/school//School";
-import SchoolIdCards from "../pages/school//SchoolIdCards";
-import SchoolInvitation from "../pages/school//schoolInvitation";
-import SchoolProfile from "../pages/school//SchoolProfile";
-import Schools from "../pages/school//Schools";
-import SchoolStudents from "../pages/school//SchoolStudents";
-import SchoolTeachers from "../pages/school//SchoolTeachers";
-import { SessionsManager } from "../pages/school//SessionsManager";
-import SetCampusLocation from "../pages/school//SetCampusLocation";
-import SetUpSchool from "../pages/school//SetupSchool";
-import Student from "../pages/school//Student";
-import StudentReport from "../pages/school//StudentReport";
-import { Subjects } from "../pages/school//Subjects";
-import Teacher from "../pages/school//Teacher";
-import { TestTypes } from "../pages/school//TestTypes";
-import UploadCampusPhoto from "../pages/school//UploadCampusPhoto";
-import UploadSchoolLogo from "../pages/school//UploadSchoolLogo";
+import Authenticator from "../../layouts/Authenticator";
+import { BusinessLayoutWrapper } from "../../layouts/BusinessLayoutWrapper";
+import TeacherClassRoomLayout from "../../layouts/ClassroomLayout";
+import MarkAttendance from "../../pages/attendance/MarkAttendance";
+import AssignmentSubmissions from "../../pages/classroom/AssignmentSubmissions";
+import Classroom from "../../pages/classroom/Classroom";
+import Classrooms from "../../pages/classroom/Classrooms";
+import CreateAssignment from "../../pages/classroom/CreateAssignment";
+import CreateClassroom from "../../pages/classroom/CreateClassroom";
+import CreateTopic from "../../pages/classroom/CreateTopic";
+import EditAssignment from "../../pages/classroom/EditAssignment";
+import SubmissionDetails from "../../pages/classroom/SubmissionDetails";
+import TeacherAssignmentDetails from "../../pages/classroom/TeacherAssignmentDetails";
+import ComingSoon from "../../pages/ComingSoon";
+import CompetitionComingSoon from "../../pages/competition/ComingSoon";
+import Dashboard from "../../pages/dashboard/Dashboard";
+import Job from "../../pages/job/Job";
+import PageNotFound from "../../pages/PageNotFound";
+import { AcademicCycleManager } from "../../pages/school/AcademicCycleManager";
+import AddCampus from "../../pages/school/AddCampus";
+import AddSchool from "../../pages/school/AddSchool";
+import AddStudent from "../../pages/school/AddStudent";
+import AdminProfile from "../../pages/school/AdminProfile";
+import AssignCampus from "../../pages/school/AssignCampus";
+import AssignClass from "../../pages/school/AssignClass";
+import AssignSchool from "../../pages/school/AssignSchool";
+import AssignSubject from "../../pages/school/AssignSubject";
+import Campus from "../../pages/school/campus";
+import Campuses from "../../pages/school/Campuses";
+import CampusIdCards from "../../pages/school/CampusIdCards";
+import CampusSettings from "../../pages/school/CampusSettings";
+import ChangeSchoolLogo from "../../pages/school/ChangeSchoolLogo";
+import Class from "../../pages/school/Class";
+import Classes from "../../pages/school/Classes";
+import ReportPins from "../../pages/school/components/ReportPins";
+import EditCampus from "../../pages/school/EditCampus";
+import EditSchool from "../../pages/school/EditSchool";
+import EditStudent from "../../pages/school/EditStudent";
+import InviteTeacher from "../../pages/school/InviteTeacher";
+import JoinRequest from "../../pages/school/JoinRequest";
+import JoinSchool from "../../pages/school/JoinSchool";
+import MakeCampusAdmin from "../../pages/school/MakeCampusAdmin";
+import ManageCampusAttendance from "../../pages/school/ManageCampusAttendance";
+import ManageDepartments from "../../pages/school/ManageDepartments";
+import ManageFaculties from "../../pages/school/ManageFaculties";
+import ManageSchool from "../../pages/school/ManageSchool";
+import School from "../../pages/school/School";
+import SchoolIdCards from "../../pages/school/SchoolIdCards";
+import SchoolInvitation from "../../pages/school/schoolInvitation";
+import SchoolProfile from "../../pages/school/SchoolProfile";
+import Schools from "../../pages/school/Schools";
+import SchoolStudents from "../../pages/school/SchoolStudents";
+import SchoolTeachers from "../../pages/school/SchoolTeachers";
+import { SessionsManager } from "../../pages/school/SessionsManager";
+import SetCampusLocation from "../../pages/school/SetCampusLocation";
+import SetUpSchool from "../../pages/school/SetupSchool";
+import Student from "../../pages/school/Student";
+import StudentReport from "../../pages/school/StudentReport";
+import { Subjects } from "../../pages/school/Subjects";
+import Teacher from "../../pages/school/Teacher";
+import { TestTypes } from "../../pages/school/TestTypes";
+import UploadCampusPhoto from "../../pages/school/UploadCampusPhoto";
+import UploadSchoolLogo from "../../pages/school/UploadSchoolLogo";
+import CBTRoutes from "./CBTRoutes";
 
 export default (
   <>
@@ -157,6 +159,7 @@ export default (
         <Route path=":clid" element={<Classroom />} />
         {/* <Route path="assignments/:clid" element={<TeacherAssignmentsList />} /> */}
         <Route path="assignment/create/:clid" element={<CreateAssignment />} />
+        <Route path="topic/create/:clid" element={<CreateTopic />} />
         <Route path=":clid/assignment/:asid" element={<TeacherAssignmentDetails />} />
         <Route
           path="assignment/edit/:sid/:cpid/:clid/:asid"
@@ -171,7 +174,11 @@ export default (
           element={<AssignmentSubmissions />}
         />
       </Route>
+
+      {/* CBT ROUTES */}
+      {CBTRoutes}
       {/* Teacher routes */}
+
 
       {/* Teacher SMS Routes */}
       <Route

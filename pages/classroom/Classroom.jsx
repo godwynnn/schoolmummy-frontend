@@ -26,8 +26,10 @@ import toastMessage from "../../utils/toast";
 import StudentAssignmentsList from "../students/classroom/StudentAssignmentsList";
 import InviteParticipants from "./components/InviteParticipants";
 import Participants from "./components/Participants";
-import TeacherAssignmentsList from "./components/TeacherAssignmentsList";
 import JoinClassroom from "./JoinClassroom";
+import StudentLesson from "./student/StudentLesson";
+import TeacherAssignmentsList from "./teacher/TeacherAssignmentsList";
+import TeacherLesson from "./teacher/TeacherLesson";
 
 export default function Classroom() {
   const { setConfirmStatus } = useConfirmContext();
@@ -77,8 +79,6 @@ export default function Classroom() {
       },
     });
   }, []);
-
-  console.log(teacherSchoolProfiles);
 
   // --- fetch classroom (keeps your original API call) ---
   useEffect(() => {
@@ -177,22 +177,13 @@ export default function Classroom() {
           label: "Assignments",
           value: "assignment",
           Icon: File,
-          content: (
-            <div>
-              {classroom?.user.id == user?.id ? (
-                <TeacherAssignmentsList classroom={classroom} />
-              ) : (
-                <StudentAssignmentsList classroom={classroom} />
-              )}
-            </div>
-          ),
+          content:
+            classroom?.user.id == user?.id ? (
+              <TeacherAssignmentsList classroom={classroom} />
+            ) : (
+              <StudentAssignmentsList classroom={classroom} />
+            ),
         },
-        // {
-        //   label: "Tests",
-        //   value: "Tests",
-        //   Icon: Video,
-        //   content: <div>Tests</div>,
-        // },
         {
           label: "Participants",
           value: "participants",
@@ -202,24 +193,15 @@ export default function Classroom() {
           ),
         },
         {
-          label: "Topics",
-          value: "topics",
+          label: "Lesson",
+          value: "lesson",
           Icon: Book,
-          content: (
-            <Participants classroom={classroom} setClassroom={setClassroom} />
-          ),
+          content:  classroom?.user.id == user?.id ? (
+              <TeacherLesson classroom={classroom} setClassroom={setClassroom} />
+            ) : (
+              <StudentLesson classroom={classroom} />
+            ),
         },
-        // {
-        //   label: "Resources",
-        //   value: "resources",
-        //   content: (
-        //     <div>
-        //       <p className="text-sm text-gray-600">
-        //         Files, links and attachments for this classroom
-        //       </p>
-        //     </div>
-        //   ),
-        // },
       ]);
     }
   }, [classroom]);
@@ -257,13 +239,13 @@ export default function Classroom() {
         >
           <div className="flex flex-col relative ">
             <div
-              className="fixed h-12 flex items-center z-10 "
+              className="fixed h-9 flex items-center z-10 "
               style={{ width: chatContainerUIWidth }}
             >
               <div className="flex-1 p-2">
-                <div className="flex items-start justify-between ">
+                <div className="flex  items-center justify-between ">
                   <div>
-                    <div className="font-medium text-gray-600">
+                    <div className="font-medium text-xs text-gray-600">
                       {classroom?.name}
                     </div>
                   </div>
@@ -333,7 +315,7 @@ export default function Classroom() {
             {tabsData ? (
               <div
                 style={{ width: chatContainerUIWidth }}
-                className="mt-11  fixed "
+                className="mt-9  fixed "
               >
                 <Tabs
                   key={activeTab}

@@ -1,0 +1,150 @@
+import React, { useEffect, useState } from "react";
+import {
+  Book,
+  Users,
+  Clock,
+  Award,
+  ClipboardList,
+  FileText,
+  Target,
+  Trophy,
+  PenTool,
+  Layers,
+  BarChart3,
+} from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import OverviewCard from "../../components/OverviewCard";
+import { submitRequest } from "../../utils/submitRequest";
+import { formatDateTime } from "../../utils/DateTimeFormat";
+import TestCard from "./components/TestCard";
+
+export default function CbtHome() {
+  const navigate = useNavigate();
+  const [tests, setTests] = useState([]);
+  useEffect(() => {
+    // Fetch tests from API (mocked here)
+    submitRequest({
+      url: "/cbt/tests",
+      method: "GET",
+      onSuccess: (response) => {
+
+        setTests(response.data);
+      },
+    });
+  }, []);
+
+  const recentActivities = [
+    { type: "test", id: 1, title: "Mathematics Test started", date: "Oct 1, 2025" },
+    { type: "competition", id: 2, title: "Registered for Science Fair", date: "Sept 29, 2025" },
+    { type: "test", id: 3, title: "English Comprehension completed", date: "Sept 28, 2025" },
+    { type: "competition", id: 5, title: "Joined Debate Competition", date: "Sept 27, 2025" },
+  ];
+
+  const statsCards = [
+    { icon: Book, title: "Total Tests", desc: 12 },
+    { icon: Users, title: "Participants", desc: 245 },
+    { icon: Clock, title: "Upcoming", desc: 5 },
+    { icon: Award, title: "Competitions", desc: 8 },
+  ];
+  
+  return (
+    <div className="p-6 bg-gray-50 min-h-screen">
+      {/* Header */}
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold text-teal-700">CBT Dashboard</h1>
+        <p className="text-gray-600">Manage and take tests with ease</p>
+      </div>
+
+      {/* Create Test Button */}
+      <div className="flex items-center justify-between mb-10">
+        <h1 className="text-3xl font-bold text-gray-800">CBT</h1>
+        <button
+          onClick={() => navigate("create-test")}
+          className="px-5 py-2 rounded-xl bg-gradient-to-r from-teal-400 to-teal-600 
+                     text-white font-semibold shadow hover:from-teal-500 hover:to-teal-700 
+                     transition-all"
+        >
+          + Create Test
+        </button>
+      </div>
+
+      {/* Stats Section */}
+      {/* Stats Section */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-8 sm:mb-10">
+        {statsCards.map((stat, i) => (
+          <OverviewCard key={i} title={stat.title} Icon={stat.icon} number={stat.desc} />
+        ))}
+      </div>
+
+      {/* My Tests Section */}
+      
+        {/* <TestCard tests={tests}/> */}
+  
+
+
+
+      {/* Competitions I Joined Section */}
+      <div className="mb-10">
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="text-2xl font-semibold text-teal-700">
+            Competitions I Joined
+          </h2>
+          <button
+            onClick={() => navigate("competitions")}
+            className="text-teal-600 hover:underline"
+          >
+            View All
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          {tests.map((comp, i) => (
+            <div
+              key={i}
+              onClick={() => navigate(`competition/${comp.id}/questions`)}
+              className="cursor-pointer bg-white shadow-md rounded-2xl p-5 border border-teal-100 hover:shadow-lg hover:bg-teal-50 transition"
+            >
+              <div className="flex items-center space-x-3 mb-3">
+                <PenTool className="w-8 h-8 text-teal-500" />
+                <h3 className="text-lg font-semibold text-teal-700">{comp.subject.name}</h3>
+              </div>
+              {/* <p className="text-gray-600">
+                <strong>Date:</strong> {comp.date}
+              </p> */}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Recent Activities */}
+      <div>
+        <h2 className="text-2xl font-semibold text-teal-700 mb-4">
+          Recent Activities
+        </h2>
+        <div className="space-y-4">
+          {recentActivities.map((activity, i) => {
+            const link =
+              activity.type === "competition"
+                ? `competition/${activity.id}/questions`
+                : `start/${activity.id}`;
+            const Icon = activity.type === "competition" ? Trophy : Book;
+
+            return (
+              <div
+                key={i}
+                onClick={() => navigate()}
+                className="cursor-pointer bg-white p-4 rounded-xl shadow hover:bg-teal-50 transition flex items-center space-x-3"
+              >
+                <Icon className="w-6 h-6 text-teal-500" />
+                <div>
+                  <p className="text-gray-700 font-medium">{activity.title}</p>
+                  <p className="text-gray-500 text-sm">{activity.date}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}

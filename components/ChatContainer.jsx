@@ -163,9 +163,9 @@ const ChatContainer = ({ classroom, chatUIWidth }) => {
     };
 
     // initial fetch + polling
-    fetchMessages();
-    const interval = setInterval(fetchMessages, 5000);
-    return () => clearInterval(interval);
+    // fetchMessages();
+    // const interval = setInterval(fetchMessages, 5000);
+    // return () => clearInterval(interval);
     // keep messages and isAtBottom in deps so we use latest values when fetchMessages runs
   }, [classroom, messages, isAtBottom, hasScrolledInitially]);
 

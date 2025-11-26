@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import AttachmentLightbox from "../../components/AttachmentLightbox";
 import CircularLoading from "../../components/CircularLoading";
+import CustomBadge from "../../components/CustomBadge";
 import { ENDPOINT } from "../../utils/env";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
@@ -77,7 +78,16 @@ export default function AssignmentSubmissions() {
 
       {/* Student Info */}
       {student && (
-        <div className="flex items-center gap-3 bg-gray-50 border border-gray-100 rounded-lg px-4 py-2 w-full md:w-2/3 lg:w-1/2">
+        <div className="flex items-center gap-3 bg-gray-100 border border-gray-100 rounded-lg px-4 py-2 w-full md:w-2/3 lg:w-1/2 relative">
+            <span
+                  className="absolute right-2 top-2 flex gap-1 items-center"
+                  title="Submission has attachment"
+                >
+                  {assignment.submissions.find((sub) => sub.is_graded) ? 
+                    <CustomBadge text={"Graded"} status={"success"} />:
+                    <CustomBadge text={"Not graded"} status={"error"} />
+                  }
+                </span>
           <img
             src={
               student.avatar ? ENDPOINT + student.avatar : "/default-avatar.png"
@@ -85,14 +95,19 @@ export default function AssignmentSubmissions() {
             alt={`${student?.first_name} ${student?.last_name}`}
             className="w-12 h-12 rounded-full object-cover"
           />
-          <div className="flex gap-0 flex-col">
+          <div className="flex gap-1 flex-col">
             <h3 className="font-semibold ">
               {student?.first_name} {student?.last_name}
             </h3>
-            <p className="bg-blue-100 text-blue-600 w-max text-xs px-2 py-0.5 rounded-full">
-              {submissions.length} submissions
+            <p className="text-xs">
+              <span className="font-medium">submissions:</span>  {submissions.length}
             </p>
+              <p className="text-xs">
+            <span className="font-medium">Grade:</span>{" "}
+            {assignment.submissions.find((sub) => sub.is_graded)?.score}{" "}
+          </p>
           </div>
+
         </div>
       )}
 
@@ -120,10 +135,14 @@ export default function AssignmentSubmissions() {
             >
               {submission.attachment && (
                 <span
-                  className="absolute right-2 top-2"
+                  className="absolute right-2 top-2 flex gap-1 items-center"
                   title="Submission has attachment"
                 >
-                  <Paperclip className="text-gray-600" size={15} />
+                  <Paperclip className="text-teal-600" size={15} />
+
+                  {submission.is_graded && (
+                    <CustomBadge text={"Graded"} status={"success"} />
+                  )}
                 </span>
               )}
               <div className="flex flex-col gap-3">

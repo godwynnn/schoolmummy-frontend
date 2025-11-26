@@ -55,7 +55,7 @@ const navigate = useNavigate()
               hour12: true,
             })}
           </p>
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="mt-1">
             
             {submissions.find((sub)=>sub.is_graded) ?<CustomBadge text={'Graded'} status={'success'} />:<CustomBadge text={"Not grade"} status="danger" />}
           </p>

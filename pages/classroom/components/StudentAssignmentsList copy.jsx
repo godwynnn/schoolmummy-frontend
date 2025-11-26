@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import CircularLoading from "../../../components/CircularLoading";
+import CustomBadge from "../../../components/CustomBadge";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
 import { submitRequest } from "../../../utils/submitRequest";
@@ -11,7 +12,7 @@ export default function StudentAssignmentsList({ classroom }) {
   const [assignments, setAssignments] = useState(null);
   const { isLoading, setIsLoading } = useLoadingContext();
   const { setModalStatus } = useModalContext();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   useEffect(() => {
     submitRequest({
@@ -36,8 +37,6 @@ export default function StudentAssignmentsList({ classroom }) {
 
       {classroom ? (
         <>
-         
-
           {assignments != null ? (
             assignments?.length ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
@@ -45,7 +44,9 @@ export default function StudentAssignmentsList({ classroom }) {
                   <Card
                     key={a.id}
                     className="flex flex-col justify-between h-full cursor-pointer hover:shadow-lg transition"
-                    onClick={() => navigate(`/classroom/${classroom.id}/assignment/${a.id}`)}
+                    onClick={() =>
+                      navigate(`/classroom/${classroom.id}/assignment/${a.id}`)
+                    }
                   >
                     <div>
                       <h3 className="font-medium">{a.title}</h3>
@@ -64,6 +65,14 @@ export default function StudentAssignmentsList({ classroom }) {
                           minute: "2-digit",
                           hour12: true,
                         })}
+                      </p>
+                      <p><span>Grade:</span> {a.submissions.find((sub) => sub.is_graded).score} </p>
+                      <p className="mt-1">
+                        {a.submissions.find((sub) => sub.is_graded) ? (
+                          <CustomBadge text={"Graded"} status={"success"} />
+                        ) : (
+                          <CustomBadge text={"Not grade"} status="danger" />
+                        )}
                       </p>
                     </div>
                   </Card>
