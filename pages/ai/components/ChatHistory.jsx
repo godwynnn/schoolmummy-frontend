@@ -14,7 +14,7 @@ export default function ChatHistory() {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
   const { ref, inView } = useInView()
-  const Entries = 10
+  const Entries = 5
   const [offset, setOffset] = useState(Entries)
   const location = useLocation();
   const { state } = location; // Destructure the state object
@@ -35,7 +35,7 @@ export default function ChatHistory() {
     const res = submitRequest({
       url: "/ai/chats",
       method: "GET",
-      params: { limit: 10, offset: 0 },
+      params: { limit: 25, offset: 0 },
       onSuccess: (response) => {
         setChats(response.data);
         setLoading(false);
@@ -69,7 +69,7 @@ export default function ChatHistory() {
   }, [inView]);
 
   return (
-    <div className="relative w-full p-1 pl-2">
+    <div className="fixed w-full p-1 pl-2">
       <div className=" p-1">
         <Link
           to={"/"}

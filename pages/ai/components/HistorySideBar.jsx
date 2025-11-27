@@ -39,7 +39,7 @@ export default function HistorySideBar({ menuItems }) {
     const res = submitRequest({
       url: "/ai/chats",
       method: "GET",
-      params: { limit: 5, offset: 0 },
+      params: { limit: 25, offset: 0 },
       onSuccess: (response) => {
         setChats(response.data);
         setLoading(false);
