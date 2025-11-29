@@ -20,6 +20,7 @@ import { SessionsContextProvider } from "../contexts/SessionsContext.jsx";
 import { SnackBarContextProvider } from "../contexts/SnackBarContext.jsx";
 import { SubjectsContextProvider } from "../contexts/SubjectsContext.jsx";
 import { TestTypesContextProvider } from "../contexts/TestTypesContext.jsx";
+import { TokenContextProvider } from "../contexts/TokenContext.jsx";
 import { UserContextProvider } from "../contexts/UserContext.jsx";
 import App from "./App.jsx";
 import Persist from "./persist.jsx";
@@ -30,6 +31,7 @@ createRoot(document.getElementById("root")).render(
     <Provider store={store}>
       <Persist>
         <UserContextProvider>
+        <TokenContextProvider>
           <TestTypesContextProvider>
             <SchoolProfilesContextProvider>
               <DashboardContextProvider>
@@ -63,6 +65,7 @@ createRoot(document.getElementById("root")).render(
               </DashboardContextProvider>
             </SchoolProfilesContextProvider>
           </TestTypesContextProvider>
+          </TokenContextProvider>
         </UserContextProvider>
       </Persist>
     </Provider>

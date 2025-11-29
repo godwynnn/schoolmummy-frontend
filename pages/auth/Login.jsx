@@ -5,12 +5,14 @@ import Button from "../../components/Button";
 import Input from "../../components/Input";
 import { useAnonymousUserContext } from "../../contexts/AnonymousUserContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useTokenContext } from "../../contexts/TokenContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { submitRequest } from "../../utils/submitRequest";
 
 function Login() {
   const { setIsLoading } = useLoadingContext();
   const { user, setUser } = useUserContext();
+  const { token, setToken } = useTokenContext();
   const { setAnonymousUser } = useAnonymousUserContext();
   document.title = "Login - SchoolMummy";
   useEffect(() => {
@@ -32,6 +34,7 @@ function Login() {
       onSuccess: (response) => {
         if (response.status == "success") {
           setUser(() => response.user);
+          setToken(() => response.tokens);
           submitRequest({
             url: "/auth/set-csrf",
             method: "GET",

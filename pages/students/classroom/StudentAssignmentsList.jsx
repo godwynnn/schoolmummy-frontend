@@ -1,7 +1,8 @@
 import { Card } from "flowbite-react";
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import CircularLoading from "../../../components/CircularLoading";
+import CustomBadge from "../../../components/CustomBadge";
 import { GET } from "../../../utils/request";
 import toastMessage from "../../../utils/toast";
 
@@ -12,8 +13,6 @@ export default function StudentAssignmentsList({ classroom }) {
   const [weeks, setWeeks] = useState([]);
   const [selectedSubject, setSelectedSubject] = useState("");
   const [selectedWeek, setSelectedWeek] = useState("");
-
-  const params = useParams();
   const navigate = useNavigate();
 
   document.title = "Assignments - SchoolMummy";
@@ -75,12 +74,14 @@ export default function StudentAssignmentsList({ classroom }) {
     const now = new Date();
     const dueDate = new Date(assignment.due_date);
 
-    if (assignment.submitted) {
-      return { label: "Submitted", color: "text-green-600" };
+    if (assignment.submissions.find((sub) => sub.is_graded)) {
+      return { label: "Graded", color: "green" };
+    } else if (assignment.submitted) {
+      return { label: "Submitted", color: "blue" };
     } else if (dueDate < now) {
-      return { label: "Overdue", color: "text-red-600" };
+      return { label: "Overdue", color: "red" };
     } else {
-      return { label: "Pending", color: "text-yellow-600" };
+      return { label: "Pending", color: "yellow" };
     }
   };
 
@@ -127,12 +128,12 @@ export default function StudentAssignmentsList({ classroom }) {
               return (
                 <Card
                   key={a.id}
-                  className="flex flex-col justify-between h-full cursor-pointer hover:shadow-lg transition"
+                  className="flex flex-col justify-between h-full cursor-pointer hover:shadow-lg transition relative"
                   onClick={() =>
                     navigate(`/classroom/${classroom.id}/assignment/${a.id}`)
                   }
                 >
-                  <div>
+                  <div className="flex flex-col gap-1">
                     <h3 className="font-medium">{a.title}</h3>
                     {a.week && (
                       <p className="text-sm text-gray-500 mt-1">
@@ -150,19 +151,24 @@ export default function StudentAssignmentsList({ classroom }) {
                         hour12: true,
                       })}
                     </p>
-                    {a.subject && (
+                    {a.subject.name && (
                       <p className="text-sm text-gray-500">
                         Subject: {a.subject.name}
                       </p>
                     )}
                   </div>
                   {/* Status Badge */}
-                  <div className="mt-2">
-                    <span
-                      className={`text-xs font-semibold px-2 py-1 rounded ${status.color}`}
-                    >
-                      {status.label}
-                    </span>
+                  <p className="text-xs">
+                    <span>Grade:</span>{" "}
+                    {a.submissions.find((sub) => sub.is_graded)?.score}{" "}
+                  </p>
+
+                  <div className="">
+                    <CustomBadge
+                      text={status.label}
+                      status={"success"}
+                      color={status.color}
+                    />
                   </div>
                 </Card>
               );

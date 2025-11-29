@@ -197,90 +197,88 @@ function School() {
               </div>
             </div>
             {school.user.id == user.id ? (
-              <>
-                <div className="md:flex md:flex-row">
-                  <div className="w-24 hidden md:block relative">
-                    <div className="w-24 border-r border-gray-200  fixed h-screen pb-28">
-                      <div className="items-center justify-center flex flex-col p-1 h-full overflow-y-auto ">
-                        {tools.map((tool, idx) => (
-                          <div
-                            onClick={() => navigate(tool.url)}
-                            className="flex flex-col items-center text-gray-500 justify-center hover:bg-gray-200 group h-12 w-full rounded-lg cursor-pointer"
-                            title={tool.title}
-                          >
-                            <span className="hover:bg-gray-200">
-                              <tool.icon
-                                className="text-gray-500 group-hover:text-teal-600"
-                                size={15}
-                                key={idx}
-                              />
-                            </span>
-                            <span className="text-[10px] group-hover:text-teal-600">
-                              {(tool.title || tool.label).slice(0, 10)}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
+              <div className="md:flex md:flex-row">
+                <div className="w-24 hidden md:block relative">
+                  <div className="w-24 border-r border-gray-200  fixed h-screen pb-28">
+                    <div className="items-center justify-center flex flex-col p-1 h-full overflow-y-auto ">
+                      {tools.map((tool, idx) => (
+                        <div
+                          onClick={() => navigate(tool.url)}
+                          className="flex flex-col items-center text-gray-500 justify-center hover:bg-gray-200 group h-12 w-full rounded-lg cursor-pointer"
+                          title={tool.title}
+                        >
+                          <span className="hover:bg-gray-200">
+                            <tool.icon
+                              className="text-gray-500 group-hover:text-teal-600"
+                              size={15}
+                              key={idx}
+                            />
+                          </span>
+                          <span className="text-[10px] group-hover:text-teal-600">
+                            {(tool.title || tool.label).slice(0, 10)}
+                          </span>
+                        </div>
+                      ))}
                     </div>
                   </div>
-                  <div className="flex-1 grid border-gray-200 md:grid-cols-2 gap-5 p-2">
-                    <LargeOverviewCard
-                      title={"Students"}
-                      number={school?.students?.length}
-                      text={
-                        !school?.students?.length
-                          ? "You have not added any student."
-                          : false
-                      }
-                      Button={
-                        !school?.students?.length ? (
-                          <Button
-                            size="sm"
-                            to={`/business/school/add-student/${school?.id}`}
-                            text={"+ Add Student"}
-                          />
-                        ) : (
-                          <Button
-                            size="sm"
-                            to={`/business/school/students/${school?.id}`}
-                            text={"View students"}
-                          />
-                        )
-                      }
-                    />
-                    <LargeOverviewCard
-                      title={"Teachers"}
-                      number={school?.teacher_school_profiles?.length}
-                      text={
-                        !school?.teacher_school_profiles?.length
-                          ? "You have not added any teacher."
-                          : false
-                      }
-                      Button={
-                        !school?.teacher_school_profiles?.length ? (
-                          <Button
-                            onClick={() =>
-                              setModalStatus(() => ({
-                                isOpen: true,
-                                content: <InviteTeacher school={school} />,
-                                title: "Invite Teacher",
-                              }))
-                            }
-                            className=""
-                            text={"Invite Teacher"}
-                          />
-                        ) : (
-                          <Button
-                            size="sm"
-                            to={`/business/school/teachers/${school?.id}`}
-                            text={"View teachers"}
-                          />
-                        )
-                      }
-                    />
-                  </div>
                 </div>
-              </>
+                <div className="flex-1 grid border-gray-200 md:grid-cols-2 gap-5 p-2">
+                  <LargeOverviewCard
+                    title={"Students"}
+                    number={school?.students?.length}
+                    text={
+                      !school?.students?.length
+                        ? "You have not added any student."
+                        : false
+                    }
+                    Button={
+                      !school?.students?.length ? (
+                        <Button
+                          size="sm"
+                          to={`/business/school/add-student/${school?.id}`}
+                          text={"+ Add Student"}
+                        />
+                      ) : (
+                        <Button
+                          size="sm"
+                          to={`/business/school/students/${school?.id}`}
+                          text={"View students"}
+                        />
+                      )
+                    }
+                  />
+                  <LargeOverviewCard
+                    title={"Teachers"}
+                    number={school?.teacher_school_profiles?.length}
+                    text={
+                      !school?.teacher_school_profiles?.length
+                        ? "You have not added any teacher."
+                        : false
+                    }
+                    Button={
+                      !school?.teacher_school_profiles?.length ? (
+                        <Button
+                          onClick={() =>
+                            setModalStatus(() => ({
+                              isOpen: true,
+                              content: <InviteTeacher school={school} />,
+                              title: "Invite Teacher",
+                            }))
+                          }
+                          className=""
+                          text={"Invite Teacher"}
+                        />
+                      ) : (
+                        <Button
+                          size="sm"
+                          to={`/business/school/teachers/${school?.id}`}
+                          text={"View teachers"}
+                        />
+                      )
+                    }
+                  />
+                </div>
+              </div>
             ) : (
               <div className="p-2">
                 {" "}

@@ -37,7 +37,6 @@ function AIDetail() {
         // console.log('CHAT Data', res)
         dispatch(
           ChatAction.SetQuestionData({
-            loading: false,
             data: res.data,
             type: "chat_message",
             loading: false,

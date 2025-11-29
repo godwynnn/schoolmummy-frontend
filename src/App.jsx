@@ -17,7 +17,7 @@ import AccountRoutes from "../routes/AccountRoutes";
 import AdminJobRoutes from "../routes/AdminJobRoute";
 import { AIRoutes } from "../routes/AIRoutes";
 import AuthRoutes from "../routes/AuthRoutes";
-import BusinessRoutes from "../routes/BusinessRoutes";
+import BusinessRoutes from "../routes/business/BusinessRoutes";
 import CBTRoutes from "../routes/CBTRoutes";
 import CommunityRoutes from "../routes/CommunityRoutes";
 import { DashboardRoutes } from "../routes/DashboardRoutes";

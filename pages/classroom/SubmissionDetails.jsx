@@ -17,16 +17,17 @@ export default function SubmissionDetails() {
     clid: classroomId,
   } = useParams();
   const [submission, setSubmission] = useState(null);
+  const [submissions, setSubmissions] = useState(null);
   const [assignment, setAssignment] = useState(null);
   const [isLatest, setIsLatest] = useState(false);
   const [gradeForm, setGradeForm] = useState({
-    classroom:classroomId,
-    assignment:assignmentId,
-    id:submissionId,
+    classroom: classroomId,
+    assignment: assignmentId,
+    id: submissionId,
     score: "",
     feedback: "",
   });
-  const {isLoading, setIsLoading} = useLoadingContext();
+  const { isLoading, setIsLoading } = useLoadingContext();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxImage, setLightboxImage] = useState("");
   const navigate = useNavigate();
@@ -41,9 +42,11 @@ export default function SubmissionDetails() {
 
   useEffect(() => {
     if (submission) {
-      setGradeForm((curr)=>({
-        ...curr,score:submission.score,feedback:submission.feedback
-      }) );
+      setGradeForm((curr) => ({
+        ...curr,
+        score: submission.score,
+        feedback: submission.feedback,
+      }));
     }
   }, [submission]);
 
@@ -58,6 +61,16 @@ export default function SubmissionDetails() {
       onSuccess: (response) => {
         if (response.status === "success") {
           setAssignment(response.assignment);
+
+          const filtered = response.assignment.submissions.filter(
+            (s) =>
+              String(s.user?.id) ===
+              response.assignment.submissions.find((s) => s.id == submissionId)
+                .user.id
+          );
+
+          setSubmissions(filtered);
+
           document.title = `${response.assignment.title} - Assignment Details - SchoolMummy`;
         } else {
           toast.error(response.error || "Failed to load assignment");
@@ -82,11 +95,13 @@ export default function SubmissionDetails() {
       setIsLoading,
       onSuccess: () => {
         toast.success("Grade saved");
-        navigate(`/business/classroom/assignment/${assignmentId}/submissions/${submission.user.id}`);
+        navigate(
+          `/business/classroom/assignment/${assignmentId}/submissions/${submission.user.id}`
+        );
       },
-      onError:(response)=>{
-        toast.error(response.error || "An error occured")
-      }
+      onError: (response) => {
+        toast.error(response.error || "An error occured");
+      },
     });
   };
 
@@ -103,12 +118,17 @@ export default function SubmissionDetails() {
           Submitted on {new Date(submission.date_time_added).toLocaleString()}
         </p>
         <p className="text-sm text-gray-400 flex items-center gap-2">
-          Attempt #{submission.attempt_number || "-"}
-          {isLatest && (
-            <span className="px-2 py-0.5 text-xs rounded-full bg-green-100 text-green-800">
-              Latest Attempt
-            </span>
-          )}
+          Attempt #
+          {submissions
+            ?submissions.length -  (submissions.findIndex((sub) => sub.id === submissionId))
+            : "-"}
+          {submissions &&
+            submissions.length > 0 &&
+            submission.id === submissions[0].id && (
+              <span className="px-2 py-0.5 text-xs rounded-full bg-green-100 text-green-800">
+                Latest Attempt
+              </span>
+            )}
         </p>
       </Card>
 
@@ -177,10 +197,10 @@ export default function SubmissionDetails() {
           />
 
           <Button
-            disabled={isLoading}
+            disabled={isLoading || !gradeForm.score}
             onClick={saveGrade}
             text={"Save Grade"}
-         />
+          />
         </div>
       </Card>
       {lightboxOpen && (
