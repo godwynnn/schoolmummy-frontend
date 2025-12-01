@@ -31,7 +31,7 @@ export default function Campuses() {
       {school.campuses?.length > 0 ? (
         <>
           <div className="flex flex-col mt-10">
-            <div className="flex justify-end">
+            <div className="">
               <UpgradeWrapper
                 defaultPlan={plan}
                 used={school.campuses?.length}

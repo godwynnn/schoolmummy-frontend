@@ -48,7 +48,7 @@ function Class() {
       setClassProfile(
         () =>
           teacherCampusProfile.teacher_class_profiles.find(
-            (p) => p.campus_class == classId
+            (p) => p.school_class == classId
           ) || ""
       );
     }

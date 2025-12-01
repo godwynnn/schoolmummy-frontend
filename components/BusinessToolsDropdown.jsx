@@ -8,8 +8,7 @@ import TwoIcons from "./TwoIcons";
 
 export default function BusinessToolsDropdown() {
   const { schoolProfiles } = useSchoolProfilesContext();
-  const { classrooms, schoolClassroomProfiles, getClassrooms } =
-    useClassroomContext();
+  const { classrooms, getClassrooms } = useClassroomContext();
 
   const menus = [
     {
@@ -111,8 +110,8 @@ export default function BusinessToolsDropdown() {
                 </p>
                 <div className="mt-2">
                   <ul>
-                    {classrooms != null && schoolClassroomProfiles != null ? (
-                      classrooms.length + schoolClassroomProfiles.length ? (
+                    {classrooms != null ? (
+                      classrooms ? (
                         <>
                           {classrooms.slice(0, 2).map((classroom) => (
                             <li>
@@ -122,10 +121,7 @@ export default function BusinessToolsDropdown() {
                                 className="flex-row hover:bg-gray-100 p-2 gap-3 flex items-center rounded-xl"
                               >
                                 <span className="">
-                                  <Users2
-                                    size={15}
-                                    className="text-gray-600"
-                                  />
+                                  <Users2 size={15} className="text-gray-600" />
                                 </span>
                                 <span className="text-sm font-medium">
                                   {classroom.name}
@@ -133,27 +129,6 @@ export default function BusinessToolsDropdown() {
                               </Link>
                             </li>
                           ))}
-                          {schoolClassroomProfiles
-                            .slice(0, 2)
-                            .map((classroom) => (
-                              <li>
-                                <Link
-                                  onClick={close}
-                                  to={`/business/classroom/${classroom.id}`}
-                                  className="flex-row hover:bg-gray-100 p-2 gap-3 flex items-center rounded-xl"
-                                >
-                                  <span className="">
-                                    <Users2
-                                      size={15}
-                                      className="text-gray-600"
-                                    />
-                                  </span>
-                                  <span className="text-sm font-medium">
-                                    {classroom.name}
-                                  </span>
-                                </Link>
-                              </li>
-                            ))}
                         </>
                       ) : (
                         <p className="text-xs">No classrooms created</p>

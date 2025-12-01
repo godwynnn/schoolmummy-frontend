@@ -1,6 +1,5 @@
 import {
   BarChart3,
-  BrainCircuit,
   Briefcase,
   Building2,
   ChartBar,
@@ -18,16 +17,17 @@ import {
 export const menuItems = (group) => {
   if (group === "main") {
     return [
-      { title: "Learn", icon: BrainCircuit, to: "/" },
+      // { title: "Learn", icon: BrainCircuit, to: "/" },
+      { title: "Dashboard", icon: LayoutDashboard, to: "/" },
       // { title: "Dashboard", icon: LayoutDashboard, to: "/dashboard" },
       { title: "Reports", icon: BarChart3, to: "/reports" },
       { title: "Schools", icon: School2, to: "/Schools" },
       { title: "Classrooms", icon: Video, to: "/classrooms" },
       { title: "Community", icon: MessageSquare, to: "/community" },
       { title: "Games for kids", icon: Gamepad2, to: "/games" },
-      { title: "CBT", icon: ClipboardList, to: "/cbt" },
+      // { title: "CBT", icon: ClipboardList, to: "/cbt" },
       { title: "Jobs", icon: Briefcase, to: "/job/market" },
-      { title: "Business tools", icon: ChartBar, to: "/business" },
+      { title: "Business tools", icon: ChartBar, to: "/business-dashboard" },
       { title: "Feedback", icon: MessageCircle, to: "/feedback" },
       // { title: "Manage Schools", icon: Building2, to: "/schools" },
       // { title: "Attendance", icon: Footprints, to: "/attendance" },
@@ -41,7 +41,7 @@ export const menuItems = (group) => {
       { title: "Classrooms", icon: Video, to: "/business/classrooms" },
       // { title: "Community", icon: MessageSquare, to: "/community" },
 
-      { title: "CBT", icon: ClipboardList, to: "/business/cbt" },
+      // { title: "CBT", icon: ClipboardList, to: "/business/cbt" },
       { title: "Jobs", icon: Briefcase, to: "/business/job/market" },
       // { title: "Business tools", icon: ChartBar, to: "/cbt" },
       { title: "Manage Schools", icon: Building2, to: "/business/schools" },
@@ -52,9 +52,9 @@ export const menuItems = (group) => {
   
   else if (group === "student") {
     return [
-      { title: "Learn", icon: BrainCircuit, to: "/" },
+      // { title: "Learn", icon: BrainCircuit, to: "/" },
 
-      { title: "Dashboard", icon: LayoutDashboard, to: "/dashboard" },
+      { title: "Dashboard", icon: LayoutDashboard, to: "/" },
       { title: "Reports", icon: BarChart3, to: "/reports" },
       { title: "Classrooms", icon: Video, to: "/classrooms" },
       { title: "Manage Schools", icon: Building2, to: "/schools" },

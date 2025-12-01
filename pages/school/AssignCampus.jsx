@@ -29,11 +29,12 @@ function AssignCampus() {
     school_id: schoolId,
   });
 
+  console.log(campusesList)
   document.title = 'Assign Campus - SchoolMummy'
   useEffect(() => {
-    if (campuses && teacherSchoolProfile) {
+    if (campuses && teacherSchoolProfile?.teacher_campus_profiles?.length) {
       setTeacherCampuses((_) => (
-        teacherSchoolProfile.teacher_campus_profiles?.map((campus) => campus.campus.id) || []));
+        teacherSchoolProfile.teacher_campus_profiles?.map((campus) => campus.campus)));
     }
   }, [teacherSchoolProfile, campuses]);
 
@@ -112,7 +113,7 @@ function AssignCampus() {
 
     POST({
       url: "/academy/assign-campus",
-      body: assignCampusForm,
+      body: {...assignCampusForm,campus_ids:campusesList.length>1?assignCampusForm.campus_ids:[assignCampusForm.campus_ids]},
     })
       .then((response) => {
         setIsLoading(() => false);
@@ -147,7 +148,7 @@ function AssignCampus() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {teacherSchoolProfile && campusesList && teacherCampuses ? (
+              {teacherSchoolProfile && campusesList ? (
                 <form
                   method="post"
                   id="application-form"
@@ -181,7 +182,7 @@ function AssignCampus() {
                       <CustomSelect
                         label={"Select Campus"}
                         name={"campus"}
-                        multiple
+                        multiple = {campusesList.length>1}
                         id={"campus"}
                         title={"Select Campus"}
                         options={campusesList}

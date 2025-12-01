@@ -55,7 +55,7 @@ function Schools() {
 
               <p className="mt-10">
                 <Button
-                  to={"/business/school/add-school"}
+                  to={"/business/school/add"}
                   text={"Add School"}
                   icon={<PlusCircleIcon width={22} />}
                 />

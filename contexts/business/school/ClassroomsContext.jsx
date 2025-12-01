@@ -7,7 +7,6 @@ export const useClassroomContext = () => useContext(ClassroomContext);
 export const ClassroomContextProvider = ({ children }) => {
   const { user } = useUserContext();
   const [classrooms, setClassrooms] = useState(null);
-  const [schoolClassroomProfiles, setSchoolClassroomProfiles] = useState(null);
 
   const getClassrooms = async () => {
     if (user) {
@@ -16,16 +15,13 @@ export const ClassroomContextProvider = ({ children }) => {
         method: "GET",
         onSuccess: (response) => {
           if (response.status == "success") {
-            setClassrooms(() => response.e_classrooms);
-            setSchoolClassroomProfiles(() => response.school_class_profiles);
+            setClassrooms(() => response.classrooms);
           } else {
             setClassrooms(() => []);
-            setSchoolClassroomProfiles(() => []);
           }
         },
         onError: (err) => {
           setClassrooms(() => []);
-          setSchoolClassroomProfiles(() => []);
         },
       });
     }
@@ -42,7 +38,6 @@ export const ClassroomContextProvider = ({ children }) => {
       value={{
         classrooms,
         setClassrooms,
-        schoolClassroomProfiles,
         getClassrooms,
       }}
     >

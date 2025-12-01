@@ -248,7 +248,7 @@ function AssignSubject() {
                         title={"Select Class"}
                         value={assignSubjectForm.class_id}
                         options={teacherClasses}
-                        selected={teacherClasses}
+                        // selected={teacherClasses}
                         onChange={(value) =>
                           setAssignSubjectForm((current) => ({
                             ...current,

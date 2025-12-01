@@ -5,10 +5,9 @@ import {
   TabsBody,
   TabsHeader,
 } from "@material-tailwind/react";
-import { DeleteOutline, MoreVertOutlined } from "@mui/icons-material";
-import PersonAddIcon from "@mui/icons-material/PersonAdd";
+import { MoreVertOutlined } from "@mui/icons-material";
 import { Button, Dropdown, DropdownItem } from "flowbite-react";
-import { Book, File, MessageCircle, Users2, Video } from "lucide-react";
+import { Book, Calculator, Delete, File, MessageCircle, UserPlus2, Users2, Video } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
@@ -92,6 +91,7 @@ export default function Classroom() {
           setClassroom(() => response.classroom);
         },
         onError: (err) => {
+          setClassroom('')
           toastMessage("error", err?.error || "Failed to load classroom");
         },
       });
@@ -145,7 +145,7 @@ export default function Classroom() {
       setIsLoading,
       onSuccess: () => {
         toastMessage("success", "Classroom deleted");
-        navigate("/classrooms"); // adjust target as needed
+        navigate("/business/classrooms"); // adjust target as needed
       },
       onError: (err) => {
         toastMessage("error", err?.error || "Delete failed");
@@ -199,7 +199,7 @@ export default function Classroom() {
           content:  classroom?.user.id == user?.id ? (
               <TeacherLesson classroom={classroom} setClassroom={setClassroom} />
             ) : (
-              <StudentLesson classroom={classroom} />
+              <StudentLesson classroom={classroom} setClassroom={setClassroom} />
             ),
         },
       ]);
@@ -214,8 +214,8 @@ export default function Classroom() {
       setIsLoading,
       onSuccess: (response) => {
         if (response.status == "success") {
-          toast.error("Classroom deleted");
-          navigate("/classrooms");
+          toast.success("Classroom deleted");
+          navigate("/business/classrooms");
         }
       },
       onError: (err) => {
@@ -282,7 +282,26 @@ export default function Classroom() {
                             }))
                           }
                         >
-                          <PersonAddIcon sx={{ fontSize: 20 }} />
+                          <Calculator size={15} />
+                          <span>Tests</span>
+                        </DropdownItem>
+                        <DropdownItem
+                          className="flex items-center gap-2"
+                          onClick={() =>
+                            setModalStatus(() => ({
+                              isOpen: true,
+                              content: (
+                                <InviteParticipants
+                                  classroom={classroom}
+                                  teacherSchoolProfiles={teacherSchoolProfiles}
+                                  setClassroom={setClassroom}
+                                />
+                              ),
+                              title: "Invite Participants",
+                            }))
+                          }
+                        >
+                          <UserPlus2 size={15} />
                           <span>Invite</span>
                         </DropdownItem>
                         <DropdownItem
@@ -303,7 +322,7 @@ export default function Classroom() {
                             }))
                           }
                         >
-                          <DeleteOutline sx={{ fontSize: 20, color: "red" }} />
+                          <Delete size={15} />
                           <span>Delete</span>
                         </DropdownItem>
                       </Dropdown>
