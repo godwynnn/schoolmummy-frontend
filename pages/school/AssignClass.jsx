@@ -19,7 +19,7 @@ function AssignClass() {
   const [teacherClasses, setTeacherClasses] = useState(null);
   const [teacherCampuses, setTeacherCampuses] = useState(null);
   const [assignClassForm, setAssignClassForm] = useState({
-    campus_id: "",
+    // campus_id: "",
     class_ids: "",
     teacher_id: teacherId,
     school_id: schoolId,
@@ -30,7 +30,7 @@ function AssignClass() {
     if (teacherSchoolProfile && school) {
       let campusesList = [];
       teacherSchoolProfile.teacher_campus_profiles?.forEach((cp) => {
-        let campus = school.campuses.find((c) => c.id == cp.campus)
+        let campus = school.campuses.find((c) => c.id == cp.campus);
         campusesList.push({
           value: campus.id,
           title: campus.name,
@@ -58,7 +58,9 @@ function AssignClass() {
   useEffect(() => {
     if (school) {
       setAssignClassForm((current) => ({ ...current, school_id: school.id }));
-      setTeacherSchoolProfile(school.teacher_school_profiles.find((tsp)=>tsp.user.id == teacherId))
+      setTeacherSchoolProfile(
+        school.teacher_school_profiles.find((tsp) => tsp.user.id == teacherId)
+      );
     }
   }, [school]);
 
@@ -82,11 +84,14 @@ function AssignClass() {
       // setAssignClassForm((current) => ({ ...current, teacher_id: teacherSchoolProfile.teacherSchoolProfile }));
       if (teacherSchoolProfile.teacher_class_profiles.length > 0) {
         let classesList = [];
-        for (let i = 0; i < teacherSchoolProfile.teacher_class_profiles.length; i++) {
-          classesList.push({
-            value: teacherSchoolProfile.teacher_class_profiles[i].class.id,
-            title: `${teacherSchoolProfile.teacher_class_profiles[i].class.name}`,
-          });
+        for (
+          let i = 0;
+          i < teacherSchoolProfile.teacher_class_profiles.length;
+          i++
+        ) {
+          classesList.push(
+            teacherSchoolProfile.teacher_class_profiles[i].class.id
+          );
         }
         setTeacherClasses((current) => classesList);
       }
@@ -183,24 +188,27 @@ function AssignClass() {
                         {teacherSchoolProfile.user.last_name}
                       </h2>
                     </div>
+                    {teacherCampuses.length ?
+                      <div className=" mt-4 ">
+                        <CustomSelect
+                          label={"Select Campus"}
+                          name={"campus"}
+                          id={"campus"}
+                          title={"Select Campus"}
+                          options={teacherCampuses}
+                          // selected={teacherCampuses}
+                          value={assignClassForm.campus_id}
+                          onChange={(value) =>
+                            setAssignClassForm((current) => ({
+                              ...current,
+                              campus_id: value,
+                            }))
+                          }
+                        ></CustomSelect>
+                      </div>
+                      : false
+                    }
 
-                    <div className=" mt-4 ">
-                      <CustomSelect
-                        label={"Select Campus"}
-                        name={"campus"}
-                        id={"campus"}
-                        title={"Select Campus"}
-                        options={teacherCampuses}
-                        // selected={teacherCampuses}
-                        value={assignClassForm.campus_id}
-                        onChange={(value) =>
-                          setAssignClassForm((current) => ({
-                            ...current,
-                            campus_id: value,
-                          }))
-                        }
-                      ></CustomSelect>
-                    </div>
                     <div className="mt-4 ">
                       <CustomSelect
                         multiple={1}
@@ -214,7 +222,7 @@ function AssignClass() {
                           value: cls.id,
                         }))}
                         value={assignClassForm.class_ids}
-                        selected={teacherClasses}
+                        // selected={teacherClasses}
                         onChange={(value) =>
                           setAssignClassForm((current) => ({
                             ...current,

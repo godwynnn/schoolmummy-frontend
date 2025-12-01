@@ -1,31 +1,50 @@
-import { Check, ChevronRight, Info, Play, Radio, School2 } from "lucide-react";
+// StudentLesson.jsx
 import { useEffect, useState } from "react";
-import toast from "react-hot-toast";
 import { ENDPOINT } from "../../../utils/env";
-import RenderPreview from "../../../utils/RenderPreview"; // You said this exists already
 import { submitRequest } from "../../../utils/submitRequest";
 
-export default function StudentLesson({ classroom }) {
-  const { id: classroomId, lesson } = classroom;
+import toast from "react-hot-toast";
+import groupModules from "../../../utils/groupModules";
+import MainPanel from "../components/MainPanel";
+import Sidebar from "../components/Sidebar";
 
-  const [topics, setTopics] = useState([]);
+export default function StudentLesson({ classroom, setClassroom }) {
+  const { id: classroomId, lesson } = classroom || {};
+
+  const [topics, setTopics] = useState(lesson.topics);
   const [profile, setProfile] = useState(null);
 
-  // Sidebar navigation
-  const [activeTab, setActiveTab] = useState("overview"); // DEFAULT TAB
+  // navigation state
+  const [activeTab, setActiveTab] = useState("overview"); // overview | topic | module
+  const [activeTopic, setActiveTopic] = useState(null);
   const [activeModule, setActiveModule] = useState(null);
-  const [activeVideo, setActiveVideo] = useState(null);
 
-  // Loading
+  // collapse state
+
+  // keys: `${topicId}__${content_type}`
+  const [collapsedTopics, setCollapsedTopics] = useState(() =>
+    Object.fromEntries(topics.map((t) => [t.id, true]))
+  );
+
+  const [collapsedGroups, setCollapsedGroups] = useState({});
+  // mobile sidebar
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  // loading
   const [isLoading, setIsLoading] = useState(false);
 
-  // --------------------------
-  // INITIAL LOAD
-  // --------------------------
+  // initial load
   useEffect(() => {
-    setTopics(classroom.lesson?.topics || []);
+    setTopics(lesson?.topics || []);
     fetchProfile();
-  }, []);
+  }, [lesson]);
+
+  // returns percentage of modules completed in a topic
+  const topicProgress = (topic) => {
+    if (!profile || !topic?.modules?.length) return 0;
+    const completed = topic.modules.filter((m) => isModuleDone(m.id)).length;
+    return Math.round((completed / topic.modules.length) * 100);
+  };
 
   const fetchProfile = () => {
     submitRequest({
@@ -34,13 +53,11 @@ export default function StudentLesson({ classroom }) {
       params: { classroom_id: classroomId },
       setIsLoading,
       onSuccess: (res) => setProfile(res.profile),
-      onError: () => toast.error("Failed to load profile"),
+      onError: () => {},
     });
   };
 
-  // --------------------------
-  // COMPLETION
-  // --------------------------
+  // mark module complete
   const markCompleted = (moduleId) => {
     submitRequest({
       url: "/classroom/mark-module-completed",
@@ -48,276 +65,94 @@ export default function StudentLesson({ classroom }) {
       data: { classroom_id: classroomId, module_id: moduleId },
       setIsLoading,
       onSuccess: (res) => {
-        toast.success("Module completed!");
+        toast.success("Marked as completed");
         setProfile(res.profile);
       },
-      onError: () => toast.error("Failed to save progress"),
+      onError: (response) => {
+        toast.error(response.error || "An error occured");
+      },
     });
   };
 
   const isModuleDone = (moduleId) =>
-    profile?.completed_modules?.some((m) => m.id === moduleId);
+    profile?.modules_completed?.some((m) => m.id === moduleId);
 
+  console.log(profile?.modules_completed);
   const moduleProgress = () => {
     if (!profile || !topics.length) return 0;
-    let allModules = topics.flatMap((t) => t.modules);
+    const allModules = topics.flatMap((t) => t.modules || []);
     if (!allModules.length) return 0;
-
-    let completed = allModules.filter((m) => isModuleDone(m.id)).length;
+    const completed = allModules.filter((m) => isModuleDone(m.id)).length;
     return Math.round((completed / allModules.length) * 100);
   };
 
-  // --------------------------
-  // MAIN CONTENT RENDER
-  // --------------------------
-  const renderBreadcrumbs = () => {
-    if (activeTab === "overview")
-      return (
-        <nav className="mb-6 text-sm text-gray-500 dark:text-gray-400 flex items-center gap-2">
-          <span>{lesson?.title}</span>
-          <ChevronRight />
-          <span className="text-black dark:text-white font-medium">
-            Overview
-          </span>
-        </nav>
-      );
+  // handlers for sidebar interactions
+  function toggleTopicCollapse(topicId) {
+    setCollapsedTopics((prev) => ({ ...prev, [topicId]: !prev[topicId] }));
+  }
 
-    if (!activeVideo)
-      return (
-        <p className="text-gray-400 dark:text-gray-500">
-          Select a video to begin.
-        </p>
-      );
+  function toggleGroupCollapse(topicId, contentType) {
+    const key = `${topicId}__${contentType}`;
+    setCollapsedGroups((prev) => ({ ...prev, [key]: !prev[key] }));
+  }
 
-    return (
-      <nav className="mb-6 text-sm text-gray-500 dark:text-gray-400 flex items-center gap-2">
-        <span>{activeModule?.title}</span>
-        <ChevronRight />
-        <span>Videos</span>
-        <ChevronRight />
-        <span className="text-black dark:text-white font-medium">
-          {activeVideo?.title}
-        </span>
-      </nav>
-    );
-  };
+  function selectOverview() {
+    setActiveTab("overview");
+    setActiveTopic(null);
+    setActiveModule(null);
+    setMobileOpen(false);
+  }
 
-  const renderMainContent = () => {
-    // ---------------- OVERVIEW TAB ----------------
-    if (activeTab === "overview") {
-      return (
-        <div className="max-w-2xl mx-auto">
-          {renderBreadcrumbs()}
+  function selectTopic(topic) {
+    setActiveTab("topic");
+    setActiveTopic(topic);
+    setActiveModule(null);
+    setMobileOpen(false);
+  }
 
-          <h1 className="text-black dark:text-white text-4xl font-black mb-6">
-            {lesson?.title}
-          </h1>
+  function selectModule(topic, module) {
+    setActiveTab("module");
+    setActiveTopic(topic);
+    setActiveModule(module);
+    setMobileOpen(false);
+  }
 
-          <p className="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed whitespace-pre-line">
-            {lesson?.description}
-          </p>
-
-          <div>
-            <p className="font-medium">Instruction</p>
-            <p>{lesson?.instruction}</p>
-          </div>
-
-          {/* LESSON FILE PREVIEW */}
-          {lesson?.file && (
-            <div className="mt-5">
-              <p className="font-medium">Attachment</p>
-
-              <RenderPreview fileUrl={ENDPOINT + lesson.file} />
-            </div>
-          )}
-        </div>
-      );
-    }
-
-    // ---------------- VIDEO TAB ----------------
-    if (!activeVideo)
-      return (
-        <p className="text-gray-400 dark:text-gray-500">
-          Select a video to begin.
-        </p>
-      );
-
-    return (
-      <div className="max-w-4xl mx-auto">
-        {renderBreadcrumbs()}
-
-        {/* Title */}
-        <div className="mb-8">
-          <p className="text-black dark:text-white text-4xl font-black">
-            {activeVideo.title}
-          </p>
-        </div>
-
-        {/* Progress bar */}
-        <div className="flex flex-col gap-3 p-6 bg-white dark:bg-background-dark dark:border dark:border-gray-800 rounded-xl mb-8">
-          <div className="flex justify-between items-center">
-            <p className="text-black dark:text-white font-medium">
-              Module Progress
-            </p>
-            <p className="text-black dark:text-white text-sm">
-              {moduleProgress()}%
-            </p>
-          </div>
-          <div className="rounded-full bg-gray-200 dark:bg-gray-700 h-2">
-            <div
-              className="h-2 rounded-full bg-primary"
-              style={{ width: `${moduleProgress()}%` }}
-            ></div>
-          </div>
-        </div>
-
-        {/* Video + description + preview */}
-        <div className="bg-white dark:bg-background-dark dark:border dark:border-gray-800 rounded-xl overflow-hidden">
-          <div className="aspect-video bg-black flex items-center justify-center">
-            <RenderPreview file={activeVideo.file} />
-          </div>
-
-          <div className="p-8">
-            <h2 className="text-2xl font-bold text-black dark:text-white mb-4">
-              {activeVideo.title}
-            </h2>
-
-            <p className="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed whitespace-pre-line">
-              {activeVideo.description}
-            </p>
-
-            <button
-              onClick={() => markCompleted(activeModule?.id)}
-              className="w-full flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-white font-semibold hover:bg-primary/90"
-            >
-              <Check />
-              Mark as Complete
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  };
-
-  // --------------------------
-  // SIDEBAR
-  // --------------------------
   return (
     <div className="flex min-h-screen">
-      {/* SIDEBAR */}
-      <aside className="w-60 flex-shrink-0 bg-white dark:bg-background-dark border-r border-gray-200 p-2 flex flex-col justify-between">
-        <div>
-          {/* Top Branding */}
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-              <School2 />
-            </div>
-            <h1 className="text-black dark:text-white text-lg font-bold">
-              {lesson?.title}
-            </h1>
-          </div>
+      <Sidebar
+        lesson={lesson}
+        classroom={classroom}
+        setClassroom={setClassroom}
+        topics={topics}
+        activeTab={activeTab}
+        activeTopic={activeTopic}
+        activeModule={activeModule}
+        collapsedTopics={collapsedTopics}
+        collapsedGroups={collapsedGroups}
+        mobileOpen={mobileOpen}
+        setMobileOpen={setMobileOpen}
+        onSelectOverview={selectOverview}
+        onToggleTopic={toggleTopicCollapse}
+        onToggleGroup={toggleGroupCollapse}
+        onSelectTopic={selectTopic}
+        onSelectModule={selectModule}
+        topicProgress={topicProgress}
+        groupModules={groupModules}
+      />
 
-          {/* Overview link */}
-          <div className="flex flex-col gap-1 mb-3">
-            <button
-              onClick={() => {
-                setActiveTab("overview");
-                setActiveVideo(null);
-                setActiveModule(null);
-              }}
-              className={`flex items-center gap-3 px-3 py-2 rounded-lg cursor-pointer ${
-                activeTab === "overview"
-                  ? "bg-primary/10 text-primary"
-                  : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
-              }`}
-            >
-              <Info />
-              <p className="text-sm font-medium">Overview</p>
-            </button>
-          </div>
-
-          {/* Topics / Modules / Videos */}
-          <div className="flex flex-col gap-1">
-            {topics.map((topic) => (
-              <details className="group" key={topic.id}>
-                <summary className="flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">
-                  <p className="text-sm font-medium">{topic.title}</p>
-                  <ChevronRight className="transition-transform duration-200 group-open:rotate-180" />
-                </summary>
-
-                {/* Modules */}
-                <div className="pl-4 mt-2 flex flex-col gap-1 border-l-2 border-gray-200 dark:border-gray-700">
-                  {topic.modules.map((module) => {
-                    const isActive = activeModule?.id === module.id;
-
-                    return (
-                      <details
-                        key={module.id}
-                        className="group/sub"
-                        open={isActive}
-                        onClick={() => {
-                          setActiveTab("video");
-                          setActiveModule(module);
-                        }}
-                      >
-                        <summary
-                          className={`flex cursor-pointer justify-between gap-3 rounded-md px-3 py-2 ${
-                            isActive
-                              ? "bg-primary/10 text-primary"
-                              : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
-                          }`}
-                        >
-                          <p className="text-sm font-medium">{module.title}</p>
-                          <ChevronRight className="text-sm transition-transform duration-200 group-open/sub:rotate-180" />
-                        </summary>
-
-                        {/* Videos */}
-                        <div className="flex flex-col mt-1">
-                          {module.videos.map((video) => {
-                            const videoActive = activeVideo?.id === video.id;
-                            const done = isModuleDone(module.id);
-
-                            return (
-                              <div
-                                key={video.id}
-                                onClick={() => {
-                                  setActiveTab("video");
-                                  setActiveVideo(video);
-                                  setActiveModule(module);
-                                }}
-                                className={`flex items-center gap-3 px-3 py-2 rounded-md cursor-pointer ${
-                                  videoActive
-                                    ? "bg-primary/10 text-primary"
-                                    : "text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
-                                }`}
-                              >
-                                <Play />
-
-                                <p className="text-sm flex-1 truncate">
-                                  {video.title}
-                                </p>
-
-                                {done ? (
-                                  <Check className="text-primary" />
-                                ) : (
-                                  <Radio className="text-gray-300 dark:text-gray-600" />
-                                )}
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </details>
-                    );
-                  })}
-                </div>
-              </details>
-            ))}
-          </div>
-        </div>
-      </aside>
-
-      {/* MAIN CONTENT */}
-      <main className="flex-1 p-10">{renderMainContent()}</main>
+      <main className="flex-1 p-8 overflow-y-auto h-screen pb-60">
+        <MainPanel
+          lesson={lesson}
+          classroom={classroom}
+          activeTab={activeTab}
+          activeTopic={activeTopic}
+          activeModule={activeModule}
+          markCompleted={markCompleted}
+          moduleProgress={moduleProgress}
+          isModuleDone={isModuleDone}
+          ENDPOINT={ENDPOINT}
+        />
+      </main>
     </div>
   );
 }

@@ -1,334 +1,255 @@
-import { ChevronRight, Plus, School2 } from "lucide-react";
+// TeacherLesson.jsx
 import { useEffect, useState } from "react";
-import toast from "react-hot-toast";
-import Button from "../../../components/Button";
-import Input from "../../../components/Input";
+import { ENDPOINT } from "../../../utils/env";
 import { submitRequest } from "../../../utils/submitRequest";
 
-export default function TeacherLesson({ classroom }) {
-  const { id: classroomId, lesson } = classroom;
+import AttachmentLightbox from "../../../components/AttachmentLightbox";
+import { useModalContext } from "../../../contexts/ModalContext";
+import groupModules from "../../../utils/groupModules";
+import MediaForm from "../components/MediaForm";
+import ModuleForm from "../components/ModuleForm";
+import Sidebar from "../components/Sidebar"; // same Sidebar used by StudentLesson
+import TeacherMainPanel from "../components/TeacherMainPanel"; // below
+import TopicForm from "../components/TopicForm";
 
-  const [topics, setTopics] = useState([]);
+export default function TeacherLesson({ classroom, setClassroom }) {
+  const { id: classroomId } = classroom;
+  const { setModalStatus } = useModalContext();
+  const [lesson, setLesson] = useState(classroom.lesson);
+  console.log(classroom);
 
-  const [activeType, setActiveType] = useState("overview"); // overview | topic | module
+  const [topics, setTopics] = useState(lesson?.topics || []);
+  const [profile, setProfile] = useState(null);
+
+  // navigation state (same shape as StudentLesson)
+  const [activeTab, setActiveTab] = useState("overview"); // overview | topic | module
   const [activeTopic, setActiveTopic] = useState(null);
   const [activeModule, setActiveModule] = useState(null);
 
+  // collapse state (init collapsed)
+  const [collapsedTopics, setCollapsedTopics] = useState(() =>
+    Object.fromEntries((lesson?.topics || []).map((t) => [t.id, true]))
+  );
+  const [collapsedGroups, setCollapsedGroups] = useState({});
+
+  // mobile sidebar
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  // lightbox
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState("");
+
+  // loading
   const [isLoading, setIsLoading] = useState(false);
 
-  // ------------------------
-  // INITIAL LOAD
-  // ------------------------
+  // initial load: keep topics in sync with incoming lesson
   useEffect(() => {
     setTopics(classroom.lesson?.topics || []);
+    // reset collapse map when topics change (keep them collapsed by default)
+    setCollapsedTopics(
+      Object.fromEntries(
+        (classroom.lesson?.topics || []).map((t) => [t.id, true])
+      )
+    );
+    setCollapsedGroups({});
+    setActiveTab("overview");
+    setActiveTopic(null);
+    setActiveModule(null);
+    fetchProfile();
   }, [classroom]);
 
-  // ------------------------
-  // SAVE HANDLERS
-  // ------------------------
-  const saveTopic = (topic) => {
-    const method = topic.id ? "PUT" : "POST";
+  const fetchProfile = () => {
     submitRequest({
-      url: "/classroom/topics",
-      method,
-      data: topic,
+      url: "/classroom/profile",
+      method: "GET",
+      params: { classroom_id: classroomId },
       setIsLoading,
-      onSuccess: (res) => {
-        toast.success("Topic saved successfully");
-        setTopics(res.topics);
-        setActiveTopic(res.topics.find((t) => t.id === topic.id) || null);
-        setActiveType("topic");
-      },
-      onError: () => toast.error("Failed to save topic"),
+      onSuccess: (res) => setProfile(res.profile),
+      onError: () => {},
     });
   };
 
-  const saveModule = (module) => {
-    const method = module.id ? "PUT" : "POST";
+  /* Completion helpers - reuse existing endpoint */
+  const markCompleted = (moduleId) => {
     submitRequest({
-      url: "/classroom/topics",
-      method,
-      data: module,
+      url: "/classroom/mark-module-completed",
+      method: "POST",
+      data: { classroom_id: classroomId, module_id: moduleId },
       setIsLoading,
-      onSuccess: (res) => {
-        toast.success("Module saved successfully");
-        setTopics(res.topics);
-        setActiveModule(
-          res.topics.flatMap((t) => t.modules).find((m) => m.id === module.id)
-        );
-        setActiveType("module");
-      },
-      onError: () => toast.error("Failed to save module"),
+      onSuccess: (res) => setProfile(res.profile),
+      onError: () => {},
     });
   };
 
-  // ------------------------
-  // TOPIC FORM
-  // ------------------------
-  const renderTopicEditor = () => {
-    if (!activeTopic) return null;
+  const isModuleDone = (moduleId) =>
+    profile?.completed_modules?.some((m) => m.id === moduleId);
 
-    const handleChange = (field, val) => {
-      setActiveTopic({ ...activeTopic, [field]: val });
-    };
-
-    return (
-      <div className="max-w-3xl mx-auto">
-        <h1 className="text-3xl font-bold text-black dark:text-white mb-4">
-          {activeTopic.id ? "Edit Topic" : "Create Topic"}
-        </h1>
-
-        <div className="grid gap-4">
-          <Input
-            label="Title"
-            value={activeTopic.title}
-            required
-            onChange={(val) => handleChange("title", val)}
-          />
-
-          <Input
-            label="Description"
-            type="textarea"
-            value={activeTopic.description || ""}
-            onChange={(val) => handleChange("description", val)}
-            max_char={500}
-          />
-
-          <Input
-            label="Duration (minutes)"
-            type="number"
-            value={activeTopic.duration || 0}
-            onChange={(val) => handleChange("duration", parseInt(val) || 0)}
-          />
-
-          <Input
-            label="Country"
-            value={activeTopic.country || ""}
-            onChange={(val) => handleChange("country", val)}
-          />
-
-          <input
-            type="file"
-            onChange={(e) => handleChange("file", e.target.files[0])}
-            className="border p-3 rounded-lg w-full dark:bg-background-dark"
-          />
-
-          <button
-            onClick={() => saveTopic(activeTopic)}
-            className="bg-primary text-white px-6 py-3 rounded-lg font-semibold"
-          >
-            Save Topic
-          </button>
-        </div>
-
-        {/* Create Module Button */}
-        {activeTopic.id && (
-          <button
-            onClick={() => {
-              setActiveType("module");
-              setActiveModule({
-                topic: activeTopic.id,
-                title: "",
-                content_type: "",
-                description: "",
-                instruction: "",
-                content: "",
-                index: 0,
-                points: 0,
-                is_graded: false,
-                file: null,
-              });
-            }}
-            className="mt-6 flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg font-medium"
-          >
-            <Plus size={16} /> Create Module
-          </button>
-        )}
-      </div>
-    );
+  const moduleProgress = () => {
+    if (!profile || !topics.length) return 0;
+    const allModules = topics.flatMap((t) => t.modules || []);
+    if (!allModules.length) return 0;
+    const completed = allModules.filter((m) => isModuleDone(m.id)).length;
+    return Math.round((completed / allModules.length) * 100);
   };
 
-  // ------------------------
-  // MODULE FORM
-  // ------------------------
-  const renderModuleEditor = () => {
-    if (!activeModule) return null;
+  // Sidebar handlers - same shape as StudentLesson
+  function toggleTopicCollapse(topicId) {
+    setCollapsedTopics((prev) => ({ ...prev, [topicId]: !prev[topicId] }));
+  }
 
-    const handleChange = (field, val) => {
-      setActiveModule({ ...activeModule, [field]: val });
-    };
+  function toggleGroupCollapse(topicId, contentType) {
+    const key = `${topicId}__${contentType}`;
+    setCollapsedGroups((prev) => ({ ...prev, [key]: !prev[key] }));
+  }
 
-    return (
-      <div className="max-w-3xl mx-auto">
-        <h1 className="text-3xl font-bold text-black dark:text-white mb-4">
-          {activeModule.id ? "Edit Module" : "Create Module"}
-        </h1>
+  function selectOverview() {
+    setActiveTab("overview");
+    setActiveTopic(null);
+    setActiveModule(null);
+    setMobileOpen(false);
+  }
 
-        <div className="grid gap-4">
-          <Input
-            label="Title"
-            value={activeModule.title}
-            required
-            onChange={(val) => handleChange("title", val)}
-          />
+  function selectTopic(topic) {
+    setActiveTab("topic");
+    setActiveTopic(topic);
+    setActiveModule(null);
+    setMobileOpen(false);
+  }
 
-          <Input
-            label="Description"
-            type="textarea"
-            value={activeModule.description}
-            onChange={(val) => handleChange("description", val)}
-            max_char={500}
-          />
+  function selectModule(topic, module) {
+    setActiveTab("module");
+    setActiveTopic(topic);
+    setActiveModule(module);
+    setMobileOpen(false);
+  }
 
-          <Input
-            label="Instruction"
-            type="textarea"
-            value={activeModule.instruction}
-            onChange={(val) => handleChange("instruction", val)}
-            max_char={500}
-          />
-
-          <Input
-            label="Content"
-            type="textarea"
-            value={activeModule.content}
-            onChange={(val) => handleChange("content", val)}
-            max_char={5000}
-          />
-
-          <Input
-            label="Points"
-            type="number"
-            value={activeModule.points}
-            onChange={(val) => handleChange("points", parseInt(val) || 0)}
-          />
-
-          <div className="flex items-center gap-3">
-            <label className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                checked={activeModule.is_graded}
-                onChange={(e) => handleChange("is_graded", e.target.checked)}
-              />
-              Is Graded
-            </label>
-          </div>
-
-          <input
-            type="file"
-            onChange={(e) => handleChange("file", e.target.files[0])}
-            className="border p-3 rounded-lg w-full dark:bg-background-dark"
-          />
-
-          <button
-            onClick={() => saveModule(activeModule)}
-            className="bg-primary text-white px-6 py-3 rounded-lg font-semibold"
-          >
-            Save Module
-          </button>
-        </div>
-      </div>
-    );
+  const openEditTopicModal = (topic) => {
+    setModalStatus({
+      isOpen: true,
+      title: "Edit Topic",
+      content: (
+        <TopicForm
+          classroom={classroom}
+          topic={topic}
+          setClassroom={setClassroom}
+        />
+      ),
+    });
   };
 
-  // ------------------------
-  // MAIN PANEL
-  // ------------------------
-  const renderMainPanel = () => {
-    if (activeType === "topic") return renderTopicEditor();
-    if (activeType === "module") return renderModuleEditor();
-    return (
-      <div className="max-w-3xl mx-auto">
-        <h1 className="text-3xl font-bold text-black dark:text-white mb-4">
-          Lesson Overview
-        </h1>
-        <p className="text-gray-600 dark:text-gray-400">{lesson.description}</p>
-      </div>
-    );
+  const openAddModuleModal = (topic) => {
+    setModalStatus({
+      isOpen: true,
+      title: "Add Module",
+      content: (
+        <ModuleForm
+          classroom={classroom}
+          topic={topic}
+          setClassroom={setClassroom}
+        />
+      ),
+    });
   };
 
-  // ------------------------
-  // SIDEBAR
-  // ------------------------
+  const openEditModuleModal = (module) => {
+    setModalStatus({
+      isOpen: true,
+      title: "Edit Module",
+      content: (
+        <ModuleForm
+          classroom={classroom}
+          module={module}
+          setClassroom={setClassroom}
+        />
+      ),
+    });
+  };
+
+  const openTopicMediaModal = (topic) => {
+    setModalStatus({
+      isOpen: true,
+      title: "Manage Files",
+      content: (
+        <MediaForm
+          setter={() =>
+            setClassroom((prev) => ({
+              ...prev,
+              lesson: {
+                ...prev.lesson,
+                topics: prev.lesson.topics.map((t) =>
+                  t.id === topic.id
+                    ? {
+                        ...t,
+                        media: [...(t.media || []), ...(res.data || [])], // spread old + new
+                      }
+                    : t
+                ),
+              },
+            }))
+          }
+          model={'topics'}
+          object={topic}
+        />
+      ),
+    });
+  };
+
+  // Lightbox helper
+  const showLightbox = (fileUrl) => {
+    setLightboxImage(fileUrl);
+    setLightboxOpen(true);
+  };
+
   return (
     <div className="flex min-h-screen">
-      <aside className="w-72 flex-shrink-0 bg-white dark:bg-background-dark border-r border-gray-200 dark:border-gray-800 p-4 flex flex-col">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-            <School2 />
-          </div>
-          <h1 className="text-lg font-bold text-black dark:text-white">
-            {lesson.title}
-          </h1>
-        </div>
+      <Sidebar
+        lesson={lesson}
+        classroom={classroom}
+        setClassroom={setClassroom}
+        topics={topics}
+        setTopics={setTopics}
+        activeTab={activeTab}
+        activeTopic={activeTopic}
+        activeModule={activeModule}
+        collapsedTopics={collapsedTopics}
+        collapsedGroups={collapsedGroups}
+        mobileOpen={mobileOpen}
+        setMobileOpen={setMobileOpen}
+        onSelectOverview={selectOverview}
+        onToggleTopic={toggleTopicCollapse}
+        onToggleGroup={toggleGroupCollapse}
+        onSelectTopic={selectTopic}
+        onSelectModule={selectModule}
+        groupModules={groupModules}
+      />
 
-        {/* Create Topic */}
-        <Button
-          onClick={() => {
-            setActiveType("topic");
-            setActiveTopic({ title: "", description: "", file: null });
-          }}
-          Icon={Plus}
-          text={"Create topic"}
+      <main className="flex-1 overflow-y-auto h-screen pb-40">
+        <TeacherMainPanel
+          classroom={classroom}
+          setClassroom={setClassroom}
+          lesson={lesson}
+          activeTab={activeTab}
+          activeTopic={activeTopic}
+          activeModule={activeModule}
+          onEditTopic={openEditTopicModal}
+          onAddModule={openAddModuleModal}
+          onEditModule={openEditModuleModal}
+          onManageFiles={openTopicMediaModal}
+          showLightbox={showLightbox}
+          markCompleted={markCompleted}
+          moduleProgress={moduleProgress}
+          isModuleDone={isModuleDone}
+          ENDPOINT={ENDPOINT}
         />
+      </main>
 
-        {/* Overview */}
-        <button
-          onClick={() => {
-            setActiveType("lesson");
-            setActiveTopic(classroom.lesson);
-            setActiveModule(null);
-          }}
-          className={`px-3 py-2 rounded-md text-left mb-2 ${
-            activeType === "overview"
-              ? "bg-primary/10 text-primary"
-              : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
-          }`}
-        >
-          Overview
-        </button>
-
-        {/* Topics & Modules */}
-        <div className="flex flex-col gap-1">
-          {topics.map((topic) => (
-            <details className="group" key={topic.id}>
-              <summary
-                onClick={() => {
-                  setActiveType("topic");
-                  setActiveTopic(topic);
-                  setActiveModule(null);
-                }}
-                className={`flex cursor-pointer justify-between gap-3 rounded-lg px-3 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800`}
-              >
-                {topic.title}
-                <ChevronRight className="transition-transform duration-200 group-open:rotate-90" />
-              </summary>
-
-              <div className="pl-4 mt-2 flex flex-col gap-1 border-l-2 border-gray-200 dark:border-gray-700">
-                {topic.modules?.map((module) => (
-                  <div
-                    key={module.id}
-                    onClick={() => {
-                      setActiveType("module");
-                      setActiveModule(module);
-                      setActiveTopic(topic);
-                    }}
-                    className={`flex items-center gap-3 px-3 py-2 rounded-md cursor-pointer ${
-                      activeModule?.id === module.id
-                        ? "bg-primary/10 text-primary"
-                        : "text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
-                    }`}
-                  >
-                    {module.title} ({module.content_type})
-                  </div>
-                ))}
-              </div>
-            </details>
-          ))}
-        </div>
-      </aside>
-
-      <main className="flex-1 p-10">{renderMainPanel()}</main>
+      {lightboxOpen && (
+        <AttachmentLightbox
+          isOpen={lightboxOpen}
+          onClose={() => setLightboxOpen(false)}
+          src={lightboxImage}
+        />
+      )}
     </div>
   );
 }

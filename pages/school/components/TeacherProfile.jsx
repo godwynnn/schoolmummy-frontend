@@ -103,15 +103,14 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               {" "}
               {teacher.user.first_name} {teacher.user.last_name}
             </p>
-            {
-              teacher?.professional_profile.username && 
-            <div className="text-center">
-              <Button
-                text={"Professional Profile"}
-                to={`/p/${teacher?.professional_profile.username}`}
-              />
-            </div>
-            }
+            {teacher?.professional_profile.username && (
+              <div className="text-center">
+                <Button
+                  text={"Professional Profile"}
+                  to={`/p/${teacher?.professional_profile.username}`}
+                />
+              </div>
+            )}
           </div>
           <div className=" flex flex-col gap-3 mt-5">
             <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
@@ -160,7 +159,12 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                 <span>
                   {teacherCampusProfiles?.length > 0
                     ? teacherCampusProfiles
-                        .map((cp) => school.campuses.find((campus) => campus.id == cp.campus).name)
+                        .map(
+                          (cp) =>
+                            school.campuses.find(
+                              (campus) => campus.id == cp.campus
+                            ).name
+                        )
                         .join(", ")
                     : "Not assigned"}
                 </span>
@@ -181,7 +185,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               <div className="">
                 <p className="font-semibold"> Classes:</p>{" "}
                 <p>
-                  {teacherCampusProfiles?.length
+                  {teacherSchoolProfile.teacher_class_profiles?.length
                     ? teacherSchoolProfile.teacher_class_profiles
                         .map(
                           (class_profile, _) => `${class_profile.class.name}`
@@ -190,26 +194,18 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
                     : "Not assigned"}
                 </p>
               </div>
-              {teacherCampusProfiles?.length > 0 ? (
-                <div className={"py-1 mt-5"}>
-                  <Button
-                    to={`/business/school/assign/class/${school.id}/${teacher.user.id}`}
-                    text={
-                      teacherCampusProfiles?.length
-                        ? "Change Classes"
-                        : "Assign Classes"
-                    }
-                    className={"py-1 mt-5"}
-                  />
-                </div>
-              ) : (
-                <div className="mt-5">
-                  <InfoCard
-                    status={"warning"}
-                    message={"Assign a campus first to perform this action"}
-                  />
-                </div>
-              )}
+
+              <div className={"py-1 mt-5"}>
+                <Button
+                  to={`/business/school/assign/class/${school.id}/${teacher.user.id}`}
+                  text={
+                    teacherCampusProfiles?.length
+                      ? "Change Classes"
+                      : "Assign Classes"
+                  }
+                  className={"py-1 mt-5"}
+                />
+              </div>
             </div>
             <div className="bg-gray-100 p-3 rounded-lg">
               <div className="flex flex-wrap gap-5">
@@ -259,7 +255,14 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
 
                   <div className="flex flex-row flex-wrap gap-1 leading-none">
                     {teacherAdminCampuses.map((acp, _) => (
-                      <InlineItem item={school.campuses.find((campus) => campus.id == acp.campus).name} key={acp.id}/>
+                      <InlineItem
+                        item={
+                          school.campuses.find(
+                            (campus) => campus.id == acp.campus
+                          ).name
+                        }
+                        key={acp.id}
+                      />
                     ))}
                   </div>
                 </>

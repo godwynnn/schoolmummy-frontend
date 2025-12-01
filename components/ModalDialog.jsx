@@ -9,7 +9,7 @@ export default function ModalDialog() {
   } = useModalContext();
 
   const handleClose = () => {
-    setModalStatus((current) => ({ ...current, isOpen: false }));
+    setModalStatus(false);
     onClose?.();
   };
 
@@ -22,7 +22,7 @@ export default function ModalDialog() {
     <Dialog.Content
       className="
         fixed top-1/2 left-1/2 z-[1000]
-        w-[90%] max-w-lg
+        w-[90%] max-w-3xl
         -translate-x-1/2 -translate-y-1/2
         rounded-2xl bg-white p-6 shadow-xl
         focus:outline-none
@@ -46,7 +46,7 @@ export default function ModalDialog() {
       </div>
 
       {/* Body */}
-      <div className="max-h-[70vh] overflow-y-auto">{content}</div>
+      <div className="max-h-[70vh] overflow-y-auto pt-2">{content}</div>
     </Dialog.Content>
   </Dialog.Portal>
 </Dialog.Root>

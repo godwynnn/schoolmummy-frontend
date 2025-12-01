@@ -3,66 +3,101 @@ import { Autocomplete, Box, Chip, TextField } from "@mui/material";
 export default function CustomSelect({
   options = [],
   multiple = false,
-  value,
+  value,        // controlled value from parent
+  selected,     // default value
   onChange,
   label = "Select",
   placeholder = "Choose...",
   searchable = true,
+  creatable = false,
 }) {
-  // 🔹 Map incoming plain values to option objects for Autocomplete
+
+  // Normalize defaults
+  const defaultSelected = multiple
+    ? (Array.isArray(selected) ? selected : [])
+    : selected || null;
+
+  // Resolve displayed value (controlled > default)
+  const resolvedValue =
+    value !== undefined && value !== null && value !== ""
+      ? value
+      : defaultSelected;
+
+  // Convert resolvedValue to actual option objects
   const selectedOptions = multiple
-    ? options.filter((opt) => value?.includes(opt.value))
-    : options.find((opt) => opt.value === value) || null;
+    ? (Array.isArray(resolvedValue) ? resolvedValue : []).map((v) => {
+        const found = options.find((opt) => opt.value === v);
+        return found || { value: v, title: v }; // support creatable
+      })
+    : (() => {
+        if (!resolvedValue) return null;
+        const found = options.find((opt) => opt.value === resolvedValue);
+        return found || { value: resolvedValue, title: resolvedValue };
+      })();
 
   return (
     <Autocomplete
       multiple={multiple}
       disableCloseOnSelect={multiple}
+      disablePortal
+      freeSolo={creatable}
       size="small"
       options={options}
-      
-      // 🔹 Pass mapped option objects to Autocomplete
       value={selectedOptions}
+
+      /**
+       * --------------------------------------------
+       * 1️⃣ Fires when selecting an option or Chip
+       * --------------------------------------------
+       */
       onChange={(event, newValue) => {
         if (multiple) {
-          // return array of plain values
-          onChange(newValue.map((opt) => opt.value));
+          const final = newValue.map((v) =>
+            typeof v === "string" ? v : v?.value
+          );
+          onChange(final);
         } else {
-          // return single plain value or null
-          onChange(newValue ? newValue.value : null);
+          if (typeof newValue === "string") onChange(newValue);
+          else onChange(newValue ? newValue.value : "");
         }
       }}
-      getOptionLabel={(option) => {
-        if (!option) return "";
-        if (option.title) return option.title;
-        if (option.value) return String(option.value);
-        return "";
+
+      /**
+       * --------------------------------------------
+       * 2️⃣ Fires on each keystroke (THIS IS THE FIX)
+       * --------------------------------------------
+       * - Ensures controlled input updates parent
+       * - Only triggers during typing
+       */
+      onInputChange={(event, newInputValue, reason) => {
+        if (reason === "input") {
+          if (!multiple) {
+            onChange(newInputValue); // update parent immediately
+          }
+        }
       }}
+
+      getOptionLabel={(option) =>
+        typeof option === "string" ? option : option.title || option.value
+      }
       isOptionEqualToValue={(opt, val) => opt.value === val?.value}
+
       renderOption={(props, option) => (
-        <Box
-          component="li"
-          sx={{ display: "flex", alignItems: "center", gap: 1 }}
-          {...props}
-        >
-          {option.node && <span>{option.node}</span>}
-          <span>{option.title || option.value}</span>
+        <Box component="li" {...props}>
+          {option.title || option.value}
         </Box>
       )}
+
       renderTags={(tagValue, getTagProps) =>
         tagValue.map((option, index) => (
           <Chip
             {...getTagProps({ index })}
-            key={option.value}
-            label={
-              <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-                {option.node && <span>{option.node}</span>}
-                <span>{option.title || option.value}</span>
-              </Box>
-            }
+            key={option.value || option.title}
+            label={option.title || option.value}
           />
         ))
       }
+
       renderInput={(params) => (
         <TextField
           {...params}
@@ -70,7 +105,7 @@ export default function CustomSelect({
           placeholder={placeholder}
           inputProps={{
             ...params.inputProps,
-            readOnly: !searchable, // 🔹 make search optional
+            readOnly: !searchable,
           }}
         />
       )}

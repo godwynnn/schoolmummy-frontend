@@ -11,7 +11,7 @@ function ClassroomCard({ classroom }) {
     border-neutral-100 border ">
       <Link to={`/classroom/${classroom?.id}`} className="text-black block lg:p-6 p-5 ">
         <div className="flex flex-col gap-1">
-          <p className="sm:text-xl text-lg lg:text-xl flex items-center gap-2 flex-wrap">
+          <p className="flex items-center gap-2 flex-wrap">
             {classroom?.name} {user.id == classroom.user.id && <CustomBadge text={'Admin'} />}
           </p>
          

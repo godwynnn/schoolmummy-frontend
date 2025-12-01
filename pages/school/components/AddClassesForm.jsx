@@ -5,7 +5,6 @@ import Input from "../../../components/Input";
 import { UseClassesContext } from "../../../contexts/ClassesContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
-import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
@@ -25,11 +24,10 @@ function AddClassForm({ school, setSchoolProfiles }) {
 
   const { setIsLoading } = useLoadingContext();
 
-  const { setSnackBarContext } = useSnackBarContext();
   const submitClassForm = async (e) => {
     e.preventDefault();
     submitRequest({
-      url: "/academy/add-class",
+      url: "/academy/class",
       data: classForm,
       method: "POST",
       setIsLoading,
