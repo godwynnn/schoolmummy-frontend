@@ -102,6 +102,7 @@ export const POST = async ({
   headersObj = { "Content-Type": "application/json" },
 }) => {
   const csrftoken = localStorage.getItem("csrfToken");
+  console.log(csrftoken)
 
   return requestWithRetry(() =>
     axios.post(`${ENDPOINT}${url}`, body, {

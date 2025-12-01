@@ -26,7 +26,7 @@ export function ChatMessages({ messages, chatData, RoomId }) {
   } = useContext(AIChatContext);
 
 
-  const ResendPromt = () => {
+  const ResendPrompt = () => {
     const sent_by_user = messages.filter((val) => {
       return val.sender === 'user'
     })
@@ -91,7 +91,7 @@ export function ChatMessages({ messages, chatData, RoomId }) {
 
       {/* ⬇️ SHOW TRY AGAIN AFTER USER MESSAGE IF AI DID NOT RESPOND */}
       {!chatData.loading && ['user', 'system'].includes(messages[messages.length - 1]?.sender) && (
-        <div onClick={() => ResendPromt()} className="w-[30%] flex p-1 border border-red-600 text-red-600 justify-center 
+        <div onClick={() => ResendPrompt()} className="w-[30%] flex p-1 border border-red-600 text-red-600 justify-center 
         items-center hover:bg-red-600 hover:text-white rounded-xl gap-2 cursor-pointer">
           <RefreshCw size={20} /> Try again
         </div>

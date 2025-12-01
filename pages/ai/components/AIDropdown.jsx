@@ -9,6 +9,7 @@ import { AIChatContext } from "../../../contexts/ai/AIChatContext";
 import { ChatAction } from "../../../src/reducer/reducer";
 import { submitRequest } from "../../../utils/submitRequest";
 import { MiniChatMessages } from "./MiniChatMessages";
+import toastMessage from "../../../utils/toast";
 
 export default function AIDropdown() {
   const [newMessage, setNewMessage] = useState("");
@@ -54,10 +55,10 @@ export default function AIDropdown() {
       data: { title: newMessage },
       onSuccess: (res) => {
         console.log(res)
-        if (res.status === "success" && res?.room_name) {
+        if (res.status === "success" && res?.id) {
           console.log(res)
           // setRoomName(() => res?.room_name);
-          SendChatData(newMessage, res?.room_name);
+          SendChatData(newMessage, res?.id);
           //  setNewChat(false)
           dispatch(
             ChatAction.SetQuestionData({
@@ -70,7 +71,7 @@ export default function AIDropdown() {
             })
           );
           
-          setRoomName(res?.room_name);
+          setRoomName(res?.id);
           setChats((prev)=>[...prev,res])
           setNewMessage('')
 
@@ -87,7 +88,6 @@ export default function AIDropdown() {
 
 
   };
-
 
 
 
@@ -265,7 +265,7 @@ export default function AIDropdown() {
                       <Edit3 size={12} />
                     </motion.div>
 
-                      <MiniChatMessages messages={messages} chatData={chatData} />
+                      <MiniChatMessages messages={messages} chatData={chatData} RoomId={roomName} />
 
                     <div className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[100%] px-4 z-10">
 
