@@ -6,7 +6,7 @@ import { submitRequest } from "../../../utils/submitRequest";
 import StudentTests from "../student/StudentTests";
 import TeacherTests from "../teacher/TeacherTests";
 
-export default function CbtHome() {
+export default function ClassroomCbtHome() {
   const { classrooms } = useClassroomContext();
   const { user } = useUserContext();
   const navigate = useNavigate();

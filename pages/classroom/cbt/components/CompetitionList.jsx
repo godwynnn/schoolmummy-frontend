@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Calendar, Loader2, Trophy, Users } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { Trophy, Loader2, Users, Calendar } from "lucide-react";
-import { fetchCompetitions } from "../../../src/services/competitionService";
+import { fetchCompetitions } from "../../../../src/services/competitionService";
 
 const CompetitionList = () => {
   const [competitions, setCompetitions] = useState([]);

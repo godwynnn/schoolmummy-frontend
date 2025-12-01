@@ -1,13 +1,13 @@
 // pages/cbt/components/OrganizationManagement.jsx
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Input from "../../../components/Input";
-import CustomSelect from "../../../components/CustomSelect";
+import CustomSelect from "../../../../components/CustomSelect";
+import Input from "../../../../components/Input";
 import {
-  getUserOrganizations,
   createOrganization,
   deleteOrganization,
-} from "../../../src/services/orgService";
+  getUserOrganizations,
+} from "../../../../src/services/orgService";
 
 export default function OrganizationManagement() {
   const navigate = useNavigate();

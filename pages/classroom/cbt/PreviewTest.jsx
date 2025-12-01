@@ -1,25 +1,4 @@
-import React, { useState, useEffect } from "react";
-import {
-  PlusCircle,
-  Edit,
-  Trash2,
-  Save,
-  X,
-  Loader2,
-  Brain,
-  Telescope
-} from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  fetchQuestions,
-  createQuestion,
-  updateQuestion,
-  deleteQuestion,
-  syncQuestions,
-  createAIQuestion,
-} from "../../src/services/questionService";
-import { submitRequest } from "../../utils/submitRequest";
-import { useParams } from "react-router-dom";
+import { useEffect } from "react";
 
 
 

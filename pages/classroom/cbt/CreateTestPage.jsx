@@ -1,7 +1,6 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
-import { ClipboardList, Trophy } from "lucide-react";
 import { motion } from "framer-motion";
+import { ClipboardList, Trophy } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export default function CreateTestPage() {
   const navigate = useNavigate();

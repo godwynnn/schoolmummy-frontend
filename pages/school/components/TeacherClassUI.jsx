@@ -7,7 +7,7 @@ import {
 } from "@material-tailwind/react";
 import { useState } from "react";
 import CircularLoading from "../../../components/CircularLoading";
-import { SchoolClassTestList } from "../../cbt/components/SchoolClassTestList";
+import { SchoolClassTestList } from "../../../pages/classroom/cbt/components/SchoolClassTestList";
 import Report from "./Reports";
 
 export default function TeacherClassUI({

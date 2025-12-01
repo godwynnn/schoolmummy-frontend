@@ -1,6 +1,6 @@
 // src/components/ToastManager.jsx
-import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { toastBus } from "../services/toastBus";
 
 const toastColors = {

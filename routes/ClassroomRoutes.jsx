@@ -1,7 +1,17 @@
 // routes/MainRoutes.jsx
 import { Route } from "react-router-dom";
 import AssignmentSubmissions from "../pages/classroom/AssignmentSubmissions";
-import CbtHome from "../pages/classroom/cbt/CBTHome";
+import ClassroomCbtHome from "../pages/classroom/cbt/ClassroomCBTHome";
+import CompetitionList from "../pages/classroom/cbt/components/CompetitionList";
+import CompetitionQuestions from "../pages/classroom/cbt/components/CompetitionQuestions";
+import OrganizationManagement from "../pages/classroom/cbt/components/OrganizationManagement";
+import RegisterCompetition from "../pages/classroom/cbt/components/RegisterCompetition";
+import StartTest from "../pages/classroom/cbt/components/StartTest";
+import CreateClassTest from "../pages/classroom/cbt/CreateClassTest";
+import CreateCompetitionTest from "../pages/classroom/cbt/CreateCompetitionTest";
+import CreateTestPage from "../pages/classroom/cbt/CreateTestPage";
+import CreatorTestDetails from "../pages/classroom/cbt/CreatorTestDetails";
+import PreviewTest from "../pages/classroom/cbt/PreviewTest";
 import Classroom from "../pages/classroom/Classroom";
 import Classrooms from "../pages/classroom/Classrooms";
 import CreateAssignment from "../pages/classroom/CreateAssignment";
@@ -20,11 +30,11 @@ const ClassroomRoutes = (
       <Route path="classroom/:clid">
         <Route path="cbt">
           {/* ✅ Default Home Page */}
-          <Route index element={<CbtHome />} />
+          <Route index element={<ClassroomCbtHome />} />
 
           {/* ✅ Create and Manage Tests */}
-          <Route path="create" element={<CreateTes />} />
-          <Route path="tests" element={<TestList />} />
+          {/* <Route path="create" element={<CreateTest />} /> */}
+          {/* <Route path="tests" element={<TestList />} /> */}
           <Route path="test/:id" element={<CreatorTestDetails />} />
           {/* Preview Created test */}
           <Route path="test/preview/:id" element={<PreviewTest />} />
@@ -45,7 +55,7 @@ const ClassroomRoutes = (
           <Route path="register/:id" element={<RegisterCompetition />} />
 
           {/* ✅ Competitions */}
-          <Route path="competitions" element={<CompetitionsList />} />
+          <Route path="competitions" element={<CompetitionList />} />
           <Route
             path="competition/:id/questions"
             element={<CompetitionQuestions />}

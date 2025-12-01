@@ -1,14 +1,14 @@
 // src/modules/cbt/pages/TestDetails.jsx
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import QuestionEditor from "../../pages/cbt/QuestionEditor";
 import {
-  getTest,
-  getQuestions,
   createQuestion,
-  updateQuestion,
   deleteQuestion,
   generateQuestionsAI,
+  getQuestions,
+  getTest,
+  updateQuestion,
 } from "../../src/services/cbtService";
-import QuestionEditor from "../../pages/cbt/QuestionEditor";
 
 export default function TestDetails({ match }) {
   const id = match?.params?.id || window.location.pathname.split("/").pop();

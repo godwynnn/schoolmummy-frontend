@@ -1,5 +1,5 @@
 // src/components/SyncStatusIndicator.jsx
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function SyncStatusIndicator() {
   const [status, setStatus] = useState(navigator.onLine ? "online" : "offline");

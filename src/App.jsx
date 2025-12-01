@@ -17,7 +17,6 @@ import AccountRoutes from "../routes/AccountRoutes";
 import AdminJobRoutes from "../routes/AdminJobRoute";
 import AuthRoutes from "../routes/AuthRoutes";
 import BusinessRoutes from "../routes/business/BusinessRoutes";
-import CBTRoutes from "../routes/CBTRoutes";
 import CommunityRoutes from "../routes/CommunityRoutes";
 import { DashboardRoutes } from "../routes/DashboardRoutes";
 import GameRoutes from "../routes/GameRoutes";
@@ -77,7 +76,7 @@ function App() {
             {ProfileRoutes}
             {GameRoutes}
             {AuthRoutes}
-            {CBTRoutes}
+            {/* {CBTRoutes} */}
             {/* {AIRoutes} */}
             {PaymentRoutes}
             {StudentRoutes}
