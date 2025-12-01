@@ -1,7 +1,7 @@
 import { DeleteOutline } from "@mui/icons-material";
 import { IconButton } from "@mui/material";
 import CustomBadge from "../../../components/CustomBadge";
-import { useSchoolProfilesContext } from "../../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
@@ -10,7 +10,7 @@ import toastMessage from "../../../utils/toast";
 export default function AcademicCycleItem({ school, cycle }) {
   const { setSnackBarContext } = useSnackBarContext();
   const { setIsLoading } = useLoadingContext();
-  const { setSchoolProfiles } = useSchoolProfilesContext();
+  const { setSchools } = useSchoolsContext();
 
   const submitRemoveCycle = () => {
     submitRequest({
@@ -24,7 +24,7 @@ export default function AcademicCycleItem({ school, cycle }) {
             isOpen: true,
             message: "Cycle removed",
           }));
-          setSchoolProfiles(response.profiles);
+          setSchools(response.profiles);
         }
       },
       onError: (err) => {

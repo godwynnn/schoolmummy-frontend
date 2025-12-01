@@ -4,12 +4,12 @@ import { useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { AddDepartmentForm } from "./components/AddDepartmentForm";
 import DepartmentItem from "./components/DepartmentItem";
 
 export default function ManageDepartments () {
-  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
+  const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState(null);
   const params = useParams();
   const schoolId = params.sid;
@@ -18,13 +18,13 @@ export default function ManageDepartments () {
   document.title = "Departments - SchoolMummy";
 
   useEffect(() => {
-    if (schoolProfiles) {
+    if (schools) {
       setSchool(
         (_) =>
-          schoolProfiles.find((profile) => profile.id == schoolId)
+          schools.find((profile) => profile.id == schoolId)
       );
     }
-  }, [schoolId, schoolProfiles]);
+  }, [schoolId, schools]);
 
 
   return (
@@ -49,7 +49,7 @@ export default function ManageDepartments () {
                   content: (
                     <AddDepartmentForm
                       school={school}
-                      setSchoolProfiles={setSchoolProfiles}
+                      setSchools={setSchools}
                     />
                   ),
                   title: `Add Department`,

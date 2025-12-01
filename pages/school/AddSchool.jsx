@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { usePlanContext } from "../../contexts/PlanContext";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
@@ -13,7 +13,7 @@ import AddEditSchoolForm from "./components/AddEditSchoolForm";
 
 function AddSchool() {
   const { user } = useUserContext();
-  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
+  const { schools, setSchools } = useSchoolsContext();
   const navigate = useNavigate();
 
   const [addSchoolForm, setAddSchoolForm] = useState({
@@ -46,7 +46,7 @@ function AddSchool() {
             isOpen: true,
             message: "School added",
           }));
-          setSchoolProfiles((_) => response.profiles);
+          setSchools((_) => response.profiles);
           navigate(`/business/school/setup/${response.school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
@@ -60,7 +60,7 @@ function AddSchool() {
   };
 
   const { plan } = usePlanContext();
-  return schoolProfiles != null ? (
+  return schools != null ? (
     <PageUpgradeWrapper
       element={
         <section className="md:p-5 p-2">
@@ -100,7 +100,7 @@ function AddSchool() {
         { name: "premium", limit: -1 },
       ]}
       used={
-        schoolProfiles?.filter((profile) => profile.user.id == user.id)
+        schools?.filter((profile) => profile.user.id == user.id)
           ?.length
       }
     />

@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
 import Button from "../../../components/Button";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
 import { ENDPOINT } from "../../../utils/env";
 import { PUT } from "../../../utils/request";
 import toastMessage from "../../../utils/toast";
 
 function SchoolSettings({ school }) {
-  const { setSchoolProfiles } = useSchoolProfilesContext();
+  const { setSchools } = useSchoolsContext();
   const { setIsLoading } = useLoadingContext();
   
   
@@ -24,8 +24,8 @@ function SchoolSettings({ school }) {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           // toastMessage("success", "School edited successfully");
-          setSchoolProfiles((current) => response.profiles);
-          // navigate(`/business/school//${school.id}`);
+          setSchools((current) => response.profiles);
+          // navigate(`/business/school/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

@@ -1,22 +1,22 @@
 import {
-    Tab,
-    TabPanel,
-    Tabs,
-    TabsBody,
-    TabsHeader,
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import StudentIdCards from "./components/StudentIdCards";
 import TeacherIdCards from "./components/TeacherIdCards";
 
 export default function SchoolIdCards() {
   const { sid: schoolId } = useParams();
   const { isLoading } = useLoadingContext();
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { schools } = useSchoolsContext();
 
   const [school, setSchool] = useState(null);
   const [activeTab, setActiveTab] = useState("teachers");
@@ -24,10 +24,10 @@ export default function SchoolIdCards() {
 
   // Load school
   useEffect(() => {
-    if (schoolProfiles) {
-      setSchool(() => schoolProfiles.find((s) => s.id == schoolId) || null);
+    if (schools) {
+      setSchool(() => schools.find((s) => s.id == schoolId) || null);
     }
-  }, [schoolProfiles, schoolId]);
+  }, [schools, schoolId]);
 
   if (!school)
     return (

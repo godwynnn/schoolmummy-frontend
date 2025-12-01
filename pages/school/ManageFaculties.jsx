@@ -4,12 +4,12 @@ import { useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import AddFacultyForm from "./components/AddFacultyForm";
 import FacultyItem from "./components/FacultyItem";
 
 export default function ManageFaculties () {
-  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
+  const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState(null);
   const params = useParams();
   const schoolId = params.sid;
@@ -18,13 +18,13 @@ export default function ManageFaculties () {
   document.title = "Faculties - SchoolMummy";
 
   useEffect(() => {
-    if (schoolProfiles) {
+    if (schools) {
       setSchool(
         (_) =>
-          schoolProfiles.find((profile) => profile.id == schoolId)
+          schools.find((profile) => profile.id == schoolId)
       );
     }
-  }, [schoolId, schoolProfiles]);
+  }, [schoolId, schools]);
 
 
   return (
@@ -49,7 +49,7 @@ export default function ManageFaculties () {
                   content: (
                     <AddFacultyForm
                       school={school}
-                      setSchoolProfiles={setSchoolProfiles}
+                      setSchools={setSchools}
                     />
                   ),
                   title: `Add Faculty`,

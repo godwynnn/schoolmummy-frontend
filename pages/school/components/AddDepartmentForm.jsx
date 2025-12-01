@@ -8,7 +8,7 @@ import { useModalContext } from "../../../contexts/ModalContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
-export function AddDepartmentForm({ school, setSchoolProfiles }) {
+export function AddDepartmentForm({ school, setSchools }) {
   const [newDepartmentForm, setNewDepartmentForm] = useState({
     name: "",
     faculty: "",
@@ -28,7 +28,7 @@ export function AddDepartmentForm({ school, setSchoolProfiles }) {
       onSuccess: (response) => {
         if (response["status"] == "success") {
           toast.success("Department added");
-          setSchoolProfiles((_) => response.profiles);
+          setSchools((_) => response.profiles);
           setModalStatus(() => ({
             isOpen: false,
             content: "",

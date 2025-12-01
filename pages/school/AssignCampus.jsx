@@ -3,8 +3,8 @@ import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import CustomSelect from "../../components/CustomSelect";
-import { UseCampusesContext } from "../../contexts/business/school//CampusesContext";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { UseCampusesContext } from "../../contexts/business/school/CampusesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { ENDPOINT } from "../../utils/env";
@@ -14,10 +14,10 @@ import toastMessage from "../../utils/toast";
 function AssignCampus() {
   const { user, setUser } = useUserContext();
   const { campuses } = UseCampusesContext();
-  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
+  const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(false);
-  const [teacherSchoolProfile, setTeacherSchoolProfile] = useState(false);
+  const [teacherSchool, setTeacherSchool] = useState(false);
   const params = useParams();
   const teacherId = params.tid;
   const schoolId = params.sid;
@@ -32,36 +32,36 @@ function AssignCampus() {
   console.log(campusesList)
   document.title = 'Assign Campus - SchoolMummy'
   useEffect(() => {
-    if (campuses && teacherSchoolProfile?.teacher_campus_profiles?.length) {
+    if (campuses && teacherSchool?.teacher_campus_profiles?.length) {
       setTeacherCampuses((_) => (
-        teacherSchoolProfile.teacher_campus_profiles?.map((campus) => campus.campus)));
+        teacherSchool.teacher_campus_profiles?.map((campus) => campus.campus)));
     }
-  }, [teacherSchoolProfile, campuses]);
+  }, [teacherSchool, campuses]);
 
   useEffect(() => {
-    if (schoolProfiles) {
+    if (schools) {
       setSchool(
-        () => schoolProfiles.find((school, _) => school?.id == schoolId)
+        () => schools.find((school, _) => school?.id == schoolId)
       );
     }
-  }, [schoolProfiles]);
+  }, [schools]);
 
 
   useEffect(() => {
-    if (teacherSchoolProfile && teacherCampuses) {
+    if (teacherSchool && teacherCampuses) {
       setAssignCampusForm((current) => ({ ...current, campus_ids:teacherCampuses }));
     }
-  }, [teacherSchoolProfile, teacherCampuses]);
+  }, [teacherSchool, teacherCampuses]);
 
   // useEffect(() => {
-  //   if (teacherSchoolProfile) {
-  //     setAssignCampusForm((current) => ({ ...current, teacher_id: teacherSchoolProfile.teacherSchoolProfile }));
+  //   if (teacherSchool) {
+  //     setAssignCampusForm((current) => ({ ...current, teacher_id: teacherSchool.teacherSchool }));
   //   }
-  // }, [teacherSchoolProfile]);
+  // }, [teacherSchool]);
 
   useEffect(() => {
     if (school) {
-            setTeacherSchoolProfile(school.teacher_school_profiles.find((tsp)=>tsp.user.id == teacherId))
+            setTeacherSchool(school.teacher_school_profiles.find((tsp)=>tsp.user.id == teacherId))
 
       let campusesList = [];
       school.campuses
@@ -80,7 +80,7 @@ function AssignCampus() {
     //     params: { teacher_id: teacherId,school_id:schoolId },
     //     setIsLoading,
     //     onSuccess: (response) => {
-    //       setTeacherSchoolProfile(() => response.profile);
+    //       setTeacherSchool(() => response.profile);
     //     },
     //     onError: (err) => {
     //       toastMessage("error", err?.error || "Failed to get teacher profiles");
@@ -119,8 +119,8 @@ function AssignCampus() {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Campus assigned successfully");
-          setSchoolProfiles((current) => response.profiles);
-          navigate(`/business/school/assign/class/${schoolId}/${teacherSchoolProfile.user.id}`);
+          setSchools((current) => response.profiles);
+          navigate(`/business/school/assign/class/${schoolId}/${teacherSchool.user.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -148,7 +148,7 @@ function AssignCampus() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {teacherSchoolProfile && campusesList ? (
+              {teacherSchool && campusesList ? (
                 <form
                   method="post"
                   id="application-form"
@@ -158,23 +158,23 @@ function AssignCampus() {
                 >
                   <div className="">
                     <div className="w-full">
-                      {teacherSchoolProfile.user.avatar ? (
+                      {teacherSchool.user.avatar ? (
                         <img
                           className="md:w-24 md:h-24 h-20 w-20 mx-auto rounded-full"
-                          src={ENDPOINT + teacherSchoolProfile.user.avatar}
-                          alt={teacherSchoolProfile.user.first_name}
+                          src={ENDPOINT + teacherSchool.user.avatar}
+                          alt={teacherSchool.user.first_name}
                         />
                       ) : (
                         <div className="md:w-20 md:h-20 h-16 w-16 rounded-full mx-auto bg-green-200 items-center justify-center flex">
                           <span className="text-4xl">
-                            {teacherSchoolProfile?.user?.first_name[0]}
+                            {teacherSchool?.user?.first_name[0]}
                           </span>
                         </div>
                       )}
 
                       <h2 className="text-center sm:text-2xl font-semibold mt-3">
                         {" "}
-                        {teacherSchoolProfile.user.first_name} {teacherSchoolProfile.user.last_name}
+                        {teacherSchool.user.first_name} {teacherSchool.user.last_name}
                       </h2>
                     </div>
 

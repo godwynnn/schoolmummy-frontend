@@ -5,9 +5,9 @@ import { BusinessLayoutWrapper } from "../../layouts/BusinessLayoutWrapper";
 import TeacherClassRoomLayout from "../../layouts/ClassroomLayout";
 import MarkAttendance from "../../pages/attendance/MarkAttendance";
 
+import BusinessDashboard from "../../pages/business/cbt/BusinessDashboard";
 import ComingSoon from "../../pages/ComingSoon";
 import CompetitionComingSoon from "../../pages/competition/ComingSoon";
-import BusinessDashboard from "../../pages/dashboard/BusinessDashboard";
 import Job from "../../pages/job/Job";
 import PageNotFound from "../../pages/PageNotFound";
 import { AcademicCycleManager } from "../../pages/school/AcademicCycleManager";
@@ -41,7 +41,6 @@ import ManageSchool from "../../pages/school/ManageSchool";
 import School from "../../pages/school/School";
 import SchoolIdCards from "../../pages/school/SchoolIdCards";
 import SchoolInvitation from "../../pages/school/schoolInvitation";
-import SchoolProfile from "../../pages/school/SchoolProfile";
 import Schools from "../../pages/school/Schools";
 import SchoolStudents from "../../pages/school/SchoolStudents";
 import SchoolTeachers from "../../pages/school/SchoolTeachers";
@@ -55,7 +54,7 @@ import Teacher from "../../pages/school/Teacher";
 import { TestTypes } from "../../pages/school/TestTypes";
 import UploadCampusPhoto from "../../pages/school/UploadCampusPhoto";
 import UploadSchoolLogo from "../../pages/school/UploadSchoolLogo";
-import ClassroomRoutes from "../ClassroomRoutes";
+import ClassroomRoutes from "./ClassroomRoutes";
 
 export default (
   <>
@@ -90,7 +89,7 @@ export default (
           <Route path=":id" element={<School />} />
           <Route path="join-request/:id" element={<JoinRequest />} />
           <Route path="edit/:id" element={<EditSchool />} />
-          <Route path="profile/:id" element={<SchoolProfile />} />
+          <Route path="profile/:id" element={<School />} />
           <Route path="setup/:id" element={<SetUpSchool />} />
           <Route path=":scid/student/profile/:stid" element={<Student />} />
           <Route path="teacher/profile/:id" element={<Teacher />} />
@@ -116,7 +115,7 @@ export default (
             element={<SetCampusLocation />}
           />
           <Route
-            path="assign/business/school//:tid"
+            path="assign/business/school/:tid"
             element={<AssignSchool />}
           />
           <Route path="assign/class/:sid/:tid" element={<AssignClass />} />

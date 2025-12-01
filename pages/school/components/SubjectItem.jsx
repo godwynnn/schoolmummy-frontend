@@ -1,6 +1,6 @@
 import { RemoveOutlined } from "@mui/icons-material";
 import { IconButton } from "@mui/material";
-import { useSchoolProfilesContext } from "../../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
@@ -9,7 +9,7 @@ import toastMessage from "../../../utils/toast";
 export function SubjectItem({ school, school_subject }) {
   const { setSnackBarContext } = useSnackBarContext();
   const { setIsLoading } = useLoadingContext();
-  const { setSchoolProfiles } = useSchoolProfilesContext();
+  const { setSchools } = useSchoolsContext();
 
   const submitRemoveSubject = () => {
     submitRequest({
@@ -23,7 +23,7 @@ export function SubjectItem({ school, school_subject }) {
             isOpen: true,
             message: "Subject removed",
           }));
-          setSchoolProfiles(response.profiles);
+          setSchools(response.profiles);
         }
       },
       onError: (err) => {

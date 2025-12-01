@@ -4,7 +4,7 @@ import CircularLoading from "../CircularLoading";
 import SearchInput from "../SearchInput";
 import StudentItem from "./StudentItem";
 
-function Students({ students, campus, schoolProfile }) {
+function Students({ students, campus, school }) {
   const [filteredStudents, setFilteredStudents] = useState(
     students.map((student, _) => ({ ...student.user, ...student }))
   );
@@ -13,7 +13,7 @@ function Students({ students, campus, schoolProfile }) {
       {campus && (
         <div className="mt-5">
           {/* <UpgradeWrapper
-            defaultPlan={schoolProfile?.plan}
+            defaultPlan={school?.plan}
             used={students?.length}
             text={"Upgrade now to add more students"}
             limits={[

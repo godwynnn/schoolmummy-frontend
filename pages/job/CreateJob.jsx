@@ -4,14 +4,14 @@ import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import Input from "../../components/Input";
 import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 
 function CreateJob() {
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { schools } = useSchoolsContext();
   const { user } = useUserContext();
   const [campusesList, setCampusesList] = useState([]);
   const navigate = useNavigate();
@@ -75,7 +75,7 @@ function CreateJob() {
   useEffect(() => {
     if (createJobForm.school) {
       setSubjectsList((current) =>
-        schoolProfiles
+        schools
           .find((sp) => sp.id == createJobForm.school)
           .subjects.map((subject) => ({
             value: subject.id,
@@ -100,7 +100,7 @@ function CreateJob() {
   useEffect(() => {
     if (createJobForm.school) {
       setCampusesList(() =>
-        schoolProfiles
+        schools
           .find((sp) => sp.id == createJobForm.school)
           .campuses.map((campus, _) => ({
             value: campus.id,
@@ -175,7 +175,7 @@ function CreateJob() {
                       id={"school"}
                       value={createJobForm.school}
                       title={"Select school"}
-                      options={schoolProfiles?.map((sp) => ({
+                      options={schools?.map((sp) => ({
                         value: sp.id,
                         title: sp.name,
                       }))}

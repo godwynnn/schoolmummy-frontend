@@ -4,14 +4,14 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import CustomSelect from "../../../components/CustomSelect";
 import Input from "../../../components/Input";
-import { useSchoolProfilesContext } from "../../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
 const CreateClassTest = () => {
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { schools } = useSchoolsContext();
   const { setIsLoading } = useLoadingContext();
   const [selectedAcademicCycle, setSelectedAcademicCycle] = useState("");
   const { setSnackBarContext } = useSnackBarContext();
@@ -50,12 +50,12 @@ const CreateClassTest = () => {
   useEffect(() => {
     if (form.school) {
       const campus =
-        schoolProfiles.find((s) => s.id === form.school)?.campuses || [];
+        schools.find((s) => s.id === form.school)?.campuses || [];
       setCampusOptions(campus.map((c) => ({ title: c.name, value: c.id })));
     } else {
       setCampusOptions([]);
     }
-  }, [form.school, schoolProfiles]);
+  }, [form.school, schools]);
 
 
 
@@ -137,7 +137,7 @@ const CreateClassTest = () => {
           label="School"
           name="school"
           options={
-            schoolProfiles?.map((s) => ({ title: s.name, value: s.id })) || []
+            schools?.map((s) => ({ title: s.name, value: s.id })) || []
           }
           value={form.school}
           onChange={(val) =>
@@ -161,7 +161,7 @@ const CreateClassTest = () => {
           label="Class"
           name="class"
           options={
-            schoolProfiles
+            schools
               ?.find((s) => s.id === form.school)
               ?.classes.map((cls) => ({ title: cls.name, value: cls.id })) || []
           }
@@ -186,7 +186,7 @@ const CreateClassTest = () => {
           value={form.subject}
           onChange={(val) => setForm((p) => ({ ...p, subject: val }))}
           options={
-            schoolProfiles
+            schools
               ?.find((s) => s.id === form.school)
               ?.subjects.map((sub) => ({ title: sub.name, value: sub.id })) || []
           }
@@ -198,7 +198,7 @@ const CreateClassTest = () => {
           label="Academic Cycle"
           name="academic_cycle"
           options={
-            schoolProfiles
+            schools
               ?.find((s) => s.id === form.school)
               ?.academic_cycles?.map((cycle) => ({
                 title: `${cycle.name} ${cycle.session?.name || ""}`,
@@ -217,7 +217,7 @@ const CreateClassTest = () => {
           value={form.test_type}
           onChange={(val) => setForm((p) => ({ ...p, test_type: val }))}
           options={
-            schoolProfiles
+            schools
               ?.find((s) => s.id === form.school)
               ?.test_types.map((sub) => ({ title: sub.name, value: sub.id })) || []
           }

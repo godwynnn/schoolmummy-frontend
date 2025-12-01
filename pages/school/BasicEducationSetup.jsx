@@ -4,14 +4,14 @@ import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import Input from "../../components/Input";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
 import { PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 
 function BasicEducationSetup() {
-  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
+  const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState(false);
   const params = useParams();
   const schoolId = params.id;
@@ -152,10 +152,10 @@ function BasicEducationSetup() {
   const [editSchoolForm, setEditSchoolForm] = useState(null);
   console.log(editSchoolForm)
   useEffect(() => {
-    if (schoolProfiles) {
-      setSchool((_) => schoolProfiles.find((school) => school.id == schoolId));
+    if (schools) {
+      setSchool((_) => schools.find((school) => school.id == schoolId));
     }
-  }, [schoolId, schoolProfiles]);
+  }, [schoolId, schools]);
 
   useEffect(() => {
     if (school) {
@@ -211,7 +211,7 @@ function BasicEducationSetup() {
             isOpen: true,
             message: "Settings saved",
           }));
-          setSchoolProfiles((current) => response.profiles);
+          setSchools((current) => response.profiles);
           navigate(`/business/school/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

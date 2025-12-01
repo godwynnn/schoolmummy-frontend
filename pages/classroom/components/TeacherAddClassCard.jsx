@@ -1,17 +1,17 @@
 import { Plus, Users } from "lucide-react";
 import toast from "react-hot-toast";
-import { useSchoolProfilesContext } from "../../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
-function TeacherAddClassCard({ classroom, cls, teacherSchoolProfile, setClassroom }) {
+function TeacherAddClassCard({ classroom, cls, teacherSchool, setClassroom }) {
   const { setIsLoading } = useLoadingContext();
   const { setSnackBarContext } = useSnackBarContext();
   const { setModalStatus } = useModalContext();
-  const {schoolProfiles} = useSchoolProfilesContext()
+  const {schools} = useSchoolsContext()
 
   const submitAddClass = () => {
     submitRequest({
@@ -53,7 +53,7 @@ function TeacherAddClassCard({ classroom, cls, teacherSchoolProfile, setClassroo
           {cls.class.name}
         </p>
         <p className="text-xs text-gray-600 text-ellipsis ">
-          {schoolProfiles?.find((sp)=>sp.id == cls.school).campuses?.find((c)=>c.id == cls.campus)?.name} - {schoolProfiles?.find((sp)=>sp.id == cls.school).name}
+          {schools?.find((sp)=>sp.id == cls.school).campuses?.find((c)=>c.id == cls.campus)?.name} - {schools?.find((sp)=>sp.id == cls.school).name}
         </p>
       </div>
       <div className="flex justify-between items-center gap-2" >

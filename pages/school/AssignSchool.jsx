@@ -3,9 +3,9 @@ import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import CustomSelect from "../../components/CustomSelect";
-import { UseClassesContext } from "../../contexts/business/school//ClassesContext";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
-import { useTeacherSchoolProfilesContext } from "../../contexts/business/school//TeacherSchoolProfilesContext";
+import { UseClassesContext } from "../../contexts/business/school/ClassesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
+import { useTeacherSchoolProfilesContext } from "../../contexts/business/school/TeacherSchoolProfilesContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
 import { useUserContext } from "../../contexts/UserContext";
@@ -20,7 +20,7 @@ function AssignSchool() {
   } = useModalContext();
 
   const { user, setUser } = useUserContext();
-  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
+  const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState('');
   const [campus, setCampus] = useState(false);
   const [teacher, setTeacher] = useState(false);
@@ -40,20 +40,20 @@ function AssignSchool() {
   });
 
   useEffect(() => {
-    if (schoolProfiles) {
+    if (schools) {
       let schoolList = [];
-      schoolProfiles.map((school, _) =>
+      schools.map((school, _) =>
         schoolList.push({ value: school.id, title: school.name })
       );
       setSchoolList(() => ({ options: schoolList }));
     }
-  }, [schoolProfiles]);
+  }, [schools]);
 
   useEffect(() => {
     if (assignSchoolForm.school_id) {
       setCampusesList(() => ({ options: [] }));
       let campusesList = [];
-      schoolProfiles
+      schools
         .filter((school, _) => school.id == assignSchoolForm.school_id)[0]
         .campuses.map((campus, _) =>
           campusesList.push({ value: campus.id, title: campus.name })
@@ -96,12 +96,12 @@ function AssignSchool() {
   }, [teachers]);
 
   useEffect(() => {
-    if (schoolProfiles && teacher) {
+    if (schools && teacher) {
       setSchool(
-        () => schoolProfiles.filter((school, _) => school.id == teacher.school)[0]
+        () => schools.filter((school, _) => school.id == teacher.school)[0]
       );
     }
-  }, [schoolProfiles]);
+  }, [schools]);
 
   useEffect(() => {
     if (teacher) {
@@ -143,7 +143,7 @@ function AssignSchool() {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "School assigned successfully");
-          setSchoolProfiles((current) => response.profiles);
+          setSchools((current) => response.profiles);
           navigate(`/assign/campus/${school.id}/${teacher.user.id}`,{replace:true});
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

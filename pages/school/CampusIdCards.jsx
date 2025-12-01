@@ -1,22 +1,22 @@
 import {
-    Tab,
-    TabPanel,
-    Tabs,
-    TabsBody,
-    TabsHeader,
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import StudentIdCards from "./components/StudentIdCards";
 import TeacherIdCards from "./components/TeacherIdCards";
 
 export default function CampusIdCards() {
   const { sid: schoolId, cid: campusId } = useParams();
   const { isLoading } = useLoadingContext();
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { schools } = useSchoolsContext();
 
   const [school, setSchool] = useState(null);
   const [campus, setCampus] = useState(null);
@@ -25,10 +25,10 @@ export default function CampusIdCards() {
 
   // Load school
   useEffect(() => {
-    if (schoolProfiles) {
-      setSchool(() => schoolProfiles.find((s) => s.id == schoolId) || null);
+    if (schools) {
+      setSchool(() => schools.find((s) => s.id == schoolId) || null);
     }
-  }, [schoolProfiles, schoolId]);
+  }, [schools, schoolId]);
 
   // Load campus
   useEffect(() => {

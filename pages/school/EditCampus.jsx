@@ -1,7 +1,7 @@
 import { CircularProgress } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
@@ -15,7 +15,7 @@ function EditCampus() {
     setModalStatus,
   } = useModalContext();
   const { setSnackBarContext } = useSnackBarContext();
-  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
+  const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(null);
   const params = useParams();
@@ -37,13 +37,13 @@ function EditCampus() {
   }, [campus]);
 
   useEffect(() => {
-    if (schoolProfiles) {
+    if (schools) {
       setSchool(
         (_) =>
-          schoolProfiles.find((profile) => profile?.id == schoolId)
+          schools.find((profile) => profile?.id == schoolId)
       );
     }
-  }, [schoolProfiles]);
+  }, [schools]);
 
   useEffect(() => {
     if (school) {
@@ -73,7 +73,7 @@ function EditCampus() {
             isOpen: true,
             message: "Campus edited",
           }));
-          setSchoolProfiles((current) => response.profiles);
+          setSchools((current) => response.profiles);
           navigate(`/business/school/campus/${schoolId}/${campusId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

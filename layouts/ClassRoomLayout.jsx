@@ -1,13 +1,13 @@
 import {
-    CreditCardOutlined,
-    PersonOutline,
+  CreditCardOutlined,
+  PersonOutline,
 } from "@mui/icons-material";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "react-toastify/dist/ReactToastify.css";
 import ClassRoomLayoutContainer from "../components/ClassRoomLayoutContainer";
 import Header from "../components/Header";
-import { SchoolProfilesContextProvider } from "../contexts/business/school//SchoolProfilesContext";
+import { SchoolsContextProvider } from "../contexts/business/school/schoolsContext";
 import { useUserContext } from "../contexts/UserContext";
 import { menuItems } from "../utils/menuItems";
 
@@ -26,13 +26,13 @@ function ClassroomLayout() {
     { title: "Billing", icon: CreditCardOutlined, to: "/account/billing" },
   ];
   return (
-    <SchoolProfilesContextProvider>
+    <SchoolsContextProvider>
       <ClassRoomLayoutContainer
         menuItems={menuItems("main")}
         Header={Header}
         userAccountMenuItems={userAccountMenuItems}
       />
-    </SchoolProfilesContextProvider>
+    </SchoolsContextProvider>
   );
 }
 

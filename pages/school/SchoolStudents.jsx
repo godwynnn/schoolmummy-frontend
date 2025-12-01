@@ -4,11 +4,11 @@ import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import SearchInput from "../../components/SearchInput";
 import { usePlanContext } from "../../contexts/PlanContext";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import StudentItem from "./components/StudentItem";
 
 export default function SchoolStudents() {
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { schools } = useSchoolsContext();
   const [school, setSchool] = useState(null);
   const { plan } = usePlanContext();
   const params = useParams();
@@ -16,10 +16,10 @@ export default function SchoolStudents() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (schoolProfiles) {
-      setSchool(() => schoolProfiles.find((s) => s.id == schoolId) || "");
+    if (schools) {
+      setSchool(() => schools.find((s) => s.id == schoolId) || "");
     }
-  }, [schoolProfiles, schoolId]);
+  }, [schools, schoolId]);
   const [filteredStudents, setFilteredStudents] = useState([]);
 
   useEffect(() => {

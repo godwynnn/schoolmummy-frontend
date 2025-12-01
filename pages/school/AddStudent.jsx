@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
 import { submitRequest } from "../../utils/submitRequest";
@@ -9,7 +9,7 @@ import toastMessage from "../../utils/toast";
 import { AddEditStudentForm } from "./components/AddEditStudentForm";
 
 function AddStudent() {
-  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
+  const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(false);
   const params = useParams();
@@ -28,12 +28,12 @@ function AddStudent() {
   });
 
   useEffect(() => {
-    if (schoolProfiles) {
+    if (schools) {
       setSchool((_) =>
-        schoolProfiles.find((profile) => profile?.id == schoolId)
+        schools.find((profile) => profile?.id == schoolId)
       );
     }
-  }, [school, schoolProfiles]);
+  }, [school, schools]);
 
   useEffect(() => {
     if (school) {
@@ -45,7 +45,7 @@ function AddStudent() {
         campus: campus?.id,
       }));
     }
-  }, [school, schoolProfiles, campus, campusId]);
+  }, [school, schools, campus, campusId]);
 
   const navigate = useNavigate();
 
@@ -83,7 +83,7 @@ function AddStudent() {
             isOpen: true,
             message: "Student added",
           }));
-          setSchoolProfiles((current) => response.profiles);
+          setSchools((current) => response.profiles);
           navigate(`/business/school/${school?.id}/student/profile/${response.student_school_profile.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

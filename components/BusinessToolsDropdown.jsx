@@ -2,12 +2,12 @@ import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import { Building2, ChevronDown, Plus, School2, Users2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useClassroomContext } from "../contexts/business/school/ClassroomsContext";
-import { useSchoolProfilesContext } from "../contexts/business/school/SchoolProfilesContext";
+import { useSchoolsContext } from "../contexts/business/school/SchoolsContext";
 import CircularLoading from "./CircularLoading";
 import TwoIcons from "./TwoIcons";
 
 export default function BusinessToolsDropdown() {
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { schools } = useSchoolsContext();
   const { classrooms, getClassrooms } = useClassroomContext();
 
   const menus = [
@@ -67,9 +67,9 @@ export default function BusinessToolsDropdown() {
                 </p>
                 <div className="mt-2">
                   <ul>
-                    {schoolProfiles != null ? (
-                      schoolProfiles.length ? (
-                        schoolProfiles.slice(0, 2).map((school) => (
+                    {schools != null ? (
+                      schools.length ? (
+                        schools.slice(0, 2).map((school) => (
                           <li>
                             <Link
                               onClick={close}

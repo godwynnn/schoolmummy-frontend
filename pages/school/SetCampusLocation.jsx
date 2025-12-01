@@ -5,7 +5,7 @@ import Button from "../../components/Button";
 import InfoCard from "../../components/InfoCard";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { GEOAPIFY_KEY } from "../../utils/env";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
@@ -15,7 +15,7 @@ function SetCampusLocation() {
   const params = useParams();
   const schoolId = params.sid;
   const campusId = params.cid;
-  const { setSchoolProfiles } = useSchoolProfilesContext();
+  const { setSchools } = useSchoolsContext();
   const [isMobile, setIsMobile] = useState(false);
   document.title = `Update Campus Location - SchoolMummy`;
 
@@ -133,7 +133,7 @@ function SetCampusLocation() {
       onSuccess: (response) => {
         setIsLoading(false);
         toastMessage("success", "Campus Location updated successfully");
-        setSchoolProfiles(() => response.profiles);
+        setSchools(() => response.profiles);
         navigate(`/business/school/campus/${schoolId}/${campusId}`);
       },
       onError: (error) => {

@@ -7,7 +7,7 @@ import CircularLoading from "../../components/CircularLoading";
 import CustomSelect from "../../components/CustomSelect";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 import AttendanceItem from "./components/AttendanceItem";
@@ -15,9 +15,9 @@ import AttendanceItem from "./components/AttendanceItem";
 export default function MarkAttendance() {
   const { setConfirmStatus } = useConfirmContext();
   const {isLoading, setIsLoading } = useLoadingContext();
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { schools } = useSchoolsContext();
 
-  const [teacherSchoolProfiles, setTeacherSchoolProfiles] = useState([]);
+  const [teacherSchools, setTeacherSchools] = useState([]);
   const [campuses, setCampuses] = useState([]);
   const [campusesList, setCampusesList] = useState([]);
   const [selectedCampus, setSelectedCampus] = useState(null);
@@ -46,7 +46,7 @@ export default function MarkAttendance() {
       url: "/academy/teacher-school-profile",
       method: "GET",
       setIsLoading,
-      onSuccess: (response) => setTeacherSchoolProfiles(response.profiles),
+      onSuccess: (response) => setTeacherSchools(response.profiles),
       onError: (err) =>
         toastMessage(err?.error || "Failed to get teacher profiles"),
     });
@@ -54,20 +54,20 @@ export default function MarkAttendance() {
 
   // Map teacher profiles to campuses
   useEffect(() => {
-    if (teacherSchoolProfiles.length && schoolProfiles?.length) {
-      const mappedCampuses = teacherSchoolProfiles.flatMap((profile) => {
-        const schoolProfile = schoolProfiles.find(
+    if (teacherSchools.length && schools?.length) {
+      const mappedCampuses = teacherSchools.flatMap((profile) => {
+        const school = schools.find(
           (sp) => sp.id === profile.school
         );
         return (
           profile.teacher_campus_profiles.map((tcp) =>
-            schoolProfile?.campuses.find((cp) => cp.id === tcp.campus)
+            school?.campuses.find((cp) => cp.id === tcp.campus)
           ) || []
         );
       });
       setCampuses(mappedCampuses.filter(Boolean));
     }
-  }, [teacherSchoolProfiles, schoolProfiles]);
+  }, [teacherSchools, schools]);
 
 
   // Build select options

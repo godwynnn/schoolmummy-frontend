@@ -12,9 +12,9 @@ function ClassroomCard({ classroom }) {
       <Link to={`/classroom/${classroom?.id}`} className="text-black block lg:p-6 p-5 ">
         <div className="flex flex-col gap-1">
           <p className="flex items-center gap-2 flex-wrap">
-            {classroom?.name} {user.id == classroom.user.id && <CustomBadge text={'Admin'} />}
+            {classroom?.name} 
           </p>
-         
+         {user.id == classroom.user.id && <CustomBadge className={'absolute top-2 right-2'} text={'Admin'} />}
           {/* <UsersIcon className="text-green-400" width={20} /> */}
         </div>
         <div className="flex flex-row gap-5 justify-items-center justify-between">

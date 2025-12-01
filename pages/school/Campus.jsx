@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../components/CircularLoading";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useUserContext } from "../../contexts/UserContext";
 import AdminCampusUI from "./components/AdminCampusUI";
 import CampusTools from "./components/CampusTools";
@@ -13,7 +13,7 @@ import Teachers from "./components/Teachers";
 
 function Campus() {
   const { ref } = useResizeObserver();
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { schools } = useSchoolsContext();
   const [school, setSchool] = useState(null);
   const [campus, setCampus] = useState(null);
   const [teachers, setTeachers] = useState(null);
@@ -25,10 +25,10 @@ function Campus() {
 
   // load school -> campus -> teachers
   useEffect(() => {
-    if (schoolProfiles) {
-      setSchool(() => schoolProfiles.find((s) => s.id == schoolId) || null);
+    if (schools) {
+      setSchool(() => schools.find((s) => s.id == schoolId) || null);
     }
-  }, [schoolProfiles, schoolId]);
+  }, [schools, schoolId]);
 
   useEffect(() => {
     if (school) {
@@ -60,15 +60,15 @@ function Campus() {
 
   const [data, setData] = useState(null);
   const [activeTab, setActiveTab] = useState(""); // empty until data ready
-  const [teacherSchoolProfile, setTeacherSchoolProfile] = useState(null);
+  const [teacherSchool, setTeacherSchool] = useState(null);
   // build tab data when we have campus (keeps your styling/content)
   useEffect(() => {
-    if (schoolProfiles) {
-      setTeacherSchoolProfile(
-        () => schoolProfiles.find((s) => s.id == schoolId) || ""
+    if (schools) {
+      setTeacherSchool(
+        () => schools.find((s) => s.id == schoolId) || ""
       );
     }
-  }, [schoolProfiles, schoolId]);
+  }, [schools, schoolId]);
 
   // useEffect(() => {
   //   submitRequest({
@@ -101,7 +101,7 @@ function Campus() {
                 teacherCampusProfile.teacher_class_profiles?.map((teacherClassProfile) => (
                   <ClassCard
                     key={teacherClassProfile.id}
-                    schoolProfile={teacherSchoolProfile}
+                    school={teacherSchool}
                     teacherCampusProfile={teacherCampusProfile}
                     teacherClassProfile={teacherClassProfile}
                   />
@@ -140,7 +140,7 @@ function Campus() {
     }
 
     setData(baseTabs);
-  }, [campus, teachers, school, teacherCampusProfile, teacherSchoolProfile]);
+  }, [campus, teachers, school, teacherCampusProfile, teacherSchool]);
 
   // Sync URL -> activeTab when the tab list (data) is ready OR location.search changes
 

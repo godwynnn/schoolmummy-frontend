@@ -1,7 +1,7 @@
 // routes/MainRoutes.jsx
 import { Route } from "react-router-dom";
+import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import AssignmentSubmissions from "../pages/classroom/AssignmentSubmissions";
-import ClassroomCbtHome from "../pages/classroom/cbt/ClassroomCBTHome";
 import CompetitionList from "../pages/classroom/cbt/components/CompetitionList";
 import CompetitionQuestions from "../pages/classroom/cbt/components/CompetitionQuestions";
 import OrganizationManagement from "../pages/classroom/cbt/components/OrganizationManagement";
@@ -12,12 +12,14 @@ import CreateCompetitionTest from "../pages/classroom/cbt/CreateCompetitionTest"
 import CreateTestPage from "../pages/classroom/cbt/CreateTestPage";
 import CreatorTestDetails from "../pages/classroom/cbt/CreatorTestDetails";
 import PreviewTest from "../pages/classroom/cbt/PreviewTest";
+import Tests from "../pages/classroom/cbt/Tests";
 import Classroom from "../pages/classroom/Classroom";
 import Classrooms from "../pages/classroom/Classrooms";
 import CreateAssignment from "../pages/classroom/CreateAssignment";
 import CreateClassroom from "../pages/classroom/CreateClassroom";
 import CreateTopic from "../pages/classroom/CreateTopic";
 import EditAssignment from "../pages/classroom/EditAssignment";
+import Study from "../pages/classroom/Study";
 import SubmissionDetails from "../pages/classroom/SubmissionDetails";
 import TeacherAssignmentDetails from "../pages/classroom/TeacherAssignmentDetails";
 import PageNotFound from "../pages/PageNotFound";
@@ -25,16 +27,21 @@ import PageNotFound from "../pages/PageNotFound";
 
 const ClassroomRoutes = (
   <Route>
+      <Route path="/" element={<MainLayoutWrapper />}>
+    
     <Route path="classrooms" element={<Classrooms />}></Route>
     <Route path="classroom">
-      <Route path="classroom/:clid">
+      <Route path=":clid">
+                  <Route path="tests" element={<Tests />} />
+      <Route path="study" element={<Study />} />
         <Route path="cbt">
           {/* ✅ Default Home Page */}
-          <Route index element={<ClassroomCbtHome />} />
+          {/* <Route index element={<ClassroomCbtHome />} /> */}
 
           {/* ✅ Create and Manage Tests */}
           {/* <Route path="create" element={<CreateTest />} /> */}
           {/* <Route path="tests" element={<TestList />} /> */}
+          
           <Route path="test/:id" element={<CreatorTestDetails />} />
           {/* Preview Created test */}
           <Route path="test/preview/:id" element={<PreviewTest />} />
@@ -86,6 +93,7 @@ const ClassroomRoutes = (
         path="assignment/:asid/submissions/:stid"
         element={<AssignmentSubmissions />}
       />
+    </Route>
     </Route>
   </Route>
 );

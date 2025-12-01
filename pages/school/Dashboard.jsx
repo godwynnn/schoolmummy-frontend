@@ -1,12 +1,12 @@
 import {
-    BuildingOfficeIcon,
+  BuildingOfficeIcon,
 } from "@heroicons/react/24/outline";
 import CircularLoading from "../../components/CircularLoading";
 import OverviewCard from "../../components/OverviewCard";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 
 function Dashboard() {
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { schools } = useSchoolsContext();
 
   // useEffect(()=>{
   //   getSchools()
@@ -21,12 +21,12 @@ document.title = 'Dashboard - SchoolMummy'
       </div>
       <div className="mt-10">
 
-      {schoolProfiles != null ? schoolProfiles && (
+      {schools != null ? schools && (
             <div className="flex flex-wrap flex-row gap-5 w-full">
           <OverviewCard
             title={"Schools"}
             Icon={BuildingOfficeIcon}
-            number={schoolProfiles.length}
+            number={schools.length}
           />
         </div>
       ) : (

@@ -4,7 +4,7 @@ import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useUserContext } from "../../contexts/UserContext";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 
@@ -15,7 +15,7 @@ export default function SchoolInvitation() {
   const navigate = useNavigate();
   const params = useParams();
   const invitationId = params.iid;
-  const { setSchoolProfiles } = useSchoolProfilesContext();
+  const { setSchools } = useSchoolsContext();
 
   document.title = "Invitation - SchoolMummy";
 
@@ -49,7 +49,7 @@ export default function SchoolInvitation() {
             action === "accept" ? "accepted" : "rejected"
           } successfully`
         );
-        setSchoolProfiles(response.profiles);
+        setSchools(response.profiles);
 
         if (response.is_accepted) {
           navigate(`/business/school/${invitation.school.id}`);

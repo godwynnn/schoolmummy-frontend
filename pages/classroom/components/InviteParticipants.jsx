@@ -8,7 +8,7 @@ import { POST } from "../../../utils/request";
 import toastMessage from "../../../utils/toast";
 import TeacherAddClassCard from "./TeacherAddClassCard";
 
-function InviteParticipants({ classroom, teacherSchoolProfiles, setClassroom }) {
+function InviteParticipants({ classroom, teacherSchools, setClassroom }) {
   const { setModalStatus } = useModalContext();
   const [inviteParticipantForm, setInviteParticipantForm] = useState({
     classroom_id: classroom.id,
@@ -73,9 +73,9 @@ function InviteParticipants({ classroom, teacherSchoolProfiles, setClassroom }) 
             From your classrooms
           </p>
           <div className="mt-5">
-            {teacherSchoolProfiles?.map((profile) =>
+            {teacherSchools?.map((profile) =>
               profile.teacher_class_profiles.map((cls) => (
-                <TeacherAddClassCard cls={cls} teacherSchoolProfile={profile} key={cls.id} classroom={classroom} setClassroom={setClassroom} />
+                <TeacherAddClassCard cls={cls} teacherSchool={profile} key={cls.id} classroom={classroom} setClassroom={setClassroom} />
               ))
             )}
           </div>

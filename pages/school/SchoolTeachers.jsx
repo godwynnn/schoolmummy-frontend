@@ -4,23 +4,23 @@ import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import SearchInput from "../../components/SearchInput";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import InviteTeacher from "./components/InviteTeacher";
 import TeacherItem from "./components/TeacherItem";
 
 
 export default function SchoolTeachers() {
   const { setModalStatus } = useModalContext();
-    const { schoolProfiles } = useSchoolProfilesContext();
+    const { schools } = useSchoolsContext();
     const [school, setSchool] = useState(null);
     const params = useParams();
     const schoolId = params.sid;
   
     useEffect(() => {
-      if (schoolProfiles) {
-        setSchool(() => schoolProfiles.find((s) => s.id == schoolId) || "");
+      if (schools) {
+        setSchool(() => schools.find((s) => s.id == schoolId) || "");
       }
-    }, [schoolProfiles, schoolId]);
+    }, [schools, schoolId]);
 
     const [filteredTeachers, setFilteredTeachers] = useState([]);
     const [filteredTeachersData, setFilteredTeachersData] = useState([]);

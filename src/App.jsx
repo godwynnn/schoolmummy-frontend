@@ -17,6 +17,7 @@ import AccountRoutes from "../routes/AccountRoutes";
 import AdminJobRoutes from "../routes/AdminJobRoute";
 import AuthRoutes from "../routes/AuthRoutes";
 import BusinessRoutes from "../routes/business/BusinessRoutes";
+import ClassroomRoutes from "../routes/ClassroomRoutes";
 import CommunityRoutes from "../routes/CommunityRoutes";
 import { DashboardRoutes } from "../routes/DashboardRoutes";
 import GameRoutes from "../routes/GameRoutes";
@@ -67,7 +68,7 @@ function App() {
             </Route>
             {AccountRoutes}
             {BusinessRoutes}
-            {/* {ClassroomRoutes} */}
+            {ClassroomRoutes}
             {AdminJobRoutes}
             {JobRoutes}
             {CommunityRoutes}

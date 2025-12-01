@@ -3,19 +3,19 @@ import { useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 import TeacherProfile from "./components/TeacherProfile";
 
 function Teacher() {
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { schools } = useSchoolsContext();
   const [school, setSchool] = useState(null);
-  const [teacherSchoolProfile, setTeacherSchoolProfile] = useState(null);
+  const [teacherSchool, setTeacherSchool] = useState(null);
   const params = useParams();
   const teacherId = params.id;
   const schoolId = params.sid;
-  document.title = `${teacherSchoolProfile?.user.first_name} ${teacherSchoolProfile?.user.first_name} - SchoolMummy`;
+  document.title = `${teacherSchool?.user.first_name} ${teacherSchool?.user.first_name} - SchoolMummy`;
   const { setIsLoading } = useLoadingContext();
 
     useEffect(() => {
@@ -25,7 +25,7 @@ function Teacher() {
         params: { teacher_id: teacherId,school_id:schoolId },
         setIsLoading,
         onSuccess: (response) => {
-          setTeacherSchoolProfile(() => response.profile);
+          setTeacherSchool(() => response.profile);
         },
         onError: (err) => {
           toastMessage("error", err?.error || "Failed to get teacher profiles");
@@ -36,10 +36,10 @@ function Teacher() {
 
 
   useEffect(() => {
-    if (schoolProfiles) {
-      setSchool((_) => schoolProfiles.find((school) => school.id == schoolId));
+    if (schools) {
+      setSchool((_) => schools.find((school) => school.id == schoolId));
     }
-  }, [schoolProfiles]);
+  }, [schools]);
 
   const { ref, width, height } = useResizeObserver();
   const [activeTab, setActiveTab] = useState(0);
@@ -48,10 +48,10 @@ function Teacher() {
       <div className="">
         <p className="text-2xl font-semibold">Teacher</p>
       </div>
-      {teacherSchoolProfile && school && schoolProfiles ? (
+      {teacherSchool && school && schools ? (
         <div className="">
           <TeacherProfile
-            teacherSchoolProfile={teacherSchoolProfile}
+            teacherSchool={teacherSchool}
             school={school}
           />
         </div>

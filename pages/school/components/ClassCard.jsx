@@ -4,12 +4,12 @@ import { useUserContext } from "../../../contexts/UserContext";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function ClassCard({
-  schoolProfile,
+  school,
   cls,
   teacherCampusProfile,
   classProfile,
   campus,
-  school,
+  schoolProfile,
   isEClass,
 }) {
   const { user } = useUserContext();

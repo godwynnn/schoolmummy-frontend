@@ -7,8 +7,8 @@ import { Provider } from "react-redux";
 import { customMTTheme } from "../components/CustomMTTheme.js";
 import { customTheme } from "../components/CustomMUITheme";
 import AIChatContextProvider from "../contexts/ai/AIChatContext.jsx";
-import { SchoolProfilesContextProvider } from "../contexts/business/school//SchoolProfilesContext.jsx";
 import { ClassroomContextProvider } from "../contexts/business/school/ClassroomsContext.jsx";
+import { SchoolsContextProvider } from "../contexts/business/school/schoolsContext.jsx";
 import { ClassesContextProvider } from "../contexts/ClassesContext.jsx";
 import { ConfirmContextProvider } from "../contexts/ConfirmDialogContext.jsx";
 import { DashboardContextProvider } from "../contexts/DashboardContext.jsx";
@@ -33,7 +33,7 @@ createRoot(document.getElementById("root")).render(
         <UserContextProvider>
         <TokenContextProvider>
           <TestTypesContextProvider>
-            <SchoolProfilesContextProvider>
+            <SchoolsContextProvider>
               <DashboardContextProvider>
                 <InvoicesContextProvider>
                   <SubjectsContextProvider>
@@ -63,7 +63,7 @@ createRoot(document.getElementById("root")).render(
                   </SubjectsContextProvider>
                 </InvoicesContextProvider>
               </DashboardContextProvider>
-            </SchoolProfilesContextProvider>
+            </SchoolsContextProvider>
           </TestTypesContextProvider>
           </TokenContextProvider>
         </UserContextProvider>

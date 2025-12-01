@@ -5,32 +5,32 @@ import { useUserContext } from "../UserContext";
 
 
 
-const SchoolProfilesContext = createContext()
-export const useSchoolProfilesContext = () => useContext(SchoolProfilesContext)
-export const SchoolProfilesContextProvider = ({ children }) => {
+const SchoolsContext = createContext()
+export const useSchoolsContext = () => useContext(SchoolsContext)
+export const SchoolsContextProvider = ({ children }) => {
     const { user } = useUserContext()
-    const [schoolProfiles, setSchoolProfiles] = useState(null)
+    const [schools, setSchools] = useState(null)
 
-    const getSchoolProfiles = async () => {
+    const getSchools = async () => {
         GET({ url: '/academy/profiles' }).then((response)=>{
 
             if (response.status == 'success') {
-                setSchoolProfiles(() => response.profiles)
+                setSchools(() => response.profiles)
             }
         })
     }
 
     useEffect(() => {
         if (user && user.is_teacher) {
-            getSchoolProfiles()
+            getSchools()
         }
     }, [user])
 
     return (
-        <SchoolProfilesContext.Provider value=
-            {{ schoolProfiles, setSchoolProfiles }}
+        <SchoolsContext.Provider value=
+            {{ schools, setSchools }}
         >
             {children}
-        </SchoolProfilesContext.Provider>
+        </SchoolsContext.Provider>
     )
 }

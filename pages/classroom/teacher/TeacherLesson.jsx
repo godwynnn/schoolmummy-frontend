@@ -12,11 +12,9 @@ import Sidebar from "../components/Sidebar"; // same Sidebar used by StudentLess
 import TeacherMainPanel from "../components/TeacherMainPanel"; // below
 import TopicForm from "../components/TopicForm";
 
-export default function TeacherLesson({ classroom, setClassroom }) {
+export default function TeacherLesson({ classroom, setClassroom, lesson, mobileOpen, setMobileOpen }) {
   const { id: classroomId } = classroom;
   const { setModalStatus } = useModalContext();
-  const [lesson, setLesson] = useState(classroom.lesson);
-  console.log(classroom);
 
   const [topics, setTopics] = useState(lesson?.topics || []);
   const [profile, setProfile] = useState(null);
@@ -33,7 +31,6 @@ export default function TeacherLesson({ classroom, setClassroom }) {
   const [collapsedGroups, setCollapsedGroups] = useState({});
 
   // mobile sidebar
-  const [mobileOpen, setMobileOpen] = useState(false);
 
   // lightbox
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -44,11 +41,11 @@ export default function TeacherLesson({ classroom, setClassroom }) {
 
   // initial load: keep topics in sync with incoming lesson
   useEffect(() => {
-    setTopics(classroom.lesson?.topics || []);
+    setTopics(lesson?.topics || []);
     // reset collapse map when topics change (keep them collapsed by default)
     setCollapsedTopics(
       Object.fromEntries(
-        (classroom.lesson?.topics || []).map((t) => [t.id, true])
+        (lesson?.topics || []).map((t) => [t.id, true])
       )
     );
     setCollapsedGroups({});
@@ -56,7 +53,7 @@ export default function TeacherLesson({ classroom, setClassroom }) {
     setActiveTopic(null);
     setActiveModule(null);
     fetchProfile();
-  }, [classroom]);
+  }, [lesson]);
 
   const fetchProfile = () => {
     submitRequest({
@@ -129,6 +126,7 @@ export default function TeacherLesson({ classroom, setClassroom }) {
       title: "Edit Topic",
       content: (
         <TopicForm
+          lesson={lesson}
           classroom={classroom}
           topic={topic}
           setClassroom={setClassroom}
@@ -187,7 +185,7 @@ export default function TeacherLesson({ classroom, setClassroom }) {
               },
             }))
           }
-          model={'topics'}
+          model={"topics"}
           object={topic}
         />
       ),
@@ -223,7 +221,7 @@ export default function TeacherLesson({ classroom, setClassroom }) {
         groupModules={groupModules}
       />
 
-      <main className="flex-1 overflow-y-auto h-screen pb-40">
+      <main className="flex-1 overflow-y-auto h-screen pb-40 w-full">
         <TeacherMainPanel
           classroom={classroom}
           setClassroom={setClassroom}

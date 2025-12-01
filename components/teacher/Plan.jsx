@@ -2,7 +2,7 @@ import { CheckCircle, CheckCircleOutline } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useUserContext } from "../../contexts/UserContext";
-import { usePlanContext } from "../../contexts/business/school//AdminPlanContext";
+import { usePlanContext } from "../../contexts/business/school/AdminPlanContext";
 import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 import Button from "../Button";

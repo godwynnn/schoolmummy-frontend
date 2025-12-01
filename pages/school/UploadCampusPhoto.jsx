@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Button from "../../components/Button";
 import InputFileUpload from "../../components/InputFileUpload";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { submitRequest } from "../../utils/submitRequest";
@@ -10,7 +10,7 @@ import toastMessage from "../../utils/toast";
 
 function UploadCampusPhoto() {
   const { user } = useUserContext();
-  const { setSchoolProfiles } = useSchoolProfilesContext();
+  const { setSchools } = useSchoolsContext();
   const navigate = useNavigate();
   const { state } = useLocation();
 
@@ -34,7 +34,7 @@ function UploadCampusPhoto() {
       setIsLoading,
       onSuccess: (response) => {
         toastMessage("success", "Photo uploaded successfully");
-        setSchoolProfiles(() => response.profiles);
+        setSchools(() => response.profiles);
         navigate(`/business/school/campus/${state.school_id}/${state.campus_id}`);
       },
       onError: (response) => {

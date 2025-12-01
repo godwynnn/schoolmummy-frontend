@@ -5,13 +5,13 @@ import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import Input from "../../components/Input";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
-import { useSectionsContext } from "../../contexts/business/school//SectionsContext";
+import { useSectionsContext } from "../../contexts/business/school/ectionsContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 
 function OtherSchoolSetup() {
-  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
+  const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState(false);
   const params = useParams();
   const schoolId = params.id;
@@ -64,13 +64,13 @@ function OtherSchoolSetup() {
   });
 
   useEffect(() => {
-    if (schoolProfiles) {
+    if (schools) {
       setSchool(
         (_) =>
-          schoolProfiles.find((school) => school.id == schoolId)
+          schools.find((school) => school.id == schoolId)
       );
     }
-  }, [schoolId, schoolProfiles]);
+  }, [schoolId, schools]);
 
   useEffect(() => {
     if (sections) {
@@ -132,7 +132,7 @@ function OtherSchoolSetup() {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "School edited successfully");
-          setSchoolProfiles((current) => response.profiles);
+          setSchools((current) => response.profiles);
           navigate(`/business/school/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
