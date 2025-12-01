@@ -17,8 +17,8 @@ import {
   fetchQuestions,
   syncQuestions,
   updateQuestion
-} from "../../../src/services/questionService";
-import { submitRequest } from "../../../utils/submitRequest";
+} from "../../../../src/services/questionService";
+import { submitRequest } from "../../../../utils/submitRequest";
 
 
 export default function QuestionBank({ testId = 1 }) {

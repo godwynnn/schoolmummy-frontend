@@ -2,13 +2,13 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import CustomSelect from "../../components/CustomSelect";
-import Input from "../../components/Input";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSnackBarContext } from "../../contexts/SnackBarContext";
-import { submitRequest } from "../../utils/submitRequest";
-import toastMessage from "../../utils/toast";
+import CustomSelect from "../../../components/CustomSelect";
+import Input from "../../../components/Input";
+import { useSchoolProfilesContext } from "../../../contexts/business/school//SchoolProfilesContext";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { useSnackBarContext } from "../../../contexts/SnackBarContext";
+import { submitRequest } from "../../../utils/submitRequest";
+import toastMessage from "../../../utils/toast";
 
 const CreateClassTest = () => {
   const { schoolProfiles } = useSchoolProfilesContext();

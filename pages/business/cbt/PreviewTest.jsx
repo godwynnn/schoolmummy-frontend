@@ -17,8 +17,8 @@ import {
   deleteQuestion,
   syncQuestions,
   createAIQuestion,
-} from "../../src/services/questionService";
-import { submitRequest } from "../../utils/submitRequest";
+} from "../../../src/services/questionService";
+import { submitRequest } from "../../../utils/submitRequest";
 import { useParams } from "react-router-dom";
 
 

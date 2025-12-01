@@ -1,8 +1,8 @@
 // src/pages/cbt/CreatorTestDetails/TestSettings.jsx
 import React, { useState, useEffect } from "react";
 import { toast } from "react-hot-toast";
-import Input from "../../components/Input";
-import CustomSelect from "../../components/CustomSelect";
+import CustomSelect from "../../../components/CustomSelect";
+import Input from "../../../components/Input";
 
 const TestSettings = ({ test, onUpdate, onDelete }) => {
   const [form, setForm] = useState(test || {});

@@ -2,8 +2,8 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { toast } from "react-hot-toast";
-import Input from "../../components/Input";
-import CustomSelect from "../../components/CustomSelect";
+import Input from "../../../components/Input";
+import CustomSelect from "../../../components/CustomSelect";
 
 const CreateCompetitionTest = () => {
   const [loading, setLoading] = useState(false);

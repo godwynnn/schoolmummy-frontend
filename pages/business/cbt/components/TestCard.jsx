@@ -1,4 +1,4 @@
-import { formatDateTime } from "../../../utils/DateTimeFormat"
+import { formatDateTime } from "../../../../utils/DateTimeFormat"
 import { useNavigate } from "react-router-dom"
 export default function TestCard({tests}) {
   const navigate=useNavigate()

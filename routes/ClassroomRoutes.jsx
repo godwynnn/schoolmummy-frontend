@@ -11,7 +11,18 @@ import EditAssignment from "../pages/classroom/EditAssignment";
 import SubmissionDetails from "../pages/classroom/SubmissionDetails";
 import TeacherAssignmentDetails from "../pages/classroom/TeacherAssignmentDetails";
 import PageNotFound from "../pages/PageNotFound";
-
+import TestList from "../pages/business/cbt/components/TestList";
+import CreatorTestDetails from "../pages/business/cbt/CreatorTestDetails";
+import PreviewTest from "../pages/business/cbt/PreviewTest";
+import CreateTestPage from "../pages/business/cbt/CreateTestPage";
+import CreateClassTest from "../pages/business/cbt/CreateClassTest";
+import CreateCompetitionTest from "../pages/business/cbt/CreateCompetitionTest";
+import OrganizationManagement from "../pages/business/cbt/components/OrganizationManagement";
+import RegisterCompetition from "../pages/business/cbt/components/RegisterCompetition";
+import StartTest from "../pages/business/cbt/components/StartTest";
+// import { createTest } from "../src/services/cbtService";
+import CompetitionList from "../pages/business/cbt/components/CompetitionList";
+import CompetitionQuestions from "../pages/business/cbt/components/CompetitionQuestions";
 
 const ClassroomRoutes = (
   <Route>
@@ -23,7 +34,7 @@ const ClassroomRoutes = (
           <Route index element={<CbtHome />} />
 
           {/* ✅ Create and Manage Tests */}
-          <Route path="create" element={<CreateTes />} />
+          {/* <Route path="create" element={<CreateTest />} /> */}
           <Route path="tests" element={<TestList />} />
           <Route path="test/:id" element={<CreatorTestDetails />} />
           {/* Preview Created test */}
@@ -45,7 +56,7 @@ const ClassroomRoutes = (
           <Route path="register/:id" element={<RegisterCompetition />} />
 
           {/* ✅ Competitions */}
-          <Route path="competitions" element={<CompetitionsList />} />
+          <Route path="competitions" element={<CompetitionList />} />
           <Route
             path="competition/:id/questions"
             element={<CompetitionQuestions />}

@@ -9,7 +9,7 @@ import TestSettings from "../cbt/TestSettings";
 import {
   updateQuestion,
   deleteQuestion,
-} from "../../src/services/questionService";
+} from "../../../src/services/questionService";
 
 const tabs = [
   { id: 0, title: "Question Bank" },

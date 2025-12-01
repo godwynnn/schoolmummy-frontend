@@ -2,20 +2,21 @@ import React from "react";
 import { Route, useNavigate } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
 import CBTWrapper from "../layouts/CBTWrapper";
-import CbtHome from "../pages/cbt/CBTHome";
+import CbtHome from "../pages/business/cbt/CBTHome";
 import PageNotFound from "../pages/PageNotFound";
-import TestForm from "../pages/cbt/components/TestForm";
-import TestList from "../pages/cbt/components/TestList";
-import StartTest from "../pages/cbt/components/StartTest";
-import RegisterCompetition from "../pages/cbt/components/RegisterCompetition";
-import OrganizationManagement from "../pages/cbt/components/OrganizationManagement";
-import CreatorTestDetails from "../pages/cbt/CreatorTestDetails";
-import CompetitionQuestions from "../pages/cbt/components/CompetitionQuestions";
-import CompetitionsList from "../pages/cbt/components/CompetitionList";
-import CreateTestPage from "../pages/cbt/CreateTestPage";
-import CreateClassTest from "../pages/cbt/CreateClassTest";
-import CreateCompetitionTest from "../pages/cbt/CreateCompetitionTest";
-import PreviewTest from "../pages/cbt/PreviewTest";
+import TestForm from "../pages/business/cbt/components/TestForm";
+import TestList from "../pages/business/cbt/components/TestList";
+import StartTest from "../pages/business/cbt/components/StartTest";
+import RegisterCompetition from "../pages/business/cbt/components/RegisterCompetition";
+import OrganizationManagement from "../pages/business/cbt/components/OrganizationManagement";
+import CreatorTestDetails from "../pages/business/cbt/CreatorTestDetails";
+import CompetitionQuestions from "../pages/business/cbt/components/CompetitionQuestions";
+import CompetitionsList from "../pages/business/cbt/components/CompetitionList";
+import CreateTestPage from "../pages/business/cbt/CreateTestPage";
+import CreateClassTest from "../pages/business/cbt/CreateClassTest";
+import CreateCompetitionTest from "../pages/business/cbt/CreateCompetitionTest";
+import PreviewTest from "../pages/business/cbt/PreviewTest";
+
 
 // ✅ Inline wrapper so navigation works inside routes
 function TestFormWithNav() {

@@ -9,11 +9,11 @@ import {
   XCircle,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { fetchCompetitionQuestions, fetchCompetitionDetails } from "../../../src/services/questionService";
+import { fetchCompetitionQuestions, fetchCompetitionDetails } from "../../../../src/services/questionService";
 import { toast } from "react-hot-toast";
-import { submitRequest } from "../../../utils/submitRequest";
+import { submitRequest } from "../../../../utils/submitRequest";
 import { useDispatch,useSelector } from "react-redux";
-import { TestAction } from "../../../src/reducer/reducer";
+import { TestAction } from "../../../../src/reducer/reducer";
 
 const CompetitionQuestions = () => {
   const { id } = useParams();
