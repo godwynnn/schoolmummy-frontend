@@ -16,7 +16,6 @@ export default function MediaForm({
   const { setModalStatus } = useModalContext();
   const { isLoading, setIsLoading } = useLoadingContext();
   const [files, setFiles] = useState([]);
-  console.log(object)
   /** -----------------------------
    * FORM STATE
    ----------------------------- */

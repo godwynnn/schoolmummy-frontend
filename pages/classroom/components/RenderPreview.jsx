@@ -25,7 +25,7 @@ export default function RenderPreview({ fileUrl }) {
 
   if (isImage) {
     return (
-      <div className="border rounded-md overflow-hidden bg-gray-50">
+      <div className="border border-gray-200 rounded-md overflow-hidden bg-gray-50">
         <img src={url} alt={filename} className="w-full h-36 object-cover" />
         <div className="p-2 text-xs text-center truncate">{filename}</div>
       </div>
@@ -34,7 +34,7 @@ export default function RenderPreview({ fileUrl }) {
 
   if (isVideo) {
     return (
-      <div className="border rounded-md overflow-hidden bg-black">
+      <div className="border border-gray-200 rounded-md overflow-hidden bg-black">
         <video controls className="w-full h-40 object-cover">
           <source src={url} />
           Your browser does not support the video tag.
@@ -46,7 +46,7 @@ export default function RenderPreview({ fileUrl }) {
 
   if (isAudio) {
     return (
-      <div className="border rounded-md p-3 bg-gray-50">
+      <div className="border border-gray-200 rounded-md p-3 bg-gray-50">
         <div className="flex items-center gap-3">
           <FileText size={20} />
           <div className="flex-1">
@@ -62,7 +62,7 @@ export default function RenderPreview({ fileUrl }) {
 
   // pdf or other document
   return (
-    <div className="border rounded-md p-3 bg-gray-50 flex items-center gap-3">
+    <div className="border border-gray-200 rounded-md p-3 bg-gray-50 flex items-center gap-3">
       <File size={20} />
       <div className="flex-1">
         <a href={url} target="_blank" rel="noreferrer" className="text-sm font-medium underline">

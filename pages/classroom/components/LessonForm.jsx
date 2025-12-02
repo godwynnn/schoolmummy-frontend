@@ -17,7 +17,7 @@ export default function LessonForm({ classroom, setClassroom, lesson }) {
     title: lesson?.title || "",
     description: lesson?.description || "",
     classroom_id: classroom?.id,
-    lesson_id: lesson?.id || null,
+    id: lesson?.id || null,
   });
 
   const handleChange = (field, value) => {

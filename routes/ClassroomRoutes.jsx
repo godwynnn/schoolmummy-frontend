@@ -14,7 +14,6 @@ import CreatorTestDetails from "../pages/classroom/cbt/CreatorTestDetails";
 import PreviewTest from "../pages/classroom/cbt/PreviewTest";
 import Tests from "../pages/classroom/cbt/Tests";
 import Classroom from "../pages/classroom/Classroom";
-import Classrooms from "../pages/classroom/Classrooms";
 import CreateAssignment from "../pages/classroom/CreateAssignment";
 import CreateClassroom from "../pages/classroom/CreateClassroom";
 import CreateTopic from "../pages/classroom/CreateTopic";
@@ -23,6 +22,7 @@ import Study from "../pages/classroom/Study";
 import SubmissionDetails from "../pages/classroom/SubmissionDetails";
 import TeacherAssignmentDetails from "../pages/classroom/TeacherAssignmentDetails";
 import PageNotFound from "../pages/PageNotFound";
+import Classrooms from "../pages/students/Classrooms";
 
 
 const ClassroomRoutes = (

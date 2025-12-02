@@ -11,15 +11,15 @@ import CreateCompetitionTest from "../../pages/classroom/cbt/CreateCompetitionTe
 import CreateTestPage from "../../pages/classroom/cbt/CreateTestPage";
 import CreatorTestDetails from "../../pages/classroom/cbt/CreatorTestDetails";
 import PreviewTest from "../../pages/classroom/cbt/PreviewTest";
-import Tests from "../../pages/classroom/cbt/Tests";
 import Classroom from "../../pages/classroom/Classroom";
 import Classrooms from "../../pages/classroom/Classrooms";
 import CreateAssignment from "../../pages/classroom/CreateAssignment";
 import CreateClassroom from "../../pages/classroom/CreateClassroom";
 import CreateTopic from "../../pages/classroom/CreateTopic";
 import EditAssignment from "../../pages/classroom/EditAssignment";
-import Study from "../../pages/classroom/Study";
 import SubmissionDetails from "../../pages/classroom/SubmissionDetails";
+import ManageLessons from "../../pages/classroom/teacher/ManageLessons";
+import ManageTests from "../../pages/classroom/teacher/ManageTests";
 import TeacherAssignmentDetails from "../../pages/classroom/TeacherAssignmentDetails";
 import PageNotFound from "../../pages/PageNotFound";
 
@@ -29,8 +29,10 @@ const ClassroomRoutes = (
     <Route path="classroom">
       <Route path=":clid">
         <Route index element={<Classroom />} />
-        <Route path="study" element={<Study />} />
-        <Route path="tests" element={<Tests />} />
+        <Route path="manage">
+          <Route path="lessons" element={<ManageLessons />} />
+          <Route path="tests" element={<ManageTests />} />
+        </Route>
         <Route path="cbt">
           {/* ✅ Default Home Page */}
           {/* <Route index element={<ClassroomCbtHome />} /> */}

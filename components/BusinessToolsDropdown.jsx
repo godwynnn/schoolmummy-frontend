@@ -49,7 +49,7 @@ export default function BusinessToolsDropdown() {
     <Popover className={""}>
       <PopoverButton className="cursor-pointer hover:text-gray-900 rounded-md text-sm flex items-center justify-items-center outline-0">
         <div className="">
-          <p className="p-2 rounded-xl flex gap-1 items-center justify-center hover:bg-gray-200 font-medium">
+          <p className="p-2 px-3 text-sm rounded-xl flex gap-1 items-center justify-center hover:bg-gray-100 font-medium">
             Business <ChevronDown size={18} />
           </p>
         </div>

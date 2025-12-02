@@ -1,7 +1,13 @@
 import { FileArchive, FileAudio, FileText, Trash2 } from "lucide-react";
+import { useState } from "react";
 import { ENDPOINT } from "../utils/env";
+import AttachmentLightbox from "./AttachmentLightbox";
 
-export default function MediaGrid({ media = [], endpoint = ENDPOINT, onDelete }) {
+export default function MediaGrid({
+  media = [],
+  endpoint = ENDPOINT,
+  onDelete,
+}) {
   const getFileUrl = (m) => endpoint + m.file;
 
   const getFileExtension = (filename) => {
@@ -9,23 +15,31 @@ export default function MediaGrid({ media = [], endpoint = ENDPOINT, onDelete })
     return parts.length > 1 ? parts.pop().toLowerCase() : "";
   };
 
-  const isImage = (url) =>
-    /\.(jpg|jpeg|png|webp|gif|bmp|svg)$/i.test(url);
+  const isImage = (url) => /\.(jpg|jpeg|png|webp|gif|bmp|svg)$/i.test(url);
 
-  const isVideo = (url) =>
-    /\.(mp4|mov|avi|webm|mkv)$/i.test(url);
+  const isVideo = (url) => /\.(mp4|mov|avi|webm|mkv)$/i.test(url);
 
-  const isAudio = (url) =>
-    /\.(mp3|wav|ogg|aac|m4a)$/i.test(url);
+  const isAudio = (url) => /\.(mp3|wav|ogg|aac|m4a)$/i.test(url);
 
   const getIcon = (ext) => {
-    if (["pdf"].includes(ext)) return <FileText size={32} className="text-red-600" />;
-    if (["doc", "docx"].includes(ext)) return <FileText size={32} className="text-blue-600" />;
-    if (["ppt", "pptx"].includes(ext)) return <FileText size={32} className="text-orange-500" />;
-    if (["xls", "xlsx"].includes(ext)) return <FileText size={32} className="text-green-600" />;
-    if (["zip", "rar", "7z"].includes(ext)) return <FileArchive size={32} className="text-gray-700" />;
+    if (["pdf"].includes(ext))
+      return <FileText size={32} className="text-red-600" />;
+    if (["doc", "docx"].includes(ext))
+      return <FileText size={32} className="text-blue-600" />;
+    if (["ppt", "pptx"].includes(ext))
+      return <FileText size={32} className="text-orange-500" />;
+    if (["xls", "xlsx"].includes(ext))
+      return <FileText size={32} className="text-green-600" />;
+    if (["zip", "rar", "7z"].includes(ext))
+      return <FileArchive size={32} className="text-gray-700" />;
     return <FileText size={32} className="text-gray-500" />;
   };
+
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
+  const imagesOnly = media
+    .filter((m) => isImage(getFileUrl(m)))
+    .map((m) => getFileUrl(m));
 
   return (
     <div>
@@ -52,6 +66,11 @@ export default function MediaGrid({ media = [], endpoint = ENDPOINT, onDelete })
                   <img
                     src={fileUrl}
                     alt={m.file}
+                    onClick={() => {
+                      const index = imagesOnly.indexOf(fileUrl);
+                      setLightboxIndex(index);
+                      setLightboxOpen(true);
+                    }}
                     className="h-full w-full object-cover"
                   />
                 )}
@@ -87,17 +106,29 @@ export default function MediaGrid({ media = [], endpoint = ENDPOINT, onDelete })
               </div>
 
               {/* DELETE BUTTON */}
-              <button
-                type="button"
-                onClick={() => onDelete(m.id)}
-                className="absolute top-2 right-2 bg-white/80 p-1 rounded-full shadow cursor-pointer"
-              >
-                <Trash2 size={16} className="text-red-600" />
-              </button>
+              {onDelete && (
+                <button
+                  type="button"
+                  onClick={() => onDelete(m.id)}
+                  className="absolute top-2 right-2 bg-white/80 p-1 rounded-full shadow cursor-pointer"
+                >
+                  <Trash2 size={16} className="text-red-600" />
+                </button>
+              )}
             </div>
           );
         })}
       </div>
+
+      {/* Lightbox */}
+      {lightboxOpen && (
+  <AttachmentLightbox
+    isOpen={lightboxOpen}
+    onClose={() => setLightboxOpen(false)}
+    src={imagesOnly}
+    index={lightboxIndex}
+  />
+)}
     </div>
   );
 }

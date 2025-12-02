@@ -70,7 +70,7 @@ function InviteParticipants({ classroom, teacherSchools, setClassroom }) {
         </div>
         <div className="mt-10">
           <p className="text-gray-600 font-medium text-sm px-2">
-            From your classrooms
+            From your classes
           </p>
           <div className="mt-5">
             {teacherSchools?.map((profile) =>

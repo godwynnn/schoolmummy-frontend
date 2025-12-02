@@ -4,6 +4,7 @@ import { ENDPOINT } from "../../../utils/env";
 import { submitRequest } from "../../../utils/submitRequest";
 
 import AttachmentLightbox from "../../../components/AttachmentLightbox";
+import CircularLoading from "../../../components/CircularLoading";
 import { useModalContext } from "../../../contexts/ModalContext";
 import groupModules from "../../../utils/groupModules";
 import MediaForm from "../components/MediaForm";
@@ -12,12 +13,23 @@ import Sidebar from "../components/Sidebar"; // same Sidebar used by StudentLess
 import TeacherMainPanel from "../components/TeacherMainPanel"; // below
 import TopicForm from "../components/TopicForm";
 
-export default function TeacherLesson({ classroom, setClassroom, lesson, mobileOpen, setMobileOpen }) {
+export default function TeacherLesson({
+  classroom,
+  setClassroom,
+  lessonId,
+  mobileOpen,
+  setMobileOpen,
+}) {
   const { id: classroomId } = classroom;
   const { setModalStatus } = useModalContext();
 
-  const [topics, setTopics] = useState(lesson?.topics || []);
   const [profile, setProfile] = useState(null);
+  const [lesson, setLesson] = useState();
+  const [topics, setTopics] = useState([]);
+
+  useEffect(() => {
+    if (classroom) setLesson(classroom.lessons.find((l) => l.id == lessonId));
+  }, [classroom, lessonId]);
 
   // navigation state (same shape as StudentLesson)
   const [activeTab, setActiveTab] = useState("overview"); // overview | topic | module
@@ -44,9 +56,7 @@ export default function TeacherLesson({ classroom, setClassroom, lesson, mobileO
     setTopics(lesson?.topics || []);
     // reset collapse map when topics change (keep them collapsed by default)
     setCollapsedTopics(
-      Object.fromEntries(
-        (lesson?.topics || []).map((t) => [t.id, true])
-      )
+      Object.fromEntries((lesson?.topics || []).map((t) => [t.id, true]))
     );
     setCollapsedGroups({});
     setActiveTab("overview");
@@ -200,8 +210,11 @@ export default function TeacherLesson({ classroom, setClassroom, lesson, mobileO
 
   return (
     <div className="flex min-h-screen">
+      {
+        lesson != null ?
+        <>
       <Sidebar
-        lesson={lesson}
+        lessonId={lessonId}
         classroom={classroom}
         setClassroom={setClassroom}
         topics={topics}
@@ -221,11 +234,11 @@ export default function TeacherLesson({ classroom, setClassroom, lesson, mobileO
         groupModules={groupModules}
       />
 
-      <main className="flex-1 overflow-y-auto h-screen pb-40 w-full">
+      <main className="flex-1 overflow-y-auto h-screen pb-72 w-full">
         <TeacherMainPanel
           classroom={classroom}
           setClassroom={setClassroom}
-          lesson={lesson}
+          lessonId={lessonId}
           activeTab={activeTab}
           activeTopic={activeTopic}
           activeModule={activeModule}
@@ -240,6 +253,10 @@ export default function TeacherLesson({ classroom, setClassroom, lesson, mobileO
           ENDPOINT={ENDPOINT}
         />
       </main>
+        </>
+        :
+        <CircularLoading />
+      }
 
       {lightboxOpen && (
         <AttachmentLightbox

@@ -8,7 +8,7 @@ function Classrooms() {
   const { classrooms, setClassrooms } = useClassroomContext();
   const { isLoading, setIsLoading } = useLoadingContext();
   const { user } = useUserContext();
-  console.log(classrooms)
+  document.title = 'Classrooms - SchoolMummy'
   return (
     <section className="p-2">
       <div className="container pb-3 ">

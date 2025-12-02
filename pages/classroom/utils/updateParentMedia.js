@@ -1,17 +1,25 @@
 /**
- * Updates media for any parent object in the classroom state.
+ * Updates media for any parent object inside classroom state.
  *
- * @param {Function} setClassroom - React state setter
- * @param {String} parentType - "topic", "module", etc.
- * @param {String|Number} parentId - ID of the parent object
- * @param {Array} newMedia - Newly uploaded media array
+ * @param {Function} setClassroom
+ * @param {"topic"|"module"} parentType
+ * @param {String|Number} parentId
+ * @param {Array} newMedia
  */
-export default function updateParentMedia(setClassroom, parentType, parentId, newMedia) {
+export default function updateParentMedia(
+  setClassroom,
+  parentType,
+  parentId,
+  newMedia
+) {
   setClassroom((prev) => ({
     ...prev,
-    lesson: {
-      ...prev.lesson,
-      topics: prev.lesson.topics.map((topic) => {
+
+    lessons: prev.lessons.map((lesson) => ({
+      ...lesson,
+
+      topics: lesson.topics.map((topic) => {
+        // Update topic media
         if (parentType === "topic" && topic.id === parentId) {
           return {
             ...topic,
@@ -19,12 +27,16 @@ export default function updateParentMedia(setClassroom, parentType, parentId, ne
           };
         }
 
+        // Update module media
         if (parentType === "module") {
           return {
             ...topic,
             modules: topic.modules?.map((module) =>
               module.id === parentId
-                ? { ...module, media: [...(module.media || []), ...newMedia] }
+                ? {
+                    ...module,
+                    media: [...(module.media || []), ...newMedia],
+                  }
                 : module
             ),
           };
@@ -32,6 +44,6 @@ export default function updateParentMedia(setClassroom, parentType, parentId, ne
 
         return topic;
       }),
-    },
+    })),
   }));
 }
