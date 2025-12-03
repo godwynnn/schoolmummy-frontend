@@ -1,6 +1,6 @@
 import { IconButton } from "@mui/material";
 import { MinusCircle } from "lucide-react";
-import { useSchoolProfilesContext } from "../../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
@@ -9,7 +9,7 @@ import toastMessage from "../../../utils/toast";
 export default function TestTypeItem({ school, test }) {
   const { setSnackBarContext } = useSnackBarContext();
   const { setIsLoading } = useLoadingContext();
-  const { setSchoolProfiles } = useSchoolProfilesContext();
+  const { setSchools } = useSchoolsContext();
 
   const submitRemoveTest= () => {
     submitRequest({
@@ -23,7 +23,7 @@ export default function TestTypeItem({ school, test }) {
             isOpen: true,
             message: "Test removed",
           }));
-          setSchoolProfiles(response.profiles);
+          setSchools(response.profiles);
         }
       },
       onError: (err) => {

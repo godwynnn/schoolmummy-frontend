@@ -1,7 +1,7 @@
 // src/modules/cbt/pages/CompetitionListWrapper.jsx
-import React, { useState } from "react";
-import CompetitionList from "./components/CompetitionList";
+import { useState } from "react";
 import CompetitionForm from "./components/CompetitionForm";
+import CompetitionList from "./components/CompetitionList";
 
 export default function CompetitionListWrapper() {
   const [showForm, setShowForm] = useState(false);

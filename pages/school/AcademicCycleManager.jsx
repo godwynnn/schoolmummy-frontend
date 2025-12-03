@@ -4,13 +4,13 @@ import { useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { submitRequest } from "../../utils/submitRequest";
 import AcademicCycleItem from "./components/AcademicCycleItem";
 import { AddCycleForm } from "./components/AddCycleForm";
 
 export const AcademicCycleManager = () => {
-  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
+  const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState(null);
   const params = useParams();
   const schoolId = params.sid;
@@ -19,13 +19,13 @@ export const AcademicCycleManager = () => {
   document.title = "Academic Cycle - SchoolMummy";
 
   useEffect(() => {
-    if (schoolProfiles) {
+    if (schools) {
       setSchool(
         (_) =>
-          schoolProfiles.find((profile) => profile.id == schoolId)
+          schools.find((profile) => profile.id == schoolId)
       );
     }
-  }, [schoolId, schoolProfiles]);
+  }, [schoolId, schools]);
 
   const handleRename = async (cls) => {
     const newName = prompt("Enter new cycle name:", cls.name);
@@ -80,7 +80,7 @@ export const AcademicCycleManager = () => {
                   content: (
                     <AddCycleForm
                       school={school}
-                      setSchoolProfiles={setSchoolProfiles}
+                      setSchools={setSchools}
                     />
                   ),
                   title: `Add ${school.academic_cycle || 'Academic Cycle'} `,

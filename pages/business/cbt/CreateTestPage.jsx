@@ -12,7 +12,7 @@ export default function CreateTestPage() {
       desc: "Design and assign tests for your classrooms with flexible settings.",
       icon: ClipboardList,
       bg: "from-teal-400 to-teal-600",
-      path: "/cbt/create-class-test",
+      path: "../../cbt/create-class-test",
       delay: 0.1,
     },
     {
@@ -20,7 +20,7 @@ export default function CreateTestPage() {
       desc: "Host inter-school or public competitions for participants.",
       icon: Trophy,
       bg: "from-teal-400 to-teal-600",
-      path: "/cbt/create/competition",
+      path: "../../cbt/create/competition",
       delay: 0.2,
     },
   ];

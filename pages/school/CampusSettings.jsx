@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 
 function CampusSettings() {
   const params = useParams();
@@ -10,17 +10,17 @@ function CampusSettings() {
   const campusId = params.cid;
   const [school, setSchool] = useState(null);
   const [campus, setCampus] = useState(null);
-  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
+  const { schools, setSchools } = useSchoolsContext();
 
   document.title = "Campus Settings - SchoolMummy";
   useEffect(() => {
-    if (schoolProfiles) {
+    if (schools) {
       setSchool(
         (_) =>
-          schoolProfiles.find((profile) => profile?.id == schoolId)
+          schools.find((profile) => profile?.id == schoolId)
       );
     }
-  }, [schoolProfiles]);
+  }, [schools]);
 
   useEffect(() => {
     if (school) {

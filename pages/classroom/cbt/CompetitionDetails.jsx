@@ -1,13 +1,13 @@
 // src/modules/cbt/pages/CompetitionDetails.jsx
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import QuestionEditor from "../../pages/cbt/QuestionEditor";
 import {
-  getCompetition,
-  getCompetitionQuestions,
   createCompetitionQuestion,
   deleteCompetitionQuestion,
+  getCompetition,
   getCompetitionParticipants,
+  getCompetitionQuestions,
 } from "../../src/services/cbtService";
-import QuestionEditor from "../../pages/cbt/QuestionEditor";
 
 export default function CompetitionDetails({ match }) {
   const id = match?.params?.id || window.location.pathname.split("/").pop();

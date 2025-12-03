@@ -4,13 +4,13 @@ import { useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { submitRequest } from "../../utils/submitRequest";
 import AddSessionsForm from "./components/AddSessionsForm";
 import SessionItem from "./components/SessionItem";
 
 export const SessionsManager = () => {
-  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
+  const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState(null);
   const params = useParams();
   const schoolId = params.sid;
@@ -19,13 +19,13 @@ export const SessionsManager = () => {
   document.title = "Sessions - SchoolMummy";
 
   useEffect(() => {
-    if (schoolProfiles) {
+    if (schools) {
       setSchool(
         (_) =>
-          schoolProfiles.find((profile) => profile.id == schoolId)
+          schools.find((profile) => profile.id == schoolId)
       );
     }
-  }, [schoolId, schoolProfiles]);
+  }, [schoolId, schools]);
 
   const handleRename = async (cls) => {
     const newName = prompt("Enter new session name:", cls.name);
@@ -80,7 +80,7 @@ export const SessionsManager = () => {
                   content: (
                     <AddSessionsForm
                       school={school}
-                      setSchoolProfiles={setSchoolProfiles}
+                      setSchools={setSchools}
                     />
                   ),
                   title: "Add Session",

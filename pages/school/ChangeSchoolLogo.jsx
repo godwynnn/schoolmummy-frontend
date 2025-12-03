@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import InputFileUpload from "../../components/InputFileUpload";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { ENDPOINT } from "../../utils/env";
@@ -12,7 +12,7 @@ import toastMessage from "../../utils/toast";
 function ChangeSchoolLogo() {
   document.title = "Upload Logo - SchoolMummy";
   const { user, setUser } = useUserContext();
-  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
+  const { schools, setSchools } = useSchoolsContext();
   const navigate = useNavigate();
   const param = useParams();
   const schoolId = param.sid;
@@ -25,12 +25,12 @@ function ChangeSchoolLogo() {
   const [school, setSchool] = useState(null);
 
   useEffect(() => {
-    if (schoolProfiles) {
+    if (schools) {
       setSchool(
-        () => schoolProfiles.find((s) => s.id == schoolId) || ""
+        () => schools.find((s) => s.id == schoolId) || ""
       );
     }
-  }, [schoolProfiles, schoolId]);
+  }, [schools, schoolId]);
   const submitChangeSchoolLogoForm = async (e) => {
     setIsLoading(() => true);
     e.preventDefault();
@@ -50,7 +50,7 @@ function ChangeSchoolLogo() {
 
         if (response["status"] == "success") {
           toastMessage("success", "Logo uploaded successfully");
-          setSchoolProfiles((current) => response.profiles);
+          setSchools((current) => response.profiles);
           navigate(`/business/school/${schoolId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

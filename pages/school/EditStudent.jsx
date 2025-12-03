@@ -4,7 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { submitRequest } from "../../utils/submitRequest";
 import { AddEditStudentForm } from "./components/AddEditStudentForm";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
@@ -15,7 +15,7 @@ function EditStudent() {
   const [studentProfile, setStudentProfle] = useState(null);
   const studentId = params.stid;
   const schoolId = params.scid;
-  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
+  const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState(false);
   useEffect(() => {
     if (school && studentId) {
@@ -28,12 +28,12 @@ function EditStudent() {
   }, [school, studentId]);
 
   useEffect(() => {
-    if (schoolProfiles) {
+    if (schools) {
       setSchool((_) =>
-        schoolProfiles.find((profile) => profile?.id == schoolId)
+        schools.find((profile) => profile?.id == schoolId)
       );
     }
-  }, [schoolProfiles, studentId]);
+  }, [schools, studentId]);
 
   useEffect(() => {
     if (school && studentProfile) {
@@ -85,7 +85,7 @@ function EditStudent() {
       onSuccess: (response) => {
         if (response["status"] == "success") {
           toast.success("Profile edited");
-          setSchoolProfiles((current) => response.profiles);
+          setSchools((current) => response.profiles);
           navigate(
             `/business/school/${studentProfile.school}/student/profile/${studentProfile.user.id}`
           );

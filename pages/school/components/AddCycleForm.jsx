@@ -9,7 +9,7 @@ import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
-export function AddCycleForm({ school, setSchoolProfiles }) {
+export function AddCycleForm({ school, setSchools }) {
   const [showNewCycleForm, setShowNewCycleForm] = useState(false);
   const [newCycleForm, setNewCycleForm] = useState({
     // name: "",
@@ -66,7 +66,7 @@ export function AddCycleForm({ school, setSchoolProfiles }) {
             isOpen: true,
             message: "Cycle added",
           }));
-          setSchoolProfiles((_) => response.profiles);
+          setSchools((_) => response.profiles);
           setModalStatus(() => ({
             isOpen: false,
             content: "",

@@ -5,7 +5,7 @@ import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
 import InfoCard from "../../../components/InfoCard";
 import InlineItem from "../../../components/InlineItem";
-import { useSchoolProfilesContext } from "../../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
@@ -13,40 +13,40 @@ import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
-function TeacherProfile({ teacherSchoolProfile, school }) {
+function TeacherProfile({ teacherSchool, school }) {
   const { setIsLoading } = useLoadingContext();
   const [teacher, setTeacher] = useState(null);
   const [teacherSubjects, setTeacherSubjects] = useState(null);
   const [teacherAdminCampuses, setTeacherAdminCampuses] = useState(null);
   const [teacherCampusProfiles, setSchoolCampusProfiles] = useState(null);
-  const { setSchoolProfiles } = useSchoolProfilesContext();
+  const { setSchools } = useSchoolsContext();
   const { setSnackBarContext } = useSnackBarContext();
   const { setConfirmStatus } = useConfirmContext();
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (teacherSchoolProfile) {
-      setTeacher((current) => teacherSchoolProfile);
+    if (teacherSchool) {
+      setTeacher((current) => teacherSchool);
     }
-  }, [teacherSchoolProfile]);
+  }, [teacherSchool]);
 
   useEffect(() => {
     if (school) {
       if (school.teacher_campus_profiles.length > 0) {
         setSchoolCampusProfiles(
-          (current) => teacherSchoolProfile.teacher_campus_profiles
+          (current) => teacherSchool.teacher_campus_profiles
         );
       }
     }
   }, [school]);
 
   useEffect(() => {
-    if (teacherSchoolProfile) {
-      if (teacherSchoolProfile.subjects?.length > 0) {
-        setTeacherSubjects((current) => teacherSchoolProfile.subjects);
+    if (teacherSchool) {
+      if (teacherSchool.subjects?.length > 0) {
+        setTeacherSubjects((current) => teacherSchool.subjects);
       }
     }
-  }, [teacherSchoolProfile]);
+  }, [teacherSchool]);
 
   useEffect(() => {
     if (teacherCampusProfiles) {
@@ -70,7 +70,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
             isOpen: true,
             message: "Teacher removed",
           }));
-          setSchoolProfiles((current) => response.profiles);
+          setSchools((current) => response.profiles);
           navigate(`/business/school/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
@@ -142,7 +142,7 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               {schools.length > 1 && (
                 <Button
                   icon={<ArrowForwardOutlined />}
-                  to={`/assign/business/school//${teacher.user.id}`}
+                  to={`/assign/business/school/${teacher.user.id}`}
                   text={`${
                     school ? "Transfer to another School" : "Assign School"
                   }`}
@@ -185,8 +185,8 @@ function TeacherProfile({ teacherSchoolProfile, school }) {
               <div className="">
                 <p className="font-semibold"> Classes:</p>{" "}
                 <p>
-                  {teacherSchoolProfile.teacher_class_profiles?.length
-                    ? teacherSchoolProfile.teacher_class_profiles
+                  {teacherSchool.teacher_class_profiles?.length
+                    ? teacherSchool.teacher_class_profiles
                         .map(
                           (class_profile, _) => `${class_profile.class.name}`
                         )

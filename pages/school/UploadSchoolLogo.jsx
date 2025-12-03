@@ -3,13 +3,13 @@ import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import InputFileUpload from "../../components/InputFileUpload";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 
 export default function UploadSchoolLogo() {
   document.title = "Upload Logo - SchoolMummy";
-  const { setSchoolProfiles } = useSchoolProfilesContext();
+  const { setSchools } = useSchoolsContext();
   const navigate = useNavigate();
   const param = useParams();
   const schoolId = param.sid;
@@ -40,7 +40,7 @@ export default function UploadSchoolLogo() {
 
         if (response["status"] == "success") {
           toastMessage("success", "Logo uploaded successfully");
-          setSchoolProfiles((current) => response.profiles);
+          setSchools((current) => response.profiles);
           navigate(`/business/school/${schoolId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
@@ -114,7 +114,7 @@ export default function UploadSchoolLogo() {
                 />
 
                 <Button
-                  onClick={() => navigate(`/business/school//${schoolId}`)}
+                  onClick={() => navigate(`/business/school/${schoolId}`)}
                   variant={"ghost"}
                   text={"Skip"}
                   type={"button"}

@@ -6,14 +6,14 @@ import Button from "../../components/Button";
 import InfoCard from "../../components/InfoCard";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { ENDPOINT } from "../../utils/env";
 import { PUT } from "../../utils/request";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 
-export default function SchoolProfile() {
-  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
+export default function School() {
+  const { schools, setSchools } = useSchoolsContext();
   const { setIsLoading, isLoading } = useLoadingContext();
   const [school, setSchool] = useState(null);
   const params = useParams();
@@ -32,7 +32,7 @@ export default function SchoolProfile() {
         if (response["status"] == "success") {
        toast.success("School removed");
           navigate(`/schools`);
-          setSchoolProfiles(response.profiles);
+          setSchools(response.profiles);
         } else if (response["status"] == "error") {
           toast.error(response["error"]);
         }
@@ -43,10 +43,10 @@ export default function SchoolProfile() {
     });
   };
   useEffect(() => {
-    if (schoolProfiles) {
-      setSchool(() => schoolProfiles.find((s) => s?.id == schoolId) || "");
+    if (schools) {
+      setSchool(() => schools.find((s) => s?.id == schoolId) || "");
     }
-  }, [schoolProfiles, schoolId]);
+  }, [schools, schoolId]);
 
   const toggleReportPinRequired = () => {
     setIsLoading(() => true);
@@ -61,8 +61,8 @@ export default function SchoolProfile() {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           // toastMessage("success", "School edited successfully");
-          setSchoolProfiles((current) => response.profiles);
-          // navigate(`/business/school//${school?.id}`);
+          setSchools((current) => response.profiles);
+          // navigate(`/business/school/${school?.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

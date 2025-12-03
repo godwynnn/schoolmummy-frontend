@@ -1,7 +1,10 @@
 import { Plus } from "lucide-react";
 import Button from "../../../components/Button";
+import { useNavigate } from "react-router-dom";
+
 
 export default function TeacherTests() {
+  const navigate=useNavigate()
   return (
     <div className="p-6 bg-gray-50 min-h-screen">
       {/* Header */}
@@ -14,7 +17,7 @@ export default function TeacherTests() {
       <div className="flex items-center justify-between mb-10">
         <h1 className="text-3xl font-bold text-gray-800">CBT</h1>
         <Button
-          onClick={() => navigate("create-test")}
+          onClick={() => navigate("../cbt/create-test")}
        text={'Create test'}
        Icon={Plus}/>
       </div>

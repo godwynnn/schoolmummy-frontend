@@ -4,13 +4,13 @@ import { useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { submitRequest } from "../../utils/submitRequest";
 import AddSubjectsForm from "./components/AddSubjectsForm";
 import SubjectItem from "./components/SubjectItem";
 
 export const Subjects = () => {
-  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
+  const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState(null);
   const params = useParams();
   const schoolId = params.sid;
@@ -19,13 +19,13 @@ export const Subjects = () => {
   document.title = "Subjects - SchoolMummy";
 
   useEffect(() => {
-    if (schoolProfiles) {
+    if (schools) {
       setSchool(
         (_) =>
-          schoolProfiles.find((profile) => profile.id == schoolId)
+          schools.find((profile) => profile.id == schoolId)
       );
     }
-  }, [schoolId, schoolProfiles]);
+  }, [schoolId, schools]);
 
   const handleRename = async (cls) => {
     const newName = prompt("Enter new subject name:", cls.name);
@@ -80,7 +80,7 @@ export const Subjects = () => {
                   content: (
                     <AddSubjectsForm
                       school={school}
-                      setSchoolProfiles={setSchoolProfiles}
+                      setSchools={setSchools}
                     />
                   ),
                   title: "Add Subject",

@@ -3,12 +3,12 @@ import { Trash } from "lucide-react";
 import toast from "react-hot-toast";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
 import { submitRequest } from "../../../utils/submitRequest";
 
 export default function DepartmentItem({ school, department }) {
   const { setIsLoading } = useLoadingContext();
-  const { setSchoolProfiles } = useSchoolProfilesContext();
+  const { setSchools } = useSchoolsContext();
 
   const submitRemoveDepartment = () => {
     submitRequest({
@@ -19,7 +19,7 @@ export default function DepartmentItem({ school, department }) {
       onSuccess: (response) => {
         if (response.status == "success") {
           toast.success("Department removed");
-          setSchoolProfiles(response.profiles);
+          setSchools(response.profiles);
         }
       },
       onError: (err) => {

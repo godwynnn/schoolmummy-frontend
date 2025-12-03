@@ -2,7 +2,7 @@ import { XMarkIcon } from "@heroicons/react/24/outline";
 import { useNavigate } from "react-router-dom";
 import Button from "../../../components/Button";
 import InfoCard from "../../../components/InfoCard";
-import { useSchoolProfilesContext } from "../../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
@@ -12,7 +12,7 @@ import toastMessage from "../../../utils/toast";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function StudentProfile({ studentProfile, school, campus }) {
-  const { setSchoolProfiles } = useSchoolProfilesContext();
+  const { setSchools } = useSchoolsContext();
 
   const { setIsLoading } = useLoadingContext();
   const { setConfirmStatus } = useConfirmContext();
@@ -38,7 +38,7 @@ function StudentProfile({ studentProfile, school, campus }) {
             message: "Student removed",
           }))
           navigate(`/business/school/${school.id}`);
-          setSchoolProfiles(response.profiles)
+          setSchools(response.profiles)
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

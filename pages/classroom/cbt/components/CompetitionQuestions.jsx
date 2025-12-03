@@ -1,19 +1,17 @@
-import React, { useEffect, useState, useRef } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
-  Loader2,
   Clock,
-  CheckCircle,
-  XCircle,
+  Loader2
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { fetchCompetitionQuestions, fetchCompetitionDetails } from "../../../src/services/questionService";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
-import { submitRequest } from "../../../utils/submitRequest";
-import { useDispatch,useSelector } from "react-redux";
-import { TestAction } from "../../../src/reducer/reducer";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate, useParams } from "react-router-dom";
+import { TestAction } from "../../../../src/reducer/reducer";
+import { fetchCompetitionQuestions } from "../../../../src/services/questionService";
+import { submitRequest } from "../../../../utils/submitRequest";
 
 const CompetitionQuestions = () => {
   const { id } = useParams();

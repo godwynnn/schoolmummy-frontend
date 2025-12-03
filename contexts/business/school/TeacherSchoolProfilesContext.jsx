@@ -1,29 +1,29 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { useSchoolProfilesContext } from "./SchoolProfilesContext";
+import { useSchoolsContext } from "./SchoolsContext";
 
-const teacherSchoolProfileContext = createContext();
+const teacherSchoolContext = createContext();
 export const useTeacherSchoolProfilesContext = () =>
-  useContext(teacherSchoolProfileContext);
+  useContext(teacherSchoolContext);
 export const TeachersContextProvider = ({ children }) => {
-  const [teacherSchoolProfiles, setTeacherSchoolProfiles] = useState(null);
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const [teacherSchools, setTeacherSchools] = useState(null);
+  const { schools } = useSchoolsContext();
   useEffect(() => {
-    if (schoolProfiles) {
-      let teacherSchoolProfiles = [];
-      for (let i = 0; i < schoolProfiles.length; i++) {
-        if (schoolProfiles[i].teacherProfiles?.length) {
-          teacherSchoolProfiles.push(...schoolProfiles[i].teacherProfiles);
+    if (schools) {
+      let teacherSchools = [];
+      for (let i = 0; i < schools.length; i++) {
+        if (schools[i].teacherProfiles?.length) {
+          teacherSchools.push(...schools[i].teacherProfiles);
         }
       }
-      setTeacherSchoolProfiles(() => teacherSchoolProfiles);
+      setTeacherSchools(() => teacherSchools);
     }
-  }, [schoolProfiles]);
+  }, [schools]);
 
   return (
-    <teacherSchoolProfileContext.Provider
-      value={{ teacherSchoolProfiles, setTeacherSchoolProfiles }}
+    <teacherSchoolContext.Provider
+      value={{ teacherSchools, setTeacherSchools }}
     >
       {children}
-    </teacherSchoolProfileContext.Provider>
+    </teacherSchoolContext.Provider>
   );
 };

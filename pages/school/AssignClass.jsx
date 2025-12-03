@@ -4,15 +4,15 @@ import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import CustomSelect from "../../components/CustomSelect";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { ENDPOINT } from "../../utils/env";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 
 function AssignClass() {
-  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
+  const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState(null);
-  const [teacherSchoolProfile, setTeacherSchoolProfile] = useState(null);
+  const [teacherSchool, setTeacherSchool] = useState(null);
   const params = useParams();
   const teacherId = params.tid;
   const schoolId = params.sid;
@@ -27,9 +27,9 @@ function AssignClass() {
 
   document.title = "Assign Class - SchoolMummy";
   useEffect(() => {
-    if (teacherSchoolProfile && school) {
+    if (teacherSchool && school) {
       let campusesList = [];
-      teacherSchoolProfile.teacher_campus_profiles?.forEach((cp) => {
+      teacherSchool.teacher_campus_profiles?.forEach((cp) => {
         let campus = school.campuses.find((c) => c.id == cp.campus);
         campusesList.push({
           value: campus.id,
@@ -39,15 +39,15 @@ function AssignClass() {
 
       setTeacherCampuses(() => campusesList);
     }
-  }, [teacherSchoolProfile, school]);
+  }, [teacherSchool, school]);
 
   useEffect(() => {
-    if (schoolProfiles) {
+    if (schools) {
       setSchool(() =>
-        schoolProfiles.find((profile, _) => profile.id == schoolId)
+        schools.find((profile, _) => profile.id == schoolId)
       );
     }
-  }, [schoolProfiles]);
+  }, [schools]);
 
   useEffect(() => {
     if (school) {
@@ -58,7 +58,7 @@ function AssignClass() {
   useEffect(() => {
     if (school) {
       setAssignClassForm((current) => ({ ...current, school_id: school.id }));
-      setTeacherSchoolProfile(
+      setTeacherSchool(
         school.teacher_school_profiles.find((tsp) => tsp.user.id == teacherId)
       );
     }
@@ -71,7 +71,7 @@ function AssignClass() {
   //     params: { teacher_id: teacherId, school_id: schoolId },
   //     setIsLoading,
   //     onSuccess: (response) => {
-  //       setTeacherSchoolProfile(() => response.profile);
+  //       setTeacherSchool(() => response.profile);
   //     },
   //     onError: (err) => {
   //       toastMessage("error", err?.error || "Failed to get teacher profiles");
@@ -80,23 +80,23 @@ function AssignClass() {
   // }, []);
 
   useEffect(() => {
-    if (teacherSchoolProfile) {
-      // setAssignClassForm((current) => ({ ...current, teacher_id: teacherSchoolProfile.teacherSchoolProfile }));
-      if (teacherSchoolProfile.teacher_class_profiles.length > 0) {
+    if (teacherSchool) {
+      // setAssignClassForm((current) => ({ ...current, teacher_id: teacherSchool.teacherSchool }));
+      if (teacherSchool.teacher_class_profiles.length > 0) {
         let classesList = [];
         for (
           let i = 0;
-          i < teacherSchoolProfile.teacher_class_profiles.length;
+          i < teacherSchool.teacher_class_profiles.length;
           i++
         ) {
           classesList.push(
-            teacherSchoolProfile.teacher_class_profiles[i].class.id
+            teacherSchool.teacher_class_profiles[i].class.id
           );
         }
         setTeacherClasses((current) => classesList);
       }
     }
-  }, [teacherSchoolProfile]);
+  }, [teacherSchool]);
 
   const navigate = useNavigate();
 
@@ -129,7 +129,7 @@ function AssignClass() {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Class assigned successfully");
-          setSchoolProfiles((current) => response.profiles);
+          setSchools((current) => response.profiles);
           navigate(`/business/school/assign/subject/${schoolId}/${teacherId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
@@ -158,7 +158,7 @@ function AssignClass() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {teacherSchoolProfile && school && teacherCampuses ? (
+              {teacherSchool && school && teacherCampuses ? (
                 <form
                   method="post"
                   id="application-form"
@@ -168,24 +168,24 @@ function AssignClass() {
                 >
                   <div className="">
                     <div className="w-full">
-                      {teacherSchoolProfile.avatar ? (
+                      {teacherSchool.avatar ? (
                         <img
                           className="md:w-24 md:h-24 h-20 w-20 mx-auto rounded-full"
-                          src={ENDPOINT + teacherSchoolProfile.avatar}
-                          alt={teacherSchoolProfile.user.first_name}
+                          src={ENDPOINT + teacherSchool.avatar}
+                          alt={teacherSchool.user.first_name}
                         />
                       ) : (
                         <div className="md:w-20 md:h-20 h-16 w-16 rounded-full mx-auto bg-green-200 items-center justify-center flex">
                           <span className="text-4xl">
-                            {teacherSchoolProfile?.user?.first_name[0]}
+                            {teacherSchool?.user?.first_name[0]}
                           </span>
                         </div>
                       )}
 
                       <h2 className="text-center sm:text-2xl font-semibold mt-3">
                         {" "}
-                        {teacherSchoolProfile.user.first_name}{" "}
-                        {teacherSchoolProfile.user.last_name}
+                        {teacherSchool.user.first_name}{" "}
+                        {teacherSchool.user.last_name}
                       </h2>
                     </div>
                     {teacherCampuses.length ?

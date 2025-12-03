@@ -1,5 +1,5 @@
 // src/modules/cbt/components/QuestionEditor.jsx
-import React, { useState } from "react";
+import { useState } from "react";
 
 export default function QuestionEditor({ question, onSave, onCancel }) {
   const [q, setQ] = useState(

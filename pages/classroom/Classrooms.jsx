@@ -4,7 +4,7 @@ import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { submitRequest } from "../../utils/submitRequest";
-import ClassCard from "../school/components/ClassCard";
+import ClassroomCard from "./components/ClassRoomCard";
 
 function Classrooms() {
   const [classroooms, setClassrooms] = useState(null);
@@ -41,7 +41,7 @@ function Classrooms() {
               <>
                 <>
                   {classroooms?.map((classroom, index) => (
-                    <ClassCard isEClass cls={classroom} key={classroom.id} />
+                    <ClassroomCard classroom={classroom} key={classroom.id} />
                   ))}
                 </>
               </>

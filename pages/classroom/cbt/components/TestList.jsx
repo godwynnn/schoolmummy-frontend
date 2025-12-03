@@ -2,9 +2,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { BookOpen, Calendar, ClipboardList, Clock, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { submitRequest } from "../../../utils/submitRequest";
+import { submitRequest } from "../../../../utils/submitRequest";
 
-import { formatDateTime } from "../../../utils/DateTimeFormat";
+import { formatDateTime } from "../../../../utils/DateTimeFormat";
 
 const TestList = ({tests}) => {
   const [loading, setLoading] = useState(true);

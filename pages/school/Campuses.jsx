@@ -4,21 +4,21 @@ import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import UpgradeWrapper from "../../components/UpgradeWrapper";
 import { usePlanContext } from "../../contexts/PlanContext";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import CampusCard from "./components/CampusCard";
 
 export default function Campuses() {
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { schools } = useSchoolsContext();
   const [school, setSchool] = useState(null);
   const { plan } = usePlanContext();
   const params = useParams();
   const schoolId = params.sid;
   const navigate = useNavigate();
   useEffect(() => {
-    if (schoolProfiles) {
-      setSchool(() => schoolProfiles.find((s) => s.id == schoolId) || "");
+    if (schools) {
+      setSchool(() => schools.find((s) => s.id == schoolId) || "");
     }
-  }, [schoolProfiles, schoolId]);
+  }, [schools, schoolId]);
   return school != null ? (
     <div className="p-3">
       <div>

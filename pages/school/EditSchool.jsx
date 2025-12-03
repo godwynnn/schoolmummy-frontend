@@ -1,7 +1,7 @@
 import { CircularProgress } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
 import { submitRequest } from "../../utils/submitRequest";
@@ -9,7 +9,7 @@ import toastMessage from "../../utils/toast";
 import AddEditSchoolForm from "./components/AddEditSchoolForm";
 
 function EditSchool() {
-  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
+  const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState(false);
   const params = useParams();
   const schoolId = params.id;
@@ -18,13 +18,13 @@ function EditSchool() {
 
 
   useEffect(() => {
-    if (schoolProfiles) {
+    if (schools) {
       setSchool(
         (_) =>
-          schoolProfiles.find((school) => school.id == schoolId)
+          schools.find((school) => school.id == schoolId)
       );
     }
-  }, [schoolId, schoolProfiles]);
+  }, [schoolId, schools]);
 
   useEffect(() => {
     if (school) {
@@ -62,7 +62,7 @@ function EditSchool() {
             isOpen: true,
             message: "School edited",
           }));
-          setSchoolProfiles((_) => response.profiles);
+          setSchools((_) => response.profiles);
           navigate(`/business/school/${schoolId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

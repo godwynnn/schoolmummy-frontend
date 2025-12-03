@@ -2,7 +2,7 @@
 import { Route } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
 import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
-import Dashboard from "../pages/dashboard/BusinessDashboard";
+import Dashboard from "../pages/dashboard/Dashboard";
 import FeedbackForm from "../pages/FeedbackForm";
 import ForYou from "../pages/school/ForYou";
 

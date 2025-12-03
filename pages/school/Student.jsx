@@ -1,20 +1,20 @@
 import {
-    Tab,
-    TabPanel,
-    Tabs,
-    TabsBody,
-    TabsHeader,
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
 import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { submitRequest } from "../../utils/submitRequest";
 import StudentProfile from "./components/StudentProfile";
 import StudentReports from "./components/StudentReports";
 
 function Student() {
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { schools } = useSchoolsContext();
   const [school, setSchool] = useState(null);
   const [studentProfile, setStudentProfile] = useState(null);
   const [reports, setReports] = useState(null);
@@ -45,12 +45,12 @@ function Student() {
   }, [school, studentId]);
 
   useEffect(() => {
-    if (schoolProfiles) {
+    if (schools) {
       setSchool(
-        schoolProfiles.find((profile) => profile.id == schoolId) || null
+        schools.find((profile) => profile.id == schoolId) || null
       );
     }
-  }, [schoolProfiles, schoolId]);
+  }, [schools, schoolId]);
 
   useEffect(() => {
     if (studentProfile) {

@@ -1,9 +1,9 @@
 // src/pages/cbt/CreateCompetitionTest.jsx
-import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { useState } from "react";
 import { toast } from "react-hot-toast";
-import Input from "../../components/Input";
-import CustomSelect from "../../components/CustomSelect";
+import CustomSelect from "../../../components/CustomSelect";
+import Input from "../../../components/Input";
 
 const CreateCompetitionTest = () => {
   const [loading, setLoading] = useState(false);

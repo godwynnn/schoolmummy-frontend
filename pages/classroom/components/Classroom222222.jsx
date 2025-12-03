@@ -1,13 +1,13 @@
 import {
-    Tab,
-    TabPanel,
-    Tabs,
-    TabsBody,
-    TabsHeader,
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
 import {
-    DeleteOutline,
-    MoreVertOutlined
+  DeleteOutline,
+  MoreVertOutlined
 } from "@mui/icons-material";
 import PersonAddIcon from "@mui/icons-material/PersonAdd";
 import { Button, Dropdown, DropdownItem } from "flowbite-react";
@@ -17,7 +17,7 @@ import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../../components/CircularLoading";
 import ClassroomContainer from "../../../components/ClassroomContainer";
 import NotFound from "../../../components/NotFound";
-import { useSchoolProfilesContext } from "../../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
@@ -46,7 +46,7 @@ export default function Classroom() {
   const query = new URLSearchParams(location.search);
   const initialTab = query.get("tab") || "messages";
   const [activeTab, setActiveTab] = useState(initialTab);
-  const {schoolProfiles} = useSchoolProfilesContext()
+  const {schools} = useSchoolsContext()
 
   // --- dropdown state & outside click handling ---
   const [menuOpen, setMenuOpen] = useState(false);
@@ -222,7 +222,7 @@ export default function Classroom() {
                           setModalStatus(() => ({
                             isOpen: true,
                             content: (
-                              <InviteParticipants classroom={classroom} schoolProfiles={schoolProfiles} setClassroom={setClassroom} />
+                              <InviteParticipants classroom={classroom} schools={schools} setClassroom={setClassroom} />
                             ),
                             title: "Invite Participant",
                           }))

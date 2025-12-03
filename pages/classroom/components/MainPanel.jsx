@@ -18,7 +18,7 @@ export default function MainPanel({
     const {user} = useUserContext()
   if (activeTab === "overview") {
     return (
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-3xl">
         <h1 className="text-4xl font-black mb-4">{lesson?.title}</h1>
         <p className="text-gray-600 mb-6 whitespace-pre-line">{lesson?.description}</p>
 
@@ -45,7 +45,7 @@ export default function MainPanel({
 
   if (activeTab === "topic" && activeTopic) {
     return (
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-3xl">
         <h2 className="text-3xl font-bold mb-4">{activeTopic.title}</h2>
         {activeTopic.description && <p className="mb-4 whitespace-pre-line">{activeTopic.description}</p>}
 

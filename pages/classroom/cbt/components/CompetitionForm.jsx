@@ -1,5 +1,5 @@
 // src/modules/cbt/components/CompetitionForm.jsx
-import React, { useState } from "react";
+import { useState } from "react";
 import { createCompetition, updateCompetition } from "../src/services/cbtService";
 
 export default function CompetitionForm({ initial = {}, onSaved, onCancel }) {

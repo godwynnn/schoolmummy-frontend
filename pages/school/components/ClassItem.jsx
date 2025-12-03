@@ -1,6 +1,6 @@
 import { IconButton } from "@mui/material";
 import { Trash } from "lucide-react";
-import { useSchoolProfilesContext } from "../../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
@@ -10,7 +10,7 @@ import toastMessage from "../../../utils/toast";
 function ClassItem({ school, school_class }) {
   const { setSnackBarContext } = useSnackBarContext();
   const { setIsLoading } = useLoadingContext();
-  const { setSchoolProfiles } = useSchoolProfilesContext();
+  const { setSchools } = useSchoolsContext();
 
   const submitRemoveClass = () => {
     submitRequest({
@@ -24,7 +24,7 @@ function ClassItem({ school, school_class }) {
             isOpen: true,
             message: "Class removed",
           }));
-          setSchoolProfiles(response.profiles);
+          setSchools(response.profiles);
         }
       },
       onError: (err) => {

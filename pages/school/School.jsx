@@ -20,7 +20,7 @@ import CircularLoading from "../../components/CircularLoading";
 import InfoCard from "../../components/InfoCard";
 import LargeOverviewCard from "../../components/LargeOverviewCard";
 import NotFound from "../../components/NotFound";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useModalContext } from "../../contexts/ModalContext";
 import { useUserContext } from "../../contexts/UserContext";
 import AdminCampusUI from "./components/AdminCampusUI";
@@ -31,7 +31,7 @@ import Teachers from "./components/Teachers";
 
 function School() {
   const { ref } = useResizeObserver();
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { schools } = useSchoolsContext();
   const [school, setSchool] = useState(null);
   const { user } = useUserContext();
   const params = useParams();
@@ -51,10 +51,10 @@ function School() {
   }, [location.search]);
 
   useEffect(() => {
-    if (schoolProfiles) {
-      setSchool(() => schoolProfiles.find((s) => s.id == schoolId) || "");
+    if (schools) {
+      setSchool(() => schools.find((s) => s.id == schoolId) || "");
     }
-  }, [schoolProfiles, schoolId]);
+  }, [schools, schoolId]);
 
   useEffect(() => {
     if (school) {
@@ -300,7 +300,7 @@ function School() {
                     ) : school.user.id == user.id ||
                       teacherCampusProfiles[0]?.is_admin ? (
                       <AdminCampusUI
-                        campus={schoolProfiles
+                        campus={schools
                           .find(
                             (school) =>
                               school.id == teacherCampusProfiles[0].school
@@ -314,7 +314,7 @@ function School() {
                     ) : (
                       <TeacherCampusUI
                         school={school}
-                        campus={schoolProfiles
+                        campus={schools
                           .find(
                             (school) =>
                               school.id == teacherCampusProfiles[0].school

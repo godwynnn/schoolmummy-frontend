@@ -1,7 +1,7 @@
 import { IconButton } from "@mui/material";
 import { Trash } from "lucide-react";
 import toast from "react-hot-toast";
-import { useSchoolProfilesContext } from "../../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
@@ -10,7 +10,7 @@ import { submitRequest } from "../../../utils/submitRequest";
 export default function FacultyItem({ school, faculty }) {
   const { setSnackBarContext } = useSnackBarContext();
   const { setIsLoading } = useLoadingContext();
-  const { setSchoolProfiles } = useSchoolProfilesContext();
+  const { setSchools } = useSchoolsContext();
 
   const submitRemoveFaculty = () => {
     submitRequest({
@@ -21,7 +21,7 @@ export default function FacultyItem({ school, faculty }) {
       onSuccess: (response) => {
         if (response.status == "success") {
           toast.success("Faculty removed");
-          setSchoolProfiles(response.profiles);
+          setSchools(response.profiles);
         }
       },
       onError: (err) => {

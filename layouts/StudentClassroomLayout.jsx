@@ -8,7 +8,7 @@ import ClassRoomLayoutContainer from "../components/ClassRoomLayoutContainer";
 import Header from "../components/student/Header";
 import { useUserContext } from "../contexts/UserContext";
 import { ReportsContextProvider } from "../contexts/student/ReportContext";
-import { SchoolProfilesContextProvider } from "../contexts/student/SchoolsContext";
+import { SchoolsContextProvider } from "../contexts/student/SchoolsContext";
 import { StudentProfileContextProvider } from "../contexts/student/StudentContext";
 import { menuItems } from "../utils/menuItems";
 
@@ -26,7 +26,7 @@ function StudentClassroomLayout() {
     ];
   return (
     <>
-      <SchoolProfilesContextProvider>
+      <SchoolsContextProvider>
         <ReportsContextProvider>
           <StudentProfileContextProvider>
           <ClassRoomLayoutContainer
@@ -36,7 +36,7 @@ function StudentClassroomLayout() {
           />
           </StudentProfileContextProvider>
         </ReportsContextProvider>
-      </SchoolProfilesContextProvider>
+      </SchoolsContextProvider>
     </>
   );
 }

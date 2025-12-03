@@ -1,17 +1,17 @@
 import { Route, useNavigate } from "react-router-dom";
-import CbtHome from "../../pages/business/cbt/CBTHome";
-import CompetitionsList from "../../pages/business/cbt/components/CompetitionList";
-import CompetitionQuestions from "../../pages/business/cbt/components/CompetitionQuestions";
-import OrganizationManagement from "../../pages/business/cbt/components/OrganizationManagement";
-import RegisterCompetition from "../../pages/business/cbt/components/RegisterCompetition";
-import StartTest from "../../pages/business/cbt/components/StartTest";
-import TestForm from "../../pages/business/cbt/components/TestForm";
-import TestList from "../../pages/business/cbt/components/TestList";
-import CreateClassTest from "../../pages/business/cbt/CreateClassTest";
-import CreateCompetitionTest from "../../pages/business/cbt/CreateCompetitionTest";
-import CreateTestPage from "../../pages/business/cbt/CreateTestPage";
-import CreatorTestDetails from "../../pages/business/cbt/CreatorTestDetails";
-import PreviewTest from "../../pages/business/cbt/PreviewTest";
+import CbtHome from "../../pages/classroom/cbt/CBTHome";
+import CompetitionsList from "../../pages/classroom/cbt/components/CompetitionList";
+import CompetitionQuestions from "../../pages/classroom/cbt/components/CompetitionQuestions";
+import OrganizationManagement from "../../pages/classroom/cbt/components/OrganizationManagement";
+import RegisterCompetition from "../../pages/classroom/cbt/components/RegisterCompetition";
+import StartTest from "../../pages/classroom/cbt/components/StartTest";
+import TestForm from "../../pages/classroom/cbt/components/TestForm";
+import TestList from "../../pages/classroom/cbt/components/TestList";
+import CreateClassTest from "../../pages/classroom/cbt/CreateClassTest";
+import CreateCompetitionTest from "../../pages/classroom/cbt/CreateCompetitionTest";
+import CreateTestPage from "../../pages/classroom/cbt/CreateTestPage";
+import CreatorTestDetails from "../../pages/classroom/cbt/CreatorTestDetails";
+import PreviewTest from "../../pages/classroom/cbt/PreviewTest";
 import PageNotFound from "../../pages/PageNotFound";
 
 // ✅ Inline wrapper so navigation works inside routes

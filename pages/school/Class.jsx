@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../components/CircularLoading";
 import InfoCard from "../../components/InfoCard";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useUserContext } from "../../contexts/UserContext";
 import AdminClassUI from "./AdminClassUI";
 import TeacherClassUI from "./components/TeacherClassUI";
@@ -19,17 +19,17 @@ function Class() {
   const schoolId = params.sid;
   const campusId = params.cid;
   const classId = params.clid;
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { schools } = useSchoolsContext();
   const [school, setSchool] = useState(null);
   const [teacherCampusProfile, setTeacherCampusProfile] = useState(null);
 
   document.title = `${teacherClassProfile?.class?.name} - SchoolMummy`;
 
   useEffect(() => {
-    if (schoolProfiles) {
-      setSchool(() => schoolProfiles.find((s) => s?.id == schoolId) || null);
+    if (schools) {
+      setSchool(() => schools.find((s) => s?.id == schoolId) || null);
     }
-  }, [schoolProfiles, schoolId]);
+  }, [schools, schoolId]);
 
   useEffect(() => {
     if (school) {

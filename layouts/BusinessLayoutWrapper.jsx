@@ -1,8 +1,8 @@
 import "react-toastify/dist/ReactToastify.css";
-import { CampusesContextProvider } from "../contexts/business/school//CampusesContext";
-import { DashboardContextProvider } from "../contexts/business/school//DashboardContext";
-import { SchoolProfilesContextProvider } from "../contexts/business/school//SchoolProfilesContext";
-import { TeachersContextProvider } from "../contexts/business/school//TeacherSchoolProfilesContext";
+import { CampusesContextProvider } from "../contexts/business/school/CampusesContext";
+import { DashboardContextProvider } from "../contexts/business/school/DashboardContext";
+import { SchoolsContextProvider } from "../contexts/business/school/schoolsContext";
+import { TeachersContextProvider } from "../contexts/business/school/TeacherSchoolProfilesContext";
 import { ClassesContextProvider } from "../contexts/ClassesContext";
 import { StatusesContextProvider } from "../contexts/community/StatusesContext";
 import { InvoicesContextProvider } from "../contexts/InvoicesContext";
@@ -16,7 +16,7 @@ import BusinessLayout from "./BusinessLayout";
 export function BusinessLayoutWrapper() {
   return (
     <>
-      <SchoolProfilesContextProvider>
+      <SchoolsContextProvider>
         <TeachersContextProvider>
           <TeacherProfilesContextProvider>
               <SessionsContextProvider>
@@ -41,7 +41,7 @@ export function BusinessLayoutWrapper() {
               </SessionsContextProvider>
           </TeacherProfilesContextProvider>
         </TeachersContextProvider>
-      </SchoolProfilesContextProvider>
+      </SchoolsContextProvider>
     </>
   );
 }

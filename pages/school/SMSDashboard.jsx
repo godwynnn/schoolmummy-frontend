@@ -1,14 +1,14 @@
 import {
-    BuildingOfficeIcon,
+  BuildingOfficeIcon,
 } from "@heroicons/react/24/outline";
 import { PersonOutline, School } from "@mui/icons-material";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import OverviewCard from "../../components/OverviewCard";
 import UpgradeButton from "../../components/UpgradeButton";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
-import { UseStudentsContext } from "../../contexts/business/school//StudentsContext";
-import { useTeacherSchoolProfilesContext } from "../../contexts/business/school//TeacherSchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
+import { useTeacherSchoolProfilesContext } from "../../contexts/business/school/TeacherSchoolProfilesContext";
+import { UseStudentsContext } from "../../contexts/business/school/tudentsContext";
 import { usePlanContext } from "../../contexts/PlanContext";
 import { useUserContext } from "../../contexts/UserContext";
 
@@ -16,10 +16,10 @@ export default function SMSDashboard() {
   document.title = "Dashboard - SchoolMummy";
 
   const { plan } = usePlanContext();
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { schools } = useSchoolsContext();
   const { user } = useUserContext();
   const { students } = UseStudentsContext();
-  const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
+  const { teacherSchools } = useTeacherSchoolProfilesContext();
   // const schools = '';
   return (
     <div className="md:p-5 p-3">
@@ -37,9 +37,9 @@ export default function SMSDashboard() {
             <div className="flex flex-wrap flex-row justify-between gap-2 w-full mt-10">
               <OverviewCard
                 number={
-                  teacherSchoolProfiles?.length > 999
-                    ? teacherSchoolProfiles?.length / 1000 + "K"
-                    : teacherSchoolProfiles?.length
+                  teacherSchools?.length > 999
+                    ? teacherSchools?.length / 1000 + "K"
+                    : teacherSchools?.length
                 }
                 title={"Teachers"}
                 Icon={PersonOutline}

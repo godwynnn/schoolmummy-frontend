@@ -1,21 +1,21 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { useSchoolProfilesContext } from "./SchoolProfilesContext";
+import { useSchoolsContext } from "./SchoolsContext";
 
 const StudentsContext = createContext();
 export const UseStudentsContext = () => useContext(StudentsContext);
 export const StudentsContextProvider = ({ children }) => {
   const [studentsProfiles, setStudentsProfiles] = useState(null);
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { schools } = useSchoolsContext();
   
   useEffect(() => {
-    if (schoolProfiles) {
+    if (schools) {
       let profiles = [];
-      for (let i = 0; i < schoolProfiles.length; i++) {
-            profiles.push(...schoolProfiles[i]?.school?.students);        
+      for (let i = 0; i < schools.length; i++) {
+            profiles.push(...schools[i]?.school?.students);        
       }
       setStudentsProfiles(()=>profiles)
     }
-  }, [schoolProfiles]);
+  }, [schools]);
 
   return (
     <StudentsContext.Provider value={{ studentsProfiles, setStudentsProfiles }}>

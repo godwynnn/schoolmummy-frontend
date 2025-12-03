@@ -8,7 +8,7 @@ import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
-export function AddSessionsForm({ school, setSchoolProfiles }) {
+export function AddSessionsForm({ school, setSchools }) {
   const [showNewSessionForm, setShowNewSessionForm] = useState(false);
   const [newSessionForm, setNewSessionForm] = useState({
     // name: "",
@@ -42,7 +42,7 @@ export function AddSessionsForm({ school, setSchoolProfiles }) {
   //           isOpen: true,
   //           message: "Sessions added",
   //         }));
-  //         setSchoolProfiles((_) => response.profiles);
+  //         setSchools((_) => response.profiles);
   //         setModalStatus(() => ({
   //           isOpen: false,
   //           content: "",
@@ -73,7 +73,7 @@ export function AddSessionsForm({ school, setSchoolProfiles }) {
             isOpen: true,
             message: "Session added",
           }));
-          setSchoolProfiles((_) => response.profiles);
+          setSchools((_) => response.profiles);
           setModalStatus(() => ({
             isOpen: false,
             content: "",

@@ -38,8 +38,8 @@ export default function TeacherMainPanel({
 
   if (activeTab === "topic" && activeTopic) {
     return (
-      <div>
-        <div className="flex  items-center p-2 justify-between bg-gray-50 border-b border-gray-200">
+      <div className="w-full">
+        <div className="flex  items-center p-2 justify-between bg-gray-50 border-b border-gray-200 w-full">
           <div className="font-medium text-gray-600">{activeTopic?.title}</div>
 
           <div className="flex items-center gap-2">
@@ -59,6 +59,7 @@ export default function TeacherMainPanel({
                     isOpen: true,
                     content: (
                       <TopicForm
+                      lesson={lesson}
                         classroom={classroom}
                         topic={activeTopic}
                         setClassroom={setClassroom}
@@ -260,6 +261,8 @@ export default function TeacherMainPanel({
 
   // Default fallback (overview or nothing) — simply render MainPanel
   return (
+            <div className="mt-4 p-2">
+
     <MainPanel
       lesson={lesson}
       activeTab={activeTab}
@@ -271,5 +274,6 @@ export default function TeacherMainPanel({
       ENDPOINT={ENDPOINT}
       classroom={classroom}
     />
+    </div>
   );
 }

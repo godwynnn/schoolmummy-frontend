@@ -1,34 +1,34 @@
 import {
-    Building2,
-    CalendarDays,
-    FileQuestion,
-    GitBranch,
-    GraduationCap,
-    History,
-    IdCard,
-    NotebookText,
-    School,
-    Settings,
-    Users
+  Building2,
+  CalendarDays,
+  FileQuestion,
+  GitBranch,
+  GraduationCap,
+  History,
+  IdCard,
+  NotebookText,
+  School,
+  Settings,
+  Users
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import ClickableCard from "../../components/ClickableCard";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 
 export default function ManageSchool() {
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { schools } = useSchoolsContext();
   const [school, setSchool] = useState(null);
   const params = useParams();
   const schoolId = params.sid;
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (schoolProfiles) {
-      setSchool(() => schoolProfiles.find((s) => s.id == schoolId) || "");
+    if (schools) {
+      setSchool(() => schools.find((s) => s.id == schoolId) || "");
     }
-  }, [schoolProfiles, schoolId]);
+  }, [schools, schoolId]);
 
   const tools = [
     {

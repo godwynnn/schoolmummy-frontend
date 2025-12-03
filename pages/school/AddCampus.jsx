@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { usePlanContext } from "../../contexts/PlanContext";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
@@ -11,7 +11,7 @@ import toastMessage from "../../utils/toast";
 import AddEditCampusForm from "./components/AddEditCampusForm";
 
 function AddCampus() {
-  const { schoolProfiles, setSchoolProfiles } = useSchoolProfilesContext();
+  const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState(false);
   const params = useParams();
   const schoolId = params.id;
@@ -23,13 +23,13 @@ function AddCampus() {
     country: "same",
   });
   useEffect(() => {
-    if (schoolProfiles) {
+    if (schools) {
       setSchool(
         (_) =>
-          schoolProfiles.find((school) => school.id == schoolId)
+          schools.find((school) => school.id == schoolId)
       );
     }
-  }, [schoolProfiles]);
+  }, [schools]);
   const navigate = useNavigate();
 
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
@@ -58,7 +58,7 @@ function AddCampus() {
             isOpen: true,
             message: "Campus added",
           }));
-          setSchoolProfiles((current) => response.profiles);
+          setSchools((current) => response.profiles);
 
           navigate(`/business/school/campus/${schoolId}/${response.campus.id}`);
         } else if (response["status"] == "error") {

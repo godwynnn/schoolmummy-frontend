@@ -10,7 +10,7 @@ import { useTermsContext } from "../../../contexts/TermsContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
-export function AddTermsForm({ school, setSchoolProfiles }) {
+export function AddTermsForm({ school, setSchools }) {
   const [showNewTermForm, setShowNewTermForm] = useState(false);
   const [newTermForm, setNewTermForm] = useState({
     name: "",
@@ -42,7 +42,7 @@ export function AddTermsForm({ school, setSchoolProfiles }) {
             isOpen: true,
             message: "Terms added",
           }));
-          setSchoolProfiles((_) => response.profiles);
+          setSchools((_) => response.profiles);
           setModalStatus(() => ({
             isOpen: false,
             content: "",
@@ -73,7 +73,7 @@ export function AddTermsForm({ school, setSchoolProfiles }) {
             isOpen: true,
             message: "Term added",
           }));
-          setSchoolProfiles((_) => response.profiles);
+          setSchools((_) => response.profiles);
           setModalStatus(() => ({
             isOpen: false,
             content: "",

@@ -2,14 +2,14 @@ import { PlusCircleIcon } from "@heroicons/react/20/solid";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import UpgradeWrapper from "../../components/UpgradeWrapper";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { usePlanContext } from "../../contexts/PlanContext";
 import { useUserContext } from "../../contexts/UserContext";
 import SchoolCard from "./components/SchoolCard";
 
 function Schools() {
   const { user } = useUserContext();
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { schools } = useSchoolsContext();
   const { plan } = usePlanContext();
 
   document.title = "Schools - SchoolMummy";
@@ -19,14 +19,14 @@ function Schools() {
         <span className="text-gray-600">Schools</span>
       </div>
       <div className="mt-10 w-full">
-        {schoolProfiles != null ? (
-          schoolProfiles?.length > 0 ? (
+        {schools != null ? (
+          schools?.length > 0 ? (
             <div>
               <div className="flex">
                 <UpgradeWrapper
                   defaultPlan={plan}
                   used={
-                    schoolProfiles.filter((school) => school.user.id == user.id)
+                    schools.filter((school) => school.user.id == user.id)
                       ?.length
                   }
                   text={"Upgrade now to add more schools"}
@@ -41,7 +41,7 @@ function Schools() {
               </div>
 
               <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5 max-w-7xl mt-10">
-                {schoolProfiles.map((school, index) => (
+                {schools.map((school, index) => (
                   <SchoolCard school={school} key={school?.id} user={user} />
                 ))}
               </div>

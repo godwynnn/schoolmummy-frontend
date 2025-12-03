@@ -15,7 +15,7 @@ import useResizeObserver from "use-resize-observer";
 import ChatContainer from "../../components/ChatContainer";
 import CircularLoading from "../../components/CircularLoading";
 import NotFound from "../../components/NotFound";
-import { useSchoolProfilesContext } from "../../contexts/business/school//SchoolProfilesContext";
+import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
@@ -26,9 +26,7 @@ import StudentAssignmentsList from "../students/classroom/StudentAssignmentsList
 import InviteParticipants from "./components/InviteParticipants";
 import Participants from "./components/Participants";
 import JoinClassroom from "./JoinClassroom";
-import StudentLesson from "./student/StudentLesson";
 import TeacherAssignmentsList from "./teacher/TeacherAssignmentsList";
-import TeacherLesson from "./teacher/TeacherLesson";
 
 export default function Classroom() {
   const { setConfirmStatus } = useConfirmContext();
@@ -44,13 +42,13 @@ export default function Classroom() {
   const location = useLocation();
   const { setModalStatus } = useModalContext();
   const { user } = useUserContext();
-  const [teacherSchoolProfiles, setTeacherSchoolProfiles] = useState(null);
+  const [teacherSchools, setTeacherSchools] = useState(null);
 
   // --- tabs state initialized from URL (defaults to "chat") ---
   const query = new URLSearchParams(location.search);
   const initialTab = query.get("tab") || "chat";
   const [activeTab, setActiveTab] = useState(initialTab);
-  const { schoolProfiles } = useSchoolProfilesContext();
+  const { schools } = useSchoolsContext();
 
   // --- dropdown state & outside click handling ---
   const [menuOpen, setMenuOpen] = useState(false);
@@ -71,7 +69,7 @@ export default function Classroom() {
       method: "GET",
       setIsLoading,
       onSuccess: (response) => {
-        setTeacherSchoolProfiles(() => response.profiles);
+        setTeacherSchools(() => response.profiles);
       },
       onError: (err) => {
         toastMessage("error", err?.error || "Failed to get teacher profiles");
@@ -192,16 +190,6 @@ export default function Classroom() {
             <Participants classroom={classroom} setClassroom={setClassroom} />
           ),
         },
-        {
-          label: "Lesson",
-          value: "lesson",
-          Icon: Book,
-          content:  classroom?.user.id == user?.id ? (
-              <TeacherLesson classroom={classroom} setClassroom={setClassroom} />
-            ) : (
-              <StudentLesson classroom={classroom} setClassroom={setClassroom} />
-            ),
-        },
       ]);
     }
   }, [classroom]);
@@ -234,7 +222,7 @@ export default function Classroom() {
         (participant) => participant.id == user.id
       ) ? (
         <section
-          className="h-screen overflow-hidden -mt-4"
+          className="h-screen overflow-hidden"
           ref={chatContianerUI}
         >
           <div className="flex flex-col relative ">
@@ -268,18 +256,16 @@ export default function Classroom() {
                       >
                         <DropdownItem
                           className="flex items-center gap-2"
+                          onClick={()=>navigate(`/classroom/${classId}/study`)
+                          }
+                        >
+                          <Book size={15} />
+                          <span>Study</span>
+                        </DropdownItem>
+                        <DropdownItem
+                          className="flex items-center gap-2"
                           onClick={() =>
-                            setModalStatus(() => ({
-                              isOpen: true,
-                              content: (
-                                <InviteParticipants
-                                  classroom={classroom}
-                                  teacherSchoolProfiles={teacherSchoolProfiles}
-                                  setClassroom={setClassroom}
-                                />
-                              ),
-                              title: "Invite Participants",
-                            }))
+                           navigate(`/classroom/${classId}/tests`)
                           }
                         >
                           <Calculator size={15} />
@@ -293,7 +279,7 @@ export default function Classroom() {
                               content: (
                                 <InviteParticipants
                                   classroom={classroom}
-                                  teacherSchoolProfiles={teacherSchoolProfiles}
+                                  teacherSchools={teacherSchools}
                                   setClassroom={setClassroom}
                                 />
                               ),
