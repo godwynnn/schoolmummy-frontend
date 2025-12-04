@@ -21,7 +21,8 @@ import {
 import { submitRequest } from "../../../../utils/submitRequest";
 
 
-export default function QuestionBank({ testId = 1 }) {
+export default function QuestionBank({ testId }) {
+  console.log(testId)
   const [questions, setQuestions] = useState([]);
   const [mode, setMode] = useState("default");
   const [editingId, setEditingId] = useState(null);

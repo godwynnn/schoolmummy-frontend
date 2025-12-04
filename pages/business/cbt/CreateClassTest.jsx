@@ -39,7 +39,7 @@ const CreateClassTest = () => {
     subject: "",
     // topics:"",
     // generate_by_ai: "",
-    // academic_cycle: "",
+    academic_cycle: "",
     test_type: "",
     duration: 60,
     no_of_options_per_questions: 4,
@@ -123,7 +123,7 @@ const CreateClassTest = () => {
             // campus: "",
             // class: "",
             subject: "",
-            // academic_cycle: "",
+            academic_cycle: "",
             test_type: "",
             duration: 60,
             no_of_options_per_questions: 4,
@@ -135,9 +135,10 @@ const CreateClassTest = () => {
           if (onCreated) {
             onCreated(createdTest);
           }
+          console.log(response)
 
           // ✅ Navigate back to CBT home (dashboard)
-          navigate("/cbt", { state: { refresh: true } });
+          navigate(`../test/${response.data.id}`, { state: { refresh: true } });
         } else {
           toastMessage("error", response.error || "Failed to create test.");
         }
@@ -232,22 +233,26 @@ const CreateClassTest = () => {
           required
         />
 
-        {/* <CustomSelect
+        <CustomSelect
           label="Academic Cycle"
           name="academic_cycle"
           options={
-            schools
-              ?.find((s) => s.id === form.school)
-              ?.academic_cycles?.map((cycle) => ({
-                title: `${cycle.name} ${cycle.session?.name || ""}`,
-                value: cycle.id,
-              })) || []
-          }s
+            
+              classroom?.school?.academic_cycles.map((sub) => ({ title: sub.name, value: sub.id })) || []
+          }
+          // options={
+          //   schools
+          //     ?.find((s) => s.id === form.school)
+          //     ?.academic_cycles?.map((cycle) => ({
+          //       title: `${cycle.name} ${cycle.session?.name || ""}`,
+          //       value: cycle.id,
+          //     })) || []
+          // }
           value={form.academic_cycle}
           onChange={(val) => setForm((p) => ({ ...p, academic_cycle: val }))}
           placeholder="Select academic cycle"
           required
-        /> */}
+        />
 
         <CustomSelect
           label="Test Type"

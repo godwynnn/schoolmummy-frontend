@@ -15,6 +15,7 @@ const tabs = [
 
 const CreatorTestDetails = () => {
   const { id } = useParams();
+  
   const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = useState(0);
