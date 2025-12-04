@@ -24,7 +24,7 @@ function AddStudent() {
     school:schoolId,
     gender: "",
     avatar: "",
-    campus_id: campusId,
+    // campus_id: campusId,
   });
 
   useEffect(() => {

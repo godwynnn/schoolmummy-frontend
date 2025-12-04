@@ -5,12 +5,7 @@ import {
   TabsBody,
   TabsHeader,
 } from "@material-tailwind/react";
-import {
-  File,
-  MessageCircle,
-  Users2,
-  Video
-} from "lucide-react";
+import { File, MessageCircle, Users2, Video } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
@@ -51,6 +46,7 @@ export default function Classroom() {
   const initialTab = query.get("tab") || "chat";
   const [activeTab, setActiveTab] = useState(initialTab);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [isMember, setIsMember] = useState(false);
   const { schools } = useSchoolsContext();
 
   useEffect(() => {
@@ -59,8 +55,16 @@ export default function Classroom() {
         user.id == classroom.user.id ||
           classroom.admins.find((admin) => admin.id == user.id)
       );
+      setIsMember(
+        user.id == classroom.user.id ||
+          classroom.admins.find((admin) => admin.id == user.id) ||
+          classroom.participants.find((participant) => participant.id == user.id) ||
+          classroom.students.find((student) => student.user.id == user.id) ||
+          classroom.teachers.find((teacher) => teacher.user.id == user.id)
+      );
     }
   }, [classroom]);
+
   // --- dropdown state & outside click handling ---
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
@@ -73,8 +77,6 @@ export default function Classroom() {
     document.addEventListener("click", onDocClick);
     return () => document.removeEventListener("click", onDocClick);
   }, []);
-
-
 
   // --- fetch classroom (keeps your original API call) ---
   useEffect(() => {
@@ -193,14 +195,10 @@ export default function Classroom() {
     }
   }, [classroom]);
 
-
-
+  console.log(classroom)
   return classroom != null ? (
     classroom ? (
-      user.id == classroom.user.id ||
-      classroom.participants.find(
-        (participant) => participant.id == user.id
-      ) ? (
+      isMember ? (
         <section className="h-screen overflow-hidden" ref={chatContianerUI}>
           <div className="flex flex-col relative ">
             <div
@@ -214,7 +212,14 @@ export default function Classroom() {
                       {classroom?.name}
                     </div>
                   </div>
-                  {isAdmin ? <TeacherClassDropdown classroom={classroom} setClassroom={setClassroom}/> : <StudentClassDropdown classroom={classroom} />}
+                  {isAdmin ? (
+                    <TeacherClassDropdown
+                      classroom={classroom}
+                      setClassroom={setClassroom}
+                    />
+                  ) : (
+                    <StudentClassDropdown classroom={classroom} />
+                  )}
                 </div>
               </div>
             </div>

@@ -17,6 +17,7 @@ export default function TeacherLesson({
   classroom,
   setClassroom,
   lessonId,
+  setLessonId,
   mobileOpen,
   setMobileOpen,
 }) {
@@ -214,6 +215,7 @@ export default function TeacherLesson({
         lesson != null ?
         <>
       <Sidebar
+      setLessonId={setLessonId}
         lessonId={lessonId}
         classroom={classroom}
         setClassroom={setClassroom}

@@ -1,5 +1,6 @@
 import { IconButton } from "@mui/material";
 import { Trash } from "lucide-react";
+import toast from "react-hot-toast";
 import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
@@ -20,10 +21,7 @@ function ClassItem({ school, school_class }) {
       setIsLoading,
       onSuccess: (response) => {
         if (response.status == "success") {
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: "Class removed",
-          }));
+        toast.success("Class removed")
           setSchools(response.profiles);
         }
       },

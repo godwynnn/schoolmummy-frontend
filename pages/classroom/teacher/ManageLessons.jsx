@@ -11,7 +11,6 @@ import { useModalContext } from "../../../contexts/ModalContext";
 import { useUserContext } from "../../../contexts/UserContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
-import LessonsDropdown from "../components/LessonDropdown";
 import LessonForm from "../components/LessonForm";
 import TeacherLesson from "./TeacherLesson";
 
@@ -29,10 +28,9 @@ export default function ManageLessons() {
   const [lessonId, setLessonId] = useState(classroom?.lessons?.[0]?.id);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-
-  useEffect(()=>{
-    (classroom && !lessonId) && setLessonId(classroom?.lessons?.[0]?.id)
-  },[classroom])
+  useEffect(() => {
+    classroom && !lessonId && setLessonId(classroom?.lessons?.[0]?.id);
+  }, [classroom]);
 
   // --- fetch classroom (keeps your original API call) ---
   useEffect(() => {
@@ -64,33 +62,27 @@ export default function ManageLessons() {
             classroom.admins.find((admin) => admin.id == user.id) ? (
               <section>
                 <div>
-                  <div className="p-2">
+                  <div className="p-2 border-b border-gray-200">
                     <p className="text-gray-600 text-xs font-normal">
                       Manage Lessons{" "}
                     </p>{" "}
-                    <p className="text-gray-700 font-medium">
+                    <p className="text-gray-700 font-medium leading-normal text-sm">
                       {classroom?.name}
                     </p>
                   </div>
-                  <div className="border-b border-t border-gray-200 flex flex-row items-center gap-2 p-2">
-                      {/* <MobileLessonSideBar element={<Sidebar />} /> */}
-                      <div className="lg:hidden w-full flex items-center">
-                        <button className="cursor-pointer ml-2">
-                          <MenuIcon
-                            size={20}
-                            className="cursor-pointer"
-                            onClick={() => setMobileOpen(true)}
-                          />
-                        </button>
+                  <div className="border-b md:hidden  border-gray-200 flex flex-row items-center gap-2 p-2">
+                    {/* <MobileLessonSideBar element={<Sidebar />} /> */}
+                    <div className="w-full flex items-center gap-1">
+                      <button className="cursor-pointer ml-2">
+                        <MenuIcon
+                          size={20}
+                          className="cursor-pointer"
+                          onClick={() => setMobileOpen(true)}
+                        />
+                      </button>
+                      <p>Lessons</p>
                     </div>
-                    <div>
-
-                    <LessonsDropdown
-                      classroom={classroom}
-                      setClassroom={setClassroom}
-                      setLesson={setLessonId}
-                    />
-                    </div>
+                    <div></div>
                   </div>
                 </div>
 
@@ -101,6 +93,7 @@ export default function ManageLessons() {
                       mobileOpen={mobileOpen}
                       classroom={classroom}
                       lessonId={lessonId}
+                      setLessonId={setLessonId}
                       setClassroom={setClassroom}
                     />
                   </div>

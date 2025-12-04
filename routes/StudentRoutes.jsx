@@ -31,7 +31,9 @@ const StudentRoutes = (
       <Route path="profile" element={<StudentProfile />} />
       <Route path="classrooms" element={<Classrooms />} />
       <Route path="classroom">
-        <Route path=":clid" element={<Classroom />} />
+        <Route path=":clid" >
+        <Route  index element={<Classroom />} />
+        </Route>
         <Route path="assignments" element={<StudentAssignmentsList />} />
         <Route path=":clid/assignment/:asid" element={<StudentAssignmentDetails />} />
       </Route>

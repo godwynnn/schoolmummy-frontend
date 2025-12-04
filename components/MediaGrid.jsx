@@ -49,7 +49,7 @@ export default function MediaGrid({
         <p className="text-sm text-gray-500">No files uploaded yet.</p>
       )}
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {media.map((m) => {
           const fileUrl = getFileUrl(m);
           const ext = getFileExtension(m.file);
@@ -71,7 +71,7 @@ export default function MediaGrid({
                       setLightboxIndex(index);
                       setLightboxOpen(true);
                     }}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover cursor-pointer"
                   />
                 )}
 

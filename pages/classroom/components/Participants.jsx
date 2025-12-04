@@ -1,9 +1,6 @@
-import React from "react";
 import CircularLoading from "../../../components/CircularLoading";
-import { Link } from "react-router-dom";
-import { ENDPOINT } from "../../../utils/env";
-import Participant from "./Participant";
 import { useUserContext } from "../../../contexts/UserContext";
+import Participant from "./Participant";
 
 function Participants({ classroom, setClassroom }) {
   const { user } = useUserContext();
@@ -12,16 +9,36 @@ function Participants({ classroom, setClassroom }) {
       <Participant
         classroom={classroom}
         participant={classroom.user}
+        isAdmin
         key={classroom.user.id}
-        instructor
       />
+      {classroom.teachers.map((participant) => (
+        <Participant
+        setClassroom={setClassroom}
+          participant={participant.user}
+          key={participant.user.id}
+          classroom={classroom}
+          isTeacher
+         
+        />
+      ))}
+      {classroom.admins.map((admin) => (
+        <Participant
+        setClassroom={setClassroom}
+          participant={admin}
+          key={admin.id}
+          isAdmin
+          classroom={classroom}
+          showMenu={false}
+        />
+      ))}
       {classroom.participants.map((participant) => (
         <Participant
         setClassroom={setClassroom}
           participant={participant}
           key={participant.id}
           classroom={classroom}
-          showMenu={user.id == classroom.user.id}
+          showMenu={false}
         />
       ))}
     </div>
