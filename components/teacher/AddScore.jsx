@@ -28,7 +28,7 @@ function AddScore({
     student_school_profile: "",
     final_exam: 0,
     subject: subject,
-    school_class: teacherClassProfile?.class.id,
+    school_class: teacherClassProfile?.school_class.id,
     academic_cycle: academic_cycle,
   });
 

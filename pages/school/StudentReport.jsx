@@ -85,7 +85,7 @@ function StudentReport() {
     const reportPdf = new jsPDF({ orientation: "portrait", unit: "px", format: "A4" });
     reportPdf.addImage(reportData, "png", 0, 0, 450, 630);
     reportPdf.save(
-      `${student.user.first_name}-${student.user.last_name}-${report.class.name}-${report.academic_cycle.name}-report.pdf`
+      `${student.user.first_name}-${student.user.last_name}-${report.school_class.name}-${report.academic_cycle.name}-report.pdf`
     );
   };
 
@@ -124,7 +124,7 @@ function StudentReport() {
             <span className="text-2xl font-semibold">Student Report</span>
             <p className="md:text-sm">
               <span className="font-semibold">{student?.user?.first_name} {student?.user?.last_name}</span>{" "}
-              {report && `- ${report?.class.name} - ${report.academic_cycle.name} ${report.academic_cycle.session.name}`}
+              {report && `- ${report?.school_class.name} - ${report.academic_cycle.name} ${report.academic_cycle.session.name}`}
             </p>
           </div>
 

@@ -113,7 +113,7 @@ function ReportTemplate({ report, student}) {
             <div className="w-[50%]">
               <p className="font-semibold">Class:</p>
               <p className="font-18">
-                {report.class.name}
+                {report.school_class.name}
               </p>
             </div>
             <div className="w-[50%]">

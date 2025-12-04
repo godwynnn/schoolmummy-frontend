@@ -88,8 +88,8 @@ function AssignSubject() {
         i++
       ) {
         classesList.push({
-          value: teacherSchool.teacher_class_profiles[i].class.id,
-          title: `${teacherSchool.teacher_class_profiles[i].class.name}`,
+          value: teacherSchool.teacher_class_profiles[i].school_class.id,
+          title: `${teacherSchool.teacher_class_profiles[i].school_class.name}`,
         });
       }
       setClassesList((current) => classesList);
@@ -102,8 +102,8 @@ function AssignSubject() {
         school.teacher_campus_profiles
           ?.find((profile) => profile.campus == assignSubjectForm.campus_id)
           ?.teacher_class_profiles.map((clp) => ({
-            value: clp.class.id,
-            title: clp.class.name,
+            value: clp.school_class.id,
+            title: clp.school_class.name,
           }))
       );
     }
@@ -118,7 +118,7 @@ function AssignSubject() {
         let subjectsList = teacherSchool.teacher_class_profiles
           .filter(
             (teacherClassProfile, _) =>
-              teacherClassProfile.class.id == assignSubjectForm.class_id
+              teacherClassProfile.school_class.id == assignSubjectForm.class_id
           )[0]
           ?.subjects.map((subject) => ({
             value: subject.id,

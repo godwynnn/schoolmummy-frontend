@@ -82,7 +82,7 @@ console.log(assignment)
       if (res.status === "success") {
         toastMessage("success", "Assignment deleted successfully");
         navigate(
-          `/classroom/assignments/${assignment.school.id}/${assignment.campus.id}/${assignment.class.id}`,
+          `/classroom/assignments/${assignment.school.id}/${assignment.campus.id}/${assignment.school_class.id}`,
           { replace: true }
         );
       } else {

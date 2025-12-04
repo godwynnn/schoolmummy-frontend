@@ -7,7 +7,7 @@ function ReportItem({report,studentProfile}) {
             <Link to={`/student/report/${studentProfile.school}/${studentProfile.id}/${report.id}`} className="block
              py-1 px-3">
                 <p className='font-semibold'>{studentProfile.user.first_name} {studentProfile.user.last_name}</p>
-                <p className='text-sm'>{report.class.name} - {report.academic_cycle.name}</p>
+                <p className='text-sm'>{report.school_class.name} - {report.academic_cycle.name}</p>
                {/* <AccessAlarmIcon /> */}
             </Link>
         </div>

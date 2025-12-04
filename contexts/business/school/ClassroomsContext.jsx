@@ -7,7 +7,7 @@ export const useClassroomContext = () => useContext(ClassroomContext);
 export const ClassroomContextProvider = ({ children }) => {
   const { user } = useUserContext();
   const [classrooms, setClassrooms] = useState(null);
-  console.log(classrooms)
+  // console.log(classrooms)
 
   const getClassrooms = async () => {
     if (user) {

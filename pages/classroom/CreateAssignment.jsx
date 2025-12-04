@@ -12,7 +12,7 @@ function CreateAssignment({classroom, setAssignments}) {
   //     setProfile(
   //       teacherProfiles.teacher_class_profiles.find(
   //         (p) =>
-  //           p.class.id === classroom.id &&
+  //           p.school_class.id === classroom.id &&
   //           p.school.id === schoolId &&
   //           p.campus.id === campusId
   //       )

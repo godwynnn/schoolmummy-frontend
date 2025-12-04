@@ -9,26 +9,33 @@ import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
+import { useParams } from "react-router-dom";
+
+
 
 const CreateClassTest = () => {
-  const { schools } = useSchoolsContext();
+  // const { schools } = useSchoolsContext();
+  const[schools,setSchools]=useState(null)
   const { setIsLoading } = useLoadingContext();
   const [selectedAcademicCycle, setSelectedAcademicCycle] = useState("");
   const { setSnackBarContext } = useSnackBarContext();
   const navigate = useNavigate();
   const location = useLocation();
+  const params = useParams();
 
   const onCreated = location.state?.onCreated; // ✅ get callback from CbtHome
 
   const [loading, setLoading] = useState(false);
   const [campusOptions, setCampusOptions] = useState([]);
   const [btnDisabled, setBtnStatus] = useState(true);
+  const [classroom, setClassroom] = useState(null);
+  const classId = params.clid;
 
   const [form, setForm] = useState({
     // title: "",
-    school: "",
+    // school: "",
     // campus: "",
-    class: "",
+    class: classId,
     subject: "",
     // topics:"",
     // generate_by_ai: "",
@@ -51,16 +58,34 @@ const CreateClassTest = () => {
   }, [form]);
 
   // ✅ Update campus list based on selected school
-  useEffect(() => {
-    if (form.school) {
-      const campus =
-        schools.find((s) => s.id === form.school)?.campuses || [];
-      setCampusOptions(campus.map((c) => ({ title: c.name, value: c.id })));
-    } else {
-      setCampusOptions([]);
-    }
-  }, [form.school, schools]);
+  // useEffect(() => {
+  //   if (form.school) {
+  //     const campus =
+  //       schools.find((s) => s.id === form.school)?.campuses || [];
+  //     setCampusOptions(campus.map((c) => ({ title: c.name, value: c.id })));
+  //   } else {
+  //     setCampusOptions([]);
+  //   }
+  // }, [form.school, schools]);
 
+  useEffect(() => {
+    if (classId) {
+      submitRequest({
+        url: "/classroom/classroom",
+        method: "GET",
+        params: { classroom_id: classId },
+        setIsLoading,
+        onSuccess: (response) => {
+          setClassroom(() => response.classroom);
+          // setSchools(response?.classroom?.)
+        },
+        onError: (err) => {
+          setClassroom("");
+          toastMessage("error", err?.error || "Failed to load classroom");
+        },
+      });
+    }
+  }, [classId]);
 
 
 
@@ -96,7 +121,7 @@ const CreateClassTest = () => {
             // topics: "",
             school: "",
             // campus: "",
-            class: "",
+            // class: "",
             subject: "",
             // academic_cycle: "",
             test_type: "",
@@ -125,6 +150,8 @@ const CreateClassTest = () => {
     });
   };
 
+  console.log(classroom)
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
@@ -145,12 +172,13 @@ const CreateClassTest = () => {
           options={
             schools?.map((s) => ({ title: s.name, value: s.id })) || []
           }
-          value={form.school}
+          value={classroom?.school?.name}
           onChange={(val) =>
-            setForm((p) => ({ ...p, school: val}))
+            setForm((p) => ({ ...p, school: val }))
           }
           placeholder="Select school"
           required
+          
         />
 
         {/* <CustomSelect
@@ -163,19 +191,19 @@ const CreateClassTest = () => {
           required
         /> */}
 
-        <CustomSelect
+        {/* <CustomSelect
           label="Class"
           name="class"
-          options={
-            schools
-              ?.find((s) => s.id === form.school)
-              ?.classes.map((cls) => ({ title: cls.name, value: cls.id })) || []
-          }
-          value={form.class}
+          // options={
+          //   schools
+          //     ?.find((s) => s.id === form.school)
+          //     ?.classes.map((cls) => ({ title: cls.name, value: cls.id })) || []
+          // }
+          value={classroom?.name}
           onChange={(val) => setForm((p) => ({ ...p, class: val }))}
           placeholder="Select class"
           required
-        />
+        /> */}
 
         {/* <Input
           label="Topics"
@@ -192,10 +220,14 @@ const CreateClassTest = () => {
           value={form.subject}
           onChange={(val) => setForm((p) => ({ ...p, subject: val }))}
           options={
-            schools
-              ?.find((s) => s.id === form.school)
-              ?.subjects.map((sub) => ({ title: sub.name, value: sub.id })) || []
+            
+              classroom?.school?.subjects.map((sub) => ({ title: sub.name, value: sub.id })) || []
           }
+          // options={
+          //   schools
+          //     ?.find((s) => s.id === form.school)
+          //     ?.subjects.map((sub) => ({ title: sub.name, value: sub.id })) || []
+          // }
           placeholder="Select subject"
           required
         />
@@ -222,10 +254,9 @@ const CreateClassTest = () => {
           name="test_type"
           value={form.test_type}
           onChange={(val) => setForm((p) => ({ ...p, test_type: val }))}
-          options={
-            schools
-              ?.find((s) => s.id === form.school)
-              ?.test_types.map((sub) => ({ title: sub.name, value: sub.id })) || []
+            options={
+            
+              classroom?.school?.test_types.map((sub) => ({ title: sub.name, value: sub.id })) || []
           }
           required
         />

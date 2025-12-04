@@ -19,7 +19,7 @@ const ChatContainer = ({ profile }) => {
     file: "",
     school: profile.id,
     campus: profile.campus.id,
-    classroom_class: profile.class.id,
+    classroom_class: profile.school_class.id,
     sender: profile.user.id,
   });
 
@@ -115,7 +115,7 @@ const ChatContainer = ({ profile }) => {
         params: {
           school_id: profile.id,
           campus_id: profile.campus.id,
-          classroom_class: profile.class.id,
+          classroom_class: profile.school_class.id,
         },
       }).then((response) => {
         if (response.messages) {

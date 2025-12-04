@@ -5,7 +5,7 @@ function ReportItem({report}) {
             report_id="" >
             <Link to={`/report/${report.id}`} className="block
              p-2 px-4 ">
-                <p className='font-medium'>{report.class.name}</p>
+                <p className='font-medium'>{report.school_class.name}</p>
                 <p className='text-gray-600 text-sm'>{report.academic_cycle.name}</p>
                {/* <AccessAlarmIcon /> */}
             </Link>

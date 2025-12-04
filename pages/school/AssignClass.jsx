@@ -90,7 +90,7 @@ function AssignClass() {
           i++
         ) {
           classesList.push(
-            teacherSchool.teacher_class_profiles[i].class.id
+            teacherSchool.teacher_class_profiles[i].school_class.id
           );
         }
         setTeacherClasses((current) => classesList);

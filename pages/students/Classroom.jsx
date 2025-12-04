@@ -12,7 +12,7 @@ export default function Classroom() {
         </div>
         <div>
           <div className="text-lg font-semibold">
-            {studentProfile?.class.name}
+            {studentProfile?.school_class.name}
           </div>
           <div className="text-xs text-gray-500">
             {studentProfile?.school.name}

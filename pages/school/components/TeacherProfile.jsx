@@ -188,8 +188,9 @@ function TeacherProfile({ teacherSchool, school }) {
                   {teacherSchool.teacher_class_profiles?.length
                     ? teacherSchool.teacher_class_profiles
                         .map(
-                          (class_profile, _) => `${class_profile.class.name}`
-                        )
+                          (class_profile, _) => {
+                            `${class_profile?.school_class.name}`
+                        })
                         .join(", ")
                     : "Not assigned"}
                 </p>

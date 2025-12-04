@@ -22,7 +22,7 @@ function EditAssignment() {
       setProfile(
         teacherProfiles.teacher_class_profiles.find(
           (p) =>
-            p.class.id === classId &&
+            p.school_class.id === classId &&
             p.school.id === schoolId &&
             p.campus.id === campusId
         )

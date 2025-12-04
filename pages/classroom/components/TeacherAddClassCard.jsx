@@ -19,7 +19,7 @@ function TeacherAddClassCard({ classroom, cls, teacherSchool, setClassroom }) {
       method: "PUT",
       data: {
         classroom_id: classroom.id,
-        class_id: cls.class.id,
+        class_id: cls.school_class.id,
         school_id: cls.school,
         campus_id: cls.campus,
       },
@@ -50,7 +50,7 @@ function TeacherAddClassCard({ classroom, cls, teacherSchool, setClassroom }) {
     <div className="py-2 px-5 hover:bg-gray-100 flex justify-between items-center rounded-xl flex-wrap">
       <div>
         <p className="">
-          {cls.class.name}
+          {cls.school_class.name}
         </p>
         <p className="text-xs text-gray-600 text-ellipsis ">
           {schools?.find((sp)=>sp.id == cls.school).campuses?.find((c)=>c.id == cls.campus)?.name} - {schools?.find((sp)=>sp.id == cls.school).name}
