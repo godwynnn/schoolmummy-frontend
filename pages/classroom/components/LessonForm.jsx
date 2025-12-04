@@ -27,20 +27,6 @@ export default function LessonForm({ classroom, setClassroom, lesson }) {
   const isInvalid = !form.title || !form.description || isLoading;
 
   /* ---------------------------------------
-   * UPDATE CLASSROOM LESSONS AFTER SUCCESS
-   ---------------------------------------- */
-  const updateClassroomLessons = (resLesson) => {
-    setClassroom((prev) => ({
-      ...prev,
-      lessons: lesson
-        ? // UPDATE EXISTING LESSON
-          prev.lessons.map((l) => (l.id === resLesson.id ? resLesson : l))
-        : // ADD NEW LESSON
-          [...prev.lessons, resLesson],
-    }));
-  };
-
-  /* ---------------------------------------
    * SUBMIT FORM
    ---------------------------------------- */
   const handleSubmit = (e) => {
@@ -58,7 +44,7 @@ export default function LessonForm({ classroom, setClassroom, lesson }) {
           return;
         }
 
-        updateClassroomLessons(res.lesson);
+        setClassroom(res.classroom);
 
         toast.success(`Lesson ${lesson ? "updated" : "created"} successfully`);
         setModalStatus({ isOpen: false });

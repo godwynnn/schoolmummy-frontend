@@ -9,9 +9,12 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
 import { useUserContext } from "../../../contexts/UserContext";
+import { submitRequest } from "../../../utils/submitRequest";
 import updateParentMedia from "../utils/updateParentMedia";
 import LessonsDropdown from "./LessonDropdown";
 import LessonForm from "./LessonForm";
@@ -45,9 +48,10 @@ export default function Sidebar({
   const { setConfirmStatus } = useConfirmContext();
   const { user } = useUserContext();
   const [lesson, setLesson] = useState();
+  const {setIsLoading} = useLoadingContext()
 
   useEffect(() => {
-    if (classroom) setLesson(classroom.lessons.find((l) => l.id == lessonId));
+    if (classroom) setLesson(classroom.lessons.find((l) => l.id == lessonId) || classroom.lessons?.[0]);
   }, [classroom, lessonId]);
 
   const submitDeleteLesson = () => {
@@ -58,10 +62,7 @@ export default function Sidebar({
       setIsLoading,
       onSuccess: (response) => {
         if (response.status == "success") {
-          setClassroom((prev) => ({
-            ...prev,
-            lessons: prev.lessons.filter((ls) => ls.id !== lesson.id),
-          }));
+          setClassroom(response.classroom);
           toast.success("Lesson deleted");
         }
       },
@@ -180,7 +181,7 @@ export default function Sidebar({
                   setConfirmStatus(() => ({
                     onAccept: submitDeleteLesson,
                     isOpen: true,
-                    title: "Are you sure you want to delete this classroom?",
+                    title: "Are you sure you want to delete this lesson?",
                     message: (
                       <p>
                         This lesson will be permanently deleted. This action

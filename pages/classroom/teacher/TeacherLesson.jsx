@@ -29,7 +29,7 @@ export default function TeacherLesson({
   const [topics, setTopics] = useState([]);
 
   useEffect(() => {
-    if (classroom) setLesson(classroom.lessons.find((l) => l.id == lessonId));
+    if (classroom) setLesson(classroom.lessons.find((l) => l.id == lessonId) || classroom.lessons?.[0]);
   }, [classroom, lessonId]);
 
   // navigation state (same shape as StudentLesson)
@@ -208,7 +208,7 @@ export default function TeacherLesson({
     setLightboxImage(fileUrl);
     setLightboxOpen(true);
   };
-
+console.log(lesson)
   return (
     <div className="flex min-h-screen">
       {

@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
 import { useUserContext } from "../../../contexts/UserContext";
 import { submitRequest } from "../../../utils/submitRequest";
@@ -34,6 +35,7 @@ export default function TopicItem({
   const { setConfirmStatus } = useConfirmContext();
   const topicOpen = !collapsedTopics[topic.id]; // default collapsed
   const isTopicActive = activeTopic?.id === topic.id;
+  const {setIsLoading} = useLoadingContext()
   const { user } = useUserContext();
   const groups = groupModules(topic.modules || []);
   const progress =
@@ -57,11 +59,8 @@ export default function TopicItem({
       setIsLoading,
       onSuccess: (response) => {
         if (response.status == "success") {
-          setClassroom((prev) => ({
-            ...prev,
-            lessons: prev.lessons.filter((ls) => ls.id !== lesson.id),
-          }));
-          toast.success("Lesson deleted");
+          setClassroom(response.classroom);
+          toast.success("Topic deleted");
         }
       },
       onError: (err) => {
@@ -187,7 +186,7 @@ export default function TopicItem({
                   setConfirmStatus(() => ({
                     onAccept: () => submitDeleteTopic(topic.id),
                     isOpen: true,
-                    title: "Are you sure you want to delete this classroom?",
+                    title: "Are you sure you want to delete this topic?",
                     message: (
                       <p>
                         This topic will be permanently deleted. This action

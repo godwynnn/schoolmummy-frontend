@@ -88,6 +88,7 @@ export default function TopicForm({ classroom, setClassroom, lesson , topic = nu
       />
 
       <Input
+      aiAssist = {true}
         label="Description"
         type="textarea"
         value={form.description}
