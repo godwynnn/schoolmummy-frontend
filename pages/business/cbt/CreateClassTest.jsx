@@ -27,21 +27,25 @@ const CreateClassTest = () => {
   const [form, setForm] = useState({
     // title: "",
     school: "",
-    campus: "",
+    // campus: "",
     class: "",
     subject: "",
     // topics:"",
     // generate_by_ai: "",
-    academic_cycle: "",
+    // academic_cycle: "",
     test_type: "",
     duration: 60,
     no_of_options_per_questions: 4,
+    applicationDeadline: "",
+    competitionDate: "",
+
   });
 
-  
+
 
   // ✅ Enable or disable submit button
   useEffect(() => {
+    console.log(form)
     const hasEmpty = Object.values(form).some((val) => val === "");
     setBtnStatus(hasEmpty);
   }, [form]);
@@ -75,10 +79,10 @@ const CreateClassTest = () => {
       onSuccess: (response) => {
         setIsLoading(false);
         setLoading(false);
-        
+
         if (response.status === "success") {
           const createdTest = response.test;
-          
+
 
           // ✅ Success feedback
           toastMessage("success", response.message || "test created sucessfully");
@@ -89,15 +93,17 @@ const CreateClassTest = () => {
 
           // ✅ Reset form
           setForm({
-            topics: "",
+            // topics: "",
             school: "",
-            campus: "",
+            // campus: "",
             class: "",
             subject: "",
-            academic_cycle: "",
+            // academic_cycle: "",
             test_type: "",
             duration: 60,
             no_of_options_per_questions: 4,
+            applicationDeadline: "",
+            competitionDate: "",
           });
 
           // ✅ Trigger dashboard refresh if callback exists
@@ -131,7 +137,7 @@ const CreateClassTest = () => {
       </h2>
 
       <form onSubmit={submitAddTestForm} className="space-y-4">
-        
+
 
         <CustomSelect
           label="School"
@@ -141,7 +147,7 @@ const CreateClassTest = () => {
           }
           value={form.school}
           onChange={(val) =>
-            setForm((p) => ({ ...p, school: val, campus: "" }))
+            setForm((p) => ({ ...p, school: val}))
           }
           placeholder="Select school"
           required
@@ -171,7 +177,7 @@ const CreateClassTest = () => {
           required
         />
 
-         {/* <Input
+        {/* <Input
           label="Topics"
           name="topic(s)"
           value={form.topics}
@@ -247,6 +253,30 @@ const CreateClassTest = () => {
           onChange={(val) => setForm((p) => ({ ...p, duration: val }))}
           required
         />
+
+        <Input
+          type="datetime-local"
+          label="Competition Date and Time"
+          name="competitionDate"
+          value={form.competitionDate}
+          onChange={(val) =>
+            setForm((p) => ({ ...p, competitionDate: val }))
+          }
+          required
+        />
+
+        <Input
+          type="datetime-local"
+          label="Application Deadline"
+          name="applicationDeadline"
+          value={form.applicationDeadline}
+          onChange={(val) =>
+            setForm((p) => ({ ...p, applicationDeadline: val }))
+          }
+          required
+        />
+
+
 
         {/* <CustomSelect
           label="Generate With AI"
