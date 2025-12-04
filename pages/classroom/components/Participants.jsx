@@ -22,6 +22,14 @@ function Participants({ classroom, setClassroom }) {
          
         />
       ))}
+      {classroom.students.map((student) => (
+        <Participant
+        setClassroom={setClassroom}
+          participant={student.user}
+          key={student.user.id}
+          classroom={classroom}         
+        />
+      ))}
       {classroom.admins.map((admin) => (
         <Participant
         setClassroom={setClassroom}

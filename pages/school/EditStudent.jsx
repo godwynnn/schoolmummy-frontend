@@ -50,12 +50,13 @@ function EditStudent() {
 
   const [EditStudentForm, setEditStudentForm] = useState({});
 
+  console.log(studentProfile)
   useEffect(() => {
     if (studentProfile) {
       setEditStudentForm((_) => ({
         first_name: studentProfile.user?.first_name,
         last_name: studentProfile.user?.last_name,
-        current_class: studentProfile.current_class?.id,
+        school_class: studentProfile?.class_profiles?.find((cp)=>cp.is_current)?.school_class?.id,
         // mode: studentProfile.student?.mode,
         gender: studentProfile.user?.gender,
         campus: studentProfile.campus,

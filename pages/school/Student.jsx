@@ -40,7 +40,7 @@ function Student() {
 
   useEffect(() => {
     if (school && studentId) {
-      setStudentProfile(school.students.find((s) => s.user.id == studentId) || null);
+      setStudentProfile(school.students.find((s) => s.id == studentId) || null);
     }
   }, [school, studentId]);
 

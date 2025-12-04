@@ -131,7 +131,7 @@ export default (
           <Route path="add-student/:sid/:cid" element={<AddStudent />} />
           <Route path="add-student/:sid" element={<AddStudent />} />
           <Route
-            path="student/profile/edit/:scid/:stid"
+            path=":scid/student/profile/edit/:stid"
             element={<EditStudent />}
           />
           <Route

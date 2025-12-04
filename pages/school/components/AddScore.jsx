@@ -27,7 +27,7 @@ function AddScore({
     student_school_profile: "",
     final_exam: 0,
     subject: subject,
-    student_class: teacherClassProfile?.class.id,
+    school_class: teacherClassProfile?.class.id,
     academic_cycle: academic_cycle,
   });
 
@@ -48,7 +48,7 @@ function AddScore({
       total == 0 ||
       !addScoreForm.subject ||
       !addScoreForm.student_school_profile ||
-      !addScoreForm.student_class ||
+      !addScoreForm.school_class ||
       !addScoreForm.academic_cycle
     )
       setBtnDisabled(() => true);
