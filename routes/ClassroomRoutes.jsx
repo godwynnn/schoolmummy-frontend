@@ -6,7 +6,6 @@ import CreatorTestDetails from "../pages/classroom/cbt/CreatorTestDetails";
 import PreviewTest from "../pages/classroom/cbt/PreviewTest";
 import Tests from "../pages/classroom/cbt/Tests";
 import Classroom from "../pages/classroom/Classroom";
-import Classrooms from "../pages/classroom/Classrooms";
 import CreateAssignment from "../pages/classroom/CreateAssignment";
 import CreateClassroom from "../pages/classroom/CreateClassroom";
 import CreateTopic from "../pages/classroom/CreateTopic";
@@ -25,6 +24,8 @@ import StartTest from "../pages/business/cbt/components/StartTest";
 // import { createTest } from "../src/services/cbtService";
 import CompetitionList from "../pages/business/cbt/components/CompetitionList";
 import CompetitionQuestions from "../pages/business/cbt/components/CompetitionQuestions";
+import Classrooms from "../pages/students/Classrooms";
+
 
 const ClassroomRoutes = (
   <Route>

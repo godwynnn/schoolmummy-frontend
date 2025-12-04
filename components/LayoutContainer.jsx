@@ -28,7 +28,7 @@ function LayoutContainer({
       <div className="w-full flex flex-row">
         {/* LEFT SIDEBAR */}
         {!hideSideBar && (
-          <div className="hidden lg:block w-64 min-h-screen fixed z-40 border-r border-neutral-200">
+          <div className="hidden lg:block w-64 bg-gray-50 min-h-screen fixed z-40 border-r border-neutral-200">
             <SideNav menuItems={menuItems} menuHeader={menuHeader} />
           </div>
         )}

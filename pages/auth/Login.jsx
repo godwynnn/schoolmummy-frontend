@@ -33,28 +33,31 @@ function Login() {
       setIsLoading,
       onSuccess: (response) => {
         if (response.status == "success") {
-          setUser(() => response.user);
-          setToken(() => response.tokens);
-          submitRequest({
-            url: "/auth/set-csrf",
-            method: "GET",
-            setIsLoading,
-            onSuccess: (response) => {
-              if (response.csrftoken)
-                localStorage.setItem("csrfToken", response.csrftoken);
-            },
-          });
-          toast.success("Logged in");
-          navigate("/");
+          if (response.in_active) {
+            setAnonymousUser(() => loginForm);
+            navigate("/auth/verify-email");
+          } else {
+            setUser(() => response.user);
+            setToken(() => response.tokens);
+            submitRequest({
+              url: "/auth/set-csrf",
+              method: "GET",
+              setIsLoading,
+              onSuccess: (response) => {
+                if (response.csrftoken)
+                  localStorage.setItem("csrfToken", response.csrftoken);
+              },
+            });
+            toast.success("Logged in");
+            navigate("/");
+          }
         } else if (response.error) toast.error(response.error);
-        else if (response.in_active) {
-          setAnonymousUser(() => loginForm);
-          navigate("/auth/verify-email");
-        } else if (response.error) {
+        else if (response.error) {
           toast.error(response.error);
         }
       },
       onError: (response) => {
+        console.log(response);
         toast.error(response.error || "An error occured. Try again later");
       },
     });

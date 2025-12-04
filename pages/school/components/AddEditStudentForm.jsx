@@ -116,7 +116,7 @@ export function AddEditStudentForm({
               name={"class"}
               id={"class"}
               title={"Select Class"}
-              value={form.student_class}
+              value={form.school_class}
               options={school?.classes.map((cls) => ({
                 title: cls.name,
                 value: cls.id,
@@ -124,7 +124,7 @@ export function AddEditStudentForm({
               onChange={(value) => {
                 setForm((current) => ({
                   ...current,
-                  student_class: value,
+                  school_class: value,
                 }));
               }}
             ></CustomSelect>

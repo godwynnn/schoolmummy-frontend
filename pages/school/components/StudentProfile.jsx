@@ -94,7 +94,7 @@ function StudentProfile({ studentProfile, school, campus }) {
           </div>
           <div>
             <Button
-              to={`/business/school/student/profile/edit/${school.id}/${studentProfile.user.id}`}
+              to={`/business/school/${school.id}/student/profile/edit/${studentProfile.user.id}`}
               text={"Edit Student Profile"}
             />
           </div>

@@ -5,11 +5,8 @@ import {
   TabsBody,
   TabsHeader,
 } from "@material-tailwind/react";
-import { MoreVertOutlined } from "@mui/icons-material";
-import { Button, Dropdown, DropdownItem } from "flowbite-react";
-import { Book, Calculator, Delete, File, MessageCircle, UserPlus2, Users2, Video } from "lucide-react";
+import { File, MessageCircle, Users2, Video } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import toast from "react-hot-toast";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import ChatContainer from "../../components/ChatContainer";
@@ -23,8 +20,9 @@ import { useUserContext } from "../../contexts/UserContext";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 import StudentAssignmentsList from "../students/classroom/StudentAssignmentsList";
-import InviteParticipants from "./components/InviteParticipants";
 import Participants from "./components/Participants";
+import StudentClassDropdown from "./components/StudentClassDropdown";
+import TeacherClassDropdown from "./components/TeacherClassDropdown";
 import JoinClassroom from "./JoinClassroom";
 import TeacherAssignmentsList from "./teacher/TeacherAssignmentsList";
 
@@ -42,13 +40,30 @@ export default function Classroom() {
   const location = useLocation();
   const { setModalStatus } = useModalContext();
   const { user } = useUserContext();
-  const [teacherSchools, setTeacherSchools] = useState(null);
 
   // --- tabs state initialized from URL (defaults to "chat") ---
   const query = new URLSearchParams(location.search);
   const initialTab = query.get("tab") || "chat";
   const [activeTab, setActiveTab] = useState(initialTab);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [isMember, setIsMember] = useState(false);
   const { schools } = useSchoolsContext();
+
+  useEffect(() => {
+    if (classroom) {
+      setIsAdmin(
+        user.id == classroom.user.id ||
+          classroom.admins.find((admin) => admin.id == user.id)
+      );
+      setIsMember(
+        user.id == classroom.user.id ||
+          classroom.admins.find((admin) => admin.id == user.id) ||
+          classroom.participants.find((participant) => participant.id == user.id) ||
+          classroom.students.find((student) => student.user.id == user.id) ||
+          classroom.teachers.find((teacher) => teacher.user.id == user.id)
+      );
+    }
+  }, [classroom]);
 
   // --- dropdown state & outside click handling ---
   const [menuOpen, setMenuOpen] = useState(false);
@@ -63,20 +78,6 @@ export default function Classroom() {
     return () => document.removeEventListener("click", onDocClick);
   }, []);
 
-  useEffect(() => {
-    submitRequest({
-      url: "/academy/teacher-school-profile",
-      method: "GET",
-      setIsLoading,
-      onSuccess: (response) => {
-        setTeacherSchools(() => response.profiles);
-      },
-      onError: (err) => {
-        toastMessage("error", err?.error || "Failed to get teacher profiles");
-      },
-    });
-  }, []);
-
   // --- fetch classroom (keeps your original API call) ---
   useEffect(() => {
     if (classId && setIsLoading) {
@@ -89,7 +90,7 @@ export default function Classroom() {
           setClassroom(() => response.classroom);
         },
         onError: (err) => {
-          setClassroom('')
+          setClassroom("");
           toastMessage("error", err?.error || "Failed to load classroom");
         },
       });
@@ -194,37 +195,11 @@ export default function Classroom() {
     }
   }, [classroom]);
 
-  const submitDeleteClassroom = () => {
-    submitRequest({
-      url: "/classroom/classrooms",
-      method: "DELETE",
-      data: { classroom_id: classroom.id },
-      setIsLoading,
-      onSuccess: (response) => {
-        if (response.status == "success") {
-          toast.success("Classroom deleted");
-          navigate("/business/classrooms");
-        }
-      },
-      onError: (err) => {
-        toastMessage(
-          "error",
-          err?.error || "An error occured. Try again later"
-        );
-      },
-    });
-  };
-
+  console.log(classroom)
   return classroom != null ? (
     classroom ? (
-      user.id == classroom.user.id ||
-      classroom.participants.find(
-        (participant) => participant.id == user.id
-      ) ? (
-        <section
-          className="h-screen overflow-hidden"
-          ref={chatContianerUI}
-        >
+      isMember ? (
+        <section className="h-screen overflow-hidden" ref={chatContianerUI}>
           <div className="flex flex-col relative ">
             <div
               className="fixed h-9 flex items-center z-10 "
@@ -237,82 +212,13 @@ export default function Classroom() {
                       {classroom?.name}
                     </div>
                   </div>
-                  {classroom.user.id == user.id && (
-                    <div className="flex items-center gap-2">
-                      <Dropdown
-                        label={
-                          <Button
-                            outline
-                            className="cursor-pointer border-0 hover:bg-gray-100 hover:text-black h-8 w-8 rounded-full p-0"
-                          >
-                            <MoreVertOutlined
-                              fontSize="small"
-                              className="text-gray-500"
-                            />
-                          </Button>
-                        }
-                        arrowIcon={false}
-                        inline
-                      >
-                        <DropdownItem
-                          className="flex items-center gap-2"
-                          onClick={()=>navigate(`/classroom/${classId}/study`)
-                          }
-                        >
-                          <Book size={15} />
-                          <span>Study</span>
-                        </DropdownItem>
-                        <DropdownItem
-                          className="flex items-center gap-2"
-                          onClick={() =>
-                           navigate(`/classroom/${classId}/tests`)
-                          }
-                        >
-                          <Calculator size={15} />
-                          <span>Tests</span>
-                        </DropdownItem>
-                        <DropdownItem
-                          className="flex items-center gap-2"
-                          onClick={() =>
-                            setModalStatus(() => ({
-                              isOpen: true,
-                              content: (
-                                <InviteParticipants
-                                  classroom={classroom}
-                                  teacherSchools={teacherSchools}
-                                  setClassroom={setClassroom}
-                                />
-                              ),
-                              title: "Invite Participants",
-                            }))
-                          }
-                        >
-                          <UserPlus2 size={15} />
-                          <span>Invite</span>
-                        </DropdownItem>
-                        <DropdownItem
-                          className="flex items-center gap-2 text-red-600"
-                          onClick={() =>
-                            setConfirmStatus(() => ({
-                              onAccept: submitDeleteClassroom,
-                              isOpen: true,
-                              title:
-                                "Are you sure you want to delete this classroom?",
-                              message: (
-                                <p>
-                                  This classroom will be permanently deleted.
-                                  This action cannot be undone.
-                                </p>
-                              ),
-                              status: "danger",
-                            }))
-                          }
-                        >
-                          <Delete size={15} />
-                          <span>Delete</span>
-                        </DropdownItem>
-                      </Dropdown>
-                    </div>
+                  {isAdmin ? (
+                    <TeacherClassDropdown
+                      classroom={classroom}
+                      setClassroom={setClassroom}
+                    />
+                  ) : (
+                    <StudentClassDropdown classroom={classroom} />
                   )}
                 </div>
               </div>

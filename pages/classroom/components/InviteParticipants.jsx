@@ -6,7 +6,6 @@ import { useModalContext } from "../../../contexts/ModalContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { POST } from "../../../utils/request";
 import toastMessage from "../../../utils/toast";
-import TeacherAddClassCard from "./TeacherAddClassCard";
 
 function InviteParticipants({ classroom, teacherSchools, setClassroom }) {
   const { setModalStatus } = useModalContext();
@@ -68,9 +67,9 @@ function InviteParticipants({ classroom, teacherSchools, setClassroom }) {
             <Button text={"Send Invite"} disabled={btnDisabled} />
           </div>
         </div>
-        <div className="mt-10">
+        {/* <div className="mt-10">
           <p className="text-gray-600 font-medium text-sm px-2">
-            From your classrooms
+            From your classes
           </p>
           <div className="mt-5">
             {teacherSchools?.map((profile) =>
@@ -79,7 +78,7 @@ function InviteParticipants({ classroom, teacherSchools, setClassroom }) {
               ))
             )}
           </div>
-        </div>
+        </div> */}
       </div>
     </form>
   );

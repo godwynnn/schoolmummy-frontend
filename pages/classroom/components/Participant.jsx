@@ -10,8 +10,9 @@ import toastMessage from "../../../utils/toast";
 
 function Participant({
   participant,
-  instructor,
   classroom,
+  isAdmin,
+  isTeacher,
   showMenu,
   setClassroom,
 }) {
@@ -62,7 +63,7 @@ function Participant({
             {participant && (
               <p className="font-semibold text-gray-800 truncate">
                 {participant.first_name} {participant.last_name}{" "}
-                {instructor && <CustomBadge text="Admin" />}
+                {(isAdmin || isTeacher) && <CustomBadge text="Admin" />}
               </p>
             )}
             {participant.username && (
