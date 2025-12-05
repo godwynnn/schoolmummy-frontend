@@ -16,7 +16,7 @@ export default function Tests() {
   const params = useParams();
   const classroomId = params.clid;
   const [classroom, setClassroom] = useState(null);
-  const {setIsLoading} = useLoadingContext()
+  const { setIsLoading } = useLoadingContext()
   const [tests, setTests] = useState([]);
   useEffect(() => {
     // Fetch tests from API (mocked here)
@@ -82,13 +82,13 @@ export default function Tests() {
 
   return (
     <section>
-     
-      {user!=null && classroom != null ? user.id == classroom.user.id || classroom.user.id == user.id ? (
+
+      {user != null && classroom != null ? user.id == classroom.user.id || classroom.user.id == user.id ? (
         <TeacherTests />
       ) : (
         <StudentTests />
-      ):
-      <CircularLoading />}
+      ) :
+        <CircularLoading />}
     </section>
   );
 }
