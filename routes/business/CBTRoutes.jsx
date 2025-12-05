@@ -24,7 +24,7 @@ function TestFormWithNav() {
   );
 }
 
-const CBTRoutes = (
+export default (
   <Route>
     <Route path="tests" element={<ManageTests />} />
     <Route path="test">
@@ -56,5 +56,3 @@ const CBTRoutes = (
     <Route path="*" element={<PageNotFound />} />
   </Route>
 );
-
-export default CBTRoutes;
