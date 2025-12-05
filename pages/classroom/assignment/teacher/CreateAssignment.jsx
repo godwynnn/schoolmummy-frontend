@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useSubjectsContext } from "../../contexts/SubjectsContext";
-import AssignmentForm from "./components/AssignmentForm";
+import { useSubjectsContext } from "../../../../contexts/SubjectsContext";
+import AssignmentForm from "../../components/AssignmentForm";
 
 function CreateAssignment({classroom, setAssignments}) {
   const { subjects } = useSubjectsContext();

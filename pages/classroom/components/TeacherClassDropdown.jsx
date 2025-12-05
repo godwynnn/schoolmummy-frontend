@@ -1,10 +1,10 @@
 import { Button, Dropdown, DropdownItem } from "flowbite-react";
 import {
-    Book,
-    Calculator,
-    Delete,
-    MoreVertical,
-    UserPlus2,
+  Book,
+  Calculator,
+  Delete,
+  MoreVertical,
+  UserPlus2,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
@@ -85,7 +85,7 @@ export default function TeacherClassDropdown({ classroom, setClassroom }) {
           
           <DropdownItem
             className="flex items-center gap-2"
-            onClick={() => navigate(`/classroom/${classroom.id}/manage/tests`)}
+            onClick={() => navigate(`/business/classroom/${classroom.id}/manage/tests`)}
           >
             <Calculator size={15} />
             <span>Tests</span>

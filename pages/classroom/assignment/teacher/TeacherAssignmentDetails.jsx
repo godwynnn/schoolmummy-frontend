@@ -15,16 +15,16 @@ import {
 } from "flowbite-react";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import CircularLoading from "../../components/CircularLoading";
-import { submitRequest } from "../../utils/submitRequest";
-import toastMessage from "../../utils/toast";
+import CircularLoading from "../../../../components/CircularLoading";
+import { submitRequest } from "../../../../utils/submitRequest";
+import toastMessage from "../../../../utils/toast";
 
-import AttachmentLightbox from "../../components/AttachmentLightbox";
-import { ENDPOINT } from "../../utils/env";
-import AssignmentAttachmentCard from "./components/AssignmentAttachmentCard";
-import AssignmentDescriptionCard from "./components/AssignmentDescriptionCard";
-import AssignmentDetailsCard from "./components/AssignmentDetailsCard";
-import StudentSubmissionCard from "./components/StudentSubmissionCard";
+import AttachmentLightbox from "../../../../components/AttachmentLightbox";
+import { ENDPOINT } from "../../../../utils/env";
+import AssignmentAttachmentCard from "../../components/AssignmentAttachmentCard";
+import AssignmentDescriptionCard from "../../components/AssignmentDescriptionCard";
+import AssignmentDetailsCard from "../../components/AssignmentDetailsCard";
+import StudentSubmissionCard from "../../components/StudentSubmissionCard";
 
 export default function TeacherAssignmentDetails() {
   const params = useParams();

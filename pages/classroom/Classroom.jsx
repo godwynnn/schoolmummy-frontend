@@ -12,7 +12,6 @@ import useResizeObserver from "use-resize-observer";
 import ChatContainer from "../../components/ChatContainer";
 import CircularLoading from "../../components/CircularLoading";
 import NotFound from "../../components/NotFound";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
@@ -20,11 +19,11 @@ import { useUserContext } from "../../contexts/UserContext";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 import StudentAssignmentsList from "../students/classroom/StudentAssignmentsList";
+import TeacherAssignmentsList from "./assignment/TeacherAssignmentsList";
 import Participants from "./components/Participants";
 import StudentClassDropdown from "./components/StudentClassDropdown";
 import TeacherClassDropdown from "./components/TeacherClassDropdown";
 import JoinClassroom from "./JoinClassroom";
-import TeacherAssignmentsList from "./teacher/TeacherAssignmentsList";
 
 export default function Classroom() {
   const { setConfirmStatus } = useConfirmContext();
@@ -47,13 +46,13 @@ export default function Classroom() {
   const [activeTab, setActiveTab] = useState(initialTab);
   const [isAdmin, setIsAdmin] = useState(false);
   const [isMember, setIsMember] = useState(false);
-  const { schools } = useSchoolsContext();
 
   useEffect(() => {
     if (classroom) {
       setIsAdmin(
         user.id == classroom.user.id ||
-          classroom.admins.find((admin) => admin.id == user.id)
+          classroom.admins.find((admin) => admin.id == user.id)  ||
+          classroom.teachers.find((teacher) => teacher.user.id == user.id)
       );
       setIsMember(
         user.id == classroom.user.id ||
@@ -195,7 +194,6 @@ export default function Classroom() {
     }
   }, [classroom]);
 
-  console.log(classroom)
   return classroom != null ? (
     classroom ? (
       isMember ? (
@@ -209,7 +207,7 @@ export default function Classroom() {
                 <div className="flex  items-center justify-between ">
                   <div>
                     <div className="font-medium text-xs text-gray-600">
-                      {classroom?.name}
+                      {classroom?.name} a
                     </div>
                   </div>
                   {isAdmin ? (

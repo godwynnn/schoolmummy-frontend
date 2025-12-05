@@ -1,23 +1,21 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
-import CircularLoading from "../../components/CircularLoading";
-import NotFound from "../../components/NotFound";
-import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useModalContext } from "../../contexts/ModalContext";
-import { useUserContext } from "../../contexts/UserContext";
-import { submitRequest } from "../../utils/submitRequest";
-import toastMessage from "../../utils/toast";
-import JoinClassroom from "./JoinClassroom";
-import StudentStudy from "./student/StudentStudy";
-import TeacherStudy from "./teacher/TeacherStudy";
+import CircularLoading from "../../../../components/CircularLoading";
+import NotFound from "../../../../components/NotFound";
+import { useConfirmContext } from "../../../../contexts/ConfirmDialogContext";
+import { useLoadingContext } from "../../../../contexts/LoadingContext";
+import { useModalContext } from "../../../../contexts/ModalContext";
+import { useUserContext } from "../../../../contexts/UserContext";
+import { submitRequest } from "../../../../utils/submitRequest";
+import toastMessage from "../../../../utils/toast";
+import JoinClassroom from "../../JoinClassroom";
+import StudentLesson from "./StudentLesson";
 
 export default function Study() {
   const { setConfirmStatus } = useConfirmContext();
 
-  const { ref, width } =
-    useResizeObserver();
+  const { ref, width } = useResizeObserver();
   const params = useParams();
   const classId = params.clid;
   const [classroom, setClassroom] = useState(null);
@@ -67,14 +65,8 @@ export default function Study() {
       classroom.participants.find((participant) => participant.id == user.id) ||
       classroom.admins.find((admin) => admin.id == user.id) ? (
         <section className="" ref={ref}>
-          <div className="fixed" style={{width:width}}>
-            
-          {user.id == classroom.user.id ||
-          classroom.admins.find((admin) => admin.id == user.id) ? (
-            <TeacherStudy classroom={classroom} setClassroom={setClassroom}/>
-          ) : (
-            <StudentStudy classroom={classroom} />
-          )}
+          <div className="fixed" style={{ width: width }}>
+            <StudentLesson classroom={classroom} />
           </div>
         </section>
       ) : (

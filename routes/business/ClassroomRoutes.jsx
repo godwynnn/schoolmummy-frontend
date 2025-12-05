@@ -1,6 +1,10 @@
 // routes/MainRoutes.jsx
 import { Route } from "react-router-dom";
-import AssignmentSubmissions from "../../pages/classroom/AssignmentSubmissions";
+import AssignmentSubmissions from "../../pages/classroom/assignment/teacher/AssignmentSubmissions";
+import CreateAssignment from "../../pages/classroom/assignment/teacher/CreateAssignment";
+import EditAssignment from "../../pages/classroom/assignment/teacher/EditAssignment";
+import SubmissionDetails from "../../pages/classroom/assignment/teacher/SubmissionDetails";
+import TeacherAssignmentDetails from "../../pages/classroom/assignment/teacher/TeacherAssignmentDetails";
 import CompetitionList from "../../pages/classroom/cbt/components/CompetitionList";
 import CompetitionQuestions from "../../pages/classroom/cbt/components/CompetitionQuestions";
 import OrganizationManagement from "../../pages/classroom/cbt/components/OrganizationManagement";
@@ -11,16 +15,12 @@ import CreateCompetitionTest from "../../pages/classroom/cbt/CreateCompetitionTe
 import CreateTestPage from "../../pages/classroom/cbt/CreateTestPage";
 import CreatorTestDetails from "../../pages/classroom/cbt/CreatorTestDetails";
 import PreviewTest from "../../pages/classroom/cbt/PreviewTest";
+import ManageTests from "../../pages/classroom/cbt/teacher/ManageTests";
 import Classroom from "../../pages/classroom/Classroom";
 import Classrooms from "../../pages/classroom/Classrooms";
-import CreateAssignment from "../../pages/classroom/CreateAssignment";
 import CreateClassroom from "../../pages/classroom/CreateClassroom";
 import CreateTopic from "../../pages/classroom/CreateTopic";
-import EditAssignment from "../../pages/classroom/EditAssignment";
-import SubmissionDetails from "../../pages/classroom/SubmissionDetails";
-import ManageLessons from "../../pages/classroom/teacher/ManageLessons";
-import ManageTests from "../../pages/classroom/teacher/ManageTests";
-import TeacherAssignmentDetails from "../../pages/classroom/TeacherAssignmentDetails";
+import ManageLessons from "../../pages/classroom/lesson/teacher/ManageLessons";
 import PageNotFound from "../../pages/PageNotFound";
 
 const ClassroomRoutes = (
@@ -32,20 +32,13 @@ const ClassroomRoutes = (
         <Route path="manage">
           <Route path="lessons" element={<ManageLessons />} />
           <Route path="tests" element={<ManageTests />} />
-        </Route>
-        <Route path="cbt">
-          {/* ✅ Default Home Page */}
-          {/* <Route index element={<ClassroomCbtHome />} /> */}
-
-          {/* ✅ Create and Manage Tests */}
-          {/* <Route path="create" element={<CreateTest />} /> */}
-          {/* <Route path="tests" element={<TestList />} /> */}
-          <Route path="test/:id" element={<CreatorTestDetails />} />
+        <Route path="test">
+          <Route path=":id" element={<CreatorTestDetails />} />
           {/* Preview Created test */}
-          <Route path="test/preview/:id" element={<PreviewTest />} />
+          <Route path="preview/:id" element={<PreviewTest />} />
 
           {/* ✅ New Create Pages */}
-          <Route path="create-test" element={<CreateTestPage />} />
+          <Route path="test" element={<CreateTestPage />} />
           <Route path="create-class-test" element={<CreateClassTest />} />
           <Route
             path="create/competition"
@@ -68,6 +61,7 @@ const ClassroomRoutes = (
 
           {/* ✅ 404 Fallback */}
           <Route path="*" element={<PageNotFound />} />
+        </Route>
         </Route>
       </Route>
       <Route path="create" element={<CreateClassroom />} />

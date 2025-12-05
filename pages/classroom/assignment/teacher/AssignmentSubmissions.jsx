@@ -2,12 +2,12 @@ import { Card } from "flowbite-react";
 import { Paperclip } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import AttachmentLightbox from "../../components/AttachmentLightbox";
-import CircularLoading from "../../components/CircularLoading";
-import CustomBadge from "../../components/CustomBadge";
-import { ENDPOINT } from "../../utils/env";
-import { submitRequest } from "../../utils/submitRequest";
-import toastMessage from "../../utils/toast";
+import AttachmentLightbox from "../../../../components/AttachmentLightbox";
+import CircularLoading from "../../../../components/CircularLoading";
+import CustomBadge from "../../../../components/CustomBadge";
+import { ENDPOINT } from "../../../../utils/env";
+import { submitRequest } from "../../../../utils/submitRequest";
+import toastMessage from "../../../../utils/toast";
 
 export default function AssignmentSubmissions() {
   const { asid, stid } = useParams();

@@ -49,6 +49,25 @@ export default function Sidebar({
   const { user } = useUserContext();
   const [lesson, setLesson] = useState();
   const {setIsLoading} = useLoadingContext()
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [isMember, setIsMember] = useState(false);
+
+  useEffect(() => {
+    if (classroom) {
+      setIsAdmin(
+        user.id == classroom.user.id ||
+          classroom.admins.find((admin) => admin.id == user.id)  ||
+          classroom.teachers.find((teacher) => teacher.user.id == user.id)
+      );
+      setIsMember(
+        user.id == classroom.user.id ||
+          classroom.admins.find((admin) => admin.id == user.id) ||
+          classroom.participants.find((participant) => participant.id == user.id) ||
+          classroom.students.find((student) => student.user.id == user.id) ||
+          classroom.teachers.find((teacher) => teacher.user.id == user.id)
+      );
+    }
+  }, [classroom]);
 
   useEffect(() => {
     if (classroom) setLesson(classroom.lessons.find((l) => l.id == lessonId) || classroom.lessons?.[0]);
@@ -96,7 +115,8 @@ export default function Sidebar({
             setClassroom={setClassroom}
             setLesson={setLessonId}
           />
-
+          {
+            isAdmin && 
           <div className="w-10">
             <Dropdown
               label={
@@ -197,6 +217,7 @@ export default function Sidebar({
               </DropdownItem>
             </Dropdown>
           </div>
+          }
         </div>
 
         <div className="flex flex-col gap-2">

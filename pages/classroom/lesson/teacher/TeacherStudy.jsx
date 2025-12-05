@@ -1,9 +1,9 @@
 import { MenuIcon, PlusCircleIcon } from "lucide-react";
 import { useState } from "react";
-import Button from "../../../components/Button";
-import { useModalContext } from "../../../contexts/ModalContext";
-import LessonsDropdown from "../components/LessonDropdown";
-import LessonForm from "../components/LessonForm";
+import Button from "../../../../components/Button";
+import { useModalContext } from "../../../../contexts/ModalContext";
+import LessonsDropdown from "../../components/LessonDropdown";
+import LessonForm from "../../components/LessonForm";
 import TeacherLesson from "./TeacherLesson";
 
 export default function TeacherStudy({ classroom, setClassroom }) {

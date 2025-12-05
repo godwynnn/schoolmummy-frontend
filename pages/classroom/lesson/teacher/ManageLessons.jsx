@@ -2,16 +2,16 @@ import { MenuIcon, PlusCircleIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
-import Button from "../../../components/Button";
-import CircularLoading from "../../../components/CircularLoading";
-import NotFound from "../../../components/NotFound";
-import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
-import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { useModalContext } from "../../../contexts/ModalContext";
-import { useUserContext } from "../../../contexts/UserContext";
-import { submitRequest } from "../../../utils/submitRequest";
-import toastMessage from "../../../utils/toast";
-import LessonForm from "../components/LessonForm";
+import Button from "../../../../components/Button";
+import CircularLoading from "../../../../components/CircularLoading";
+import NotFound from "../../../../components/NotFound";
+import { useConfirmContext } from "../../../../contexts/ConfirmDialogContext";
+import { useLoadingContext } from "../../../../contexts/LoadingContext";
+import { useModalContext } from "../../../../contexts/ModalContext";
+import { useUserContext } from "../../../../contexts/UserContext";
+import { submitRequest } from "../../../../utils/submitRequest";
+import toastMessage from "../../../../utils/toast";
+import LessonForm from "../../components/LessonForm";
 import TeacherLesson from "./TeacherLesson";
 
 export default function ManageLessons() {

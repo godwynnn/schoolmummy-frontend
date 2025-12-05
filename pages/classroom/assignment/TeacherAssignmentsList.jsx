@@ -6,7 +6,7 @@ import CircularLoading from "../../../components/CircularLoading";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
 import { submitRequest } from "../../../utils/submitRequest";
-import CreateAssignment from "../CreateAssignment";
+import CreateAssignment from "./teacher/CreateAssignment";
 
 export default function TeacherAssignmentsList({ classroom }) {
   const [assignments, setAssignments] = useState(null);

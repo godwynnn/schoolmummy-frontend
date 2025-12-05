@@ -2,13 +2,13 @@ import { Card } from "flowbite-react";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
-import AttachmentLightbox from "../../components/AttachmentLightbox";
-import Button from "../../components/Button";
-import CircularLoading from "../../components/CircularLoading";
-import Input from "../../components/Input"; // your custom Input
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { ENDPOINT } from "../../utils/env";
-import { submitRequest } from "../../utils/submitRequest";
+import AttachmentLightbox from "../../../../components/AttachmentLightbox";
+import Button from "../../../../components/Button";
+import CircularLoading from "../../../../components/CircularLoading";
+import Input from "../../../../components/Input"; // your custom Input
+import { useLoadingContext } from "../../../../contexts/LoadingContext";
+import { ENDPOINT } from "../../../../utils/env";
+import { submitRequest } from "../../../../utils/submitRequest";
 
 export default function SubmissionDetails() {
   const {
