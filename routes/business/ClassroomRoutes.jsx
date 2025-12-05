@@ -38,7 +38,7 @@ const ClassroomRoutes = (
           <Route path="preview/:id" element={<PreviewTest />} />
 
           {/* ✅ New Create Pages */}
-          <Route path="test" element={<CreateTestPage />} />
+          <Route path="create" element={<CreateTestPage />} />
           <Route path="create-class-test" element={<CreateClassTest />} />
           <Route
             path="create/competition"

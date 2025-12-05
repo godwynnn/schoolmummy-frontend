@@ -31,14 +31,14 @@ const CBTRoutes = (
     <Route index element={<CbtHome />} />
 
     {/* ✅ Create and Manage Tests */}
-    <Route path="create" element={<TestFormWithNav />} />
+    <Route path="create2" element={<TestFormWithNav />} />
     <Route path="tests" element={<TestList />} />
     <Route path="test/:id" element={<CreatorTestDetails />} />
     {/* Preview Created test */}
     <Route path="test/preview/:id"  element={<PreviewTest />}/>
 
     {/* ✅ New Create Pages */}
-    <Route path="create-test" element={<CreateTestPage />} />
+    <Route path="create" element={<CreateTestPage />} />
     <Route path="create-class-test" element={<CreateClassTest />} />
     <Route path="create/competition" element={<CreateCompetitionTest />} />
 
