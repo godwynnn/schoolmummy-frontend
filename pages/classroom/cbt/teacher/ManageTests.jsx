@@ -67,7 +67,7 @@ export default function ManageTests() {
       <div>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           {tests.map((test, i) => (
-            <TestCard test={test} key={i} />
+            <TestCard test={test} key={i} classroom={classroom}/>
           ))}
         </div>
       </div>
