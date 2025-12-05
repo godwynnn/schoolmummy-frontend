@@ -10,12 +10,13 @@ export default function LessonsDropdown({
   classroom,
   setClassroom,
   setLesson,
+  isAdmin,
 }) {
   const { setModalStatus } = useModalContext();
   const [activeLessonTitle, setActiveLessonTitle] = useState("Lessons");
 
   return (
-    <Popover className={""}>
+    <Popover className={"w-full"}>
       <PopoverButton className="cursor-pointer w-full relative hover:text-gray-900 text-sm outline-0 flex  gap-1 items-center  p-2 rounded-lg hover:bg-gray-100 ">
         <p className="font-medium truncate w-36 text-left">{activeLessonTitle}</p>
           <ChevronDown size={18} />
@@ -23,10 +24,10 @@ export default function LessonsDropdown({
 
       <PopoverPanel
         transition
-        className="overflow-y-auto overflow-hidden absolute bg-white z-[1000] max-w-[300px] flex-col p-2 px-1 flex transition data-closed:translate-y-1 data-closed:opacity-0 data-enter:duration-200 data-enter:ease-out data-leave:duration-150 data-leave:ease-in"
+        className="overflow-y-auto overflow-hidden absolute  z-[1000] w-full max-w-[220px] flex-col p-1 pt-1 pb-2 flex transition data-closed:translate-y-1 data-closed:opacity-0 data-enter:duration-200 data-enter:ease-out data-leave:duration-150 data-leave:ease-in"
       >
         {({ close }) => (
-          <div className="p-3 border border-gray-200  shadow-md  rounded-xl">
+          <div className="p-3 border border-gray-200  shadow-md bg-white  rounded-xl">
             <div className="flex flex-col gap-2">
               <div>
                 <p className="text-xs font-semibold text-gray-600">Lessons</p>
@@ -58,6 +59,8 @@ export default function LessonsDropdown({
                       <CircularLoading />
                     )}
                   </ul>
+                  {
+                    isAdmin && 
                   <div className="mt-5">
                     <Button
                       fullWidth
@@ -77,7 +80,7 @@ export default function LessonsDropdown({
                       Icon={PlusCircleIcon}
                     />
                   </div>
-                  <div className="flex justify-end"></div>
+                  }
                 </div>
               </div>
             </div>

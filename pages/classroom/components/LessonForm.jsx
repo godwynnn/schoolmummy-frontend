@@ -69,6 +69,7 @@ export default function LessonForm({ classroom, setClassroom, lesson }) {
       />
 
       <Input
+      aiAssist
         label="Description"
         type="textarea"
         value={form.description}

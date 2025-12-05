@@ -1,9 +1,16 @@
 import Clear from "@mui/icons-material/Clear";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
-import { CircularProgress, IconButton, InputAdornment, TextField } from "@mui/material";
+import {
+  CircularProgress,
+  IconButton,
+  InputAdornment,
+  TextField,
+} from "@mui/material";
 import { Sparkles, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import toast from "react-hot-toast";
+import { submitRequest } from "../utils/submitRequest";
 
 export default function Input({
   label,
@@ -55,7 +62,9 @@ export default function Input({
 
   /* ---------- Label Shrink ---------- */
   const shrinkTypes = ["date", "time", "file", "datetime-local"];
-  const InputLabelProps = shrinkTypes.includes(type) ? { shrink: true } : undefined;
+  const InputLabelProps = shrinkTypes.includes(type)
+    ? { shrink: true }
+    : undefined;
 
   /* ---------- File Handling ---------- */
   const handleFileChange = (file) => {
@@ -63,7 +72,11 @@ export default function Input({
     if (!file) return onChange(null) && setFilePreview(null);
 
     if (file.type.startsWith("image/")) {
-      setFilePreview({ type: "image", url: URL.createObjectURL(file), name: file.name });
+      setFilePreview({
+        type: "image",
+        url: URL.createObjectURL(file),
+        name: file.name,
+      });
     } else {
       setFilePreview({ type: "file", name: file.name });
     }
@@ -80,11 +93,25 @@ export default function Input({
   const showError = required && touched && !value;
 
   /* ---------- Fake AI Function ---------- */
-  async function fakeAI(text) {
-    return new Promise((resolve) =>
-      setTimeout(() => resolve(`AI Suggestion: ${text}`), 1200)
-    );
-  }
+  const submitAIPrompt = () => {
+    submitRequest({
+      url: "/ai/assist",
+      method: "POST",
+      data: form,
+      setIsLoading: setLoadingAI,
+      onSuccess: (res) => {
+        if (res.status !== "success") {
+          toast.error(res.error || "Something went wrong");
+          return;
+        }
+        setAIResponse(res.data);
+      },
+
+      onError: (err) => {
+        toast.error(err?.error || "An error occurred");
+      },
+    });
+  };
 
   /* ---------- Close AI box on click outside ---------- */
   useEffect(() => {
@@ -113,7 +140,10 @@ export default function Input({
             label={label}
             value={value || ""}
             disabled={disabled}
-            onChange={(e) => { onChange(e.target.value); handleChange(e); }}
+            onChange={(e) => {
+              onChange(e.target.value);
+              handleChange(e);
+            }}
             onBlur={() => setTouched(true)}
             id={id}
             name={name}
@@ -185,7 +215,11 @@ export default function Input({
                     <InputAdornment position="end">
                       <IconButton
                         size="small"
-                        onClick={() => setCurrentType(currentType === "password" ? "text" : "password")}
+                        onClick={() =>
+                          setCurrentType(
+                            currentType === "password" ? "text" : "password"
+                          )
+                        }
                       >
                         {currentType === "password" ? (
                           <Visibility fontSize="small" />
@@ -203,7 +237,10 @@ export default function Input({
 
         {/* AI BOX */}
         {aiAssist && showAIBox && (
-          <div ref={aiBoxRef} className="absolute left-0 right-0 -top-5 z-[9999] p-1">
+          <div
+            ref={aiBoxRef}
+            className="absolute left-0 right-0 -top-5 z-[9999] p-1"
+          >
             <div className="p-3 border border-gray-300 bg-white rounded-xl shadow-xl group relative">
               {/* Close Button */}
               <button
@@ -224,27 +261,32 @@ export default function Input({
                 />
                 <button
                   disabled={loadingAI || !prompt.trim()}
-                  onClick={async () => {
-                    setLoadingAI(true);
-                    setAIResponse("");
-                    const result = await fakeAI(prompt);
-                    setLoadingAI(false);
-                    setAIResponse(result);
-                  }}
+                  onClick={submitAIPrompt}
                   className="px-3 py-2 bg-indigo-600 text-white rounded-lg text-xs disabled:opacity-40"
                 >
-                  {loadingAI ? <CircularProgress size={15} color="inherit" /> : "Go"}
+                  {loadingAI ? (
+                    <CircularProgress size={15} color="inherit" />
+                  ) : (
+                    "Go"
+                  )}
                 </button>
               </div>
 
               {/* Response */}
               {aiResponse && (
                 <div className="mt-3 p-3 rounded-lg border border-gray-200 bg-gray-50">
-                  <p className="text-xs text-gray-800 whitespace-pre-wrap">{aiResponse}</p>
+                  <p className="text-xs text-gray-800 whitespace-pre-wrap">
+                    {aiResponse}
+                  </p>
                   <div className="flex gap-2 mt-3">
                     <button
-                      onClick={() => { onChange(aiResponse); setShowAIBox(false); setPrompt(""); setAIResponse(""); }}
-                      className="px-3 py-1 bg-green-600 text-white rounded text-xs rounded-lg"
+                      onClick={() => {
+                        onChange(aiResponse);
+                        setShowAIBox(false);
+                        setPrompt("");
+                        setAIResponse("");
+                      }}
+                      className="px-3 py-1 bg-green-600 text-white text-xs rounded-lg"
                     >
                       Accept
                     </button>
@@ -265,7 +307,7 @@ export default function Input({
         {aiAssist && !showAIBox && (
           <button
             type="button"
-            className="cursor-pointer h-6 w-6 flex items-center justify-center bg-indigo-400 hover:bg-indigo-600 absolute right-1 top-1 rounded-full opacity-0 transition-opacity group-hover:opacity-100"
+            className=" animate-pulse cursor-pointer h-6 w-6 flex items-center justify-center bg-indigo-400 hover:bg-indigo-600 absolute right-1 top-1 rounded-full opacity-0 transition-opacity group-hover:opacity-100"
             onClick={() => setShowAIBox(true)}
           >
             <Sparkles size={12} className=" text-white" />
@@ -276,7 +318,11 @@ export default function Input({
       {/* Character Counter */}
       {max_char && text.length > 0 && (
         <div className="absolute bottom-1 right-3">
-          <p className={`text-[7px] text-right text-white ${isLimitReached ? "bg-red-500" : "bg-teal-500"} px-1 rounded-full`}>
+          <p
+            className={`text-[7px] text-right text-white ${
+              isLimitReached ? "bg-red-500" : "bg-teal-500"
+            } px-1 rounded-full`}
+          >
             {charCount}/{max_char}
           </p>
         </div>

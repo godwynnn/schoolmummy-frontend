@@ -114,6 +114,7 @@ export default function Sidebar({
             classroom={classroom}
             setClassroom={setClassroom}
             setLesson={setLessonId}
+            isAdmin = {isAdmin}
           />
           {
             isAdmin && 

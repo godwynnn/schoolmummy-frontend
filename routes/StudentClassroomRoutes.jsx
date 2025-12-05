@@ -7,7 +7,7 @@ import TestList from "../pages/business/cbt/components/TestList";
 import AssignmentSubmissions from "../pages/classroom/assignment/teacher/AssignmentSubmissions";
 import CreatorTestDetails from "../pages/classroom/cbt/CreatorTestDetails";
 import PreviewTest from "../pages/classroom/cbt/PreviewTest";
-import Study from "../pages/classroom/lesson/student/Study";
+import Study from "../pages/classroom/lesson/student/Study2";
 import PageNotFound from "../pages/PageNotFound";
 // import { createTest } from "../src/services/cbtService";
 import CompetitionList from "../pages/business/cbt/components/CompetitionList";
