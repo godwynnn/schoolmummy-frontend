@@ -51,7 +51,8 @@ const CreateClassTest = () => {
   // ✅ Enable or disable submit button
   useEffect(() => {
     console.log(form)
-    const hasEmpty = Object.values(form).some((val) => val === "");
+     const { academic_cycle,test_type, ...rest } = form;   // 🚫 exclude academic_cycle
+    const hasEmpty = Object.values(rest).some((val) => val === "");
     setBtnStatus(hasEmpty);
   }, [form]);
 
