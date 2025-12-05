@@ -9,26 +9,31 @@ import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
+import { useParams } from "react-router-dom";
 
 const CreateClassTest = () => {
-  const { schools } = useSchoolsContext();
+  // const { schools } = useSchoolsContext();
+  const[schools,setSchools]=useState(null)
   const { setIsLoading } = useLoadingContext();
   const [selectedAcademicCycle, setSelectedAcademicCycle] = useState("");
   const { setSnackBarContext } = useSnackBarContext();
   const navigate = useNavigate();
   const location = useLocation();
+  const params = useParams();
 
   const onCreated = location.state?.onCreated; // ✅ get callback from CbtHome
 
   const [loading, setLoading] = useState(false);
   const [campusOptions, setCampusOptions] = useState([]);
   const [btnDisabled, setBtnStatus] = useState(true);
+  const [classroom, setClassroom] = useState(null);
+  const classId = params.clid;
 
   const [form, setForm] = useState({
     // title: "",
-    school: "",
-    campus: "",
-    class: "",
+    // school: "",
+    // campus: "",
+    class: classId,
     subject: "",
     // topics:"",
     // generate_by_ai: "",
@@ -36,27 +41,49 @@ const CreateClassTest = () => {
     test_type: "",
     duration: 60,
     no_of_options_per_questions: 4,
+    applicationDeadline: "",
+    competitionDate: "",
+
   });
 
-  
+
 
   // ✅ Enable or disable submit button
   useEffect(() => {
+    console.log(form)
     const hasEmpty = Object.values(form).some((val) => val === "");
     setBtnStatus(hasEmpty);
   }, [form]);
 
   // ✅ Update campus list based on selected school
-  useEffect(() => {
-    if (form.school) {
-      const campus =
-        schools.find((s) => s.id === form.school)?.campuses || [];
-      setCampusOptions(campus.map((c) => ({ title: c.name, value: c.id })));
-    } else {
-      setCampusOptions([]);
-    }
-  }, [form.school, schools]);
+  // useEffect(() => {
+  //   if (form.school) {
+  //     const campus =
+  //       schools.find((s) => s.id === form.school)?.campuses || [];
+  //     setCampusOptions(campus.map((c) => ({ title: c.name, value: c.id })));
+  //   } else {
+  //     setCampusOptions([]);
+  //   }
+  // }, [form.school, schools]);
 
+  useEffect(() => {
+    if (classId) {
+      submitRequest({
+        url: "/classroom/classroom",
+        method: "GET",
+        params: { classroom_id: classId },
+        setIsLoading,
+        onSuccess: (response) => {
+          setClassroom(() => response.classroom);
+          // setSchools(response?.classroom?.)
+        },
+        onError: (err) => {
+          setClassroom("");
+          toastMessage("error", err?.error || "Failed to load classroom");
+        },
+      });
+    }
+  }, [classId]);
 
 
 
@@ -75,10 +102,10 @@ const CreateClassTest = () => {
       onSuccess: (response) => {
         setIsLoading(false);
         setLoading(false);
-        
+
         if (response.status === "success") {
           const createdTest = response.test;
-          
+
 
           // ✅ Success feedback
           toastMessage("success", response.message || "test created sucessfully");
@@ -89,24 +116,27 @@ const CreateClassTest = () => {
 
           // ✅ Reset form
           setForm({
-            topics: "",
+            // topics: "",
             school: "",
-            campus: "",
-            class: "",
+            // campus: "",
+            // class: "",
             subject: "",
             academic_cycle: "",
             test_type: "",
             duration: 60,
             no_of_options_per_questions: 4,
+            applicationDeadline: "",
+            competitionDate: "",
           });
 
           // ✅ Trigger dashboard refresh if callback exists
           if (onCreated) {
             onCreated(createdTest);
           }
+          console.log(response)
 
           // ✅ Navigate back to CBT home (dashboard)
-          navigate("/cbt", { state: { refresh: true } });
+          navigate(`../test/${response.data.id}`, { state: { refresh: true } });
         } else {
           toastMessage("error", response.error || "Failed to create test.");
         }
@@ -118,6 +148,8 @@ const CreateClassTest = () => {
       },
     });
   };
+
+  console.log(classroom)
 
   return (
     <motion.div
@@ -131,23 +163,24 @@ const CreateClassTest = () => {
       </h2>
 
       <form onSubmit={submitAddTestForm} className="space-y-4">
-        
 
-        <CustomSelect
+
+        {/* <CustomSelect
           label="School"
           name="school"
           options={
             schools?.map((s) => ({ title: s.name, value: s.id })) || []
           }
-          value={form.school}
+          value={classroom?.school?.name}
           onChange={(val) =>
-            setForm((p) => ({ ...p, school: val, campus: "" }))
+            setForm((p) => ({ ...p, school: val }))
           }
           placeholder="Select school"
           required
-        />
+          
+        /> */}
 
-        <CustomSelect
+        {/* <CustomSelect
           label="Campus"
           name="campus"
           value={form.campus}
@@ -155,23 +188,23 @@ const CreateClassTest = () => {
           onChange={(val) => setForm((p) => ({ ...p, campus: val }))}
           placeholder="Select campus"
           required
-        />
+        /> */}
 
-        <CustomSelect
+        {/* <CustomSelect
           label="Class"
           name="class"
-          options={
-            schools
-              ?.find((s) => s.id === form.school)
-              ?.classes.map((cls) => ({ title: cls.name, value: cls.id })) || []
-          }
-          value={form.class}
+          // options={
+          //   schools
+          //     ?.find((s) => s.id === form.school)
+          //     ?.classes.map((cls) => ({ title: cls.name, value: cls.id })) || []
+          // }
+          value={classroom?.name}
           onChange={(val) => setForm((p) => ({ ...p, class: val }))}
           placeholder="Select class"
           required
-        />
+        /> */}
 
-         {/* <Input
+        {/* <Input
           label="Topics"
           name="topic(s)"
           value={form.topics}
@@ -186,10 +219,14 @@ const CreateClassTest = () => {
           value={form.subject}
           onChange={(val) => setForm((p) => ({ ...p, subject: val }))}
           options={
-            schools
-              ?.find((s) => s.id === form.school)
-              ?.subjects.map((sub) => ({ title: sub.name, value: sub.id })) || []
+            
+              classroom?.school?.subjects.map((sub) => ({ title: sub.name, value: sub.id })) || []
           }
+          // options={
+          //   schools
+          //     ?.find((s) => s.id === form.school)
+          //     ?.subjects.map((sub) => ({ title: sub.name, value: sub.id })) || []
+          // }
           placeholder="Select subject"
           required
         />
@@ -198,13 +235,17 @@ const CreateClassTest = () => {
           label="Academic Cycle"
           name="academic_cycle"
           options={
-            schools
-              ?.find((s) => s.id === form.school)
-              ?.academic_cycles?.map((cycle) => ({
-                title: `${cycle.name} ${cycle.session?.name || ""}`,
-                value: cycle.id,
-              })) || []
-          }s
+            
+              classroom?.school?.academic_cycles.map((sub) => ({ title: sub.name, value: sub.id })) || []
+          }
+          // options={
+          //   schools
+          //     ?.find((s) => s.id === form.school)
+          //     ?.academic_cycles?.map((cycle) => ({
+          //       title: `${cycle.name} ${cycle.session?.name || ""}`,
+          //       value: cycle.id,
+          //     })) || []
+          // }
           value={form.academic_cycle}
           onChange={(val) => setForm((p) => ({ ...p, academic_cycle: val }))}
           placeholder="Select academic cycle"
@@ -216,10 +257,9 @@ const CreateClassTest = () => {
           name="test_type"
           value={form.test_type}
           onChange={(val) => setForm((p) => ({ ...p, test_type: val }))}
-          options={
-            schools
-              ?.find((s) => s.id === form.school)
-              ?.test_types.map((sub) => ({ title: sub.name, value: sub.id })) || []
+            options={
+            
+              classroom?.school?.test_types.map((sub) => ({ title: sub.name, value: sub.id })) || []
           }
           required
         />
@@ -248,6 +288,30 @@ const CreateClassTest = () => {
           required
         />
 
+        <Input
+          type="datetime-local"
+          label="Competition Date and Time"
+          name="competitionDate"
+          value={form.competitionDate}
+          onChange={(val) =>
+            setForm((p) => ({ ...p, competitionDate: val }))
+          }
+          required
+        />
+
+        <Input
+          type="datetime-local"
+          label="Application Deadline"
+          name="applicationDeadline"
+          value={form.applicationDeadline}
+          onChange={(val) =>
+            setForm((p) => ({ ...p, applicationDeadline: val }))
+          }
+          required
+        />
+
+
+
         {/* <CustomSelect
           label="Generate With AI"
           name="generate_with _ai"
@@ -273,3 +337,4 @@ const CreateClassTest = () => {
 };
 
 export default CreateClassTest;
+
