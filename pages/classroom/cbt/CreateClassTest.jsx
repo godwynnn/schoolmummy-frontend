@@ -136,7 +136,8 @@ const CreateClassTest = () => {
           console.log(response)
 
           // ✅ Navigate back to CBT home (dashboard)
-          navigate(`../test/${response.data.id}`, { state: { refresh: true } });
+          navigate(`/business/classroom/${classId}/manage/test/${response.data.id}`, 
+            { state: { refresh: true } });
         } else {
           toastMessage("error", response.error || "Failed to create test.");
         }

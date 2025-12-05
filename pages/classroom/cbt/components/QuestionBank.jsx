@@ -22,7 +22,7 @@ import { submitRequest } from "../../../../utils/submitRequest";
 
 
 export default function QuestionBank({ testId }) {
-  console.log(testId)
+  // console.log(testId)
   const [questions, setQuestions] = useState([]);
   const [mode, setMode] = useState("default");
   const [editingId, setEditingId] = useState(null);
@@ -35,7 +35,7 @@ export default function QuestionBank({ testId }) {
   const [aiForm, setAiForm] = useState({
     topics: [],
     description: "",
-    numQuestions: 5,
+    numQuestions: 1,
   });
   // console.log(aiForm)
   const [isSyncing, setIsSyncing] = useState(false);
@@ -93,10 +93,10 @@ export default function QuestionBank({ testId }) {
     }
     // console.log(newQuestion)
     // if (!newQuestion.text.trim()) return;
-    const saved = await createQuestion(testId, newQuestion);
-    console.log(saved)
+    const res = await createQuestion(testId, newQuestion);
+    console.log(res)
     // const cleaned = { ...saved, options: [] };
-    // setQuestions((prev) => [...prev, cleaned]);
+    setQuestions((prev) => [...prev, res.data]);
     setMode("default");
     setNewQuestion({
       title: "",
@@ -131,7 +131,6 @@ export default function QuestionBank({ testId }) {
       // But hide them initially
       // const cleaned = saved.map((q) => ({ ...q, showOptions: false }));
       // setQuestions((prev) => [...prev, ...cleaned]);
-      
       submitRequest({
         url: `/cbt/question/ai/${params.id}`,
         method: 'POST',
@@ -141,6 +140,7 @@ export default function QuestionBank({ testId }) {
             setMode("default");
             showToast(`✅ Generated ${aiForm.numQuestions} AI questions`);
             setIsGenerating(false);
+            setQuestions(response.data);
             // window.location.reload();
             navigate(currentPathname)
           }
@@ -167,7 +167,7 @@ export default function QuestionBank({ testId }) {
   };
 
   const handleUpdate = async () => {
-    console.log(editQuestion.id)
+    // console.log(editQuestion.id)
     // if (!editQuestion.text.trim()) return;
     const updated = await updateQuestion(editQuestion.id, editQuestion);
     console.log(updated)
