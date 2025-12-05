@@ -6,10 +6,11 @@ import { submitRequest } from "../../../../utils/submitRequest";
 
 import { formatDateTime } from "../../../../utils/DateTimeFormat";
 
-const TestList = ({tests}) => {
+const TestList = ({}) => {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
-  console.log(tests)
+  const [tests,setTests]=useState([])
+  // console.log(tests)
 
 
   useEffect(()=>{
@@ -21,7 +22,8 @@ const TestList = ({tests}) => {
       onSuccess:(response)=>{
         
         if(response?.status === 'success'){
-          console.log(response?.data)
+          // console.log(response?.data)
+          setTests(response?.data)
           setLoading(false)
          
         }

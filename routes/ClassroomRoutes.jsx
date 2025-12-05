@@ -34,7 +34,7 @@ const ClassroomRoutes = (
     <Route path="classrooms" element={<Classrooms />}></Route>
     <Route path="classroom">
       <Route path=":clid">
-                  <Route path="tests" element={<Tests />} />
+                  <Route path="manage/tests" element={<Tests />} />
       <Route path="study" element={<Study />} />
         <Route path="cbt">
           {/* ✅ Default Home Page */}
@@ -42,7 +42,7 @@ const ClassroomRoutes = (
 
           {/* ✅ Create and Manage Tests */}
           {/* <Route path="create" element={<CreateTest />} /> */}
-          {/* <Route path="tests" element={<TestList />} /> */}
+          <Route path="tests" element={<TestList />} />
           
           <Route path="test/:id" element={<CreatorTestDetails />} />
           {/* Preview Created test */}
