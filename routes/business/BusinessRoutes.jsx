@@ -54,6 +54,7 @@ import Teacher from "../../pages/school/Teacher";
 import { TestTypes } from "../../pages/school/TestTypes";
 import UploadCampusPhoto from "../../pages/school/UploadCampusPhoto";
 import UploadSchoolLogo from "../../pages/school/UploadSchoolLogo";
+import CBTRoutes from "./CBTRoutes";
 import ClassroomRoutes from "./ClassroomRoutes";
 
 export default (
@@ -154,6 +155,7 @@ export default (
         </Route>
         {/* Classroom routes */}
         {ClassroomRoutes}
+        {CBTRoutes}
 
         {/* CBT ROUTES */}
         {/* {CBTRoutes} */}
