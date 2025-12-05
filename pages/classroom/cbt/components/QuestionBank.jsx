@@ -298,6 +298,7 @@ export default function QuestionBank({ testId }) {
               <div>
                 {/* <label className="font-medium text-sm sm:text-base">Describe the exam</label> */}
                 <Input label={'Describe the exam'} 
+                name={'Description'}
                 value={aiForm.description}
                 onChange={(v) => setAiForm((f) => ({ ...f, description: v }))}
                 type={'textarea'} aiAssist/>

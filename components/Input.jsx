@@ -97,7 +97,7 @@ export default function Input({
     submitRequest({
       url: "/ai/assist",
       method: "POST",
-      data: form,
+      data: `This is a ${name} field ${prompt}`,
       setIsLoading: setLoadingAI,
       onSuccess: (res) => {
         if (res.status !== "success") {
