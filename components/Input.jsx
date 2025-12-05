@@ -97,14 +97,16 @@ export default function Input({
     submitRequest({
       url: "/ai/assist",
       method: "POST",
-      data: `This is a ${name} field ${prompt}`,
+      // data: {'prompt':`This is a ${name} field ${prompt}`},
+      data: {'prompt':`${prompt}`},
       setIsLoading: setLoadingAI,
       onSuccess: (res) => {
         if (res.status !== "success") {
           toast.error(res.error || "Something went wrong");
           return;
         }
-        setAIResponse(res.data);
+        console.log(res.data)
+        setAIResponse(res.data.text);
       },
 
       onError: (err) => {
