@@ -10,7 +10,7 @@ import {
   X
 } from "lucide-react";
 import { useEffect, useLayoutEffect, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { Form, useLocation, useNavigate, useParams } from "react-router-dom";
 import {
   createQuestion,
   deleteQuestion,
@@ -19,7 +19,7 @@ import {
   updateQuestion
 } from "../../../../src/services/questionService";
 import { submitRequest } from "../../../../utils/submitRequest";
-
+import Input from "../../../../components/Input";
 
 export default function QuestionBank({ testId }) {
   // console.log(testId)
@@ -296,12 +296,16 @@ export default function QuestionBank({ testId }) {
               </div>
 
               <div>
-                <label className="font-medium text-sm sm:text-base">Describe the exam</label>
-                <textarea
+                {/* <label className="font-medium text-sm sm:text-base">Describe the exam</label> */}
+                <Input label={'Describe the exam'} 
+                value={aiForm.description}
+                onChange={(v) => setAiForm((f) => ({ ...f, description: v }))}
+                type={'textarea'} aiAssist/>
+                {/* <textarea
                   rows={3}
                   className="w-full mt-1 border border-purple-200 rounded-lg px-3 py-2"
                   onChange={(e) => setAiForm((f) => ({ ...f, description: e.target.value }))}
-                />
+                /> */}
               </div>
 
               <div>
