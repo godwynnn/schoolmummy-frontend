@@ -58,7 +58,7 @@ export default function ManageTests() {
       <div className="flex items-center justify-between mb-10">
         <h1 className="text-3xl font-bold text-gray-800">CBT</h1>
         <Button
-          onClick={() => navigate(`/business/classroom/${classroomId}/manage/test/create`)}
+          onClick={() => navigate(`../test/create-class-test`)}
           text={"Create test"}
           Icon={PlusCircle}
         />
