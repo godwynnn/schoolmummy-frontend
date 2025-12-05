@@ -151,7 +151,7 @@ const CreateClassTest = () => {
     });
   };
 
-  console.log(classroom)
+  // console.log(classroom)
 
   return (
     <motion.div
