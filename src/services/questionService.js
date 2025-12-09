@@ -46,7 +46,7 @@ export async function fetchCompetitionQuestions(competitionId) {
 
   })
   
-
+  console.log(res)
   if( res.status === 'success'){
     return res
   }else{

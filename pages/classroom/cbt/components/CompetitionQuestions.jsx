@@ -83,6 +83,7 @@ useEffect(() => {
       try {
         setLoading(true);
         const qData = await fetchCompetitionQuestions(id)
+        console.log(qData)
         setQuestions(qData.data.questions?.length ? qData.data.questions : [])
         setCompetition(qData.data)
 

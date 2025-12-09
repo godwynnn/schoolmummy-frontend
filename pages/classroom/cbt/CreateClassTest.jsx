@@ -37,6 +37,7 @@ const CreateClassTest = () => {
     subject: "",
     // topics:"",
     // generate_by_ai: "",
+    score:1,
     academic_cycle: "",
     test_type: "",
     duration: 60,
@@ -121,6 +122,7 @@ const CreateClassTest = () => {
             school: "",
             // campus: "",
             // class: "",
+            score:0,
             subject: "",
             academic_cycle: "",
             test_type: "",
@@ -289,6 +291,20 @@ const CreateClassTest = () => {
           onChange={(val) => setForm((p) => ({ ...p, duration: val }))}
           required
         />
+
+        <Input
+          type="number"
+          min="2"
+          max="6"
+          label="Score per Question"
+          name="no_of_score_per_question"
+          value={form.score}
+          onChange={(val) =>
+            setForm((p) => ({ ...p, score: val }))
+          }
+          required
+        />
+
 
         <Input
           type="datetime-local"
