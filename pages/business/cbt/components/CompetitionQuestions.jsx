@@ -16,7 +16,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { TestAction } from "../../../../src/reducer/reducer";
 
 const CompetitionQuestions = () => {
-  const { id } = useParams();
+  const { id,clid } = useParams();
   const navigate = useNavigate();
 
   const [loading, setLoading] = useState(true);
@@ -55,7 +55,7 @@ const CompetitionQuestions = () => {
       method: "PUT",
       onSuccess: (response) => {
         toast.success("Test submitted successfully!");
-        navigate("/cbt");
+        navigate(`/classroom/${clid}/tests`);
       }
     })
   }
@@ -130,7 +130,7 @@ const CompetitionQuestions = () => {
 
 
 
-
+  
   // 🕒 Countdown timer
   useEffect(() => {
     if (started && timeLeft > 0) {
@@ -140,7 +140,8 @@ const CompetitionQuestions = () => {
         setTimeLeft((t) => t - 1);
       }, 1000);
     } else if (started && timeLeft === 0) {
-      clearInterval(timerRef.current);
+     
+      handleSubmit()
       
     }
     updateTest(); // auto-submit
@@ -188,7 +189,7 @@ const CompetitionQuestions = () => {
 
       const q = questions.find((q) => q?.id == qid);
 
-      return score + (q?.answer == ans ? 1 : 0);
+      return score + (q?.answer == ans ? competition.score : 0);
 
     }
 
@@ -269,7 +270,7 @@ const CompetitionQuestions = () => {
   const q = questions[currentIndex];
   const selected = TestData.answers[q.id];
   // console.log(q)
-  // console.log(selected)
+  console.log(competition)
 
   return (
     <div className="p-4 sm:p-6 bg-gray-50 min-h-screen">
@@ -416,12 +417,12 @@ const CompetitionQuestions = () => {
               <p className="text-gray-700 text-lg mb-4">
                 Your Score:{" "}
                 <span className="font-semibold text-teal-700">
-                  {totalScore} / {questions.length}
+                  {totalScore} / {parseInt(questions.length*competition.score)}
                 </span>
               </p>
 
               <button
-                onClick={() => navigate("/cbt")}
+                onClick={() => navigate(`/classroom/${clid}/tests`)}
                 className="mt-5 px-6 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition"
               >
                 Back to Dashboard
