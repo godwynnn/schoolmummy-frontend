@@ -49,7 +49,7 @@ const TestList = ({ }) => {
         </div>
 
         <button
-          onClick={() => navigate("/cbt")}
+          onClick={() => navigate("/")}
           className="mt-4 sm:mt-0 px-5 py-2 bg-teal-600 text-white rounded-xl shadow hover:bg-teal-700 transition-all"
         >
           ← Back to Dashboard
