@@ -270,7 +270,7 @@ const CompetitionQuestions = () => {
   const q = questions[currentIndex];
   const selected = TestData.answers[q.id];
   // console.log(q)
-  console.log(competition)
+  // console.log(competition)
 
   return (
     <div className="p-4 sm:p-6 bg-gray-50 min-h-screen">
