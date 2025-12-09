@@ -3,6 +3,7 @@ import { BookOpen, Calendar, ClipboardList, Clock, Loader2 } from "lucide-react"
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { submitRequest } from "../../../../utils/submitRequest";
+import { useParams } from "react-router-dom";
 
 import { formatDateTime } from "../../../../utils/DateTimeFormat";
 
@@ -10,17 +11,17 @@ const TestList = ({}) => {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
   const [tests,setTests]=useState([])
-  // console.log(tests)
+  const {clid}=useParams()
+  // console.log(clid)
 
 
   useEffect(()=>{
     setLoading(true);
      submitRequest({
-      url:'/cbt/tests',
+      url: `/cbt/classroom/tests/${clid}`,
       method:'GET',
       
       onSuccess:(response)=>{
-        
         if(response?.status === 'success'){
           // console.log(response?.data)
           setTests(response?.data)
@@ -84,7 +85,7 @@ const TestList = ({}) => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
-                onClick={() => navigate("/cbt/test/" + test?.id)}
+                onClick={() => navigate(`/classroom/${clid}/competition/${test?.id}/questions`)}
                 className="cursor-pointer bg-white rounded-2xl shadow-md border border-teal-100 
                            hover:shadow-lg hover:bg-teal-50 transition-all duration-300 p-5 
                            flex flex-col justify-between"
@@ -116,7 +117,7 @@ const TestList = ({}) => {
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
-                    navigate("/cbt/test/" + test?.id);
+                    navigate(`/classroom/${clid}/competition/${test?.id}/questions`);
                   }}
                   className="mt-4 px-4 py-2 bg-gradient-to-r from-teal-500 to-teal-600 text-white 
                              rounded-xl text-sm font-semibold shadow hover:from-teal-600 
