@@ -2,16 +2,16 @@
 import { Route } from "react-router-dom";
 import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import RegisterCompetition from "../pages/business/cbt/components/RegisterCompetition";
-import StartTest from "../pages/business/cbt/components/StartTest";
-import TestList from "../pages/business/cbt/components/TestList";
+import StartTest from "../pages/classroom/cbt/components/StartTest";
+import TestList from "../pages/classroom/cbt/components/TestList";
 import AssignmentSubmissions from "../pages/classroom/assignment/teacher/AssignmentSubmissions";
 import CreatorTestDetails from "../pages/classroom/cbt/CreatorTestDetails";
 import PreviewTest from "../pages/classroom/cbt/PreviewTest";
 import Study from "../pages/classroom/lesson/student/Study2";
 import PageNotFound from "../pages/PageNotFound";
 // import { createTest } from "../src/services/cbtService";
-import CompetitionList from "../pages/business/cbt/components/CompetitionList";
-import CompetitionQuestions from "../pages/business/cbt/components/CompetitionQuestions";
+import CompetitionList from "../pages/classroom/cbt/components/CompetitionList";
+import CompetitionQuestions from "../pages/classroom/cbt/components/CompetitionQuestions";
 import Classroom from "../pages/classroom/Classroom";
 import Classrooms from "../pages/students/Classrooms";
 
