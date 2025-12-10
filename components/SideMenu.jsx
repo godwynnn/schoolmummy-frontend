@@ -9,7 +9,7 @@ function SideMenu({ menuItems }) {
     .map(s => s.toLowerCase());
 
   return (
-    <ul className="flex flex-col gap-1 p-0 w-max">
+    <ul className="flex flex-col gap-1 p-0">
       {menuItems?.map((item, index) => {
         const itemSegments = (item.to || "")
           .split("/")
@@ -23,7 +23,7 @@ function SideMenu({ menuItems }) {
             <li key={index}>
               <Link
                 to={item.to}
-                className={`flex flex-row items-center gap-2 w-[200px] rounded-lg p-1 px-4 relative transition-all duration-200 ${
+                className={`flex flex-row items-center gap-2 rounded-lg p-1 px-4 relative transition-all duration-200 ${
                   isActiveRoot ? "bg-teal-50 font-semibold" : "hover:bg-teal-50"
                 }`}
               >
@@ -72,7 +72,7 @@ function SideMenu({ menuItems }) {
           <li key={index}>
             <Link
               to={item.to}
-              className={`flex flex-row items-center gap-2 w-[200px] rounded-lg p-1 px-4 relative transition-all duration-200 ${
+              className={`flex flex-row items-center gap-2 rounded-lg p-1 px-4 relative transition-all duration-200 ${
                 isActive ? "bg-teal-50 font-semibold" : "hover:bg-teal-50"
               }`}
             >

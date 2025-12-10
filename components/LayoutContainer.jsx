@@ -28,7 +28,7 @@ function LayoutContainer({
       <div className="w-full flex flex-row">
         {/* LEFT SIDEBAR */}
         {!hideSideBar && (
-          <div className="hidden lg:block w-64 bg-gray-50 min-h-screen fixed z-40 border-r border-neutral-200">
+          <div className="hidden lg:block w-72 bg-gray-50 min-h-screen fixed z-40 border-r border-neutral-200">
             <SideNav menuItems={menuItems} menuHeader={menuHeader} />
           </div>
         )}
@@ -36,7 +36,7 @@ function LayoutContainer({
         {/* MAIN CONTENT AREA */}
         <div
           className={`flex flex-col relative flex-1 ${
-            hideSideBar ? "" : "lg:ml-64"
+            hideSideBar ? "" : "lg:ml-72"
           }`}
           ref={headerWidthRef}
         >
@@ -64,7 +64,7 @@ function LayoutContainer({
             </div>
 
             {/* RIGHT SIDEBAR */}
-            <div className="hidden xl:block w-64 relative">
+            <div className="hidden xl:block w-72 relative">
               <div className="border-l border-gray-200 h-screen sticky top-16 overflow-y-auto">
                 {rightSidebarComponent}
               </div>

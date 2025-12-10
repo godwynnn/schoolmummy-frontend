@@ -13,28 +13,22 @@ import {
   MessageSquare,
   School2,
   UserStar,
-  Video
+  Video,
 } from "lucide-react";
 
 export const menuItems = (group) => {
   if (group === "main") {
     return [
       // { title: "Learn", icon: BrainCircuit, to: "/" },
-      { title: "Dashboard", icon: LayoutDashboard, to: "/" },
-      { title: "Student tools", icon: UserStar, to: "/student/dashboard" },
+      { title: "Home", icon: Home, to: "/" },
+      { title: "Student dashboard", icon: UserStar, to: "/student/dashboard" },
       { title: "Business tools", icon: ChartBar, to: "/business-dashboard" },
-      // { title: "Reports", icon: BarChart3, to: "/reports" },
-      // { title: "Schools", icon: School2, to: "/schools" },
-      // { title: "Classrooms", icon: Video, to: "/classrooms" },
-      // { title: "Community", icon: MessageSquare, to: "/community" },
+      { title: "Attendance", icon: Footprints, to: "/attendance" },
       { title: "Games for kids", icon: Gamepad2, to: "/games" },
-      // { title: "CBT", icon: ClipboardList, to: "/cbt" },
       { title: "Jobs", icon: Briefcase, to: "/job/market" },
       { title: "Feedback", icon: MessageCircle, to: "/feedback" },
-      // { title: "Manage Schools", icon: Building2, to: "/schools" },
-      // { title: "Attendance", icon: Footprints, to: "/attendance" },
     ];
-  }else if (group === "student") {
+  } else if (group === "student") {
     return [
       // { title: "Learn", icon: BrainCircuit, to: "/" },
       { title: "Dashboard", icon: LayoutDashboard, to: "/student/dashboard" },
@@ -42,19 +36,12 @@ export const menuItems = (group) => {
       { title: "Schools", icon: School2, to: "/student/schools" },
       { title: "Classrooms", icon: Video, to: "/student/classrooms" },
       { title: "Reports", icon: BarChart3, to: "/student/reports" },
-      { title: "Community", icon: MessageSquare, to: "/community" },
-      { title: "Games for kids", icon: Gamepad2, to: "/games" },
-      // { title: "CBT", icon: ClipboardList, to: "/cbt" },
-      { title: "Jobs", icon: Briefcase, to: "/job/market" },
       { title: "Feedback", icon: MessageCircle, to: "/feedback" },
-      // { title: "Manage Schools", icon: Building2, to: "/schools" },
-      // { title: "Attendance", icon: Footprints, to: "/attendance" },
     ];
-  } 
-  else  if (group === "business") {
+  } else if (group === "business") {
     return [
       // { title: "Learn", icon: BrainCircuit, to: "/" },
-      { title: "Home", tag:'business', icon: Home, to: "/business-dashboard" },
+      { title: "Home", tag: "business", icon: Home, to: "/business-dashboard" },
       // { title: "Reports", icon: BarChart3, to: "/reports" },
       { title: "Classrooms", icon: Video, to: "/business/classrooms" },
       // { title: "Community", icon: MessageSquare, to: "/community" },
@@ -66,9 +53,7 @@ export const menuItems = (group) => {
       { title: "Attendance", icon: Footprints, to: "/business/attendance" },
       { title: "Feedback", icon: MessageCircle, to: "/feedback" },
     ];
-  } 
-  
-  else if (group === "student") {
+  } else if (group === "student") {
     return [
       // { title: "Learn", icon: BrainCircuit, to: "/" },
 
