@@ -1,7 +1,7 @@
 import { Route } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
-import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import ClassRoomLayout from "../layouts/StudentClassroomLayout";
+import { StudentLayoutWrapper } from "../layouts/StudentLayoutWrapper";
 import Classroom from "../pages/classroom/Classroom";
 import ComingSoon from "../pages/ComingSoon";
 import PageNotFound from "../pages/PageNotFound";
@@ -11,22 +11,33 @@ import Chat from "../pages/students/Chat";
 import StudentAssignmentDetails from "../pages/students/classroom/StudentAssignmentDetails";
 import StudentAssignmentsList from "../pages/students/classroom/StudentAssignmentsList";
 import Classrooms from "../pages/students/Classrooms";
+import Dashboard from "../pages/students/Dashboard";
+import Mock from "../pages/students/mock/Mock";
 import Report from "../pages/students/Report";
 import Reports from "../pages/students/Reports";
+import School from "../pages/students/School";
+import SchoolInvitation from "../pages/students/schoolInvitation";
+import Schools from "../pages/students/Schools";
 import SelectSchool from "../pages/students/SelectSchool";
 import StudentProfile from "../pages/students/StudentProfile";
-import StudentDashboard from "../pages/students/SudentDashboard";
 
 const StudentRoutes = (
   <>
-    <Route path="/" element={<Authenticator element={<MainLayoutWrapper />} />}>
+    <Route path="/student" element={<Authenticator element={<StudentLayoutWrapper />} />}>
       <Route path="reports" element={<Reports />} />
+      <Route path="mock" element={<Mock />} />
       <Route path="report/:id" element={<Report />} />
-      <Route index element={<StudentDashboard />} />
-      <Route path="dashboard" element={<StudentDashboard />} />
+      <Route path="school/:spid">
+        <Route index element={<School />} />
+      </Route>
+
+      <Route index element={<Dashboard />} />
+      <Route path="dashboard" element={<Dashboard />} />
       <Route path="admission" element={<Admission />} />
       <Route path="apply/:id" element={<Apply />} />
       <Route path="select-school" element={<SelectSchool />} />
+        <Route path="schools" element={<Schools />} />
+          <Route path="school/invite/:iid" element={<SchoolInvitation />} />
 
       <Route path="profile" element={<StudentProfile />} />
       <Route path="classrooms" element={<Classrooms />} />

@@ -3,7 +3,6 @@ import { useParams } from "react-router-dom";
 import { default as Button, default as Link } from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import Input from "../../components/Input";
-import { useSchoolsContext } from "../../contexts/student/SchoolsContext";
 import { useUserContext } from "../../contexts/UserContext";
 
 function Apply() {

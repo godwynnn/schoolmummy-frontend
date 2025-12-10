@@ -48,7 +48,7 @@ function Schools() {
             </div>
           ) : (
             <div className="mt-5 p-10 rounded-2xl border border-neutral-200 text-center">
-              <p>
+              <p className="text-sm">
                 Hi <b>{user.first_name}</b>, you have not added any school yet.
                 Click on the button below to add.
               </p>

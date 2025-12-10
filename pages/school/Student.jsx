@@ -19,6 +19,7 @@ function Student() {
   const [studentProfile, setStudentProfile] = useState(null);
   const [reports, setReports] = useState(null);
   const [campus, setCampus] = useState(false);
+  console.log(studentProfile)
 
   const params = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -40,10 +41,11 @@ function Student() {
 
   useEffect(() => {
     if (school && studentId) {
-      setStudentProfile(school.students.find((s) => s.id == studentId) || null);
+      setStudentProfile(school.students.find((s) => s.user.id == studentId) || null);
     }
   }, [school, studentId]);
 
+  console.log(school)
   useEffect(() => {
     if (schools) {
       setSchool(

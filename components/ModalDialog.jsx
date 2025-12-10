@@ -46,7 +46,7 @@ export default function ModalDialog() {
       </div>
 
       {/* Body */}
-      <div className="max-h-[70vh] overflow-y-auto pt-2">{content}</div>
+      <div className="max-h-[70vh] overflow-y-auto pt-2 p-2">{content}</div>
     </Dialog.Content>
   </Dialog.Portal>
 </Dialog.Root>

@@ -16,8 +16,10 @@ import { InvoicesContextProvider } from "../contexts/InvoicesContext.jsx";
 import LoadingContextProvider from "../contexts/LoadingContext.jsx";
 import { ModalContextProvider } from "../contexts/ModalContext.jsx";
 import { NavContextProvider } from "../contexts/NavContext.jsx";
+import { PlanContextProvider } from "../contexts/PlanContext.jsx";
 import { SessionsContextProvider } from "../contexts/SessionsContext.jsx";
 import { SnackBarContextProvider } from "../contexts/SnackBarContext.jsx";
+import { StudentSchoolsContextProvider } from "../contexts/student/StudentSchoolsContext.jsx";
 import { SubjectsContextProvider } from "../contexts/SubjectsContext.jsx";
 import { TestTypesContextProvider } from "../contexts/TestTypesContext.jsx";
 import { TokenContextProvider } from "../contexts/TokenContext.jsx";
@@ -31,9 +33,12 @@ createRoot(document.getElementById("root")).render(
     <Provider store={store}>
       <Persist>
         <UserContextProvider>
+          <PlanContextProvider >
         <TokenContextProvider>
           <TestTypesContextProvider>
             <SchoolsContextProvider>
+              <StudentSchoolsContextProvider>
+
               <DashboardContextProvider>
                 <InvoicesContextProvider>
                   <SubjectsContextProvider>
@@ -63,9 +68,11 @@ createRoot(document.getElementById("root")).render(
                   </SubjectsContextProvider>
                 </InvoicesContextProvider>
               </DashboardContextProvider>
+              </StudentSchoolsContextProvider>
             </SchoolsContextProvider>
           </TestTypesContextProvider>
           </TokenContextProvider>
+          </PlanContextProvider>
         </UserContextProvider>
       </Persist>
     </Provider>

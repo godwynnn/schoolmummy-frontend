@@ -11,6 +11,7 @@ import {
   School2,
   Settings,
   Users,
+  UserStar,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
@@ -69,9 +70,16 @@ function School() {
   document.title = `${school?.name || ""} - SchoolMummy`;
   const tools = [
     {
-      title: "Teachers",
+      title: "Students",
       color: "border-green-200",
       icon: Users,
+      url: `/business/school/students/${schoolId}`,
+      desc: "Teachers manager - add and remove classes",
+    },
+    {
+      title: "Teachers",
+      color: "border-green-200",
+      icon: UserStar,
       url: `/business/school/teachers/${schoolId}`,
       desc: "Teachers manager - add and remove classes",
     },

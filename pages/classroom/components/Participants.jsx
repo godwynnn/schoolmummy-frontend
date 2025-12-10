@@ -46,7 +46,7 @@ function Participants({ classroom, setClassroom }) {
           participant={participant}
           key={participant.id}
           classroom={classroom}
-          showMenu={false}
+          showMenu
         />
       ))}
     </div>
