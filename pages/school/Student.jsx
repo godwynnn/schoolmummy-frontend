@@ -45,7 +45,6 @@ function Student() {
     }
   }, [school, studentId]);
 
-  console.log(school)
   useEffect(() => {
     if (schools) {
       setSchool(

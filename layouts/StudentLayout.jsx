@@ -60,7 +60,7 @@ export default function StudentLayout({ rightSidebarComponent }) {
       <LayoutContainer
         menuItems={menuItems('student')}
         rightSidebarComponent = {rightSidebarComponent}
-        menuHeader={'Student Tools'}
+        menuHeader={'Student Workspace'}
         Header={Header}
         userAccountMenuItems={userAccountMenuItems}
       />

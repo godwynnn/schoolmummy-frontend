@@ -3,10 +3,10 @@ import { useUserContext } from "../contexts/UserContext";
 import { ENDPOINT } from "../utils/env"; // or same BASE used above
 import ChatFileAttachment from "./ChatFileAttachment";
 
-const ChatMessage = ({ msg, classroom, formatTime, isFirst, onImageClick }) => {
+const ChatMessage = ({ msg, isAdmin, formatTime, isFirst, onImageClick }) => {
   const {user} = useUserContext()
   const isSender = msg.sender?.id === user.id;
-  const bubbleColor = msg.sender?.id === classroom.user.id
+  const bubbleColor = isAdmin
     ? "bg-blue-100"
     : isSender
     ? "bg-green-100"
@@ -39,7 +39,7 @@ const ChatMessage = ({ msg, classroom, formatTime, isFirst, onImageClick }) => {
 
       <div className="flex flex-col max-w-xs md:max-w-md">
         <div
-          className={`p-4 rounded-3xl leading-none ${bubbleColor} ${
+          className={`p-2 px-3 rounded-3xl leading-none ${bubbleColor} ${
             isSender ? "ml-auto" : "mr-auto"
           }`}
         >
@@ -50,7 +50,7 @@ const ChatMessage = ({ msg, classroom, formatTime, isFirst, onImageClick }) => {
 
           {
             /* text under file */
-            msg.text && <div className={`text-sm ${msg.file ?'mt-1':'mt-0'}`}>{msg.text}</div>
+            msg.text && <div className={`text-xs ${msg.file ?'mt-1':'mt-0'}`}>{msg.text}</div>
           }
         </div>
 

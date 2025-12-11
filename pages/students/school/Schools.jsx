@@ -1,7 +1,7 @@
-import CircularLoading from "../../components/CircularLoading";
-import { useStudentSchoolsContext } from "../../contexts/student/StudentSchoolsContext";
-import { useUserContext } from "../../contexts/UserContext";
-import SchoolCard from "./components/SchoolCard";
+import CircularLoading from "../../../components/CircularLoading";
+import { useStudentSchoolsContext } from "../../../contexts/student/StudentSchoolsContext";
+import { useUserContext } from "../../../contexts/UserContext";
+import SchoolCard from "../components/SchoolCard";
 
 function Schools() {
   const { user } = useUserContext();

@@ -12,14 +12,15 @@ import { GET, POST } from "../../../utils/request";
 import toastMessage from "../../../utils/toast";
 
 
-const ChatContainer = ({ school, chatUIWidth }) => {
+const ChatContainer = ({ profile,isAdmin, chatUIWidth }) => {
   const { user } = useUserContext();
   const [messages, setMessages] = useState(null);
   const [file, setFile] = useState(null);
   const [newMessage, setNewMessage] = useState({
     text: "",
     file: "",
-    school: school.id,
+    school: profile.school.id,
+    school_class:profile.class_profile.school_class.id
   });
 
   const chatRef = useRef(null);
@@ -104,13 +105,13 @@ const ChatContainer = ({ school, chatUIWidth }) => {
 
   // Poll messages
   useEffect(() => {
-    if (!school) return;
+    if (!profile) return;
 
     const fetchMessages = () => {
       GET({
-        url: "/school/school-messages",
+        url: "/academy/school-messages",
         params: {
-          school_id: school.id,
+          school_id: profile.school.id,school_class_id:profile.class_profile.school_class.id
         },
       })
         .then((response) => {
@@ -164,11 +165,11 @@ const ChatContainer = ({ school, chatUIWidth }) => {
     };
 
     // initial fetch + polling
-    // fetchMessages();
-    // const interval = setInterval(fetchMessages, 5000);
-    // return () => clearInterval(interval);
+    fetchMessages();
+    const interval = setInterval(fetchMessages, 5000);
+    return () => clearInterval(interval);
     // keep messages and isAtBottom in deps so we use latest values when fetchMessages runs
-  }, [school, messages, isAtBottom, hasScrolledInitially]);
+  }, [profile, messages, isAtBottom, hasScrolledInitially]);
 
   // Send message (text or file) — keep your original length behavior, but scroll after send
   const sendMessage = () => {
@@ -181,8 +182,8 @@ const ChatContainer = ({ school, chatUIWidth }) => {
       sender: user,
       text: newMessage.text.trim(),
       file: newMessage.file,
-      is_teacher: user.id == school.user.id,
-      is_student: user.id == school.user.id,
+      is_teacher: isAdmin,
+      is_student: !isAdmin,
       date_time_added: now.toISOString(),
     };
 
@@ -205,7 +206,7 @@ const ChatContainer = ({ school, chatUIWidth }) => {
     setFile(null);
 
     POST({
-      url: "/school/school-messages",
+      url: "/academy/school-messages",
       body: formData,
       headersObj: {
         Accept: "application/json",
@@ -251,7 +252,7 @@ const ChatContainer = ({ school, chatUIWidth }) => {
   };
 
   return (
-    <div className="h-screen overflow-hidden">
+    <div className="" style={{width:chatUIWidth}}>
       <div
         ref={chatRef}
         onScroll={(e) => {
@@ -260,13 +261,13 @@ const ChatContainer = ({ school, chatUIWidth }) => {
           setIsAtBottom(atBottom);
           if (atBottom) setUnreadCount(0);
         }}
-        className="flex-1 overflow-y-auto p-4 space-y-3 fixed bottom-17 top-[110px]"
+        className="flex-1 space-y-3 pt-15 relative p-2 "
         style={{ width: chatUIWidth }}
       >
         {messages ? (
           <ChatMessageList
             messages={messages}
-            school={school}
+            isAdmin={isAdmin}
             onImageClick={handleImageClick}
           />
         ) : (

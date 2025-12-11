@@ -15,9 +15,9 @@ import Dashboard from "../pages/students/Dashboard";
 import Mock from "../pages/students/mock/Mock";
 import Report from "../pages/students/Report";
 import Reports from "../pages/students/Reports";
-import School from "../pages/students/School";
-import SchoolInvitation from "../pages/students/schoolInvitation";
-import Schools from "../pages/students/Schools";
+import School from "../pages/students/school/School";
+import SchoolInvitation from "../pages/students/school/schoolInvitation";
+import Schools from "../pages/students/school/Schools";
 import SelectSchool from "../pages/students/SelectSchool";
 import StudentProfile from "../pages/students/StudentProfile";
 

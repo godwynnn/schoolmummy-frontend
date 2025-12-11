@@ -11,6 +11,7 @@ import toastMessage from "../../../utils/toast";
 function Participant({
   participant,
   classroom,
+  profile,
   isAdmin,
   isTeacher,
   showMenu,
@@ -41,7 +42,7 @@ function Participant({
   return (
     <div className="p-2 hover:bg-gray-50 flex justify-between items-center transition-colors duration-150 rounded-md">
       {/* PARTICIPANT INFO */}
-      <Link className="flex-1" to={`/p/${participant.username}`}>
+      <Link className="flex-1" to={`/business/school/${profile.school.id}/student/profile/${profile.user.id}`}>
         <div className="flex flex-row items-center gap-3">
           <div className="relative">
             {participant.avatar ? (
@@ -66,9 +67,9 @@ function Participant({
                 {(isAdmin || isTeacher) && <CustomBadge text="Teacher" />}
               </p>
             )}
-            {participant.username && (
+            {/* {participant.username && (
               <p className="text-gray-500 text-xs truncate">@{participant.username}</p>
-            )}
+            )} */}
           </div>
         </div>
       </Link>

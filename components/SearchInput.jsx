@@ -1,69 +1,97 @@
 import { MagnifyingGlassIcon, XMarkIcon } from "@heroicons/react/24/outline";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import filterList from "../utils/filterList";
 
-/**
- * Universal search input with debounce and clear button.
- *
- * Props:
- * - data: array — dataset to search
- * - setter / setFiltered / setResult: function — setState function to update filtered list
- * - attributes: array — keys to match if data is array of objects
- * - matcher: function (optional) — custom match logic
- * - placeholder: string — input placeholder
- * - delay: number (optional) — debounce delay in ms (default: 300)
- */
 function SearchInput({
   data = [],
-  setter, // preferred name
-  setFiltered, // backward compat with Teachers.jsx usage
-  setResult, // backward compat with older code
+  setter,
+  setFiltered,
+  setResult,
   attributes = [],
   matcher,
   placeholder = "Search...",
   delay = 300,
 }) {
-  // pick whatever setter was passed
-  const setData = setFiltered || setter || setResult;
+  /** ----------------------------------------------------
+   * 1. Fully stabilize the setter
+   * ---------------------------------------------------- */
+  const setData = useMemo(
+    () => setFiltered || setter || setResult,
+    [setFiltered, setter, setResult]
+  );
+
   if (typeof setData !== "function") {
-    // fail early in dev - helpful error message
-    // eslint-disable-next-line no-console
     console.error(
-      "SearchInput: no setter function provided. Pass `setter` or `setFiltered` (function)."
+      "SearchInput error: No setter provided. Expected setter, setFiltered, or setResult."
     );
   }
 
+  /** ----------------------------------------------------
+   * 2. Stabilize all external inputs
+   *    These wrappers prevent infinite useEffect calls
+   * ---------------------------------------------------- */
+
+  // `data` -> stable identity based on its contents
+  const stableData = useMemo(() => data, [JSON.stringify(data)]);
+
+  // `attributes` -> stable identity
+  const stableAttributes = useMemo(
+    () => attributes,
+    [attributes.join("|")]
+  );
+
+  // `matcher` -> stable function wrapper
+  const stableMatcher = useCallback(
+    matcher ? (item, q) => matcher(item, q) : null,
+    [matcher]
+  );
+
+  /** ----------------------------------------------------
+   * 3. Query state
+   * ---------------------------------------------------- */
   const [query, setQuery] = useState("");
 
+  /** ----------------------------------------------------
+   * 4. Debounced computation
+   *    Runs ONLY when query changes
+   * ---------------------------------------------------- */
   useEffect(() => {
     const handler = setTimeout(() => {
-      const filtered = matcher
-        ? data.filter((d) => matcher(d, String(query).toLowerCase()))
+      const cleanedQuery = String(query).trim().toLowerCase();
+
+      const filtered = stableMatcher
+        ? stableData.filter((d) => stableMatcher(d, cleanedQuery))
         : filterList({
-            value: query,
-            data,
-            attributes,
+            value: cleanedQuery,
+            data: stableData,
+            attributes: stableAttributes,
           });
 
-      // only call if we actually have a setter function
-      if (typeof setData === "function") setData(filtered);
+      if (typeof setData === "function") {
+        setData(filtered);
+      }
     }, delay);
 
     return () => clearTimeout(handler);
-  }, [query, data, attributes, matcher, setData, delay]);
+  }, [query, stableData, stableAttributes, stableMatcher, delay, setData]);
 
+  /** ----------------------------------------------------
+   * 5. UI
+   * ---------------------------------------------------- */
   return (
     <div className="relative flex items-center md:w-md w-full">
       <MagnifyingGlassIcon
         width={17}
         className="absolute top-3.5 left-2.5 text-slate-600"
       />
+
       <input
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         className="w-full bg-transparent focus:bg-teal-50 placeholder:text-black text-sm border border-gray-300 rounded-md pl-8 pr-8 py-3 pb-2 transition duration-300 ease focus:outline-none focus:border-2 focus:border-teal-500"
         placeholder={placeholder}
       />
+
       {query && (
         <XMarkIcon
           width={17}

@@ -1,8 +1,7 @@
-import React from "react";
-import ChatMessage from "./ChatMessage";
 import ChatDateHeader from "./ChatDateHeader";
+import ChatMessage from "./ChatMessage";
 
-const ChatMessageList = ({ messages, classroom, onImageClick }) => {
+const ChatMessageList = ({ messages, isAdmin, onImageClick }) => {
   // Group messages by date (YYYY-MM-DD)
   const groupedByDate = messages.reduce((groups, msg) => {
     const dateKey = new Date(msg.date_time_added).toLocaleDateString();
@@ -36,7 +35,7 @@ const ChatMessageList = ({ messages, classroom, onImageClick }) => {
                 <ChatMessage
                   key={msg.id || idx}
                   msg={msg}
-                  classroom={classroom}
+                  isAdmin={isAdmin}
                   formatTime={formatTime}
                   isFirst={isFirst}
                   onImageClick={onImageClick}

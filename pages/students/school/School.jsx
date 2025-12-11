@@ -10,15 +10,15 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 
-import CircularLoading from "../../components/CircularLoading";
-import NotFound from "../../components/NotFound";
-import { useStudentSchoolsContext } from "../../contexts/student/StudentSchoolsContext";
-import { useUserContext } from "../../contexts/UserContext";
+import CircularLoading from "../../../components/CircularLoading";
+import NotFound from "../../../components/NotFound";
+import { useStudentSchoolsContext } from "../../../contexts/student/StudentSchoolsContext";
+import { useUserContext } from "../../../contexts/UserContext";
 
-import ChatContainer from "../school/components/ChatContainer";
-import Participants from "./components/Participants";
-import StudentAssignmentsList from "./components/StudentAssignmentsList";
-import StudentClassDropdown from "./components/StudentClassDropdown";
+import ChatContainer from "../../school/components/ChatContainer";
+import Participants from "../components/Participants";
+import StudentAssignmentsList from "../components/StudentAssignmentsList";
+import StudentClassDropdown from "../components/StudentClassDropdown";
 
 export default function StudentSchool() {
   const { ref: chatUI, width: chatUIWidth } = useResizeObserver();
@@ -78,15 +78,21 @@ export default function StudentSchool() {
     school.students.some((s) => s.user.id === user.id);
 
   const [tabsData, setTabData] = useState(null);
-
+  // console.log(containerWidth)
   useEffect(() => {
-    if (schoolProfile) {
+    if (schoolProfile && containerWidth) {
       setTabData([
         {
           label: "Chat",
           value: "chat",
           Icon: MessageCircle,
-          content: <ChatContainer school={school} chatUIWidth={chatUIWidth} />,
+          content: (
+            <ChatContainer
+              isAdmin={false}
+              profile={schoolProfile}
+              chatUIWidth={containerWidth}
+            />
+          ),
         },
         {
           label: "Live",
@@ -98,11 +104,11 @@ export default function StudentSchool() {
           label: "Assignments",
           value: "assignment",
           Icon: File,
-          content: <StudentAssignmentsList school={school} />,
+          content: <StudentAssignmentsList profile={schoolProfile} />,
         },
         {
-          label: "Participants",
-          value: "participants",
+          label: "Students",
+          value: "students",
           Icon: Users2,
           content: (
             <Participants profile={schoolProfile} setSchool={setSchool} />
@@ -110,7 +116,7 @@ export default function StudentSchool() {
         },
       ]);
     }
-  }, [schoolProfile]);
+  }, [schoolProfile, containerWidth]);
 
   // ===============================
   //          RENDER LOGIC
@@ -124,17 +130,18 @@ export default function StudentSchool() {
   }
 
   return (
-    <section className="h-screen overflow-hidden" ref={containerRef}>
+    <section className="" ref={containerRef}>
       <div className="flex flex-col relative">
         {/* Header */}
         <div
-          className="fixed h-9 flex items-center z-10 bg-white"
+          className="fixed h-9 flex items-center border-b border-gray-200 z-10 bg-white"
           style={{ width: containerWidth }}
         >
           <div className="flex-1 p-2">
             <div className="flex items-center justify-between">
               <div>
                 <div className="font-medium text-xs text-gray-600">
+                  {schoolProfile.class_profile.school_class.name} -{" "}
                   {school?.name}
                 </div>
               </div>
@@ -144,11 +151,13 @@ export default function StudentSchool() {
         </div>
 
         {/* Tabs */}
-        <div className="mt-9 fixed" style={{ width: containerWidth }}>
+        <div className="mt-9" style={{ width: containerWidth }}>
           {tabsData ? (
             <Tabs value={activeTab}>
               <TabsHeader
-                className="rounded-none border-b bg-white border-gray-200 p-1 flex gap-1 w-full"
+                className="rounded-none border-b bg-white fixed z-3 border-gray-200 p-1 flex gap-1 w-full"
+                          style={{ width: containerWidth }}
+
                 indicatorProps={{
                   className: "bg-transparent shadow-none rounded-none w-full",
                 }}
@@ -162,15 +171,19 @@ export default function StudentSchool() {
                       activeTab === value
                         ? "text-teal-600 font-medium"
                         : "text-gray-700"
-                    } text-sm p-2 w-full flex flex-col items-center hover:bg-gray-100 rounded-lg cursor-pointer`}
+                    } text-sm p-1 w-full  hover:bg-gray-100 rounded-lg cursor-pointer`}
                   >
-                    <Icon
-                      size={20}
-                      className={
-                        activeTab === value ? "text-teal-600" : "text-gray-500"
-                      }
-                    />
-                    <span className="text-xs">{label}</span>
+                    <div className="flex flex-col items-center justify-center">
+                      <Icon
+                        size={15}
+                        className={
+                          activeTab === value
+                            ? "text-teal-600"
+                            : "text-gray-500"
+                        }
+                      />
+                      <p className="text-xs">{label}</p>
+                    </div>
                   </Tab>
                 ))}
               </TabsHeader>

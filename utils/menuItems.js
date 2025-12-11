@@ -21,7 +21,7 @@ export const menuItems = (group) => {
     return [
       // { title: "Learn", icon: BrainCircuit, to: "/" },
       { title: "Home", icon: Home, to: "/" },
-      { title: "Student dashboard", icon: UserStar, to: "/student/dashboard" },
+      { title: "Student workspace", icon: UserStar, to: "/student/dashboard" },
       { title: "Business tools", icon: ChartBar, to: "/business-dashboard" },
       { title: "Attendance", icon: Footprints, to: "/attendance" },
       { title: "Games for kids", icon: Gamepad2, to: "/games" },
@@ -32,7 +32,7 @@ export const menuItems = (group) => {
     return [
       // { title: "Learn", icon: BrainCircuit, to: "/" },
       { title: "Dashboard", icon: LayoutDashboard, to: "/student/dashboard" },
-      { title: "Mock", icon: Computer, to: "/student/mock" },
+      { title: "Mock test", icon: Computer, to: "/student/mock" },
       { title: "Schools", icon: School2, to: "/student/schools" },
       { title: "Classrooms", icon: Video, to: "/student/classrooms" },
       { title: "Reports", icon: BarChart3, to: "/student/reports" },

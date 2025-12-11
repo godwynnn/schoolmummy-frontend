@@ -23,6 +23,7 @@ export default function SchoolStudents() {
       setSchool(() => schools.find((s) => s.id == schoolId) || "");
     }
   }, [schools, schoolId]);
+
   const [filteredStudents, setFilteredStudents] = useState([]);
 
   const [filteredStudentsData, setFilteredStudentsData] = useState([]);
@@ -39,6 +40,7 @@ export default function SchoolStudents() {
         )
       );
   }, [filteredStudentsData]);
+
 
   return school != null ? (
     <div className="p-3">

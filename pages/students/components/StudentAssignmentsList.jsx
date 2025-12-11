@@ -8,7 +8,7 @@ import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
 import { submitRequest } from "../../../utils/submitRequest";
 
-export default function StudentAssignmentsList({ school }) {
+export default function StudentAssignmentsList({ profile }) {
   const [assignments, setAssignments] = useState(null);
   const { isLoading, setIsLoading } = useLoadingContext();
   const { setModalStatus } = useModalContext();
@@ -16,9 +16,9 @@ export default function StudentAssignmentsList({ school }) {
 
   useEffect(() => {
     submitRequest({
-      url: "/school/assignments",
+      url: "/student/school/assignments",
       method: "GET",
-      params: { school_id: school?.id },
+      params: { school_id: profile.school?.id, school_class:profile.class_profile.school_class.id},
       setIsLoading,
       onSuccess: (response) => {
         setAssignments(() => response.assignments);
@@ -35,7 +35,7 @@ export default function StudentAssignmentsList({ school }) {
         <span className="text-sm font-semibold">Assignments</span>
       </div> */}
 
-      {school ? (
+      {profile ? (
         <>
           {assignments != null ? (
             assignments?.length ? (
@@ -45,7 +45,7 @@ export default function StudentAssignmentsList({ school }) {
                     key={a.id}
                     className="flex flex-col justify-between h-full cursor-pointer hover:shadow-lg transition"
                     onClick={() =>
-                      navigate(`/school/${school.id}/assignment/${a.id}`)
+                      navigate(`/student/school/${profile.school.id}/assignment/${a.id}`)
                     }
                   >
                     <div>

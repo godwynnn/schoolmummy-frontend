@@ -14,7 +14,7 @@ const ChatInput = ({
 
   return (
     <div
-      className="bg-white p-3 flex flex-col gap-2 fixed bottom-0 shadow-md border-t border-gray-200"
+      className="bg-white p-2 flex flex-col gap-2 fixed bottom-0 shadow-md border-t border-gray-200"
       style={{ width: chatUIWidth }}
     >
       {/* FILE PREVIEW */}
@@ -24,7 +24,7 @@ const ChatInput = ({
             <img src={file.url} alt="preview" className="h-16 rounded" />
           ) : (
             <div className="text-sm text-gray-700 flex items-center gap-1">
-              <Paperclip size={16} /> {file.name}
+              <Paperclip size={15} /> {file.name}
             </div>
           )}
           <Button
@@ -33,7 +33,7 @@ const ChatInput = ({
             onClick={() => setFile(null)}
             className="!p-1"
           >
-            <X size={16} />
+            <X size={15} />
           </Button>
         </div>
       )}
@@ -60,9 +60,9 @@ const ChatInput = ({
           
           style={{border:'none'}}
           onClick={() => fileRef.current?.click()}
-          className="!p-2 px-5 py-5 h-12 w-12 rounded-full"
+          className="!p-2 px-5 py-5 h-10 w-10 rounded-full cursor-pointer"
         >
-          <Paperclip size={18} className="text-gray-600" />
+          <Paperclip size={15} className="text-gray-600" />
         </Button>
 
         {/* TEXT INPUT */}
@@ -88,7 +88,7 @@ const ChatInput = ({
           onClick={sendMessage}
           color="light"
                     style={{border:'none'}}
-          className="!p-2 px-5 py-5 h-12 w-12 rounded-full hover:bg-teal-600 hover:text-white text-teal-600 cursor-pointer"
+          className="!p-2 px-5 py-5 h-10 w-10 rounded-full hover:bg-teal-600 hover:text-white text-teal-600 cursor-pointer"
         >
           <Send size={20} className="" />
         </Button>
