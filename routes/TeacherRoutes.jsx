@@ -23,7 +23,7 @@ import Schools from "../pages/teacher/school/Schools";
 
 export default (
   <>
-    <Route path="/t" element={<Authenticator element={<TeacherLayoutWrapper />} />}>
+    <Route path="/teacher-workspace" element={<Authenticator element={<TeacherLayoutWrapper />} />}>
       <Route path="reports" element={<Reports />} />
       <Route path="mock" element={<Mock />} />
       <Route path="report/:id" element={<Report />} />

@@ -23,7 +23,7 @@ import StudentProfile from "../pages/students/StudentProfile";
 
 const StudentRoutes = (
   <>
-    <Route path="/s" element={<Authenticator element={<StudentLayoutWrapper />} />}>
+    <Route path="/student-area" element={<Authenticator element={<StudentLayoutWrapper />} />}>
       <Route path="reports" element={<Reports />} />
       <Route path="mock" element={<Mock />} />
       <Route path="report/:id" element={<Report />} />

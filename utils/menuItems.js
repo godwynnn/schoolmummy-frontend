@@ -22,8 +22,8 @@ export const menuItems = (group) => {
     return [
       // { title: "Learn", icon: BrainCircuit, to: "/" },
       { title: "Home", icon: Home, to: "/" },
-      { title: "Student area", icon: User2, to: "/s/dashboard" },
-      { title: "Teacher workspace", icon: UserStar, to: "/t/dashboard" },
+      { title: "Student area", icon: User2, to: "/student-area/dashboard" },
+      { title: "Teacher workspace", icon: UserStar, to: "/teacher-workspace/dashboard" },
       { title: "Business tools", icon: ChartBar, to: "/business-dashboard" },
       { title: "Attendance", icon: Footprints, to: "/attendance" },
       { title: "Games for kids", icon: Gamepad2, to: "/games" },
@@ -34,20 +34,20 @@ export const menuItems = (group) => {
   else if (group === "student") {
     return [
       // { title: "Learn", icon: BrainCircuit, to: "/" },
-      { title: "Dashboard", icon: LayoutDashboard, to: "/s/dashboard" },
-      { title: "Mock test", icon: Computer, to: "/s/mock" },
-      { title: "Schools", icon: School2, to: "/s/schools" },
-      { title: "Classrooms", icon: Video, to: "/s/classrooms" },
-      { title: "Reports", icon: BarChart3, to: "/s/reports" },
+      { title: "Dashboard", icon: LayoutDashboard, to: "/student-area/dashboard" },
+      { title: "Mock test", icon: Computer, to: "/student-area/mock" },
+      { title: "Schools", icon: School2, to: "/student-area/schools" },
+      { title: "Classrooms", icon: Video, to: "/student-area/classrooms" },
+      { title: "Reports", icon: BarChart3, to: "/student-area/reports" },
       { title: "Feedback", icon: MessageCircle, to: "/feedback" },
     ];
   } 
   else if (group === "teacher") {
     return [
       // { title: "Learn", icon: BrainCircuit, to: "/" },
-      { title: "Dashboard", icon: LayoutDashboard, to: "/t/dashboard" },
-      { title: "Schools", icon: School2, to: "/t/schools" },
-      { title: "Classrooms", icon: Video, to: "/t/classrooms" },
+      { title: "Dashboard", icon: LayoutDashboard, to: "/teacher-workspace/dashboard" },
+      { title: "Schools", icon: School2, to: "/teacher-workspace/schools" },
+      { title: "Classrooms", icon: Video, to: "/teacher-workspace/classrooms" },
       { title: "Feedback", icon: MessageCircle, to: "/feedback" },
     ];
   } 
