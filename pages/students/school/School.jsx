@@ -89,7 +89,7 @@ export default function StudentSchool() {
           content: (
             <ChatContainer
               isAdmin={false}
-              profile={schoolProfile}
+              profile={schoolProfile.class_profile}
               chatUIWidth={containerWidth}
             />
           ),
@@ -104,14 +104,14 @@ export default function StudentSchool() {
           label: "Assignments",
           value: "assignment",
           Icon: File,
-          content: <StudentAssignmentsList profile={schoolProfile} />,
+          content: <StudentAssignmentsList profile={schoolProfile.class_profile} />,
         },
         {
           label: "Students",
           value: "students",
           Icon: Users2,
           content: (
-            <Participants profile={schoolProfile} setSchool={setSchool} />
+            <Participants profile={schoolProfile.class_profile} setSchool={setSchool} />
           ),
         },
       ]);

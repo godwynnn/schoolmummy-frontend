@@ -1,25 +1,25 @@
 import "react-toastify/dist/ReactToastify.css";
-import { SchoolsContextProvider } from "../contexts/teacher/SchoolsContext";
-import { TeacherProfilesContextProvider } from "../contexts/teacher/TeacherProfiles";
+import { ClassroomContextProvider } from "../contexts/business/school/ClassroomsContext";
+import { DashboardContextProvider } from "../contexts/business/school/DashboardContext";
+import { InvoicesContextProvider } from "../contexts/InvoicesContext";
+import { PlanContextProvider } from "../contexts/PlanContext";
+import { TeacherSchoolProfilesContextProvider } from "../contexts/teacher/TeacherSchoolProfilesContext";
 import TeacherLayout from "./TeacherLayout";
 
-function TeacherLayoutWrapper() {
+export function TeacherLayoutWrapper({ rightSidebarComponents }) {
   return (
     <>
-
-        {/* <TeacherPlanContextProvider> */}
-              {/* <StudentsContextProvider> */}
-                {/* <CampusesContextProvider> */}
-            <SchoolsContextProvider>
-                  <TeacherProfilesContextProvider>
-                    <TeacherLayout></TeacherLayout>
-                  </TeacherProfilesContextProvider>
-            </SchoolsContextProvider>
-                {/* </CampusesContextProvider> */}
-              {/* </StudentsContextProvider> */}
-        {/* </TeacherPlanContextProvider> */}
+      <TeacherSchoolProfilesContextProvider>
+        <DashboardContextProvider>
+          <ClassroomContextProvider>
+            <InvoicesContextProvider>
+              <PlanContextProvider>
+                <TeacherLayout rightSidebarComponent={rightSidebarComponents} />
+              </PlanContextProvider>
+            </InvoicesContextProvider>
+          </ClassroomContextProvider>
+        </DashboardContextProvider>
+      </TeacherSchoolProfilesContextProvider>
     </>
   );
 }
-
-export default TeacherLayoutWrapper;

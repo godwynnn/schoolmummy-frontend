@@ -13,6 +13,7 @@ import toastMessage from "../../../utils/toast";
 
 
 const ChatContainer = ({ profile,isAdmin, chatUIWidth }) => {
+  console.log(profile)
   const { user } = useUserContext();
   const [messages, setMessages] = useState(null);
   const [file, setFile] = useState(null);
@@ -20,7 +21,7 @@ const ChatContainer = ({ profile,isAdmin, chatUIWidth }) => {
     text: "",
     file: "",
     school: profile.school.id,
-    school_class:profile.class_profile.school_class.id
+    school_class:profile.school_class.id
   });
 
   const chatRef = useRef(null);
@@ -111,7 +112,7 @@ const ChatContainer = ({ profile,isAdmin, chatUIWidth }) => {
       GET({
         url: "/academy/school-messages",
         params: {
-          school_id: profile.school.id,school_class_id:profile.class_profile.school_class.id
+          school_id: profile.school.id,school_class_id:profile.school_class.id
         },
       })
         .then((response) => {

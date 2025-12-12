@@ -1,4 +1,3 @@
-import AIDropdown from "../pages/ai/components/AIDropdown";
 import BusinessToolsDropdown from "./BusinessToolsDropdown";
 import MobileSideBar from "./MobileSideBar";
 import UserAccountMenu from "./UserAccountMenu";
@@ -28,9 +27,9 @@ export default function Header({
         )}
 
         <div className="flex flex-row gap-2 items-center justify-center">
-          <div className="">
+          {/* <div className="">
            <AIDropdown />
-          </div>
+          </div> */}
           <UserAccountMenu menuItems={userAccountMenuItems} />
         </div>
       </div>

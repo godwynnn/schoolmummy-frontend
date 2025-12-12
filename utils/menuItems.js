@@ -12,6 +12,7 @@ import {
   MessageCircle,
   MessageSquare,
   School2,
+  User2,
   UserStar,
   Video,
 } from "lucide-react";
@@ -21,24 +22,36 @@ export const menuItems = (group) => {
     return [
       // { title: "Learn", icon: BrainCircuit, to: "/" },
       { title: "Home", icon: Home, to: "/" },
-      { title: "Student workspace", icon: UserStar, to: "/student/dashboard" },
+      { title: "Student area", icon: User2, to: "/s/dashboard" },
+      { title: "Teacher workspace", icon: UserStar, to: "/t/dashboard" },
       { title: "Business tools", icon: ChartBar, to: "/business-dashboard" },
       { title: "Attendance", icon: Footprints, to: "/attendance" },
       { title: "Games for kids", icon: Gamepad2, to: "/games" },
       { title: "Jobs", icon: Briefcase, to: "/job/market" },
       { title: "Feedback", icon: MessageCircle, to: "/feedback" },
     ];
-  } else if (group === "student") {
+  } 
+  else if (group === "student") {
     return [
       // { title: "Learn", icon: BrainCircuit, to: "/" },
-      { title: "Dashboard", icon: LayoutDashboard, to: "/student/dashboard" },
-      { title: "Mock test", icon: Computer, to: "/student/mock" },
-      { title: "Schools", icon: School2, to: "/student/schools" },
-      { title: "Classrooms", icon: Video, to: "/student/classrooms" },
-      { title: "Reports", icon: BarChart3, to: "/student/reports" },
+      { title: "Dashboard", icon: LayoutDashboard, to: "/s/dashboard" },
+      { title: "Mock test", icon: Computer, to: "/s/mock" },
+      { title: "Schools", icon: School2, to: "/s/schools" },
+      { title: "Classrooms", icon: Video, to: "/s/classrooms" },
+      { title: "Reports", icon: BarChart3, to: "/s/reports" },
       { title: "Feedback", icon: MessageCircle, to: "/feedback" },
     ];
-  } else if (group === "business") {
+  } 
+  else if (group === "teacher") {
+    return [
+      // { title: "Learn", icon: BrainCircuit, to: "/" },
+      { title: "Dashboard", icon: LayoutDashboard, to: "/t/dashboard" },
+      { title: "Schools", icon: School2, to: "/t/schools" },
+      { title: "Classrooms", icon: Video, to: "/t/classrooms" },
+      { title: "Feedback", icon: MessageCircle, to: "/feedback" },
+    ];
+  } 
+  else if (group === "business") {
     return [
       // { title: "Learn", icon: BrainCircuit, to: "/" },
       { title: "Home", tag: "business", icon: Home, to: "/business-dashboard" },

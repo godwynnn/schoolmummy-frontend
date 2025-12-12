@@ -18,7 +18,7 @@ export default function StudentAssignmentsList({ profile }) {
     submitRequest({
       url: "/student/school/assignments",
       method: "GET",
-      params: { school_id: profile.school?.id, school_class:profile.class_profile.school_class.id},
+      params: { school_id: profile.school?.id, school_class:profile.school_class.id},
       setIsLoading,
       onSuccess: (response) => {
         setAssignments(() => response.assignments);
