@@ -82,7 +82,7 @@ export default function TeacherSchool() {
 
           // update URL with the classProfileId
           navigate(
-            `/t/school/${schoolProfileId}/class/${classes[0].id}?tab=${activeTab}`,
+            `/teacer-workspace/school/${schoolProfileId}/class/${classes[0].id}?tab=${activeTab}`,
             { replace: true }
           );
         } else if (classes.length > 1) {
