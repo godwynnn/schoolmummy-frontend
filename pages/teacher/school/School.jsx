@@ -29,7 +29,7 @@ export default function TeacherSchool() {
 
   const classProfileId = params.cpid;
   const schoolProfileId = params.spid;
-
+  console.log(classProfileId)
   const [classProfile, setClassProfile] = useState(null);
   const [school, setSchool] = useState(null);
 
@@ -82,7 +82,7 @@ export default function TeacherSchool() {
 
           // update URL with the classProfileId
           navigate(
-            `/teacer-workspace/school/${schoolProfileId}/class/${classes[0].id}?tab=${activeTab}`,
+            `/teacher-workspace/school/${schoolProfileId}/class/${classes[0].id}?tab=${activeTab}`,
             { replace: true }
           );
         } else if (classes.length > 1) {
