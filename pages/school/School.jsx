@@ -24,6 +24,7 @@ import NotFound from "../../components/NotFound";
 import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useModalContext } from "../../contexts/ModalContext";
 import { useUserContext } from "../../contexts/UserContext";
+import AddStudent from "./AddStudent";
 import AdminCampusUI from "./components/AdminCampusUI";
 import CampusCard from "./components/CampusCard";
 import InviteTeacher from "./components/InviteTeacher";
@@ -242,9 +243,14 @@ function School() {
                     Button={
                       !school?.students?.length ? (
                         <Button
-                          size="sm"
-                          to={`/business/school/add-student/${school?.id}`}
-                          text={"+ Add Student"}
+                          onClick={() =>
+                            setModalStatus(() => ({
+                              isOpen: true,
+                              content: <AddStudent school={school} />,
+                              title: "Add Student",
+                            }))
+                          }
+                          text={'Add student'}
                         />
                       ) : (
                         <Button

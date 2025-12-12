@@ -23,7 +23,10 @@ import StudentProfile from "../pages/students/StudentProfile";
 
 const StudentRoutes = (
   <>
-    <Route path="/student-area" element={<Authenticator element={<StudentLayoutWrapper />} />}>
+    <Route
+      path="/student-area"
+      element={<Authenticator element={<StudentLayoutWrapper />} />}
+    >
       <Route path="reports" element={<Reports />} />
       <Route path="mock" element={<Mock />} />
       <Route path="report/:id" element={<Report />} />
@@ -36,17 +39,20 @@ const StudentRoutes = (
       <Route path="admission" element={<Admission />} />
       <Route path="apply/:id" element={<Apply />} />
       <Route path="select-school" element={<SelectSchool />} />
-        <Route path="schools" element={<Schools />} />
-          <Route path="school/invite/:iid" element={<SchoolInvitation />} />
+      <Route path="schools" element={<Schools />} />
+      <Route path="school/invite/:iid" element={<SchoolInvitation />} />
 
       <Route path="profile" element={<StudentProfile />} />
       <Route path="classrooms" element={<Classrooms />} />
       <Route path="classroom">
-        <Route path=":clid" >
-        <Route  index element={<Classroom />} />
+        <Route path=":clid">
+          <Route index element={<Classroom />} />
         </Route>
         <Route path="assignments" element={<StudentAssignmentsList />} />
-        <Route path=":clid/assignment/:asid" element={<StudentAssignmentDetails />} />
+        <Route
+          path=":clid/assignment/:asid"
+          element={<StudentAssignmentDetails />}
+        />
       </Route>
       <Route path="comingsoon" element={<ComingSoon />} />
       <Route path="*" element={<PageNotFound />} />
