@@ -7,100 +7,31 @@ import {
 } from "@material-tailwind/react";
 import { File, MessageCircle, Users2, Video } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useOutletContext } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 
 import CircularLoading from "../../../components/CircularLoading";
-import NotFound from "../../../components/NotFound";
 import { useUserContext } from "../../../contexts/UserContext";
-import { useTeacherSchoolProfilesContext } from "../../../contexts/teacher/TeacherSchoolProfilesContext";
 
 import ChatContainer from "../../school/components/ChatContainer";
+import TeacherAssignmentsList from "../assignment/TeacherAssignmentsList";
 import Participants from "../components/Participants";
-import StudentAssignmentsList from "../components/StudentAssignmentsList";
-import StudentClassDropdown from "../components/StudentClassDropdown";
+import TeacherClassDropdown from "../components/TeacherClassDropdown";
 
 export default function TeacherSchool() {
   const { ref: chatUI } = useResizeObserver();
   const { ref: containerRef, width: containerWidth } = useResizeObserver();
-
-  const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
-  const params = useParams();
-
-  const classProfileId = params.cpid;
-  const schoolProfileId = params.spid;
-  console.log(classProfileId)
-  const [classProfile, setClassProfile] = useState(null);
-  const [school, setSchool] = useState(null);
+  const { schoolProfile} = useOutletContext();
 
   const { user } = useUserContext();
   const navigate = useNavigate();
   const location = useLocation();
 
-  console.log(classProfile)
   // Tabs (URL controlled)
   const query = new URLSearchParams(location.search);
   const initialTab = query.get("tab") || "chat";
   const [activeTab, setActiveTab] = useState(initialTab);
 
-  // ===============================
-  //   Load classProfile + school
-  // ===============================
-  useEffect(() => {
-    if (!teacherSchoolProfiles) return; // still loading
-
-    let selectedClass = null;
-    let selectedSchool = null;
-
-    // Case 1: ClassProfileId exists (direct classroom route)
-    if (classProfileId) {
-      for (const tsp of teacherSchoolProfiles) {
-        const foundClass = tsp.class_profiles?.find(
-          (cp) => String(cp.id) === String(classProfileId)
-        );
-        if (foundClass) {
-          selectedClass = foundClass;
-          selectedSchool = foundClass.school_class?.school || null;
-          break;
-        }
-      }
-    }
-
-    // Case 2: schoolProfileId exists, classProfileId missing
-    if (!selectedClass && schoolProfileId) {
-      const schoolProfile = teacherSchoolProfiles.find(
-        (tsp) => String(tsp.id) === String(schoolProfileId)
-      );
-
-      if (schoolProfile) {
-        const classes = schoolProfile.class_profiles || [];
-
-        if (classes.length === 1) {
-          // auto-select the only class
-          selectedClass = classes[0];
-          selectedSchool = classes[0].school_class?.school || null;
-
-          // update URL with the classProfileId
-          navigate(
-            `/teacher-workspace/school/${schoolProfileId}/class/${classes[0].id}?tab=${activeTab}`,
-            { replace: true }
-          );
-        } else if (classes.length > 1) {
-          // teacher has multiple classes in this school → must choose
-          setClassProfile("");
-          return;
-        }
-      }
-    }
-
-    if (selectedClass) {
-      setClassProfile(selectedClass);
-      setSchool(selectedSchool);
-    } else {
-      setClassProfile("");
-      setSchool("");
-    }
-  }, [teacherSchoolProfiles, schoolProfileId, classProfileId]);
 
   // Sync active tab with URL
   useEffect(() => {
@@ -119,7 +50,7 @@ export default function TeacherSchool() {
 
   // Initialize tab content once classProfile loads
   useEffect(() => {
-    if (classProfile && containerWidth) {
+    if (schoolProfile.class_profile && containerWidth) {
       setTabsData([
         {
           label: "Chat",
@@ -128,7 +59,7 @@ export default function TeacherSchool() {
           content: (
             <ChatContainer
               isAdmin={false}
-              profile={classProfile}
+              profile={schoolProfile.class_profile}
               chatUIWidth={containerWidth}
             />
           ),
@@ -143,29 +74,29 @@ export default function TeacherSchool() {
           label: "Assignments",
           value: "assignment",
           Icon: File,
-          content: <StudentAssignmentsList profile={classProfile} />,
+          content: <TeacherAssignmentsList profile={schoolProfile} />,
         },
         {
-          label: "Students",
-          value: "students",
+          label: "Participants",
+          value: "participants",
           Icon: Users2,
           content: (
-            <Participants profile={classProfile} setSchool={setSchool} />
+            <Participants profile={schoolProfile}/>
           ),
         },
       ]);
     }
-  }, [classProfile, containerWidth]);
+  }, [schoolProfile.class_profile, containerWidth]);
 
   // ===============================
   //          RENDER LOGIC
   // ===============================
-  if (classProfile === null || school === null) {
+  if (schoolProfile.class_profile === null) {
     return <CircularLoading />;
   }
 
   // Means: no matching class, no auto-select possible
-  if (classProfile === "") {
+  if (schoolProfile.class_profile === "") {
     return (
       <div className="p-8 text-center">
         <p className="text-sm text-gray-600">
@@ -173,10 +104,6 @@ export default function TeacherSchool() {
         </p>
       </div>
     );
-  }
-
-  if (school === "") {
-    return <NotFound />;
   }
 
   return (
@@ -191,11 +118,11 @@ export default function TeacherSchool() {
             <div className="flex items-center justify-between">
               <div>
                 <div className="font-medium text-xs text-gray-600">
-                  {classProfile.school_class.name} - {school?.name}
+                  {schoolProfile.class_profile?.school_class.name} - {schoolProfile.school?.name}
                 </div>
               </div>
 
-              <StudentClassDropdown school={school} />
+              <TeacherClassDropdown schoolProfile={schoolProfile} />
             </div>
           </div>
         </div>

@@ -13,7 +13,6 @@ import toastMessage from "../../../utils/toast";
 
 
 const ChatContainer = ({ profile,isAdmin, chatUIWidth }) => {
-  console.log(profile)
   const { user } = useUserContext();
   const [messages, setMessages] = useState(null);
   const [file, setFile] = useState(null);
@@ -110,7 +109,7 @@ const ChatContainer = ({ profile,isAdmin, chatUIWidth }) => {
 
     const fetchMessages = () => {
       GET({
-        url: "/academy/school-messages",
+        url: "/teacher/school-messages",
         params: {
           school_id: profile.school.id,school_class_id:profile.school_class.id
         },
@@ -166,9 +165,9 @@ const ChatContainer = ({ profile,isAdmin, chatUIWidth }) => {
     };
 
     // initial fetch + polling
-    fetchMessages();
-    const interval = setInterval(fetchMessages, 5000);
-    return () => clearInterval(interval);
+    // fetchMessages();
+    // const interval = setInterval(fetchMessages, 5000);
+    // return () => clearInterval(interval);
     // keep messages and isAtBottom in deps so we use latest values when fetchMessages runs
   }, [profile, messages, isAtBottom, hasScrolledInitially]);
 
@@ -207,7 +206,7 @@ const ChatContainer = ({ profile,isAdmin, chatUIWidth }) => {
     setFile(null);
 
     POST({
-      url: "/academy/school-messages",
+      url: "/teacher/school-messages",
       body: formData,
       headersObj: {
         Accept: "application/json",

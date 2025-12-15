@@ -2,31 +2,27 @@ import CircularLoading from "../../../components/CircularLoading";
 import { useUserContext } from "../../../contexts/UserContext";
 import Participant from "./Participant";
 
-function Participants({ profile, setProfile }) {
+function Participants({ profile }) {
   console.log(profile)
   const { user } = useUserContext();
   return profile != null ? (
-    <div className="">
+    <div className="flex-1 pt-15 relative p-2">
+      <Participant
+        participant = {user}
+        key={user.id}
+        isTeacher
+      />
       {profile.class_profile?.teachers.map((participant) => (
         <Participant
-          setProfile={setProfile}
-          participant={participant.user}
-          key={participant.user.id}
-          profile={profile}
+          key={participant.id}
+          participant={participant}
           isTeacher
         />
       ))}
-      <Participant
-        profile={profile}
-        participant={profile.user}
-        key={profile.user.id}
-      />
-      {profile.class_profile?.students?.map((user) => (
+      {profile.class_profile?.students?.map((student) => (
         <Participant
-          setProfile={setProfile}
-          participant={user}
-          key={user.id}
-          profile={profile}
+          key={student.user.id}
+          profile={student}
         />
       ))}
 

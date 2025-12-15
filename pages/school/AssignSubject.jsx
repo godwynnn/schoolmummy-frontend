@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
@@ -7,44 +8,45 @@ import { useLoadingContext } from "../../contexts/LoadingContext";
 import { UseCampusesContext } from "../../contexts/business/school/CampusesContext";
 import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { ENDPOINT } from "../../utils/env";
-import { POST } from "../../utils/request";
-import toastMessage from "../../utils/toast";
+import { submitRequest } from "../../utils/submitRequest";
 
 function AssignSubject() {
   const { campuses } = UseCampusesContext();
   const { schools, setSchools } = useSchoolsContext();
   const [school, setSchool] = useState(false);
   const [campus, setCampus] = useState(false);
-  const [teacherSchool, setTeacherSchool] = useState(null);
+  const [teacherSchoolProfile, setTeacherSchoolProfile] = useState(null);
   const params = useParams();
   const teacherId = params.tid;
   const schoolId = params.sid;
-  const [classesList, setClassesList] = useState([]);
-  const [campusesList, setCampusesList] = useState([]);
-  const [teacherClasses, setTeacherClasses] = useState([]);
-  const [teacherSubjects, setTeacherSubjects] = useState([]);
+  const [classesList, setClassesList] = useState(null);
+  const [campusesList, setCampusesList] = useState(null);
+  const [teacherClasses, setTeacherClasses] = useState(null);
+  const [teacherSubjects, setTeacherSubjects] = useState(null);
   const [teacherCampusProfiles, setTeacherCampusProfiles] = useState([]);
   const [assignSubjectForm, setAssignSubjectForm] = useState({
-    campus_id: "",
-    class_id: "",
+    class_profile_id: "",
     teacher_id: teacherId,
     school_id: schoolId,
     subject_ids: "",
   });
 
+  console.log(teacherId);
+
   useEffect(() => {
-    if (school && teacherSchool) {
-      setCampusesList(() =>
-        teacherSchool.teacher_campus_profiles?.map((cp) => {
-          let campus = school.campuses?.find((c) => c.id == cp.campus);
-          return {
-            value: campus.id,
-            title: campus.name,
-          };
-        })
-      );
+    if (school && teacherSchoolProfile) {
+      teacherSchoolProfile.teacher_campus_profiles.length &&
+        setCampusesList(() =>
+          teacherSchoolProfile.teacher_campus_profiles?.map((cp) => {
+            let campus = school.campuses?.find((c) => c.id == cp.campus);
+            return {
+              value: campus.id,
+              title: campus.name,
+            };
+          })
+        );
     }
-  }, [school, teacherSchool]);
+  }, [school, teacherSchoolProfile]);
 
   // useEffect(() => {
   //   submitRequest({
@@ -53,7 +55,7 @@ function AssignSubject() {
   //     params: { teacher_id: teacherId, school_id: schoolId },
   //     setIsLoading,
   //     onSuccess: (response) => {
-  //       setTeacherSchool(() => response.profile);
+  //       setTeacherSchoolProfile(() => response.profile);
   //     },
   //     onError: (err) => {
   //       toastMessage("error", err?.error || "Failed to get teacher profiles");
@@ -63,15 +65,13 @@ function AssignSubject() {
 
   useEffect(() => {
     if (schools) {
-      setSchool(() =>
-        schools.find((profile, _) => profile.id == schoolId)
-      );
+      setSchool(() => schools.find((profile, _) => profile.id == schoolId));
     }
   }, [schools]);
 
   useEffect(() => {
     if (school) {
-          setTeacherSchool(
+      setTeacherSchoolProfile(
         school.teacher_school_profiles.find((tsp) => tsp.user.id == teacherId)
       );
 
@@ -79,25 +79,21 @@ function AssignSubject() {
     }
   }, [school]);
 
-  useEffect(() => {
-    if (teacherSchool) {
-      let classesList = [];
-      for (
-        let i = 0;
-        i < teacherSchool.teacher_class_profiles.length;
-        i++
-      ) {
-        classesList.push({
-          value: teacherSchool.teacher_class_profiles[i].school_class.id,
-          title: `${teacherSchool.teacher_class_profiles[i].school_class.name}`,
-        });
-      }
-      setClassesList((current) => classesList);
-    }
-  }, [teacherSchool]);
+  console.log(teacherClasses);
 
   useEffect(() => {
-    if (teacherSchool) {
+    if (teacherSchoolProfile) {
+      setTeacherClasses((current) =>
+        teacherSchoolProfile.teacher_class_profiles?.map((cp) => ({
+          value: cp.id,
+          title: `${cp.school_class.name} ${cp.campus?.name || ""}`,
+        }))
+      );
+    }
+  }, [teacherSchoolProfile]);
+
+  useEffect(() => {
+    if (teacherSchoolProfile) {
       setTeacherClasses((current) =>
         school.teacher_campus_profiles
           ?.find((profile) => profile.campus == assignSubjectForm.campus_id)
@@ -109,25 +105,23 @@ function AssignSubject() {
     }
   }, [assignSubjectForm.campus_id]);
 
+  console.log(teacherSubjects);
   useEffect(() => {
-    if (teacherSchool) {
+    if (teacherSchoolProfile) {
       setAssignSubjectForm((current) => ({ ...current, subject_ids: "" }));
       setTeacherSubjects((current) => []);
 
-      if (teacherSchool.teacher_class_profiles.length > 0) {
-        let subjectsList = teacherSchool.teacher_class_profiles
-          .filter(
+      if (teacherSchoolProfile.teacher_class_profiles.length > 0) {
+        let subjectsList = teacherSchoolProfile.teacher_class_profiles
+          .find(
             (teacherClassProfile, _) =>
-              teacherClassProfile.school_class.id == assignSubjectForm.class_id
-          )[0]
-          ?.subjects.map((subject) => ({
-            value: subject.id,
-            title: subject.name,
-          }));
+              teacherClassProfile.id == assignSubjectForm.class_profile_id
+          )
+          ?.subjects.map((subject) => subject.id);
         setTeacherSubjects((current) => subjectsList);
       }
     }
-  }, [assignSubjectForm.class_id]);
+  }, [assignSubjectForm.class_profile_id]);
 
   const navigate = useNavigate();
 
@@ -152,26 +146,23 @@ function AssignSubject() {
 
     e.preventDefault();
 
-    POST({
+    submitRequest({
       url: "/academy/assign-subject",
-      body: assignSubjectForm,
-    })
-      .then((response) => {
-        setIsLoading(() => false);
-        if (response["status"] == "success") {
-          toastMessage("success", "Subjects assigned successfully");
-          setSchools((current) => response.profiles);
-          navigate(
-            `/business/school/teacher/profile/${schoolId}/${teacherId}`
-          );
-        } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
+      data: assignSubjectForm,
+      setIsLoading,
+      onSuccess: (res) => {
+        if (res["status"] == "success") {
+          toast.success("Subjects assigned successfully");
+          setSchools((current) => res.profiles);
+          navigate(`/business/school/teacher/profile/${schoolId}/${teacherId}`);
+        } else if (res["status"] == "error") {
+          toast.error(res["error"]);
         }
-      })
-      .catch((error) => {
-        toastMessage("error", error);
-        setIsLoading(() => false);
-      });
+      },
+      onError: (res) => {
+        toast.error(res.error);
+      },
+    });
   };
 
   return (
@@ -192,7 +183,7 @@ function AssignSubject() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {teacherSchool && school && classesList && campusesList ? (
+              {teacherSchoolProfile && school && teacherClasses ? (
                 <form
                   method="post"
                   id="application-form"
@@ -202,43 +193,44 @@ function AssignSubject() {
                 >
                   <div className="">
                     <div className="w-full">
-                      {teacherSchool.user.avatar ? (
+                      {teacherSchoolProfile.user.avatar ? (
                         <img
                           className="md:w-24 md:h-24 h-20 w-20 mx-auto rounded-full"
-                          src={ENDPOINT + teacherSchool.user.avatar}
-                          alt={teacherSchool.user.first_name}
+                          src={ENDPOINT + teacherSchoolProfile.user.avatar}
+                          alt={teacherSchoolProfile.user.first_name}
                         />
                       ) : (
                         <div className="md:w-20 md:h-20 h-16 w-16 rounded-full mx-auto bg-green-200 items-center justify-center flex">
                           <span className="text-4xl">
-                            {teacherSchool?.user?.first_name[0]}
+                            {teacherSchoolProfile?.user?.first_name[0]}
                           </span>
                         </div>
                       )}
 
                       <h2 className="text-center sm:text-2xl font-semibold mt-3">
                         {" "}
-                        {teacherSchool.user.first_name}{" "}
-                        {teacherSchool.user.last_name}
+                        {teacherSchoolProfile.user.first_name}{" "}
+                        {teacherSchoolProfile.user.last_name}
                       </h2>
                     </div>
-
-                    <div className=" mt-4 ">
-                      <CustomSelect
-                        label={"Select Campus"}
-                        name={"campus"}
-                        id={"campus"}
-                        title={"Select Campus"}
-                        options={campusesList}
-                        value={assignSubjectForm.campus_id}
-                        onChange={(value) =>
-                          setAssignSubjectForm((current) => ({
-                            ...current,
-                            campus_id: value,
-                          }))
-                        }
-                      ></CustomSelect>
-                    </div>
+                    {campusesList && (
+                      <div className=" mt-4 ">
+                        <CustomSelect
+                          label={"Select Campus"}
+                          name={"campus"}
+                          id={"campus"}
+                          title={"Select Campus"}
+                          options={campusesList}
+                          value={assignSubjectForm.campus_id}
+                          onChange={(value) =>
+                            setAssignSubjectForm((current) => ({
+                              ...current,
+                              campus_id: value,
+                            }))
+                          }
+                        ></CustomSelect>
+                      </div>
+                    )}
                     <div className="mt-4 ">
                       <CustomSelect
                         label={"Class"}
@@ -246,13 +238,13 @@ function AssignSubject() {
                         // selected={campus.sections.split("|")}
                         id={"class"}
                         title={"Select Class"}
-                        value={assignSubjectForm.class_id}
+                        value={assignSubjectForm.class_profile_id}
                         options={teacherClasses}
                         // selected={teacherClasses}
                         onChange={(value) =>
                           setAssignSubjectForm((current) => ({
                             ...current,
-                            class_id: value,
+                            class_profile_id: value,
                           }))
                         }
                       ></CustomSelect>

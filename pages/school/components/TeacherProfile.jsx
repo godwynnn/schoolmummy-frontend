@@ -217,7 +217,7 @@ function TeacherProfile({ teacherSchool, school }) {
                     : "Not assigned"}
                 </span>
               </div>
-              {teacherCampusProfiles?.length ? (
+              {teacherSchool.teacher_class_profiles?.length ? (
                 <div className={"py-1 mt-5"}>
                   <Button
                     to={`/business/school/assign/subject/${school.id}/${teacher.user.id}`}
@@ -233,7 +233,7 @@ function TeacherProfile({ teacherSchool, school }) {
                 <div className="mt-5">
                   <InfoCard
                     status={"warning"}
-                    message={"Assign a campus first to perform this action"}
+                    message={"Assign a class first to perform this action"}
                   />
                 </div>
               )}

@@ -2,9 +2,9 @@
 import { Route } from "react-router-dom";
 import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import RegisterCompetition from "../pages/business/cbt/components/RegisterCompetition";
+import AssignmentSubmissions from "../pages/classroom/assignment/teacher/AssignmentSubmissions";
 import StartTest from "../pages/classroom/cbt/components/StartTest";
 import TestList from "../pages/classroom/cbt/components/TestList";
-import AssignmentSubmissions from "../pages/classroom/assignment/teacher/AssignmentSubmissions";
 import CreatorTestDetails from "../pages/classroom/cbt/CreatorTestDetails";
 import PreviewTest from "../pages/classroom/cbt/PreviewTest";
 import Study from "../pages/classroom/lesson/student/Study2";
@@ -13,7 +13,9 @@ import PageNotFound from "../pages/PageNotFound";
 import CompetitionList from "../pages/classroom/cbt/components/CompetitionList";
 import CompetitionQuestions from "../pages/classroom/cbt/components/CompetitionQuestions";
 import Classroom from "../pages/classroom/Classroom";
-import Classrooms from "../pages/students/Classrooms";
+import Classrooms from "../pages/classroom/Classrooms";
+import StudentAssignmentDetails from "../pages/students/classroom/assignment/StudentAssignmentDetails";
+import StudentAssignmentsList from "../pages/students/classroom/assignment/StudentAssignmentsList";
 
 export default (
   <Route>
@@ -23,9 +25,12 @@ export default (
         <Route path=":clid">
           <Route index element={<Classroom />} />
           <Route path="study" element={<Study />} />
-
+          <Route path="assignments" element={<StudentAssignmentsList />} />
           <Route path="tests" element={<TestList />} />
-
+          <Route
+            path=":slid/assignment/:asid"
+            element={<StudentAssignmentDetails />}
+          />
           <Route path="test/:id" element={<CreatorTestDetails />} />
           {/* Preview Created test */}
           <Route path="test/preview/:id" element={<PreviewTest />} />

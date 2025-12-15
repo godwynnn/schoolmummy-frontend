@@ -5,9 +5,9 @@ import {
   TabsBody,
   TabsHeader,
 } from "@material-tailwind/react";
-import { File, MessageCircle, Users2, Video } from "lucide-react";
+import { File, MessageCircle, Video } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useOutletContext, useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 
 import CircularLoading from "../../../components/CircularLoading";
@@ -16,21 +16,20 @@ import { useStudentSchoolsContext } from "../../../contexts/student/StudentSchoo
 import { useUserContext } from "../../../contexts/UserContext";
 
 import ChatContainer from "../../school/components/ChatContainer";
-import Participants from "../components/Participants";
-import StudentAssignmentsList from "../components/StudentAssignmentsList";
+import StudentAssignmentsList from "../classroom/assignment/StudentAssignmentsList";
 import StudentClassDropdown from "../components/StudentClassDropdown";
 
 export default function StudentSchool() {
+    const { schoolProfile, school } = useOutletContext();
   const { ref: chatUI, width: chatUIWidth } = useResizeObserver();
   const { ref: containerRef, width: containerWidth } = useResizeObserver();
+  console.log(schoolProfile)
 
   const { schoolProfiles } = useStudentSchoolsContext();
 
   const params = useParams();
   const profileId = params.spid;
 
-  const [schoolProfile, setSchoolProfile] = useState(null);
-  const [school, setSchool] = useState(null);
 
   const { user } = useUserContext();
   const navigate = useNavigate();
@@ -40,23 +39,6 @@ export default function StudentSchool() {
   const query = new URLSearchParams(location.search);
   const initialTab = query.get("tab") || "chat";
   const [activeTab, setActiveTab] = useState(initialTab);
-
-  // 1. Load the student's SCHOOL-PROFILE from context
-  useEffect(() => {
-    if (!schoolProfiles?.length || !profileId) return;
-
-    const profile = schoolProfiles.find(
-      (p) => String(p.id) === String(profileId)
-    );
-
-    if (profile) {
-      setSchoolProfile(profile);
-      setSchool(profile.school); // school object is inside the profile
-    } else {
-      setSchoolProfile("");
-      setSchool("");
-    }
-  }, [schoolProfiles, profileId]);
 
   // Keep active tab in sync with URL
   useEffect(() => {
@@ -104,16 +86,16 @@ export default function StudentSchool() {
           label: "Assignments",
           value: "assignment",
           Icon: File,
-          content: <StudentAssignmentsList profile={schoolProfile.class_profile} />,
+          content: schoolProfile ? <StudentAssignmentsList profile={schoolProfile} /> : <CircularLoading />,
         },
-        {
-          label: "Students",
-          value: "students",
-          Icon: Users2,
-          content: (
-            <Participants profile={schoolProfile.class_profile} setSchool={setSchool} />
-          ),
-        },
+        // {
+        //   label: "Students",
+        //   value: "students",
+        //   Icon: Users2,
+        //   content: (
+        //     <Participants profile={schoolProfile.class_profile}/>
+        //   ),
+        // },
       ]);
     }
   }, [schoolProfile, containerWidth]);

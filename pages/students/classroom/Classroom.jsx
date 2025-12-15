@@ -1,6 +1,6 @@
 import { MessageOutlined, Task } from "@mui/icons-material";
 import { Link } from "react-router-dom";
-import { useStudentProfileContext } from "../../contexts/student/StudentContext";
+import { useStudentProfileContext } from "../../../contexts/student/StudentContext";
 
 export default function Classroom() {
   const { studentProfile } = useStudentProfileContext();

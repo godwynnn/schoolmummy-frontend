@@ -1,60 +1,10 @@
 import { Button, Dropdown, DropdownItem } from "flowbite-react";
-import {
-  Book,
-  Calculator,
-  Delete,
-  MoreVertical,
-  UserPlus2,
-} from "lucide-react";
-import { useEffect, useState } from "react";
-import toast from "react-hot-toast";
+import { Book, Calculator, CalculatorIcon, MoreVertical } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
-import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { useModalContext } from "../../../contexts/ModalContext";
-import { submitRequest } from "../../../utils/submitRequest";
-import InviteParticipants from "./InviteParticipants";
 
-export default function TeacherClassDropdown({ classroom, setClassroom }) {
-  const { setConfirmStatus } = useConfirmContext();
-  const { setModalStatus } = useModalContext();
-  const [teacherSchools, setTeacherSchools] = useState(null);
-    const {setIsLoading} = useLoadingContext()
+export default function TeacherClassDropdown({ schoolProfile }) {
   const navigate = useNavigate();
 
-
-    useEffect(() => {
-      submitRequest({
-        url: "/academy/teacher-school-profile",
-        method: "GET",
-        setIsLoading,
-        onSuccess: (response) => {
-          setTeacherSchools(() => response.profiles);
-        },
-        onError: (err) => {
-          toast.error(err?.error || "Failed to get teacher profiles");
-        },
-      });
-    }, []);
-
-
-  const submitDeleteClassroom = () => {
-    submitRequest({
-      url: "/classroom/classrooms",
-      method: "DELETE",
-      data: { classroom_id: classroom.id },
-      setIsLoading,
-      onSuccess: (response) => {
-        if (response.status == "success") {
-          toast.success("Classroom deleted");
-          navigate("/business/classrooms");
-        }
-      },
-      onError: (err) => {
-        toast.error(err?.error || "An error occured. Try again later");
-      },
-    });
-  };
   return (
     <div className="flex items-center gap-2">
       <Dropdown
@@ -75,61 +25,38 @@ export default function TeacherClassDropdown({ classroom, setClassroom }) {
           <DropdownItem
             className="flex items-center gap-2"
             onClick={() =>
-              navigate(`/business/classroom/${classroom.id}/manage/lessons`)
+              navigate(
+                `/teacher-workspace/school/${schoolProfile.id}/class/${schoolProfile.class_profile.id}/manage/reports`
+              )
+            }
+          >
+            <CalculatorIcon size={15} />
+            <span>Reports</span>
+          </DropdownItem>
+          <DropdownItem
+            className="flex items-center gap-2"
+            onClick={() =>
+              navigate(
+                `/teacher-workspace/school/${schoolProfile.id}/class/${schoolProfile.class_profile.id}/manage/lessons`
+              )
             }
           >
             <Book size={15} />
             <span>Lessons</span>
           </DropdownItem>
 
-          
           <DropdownItem
             className="flex items-center gap-2"
-            onClick={() => navigate(`/business/classroom/${classroom.id}/manage/tests`)}
+            onClick={() =>
+              navigate(
+                `/teacher-workspace/school/${schoolProfile.id}/${schoolProfile.class_profile.id}/manage/tests`
+              )
+            }
           >
             <Calculator size={15} />
             <span>Tests</span>
           </DropdownItem>
         </div>
-        <DropdownItem
-          className="flex items-center gap-2"
-          onClick={() =>
-            setModalStatus(() => ({
-              isOpen: true,
-              content: (
-                <InviteParticipants
-                  classroom={classroom}
-                  teacherSchools={teacherSchools}
-                  setClassroom={setClassroom}
-                />
-              ),
-              title: "Invite Participants",
-            }))
-          }
-        >
-          <UserPlus2 size={15} />
-          <span>Invite</span>
-        </DropdownItem>
-        <DropdownItem
-          className="flex items-center gap-2 text-red-600"
-          onClick={() =>
-            setConfirmStatus(() => ({
-              onAccept: submitDeleteClassroom,
-              isOpen: true,
-              title: "Are you sure you want to delete this classroom?",
-              message: (
-                <p>
-                  This classroom will be permanently deleted. This action cannot
-                  be undone.
-                </p>
-              ),
-              status: "danger",
-            }))
-          }
-        >
-          <Delete size={15} />
-          <span>Delete</span>
-        </DropdownItem>
       </Dropdown>
     </div>
   );

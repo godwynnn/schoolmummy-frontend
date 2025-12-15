@@ -1,8 +1,8 @@
-import CircularLoading from "../../components/CircularLoading";
-import { useClassroomContext } from "../../contexts/business/school/ClassroomsContext";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useUserContext } from "../../contexts/UserContext";
-import ClassroomCard from "../classroom/components/ClassRoomCard";
+import CircularLoading from "../../../components/CircularLoading";
+import { useClassroomContext } from "../../../contexts/business/school/ClassroomsContext";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { useUserContext } from "../../../contexts/UserContext";
+import ClassroomCard from "../components/ClassRoomCard";
 
 function Classrooms() {
   const { classrooms, setClassrooms } = useClassroomContext();

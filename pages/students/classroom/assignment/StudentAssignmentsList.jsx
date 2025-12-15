@@ -1,12 +1,12 @@
 import { Card } from "flowbite-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import CircularLoading from "../../../components/CircularLoading";
-import CustomBadge from "../../../components/CustomBadge";
-import { GET } from "../../../utils/request";
-import toastMessage from "../../../utils/toast";
+import CircularLoading from "../../../../components/CircularLoading";
+import CustomBadge from "../../../../components/CustomBadge";
+import { GET } from "../../../../utils/request";
+import toastMessage from "../../../../utils/toast";
 
-export default function StudentAssignmentsList({ classroom }) {
+export default function StudentAssignmentsList({ profile }) {
   const [assignments, setAssignments] = useState(null);
   const [filteredAssignments, setFilteredAssignments] = useState(null);
   const [subjects, setSubjects] = useState([]);
@@ -19,8 +19,8 @@ export default function StudentAssignmentsList({ classroom }) {
 
   useEffect(() => {
     GET({
-      url: "/student/assignments",
-      params: { classroom_id: classroom?.id },
+      url: "/student/school/assignments",
+      params: { school_id: profile?.school.id,school_class_id:profile.class_profile.school_class.id },
     })
       .then((res) => {
         if (res.status === "success") {
@@ -130,7 +130,7 @@ export default function StudentAssignmentsList({ classroom }) {
                   key={a.id}
                   className="flex flex-col justify-between h-full cursor-pointer hover:shadow-lg transition relative"
                   onClick={() =>
-                    navigate(`/classroom/${classroom.id}/assignment/${a.id}`)
+                    navigate(`/student-area/school/${profile?.id}/assignment/${a.id}`)
                   }
                 >
                   <div className="flex flex-col gap-1">

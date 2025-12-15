@@ -1,16 +1,17 @@
-import { Button } from "flowbite-react";
+import { CirclePlus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
-import Input from "../../../components/Input";
-import { useModalContext } from "../../../contexts/ModalContext";
-import { ENDPOINT } from "../../../utils/env";
-import { submitRequest } from "../../../utils/submitRequest";
+import Button from "../../../../components/Button";
+import Input from "../../../../components/Input";
+import { useModalContext } from "../../../../contexts/ModalContext";
+import { ENDPOINT } from "../../../../utils/env";
+import { submitRequest } from "../../../../utils/submitRequest";
 
 export default function AssignmentForm({
   initialValues = {},
   isEdit = false,
-  classroom,
+  profile,
   setAssignments,
   teacherSubjects = null,
 }) {
@@ -26,7 +27,8 @@ export default function AssignmentForm({
   const [form, setForm] = useState({
     title: "",
     description: "",
-    classroom: classroom?.id,
+    school: profile.school?.id,
+    school_class:profile.school_class.id,
     week: "",
     subject: null,
     remove_attachment: false,
@@ -95,7 +97,7 @@ export default function AssignmentForm({
     setIsSubmitting(true);
 
     submitRequest({
-      url: "/classroom/assignments",
+      url: "/teacher/assignments",
       method: isEdit ? "PUT" : "POST",
       data: form,
       asJson: false,
@@ -103,8 +105,7 @@ export default function AssignmentForm({
       onSuccess: (response) => {
         if (response.status === "success") {
           setAssignments((prev) => [
-            ...prev.filter((asg) => asg.id != response.assignment.id),
-            response.assignment,
+            response.assignments,
           ]);
           setModalStatus(() => ({
             isOpen: false,
@@ -173,82 +174,17 @@ export default function AssignmentForm({
         onChange={(val) => handleChange("week", val)}
       />
 
-      {/* Attachment */}
-      <div>
-        <label className="block mb-2 text-sm font-medium">Attachment</label>
-        {previewUrl ? (
-          <div className="space-y-2">
-            {/\.(jpg|jpeg|png|gif|webp)$/i.test(previewFileName) ? (
-              <div className="w-40 h-40 border rounded-md flex items-center justify-center bg-gray-50 overflow-hidden">
-                <img
-                  src={previewUrl}
-                  alt="Attachment preview"
-                  className="max-w-full max-h-full object-contain"
-                />
-              </div>
-            ) : (
-              <a
-                href={previewUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 underline"
-              >
-                {previewFileName || "View file"}
-              </a>
-            )}
-
-            <div className="flex gap-2">
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
-                onChange={handleFileChange}
-                className="block w-full text-sm text-gray-500
-                     file:mr-2 file:py-1 file:px-3
-                     file:rounded-md file:border-0
-                     file:text-sm file:font-semibold
-                     file:bg-teal-50 file:text-teal-700
-                     hover:file:bg-teal-100"
-              />
-              <Button
-                type="button"
-                size="xs"
-                color="failure"
-                pill
-                onClick={handleRemoveFile}
-              >
-                Remove
-              </Button>
-            </div>
-          </div>
-        ) : (
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
-            onChange={handleFileChange}
-            className="block w-full text-sm text-gray-500
-                 file:mr-2 file:py-1 file:px-3
-                 file:rounded-md file:border-0
-                 file:text-sm file:font-semibold
-                 file:bg-teal-50 file:text-teal-700
-                 hover:file:bg-teal-100"
-          />
-        )}
-      </div>
 
       <div className="flex justify-center">
         <Button
-          size="sm"
-          pill
-          type="submit"
-          color="teal"
           disabled={isFormInvalid}
           className={`mt-4 ${
             isFormInvalid ? "opacity-50 cursor-not-allowed" : "cursor-pointer"
           }`}
+          text={isEdit ? "Update Assignment" : "Create Assignment"}
+          Icon={CirclePlus}
         >
-          {isEdit ? "Update Assignment" : "+ Create Assignment"}
+          
         </Button>
       </div>
     </form>

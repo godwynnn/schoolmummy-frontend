@@ -2,26 +2,29 @@ import { Close } from "@mui/icons-material";
 import { Button } from "flowbite-react";
 import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { useParams } from "react-router-dom";
-import CircularLoading from "../../../components/CircularLoading";
-import CustomBadge from "../../../components/CustomBadge";
-import Input from "../../../components/Input";
-import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { useSnackBarContext } from "../../../contexts/SnackBarContext";
-import { ENDPOINT } from "../../../utils/env";
-import { submitRequest } from "../../../utils/submitRequest";
+import { useOutletContext, useParams } from "react-router-dom";
+import CircularLoading from "../../../../components/CircularLoading";
+import CustomBadge from "../../../../components/CustomBadge";
+import Input from "../../../../components/Input";
+import { useLoadingContext } from "../../../../contexts/LoadingContext";
+import { useSnackBarContext } from "../../../../contexts/SnackBarContext";
+import { ENDPOINT } from "../../../../utils/env";
+import { submitRequest } from "../../../../utils/submitRequest";
 
-export default function AssignmentDetails() {
+export default function StudentAssignmentDetails() {
+  
+    const { schoolProfile, school } = useOutletContext();
   const params = useParams();
   const [assignment, setAssignment] = useState(null);
   const { setIsLoading } = useLoadingContext();
   const assignmentId = params.asid;
-  const classroomId = params.clid;
+  const profileId = params.spid;
   const [form, setForm] = useState({
     text: "",
     attachment: null,
     assignment: assignmentId,
-    classroom: classroomId,
+    // school: schoolProfile.school.id,
+    // school_class:schoolProfile.class_profile.school_class.id
   });
   const [previewUrl, setPreviewUrl] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -71,13 +74,11 @@ export default function AssignmentDetails() {
     loadAssignment();
   }, [assignmentId]);
 
-  console.log(assignment);
-
   const loadAssignment = async () => {
     const res = await submitRequest({
-      url: `/student/assignment`,
+      url: `/student/school/assignment`,
       method: "GET",
-      params: { assignment_id: assignmentId, classroom_id: classroomId },
+      params: { assignment_id: assignmentId, school_id: schoolProfile.school.id,school_class_id: schoolProfile.class_profile.school_class.id },
     });
     if (res) setAssignment(res.assignment);
   };
@@ -101,7 +102,7 @@ export default function AssignmentDetails() {
     e.preventDefault();
 
     submitRequest({
-      url: `/student/assignment/submit`,
+      url: `/student/school/assignment/submit`,
       method: "POST",
       data: form,
       asJson: false,
@@ -136,17 +137,16 @@ export default function AssignmentDetails() {
       <div>
         <p className="text-sm text-gray-600">
           <span>{assignment?.classroom?.name}</span>
-
         </p>
       </div>
       <div className="bg-white p-4 rounded-lg shadow relative">
-          <div className="absolute top-2 right-2">
-            <CustomBadge
-              text={status.label}
-              status={"success"}
-              color={status.color}
-            />
-          </div>
+        <div className="absolute top-2 right-2">
+          <CustomBadge
+            text={status.label}
+            status={"success"}
+            color={status.color}
+          />
+        </div>
         <h1 className="text-xl font-semibold">{assignment.title}</h1>
         <p className="text-sm text-gray-500">
           Due:{" "}
@@ -158,137 +158,138 @@ export default function AssignmentDetails() {
             minute: "2-digit",
             hour12: true,
           })}
-          </p>
-          <p className="text-xs">
-            <span className="font-medium">Grade:</span>{" "}
-            {assignment.submissions.find((sub) => sub.is_graded)?.score}{" "}
-          </p>
-      
+        </p>
+        <p className="text-xs">
+          <span className="font-medium">Grade:</span>{" "}
+          {assignment.submissions.find((sub) => sub.is_graded)?.score}{" "}
+        </p>
+
         {assignment.week && (
           <h1 className="font-semibold">Week {assignment.week}</h1>
         )}
         <div className="mt-5">
           <p className="font-medium text-lg">Instruction</p>
 
-        <p className="text-gray-600">{assignment.description}</p>
+          <p className="text-gray-600">{assignment.description}</p>
 
-        {assignment.attachment && (
-          <div className="mt-2">
-            {isImageFile(assignment.attachment) ? (
-              <img
-                src={`${ENDPOINT}${assignment.attachment}`}
-                alt="Assignment Attachment"
-                className="w-40 h-40 border rounded-md object-contain cursor-pointer"
-                onClick={() =>
-                  setLightboxUrl(`${ENDPOINT}${assignment.attachment}`)
-                }
-              />
-            ) : (
-              <a
-                href={`${ENDPOINT}${assignment.attachment}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 underline"
-              >
-                View Assignment Attachment
-              </a>
-            )}
-          </div>
-        )}
+          {assignment.attachment && (
+            <div className="mt-2">
+              {isImageFile(assignment.attachment) ? (
+                <img
+                  src={`${ENDPOINT}${assignment.attachment}`}
+                  alt="Assignment Attachment"
+                  className="w-40 h-40 border rounded-md object-contain cursor-pointer"
+                  onClick={() =>
+                    setLightboxUrl(`${ENDPOINT}${assignment.attachment}`)
+                  }
+                />
+              ) : (
+                <a
+                  href={`${ENDPOINT}${assignment.attachment}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-600 underline"
+                >
+                  View Assignment Attachment
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
       {/* Submission Form (hidden if deadline passed) */}
-      {!isDeadlinePast && !assignment?.submissions.find((sub) => sub.is_graded) && (
-        <div className="bg-white p-4 rounded-lg shadow">
-          <h2 className="text-lg font-semibold mb-4">Submit Your Work</h2>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <Input
-              label="Your Response"
-              type="textarea"
-              value={form.text}
-              onChange={(val) => handleChange("text", val)}
-              max_char={1000}
-            />
+      {!isDeadlinePast &&
+        !assignment?.submissions.find((sub) => sub.is_graded) && (
+          <div className="bg-white p-4 rounded-lg shadow">
+            <h2 className="text-lg font-semibold mb-4">Submit Your Work</h2>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <Input
+                label="Your Response"
+                type="textarea"
+                value={form.text}
+                onChange={(val) => handleChange("text", val)}
+                max_char={1000}
+              />
 
-            {/* Attachment */}
-            <div>
-              <label className="block mb-2 text-sm font-medium">
-                Attachment
-              </label>
-              {previewUrl ? (
-                <div className="space-y-2">
-                  {form.attachment?.type?.startsWith("image/") ? (
-                    <div
-                      className="w-40 h-40 border rounded-md flex items-center justify-center bg-gray-50 overflow-hidden cursor-pointer"
-                      onClick={() => setLightboxUrl(previewUrl)}
-                    >
-                      <img
-                        src={previewUrl}
-                        alt="Preview"
-                        className="max-w-full max-h-full object-contain"
-                      />
-                    </div>
-                  ) : (
-                    <p className="text-sm text-gray-600">
-                      {form.attachment?.name}
-                    </p>
-                  )}
-                  <div className="flex gap-2">
-                    <input
-                      type="file"
-                      accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
-                      onChange={handleFileChange}
-                      className="block w-full text-sm text-gray-500
+              {/* Attachment */}
+              <div>
+                <label className="block mb-2 text-sm font-medium">
+                  Attachment
+                </label>
+                {previewUrl ? (
+                  <div className="space-y-2">
+                    {form.attachment?.type?.startsWith("image/") ? (
+                      <div
+                        className="w-40 h-40 border rounded-md flex items-center justify-center bg-gray-50 overflow-hidden cursor-pointer"
+                        onClick={() => setLightboxUrl(previewUrl)}
+                      >
+                        <img
+                          src={previewUrl}
+                          alt="Preview"
+                          className="max-w-full max-h-full object-contain"
+                        />
+                      </div>
+                    ) : (
+                      <p className="text-sm text-gray-600">
+                        {form.attachment?.name}
+                      </p>
+                    )}
+                    <div className="flex gap-2">
+                      <input
+                        type="file"
+                        accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                        onChange={handleFileChange}
+                        className="block w-full text-sm text-gray-500
                         file:mr-2 file:py-1 file:px-3
                         file:rounded-md file:border-0
                         file:text-sm file:font-semibold
                         file:bg-teal-50 file:text-teal-700
                         hover:file:bg-teal-100"
-                    />
-                    <Button
-                      type="button"
-                      size="xs"
-                      color="failure"
-                      pill
-                      onClick={handleRemoveFile}
-                    >
-                      Remove
-                    </Button>
+                      />
+                      <Button
+                        type="button"
+                        size="xs"
+                        color="failure"
+                        pill
+                        onClick={handleRemoveFile}
+                      >
+                        Remove
+                      </Button>
+                    </div>
                   </div>
-                </div>
-              ) : (
-                <input
-                  type="file"
-                  accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
-                  onChange={handleFileChange}
-                  className="block w-full text-sm text-gray-500
+                ) : (
+                  <input
+                    type="file"
+                    accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                    onChange={handleFileChange}
+                    className="block w-full text-sm text-gray-500
                     file:mr-2 file:py-1 file:px-3
                     file:rounded-md file:border-0
                     file:text-sm file:font-semibold
                     file:bg-teal-50 file:text-teal-700
                     hover:file:bg-teal-100"
-                />
-              )}
-            </div>
+                  />
+                )}
+              </div>
 
-            <div className="flex justify-center">
-              <Button
-                size="sm"
-                pill
-                type="submit"
-                color="teal"
-                disabled={loading || !form.text.trim()}
-                className={`mt-4 ${
-                  loading ? "opacity-50 cursor-not-allowed" : "cursor-pointer"
-                }`}
-              >
-                {loading ? "Submitting..." : "+ Submit"}
-              </Button>
-            </div>
-          </form>
-        </div>
-      )}
+              <div className="flex justify-center">
+                <Button
+                  size="sm"
+                  pill
+                  type="submit"
+                  color="teal"
+                  disabled={loading || !form.text.trim()}
+                  className={`mt-4 ${
+                    loading ? "opacity-50 cursor-not-allowed" : "cursor-pointer"
+                  }`}
+                >
+                  {loading ? "Submitting..." : "+ Submit"}
+                </Button>
+              </div>
+            </form>
+          </div>
+        )}
 
       {/* Past Submissions */}
       {assignment.submissions?.length > 0 && (

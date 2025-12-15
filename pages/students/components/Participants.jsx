@@ -3,7 +3,6 @@ import { useUserContext } from "../../../contexts/UserContext";
 import Participant from "./Participant";
 
 function Participants({ profile, setProfile }) {
-  console.log(profile)
   const { user } = useUserContext();
   return profile != null ? (
     <div className="">

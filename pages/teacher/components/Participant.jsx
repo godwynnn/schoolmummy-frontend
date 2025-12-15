@@ -4,22 +4,15 @@ import { Link } from "react-router-dom";
 import CustomBadge from "../../../components/CustomBadge";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
+import { useUserContext } from "../../../contexts/UserContext";
 import { ENDPOINT } from "../../../utils/env";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
-function Participant({
-  participant,
-  classroom,
-  profile,
-  isAdmin,
-  isTeacher,
-  showMenu,
-  setClassroom,
-}) {
+function Participant({ participant, profile, isAdmin, isTeacher, showMenu }) {
   const { setSnackBarContext } = useSnackBarContext();
   const { setIsLoading } = useLoadingContext();
-
+  const { user } = useUserContext();
   const submitRemoveParticipant = () => {
     submitRequest({
       url: "/classroom/remove-participant",
@@ -34,7 +27,10 @@ function Participant({
         }));
       },
       onError: (err) => {
-        toastMessage("error", err?.error || "An error occurred. Try again later");
+        toastMessage(
+          "error",
+          err?.error || "An error occurred. Try again later"
+        );
       },
     });
   };
@@ -42,34 +38,42 @@ function Participant({
   return (
     <div className="p-2 hover:bg-gray-50 flex justify-between items-center transition-colors duration-150 rounded-md">
       {/* PARTICIPANT INFO */}
-      <Link className="flex-1" to={`/business/school/${profile.school.id}/student/profile/${profile.user.id}`}>
+      <Link
+        className="flex-1"
+        to={isTeacher ? false : `/business/school/${profile.school.id}/student/profile/${profile.user.id}`}
+      >
         <div className="flex flex-row items-center gap-3">
           <div className="relative">
-            {participant.avatar ? (
+            {(profile?.user || participant)?.avatar ? (
               <img
                 className="w-9 h-9 rounded-full object-cover"
-                src={ENDPOINT + participant.avatar}
-                alt={participant.first_name?.[0]}
+                src={ENDPOINT + (profile?.user || participant)?.avatar}
+                alt={(profile?.user || participant)?.first_name?.[0]}
               />
             ) : (
               <div className="w-9 h-9 rounded-full bg-teal-100 flex items-center justify-center">
                 <span className="text-sm font-medium text-teal-800">
-                  {participant?.first_name?.[0]}
+                  {(profile?.user || participant)?.first_name?.[0]}
                 </span>
               </div>
             )}
           </div>
 
           <div>
-            {participant && (
-              <p className="font-semibold text-gray-800 truncate">
-                {participant.first_name} {participant.last_name}{" "}
-                {(isAdmin || isTeacher) && <CustomBadge text="Teacher" />}
+            <p className="font-medium text-sm text-gray-800 truncate">
+              {(profile?.user || participant)?.first_name}{" "}
+              {(profile?.user || participant)?.last_name}{" "}
+              {(isAdmin || isTeacher) && <CustomBadge text="Teacher" />}
+              {(profile?.user || participant)?.id == user.id && (
+                <CustomBadge text="You" />
+              )}
+            </p>
+
+            {profile?.department && (
+              <p className="text-gray-500 text-xs truncate">
+                {profile.department.name}
               </p>
             )}
-            {/* {participant.username && (
-              <p className="text-gray-500 text-xs truncate">@{participant.username}</p>
-            )} */}
           </div>
         </div>
       </Link>

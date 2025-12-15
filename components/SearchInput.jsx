@@ -88,7 +88,7 @@ function SearchInput({
       <input
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        className="w-full bg-transparent focus:bg-teal-50 placeholder:text-black text-sm border border-gray-300 rounded-md pl-8 pr-8 py-3 pb-2 transition duration-300 ease focus:outline-none focus:border-2 focus:border-teal-500"
+        className="w-full bg-transparent focus:bg-teal-50 placeholder:text-black text-sm border border-gray-300 rounded-full pl-8 pr-8 py-3 pb-2 transition duration-300 ease focus:outline-none focus:border-2 focus:border-teal-500"
         placeholder={placeholder}
       />
 

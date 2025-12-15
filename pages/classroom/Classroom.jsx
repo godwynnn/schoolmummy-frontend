@@ -18,7 +18,7 @@ import { useModalContext } from "../../contexts/ModalContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
-import StudentAssignmentsList from "../students/classroom/StudentAssignmentsList";
+import StudentAssignmentsList from "../students/classroom/assignment/StudentAssignmentsList";
 import TeacherAssignmentsList from "./assignment/TeacherAssignmentsList";
 import Participants from "./components/Participants";
 import StudentClassDropdown from "./components/StudentClassDropdown";

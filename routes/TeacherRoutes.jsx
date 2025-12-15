@@ -1,16 +1,15 @@
 import { Route } from "react-router-dom";
+import TeacherSchoolHOC from "../HOCS/TeacherSchoolHOC";
 import Authenticator from "../layouts/Authenticator";
 import ClassRoomLayout from "../layouts/StudentClassroomLayout";
 import { TeacherLayoutWrapper } from "../layouts/TeacherLayoutWrapper";
 import Classroom from "../pages/classroom/Classroom";
+import Classrooms from "../pages/classroom/Classrooms";
 import ComingSoon from "../pages/ComingSoon";
 import PageNotFound from "../pages/PageNotFound";
 import Admission from "../pages/students/Admission";
 import Apply from "../pages/students/Apply";
 import Chat from "../pages/students/Chat";
-import StudentAssignmentDetails from "../pages/students/classroom/StudentAssignmentDetails";
-import StudentAssignmentsList from "../pages/students/classroom/StudentAssignmentsList";
-import Classrooms from "../pages/students/Classrooms";
 import Dashboard from "../pages/students/Dashboard";
 import Mock from "../pages/students/mock/Mock";
 import Report from "../pages/students/Report";
@@ -18,17 +17,42 @@ import Reports from "../pages/students/Reports";
 import SchoolInvitation from "../pages/students/school/schoolInvitation";
 import SelectSchool from "../pages/students/SelectSchool";
 import StudentProfile from "../pages/students/StudentProfile";
-import TeacherSchool from "../pages/teacher/school/School";
+import AssignmentSubmissions from "../pages/teacher/assignment/components/AssignmentSubmissions";
+import EditAssignment from "../pages/teacher/assignment/components/EditAssignment";
+import SubmissionDetails from "../pages/teacher/assignment/components/SubmissionDetails";
+import TeacherAssignmentDetails from "../pages/teacher/assignment/components/TeacherAssignmentDetails";
+import ManageReports from "../pages/teacher/school/ManageReports";
 import Schools from "../pages/teacher/school/Schools";
+import TeacherSchool from "../pages/teacher/school/TeacherSchool";
 
 export default (
   <>
-    <Route path="/teacher-workspace" element={<Authenticator element={<TeacherLayoutWrapper />} />}>
+    <Route
+      path="/teacher-workspace"
+      element={<Authenticator element={<TeacherLayoutWrapper />} />}
+    >
       <Route path="reports" element={<Reports />} />
       <Route path="mock" element={<Mock />} />
       <Route path="report/:id" element={<Report />} />
-      <Route path="school/:spid/class/:cpid">
-        <Route index element={<TeacherSchool />} />
+      <Route path="school/:spid" element={<TeacherSchoolHOC />}>
+        <Route path="class/:cpid">
+          <Route index element={<TeacherSchool />} />
+          <Route path="manage">
+            <Route path="reports" element={<ManageReports />} />
+          </Route>
+          <Route path="assignment/:asid">
+            <Route index element={<TeacherAssignmentDetails />} />
+            <Route path="edit" element={<EditAssignment />} />
+            <Route
+              path="submission/:subid/grade"
+              element={<SubmissionDetails />}
+            />
+            <Route
+              path="submissions/:stid"
+              element={<AssignmentSubmissions />}
+            />
+          </Route>
+        </Route>
       </Route>
 
       <Route index element={<Dashboard />} />
@@ -36,18 +60,17 @@ export default (
       <Route path="admission" element={<Admission />} />
       <Route path="apply/:id" element={<Apply />} />
       <Route path="select-school" element={<SelectSchool />} />
-        <Route path="schools" element={<Schools />} />
-          <Route path="school/invite/:iid" element={<SchoolInvitation />} />
+      <Route path="schools" element={<Schools />} />
+      <Route path="school/invite/:iid" element={<SchoolInvitation />} />
 
       <Route path="profile" element={<StudentProfile />} />
       <Route path="classrooms" element={<Classrooms />} />
       <Route path="classroom">
-        <Route path=":clid" >
-        <Route  index element={<Classroom />} />
+        <Route path=":clid">
+          <Route index element={<Classroom />} />
         </Route>
-        <Route path="assignments" element={<StudentAssignmentsList />} />
-        <Route path=":clid/assignment/:asid" element={<StudentAssignmentDetails />} />
       </Route>
+
       <Route path="comingsoon" element={<ComingSoon />} />
       <Route path="*" element={<PageNotFound />} />
     </Route>

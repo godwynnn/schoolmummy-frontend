@@ -7,7 +7,7 @@ export const useTeacherSchoolProfilesContext = () =>
   useContext(TeacherSchoolProfilesContext);
 export const TeacherSchoolProfilesContextProvider = ({ children }) => {
   const { user } = useUserContext();
-  const [teacherSchoolProfiles, setTeacherSchoolProfiles] = useState(null);
+  const [schoolProfiles, setTeacherSchoolProfiles] = useState(null);
 
   const getTeacherSchoolProfiles = async () => {
     GET({ url: "/teacher/school-profiles" }).then((response) => {
@@ -25,7 +25,7 @@ export const TeacherSchoolProfilesContextProvider = ({ children }) => {
 
   return (
     <TeacherSchoolProfilesContext.Provider
-      value={{ teacherSchoolProfiles, setTeacherSchoolProfiles }}
+      value={{ schoolProfiles, setTeacherSchoolProfiles }}
     >
       {children}
     </TeacherSchoolProfilesContext.Provider>
