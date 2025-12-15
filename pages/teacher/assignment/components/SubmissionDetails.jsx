@@ -15,7 +15,7 @@ export default function SubmissionDetails() {
     asid: assignmentId,
     subid: submissionId,
   } = useParams();
-    const { schoolProfile} = useOutletContext();
+    const { schoolProfile, classProfile} = useOutletContext();
   
   const [submission, setSubmission] = useState(null);
   const [submissions, setSubmissions] = useState(null);
@@ -96,7 +96,7 @@ export default function SubmissionDetails() {
       onSuccess: () => {
         toast.success("Grade saved");
         navigate(
-          `/teacher-workspace/school/${schoolProfile.id}/class/${schoolProfile.class_profile.id}/assignment/${assignmentId}/submissions/${submission.user.id}`
+          `/teacher-workspace/school/${schoolProfile.id}/class/${classProfile.id}/assignment/${assignmentId}/submissions/${submission.user.id}`
         );
       },
       onError: (response) => {

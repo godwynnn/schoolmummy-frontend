@@ -18,9 +18,10 @@ import ModuleForm from "./ModuleForm";
 import TopicForm from "./TopicForm";
 
 export default function TopicItem({
-    lesson,
-  classroom,
-  setClassroom,
+  lesson,
+  schoolProfile,
+  setSchoolProfile,
+  classProfile,
   topic,
   topicProgress,
   onSelectTopic,
@@ -35,12 +36,12 @@ export default function TopicItem({
   const { setConfirmStatus } = useConfirmContext();
   const topicOpen = !collapsedTopics[topic.id]; // default collapsed
   const isTopicActive = activeTopic?.id === topic.id;
-  const {setIsLoading} = useLoadingContext()
+  const { setIsLoading } = useLoadingContext();
   const { user } = useUserContext();
   const groups = groupModules(topic.modules || []);
   const progress =
-    classroom.user.id != user.id &&
-    !classroom.admins.find((ad) => ad.id == user.id) &&
+    schoolProfile.user.id != user.id &&
+    !schoolProfile.admins.find((ad) => ad.id == user.id) &&
     topicProgress(topic);
 
   // label visibility classes for topic More button:
@@ -53,13 +54,13 @@ export default function TopicItem({
 
   const submitDeleteTopic = (topic_id) => {
     submitRequest({
-      url: "/classroom/topics",
+      url: "/teacher/school/topics",
       method: "DELETE",
-      data: { classroom_id: classroom.id, topic_id: topic_id },
+      data: {school_profile_id:schoolProfile.id,  topic_id: topic_id },
       setIsLoading,
       onSuccess: (response) => {
         if (response.status == "success") {
-          setClassroom(response.classroom);
+          setSchoolProfile(response.profile);
           toast.success("Topic deleted");
         }
       },
@@ -120,9 +121,10 @@ export default function TopicItem({
                     content: (
                       <TopicForm
                         lesson={lesson}
-                        classroom={classroom}
+                        classProfile={classProfile}
+                        schoolProfile={schoolProfile}
                         topic={topic}
-                        setClassroom={setClassroom}
+                        setSchoolProfile={setSchoolProfile}
                       />
                     ),
                     title: "Edit Topic",
@@ -140,9 +142,9 @@ export default function TopicItem({
                     isOpen: true,
                     content: (
                       <ModuleForm
-                        classroom={classroom}
+                        schoolProfile={schoolProfile}
                         topic={topic}
-                        setClassroom={setClassroom}
+                        setSchoolProfile={setSchoolProfile}
                       />
                     ),
                     title: "Add Module",
@@ -162,7 +164,7 @@ export default function TopicItem({
                       <MediaForm
                         setter={(res) =>
                           updateParentMedia(
-                            setClassroom,
+                            setSchoolProfile,
                             "topic",
                             topic.id,
                             res.data
@@ -204,23 +206,6 @@ export default function TopicItem({
           </div>
         </div>
 
-        {classroom.user.id != user.id && (
-          <div>
-            {progress > 0 && (
-              <div className="flex items-center">
-                <div className="w-full bg-gray-200 h-1 rounded-full mt-1">
-                  <div
-                    className="bg-teal-600 h-1 rounded-full"
-                    style={{ width: `${progress}%` }}
-                  ></div>
-                </div>
-                <span className="text-[6px] font-medium w-5 h-5 -ml-1 flex items-center justify-center rounded-full bg-teal-600 text-white">
-                  {progress}%
-                </span>
-              </div>
-            )}
-          </div>
-        )}
       </div>
 
       {/* Topic Groups */}
@@ -294,9 +279,9 @@ export default function TopicItem({
                                 isOpen: true,
                                 content: (
                                   <ModuleForm
-                                    classroom={classroom}
+                                    schoolProfile={schoolProfile}
                                     topic={topic}
-                                    setClassroom={setClassroom}
+                                    setSchoolProfile={setSchoolProfile}
                                   />
                                 ),
                                 title: "Edit Module",
@@ -318,7 +303,7 @@ export default function TopicItem({
                                     model={"modules"}
                                     setter={(res) =>
                                       updateParentMedia(
-                                        setClassroom,
+                                        setSchoolProfile,
                                         "module",
                                         mod.id,
                                         res.data

@@ -8,7 +8,7 @@ import EditScore from "./EditScore";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
-function ScoreItem({ score, setScores }) {
+function ScoreItem({ score, setScores, schoolProfile }) {
   const { setModalStatus } = useModalContext();
   const { setConfirmStatus } = useConfirmContext();
   const { setIsLoading } = useLoadingContext();
@@ -48,6 +48,7 @@ function ScoreItem({ score, setScores }) {
       setScoreArry(scores);
     }, [score]);
 
+
   return (
     <tr className="bg-white border-b   border-gray-200 hover:bg-gray-50 :bg-gray-600">
       <th
@@ -83,6 +84,7 @@ function ScoreItem({ score, setScores }) {
         scoreArray.map((score)=>  <td className="px-6 py-4">{score.score}</td>)
       }
     
+
       <td className="px-6 py-4">{score.total}</td>
       <td className="px-6 py-4">
         <div className=" flex flex-row gap-2 items-center">
@@ -90,8 +92,8 @@ function ScoreItem({ score, setScores }) {
             onClick={() =>
               setModalStatus(() => ({
                 isOpen: true,
-                content: <EditScore score={score} setScores={setScores} />,
-                title: "Add Score",
+                content: <EditScore score={score} setScores={setScores} schoolProfile={schoolProfile} />,
+                title: `Edit ${schoolProfile.school.subjects.find((sb)=>sb.id == score.subject.id)?.name} Score`,
               }))
             }
             className="font-medium text-blue-600  cursor-pointer"

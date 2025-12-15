@@ -21,6 +21,7 @@ import AssignmentSubmissions from "../pages/teacher/assignment/components/Assign
 import EditAssignment from "../pages/teacher/assignment/components/EditAssignment";
 import SubmissionDetails from "../pages/teacher/assignment/components/SubmissionDetails";
 import TeacherAssignmentDetails from "../pages/teacher/assignment/components/TeacherAssignmentDetails";
+import ManageLessons from "../pages/teacher/school/lesson/ManageLessons";
 import ManageReports from "../pages/teacher/school/ManageReports";
 import Schools from "../pages/teacher/school/Schools";
 import TeacherSchool from "../pages/teacher/school/TeacherSchool";
@@ -39,6 +40,7 @@ export default (
           <Route index element={<TeacherSchool />} />
           <Route path="manage">
             <Route path="reports" element={<ManageReports />} />
+            <Route path="lessons" element={<ManageLessons />} />
           </Route>
           <Route path="assignment/:asid">
             <Route index element={<TeacherAssignmentDetails />} />

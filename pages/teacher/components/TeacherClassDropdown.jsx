@@ -26,7 +26,7 @@ export default function TeacherClassDropdown({ schoolProfile }) {
             className="flex items-center gap-2"
             onClick={() =>
               navigate(
-                `/teacher-workspace/school/${schoolProfile.id}/class/${schoolProfile.class_profile.id}/manage/reports`
+                `/teacher-workspace/school/${schoolProfile.id}/class/${classProfile.id}/manage/reports`
               )
             }
           >
@@ -37,7 +37,7 @@ export default function TeacherClassDropdown({ schoolProfile }) {
             className="flex items-center gap-2"
             onClick={() =>
               navigate(
-                `/teacher-workspace/school/${schoolProfile.id}/class/${schoolProfile.class_profile.id}/manage/lessons`
+                `/teacher-workspace/school/${schoolProfile.id}/class/${classProfile.id}/manage/lessons`
               )
             }
           >
@@ -49,7 +49,7 @@ export default function TeacherClassDropdown({ schoolProfile }) {
             className="flex items-center gap-2"
             onClick={() =>
               navigate(
-                `/teacher-workspace/school/${schoolProfile.id}/${schoolProfile.class_profile.id}/manage/tests`
+                `/teacher-workspace/school/${schoolProfile.id}/${classProfile.id}/manage/tests`
               )
             }
           >

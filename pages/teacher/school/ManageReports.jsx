@@ -18,7 +18,7 @@ export default function ManageReports() {
   const { setIsLoading } = useLoadingContext();
   const { setModalStatus } = useModalContext();
   const [scores, setScores] = useState([]);
-  const { schoolProfile} = useOutletContext();
+  const { schoolProfile, classProfile} = useOutletContext();
 
   useEffect(() => {
     if (selectedSubject && selectedAcademicCycle) {
@@ -29,7 +29,7 @@ export default function ManageReports() {
         params: {
           academic_cycle_id: selectedAcademicCycle,
           subject_id: selectedSubject,
-          school_class: schoolProfile.class_profile?.school_class?.id,
+          school_class: classProfile?.school_class?.id,
         },
         onSuccess: (response) => {
           if (response.status == "success") {
@@ -55,7 +55,7 @@ export default function ManageReports() {
       <div className="p-2 border-b border-gray-200">
         <p className="text-gray-600 text-xs font-normal">Manage Reports </p>{" "}
         <p className="text-gray-700 font-medium leading-normal text-sm">
-          {schoolProfile.class_profile.school_class?.name} - {schoolProfile.school?.name}
+          {classProfile.school_class?.name} - {schoolProfile.school?.name}
         </p>
       </div>
       <div className="p-2 mt-5">
@@ -75,7 +75,7 @@ export default function ManageReports() {
             searchPlaceholder="Search Subjects"
           />
           <CustomSelect
-            options={schoolProfile.class_profile.subjects?.map((subject) => ({
+            options={classProfile.subjects?.map((subject) => ({
               title: subject.name,
               value: subject.id,
             }))}
@@ -123,7 +123,7 @@ export default function ManageReports() {
                   schoolProfile={schoolProfile}
                 />
               ),
-              title: "Add Score",
+              title: `Add ${schoolProfile.school.subjects.find((sb)=>sb.id == selectedSubject).name} Score`,
             }))
           }
         />
@@ -157,6 +157,7 @@ export default function ManageReports() {
                 filteredScores.map((score, _) => (
                   <ScoreItem
                     score={score}
+                    schoolProfile = {schoolProfile}
                     key={score.id}
                     setScores={setScores}
                   />

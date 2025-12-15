@@ -1,179 +1,112 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import toast from "react-hot-toast";
 import Button from "../../../../components/Button";
 import Input from "../../../../components/Input";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../contexts/ModalContext";
+import { submitRequest } from "../../../../utils/submitRequest";
 
-function EditScore({ score, setScores }) {
-  const [btnDisabled, setBtnDisabled] = useState(false);
+function EditScore({ score, setScores, schoolProfile }) {
   const { setIsLoading } = useLoadingContext();
   const { setModalStatus } = useModalContext();
+  const [btnDisabled, setBtnDisabled] = useState(false);
 
-  const [editScoreForm, setEditScoreForm] = useState({
-    test: score?.test,
-    ca: score?.ca,
-    mid_term_project: score?.mid_term_project,
-    mid_term_exam: score?.mid_term_exam,
-    final_exam: score?.final_exam,
-    id: score?.id,
+  const testTypes = schoolProfile?.school?.test_types || [];
+
+  /**
+   * Initialize scores using school test types
+   * Prefill from student's existing scores
+   */
+  const [editScoreForm, setEditScoreForm] = useState(() => {
+    const initialScores = {};
+
+    testTypes.forEach(({ code }) => {
+      initialScores[code] = Number(score?.scores?.[code] || 0);
+    });
+
+    return {
+      id: score?.id,
+      scores: initialScores,
+    };
   });
 
+  /**
+   * Total score (always derived)
+   */
+  const total = useMemo(() => {
+    return Object.values(editScoreForm.scores).reduce(
+      (sum, value) => sum + Number(value || 0),
+      0
+    );
+  }, [editScoreForm.scores]);
+
+  /**
+   * Disable save when invalid
+   */
   useEffect(() => {
-    if (
-      editScoreForm.test +
-        editScoreForm.ca +
-        editScoreForm.final_exam +
-        editScoreForm.mid_term_exam +
-        editScoreForm.mid_term_project ==
-        0 ||
-      !editScoreForm.id
-    )
-      setBtnDisabled(() => true);
-    else setBtnDisabled(() => false);
-  }, [editScoreForm]);
+    setBtnDisabled(!editScoreForm.id || total === 0);
+  }, [editScoreForm.id, total]);
 
   const submitEditScoreForm = (e) => {
     e.preventDefault();
-    setIsLoading(() => true);
-    PUT({
-      url: "/academy/scores",
-      body: editScoreForm,
-    })
-      .then((response) => {
-        setIsLoading(() => false);
-        if (response["status"] == "success") {
-          toastMessage("success", "Score edited successfully");
-          setScores((_) => response.scores);
-          setModalStatus(() => ({
-            isOpen: false,
-          }));
-        } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
+
+    submitRequest({
+      url: "/teacher/school/scores",
+      method: "PUT",
+      data: editScoreForm,
+      setIsLoading,
+      onSuccess: (res) => {
+        if (res.status === "success") {
+          toast.success("Score edited successfully");
+          setScores(res.scores);
+          setModalStatus({ isOpen: false });
+        } else {
+          toast.error(res.error);
         }
-      })
-      .catch((error) => {
-        toastMessage("error", error);
-        setIsLoading(() => false);
-      });
+      },
+      onError: (err) => {
+        toast.error(err?.error || "Something went wrong");
+      },
+    });
   };
 
   return (
     <form
-      className="relative bg-white rounded-lg "
+      className="relative bg-white rounded-lg"
       onSubmit={submitEditScoreForm}
     >
-      <div className="grid grid-cols-3 gap-6">
-        <div className="">
-          <label
-            for="ca"
-            title="Continuous Assessment"
-            className="block mb-2 text-sm font-medium text-gray-900 "
-          >
-            CA
-          </label>
-          <Input
-            type={"number"}
-            value={editScoreForm?.ca}
-            onChange={(value) =>
-              setEditScoreForm((current) => ({ ...current, ca: Number(value) }))
-            }
-          />
-        </div>
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mt-3">
+        {testTypes.map(({ name, code }) => (
+          <div key={code}>
+            <label className="block mb-2 text-sm font-medium text-gray-900">
+              {name}
+            </label>
 
-        <div className="">
-          <label
-            for="test"
-            className="block mb-2 text-sm font-medium text-gray-900 "
-          >
-            Test
-          </label>
-          <Input
-            type={"number"}
-            value={editScoreForm?.test}
-            onChange={(value) =>
-              setEditScoreForm((current) => ({
-                ...current,
-                test: Number(value),
-              }))
-            }
-          />
-        </div>
-
-        <div className="">
-          <label
-            for="mid_term_project"
-            title="Mid-Term Project"
-            className="block mb-2 text-sm font-medium text-gray-900 "
-          >
-            M-T P
-          </label>
-          <Input
-            type={"number"}
-            value={editScoreForm?.mid_term_project}
-            onChange={(value) =>
-              setEditScoreForm((current) => ({
-                ...current,
-                mid_term_project: Number(value),
-              }))
-            }
-          />
-        </div>
-        <div className="">
-          <label
-            for="mid_term_exam"
-            title="Mid-Term Exam"
-            className="block mb-2 text-sm font-medium text-gray-900 "
-          >
-            M-T E
-          </label>
-          <Input
-            type={"number"}
-            value={editScoreForm?.mid_term_exam}
-            onChange={(value) =>
-              setEditScoreForm((current) => ({
-                ...current,
-                mid_term_exam: Number(value),
-              }))
-            }
-          />
-        </div>
-        <div className="">
-          <label
-            for="final_exam"
-            className="block mb-2 text-sm font-medium text-gray-900 "
-          >
-            Final Exam
-          </label>
-          <Input
-            type={"number"}
-            value={editScoreForm?.final_exam}
-            onChange={(value) =>
-              setEditScoreForm((current) => ({
-                ...current,
-                final_exam: Number(value),
-              }))
-            }
-          />
-        </div>
-
-        <div className=" items-center flex">
-          <p className="text-2xl">
-            <strong>
-              Total:
-              {editScoreForm?.test +
-                editScoreForm?.ca +
-                editScoreForm?.mid_term_project +
-                editScoreForm?.mid_term_exam +
-                editScoreForm?.final_exam}
-            </strong>
-          </p>
-        </div>
+            <Input
+              type="number"
+              value={editScoreForm.scores[code]}
+              onChange={(value) =>
+                setEditScoreForm((current) => ({
+                  ...current,
+                  scores: {
+                    ...current.scores,
+                    [code]: Number(value),
+                  },
+                }))
+              }
+            />
+          </div>
+        ))}
       </div>
 
-      <div className="flex items-center pt-6 space-x-3 rtl:space-x-reverse border-t mt-5 border-gray-200 rounded-b ">
-        <div className="text-center pt-6 space-x-3 rtl:space-x-reverse border-t mt-5 border-gray-200 rounded-b ">
-          <Button text={"Save Score"} disabled={btnDisabled} />
-        </div>
+      <div className="flex items-center mt-5">
+        <p className="text-2xl">
+          <strong>Total: {total}</strong>
+        </p>
+      </div>
+
+      <div className="flex items-center pt-6 border-t mt-5 border-gray-200">
+        <Button text="Save Score" disabled={btnDisabled} />
       </div>
     </form>
   );

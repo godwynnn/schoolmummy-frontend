@@ -24,7 +24,7 @@ export default function StudentAssignmentDetails() {
     attachment: null,
     assignment: assignmentId,
     // school: schoolProfile.school.id,
-    // school_class:schoolProfile.class_profile.school_class.id
+    // school_class:classProfile.school_class.id
   });
   const [previewUrl, setPreviewUrl] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -78,7 +78,7 @@ export default function StudentAssignmentDetails() {
     const res = await submitRequest({
       url: `/student/school/assignment`,
       method: "GET",
-      params: { assignment_id: assignmentId, school_id: schoolProfile.school.id,school_class_id: schoolProfile.class_profile.school_class.id },
+      params: { assignment_id: assignmentId, school_id: schoolProfile.school.id,school_class_id: classProfile.school_class.id },
     });
     if (res) setAssignment(res.assignment);
   };

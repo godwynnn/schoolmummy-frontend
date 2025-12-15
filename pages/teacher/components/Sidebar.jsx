@@ -15,7 +15,6 @@ import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
 import { useUserContext } from "../../../contexts/UserContext";
 import { submitRequest } from "../../../utils/submitRequest";
-import updateParentMedia from "../utils/updateParentMedia";
 import LessonsDropdown from "./LessonDropdown";
 import LessonForm from "./LessonForm";
 import MediaForm from "./MediaForm";
@@ -41,47 +40,36 @@ export default function Sidebar({
   onSelectTopic,
   onSelectModule,
   groupModules,
-  classroom,
-  setClassroom,
+  schoolProfile,
+  classProfile,
+  setSchoolProfile,
 }) {
   const { setModalStatus } = useModalContext();
   const { setConfirmStatus } = useConfirmContext();
   const { user } = useUserContext();
   const [lesson, setLesson] = useState();
-  const {setIsLoading} = useLoadingContext()
+  const { setIsLoading } = useLoadingContext();
   const [isAdmin, setIsAdmin] = useState(false);
   const [isMember, setIsMember] = useState(false);
 
-  useEffect(() => {
-    if (classroom) {
-      setIsAdmin(
-        user.id == classroom.user.id ||
-          classroom.admins.find((admin) => admin.id == user.id)  ||
-          classroom.teachers.find((teacher) => teacher.user.id == user.id)
-      );
-      setIsMember(
-        user.id == classroom.user.id ||
-          classroom.admins.find((admin) => admin.id == user.id) ||
-          classroom.participants.find((participant) => participant.id == user.id) ||
-          classroom.students.find((student) => student.user.id == user.id) ||
-          classroom.teachers.find((teacher) => teacher.user.id == user.id)
-      );
-    }
-  }, [classroom]);
 
   useEffect(() => {
-    if (classroom) setLesson(classroom.lessons.find((l) => l.id == lessonId) || classroom.lessons?.[0]);
-  }, [classroom, lessonId]);
+    if (classProfile.school_class)
+      setLesson(
+        classProfile.school_class?.lessons.find((l) => l.id == lessonId) ||
+          classProfile.school_class?.lessons?.[0]
+      );
+  }, [classProfile.school_class, lessonId]);
 
   const submitDeleteLesson = () => {
     submitRequest({
-      url: "/classroom/lessons",
+      url: "/teacher/school/lessons",
       method: "DELETE",
-      data: { classroom_id: classroom.id, lesson_id: lesson.id },
+      data: { school_class_id: classProfile.school_class.id, lesson_id: lesson.id },
       setIsLoading,
       onSuccess: (response) => {
         if (response.status == "success") {
-          setClassroom(response.classroom);
+          setSchoolProfile(response.profile);
           toast.success("Lesson deleted");
         }
       },
@@ -111,114 +99,107 @@ export default function Sidebar({
 
         <div className="flex flex-row w-full items-center justify-between p-2 gap-2 ">
           <LessonsDropdown
-            classroom={classroom}
-            setClassroom={setClassroom}
+          classProfile={classProfile}
+            schoolProfile={schoolProfile}
+            setSchoolProfile={setSchoolProfile}
             setLesson={setLessonId}
-            isAdmin = {isAdmin}
           />
-          {
-            isAdmin && 
-          <div className="w-10">
-            <Dropdown
-              label={
-                <span className="cursor-pointer border-0 hover:bg-gray-100 hover:text-black h-8 w-8 rounded-full p-0 flex items-center justify-center">
-                  <MoreVertical size={20} className="text-gray-500" />
-                </span>
-              }
-              arrowIcon={false}
-              inline
-            >
-              <DropdownItem
-                className="flex items-center gap-2"
-                onClick={() =>
-                  setModalStatus(() => ({
-                    isOpen: true,
-                    content: (
-                      <LessonForm
-                        lesson={lesson}
-                        classroom={classroom}
-                        setClassroom={setClassroom}
-                      />
-                    ),
-                    title: "Edit Lesson",
-                  }))
+   
+            <div className="w-10">
+              <Dropdown
+                label={
+                  <span className="cursor-pointer border-0 hover:bg-gray-100 hover:text-black h-8 w-8 rounded-full p-0 flex items-center justify-center">
+                    <MoreVertical size={20} className="text-gray-500" />
+                  </span>
                 }
+                arrowIcon={false}
+                inline
               >
-                <Edit size={15} />
-                <span>Edit Lesson</span>
-              </DropdownItem>
+                <DropdownItem
+                  className="flex items-center gap-2"
+                  onClick={() =>
+                    setModalStatus(() => ({
+                      isOpen: true,
+                      content: (
+                        <LessonForm
+                          lesson={lesson}
+                          schoolProfile={schoolProfile}
+                          setSchoolProfile={setSchoolProfile}
+                        />
+                      ),
+                      title: "Edit Lesson",
+                    }))
+                  }
+                >
+                  <Edit size={15} />
+                  <span>Edit Lesson</span>
+                </DropdownItem>
 
-              <DropdownItem
-                className="flex items-center gap-2"
-                onClick={() =>
-                  setModalStatus(() => ({
-                    isOpen: true,
-                    content: (
-                      <TopicForm
-                        lesson={lesson}
-                        classroom={classroom}
-                        topic={activeTopic}
-                        setClassroom={setClassroom}
-                      />
-                    ),
-                    title: "Add Topic",
-                  }))
-                }
-              >
-                <ListPlus size={15} />
-                <span>Add Topic</span>
-              </DropdownItem>
+                <DropdownItem
+                  className="flex items-center gap-2"
+                  onClick={() =>
+                    setModalStatus(() => ({
+                      isOpen: true,
+                      content: (
+                        <TopicForm
+                          lesson={lesson}
+                          classProfile={classProfile}
+                          schoolProfile={schoolProfile}
+                          topic={activeTopic}
+                          setSchoolProfile={setSchoolProfile}
+                        />
+                      ),
+                      title: "Add Topic",
+                    }))
+                  }
+                >
+                  <ListPlus size={15} />
+                  <span>Add Topic</span>
+                </DropdownItem>
 
-              <DropdownItem
-                className="flex items-center gap-2"
-                onClick={() =>
-                  setModalStatus(() => ({
-                    isOpen: true,
-                    content: (
-                      <MediaForm
-                        object={lesson}
-                        model={"lesson"}
-                        setter={(res) =>
-                          updateParentMedia(
-                            setClassroom,
-                            "lessons",
-                            lesson.id,
-                            res.data
-                          )
-                        }
-                      />
-                    ),
-                    title: "Manage Files",
-                  }))
-                }
-              >
-                <FilePlus2 size={15} />
-                <span>Manage files</span>
-              </DropdownItem>
+                <DropdownItem
+                  className="flex items-center gap-2"
+                  onClick={() =>
+                    setModalStatus(() => ({
+                      isOpen: true,
+                      content: (
+                        <MediaForm
+                          object={lesson}
+                          model={"lesson"}
+                          setter={(res) => res.data}
+                        />
+                      ),
+                      title: "Manage Files",
+                    }))
+                  }
+                >
+                  <FilePlus2 size={15} />
+                  <span>Manage files</span>
+                </DropdownItem>
 
-              <DropdownItem
-                className="flex items-center gap-2 text-red-600"
-                onClick={() =>
-                  setConfirmStatus(() => ({
-                    onAccept: submitDeleteLesson,
-                    isOpen: true,
-                    title: "Are you sure you want to delete this lesson?",
-                    message: (
-                      <p>
-                        This lesson will be permanently deleted. This action
-                        cannot be undone.
-                      </p>
-                    ),
-                    status: "danger",
-                  }))
-                }
-              >
-                <Delete size={15} />
-                <span>Delete</span>
-              </DropdownItem>
-            </Dropdown>
-          </div>
-          }
+                <DropdownItem
+                  className="flex items-center gap-2 text-red-600"
+                  onClick={() =>
+                    setConfirmStatus(() => ({
+                      onAccept: submitDeleteLesson,
+                      isOpen: true,
+                      title: "Are you sure you want to delete this lesson?",
+                      message: (
+                        <p>
+                          This lesson will be permanently deleted. This action
+                          cannot be undone.
+                        </p>
+                      ),
+                      status: "danger",
+                    }))
+                  }
+                >
+                  <Delete size={15} />
+                  <span>Delete</span>
+                </DropdownItem>
+              </Dropdown>
+            </div>
+      
         </div>
 
         <div className="flex flex-col gap-2">
@@ -241,18 +222,19 @@ export default function Sidebar({
             {topics.length ? (
               topics.map((topic) => (
                 <TopicItem
-                lesson={lesson}
-                classroom={classroom}
-                setClassroom={setClassroom}
+                  lesson={lesson}
+                  schoolProfile={schoolProfile}
+                  setSchoolProfile={setSchoolProfile}
+                  classProfile={classProfile}
                   topic={topic}
                   groupModules={groupModules}
                   topicProgress={topicProgress}
-                  onSelectTopic = {onSelectTopic}
-                  collapsedTopics = {collapsedTopics}
-                  onToggleTopic = {onToggleTopic}
-                  activeTopic = {activeTopic}
-                  onToggleGroup = {onToggleGroup}
-                  collapsedGroups = {collapsedGroups}
+                  onSelectTopic={onSelectTopic}
+                  collapsedTopics={collapsedTopics}
+                  onToggleTopic={onToggleTopic}
+                  activeTopic={activeTopic}
+                  onToggleGroup={onToggleGroup}
+                  collapsedGroups={collapsedGroups}
                 />
               ))
             ) : (

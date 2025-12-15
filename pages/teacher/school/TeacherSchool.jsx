@@ -21,7 +21,7 @@ import TeacherClassDropdown from "../components/TeacherClassDropdown";
 export default function TeacherSchool() {
   const { ref: chatUI } = useResizeObserver();
   const { ref: containerRef, width: containerWidth } = useResizeObserver();
-  const { schoolProfile} = useOutletContext();
+  const { schoolProfile, classProfile} = useOutletContext();
 
   const { user } = useUserContext();
   const navigate = useNavigate();
@@ -50,7 +50,7 @@ export default function TeacherSchool() {
 
   // Initialize tab content once classProfile loads
   useEffect(() => {
-    if (schoolProfile.class_profile && containerWidth) {
+    if (classProfile && containerWidth) {
       setTabsData([
         {
           label: "Chat",
@@ -59,7 +59,7 @@ export default function TeacherSchool() {
           content: (
             <ChatContainer
               isAdmin={false}
-              profile={schoolProfile.class_profile}
+              profile={classProfile}
               chatUIWidth={containerWidth}
             />
           ),
@@ -86,17 +86,17 @@ export default function TeacherSchool() {
         },
       ]);
     }
-  }, [schoolProfile.class_profile, containerWidth]);
+  }, [classProfile, containerWidth]);
 
   // ===============================
   //          RENDER LOGIC
   // ===============================
-  if (schoolProfile.class_profile === null) {
+  if (classProfile === null) {
     return <CircularLoading />;
   }
 
   // Means: no matching class, no auto-select possible
-  if (schoolProfile.class_profile === "") {
+  if (classProfile === "") {
     return (
       <div className="p-8 text-center">
         <p className="text-sm text-gray-600">
@@ -118,7 +118,7 @@ export default function TeacherSchool() {
             <div className="flex items-center justify-between">
               <div>
                 <div className="font-medium text-xs text-gray-600">
-                  {schoolProfile.class_profile?.school_class.name} - {schoolProfile.school?.name}
+                  {classProfile?.school_class.name} - {schoolProfile.school?.name}
                 </div>
               </div>
 

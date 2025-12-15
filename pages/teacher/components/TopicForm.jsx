@@ -6,7 +6,7 @@ import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
 import { submitRequest } from "../../../utils/submitRequest";
 
-export default function TopicForm({ classroom, setClassroom, lesson , topic = null}) {
+export default function TopicForm({ classProfile, schoolProfile, setSchoolProfile, lesson , topic = null}) {
   const { setModalStatus } = useModalContext();
   const { isLoading, setIsLoading } = useLoadingContext();
   /* ---------------------------------------
@@ -15,7 +15,8 @@ export default function TopicForm({ classroom, setClassroom, lesson , topic = nu
   const [form, setForm] = useState({
     title: topic?.title || "",
     description: topic?.description || "",
-    classroom: classroom?.id,
+    school_class: classProfile.school_class?.id,
+    school_profile_id:schoolProfile.id,
     lesson: lesson?.id,
     topic_id: topic?.id || null,
   });
@@ -26,26 +27,6 @@ export default function TopicForm({ classroom, setClassroom, lesson , topic = nu
 
   const isInvalid = !form.title || !form.description || isLoading;
 
-  /* ---------------------------------------
-   * UPDATE CLASSROOM AFTER SUCCESS
-   ---------------------------------------- */
-  const updateClassroomTopics = (resTopic) => {
-    setClassroom((prev) => ({
-      ...prev,
-      lessons: prev.lessons.map((l) =>
-        l.id === lesson.id
-          ? {
-              ...l,
-              topics: topic
-                ? // Update existing topic
-                  l.topics.map((t) => (t.id === resTopic.id ? resTopic : t))
-                : // Add new topic
-                  [...l.topics, resTopic],
-            }
-          : l
-      ),
-    }));
-  };
 
   /* ---------------------------------------
    * SUBMIT FORM
@@ -53,7 +34,7 @@ export default function TopicForm({ classroom, setClassroom, lesson , topic = nu
   const handleSubmit = (e) => {
     e.preventDefault();
     submitRequest({
-      url: "/classroom/topics",
+      url: "/teacher/school/topics",
       method: topic ? "PUT" : "POST",
       data: form,
       setIsLoading,
@@ -63,7 +44,7 @@ export default function TopicForm({ classroom, setClassroom, lesson , topic = nu
           return;
         }
 
-        updateClassroomTopics(res.topic);
+        setSchoolProfile(res.profile);
 
         toast.success(`Topic ${topic ? "updated" : "created"} successfully`);
         setModalStatus({ isOpen: false });

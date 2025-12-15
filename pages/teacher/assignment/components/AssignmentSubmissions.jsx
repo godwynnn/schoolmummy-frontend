@@ -11,7 +11,7 @@ import toastMessage from "../../../../utils/toast";
 
 export default function AssignmentSubmissions() {
   const { asid, stid } = useParams();
-  const { schoolProfile} = useOutletContext();
+  const { schoolProfile, classProfile} = useOutletContext();
 
   const [assignment, setAssignment] = useState(null);
   const [submissions, setSubmissions] = useState([]);
@@ -130,7 +130,7 @@ export default function AssignmentSubmissions() {
               className="w-full md:w-2/3 lg:w-1/2 cursor-pointer relative"
               onClick={() =>
                 navigate(
-                  `/teacher-workspace/school/${schoolProfile.id}/class/${schoolProfile.class_profile.id}/assignment/${submission.assignment}/submission/${submission.id}/grade`
+                  `/teacher-workspace/school/${schoolProfile.id}/class/${classProfile.id}/assignment/${submission.assignment}/submission/${submission.id}/grade`
                 )
               }
             >

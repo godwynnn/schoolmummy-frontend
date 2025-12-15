@@ -3,7 +3,6 @@ import { Dropdown, DropdownItem } from "flowbite-react";
 import { Delete, File, FilePlus2, MoreVertical } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useModalContext } from "../../../contexts/ModalContext";
-import updateParentMedia from "../utils/updateParentMedia";
 import MainPanel from "./MainPanel"; // reuse student MainPanel for content rendering
 import MediaForm from "./MediaForm";
 import ModuleForm from "./ModuleForm";
@@ -28,8 +27,9 @@ export default function TeacherMainPanel({
   showLightbox,
   markCompleted,
   moduleProgress,
-  classroom,
-  setClassroom,
+  schoolProfile,
+  setSchoolProfile,
+  classProfile,
   isModuleDone,
   ENDPOINT,
 }) {
@@ -38,8 +38,8 @@ export default function TeacherMainPanel({
   const [lesson, setLesson] = useState();
 
   useEffect(() => {
-    if (classroom) setLesson(classroom.lessons.find((l) => l.id == lessonId));
-  }, [classroom, lessonId]);
+    if (classProfile.school_class) setLesson(classProfile.school_class?.lessons.find((l) => l.id == lessonId));
+  }, [classProfile.school_class, lessonId]);
 
   if (activeTab === "topic" && activeTopic) {
     return (
@@ -84,10 +84,10 @@ export default function TeacherMainPanel({
                     isOpen: true,
                     content: (
                       <ModuleForm
-                        classroom={classroom}
+                        schoolProfile={schoolProfile}
                         topic={activeTopic}
                         module={activeModule}
-                        setClassroom={setClassroom}
+                        setSchoolProfile={setSchoolProfile}
                       />
                     ),
                     title: "Edit Module",
@@ -106,14 +106,7 @@ export default function TeacherMainPanel({
                       <MediaForm
                         object={activeModule}
                         model={"module"}
-                        setter={(res) =>
-                          updateParentMedia(
-                            setClassroom,
-                            "module",
-                            activeModule.id,
-                            res.data
-                          )
-                        }
+                        setter={(res) => res.data}
                       />
                     ),
                     title: "Manage Files",
@@ -129,7 +122,7 @@ export default function TeacherMainPanel({
                   setConfirmStatus(() => ({
                     onAccept: submitDeleteClassroom,
                     isOpen: true,
-                    title: "Are you sure you want to delete this classroom?",
+                    title: "Are you sure you want to delete this schoolProfile?",
                     message: (
                       <p>
                         This topic will be permanently deleted. This action
@@ -175,7 +168,7 @@ export default function TeacherMainPanel({
         moduleProgress={moduleProgress}
         isModuleDone={isModuleDone}
         ENDPOINT={ENDPOINT}
-        classroom={classroom}
+        schoolProfile={schoolProfile}
       />
     </div>
   );

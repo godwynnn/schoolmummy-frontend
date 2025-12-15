@@ -30,7 +30,7 @@ export default function TeacherAssignmentDetails() {
   const params = useParams();
   const assignmentId = params.asid;
   const classroomId = params.clid;
-  const { schoolProfile} = useOutletContext();
+  const { schoolProfile, classProfile} = useOutletContext();
 
   const [assignment, setAssignment] = useState(null);
   const [loading, setLoading] = useState(true);

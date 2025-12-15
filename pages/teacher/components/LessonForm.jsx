@@ -6,7 +6,7 @@ import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
 import { submitRequest } from "../../../utils/submitRequest";
 
-export default function LessonForm({ classroom, setClassroom, lesson }) {
+export default function LessonForm({ schoolProfile, classProfile, setSchoolProfile, lesson }) {
   const { setModalStatus } = useModalContext();
   const { isLoading, setIsLoading } = useLoadingContext();
 
@@ -16,7 +16,8 @@ export default function LessonForm({ classroom, setClassroom, lesson }) {
   const [form, setForm] = useState({
     title: lesson?.title || "",
     description: lesson?.description || "",
-    classroom_id: classroom?.id,
+    school_class_id: classProfile.school_class?.id,
+    school_profile_id:schoolProfile.id,
     id: lesson?.id || null,
   });
 
@@ -33,7 +34,7 @@ export default function LessonForm({ classroom, setClassroom, lesson }) {
     e.preventDefault();
 
     submitRequest({
-      url: "/classroom/lessons",
+      url: "/teacher/school/lessons",
       method: lesson ? "PUT" : "POST",
       data: form,
       setIsLoading,
@@ -43,8 +44,8 @@ export default function LessonForm({ classroom, setClassroom, lesson }) {
           toast.error(res.error || "Something went wrong");
           return;
         }
-
-        setClassroom(res.classroom);
+        console.log(res.profile)
+        setSchoolProfile(res.profile);
 
         toast.success(`Lesson ${lesson ? "updated" : "created"} successfully`);
         setModalStatus({ isOpen: false });

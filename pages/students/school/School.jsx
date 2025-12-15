@@ -71,7 +71,7 @@ export default function StudentSchool() {
           content: (
             <ChatContainer
               isAdmin={false}
-              profile={schoolProfile.class_profile}
+              profile={classProfile}
               chatUIWidth={containerWidth}
             />
           ),
@@ -93,7 +93,7 @@ export default function StudentSchool() {
         //   value: "students",
         //   Icon: Users2,
         //   content: (
-        //     <Participants profile={schoolProfile.class_profile}/>
+        //     <Participants profile={classProfile}/>
         //   ),
         // },
       ]);
@@ -123,7 +123,7 @@ export default function StudentSchool() {
             <div className="flex items-center justify-between">
               <div>
                 <div className="font-medium text-xs text-gray-600">
-                  {schoolProfile.class_profile.school_class.name} -{" "}
+                  {classProfile.school_class.name} -{" "}
                   {school?.name}
                 </div>
               </div>
