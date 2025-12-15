@@ -77,8 +77,8 @@ function StudentProfile({ studentProfile, school, campus }) {
               {studentProfile?.user?.first_name}{" "}
               {studentProfile?.user?.last_name}
             </h2>
-            <p className="text-gray-600">
-              {studentProfile.current_class?.name}
+            <p className="text-gray-600 text-sm">
+              {studentProfile.department.name}
             </p>
           </div>
         </div>
