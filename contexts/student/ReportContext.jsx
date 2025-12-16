@@ -11,6 +11,7 @@ export const ReportsContextProvider = ({ children }) => {
   const getReports = async () => {
     let response = await GET({ url: "/student/reports" });
     if (response.status == "success") {
+      console.log(response.reports)
       setReports(() => response.reports);
     }
   };

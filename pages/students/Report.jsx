@@ -5,18 +5,16 @@ import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
-import Input from "../../components/Input";
+import NotFound from "../../components/NotFound";
 import ReportTemplate from "../../components/ReportTemplate";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useReportsContext } from "../../contexts/student/ReportContext";
 import { useUserContext } from "../../contexts/UserContext";
-import { PUT } from "../../utils/request";
-import toastMessage from "../../utils/toast";
 
 function Report() {
   const { user, setUser } = useUserContext();
   const { reports, setReports } = useReportsContext();
-  const [report, setReport] = useState("");
+  const [report, setReport] = useState(null);
   const params = useParams();
   const reportId = params.id;
   const [attachPinForm, setAttachPinForm] = useState({
@@ -24,43 +22,9 @@ function Report() {
     report_id: reportId,
   });
 
-  const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
   const { setIsLoading } = useLoadingContext();
 
-  document.title = `${report?.class?.name} Report - SchoolMummy`;
-  useEffect(() => {
-    let emptyFields = 0;
-    Object.entries(attachPinForm).forEach((entry) => {
-      const [key, value] = entry;
-      if (!value) {
-        emptyFields++;
-      }
-    });
-
-    if (emptyFields) setSubmitBtnStatus(() => true);
-    else setSubmitBtnStatus(() => false);
-  }, [attachPinForm]);
-
-  const attachReportToPin = () => {
-    setIsLoading(() => true);
-    PUT({
-      url: "/student/attach-report-to-pin",
-      body: attachPinForm,
-    })
-      .then((response) => {
-        setIsLoading(() => false);
-        if (response["status"] == "success") {
-          setReports((_) => response.reports);
-          // toastMessage('success','PIN attached')
-        } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
-        }
-      })
-      .catch((error) => {
-        toastMessage("error", error);
-        setIsLoading(() => false);
-      });
-  };
+  document.title = `${report?.school_class?.name || report?.classroom.name || ""} Report - SchoolMummy`;
 
   useEffect(() => {
     if (reports) {
@@ -92,7 +56,6 @@ function Report() {
         <span className="text-2xl font-semibold">Report</span>
       </div>
       <div className="mt-5">
-        {!report?.campus?.school.require_report_pin || report?.pin ? (
           <>
                       <div className="flex justify-end">
 
@@ -106,48 +69,17 @@ function Report() {
               className="relative w-[900px] h-[1260px] mt-10"
               ref={reportRef}
             >
-              {report && user && report?.school ? (
+              {report != null ? report ? (
                 <ReportTemplate
                   report={report}
-                  student={report.student}
                 />
               ) : (
-                <p>No report found</p>
-              )}
+                <NotFound />
+              ):
+              <CircularLoading />}
             </div>
           </>
-        ) : (
-          <div className="w-lg text-center">
-            {report ? (
-              <>
-                <Input
-                  label={"Enter Report PIN"}
-                  onChange={(value) => {
-                    setAttachPinForm((current) => ({
-                      ...current,
-                      pin: value,
-                    }));
-                  }}
-                  placeholder={`e.g ${report?.campus?.school.name
-                    .split(" ")
-                    .map((nameWord, _) => nameWord[0])
-                    .join("")}1234567890`}
-                />
-                <div className="mt-5">
-
-                <Button
-                  onClick={attachReportToPin}
-                  disabled={submitBtnDisabled}
-                  text={"Submit"}
-                  className={"mt-5"}
-                />
-                </div>
-              </>
-            ) : (
-              <CircularLoading />
-            )}
-          </div>
-        )}
+     
       </div>
     </div>
   );

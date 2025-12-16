@@ -31,7 +31,7 @@ export default function MediaForm({
       url: "/classroom/media/",
       data: {
         media_id: mediaId,
-        model: "topics",
+        model: model,
         object_id: object.id,
       },
       asJson:false,

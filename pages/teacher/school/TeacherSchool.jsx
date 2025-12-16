@@ -122,7 +122,7 @@ export default function TeacherSchool() {
                 </div>
               </div>
 
-              <TeacherClassDropdown schoolProfile={schoolProfile} />
+              <TeacherClassDropdown schoolProfile={schoolProfile} classProfile={classProfile} />
             </div>
           </div>
         </div>

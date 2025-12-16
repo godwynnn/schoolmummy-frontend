@@ -2,7 +2,7 @@ import { Button, Dropdown, DropdownItem } from "flowbite-react";
 import { Book, Calculator, CalculatorIcon, MoreVertical } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
-export default function TeacherClassDropdown({ schoolProfile }) {
+export default function TeacherClassDropdown({ schoolProfile, classProfile }) {
   const navigate = useNavigate();
 
   return (

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import SearchInput from "../../components/SearchInput";
 import { useReportsContext } from "../../contexts/student/ReportContext";
-import ReportItem from "../school/components/ReportItem";
+import ReportItem from "./components/ReportItem";
 
 function Reports() {
   const { reports } = useReportsContext();

@@ -1,11 +1,11 @@
 import { PersonOutline } from "@mui/icons-material";
 import { useEffect, useState } from "react";
+import QRCode from "react-qr-code";
 import { ENDPOINT } from "../utils/env";
 import ReportAttendance from "./ReportAttendance";
 import ReportScore from "./ReportScore";
 
-function ReportTemplate({ report, student}) {
-  const [imageUrl, setImageUrl] = useState();
+function ReportTemplate({ report }) {
   const [base64, setBase64] = useState("");
   const [passPortBase64, setPassportBase64] = useState("");
   const [error, setError] = useState("");
@@ -28,16 +28,13 @@ function ReportTemplate({ report, student}) {
     }
   }, []);
 
-
   useEffect(() => {
-    if (student?.user.passport_photograph) {
-      handleConvert(`${ENDPOINT + student?.user.passport_photograph}`).then(
-        (result) => {
-          setPassportBase64(() => result);
-        }
-      );
+    if (report?.user.avatar) {
+      handleConvert(`${ENDPOINT + report?.user.avatar}`).then((result) => {
+        setPassportBase64(() => result);
+      });
     }
-  }, [student]);
+  }, [report]);
 
   const convertToBase64 = (url) => {
     return new Promise((resolve, reject) => {
@@ -63,11 +60,11 @@ function ReportTemplate({ report, student}) {
       <div className="flex flex-row justify-around items-center">
         <div className="flex-1">
           <div>
-            {student?.user?.passport_photograph ? (
+            {report?.user?.avatar ? (
               <img
                 className="mx-auto w-32"
                 src={passPortBase64}
-                alt={student?.user?.first_name[0]}
+                alt={report?.user?.first_name[0]}
               />
             ) : (
               <div className="mx-auto w-32 bg-blue-50 items-center justify-center flex relative">
@@ -87,14 +84,19 @@ function ReportTemplate({ report, student}) {
           />
           <div className="flex flex-col items-center">
             <img src={`${base64}`} alt="" style={{ width: "80px" }} />
-            <p className="text-gray text-4xl font-semibold">{report.school.name}</p>
-            <p className="text-gray text-xl font-semibold">{report.campus.name}</p>
+            <p className="text-gray text-4xl font-semibold">
+              {report.school.name}
+            </p>
+            <p className="text-gray text-xl font-semibold">
+              {report.campus.name}
+            </p>
             <p className="text-xs font-semibold">{report.school.motto}</p>
             <p className="text-xs">{report.school.location}</p>
           </div>
           <div className="mt-5">
             <p className="text-center font-semibold text-3xl">
-              {report.academic_cycle?.name} {report.academic_cycle?.session.start_year}/
+              {report.academic_cycle?.name}{" "}
+              {report.academic_cycle?.session.start_year}/
               {report.academic_cycle?.session.end_year}
             </p>
           </div>
@@ -107,18 +109,16 @@ function ReportTemplate({ report, student}) {
             <div className="w-[50%]">
               <p className="font-semibold">Name:</p>
               <p className=" font-18">
-                {student.user.first_name} {student.user.last_name}
+                {report?.user.first_name} {report?.user.last_name}
               </p>
             </div>
             <div className="w-[50%]">
               <p className="font-semibold">Class:</p>
-              <p className="font-18">
-                {report.school_class.name}
-              </p>
+              <p className="font-18">{report.school_class.name}</p>
             </div>
             <div className="w-[50%]">
               <p className="font-semibold">Student IDN: </p>
-              <p className="font-18">{student.sidn}</p>
+              <p className="font-18">{report?.sidn}</p>
             </div>
 
             <div className="w-[50%]">
@@ -135,15 +135,19 @@ function ReportTemplate({ report, student}) {
                     <tr>
                       {" "}
                       <th className="p-1 border">SUBJECT</th>
-                      {
-                 report.school.test_types?.sort((a,b)=>a.code.localeCompare(b.code)).map((ts)=>
-                    <th scope="col" className="px-6 py-3 uppercase" title={ts.name}>
-                  {ts.code}
-                </th>
-                  )
-                }
-                  <th className="p-1 border">TOTAL</th>
-                  <th className="p-1 border">GRADE</th>
+                      {report.school.test_types
+                        ?.sort((a, b) => a.code.localeCompare(b.code))
+                        .map((ts) => (
+                          <th
+                            scope="col"
+                            className="px-6 py-3 uppercase"
+                            title={ts.name}
+                          >
+                            {ts.code}
+                          </th>
+                        ))}
+                      <th className="p-1 border">TOTAL</th>
+                      <th className="p-1 border">GRADE</th>
                     </tr>
                   </thead>
                   <tbody className="">
@@ -225,7 +229,7 @@ function ReportTemplate({ report, student}) {
             </div>
           </div>
 
-          <div className="flex flex-col items-center mt-10">
+          <div className="flex  items-center justify-between mt-10">
             <div className="flex flex-col items-center w-xs">
               <img
                 src={`/images/signature.png`}
@@ -236,14 +240,17 @@ function ReportTemplate({ report, student}) {
               <p className="font-semibold">
                 {report.school.user.first_name} {report.school.user.last_name}
               </p>
-              <p className="m-0">
-                {" "}
-                <span className="">
-                  {report.class?.name.includes("seconday")
-                    ? "Principle"
-                    : "Head Teacher"}
-                </span>
+              <p className="m-0 text-sm">
+                Authorized Signatory
               </p>
+            </div>
+            <div className="p-[2px]">
+              <QRCode
+                value={`https://schoolmummy.com/verify-report/${report?.id}`}
+                size={100}
+                fgColor="#000000"
+                bgColor="#ffffff"
+              />
             </div>
           </div>
         </div>
