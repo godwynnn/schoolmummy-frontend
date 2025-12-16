@@ -6,7 +6,7 @@ import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
 import { submitRequest } from "../../../utils/submitRequest";
 
-export default function TopicForm({ classProfile, schoolProfile, setSchoolProfile, lesson , topic = null}) {
+export default function TopicForm({ classProfile, schoolProfile, setLesson, lesson , topic = null}) {
   const { setModalStatus } = useModalContext();
   const { isLoading, setIsLoading } = useLoadingContext();
   /* ---------------------------------------
@@ -43,15 +43,13 @@ export default function TopicForm({ classProfile, schoolProfile, setSchoolProfil
           toast.error(res.error || "Something went wrong");
           return;
         }
-
-        setSchoolProfile(res.profile);
-
+        setLesson(res.data);
         toast.success(`Topic ${topic ? "updated" : "created"} successfully`);
         setModalStatus({ isOpen: false });
       },
 
       onError: (err) => {
-        toast.error(err.error || "An error occurred");
+        toast.error(err.error || String(err) || "An error occurred");
       },
     });
   };

@@ -19,8 +19,8 @@ import TopicForm from "./TopicForm";
 
 export default function TopicItem({
   lesson,
+  setLesson,
   schoolProfile,
-  setSchoolProfile,
   classProfile,
   topic,
   topicProgress,
@@ -124,7 +124,7 @@ export default function TopicItem({
                         classProfile={classProfile}
                         schoolProfile={schoolProfile}
                         topic={topic}
-                        setSchoolProfile={setSchoolProfile}
+                        setLesson={setLesson}
                       />
                     ),
                     title: "Edit Topic",

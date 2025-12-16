@@ -10,7 +10,8 @@ export default function LessonsDropdown({
   schoolProfile,
   setSchoolProfile,
   classProfile,
-  setLesson,
+  lessons,
+  setLessonId,
   isAdmin,
 }) {
   const { setModalStatus } = useModalContext();
@@ -36,12 +37,12 @@ export default function LessonsDropdown({
                 <p className="text-xs font-semibold text-gray-600">Lessons</p>
                 <div className="mt-5">
                   <ul>
-                    {classProfile.school_class.lessons != null ? (
-                      classProfile.school_class.lessons.length ? (
-                        classProfile.school_class.lessons.map((lesson) => (
+                    {lessons != null ? (
+                      lessons.length ? (
+                        lessons.map((lesson) => (
                           <li
                             onClick={() => {
-                              setLesson(lesson.id);
+                              setLessonId(lesson.id);
                               setActiveLessonTitle(lesson.title);
                               close();
                             }}

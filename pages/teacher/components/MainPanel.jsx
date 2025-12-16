@@ -1,26 +1,27 @@
 // MainPanel.jsx
 import { Check } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useOutletContext } from "react-router-dom";
 import MediaGrid from "../../../components/MediaGrid";
 import { useUserContext } from "../../../contexts/UserContext";
 
 export default function MainPanel({
   lessonId,
+  lesson,
+  setLesson,
   activeTab,
   activeTopic,
   activeModule,
   markCompleted,
-  classroom,
   moduleProgress,
   isModuleDone,
   ENDPOINT,
 }) {
   const { user } = useUserContext();
-  const [lesson, setLesson] = useState();
+  const { classProfile } = useOutletContext();
 
-  useEffect(() => {
-    if (classroom) setLesson(classroom.lessons.find((l) => l.id == lessonId));
-  }, [classroom, lessonId]);
+  // useEffect(() => {
+  //   if (classProfile.school_class) setLesson(classProfile.school_class?.lessons.find((l) => l.id == lessonId));
+  // }, [classProfile.school_class, lessonId]);
 
   if (activeTab === "overview") {
     return (
@@ -42,7 +43,7 @@ export default function MainPanel({
             <h3 className="font-medium mb-3">Attachments</h3>
             <div className="">
               <MediaGrid media={lesson.media} />
-               {/* {lesson.media.map((f) => (
+              {/* {lesson.media.map((f) => (
                 <RenderPreview key={f.id} fileUrl={ENDPOINT + f.file} />
               ))} */}
             </div>
@@ -64,8 +65,8 @@ export default function MainPanel({
           <section className="mb-6">
             <h3 className="font-medium mb-3">Attachments</h3>
             <div className="">
-             <MediaGrid media={activeTopic.media} />
-               {/* {lesson.media.map((f) => (
+              <MediaGrid media={activeTopic.media} />
+              {/* {lesson.media.map((f) => (
                 <RenderPreview key={f.id} fileUrl={ENDPOINT + f.file} />
               ))} */}
             </div>
@@ -113,14 +114,14 @@ export default function MainPanel({
             <h3 className="font-medium mb-3">Attachments / Media</h3>
             <div className="">
               <MediaGrid media={activeModule.media} />
-               {/* {lesson.media.map((f) => (
+              {/* {lesson.media.map((f) => (
                 <RenderPreview key={f.id} fileUrl={ENDPOINT + f.file} />
               ))} */}
             </div>
           </section>
         )}
 
-        {classroom.user.id !== user.id && (
+        {classProfile.school_class?.user.id !== user.id && (
           <button
             onClick={() => markCompleted(activeModule.id)}
             disabled={moduleCompleted} // ✅ disables if already completed

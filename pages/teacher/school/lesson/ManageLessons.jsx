@@ -4,7 +4,9 @@ import { useOutletContext } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import Button from "../../../../components/Button";
 import CircularLoading from "../../../../components/CircularLoading";
+import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../contexts/ModalContext";
+import { submitRequest } from "../../../../utils/submitRequest";
 import LessonForm from "../../components/LessonForm";
 import TeacherLesson from "./TeacherLesson";
 
@@ -12,17 +14,39 @@ export default function ManageLessons() {
   const { schoolProfile, setSchoolProfile, classProfile } = useOutletContext();
   const { ref, width } = useResizeObserver();
   const { setModalStatus } = useModalContext();
-  const [lessonId, setLessonId] = useState(
-    classProfile?.school_class?.lessons?.[0]?.id
-  );
-
+  const [lessonId, setLessonId] = useState();
+  const [lessons, setLessons] = useState();
+  const [lesson, setLesson] = useState();
+  const { setIsLoading } = useLoadingContext();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    classProfile &&
-      !lessonId &&
-      setLessonId(classProfile?.school_class?.lessons?.[0]?.id);
-  }, [classProfile]);
+    lessons && setLesson(lessons?.[0]);
+  }, [lessons]);
+
+  const getLessons = async (id) => {
+    submitRequest({
+      url: "/teacher/school/lessons",
+      method: "GET",
+      params: {
+        lesson_id: id ? id : "",
+        school_class_id: classProfile.school_class.id,
+      },
+      onSuccess: (res) => {
+        if (res.status == "success") {
+          id ? setLesson(res.data) : setLessons(() => res.data);
+        }
+      },
+    });
+  };
+
+  useEffect(() => {
+    getLessons();
+  }, []);
+
+  useEffect(() => {
+    getLessons(lessonId);
+  }, [lessonId]);
 
   return schoolProfile != null ? (
     <section className="" ref={ref}>
@@ -53,45 +77,51 @@ export default function ManageLessons() {
             </div>
           </div>
 
-          {classProfile.school_class?.lessons?.length && lessonId ? (
-            <div>
-              <TeacherLesson
-                classProfile={classProfile}
-                setMobileOpen={setMobileOpen}
-                mobileOpen={mobileOpen}
-                schoolProfile={schoolProfile}
-                lessonId={lessonId}
-                setLessonId={setLessonId}
-                setSchoolProfile={setSchoolProfile}
-              />
-            </div>
-          ) : (
-            <div className="p-2">
-              <div className="mt-5 p-10 rounded-2xl border border-neutral-100 text-center flex flex-col items-center gap-2">
-                <p className="text-sm">
-                  You have not added any lessons yet. Click on the button below
-                  to add.
-                </p>
-
-                <Button
-                  onClick={() =>
-                    setModalStatus(() => ({
-                      isOpen: true,
-                      content: (
-                        <LessonForm
-                          classProfile={classProfile}
-                          schoolProfile={schoolProfile}
-                          setSchoolProfile={setSchoolProfile}
-                        />
-                      ),
-                      title: "Add Lesson",
-                    }))
-                  }
-                  text={"Add Lesson"}
-                  Icon={PlusCircleIcon}
+          {lessons != null ? (
+            lessons?.length && lesson ? (
+              <div>
+                <TeacherLesson
+                  lessons={lessons}
+                  classProfile={classProfile}
+                  setMobileOpen={setMobileOpen}
+                  mobileOpen={mobileOpen}
+                  schoolProfile={schoolProfile}
+                  lesson={lesson}
+                  setLesson={setLesson}
+                  setLessonId={setLessonId}
+                  setSchoolProfile={setSchoolProfile}
                 />
               </div>
-            </div>
+            ) : (
+              <div className="p-2">
+                <div className="mt-5 p-10 rounded-2xl border border-neutral-100 text-center flex flex-col items-center gap-2">
+                  <p className="text-sm">
+                    You have not added any lessons yet. Click on the button
+                    below to add.
+                  </p>
+
+                  <Button
+                    onClick={() =>
+                      setModalStatus(() => ({
+                        isOpen: true,
+                        content: (
+                          <LessonForm
+                            classProfile={classProfile}
+                            schoolProfile={schoolProfile}
+                            setSchoolProfile={setSchoolProfile}
+                          />
+                        ),
+                        title: "Add Lesson",
+                      }))
+                    }
+                    text={"Add Lesson"}
+                    Icon={PlusCircleIcon}
+                  />
+                </div>
+              </div>
+            )
+          ) : (
+            <CircularLoading />
           )}
         </section>
       </div>

@@ -17,7 +17,9 @@ export default function TeacherLesson({
   schoolProfile,
   classProfile,
   setSchoolProfile,
-  lessonId,
+  lesson,
+  lessons,
+  setLesson,
   setLessonId,
   mobileOpen,
   setMobileOpen,
@@ -26,16 +28,17 @@ export default function TeacherLesson({
   const { setModalStatus } = useModalContext();
 
   const [profile, setProfile] = useState(null);
-  const [lesson, setLesson] = useState();
+  // const [lesson, setLesson] = useState();
   const [topics, setTopics] = useState([]);
+  
 
-  useEffect(() => {
-    if (classProfile.school_class)
-      setLesson(
-        classProfile.school_class.lessons.find((l) => l.id == lessonId) ||
-          classProfile.school_class.lessons?.[0]
-      );
-  }, [classProfile.school_class, lessonId]);
+  // useEffect(() => {
+  //   if (classProfile.school_class)
+  //     setLesson(
+  //       classProfile.school_class.lessons.find((l) => l.id == lessonId) ||
+  //         classProfile.school_class.lessons?.[0]
+  //     );
+  // }, [classProfile.school_class, lessonId]);
 
   // navigation state (same shape as StudentLesson)
   const [activeTab, setActiveTab] = useState("overview"); // overview | topic | module
@@ -59,6 +62,8 @@ export default function TeacherLesson({
 
   // initial load: keep topics in sync with incoming lesson
   useEffect(() => {
+    console.log(lesson?.topics)
+    console.log(lesson)
     setTopics(lesson?.topics || []);
     // reset collapse map when topics change (keep them collapsed by default)
     setCollapsedTopics(
@@ -216,14 +221,15 @@ export default function TeacherLesson({
     setLightboxImage(fileUrl);
     setLightboxOpen(true);
   };
-  console.log(lesson);
   return (
     <div className="flex min-h-screen">
       {lesson != null ? (
         <>
           <Sidebar
             setLessonId={setLessonId}
-            lessonId={lessonId}
+            lesson = {lesson}
+            lessons={lessons}
+            setLesson = {setLesson}
             schoolProfile={schoolProfile}
             setSchoolProfile={setSchoolProfile}
             topics={topics}
@@ -249,7 +255,8 @@ export default function TeacherLesson({
               schoolProfile={schoolProfile}
               classProfile={classProfile}
               setSchoolProfile={setSchoolProfile}
-              lessonId={lessonId}
+              lesson = {lesson}
+              setlesson = {setLesson}
               activeTab={activeTab}
               activeTopic={activeTopic}
               activeModule={activeModule}

@@ -1,7 +1,7 @@
 // TeacherMainPanel.jsx
 import { Dropdown, DropdownItem } from "flowbite-react";
 import { Delete, File, FilePlus2, MoreVertical } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useOutletContext } from "react-router-dom";
 import { useModalContext } from "../../../contexts/ModalContext";
 import MainPanel from "./MainPanel"; // reuse student MainPanel for content rendering
 import MediaForm from "./MediaForm";
@@ -19,6 +19,8 @@ export default function TeacherMainPanel({
   lessonId,
   activeTab,
   activeTopic,
+  lesson,
+  setLesson,
   activeModule,
   onEditTopic,
   onAddModule,
@@ -27,19 +29,16 @@ export default function TeacherMainPanel({
   showLightbox,
   markCompleted,
   moduleProgress,
-  schoolProfile,
-  setSchoolProfile,
-  classProfile,
   isModuleDone,
   ENDPOINT,
 }) {
   // For topic view -> show actions in a top bar
   const { setModalStatus } = useModalContext();
-  const [lesson, setLesson] = useState();
+  const { schoolProfile, classProfile, setSchoolProfile } = useOutletContext();
 
-  useEffect(() => {
-    if (classProfile.school_class) setLesson(classProfile.school_class?.lessons.find((l) => l.id == lessonId));
-  }, [classProfile.school_class, lessonId]);
+  // useEffect(() => {
+  //   if (classProfile.school_class) setLesson(classProfile.school_class?.lessons.find((l) => l.id == lessonId));
+  // }, [classProfile.school_class, lessonId]);
 
   if (activeTab === "topic" && activeTopic) {
     return (
@@ -47,6 +46,8 @@ export default function TeacherMainPanel({
         <div className="mt-4 p-2">
           <MainPanel
             lessonId={lessonId}
+            lesson={lesson}
+            setLesson={setLesson}
             activeTab={activeTab}
             activeTopic={activeTopic}
             activeModule={activeModule}
@@ -122,7 +123,8 @@ export default function TeacherMainPanel({
                   setConfirmStatus(() => ({
                     onAccept: submitDeleteClassroom,
                     isOpen: true,
-                    title: "Are you sure you want to delete this schoolProfile?",
+                    title:
+                      "Are you sure you want to delete this schoolProfile?",
                     message: (
                       <p>
                         This topic will be permanently deleted. This action
@@ -143,6 +145,8 @@ export default function TeacherMainPanel({
         <div className="p-2">
           <MainPanel
             lessonId={lessonId}
+            lesson={lesson}
+            setLesson={setLesson}
             activeTab={activeTab}
             activeTopic={activeTopic}
             activeModule={activeModule}
@@ -160,6 +164,8 @@ export default function TeacherMainPanel({
   return (
     <div className="mt-4 p-2">
       <MainPanel
+        lesson={lesson}
+        setLesson={setLesson}
         lessonId={lessonId}
         activeTab={activeTab}
         activeTopic={activeTopic}

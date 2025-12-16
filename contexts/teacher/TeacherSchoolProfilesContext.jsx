@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { GET } from "../../utils/request";
+import { submitRequest } from "../../utils/submitRequest";
 import { useUserContext } from "../UserContext";
 
 const TeacherSchoolProfilesContext = createContext();
@@ -10,10 +10,14 @@ export const TeacherSchoolProfilesContextProvider = ({ children }) => {
   const [schoolProfiles, setTeacherSchoolProfiles] = useState(null);
 
   const getTeacherSchoolProfiles = async () => {
-    GET({ url: "/teacher/school-profiles" }).then((response) => {
-      if (response.status == "success") {
-        setTeacherSchoolProfiles(() => response.profiles);
-      }
+    submitRequest({
+      url: "/teacher/school-profiles",
+      method: "GET",
+      onSuccess: (res) => {
+        if (res.status == "success") {
+          setTeacherSchoolProfiles(() => res.profiles);
+        }
+      },
     });
   };
 

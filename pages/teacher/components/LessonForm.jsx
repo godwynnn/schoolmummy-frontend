@@ -6,9 +6,10 @@ import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
 import { submitRequest } from "../../../utils/submitRequest";
 
-export default function LessonForm({ schoolProfile, classProfile, setSchoolProfile, lesson }) {
+export default function LessonForm({ schoolProfile, classProfile, setLesson, lesson }) {
   const { setModalStatus } = useModalContext();
   const { isLoading, setIsLoading } = useLoadingContext();
+  // const {schoolProfile, classProfile, setLesson} = useOutletContext()
 
   /* ---------------------------------------
    * FORM STATE
@@ -44,8 +45,7 @@ export default function LessonForm({ schoolProfile, classProfile, setSchoolProfi
           toast.error(res.error || "Something went wrong");
           return;
         }
-        console.log(res.profile)
-        setSchoolProfile(res.profile);
+        setLesson(res.data);
 
         toast.success(`Lesson ${lesson ? "updated" : "created"} successfully`);
         setModalStatus({ isOpen: false });
