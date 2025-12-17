@@ -20,6 +20,7 @@ import {
 } from "../../../../src/services/questionService";
 import { submitRequest } from "../../../../utils/submitRequest";
 import Input from "../../../../components/Input";
+let ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 export default function QuestionBank({ testId }) {
   // console.log(testId)
@@ -30,7 +31,7 @@ export default function QuestionBank({ testId }) {
   const [newQuestion, setNewQuestion] = useState({
     title: "",
     options: Array(4).fill(''),
-    answer:""
+    answer: ""
   });
   const [aiForm, setAiForm] = useState({
     topics: [],
@@ -52,10 +53,12 @@ export default function QuestionBank({ testId }) {
   useLayoutEffect(() => {
     const load = async () => {
       const data = await fetchQuestions(testId);
-      
+
       setQuestions(data.data.questions);
-      setNewQuestion({...newQuestion,
-        options:Array(data.data.no_of_options_per_questions).fill('')})
+      setNewQuestion({
+        ...newQuestion,
+        options: Array(data.data.no_of_options_per_questions).fill('')
+      })
     };
     load();
   }, [testId]);
@@ -86,10 +89,10 @@ export default function QuestionBank({ testId }) {
 
   // --- Manual Save ---
   const handleSaveManual = async () => {
-    if (newQuestion.title.length == 0){
+    if (newQuestion.title.length == 0) {
       showToast("Title field can't be empty");
       return
-      
+
     }
     // console.log(newQuestion)
     // if (!newQuestion.text.trim()) return;
@@ -101,7 +104,7 @@ export default function QuestionBank({ testId }) {
     setNewQuestion({
       title: "",
       options: Array(4).fill(''),
-      answer:''
+      answer: ''
     });
     showToast("✅ Question saved successfully");
     // window.location.reload();
@@ -111,31 +114,46 @@ export default function QuestionBank({ testId }) {
   // --- AI Generation ---
   const handleGenerateAI = async () => {
     setIsGenerating(true);
+    const csrftoken = localStorage.getItem("csrfToken");
+ 
     try {
-      // const mockQuestions = Array.from({ length: aiForm.numQuestions }).map((_, i) => ({
-      //   text: `AI Generated Question ${i + 1} - ${aiForm.topics.join(", ")}`,
-      //   options: [
-      //     { title: "Option A", is_correct: false },
-      //     { title: "Option B", is_correct: true },
-      //     { title: "Option C", is_correct: false },
-      //     { title: "Option D", is_correct: false },
-      //   ],
+
+      // fetch(`${ENDPOINT}/cbt/question/ai/${params.id}`, {
+      //   method: 'POST',
+      //   credentials: 'include', // ✅ equivalent to withCredentials: true
+      //   headers: {
+      //     'Content-Type': 'application/json',
+      //     "X-CSRFToken": csrftoken,
+      //   },
+      //   body: JSON.stringify(aiForm),
+      // }).then(async (response) => {
+      //   const reader = response.body.getReader();
+      //   const decoder = new TextDecoder();
+
+      //   let result = '';
+
+      //   while (true) {
+      //     const { done, value } = await reader.read();
+      //     if (done) break;
+
+      //     const chunk = decoder.decode(value, { stream: true });
+      //     // console.log('Chunk:', chunk); // ✅ you will see logs
+      //     result += chunk;
+      //   }
+
+      //   // ✅ parse accumulated string
+      //   return JSON.parse(result);
+      // }).then((data => {
+      //   console.log(data)
       // }));
 
-      // const saved = [];
-      // for (const q of mockQuestions) {
-      //   const created = await createAIQuestion(testId, q.text, q.options);
-      //   saved.push({ ...created, options: q.options }); // preserve options for reveal later
-      // }
 
-      // But hide them initially
-      // const cleaned = saved.map((q) => ({ ...q, showOptions: false }));
-      // setQuestions((prev) => [...prev, ...cleaned]);
       submitRequest({
         url: `/cbt/question/ai/${params.id}`,
         method: 'POST',
         data: aiForm,
         onSuccess: (response) => {
+          console.log(response)
           if (response.status === 'success') {
             setMode("default");
             showToast(`✅ Generated ${aiForm.numQuestions} AI questions`);
@@ -154,7 +172,8 @@ export default function QuestionBank({ testId }) {
     } catch (err) {
       console.error("AI generation failed:", err);
       showToast("❌ Failed to generate questions");
-    } 
+    }
+
     // finally {
     //   setIsGenerating(false);
     // }
@@ -172,7 +191,7 @@ export default function QuestionBank({ testId }) {
     const updated = await updateQuestion(editQuestion.id, editQuestion);
     console.log(updated)
     setQuestions((prev) =>
-      prev.map((q) => (q.id === editQuestion.id ? { ...updated.data} : q))
+      prev.map((q) => (q.id === editQuestion.id ? { ...updated.data } : q))
     );
 
     setEditingId(null);
@@ -297,11 +316,11 @@ export default function QuestionBank({ testId }) {
 
               <div>
                 {/* <label className="font-medium text-sm sm:text-base">Describe the exam</label> */}
-                <Input label={'Describe the exam'} 
-                name={'Description'}
-                value={aiForm.description}
-                onChange={(v) => setAiForm((f) => ({ ...f, description: v }))}
-                type={'textarea'} aiAssist/>
+                <Input label={'Describe the exam'}
+                  name={'Description'}
+                  value={aiForm.description}
+                  onChange={(v) => setAiForm((f) => ({ ...f, description: v }))}
+                  type={'textarea'} aiAssist />
                 {/* <textarea
                   rows={3}
                   className="w-full mt-1 border border-purple-200 rounded-lg px-3 py-2"
@@ -333,7 +352,7 @@ export default function QuestionBank({ testId }) {
                   className="flex items-center justify-center px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition"
                 >
                   {isGenerating ? <Loader2 className="w-5 h-5 animate-spin mr-2" />
-                   : <Brain className="w-5 h-5 mr-2" />
+                    : <Brain className="w-5 h-5 mr-2" />
                   }
                   Generate
                 </button>
@@ -367,35 +386,36 @@ export default function QuestionBank({ testId }) {
             <div className="mt-4 space-y-3">
               {newQuestion.options.map((opt, i) => {
                 // console.log(opt);
-               return (
-                <div key={i} className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3">
-                  <input
-                    type="text"
-                    placeholder={`Option ${String.fromCharCode(65 + i)}`}
-                    onChange={(e) => {
-                      const updated = [...newQuestion.options];
-                      updated[i] = e.target.value;
-                      setNewQuestion({ ...newQuestion, options: updated });
-                    }}
-                    className="flex-1 border border-teal-200 rounded-lg px-3 py-2 text-sm sm:text-base w-full"
-                  />
-                  <label className="flex items-center gap-1 text-xs sm:text-sm">
+                return (
+                  <div key={i} className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3">
                     <input
-                      type="checkbox"
-                      checked={(opt !=="" && opt == newQuestion.answer)?true:false }
-                      
+                      type="text"
+                      placeholder={`Option ${String.fromCharCode(65 + i)}`}
                       onChange={(e) => {
-                        // console.log(e.target.value)
-                        // const updated = [...newQuestion.options];
-                        // updated[i].answer = e.target.value;
-                        setNewQuestion({ ...newQuestion, answer: e.target.value });
+                        const updated = [...newQuestion.options];
+                        updated[i] = e.target.value;
+                        setNewQuestion({ ...newQuestion, options: updated });
                       }}
-                      value={opt}
+                      className="flex-1 border border-teal-200 rounded-lg px-3 py-2 text-sm sm:text-base w-full"
                     />
-                    Correct
-                  </label>
-                </div>
-              )})}
+                    <label className="flex items-center gap-1 text-xs sm:text-sm">
+                      <input
+                        type="checkbox"
+                        checked={(opt !== "" && opt == newQuestion.answer) ? true : false}
+
+                        onChange={(e) => {
+                          // console.log(e.target.value)
+                          // const updated = [...newQuestion.options];
+                          // updated[i].answer = e.target.value;
+                          setNewQuestion({ ...newQuestion, answer: e.target.value });
+                        }}
+                        value={opt}
+                      />
+                      Correct
+                    </label>
+                  </div>
+                )
+              })}
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 mt-5">
@@ -430,7 +450,7 @@ export default function QuestionBank({ testId }) {
           return (
             <div
               key={q.id}
-              onClick={() => 
+              onClick={() =>
                 // q.generated_by_ai && 
                 toggleAIExpand(q.id)}
               className={`relative bg-white border border-teal-100 p-4 sm:p-5 rounded-xl shadow-sm overflow-hidden cursor-pointer ${q.aiGenerated ? "hover:bg-gray-50 transition" : ""
@@ -474,7 +494,7 @@ export default function QuestionBank({ testId }) {
                         <label className="flex items-center gap-1 text-xs sm:text-sm">
                           <input
                             type="checkbox"
-                            checked={opt == editQuestion.answer?true:false}
+                            checked={opt == editQuestion.answer ? true : false}
                             value={opt}
                             onChange={(e) => {
                               // console.log(opt,editQuestion.answer,e.target.value)

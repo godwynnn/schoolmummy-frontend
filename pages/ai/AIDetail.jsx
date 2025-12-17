@@ -140,6 +140,8 @@ function AIDetail() {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
+
+  
   useEffect(() => {
     // console.log(state)
     if (state?.new_chat) return;
