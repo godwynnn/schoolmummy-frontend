@@ -156,6 +156,7 @@ export default function ManageReports() {
                       academic_cycle={selectedAcademicCycle}
                       setScores={setScores}
                       schoolProfile={schoolProfile}
+                      classProfile={classProfile}
                     />
                   ),
                   title: `Add ${
@@ -185,29 +186,29 @@ export default function ManageReports() {
         </div>
 
         {selectedSubject && selectedAcademicCycle ? (
-          <div className="relative overflow-x-auto shadow-md sm:rounded-lg mt-10">
+          <div className="relative overflow-x-auto shadow-md sm:rounded-lg mt-10 pb-2">
             <table className="w-full text-sm text-left rtl:text-right text-gray-500">
               <thead className="text-xs text-gray-700 uppercase bg-gray-50  ">
                 <tr>
-                  <th scope="col" className="p-1 md:px-6 py-3">
+                  <th scope="col" className="p-1 md:px-2 py-2">
                     Name
                   </th>
                   {schoolProfile.school.test_types
                     ?.sort((a, b) => a.code.localeCompare(b.code))
                     .map((ts) => (
-                      <th scope="col" className="p-1 md:px-6 py-3" title={ts.name}>
+                      <th scope="col" className="p-1 md:px-2 py-2" title={ts.name}>
                         {ts.code}
                       </th>
                     ))}
-                  <th scope="col" className="p-1 md:px-6 py-3">
+                  <th scope="col" className="p-1 md:px-2 py-2">
                     Total
                   </th>
-                  {/* <th scope="col" className="p-1 md:px-6 py-3">
-                    Action
-                  </th> */}
+                  <th scope="col" className="p-1 md:px-2 py-2">
+                    Grade
+                  </th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="">
                 {filteredScores?.length > 0 ? (
                   filteredScores.map((score, _) => (
                     <ScoreItem

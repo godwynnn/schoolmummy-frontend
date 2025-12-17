@@ -13,22 +13,17 @@ import { useUserContext } from "../../contexts/UserContext";
 
 function Report() {
   const { user, setUser } = useUserContext();
-  const { reports, setReports } = useReportsContext();
+  const { reports } = useReportsContext();
   const [report, setReport] = useState(null);
   const params = useParams();
   const reportId = params.id;
-  const [attachPinForm, setAttachPinForm] = useState({
-    pin: "",
-    report_id: reportId,
-  });
-
   const { setIsLoading } = useLoadingContext();
 
-  document.title = `${report?.school_class?.name || report?.classroom.name || ""} Report - SchoolMummy`;
+  document.title = `${report?.school_class?.name || report?.classroom?.name || ""} Report - SchoolMummy`;
 
   useEffect(() => {
     if (reports) {
-      setReport(() => reports.filter((report, _) => report.id == reportId)[0]);
+      setReport(() => reports.find((report, _) => report.id == reportId) || '');
     }
   }, [reports]);
 

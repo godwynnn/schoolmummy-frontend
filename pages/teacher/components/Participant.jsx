@@ -9,7 +9,7 @@ import { ENDPOINT } from "../../../utils/env";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
-function Participant({ participant, profile, isAdmin, isTeacher, showMenu }) {
+function Participant({ participant, profile, isAdmin, isTeacher, showMenu, classProfile, schoolProfile }) {
   const { setSnackBarContext } = useSnackBarContext();
   const { setIsLoading } = useLoadingContext();
   const { user } = useUserContext();
@@ -36,11 +36,11 @@ function Participant({ participant, profile, isAdmin, isTeacher, showMenu }) {
   };
 
   return (
-    <div className="p-2 hover:bg-gray-50 flex justify-between items-center transition-colors duration-150 rounded-md">
+    <div className="p-2 hover:bg-gray-100 flex justify-between items-center transition-colors duration-150 rounded-md">
       {/* PARTICIPANT INFO */}
       <Link
         className="flex-1"
-        to={isTeacher ? false : `/teacher-workspace/school/${profile.school.id}/class/${profile.class_profile.school_class.id}/student/profile/${profile.user.id}`}
+        to={isTeacher ? false : `/teacher-workspace/school/${schoolProfile.id}/class/${classProfile.id}/student/profile/${profile.user.id}`}
       >
         <div className="flex flex-row items-center gap-3">
           <div className="relative">
@@ -63,10 +63,10 @@ function Participant({ participant, profile, isAdmin, isTeacher, showMenu }) {
             <p className="font-medium text-sm text-gray-800 truncate">
               {(profile?.user || participant)?.first_name}{" "}
               {(profile?.user || participant)?.last_name}{" "}
-              {(isAdmin || isTeacher) && <CustomBadge text="Teacher" />}
-              {(profile?.user || participant)?.id == user.id && (
+          
+              {(profile?.user || participant)?.id == user.id ? (
                 <CustomBadge text="You" />
-              )}
+              ): (isAdmin || isTeacher) && <CustomBadge text="Teacher" />}
             </p>
 
             {profile?.department && (

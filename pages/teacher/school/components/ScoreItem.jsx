@@ -1,6 +1,4 @@
 import { useEffect, useState } from "react";
-import { useConfirmContext } from "../../../../contexts/ConfirmDialogContext";
-import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../contexts/ModalContext";
 import EditScore from "./EditScore";
 
@@ -8,31 +6,44 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function ScoreItem({ score, setScores, schoolProfile }) {
   const { setModalStatus } = useModalContext();
-  const { setConfirmStatus } = useConfirmContext();
-  const { setIsLoading } = useLoadingContext();
-  const  [scoreArray, setScoreArry] = useState([])
+  const [scoreArray, setScoreArry] = useState([]);
 
-    useEffect(() => {
-      let scores = []
-      Object.entries(score.scores).forEach((entry) => {
-        const [key, value] = entry;
-        scores.push({code:key,score:value})
-      });
-      setScoreArry(scores);
-    }, [score]);
-
+  useEffect(() => {
+    let scores = [];
+    Object.entries(score.scores).forEach((entry) => {
+      const [key, value] = entry;
+      scores.push({ code: key, score: value });
+    });
+    setScoreArry(scores);
+  }, [score]);
 
   return (
-    <tr className="bg-white border-b   border-gray-200 hover:bg-gray-50 :bg-gray-600 cursor-pointer"  onClick={() =>
-              setModalStatus(() => ({
-                isOpen: true,
-                content: <EditScore score={score} setScores={setScores} schoolProfile={schoolProfile} />,
-                title: `Edit ${schoolProfile.school.subjects.find((sb)=>sb.id == score.subject.id)?.name} Score`,
-              }))
-            }>
+    <tr
+      className="bg-white border-b group w-full  border-gray-200 hover:bg-gray-200 hover:border-2 hover:border-blue-400 cursor-pointer" title="Click to edit"
+      onClick={() =>
+        setModalStatus(() => ({
+          isOpen: true,
+          content: (
+            <EditScore
+              score={score}
+              setScores={setScores}
+              schoolProfile={schoolProfile}
+            />
+          ),
+          title: `Edit ${
+            schoolProfile.school.subjects.find(
+              (sb) => sb.id == score.subject.id
+            )?.name
+          } Score`,
+        }))
+      }
+    >
+      {/* <div className="absolute hidden group-hover:flex justify-center w-full h-full items-center">
+          <Edit size={15} className="text-gray-400" />
+      </div> */}
       <th
         scope="row"
-        className="flex items-center p-1 md:px-6 py-4 text-gray-900 whitespace-nowrap "
+        className="flex items-center p-1 md:px-2 py-2 text-gray-900 whitespace-nowrap "
       >
         <div className="flex items-center">
           <div className="shrink-0 hidden md:block">
@@ -55,13 +66,15 @@ function ScoreItem({ score, setScores, schoolProfile }) {
           </div>
         </div>
       </th>
-      {
-        scoreArray.map((score)=>  <td className="p-1 md:px-6 md:py-4 text-xs md:text-sm">{score.score}</td>)
-      }
-    
+      {scoreArray.map((score) => (
+        <td className="p-1 md:px-2 md:py-2 text-xs md:text-sm">
+          {score.score}
+        </td>
+      ))}
 
-      <td className="p-1 md:px-6 py-4">{score.total}</td>
-      {/* <td className="p-1 md:px-6 py-4">
+      <td className="p-1 md:px-2 py-2">{score.total}</td>
+      <td className="p-1 md:px-2 py-2">{score.grade}</td>
+      {/* <td className="p-1 md:px-2 py-2">
         <div className="hidden md:flex flex-row gap-2 items-center">
           <button
             onClick={() =>

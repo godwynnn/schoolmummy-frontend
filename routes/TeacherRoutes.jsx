@@ -12,8 +12,6 @@ import Apply from "../pages/students/Apply";
 import Chat from "../pages/students/Chat";
 import Dashboard from "../pages/students/Dashboard";
 import Mock from "../pages/students/mock/Mock";
-import Report from "../pages/students/Report";
-import Reports from "../pages/students/Reports";
 import SchoolInvitation from "../pages/students/school/schoolInvitation";
 import SelectSchool from "../pages/students/SelectSchool";
 import StudentProfile from "../pages/students/StudentProfile";
@@ -21,6 +19,8 @@ import AssignmentSubmissions from "../pages/teacher/assignment/components/Assign
 import EditAssignment from "../pages/teacher/assignment/components/EditAssignment";
 import SubmissionDetails from "../pages/teacher/assignment/components/SubmissionDetails";
 import TeacherAssignmentDetails from "../pages/teacher/assignment/components/TeacherAssignmentDetails";
+import Report from "../pages/teacher/Report";
+import Reports from "../pages/teacher/Reports";
 import ManageLessons from "../pages/teacher/school/lesson/ManageLessons";
 import ManageReports from "../pages/teacher/school/ManageReports";
 import Schools from "../pages/teacher/school/Schools";
@@ -35,10 +35,10 @@ export default (
     >
       <Route path="reports" element={<Reports />} />
       <Route path="mock" element={<Mock />} />
-      <Route path="report/:id" element={<Report />} />
       <Route path="school/:spid" element={<TeacherSchoolHOC />}>
         <Route path="class/:cpid">
-          <Route path="student/profile/:stcpid" element={<Student />} />
+          <Route path="student/report/:id" element={<Report />} />
+          <Route path="student/profile/:stid" element={<Student />} />
           <Route index element={<TeacherSchool />} />
           <Route path="manage">
             <Route path="reports" element={<ManageReports />} />

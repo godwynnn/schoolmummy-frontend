@@ -6,69 +6,55 @@ import {
   TabsHeader,
 } from "@material-tailwind/react";
 import { useEffect, useState } from "react";
-import { useParams, useSearchParams } from "react-router-dom";
+import { useOutletContext, useParams, useSearchParams } from "react-router-dom";
 import CircularLoading from "../../../components/CircularLoading";
-import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
-import { submitRequest } from "../../../utils/submitRequest";
 import StudentProfile from "./components/StudentProfile";
 import StudentReports from "./components/StudentReports";
 
 function Student() {
-  const { schools } = useSchoolsContext();
-  const [school, setSchool] = useState(null);
   const [studentProfile, setStudentProfile] = useState(null);
   const [reports, setReports] = useState(null);
-  const [campus, setCampus] = useState(false);
-
+  const {classProfile} = useOutletContext()
   const params = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
 
+  console.log(classProfile)
+
   const studentId = params.stid;
-  const schoolId = params.scid;
 
   // Get tab from URL or default to profile
   const tabFromUrl = searchParams.get("tab") || "profile";
   const [activeTab, setActiveTab] = useState(tabFromUrl || "profile");
 
-  useEffect(() => {
-    if (school && studentProfile) {
-      setCampus((_) =>
-        school.campuses.find((campus) => campus.id == studentProfile.campus)
-      );
-    }
-  }, [school, studentProfile]);
 
   useEffect(() => {
-    if (school && studentId) {
-      setStudentProfile(school.students.find((s) => s.user.id == studentId) || null);
+    if (classProfile && studentId) {
+      setStudentProfile(classProfile.students.find((s) => s.user.id == studentId) || null);
+      setReports(()=>classProfile.reports.filter((rp)=>rp.user.id == studentId))
     }
-  }, [school, studentId]);
 
-  useEffect(() => {
-    if (schools) {
-      setSchool(
-        schools.find((profile) => profile.id == schoolId) || null
-      );
-    }
-  }, [schools, schoolId]);
+    
+  }, [classProfile, studentId]);
 
-  useEffect(() => {
-    if (studentProfile) {
-      document.title = `${studentProfile?.user?.first_name} ${studentProfile?.user?.last_name} - SchoolMummy`;
 
-      submitRequest({
-        url: "/academy/student/reports",
-        method: "GET",
-        params: { student_id: studentId, school_id: schoolId },
-        onSuccess: (response) => {
-          if (response.reports) setReports(response.reports);
-        },
-        onError: () => {
-          setReports([]);
-        },
-      });
-    }
-  }, [studentProfile]);
+  // useEffect(() => {
+  //   if (studentProfile) {
+  //     document.title = `${studentProfile?.user?.first_name} ${studentProfile?.user?.last_name} - SchoolMummy`;
+
+  //     submitRequest({
+  //       url: "/teacher/school/student/reports",
+  //       method: "GET",
+  //       params: { student_id: studentId, school_id: classProfile.school.id },
+  //       onSuccess: (response) => {
+  //         if (response.reports) setReports(response.reports);
+  //       },
+  //       onError: (res) => {
+  //         toast.error(res.error)
+  //         setReports([]);
+  //       },
+  //     });
+  //   }
+  // }, [studentProfile]);
 
   // Keep tab in sync with URL
   useEffect(() => {
@@ -87,8 +73,6 @@ function Student() {
           studentProfile ? (
             <StudentProfile
               studentProfile={studentProfile}
-              school={school}
-              campus={campus}
             />
           ) : (
             <CircularLoading />
@@ -103,7 +87,6 @@ function Student() {
               <StudentReports
                 reports={reports}
                 studentProfile={studentProfile}
-                schoolId={schoolId}
               />
             ) : (
               <p>No reports to show</p>
@@ -113,7 +96,7 @@ function Student() {
           ),
       },
     ]);
-  }, [studentProfile, campus, reports]);
+  }, [studentProfile]);
 
   return (
     <Tabs value={activeTab} onChange={(val) => setActiveTab(val)}>

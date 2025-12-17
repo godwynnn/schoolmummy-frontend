@@ -21,8 +21,8 @@ function ReportTemplate({ report }) {
   };
 
   useEffect(() => {
-    if (report.school.logo) {
-      handleConvert(`${ENDPOINT + report.school.logo}`).then((result) => {
+    if (report.school?.logo) {
+      handleConvert(`${ENDPOINT + report.school?.logo}`).then((result) => {
         setBase64(() => result);
       });
     }
@@ -85,13 +85,13 @@ function ReportTemplate({ report }) {
           <div className="flex flex-col items-center">
             <img src={`${base64}`} alt="" style={{ width: "80px" }} />
             <p className="text-gray text-4xl font-semibold">
-              {report.school.name}
+              {report.school?.name}
             </p>
             <p className="text-gray text-xl font-semibold">
-              {report.campus.name}
+              {report?.campus?.name}
             </p>
-            <p className="text-xs font-semibold">{report.school.motto}</p>
-            <p className="text-xs">{report.school.location}</p>
+            <p className="text-xs font-semibold">{report.school?.motto}</p>
+            <p className="text-xs">{report.school?.location}</p>
           </div>
           <div className="mt-5">
             <p className="text-center font-semibold text-3xl">
@@ -116,10 +116,10 @@ function ReportTemplate({ report }) {
               <p className="font-semibold">Class:</p>
               <p className="font-18">{report.school_class.name}</p>
             </div>
-            <div className="w-[50%]">
+            {/* <div className="w-[50%]">
               <p className="font-semibold">Student IDN: </p>
               <p className="font-18">{report?.sidn}</p>
-            </div>
+            </div> */}
 
             <div className="w-[50%]">
               <p className="font-semibold">Term:</p>
@@ -135,7 +135,7 @@ function ReportTemplate({ report }) {
                     <tr>
                       {" "}
                       <th className="p-1 border">SUBJECT</th>
-                      {report.school.test_types
+                      {report.school?.test_types
                         ?.sort((a, b) => a.code.localeCompare(b.code))
                         .map((ts) => (
                           <th
@@ -238,7 +238,7 @@ function ReportTemplate({ report }) {
               />
               <hr className="border border-gray-900 w-full" />
               <p className="font-semibold">
-                {report.school.user.first_name} {report.school.user.last_name}
+                {report.school?.user.first_name} {report.school?.user.last_name}
               </p>
               <p className="m-0 text-sm">
                 Authorized Signatory

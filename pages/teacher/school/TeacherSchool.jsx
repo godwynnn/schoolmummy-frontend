@@ -81,7 +81,7 @@ export default function TeacherSchool() {
           value: "participants",
           Icon: Users2,
           content: (
-            <Participants profile={schoolProfile}/>
+            <Participants profile={schoolProfile} classProfile={classProfile} schoolProfile={schoolProfile}/>
           ),
         },
       ]);

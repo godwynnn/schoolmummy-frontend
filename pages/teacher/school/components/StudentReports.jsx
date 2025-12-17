@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import SearchInput from "../../../../components/SearchInput";
 import ReportItem from "./ReportItem";
 
-function StudentReports({ reports, studentProfile, schoolId }) {
+function StudentReports({ reports, studentProfile, }) {
   const [filteredReports, setFilteredReports] = useState(reports);
 
   useEffect(() => {
@@ -19,7 +19,7 @@ function StudentReports({ reports, studentProfile, schoolId }) {
       <div className="mt-10">
         {filteredReports?.length
           ? filteredReports.map((report, _) => (
-              <ReportItem key={report.id} report={report} studentProfile={studentProfile} schoolId={schoolId} />
+              <ReportItem key={report.id} report={report} studentProfile={studentProfile} />
             ))
           : ""}
       </div>

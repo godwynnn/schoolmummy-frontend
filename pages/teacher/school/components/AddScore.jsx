@@ -10,6 +10,7 @@ import toastMessage from "../../../../utils/toast";
 function AddScore({
   setScores,
   schoolProfile,
+  classProfile,
   subject,
   academic_cycle,
 }) {

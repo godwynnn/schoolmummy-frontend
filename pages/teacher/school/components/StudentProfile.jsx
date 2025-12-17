@@ -11,7 +11,7 @@ import toastMessage from "../../../../utils/toast";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
-function StudentProfile({ studentProfile, school, campus }) {
+function StudentProfile({ studentProfile}) {
   const { setSchools } = useSchoolsContext();
 
   const { setIsLoading } = useLoadingContext();
@@ -26,8 +26,7 @@ function StudentProfile({ studentProfile, school, campus }) {
       url: "/academy/students",
       data: {
         student_id: studentProfile.id,
-        school_id: school.id,
-        campus_id: campus.id,
+        school_id: studentProfile.school.id,
       },
       method:"DELETE",
       setIsLoading,
@@ -37,7 +36,7 @@ function StudentProfile({ studentProfile, school, campus }) {
             isOpen: true,
             message: "Student removed",
           }))
-          navigate(`/business/school/${school.id}`);
+          navigate(`/business/school/${studentProfile.school.id}`);
           setSchools(response.profiles)
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
@@ -92,12 +91,7 @@ function StudentProfile({ studentProfile, school, campus }) {
             <p className="font-semibold">Gender:</p>{" "}
             <p>{studentProfile?.user?.gender}</p>
           </div>
-          <div>
-            <Button
-              to={`/business/school/${school.id}/student/profile/edit/${studentProfile.user.id}`}
-              text={"Edit Student Profile"}
-            />
-          </div>
+        
         </div>
         <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize mt-5 bg-gray-50">
           <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
@@ -166,7 +160,7 @@ function StudentProfile({ studentProfile, school, campus }) {
                     message: (
                       <p>
                         This student will be removed from{" "}
-                        <strong>{school.name}</strong>
+                        <strong>{studentProfile.school.name}</strong>
                       </p>
                     ),
                     status: "danger",
