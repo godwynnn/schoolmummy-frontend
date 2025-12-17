@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import { useConfirmContext } from "../../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../contexts/ModalContext";
-import { submitRequest } from "../../../../utils/submitRequest";
-import toastMessage from "../../../../utils/toast";
 import EditScore from "./EditScore";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
@@ -13,31 +11,6 @@ function ScoreItem({ score, setScores, schoolProfile }) {
   const { setConfirmStatus } = useConfirmContext();
   const { setIsLoading } = useLoadingContext();
   const  [scoreArray, setScoreArry] = useState([])
-
-  const submitDeleteScoreForm = () => {
-    submitRequest({
-      url: "/teacher/school/scores",
-      method: "DELETE",
-      data: { id: score.id },
-      setIsLoading,
-      onSuccess: (response) => {
-        if (response["status"] == "success") {
-          toastMessage("success", "Score deleted successfully");
-          setScores((_) => response.scores);
-          setModalStatus(() => ({
-            isOpen: false,
-          }));
-        } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
-        }
-      },
-      onError: (error) => {
-        toastMessage("error", error);
-        setIsLoading(() => false);
-      },
-    });
-  };
-
 
     useEffect(() => {
       let scores = []
@@ -50,13 +23,19 @@ function ScoreItem({ score, setScores, schoolProfile }) {
 
 
   return (
-    <tr className="bg-white border-b   border-gray-200 hover:bg-gray-50 :bg-gray-600">
+    <tr className="bg-white border-b   border-gray-200 hover:bg-gray-50 :bg-gray-600 cursor-pointer"  onClick={() =>
+              setModalStatus(() => ({
+                isOpen: true,
+                content: <EditScore score={score} setScores={setScores} schoolProfile={schoolProfile} />,
+                title: `Edit ${schoolProfile.school.subjects.find((sb)=>sb.id == score.subject.id)?.name} Score`,
+              }))
+            }>
       <th
         scope="row"
-        className="flex items-center px-6 py-4 text-gray-900 whitespace-nowrap "
+        className="flex items-center p-1 md:px-6 py-4 text-gray-900 whitespace-nowrap "
       >
         <div className="flex items-center">
-          <div className="shrink-0">
+          <div className="shrink-0 hidden md:block">
             {score.student?.passport_photograph ? (
               <img
                 className="w-8 h-8 rounded-full"
@@ -69,25 +48,21 @@ function ScoreItem({ score, setScores, schoolProfile }) {
               </div>
             )}
           </div>
-          <div className="flex-1 min-w-0 ms-4">
-            <p className="text-sm font-medium text-gray-900 truncate ">
+          <div className="flex-1 ml-1">
+            <p className="text-xs md:text-sm font-medium text-gray-900 truncate ">
               {score.student.user.first_name} {score.student.user.last_name}
             </p>
-            {/* <p className="text-sm text-gray-500 truncate ">
-            {score.student.current_class.name}{" "}
-        
-          </p> */}
           </div>
         </div>
       </th>
       {
-        scoreArray.map((score)=>  <td className="px-6 py-4">{score.score}</td>)
+        scoreArray.map((score)=>  <td className="p-1 md:px-6 md:py-4 text-xs md:text-sm">{score.score}</td>)
       }
     
 
-      <td className="px-6 py-4">{score.total}</td>
-      <td className="px-6 py-4">
-        <div className=" flex flex-row gap-2 items-center">
+      <td className="p-1 md:px-6 py-4">{score.total}</td>
+      {/* <td className="p-1 md:px-6 py-4">
+        <div className="hidden md:flex flex-row gap-2 items-center">
           <button
             onClick={() =>
               setModalStatus(() => ({
@@ -115,7 +90,7 @@ function ScoreItem({ score, setScores, schoolProfile }) {
             Delete
           </button>
         </div>
-      </td>
+      </td> */}
     </tr>
   );
 }

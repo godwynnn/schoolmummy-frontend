@@ -24,6 +24,7 @@ import TeacherAssignmentDetails from "../pages/teacher/assignment/components/Tea
 import ManageLessons from "../pages/teacher/school/lesson/ManageLessons";
 import ManageReports from "../pages/teacher/school/ManageReports";
 import Schools from "../pages/teacher/school/Schools";
+import Student from "../pages/teacher/school/Student";
 import TeacherSchool from "../pages/teacher/school/TeacherSchool";
 
 export default (
@@ -37,6 +38,7 @@ export default (
       <Route path="report/:id" element={<Report />} />
       <Route path="school/:spid" element={<TeacherSchoolHOC />}>
         <Route path="class/:cpid">
+          <Route path="student/profile/:stcpid" element={<Student />} />
           <Route index element={<TeacherSchool />} />
           <Route path="manage">
             <Route path="reports" element={<ManageReports />} />

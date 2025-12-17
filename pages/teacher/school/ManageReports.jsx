@@ -1,5 +1,6 @@
-import { Plus } from "lucide-react";
+import { CloudOff, CloudUploadIcon, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useOutletContext } from "react-router-dom";
 import Button from "../../../components/Button";
 import CustomSelect from "../../../components/CustomSelect";
@@ -18,7 +19,7 @@ export default function ManageReports() {
   const { setIsLoading } = useLoadingContext();
   const { setModalStatus } = useModalContext();
   const [scores, setScores] = useState([]);
-  const { schoolProfile, classProfile} = useOutletContext();
+  const { schoolProfile, classProfile } = useOutletContext();
 
   useEffect(() => {
     if (selectedSubject && selectedAcademicCycle) {
@@ -46,6 +47,41 @@ export default function ManageReports() {
     }
   }, [selectedSubject, selectedAcademicCycle]);
 
+  const UpdateScoreStatus = () => {
+    if (selectedSubject && selectedAcademicCycle) {
+      submitRequest({
+        url: "/teacher/school/scores/update-publish-status",
+        method: "PUT",
+        setIsLoading,
+        data: {
+          publish_status:`${
+                filteredScores.find((sc) => !sc.is_published)
+                  ? "publish"
+                  : "unpublish"
+              }`,
+          academic_cycle_id: selectedAcademicCycle,
+          subject_id: selectedSubject,
+          school_class: classProfile?.school_class?.id,
+        },
+        onSuccess: (response) => {
+          if (response.status == "success") {
+            toast.success(`${
+                filteredScores.find((sc) => !sc.is_published)
+                  ? "Scores published"
+                  : "Scores unpublished"
+              }`)
+            setScores(response.scores);
+          }
+        },
+        onError: () => {
+          toast.error(
+            "Scores could not be updated. Try again later"
+          );
+        },
+      });
+    }
+  };
+
   useEffect(() => {
     setFilteredScores(() => scores);
   }, [scores]);
@@ -59,126 +95,145 @@ export default function ManageReports() {
         </p>
       </div>
       <div className="p-2 mt-5">
+        <div className="flex items-center md:justify-between gap-5 flex-col flex-wrap md:flex-row space-y-4 md:space-y-0 pb-4 ">
+          <div className="gap-2 grid grid-cols-2 w-full justify-between">
 
-      <div className="flex items-center md:justify-between gap-5 flex-col flex-wrap md:flex-row space-y-4 md:space-y-0 pb-4 ">
-        <div className="gap-2 grid md:grid-cols-2 flex-1 w-full md:w-auto">
-          <CustomSelect
-            options={schoolProfile.school.academic_cycles?.map((cycle) => ({
-              title: `${cycle.name} ${cycle.session.name}`,
-              value: cycle.id,
-            }))}
-            value={selectedAcademicCycle}
-            onChange={(value) => {
-              setSelectedAcademicCycle(() => value);
-            }}
-            label={`Select ${schoolProfile.school.academic_cycle || "terms"}`}
-            searchPlaceholder="Search Subjects"
-          />
-          <CustomSelect
-            options={classProfile.subjects?.map((subject) => ({
-              title: subject.name,
-              value: subject.id,
-            }))}
-            value={selectedSubject}
-            onChange={(value) => {
-              setSelectedSubject(() => value);
-            }}
-            label={"Select Subject"}
-            searchPlaceholder="Search Subjects"
-          />
+            <CustomSelect
+              options={schoolProfile.school.academic_cycles?.map((cycle) => ({
+                title: `${cycle.name} ${cycle.session.name}`,
+                value: cycle.id,
+              }))}
+              value={selectedAcademicCycle}
+              onChange={(value) => {
+                setSelectedAcademicCycle(() => value);
+              }}
+              label={`Select ${schoolProfile.school.academic_cycle || "terms"}`}
+              searchPlaceholder="Search Subjects"
+            />
+            <CustomSelect
+              options={classProfile.subjects?.map((subject) => ({
+                title: subject.name,
+                value: subject.id,
+              }))}
+              value={selectedSubject}
+              onChange={(value) => {
+                setSelectedSubject(() => value);
+              }}
+              label={"Select Subject"}
+              searchPlaceholder="Search Subjects"
+            />
+          </div>
+        </div>
+        <div className="flex md:flex-row flex-col items-center gap-1 justify-between">
+          <div className="relative w-full md:w-auto">
+            <label className="sr-only">Search</label>
+            <SearchInput
+              placeholder={"Search Scores"}
+              data={scores}
+              setter={setFilteredScores}
+              attributes={[
+                "first_name",
+                "last_name",
+                "ca",
+                "test",
+                "final_exam",
+                "mid_term_project",
+                "mid_term_exam",
+              ]}
+            />
+          </div>
+          <div className="flex gap-2 items-center justify-between">
+            <Button
+              disabled={!(selectedAcademicCycle && selectedSubject)}
+              text={"Add Score"}
+              Icon={Plus}
+              onClick={() =>
+                setModalStatus(() => ({
+                  isOpen: true,
+                  content: (
+                    <AddScore
+                      subject={selectedSubject}
+                      academic_cycle={selectedAcademicCycle}
+                      setScores={setScores}
+                      schoolProfile={schoolProfile}
+                    />
+                  ),
+                  title: `Add ${
+                    schoolProfile.school.subjects.find(
+                      (sb) => sb.id == selectedSubject
+                    ).name
+                  } Score`,
+                }))
+              }
+            />
+            <Button
+              disabled={!filteredScores?.length}
+              text={`${
+                filteredScores.find((sc) => !sc.is_published)
+                  ? "Publish"
+                  : "Unpublish"
+              }`}
+              color="blue"
+              Icon={
+                filteredScores.find((sc) => !sc.is_published)
+                  ? CloudUploadIcon
+                  : CloudOff
+              }
+              onClick={UpdateScoreStatus}
+            />
+          </div>
         </div>
 
-
-      </div>
-      <div className="flex items-center gap-1 justify-between">
-                <div className="relative w-full md:w-auto">
-          <label className="sr-only">Search</label>
-          <SearchInput
-            placeholder={"Search Scores"}
-            data={scores}
-            setter={setFilteredScores}
-            attributes={[
-              "first_name",
-              "last_name",
-              "ca",
-              "test",
-              "final_exam",
-              "mid_term_project",
-              "mid_term_exam",
-            ]}
-          />
-        </div>
-        <Button
-          disabled={!(selectedAcademicCycle && selectedSubject)}
-          text={"Add Score"}
-          Icon={Plus}
-          onClick={() =>
-            setModalStatus(() => ({
-              isOpen: true,
-              content: (
-                <AddScore
-                  subject={selectedSubject}
-                  academic_cycle={selectedAcademicCycle}
-                  setScores={setScores}
-                  schoolProfile={schoolProfile}
-                />
-              ),
-              title: `Add ${schoolProfile.school.subjects.find((sb)=>sb.id == selectedSubject).name} Score`,
-            }))
-          }
-        />
-      </div>
-
-      {selectedSubject && selectedAcademicCycle ? (
-        <div className="relative overflow-x-auto shadow-md sm:rounded-lg mt-10">
-          <table className="w-full text-sm text-left rtl:text-right text-gray-500">
-            <thead className="text-xs text-gray-700 uppercase bg-gray-50  ">
-              <tr>
-                <th scope="col" className="px-6 py-3">
-                  Name
-                </th>
-                {schoolProfile.school.test_types
-                  ?.sort((a, b) => a.code.localeCompare(b.code))
-                  .map((ts) => (
-                    <th scope="col" className="px-6 py-3" title={ts.name}>
-                      {ts.code}
-                    </th>
-                  ))}
-                <th scope="col" className="px-6 py-3">
-                  Total
-                </th>
-                <th scope="col" className="px-6 py-3">
-                  Action
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredScores?.length > 0 ? (
-                filteredScores.map((score, _) => (
-                  <ScoreItem
-                    score={score}
-                    schoolProfile = {schoolProfile}
-                    key={score.id}
-                    setScores={setScores}
-                  />
-                ))
-              ) : (
-                <tr className="">
-                  <td className="text-center p-5" colSpan={8}>
-                    No Score to display for your selection
-                  </td>
+        {selectedSubject && selectedAcademicCycle ? (
+          <div className="relative overflow-x-auto shadow-md sm:rounded-lg mt-10">
+            <table className="w-full text-sm text-left rtl:text-right text-gray-500">
+              <thead className="text-xs text-gray-700 uppercase bg-gray-50  ">
+                <tr>
+                  <th scope="col" className="p-1 md:px-6 py-3">
+                    Name
+                  </th>
+                  {schoolProfile.school.test_types
+                    ?.sort((a, b) => a.code.localeCompare(b.code))
+                    .map((ts) => (
+                      <th scope="col" className="p-1 md:px-6 py-3" title={ts.name}>
+                        {ts.code}
+                      </th>
+                    ))}
+                  <th scope="col" className="p-1 md:px-6 py-3">
+                    Total
+                  </th>
+                  {/* <th scope="col" className="p-1 md:px-6 py-3">
+                    Action
+                  </th> */}
                 </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      ) : (
-        <div className="text-center p-10 border rounded-md mt-10">
-          <p className="text-sm">
-            Select a subject and an academic cycle to populate scores
-          </p>
-        </div>
-      )}
+              </thead>
+              <tbody>
+                {filteredScores?.length > 0 ? (
+                  filteredScores.map((score, _) => (
+                    <ScoreItem
+                      score={score}
+                      schoolProfile={schoolProfile}
+                      key={score.id}
+                      setScores={setScores}
+                    />
+                  ))
+                ) : (
+                  <tr className="">
+                    <td className="text-center p-5" colSpan={8}>
+                      No Score to display for your selection
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div className="text-center p-10 border rounded-md mt-10">
+            <p className="text-sm">
+              Select a subject and an academic cycle to populate scores
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

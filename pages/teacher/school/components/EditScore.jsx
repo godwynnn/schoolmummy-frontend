@@ -1,7 +1,9 @@
+import { Trash } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 import Button from "../../../../components/Button";
 import Input from "../../../../components/Input";
+import { useConfirmContext } from "../../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../contexts/ModalContext";
 import { submitRequest } from "../../../../utils/submitRequest";
@@ -10,7 +12,30 @@ function EditScore({ score, setScores, schoolProfile }) {
   const { setIsLoading } = useLoadingContext();
   const { setModalStatus } = useModalContext();
   const [btnDisabled, setBtnDisabled] = useState(false);
-
+    const { setConfirmStatus } = useConfirmContext();
+  
+  const submitDeleteScoreForm = () => {
+    submitRequest({
+      url: "/teacher/school/scores",
+      method: "DELETE",
+      data: { id: score.id },
+      setIsLoading,
+      onSuccess: (response) => {
+        if (response["status"] == "success") {
+          toast.success("success", "Score deleted successfully");
+          setScores((_) => response.scores);
+          setModalStatus(() => ({
+            isOpen: false,
+          }));
+        } else if (response["status"] == "error") {
+          toast.error(response["error"]);
+        }
+      },
+      onError: (res) => {
+        toast.error(res.error || "An error occured. Try again later");
+      },
+    });
+  };
   const testTypes = schoolProfile?.school?.test_types || [];
 
   /**
@@ -105,8 +130,24 @@ function EditScore({ score, setScores, schoolProfile }) {
         </p>
       </div>
 
-      <div className="flex items-center pt-6 border-t mt-5 border-gray-200">
-        <Button text="Save Score" disabled={btnDisabled} />
+      <div className="flex items-center justify-between pt-6 border-t mt-5 border-gray-200">
+         <Button
+         type="button"
+         color="red"
+            onClick={() =>
+              setConfirmStatus(() => ({
+                onAccept: submitDeleteScoreForm,
+                isOpen: true,
+                title: "Are you sure you want to delete this score?",
+                message: <p>This score will be deleted</p>,
+                status: "danger",
+              }))
+            }
+            text={'Delete'}
+            Icon={Trash}
+            />
+            
+      <Button text="Save Score" disabled={btnDisabled} />
       </div>
     </form>
   );

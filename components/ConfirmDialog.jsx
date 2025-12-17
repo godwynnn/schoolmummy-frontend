@@ -31,8 +31,8 @@ export default function ConfirmDialog() {
       }}
     >
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-black/30 backdrop-blur-sm z-50" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-xl bg-white p-6 shadow-lg dark:bg-gray-800 z-50">
+        <Dialog.Overlay className="fixed inset-0 bg-black/30 backdrop-blur-sm z-1000" />
+        <Dialog.Content className="fixed top-1/2 left-1/2 w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-xl bg-white p-6 shadow-lg dark:bg-gray-800 z-1000">
           <div className="flex items-center justify-between border-b pb-3 mb-3">
             <Dialog.Title
               className={`text-lg font-semibold ${

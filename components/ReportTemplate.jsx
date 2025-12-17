@@ -1,7 +1,7 @@
 import { PersonOutline } from "@mui/icons-material";
 import { useEffect, useState } from "react";
-import QRCode from "react-qr-code";
 import { ENDPOINT } from "../utils/env";
+import QRCode from "./QRCode";
 import ReportAttendance from "./ReportAttendance";
 import ReportScore from "./ReportScore";
 
@@ -230,7 +230,7 @@ function ReportTemplate({ report }) {
           </div>
 
           <div className="flex  items-center justify-between mt-10">
-            <div className="flex flex-col items-center w-xs">
+            <div className="flex flex-col items-center">
               <img
                 src={`/images/signature.png`}
                 style={{ height: "75px" }}
@@ -246,7 +246,7 @@ function ReportTemplate({ report }) {
             </div>
             <div className="p-[2px]">
               <QRCode
-                value={`https://schoolmummy.com/verify-report/${report?.id}`}
+                data={`https://schoolmummy.com/verify-report/${report?.id}`}
                 size={100}
                 fgColor="#000000"
                 bgColor="#ffffff"
