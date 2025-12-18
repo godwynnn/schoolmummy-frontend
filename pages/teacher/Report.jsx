@@ -12,7 +12,7 @@ import { useUserContext } from "../../contexts/UserContext";
 
 function Report() {
   const {classProfile} = useOutletContext()
-  const { user, setUser } = useUserContext();
+  const { user } = useUserContext();
   const [report, setReport] = useState("");
   const params = useParams();
   const reportId = params.id;

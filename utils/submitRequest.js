@@ -57,7 +57,7 @@ export const submitRequest = async ({
         params,
       });
 
-      if (response?.status === "success") {
+      if (response?.status === "success" || response.status <300) {
         onSuccess?.(response);
       } else {
         onError?.(response);

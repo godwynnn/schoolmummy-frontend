@@ -5,32 +5,28 @@ import { useGeolocated } from "react-geolocated";
 import toast from "react-hot-toast";
 import CircularLoading from "../../components/CircularLoading";
 import CustomSelect from "../../components/CustomSelect";
-import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
+import { useTeacherSchoolProfilesContext } from "../../contexts/teacher/TeacherSchoolProfilesContext";
 import { submitRequest } from "../../utils/submitRequest";
-import toastMessage from "../../utils/toast";
 import AttendanceItem from "./components/AttendanceItem";
 
 export default function MarkAttendance() {
-  const { setConfirmStatus } = useConfirmContext();
-  const {isLoading, setIsLoading } = useLoadingContext();
+  const { isLoading, setIsLoading } = useLoadingContext();
   const { schools } = useSchoolsContext();
+  const { schoolProfiles } = useTeacherSchoolProfilesContext();
 
-  const [teacherSchools, setTeacherSchools] = useState([]);
-  const [campuses, setCampuses] = useState([]);
-  const [campusesList, setCampusesList] = useState([]);
-  const [selectedCampus, setSelectedCampus] = useState(null);
-  const [markAttendanceForm, setMarkAttendanceForm] = useState({
-    campus_id: "",
-    latitude: "",
-    longitude: "",
-  });
-
+  const [attendanceTargets, setAttendanceTargets] = useState([]);
+  const [selectedTarget, setSelectedTarget] = useState(null);
   const [attendances, setAttendances] = useState([]);
   const [filteredAttendances, setFilteredAttendances] = useState([]);
   const [todayAttendance, setTodayAttendance] = useState(null);
   const [btnDisabled, setBtnDisabled] = useState(true);
+
+  const [form, setForm] = useState({
+    target_id: "",
+    target_type: "", // "campus" | "school"
+  });
 
   document.title = "Attendance - SchoolMummy";
 
@@ -40,118 +36,144 @@ export default function MarkAttendance() {
     suppressLocationOnMount: true,
   });
 
-  // Fetch teacher profiles
+  /* ---------------------------------------------
+   BUILD ATTENDANCE TARGETS
+  ----------------------------------------------*/
   useEffect(() => {
-    submitRequest({
-      url: "/academy/teacher-school-profile",
-      method: "GET",
-      setIsLoading,
-      onSuccess: (response) => setTeacherSchools(response.profiles),
-      onError: (err) =>
-        toastMessage(err?.error || "Failed to get teacher profiles"),
-    });
-  }, []);
+    if (!schoolProfiles?.length) return;
 
-  // Map teacher profiles to campuses
-  useEffect(() => {
-    if (teacherSchools.length && schools?.length) {
-      const mappedCampuses = teacherSchools.flatMap((profile) => {
-        const school = schools.find(
-          (sp) => sp.id === profile.school
-        );
-        return (
-          profile.teacher_campus_profiles.map((tcp) =>
-            school?.campuses.find((cp) => cp.id === tcp.campus)
-          ) || []
-        );
-      });
-      setCampuses(mappedCampuses.filter(Boolean));
-    }
-  }, [teacherSchools, schools]);
+    const targets = schoolProfiles.flatMap((profile) => {
+      const campusProfiles = Array.isArray(profile.campus_profiles)
+        ? profile.campus_profiles
+        : [];
 
-
-  // Build select options
-  useEffect(() => {
-    if (campuses.length) {
-      const options = campuses.map((c) => ({
-        value: c.id,
-        title: c.name,
-      }));
-      setCampusesList(options);
-    } else {
-      setCampusesList([]);
-    }
-  }, [campuses]);
-
-  // Handle campus change
-  useEffect(() => {
-    if (markAttendanceForm.campus_id) {
-      const campus = campuses.find((c) => c.id === markAttendanceForm.campus_id);
-      setSelectedCampus(campus || null);
-      setAttendances([]);
-      setFilteredAttendances([]);
-      setTodayAttendance(null);
-
-      if (!(campus?.longitude && campus?.latitude)) {
-        toast.error("Campus attendance not setup");
+      // ─────────────────────────────────────────
+      // Teacher belongs to specific campuses
+      // ─────────────────────────────────────────
+      if (campusProfiles.length > 0) {
+        return campusProfiles.map((cp) => ({
+          id: cp.campus.id,
+          name: cp.campus.name,
+          type: "campus",
+          latitude: cp.campus.latitude,
+          longitude: cp.campus.longitude,
+        }));
       }
-    }
-  }, [markAttendanceForm.campus_id]);
 
-  // Enable button when location + campus are available
+      // ─────────────────────────────────────────
+      // School has no campuses → school attendance
+      // ─────────────────────────────────────────
+      return [
+        {
+          id: profile.school.id,
+          name: profile.school.name,
+          type: "school",
+          latitude: profile.school.latitude,
+          longitude: profile.school.longitude,
+        },
+      ];
+    });
+
+    setAttendanceTargets(targets);
+  }, [schoolProfiles]);
+
+  /* ---------------------------------------------
+   HANDLE TARGET CHANGE
+  ----------------------------------------------*/
   useEffect(() => {
-    setBtnDisabled(!(coords?.latitude && coords?.longitude && markAttendanceForm.campus_id));
-  }, [coords, markAttendanceForm.campus_id]);
+    if (!form.target_id) return;
 
-  // Get location once
+    const target = attendanceTargets.find((t) => t.id === form.target_id);
+
+    setSelectedTarget(target || null);
+    setAttendances([]);
+    setFilteredAttendances([]);
+    setTodayAttendance(null);
+
+    if (!(target?.latitude && target?.longitude)) {
+      toast.error("Attendance location not configured");
+    }
+  }, [form.target_id, attendanceTargets]);
+
+  /* ---------------------------------------------
+   ENABLE BUTTON
+  ----------------------------------------------*/
+  useEffect(() => {
+    setBtnDisabled(!(coords?.latitude && coords?.longitude && form.target_id));
+  }, [coords, form.target_id]);
+
+  /* ---------------------------------------------
+   GET LOCATION
+  ----------------------------------------------*/
   useEffect(() => {
     if (isGeolocationEnabled) getPosition();
   }, [isGeolocationEnabled]);
 
-  // Fetch attendances
+  /* ---------------------------------------------
+   FETCH ATTENDANCES
+  ----------------------------------------------*/
   useEffect(() => {
-    if (!markAttendanceForm.campus_id) return;
+    if (!form.target_id || !form.target_type) return;
+
     submitRequest({
-      url: "/attendance/campus",
+      url:
+        form.target_type === "campus"
+          ? "/attendance/campus"
+          : "/attendance/school",
       method: "GET",
-      params: { campus_id: markAttendanceForm.campus_id },
+      params:
+        form.target_type === "campus"
+          ? { campus_id: form.target_id }
+          : { school_id: form.target_id },
       onSuccess: (res) => setAttendances(res.attendances || []),
-      onError: (err) => toast.error(err?.error || "Failed to fetch attendances"),
+      onError: (err) =>
+        toast.error(err?.error || "Failed to fetch attendances"),
     });
-  }, [markAttendanceForm.campus_id]);
+  }, [form.target_id, form.target_type]);
 
-  // Filter attendances by campus
+  /* ---------------------------------------------
+   FILTER ATTENDANCES
+  ----------------------------------------------*/
   useEffect(() => {
-    if (attendances.length && selectedCampus) {
-      setFilteredAttendances(
-        attendances.filter((a) => a.campus === selectedCampus.id)
-      );
-    }
-  }, [attendances, selectedCampus]);
+    if (!selectedTarget || !attendances.length) return;
 
-  // Get today’s attendance
+    setFilteredAttendances(
+      attendances.filter((a) =>
+        selectedTarget.type === "campus"
+          ? a.campus === selectedTarget.id
+          : a.school === selectedTarget.id
+      )
+    );
+  }, [attendances, selectedTarget]);
+
+  /* ---------------------------------------------
+   TODAY ATTENDANCE
+  ----------------------------------------------*/
   useEffect(() => {
-    if (filteredAttendances.length) {
-      const today = filteredAttendances.find(
-        (a) =>
-          new Date(a.clock_in_date_time).toLocaleDateString() ===
-          new Date().toLocaleDateString()
-      );
-      setTodayAttendance(today || null);
-    }
+    if (!filteredAttendances.length) return;
+
+    const today = filteredAttendances.find(
+      (a) =>
+        new Date(a.clock_in_date_time).toLocaleDateString() ===
+        new Date().toLocaleDateString()
+    );
+
+    setTodayAttendance(today || null);
   }, [filteredAttendances]);
 
-  // Submit attendance
+  /* ---------------------------------------------
+   SUBMIT ATTENDANCE
+  ----------------------------------------------*/
   const submitMarkAttendance = async () => {
-    if (!coords || !selectedCampus) {
-      toast.error("Unable to determine location or campus");
+    if (!coords || !selectedTarget) {
+      toast.error("Unable to determine location");
       return;
     }
 
     const distance = getDistance(
       {
-        latitude: selectedCampus.latitude,
-        longitude: selectedCampus.longitude,
+        latitude: selectedTarget.latitude,
+        longitude: selectedTarget.longitude,
       },
       {
         latitude: coords.latitude,
@@ -161,143 +183,117 @@ export default function MarkAttendance() {
 
     if (distance > 15) {
       toast.error(
-        "Couldn't clock in or out. Make sure you are within School Premises."
+        "Couldn't clock in or out. Make sure you are within school premises."
       );
       return;
     }
 
     await submitRequest({
-      url: "/attendance/campus",
+      url:
+        form.target_type === "campus"
+          ? "/attendance/campus"
+          : "/attendance/school",
       method: "POST",
-      data: { campus_id: markAttendanceForm.campus_id },
+      data:
+        form.target_type === "campus"
+          ? { campus_id: form.target_id }
+          : { school_id: form.target_id },
       setIsLoading,
-      onSuccess: (response) => {
-        setAttendances(response.attendances || []);
-        toast.success(response.message || "Attendance marked successfully");
+      onSuccess: (res) => {
+        setAttendances(res.attendances || []);
+        toast.success(res.message || "Attendance marked successfully");
       },
       onError: (err) => toast.error(err?.error || "Attendance failed"),
       onFinally: () => setIsLoading(false),
     });
   };
 
+  /* ---------------------------------------------
+   RENDER
+  ----------------------------------------------*/
+  if (!attendanceTargets.length) return <CircularLoading />;
+
   return (
     <section className="relative md:p-5 p-3">
-      <div className="container">
-        <span className="text-gray-600 text-sm">Mark Attendance</span>
+      <span className="text-gray-600 text-sm">Mark Attendance</span>
+
+      <div className="mt-20 md:w-md">
+        <CustomSelect
+          label="Select Location"
+          options={attendanceTargets.map((t) => ({
+            value: t.id,
+            title: t.name,
+          }))}
+          value={form.target_id}
+          onChange={(value) => {
+            const target = attendanceTargets.find((t) => t.id === value);
+            setForm({
+              target_id: value,
+              target_type: target?.type,
+            });
+          }}
+        />
       </div>
 
-      {campusesList ? (
+      {selectedTarget && (
         <>
-          <div className="mt-20 md:w-md">
-            <CustomSelect
-              options={campusesList}
-              value={markAttendanceForm.campus_id}
-              onChange={(value) =>
-                setMarkAttendanceForm((prev) => ({ ...prev, campus_id: value }))
-              }
-              label="Select Campus"
-              searchPlaceholder="Search Campus"
-            />
+          <div className="relative overflow-x-auto shadow-md sm:rounded-lg mt-5">
+            <table className="w-full text-sm text-left text-gray-500">
+              <thead className="text-xs uppercase bg-gray-50 text-center">
+                <tr>
+                  <th className="px-6 py-3">Date</th>
+                  <th className="px-6 py-3">Time In</th>
+                  <th className="px-6 py-3">Time Out</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredAttendances.length ? (
+                  filteredAttendances.map((a) => (
+                    <AttendanceItem key={a.id} attendance={a} />
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan={3} className="text-center p-5">
+                      No attendances to display
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
           </div>
 
-          {selectedCampus ? (
-            <div className="relative overflow-x-auto shadow-md sm:rounded-lg mt-5">
-              <table className="w-full text-sm text-left text-gray-500 mt-5">
-                <thead className="text-xs text-gray-700 uppercase bg-gray-50 text-center">
-                  <tr>
-                    <th className="px-6 py-3">Date</th>
-                    <th className="px-6 py-3">Time In</th>
-                    <th className="px-6 py-3">Time Out</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filteredAttendances?.length > 0 ? (
-                    filteredAttendances.map((attendance) => (
-                      <AttendanceItem key={attendance.id} attendance={attendance} />
-                    ))
-                  ) : (
-                    <tr>
-                      <td className="text-center p-5" colSpan={8}>
-                        No Attendances to display for the selected Campus
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-          ) : (
-            <div className="text-center p-10 border rounded-md mt-10 border-gray-100">
-              <p>Select a Campus to populate attendances</p>
-            </div>
-          )}
-
-          {selectedCampus?.longitude && selectedCampus?.latitude && (
+          {selectedTarget.latitude && selectedTarget.longitude && (
             <div className="fixed right-5 bottom-[60px] sm:mr-10">
               <button
-                disabled={btnDisabled || todayAttendance?.is_clocked_out || isLoading}
-                onClick={() => {
-                  if (
-                    !btnDisabled &&
-                    (!todayAttendance?.is_clocked_out || !todayAttendance?.is_clocked_in)
-                  ) {
-                    submitMarkAttendance();
-                  }
-                }}
-                className={`flex items-center justify-center rounded-full h-12 w-12 shadow-lg transition-all ${
+                disabled={
+                  btnDisabled || todayAttendance?.is_clocked_out || isLoading
+                }
+                onClick={submitMarkAttendance}
+                className={`flex items-center justify-center rounded-full h-12 w-12 shadow-lg ${
                   btnDisabled || todayAttendance?.is_clocked_out
                     ? "bg-gray-400 cursor-not-allowed"
-                    : "bg-black hover:bg-gray-800 cursor-pointer"
+                    : "bg-black hover:bg-gray-800"
                 }`}
-                title={
-                  !todayAttendance?.is_clocked_in
-                    ? "Clock In"
-                    : !todayAttendance?.is_clocked_out
-                    ? "Clock Out"
-                    : ""
-                }
               >
                 {isLoading ? (
-                  <svg
-                    className="animate-spin text-white h-6 w-6"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                  >
-                    <circle
-                      className="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                    />
-                    <path
-                      className="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
-                    />
-                  </svg>
+                  <span className="animate-spin text-white">⏳</span>
                 ) : todayAttendance ? (
                   !todayAttendance?.is_clocked_out ? (
                     <DirectionsWalk
                       fontSize="large"
                       className="scale-x-[-1]"
-                      htmlColor="#ffffff"
+                      htmlColor="#fff"
                     />
-                  ) : !todayAttendance?.is_clocked_in ? (
-                    <DirectionsWalk fontSize="large" htmlColor="#ffffff" />
                   ) : (
-                    <Check fontSize="large" htmlColor="#ffffff" />
+                    <Check fontSize="large" htmlColor="#fff" />
                   )
                 ) : (
-                  <DirectionsWalk fontSize="large" htmlColor="#ffffff" />
+                  <DirectionsWalk fontSize="large" htmlColor="#fff" />
                 )}
               </button>
             </div>
           )}
         </>
-      ) : (
-        <CircularLoading />
       )}
     </section>
   );

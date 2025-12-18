@@ -9,13 +9,10 @@ import ForYou from "../pages/school/ForYou";
 
 export const DashboardRoutes = (
   <>
-    <Route
-      path="/"
-      element={<Authenticator element={<MainLayoutWrapper />} />}
-    >
+    <Route path="/" element={<Authenticator element={<MainLayoutWrapper />} />}>
       {/* Teacher/Admin dashboard routes */}
       <Route index element={<Dashboard />} />
-                <Route path="attendance" element={<MarkAttendance />} />
+      <Route path="attendance" element={<MarkAttendance />} />
 
       <Route path="dashboard" element={<Dashboard />} />
       <Route path="feedback" element={<FeedbackForm />} />
@@ -23,4 +20,3 @@ export const DashboardRoutes = (
     </Route>
   </>
 );
-

@@ -1,7 +1,4 @@
-import { XMarkIcon } from "@heroicons/react/24/outline";
 import { useNavigate } from "react-router-dom";
-import Button from "../../../../components/Button";
-import InfoCard from "../../../../components/InfoCard";
 import { useSchoolsContext } from "../../../../contexts/business/school/schoolsContext";
 import { useConfirmContext } from "../../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
@@ -132,7 +129,7 @@ function StudentProfile({ studentProfile}) {
           )} */}
         </div>
 
-        <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize mt-5 bg-gray-50">
+        {/* <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize mt-5 bg-gray-50">
           <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
             <p className="font-semibold text-lg text-gray-600">Account</p>{" "}
           </div>
@@ -173,7 +170,7 @@ function StudentProfile({ studentProfile}) {
               ></Button>
             </div>
           </div>
-        </div>
+        </div> */}
       </div>
     </>
   );

@@ -38,6 +38,7 @@ import ManageCampusAttendance from "../../pages/school/ManageCampusAttendance";
 import ManageDepartments from "../../pages/school/ManageDepartments";
 import ManageFaculties from "../../pages/school/ManageFaculties";
 import ManageSchool from "../../pages/school/ManageSchool";
+import ManageSchoolAttendance from "../../pages/school/ManageSchoolAttendance";
 import School from "../../pages/school/School";
 import SchoolIdCards from "../../pages/school/SchoolIdCards";
 import SchoolInvitation from "../../pages/school/schoolInvitation";
@@ -46,6 +47,7 @@ import SchoolStudents from "../../pages/school/SchoolStudents";
 import SchoolTeachers from "../../pages/school/SchoolTeachers";
 import { SessionsManager } from "../../pages/school/SessionsManager";
 import SetCampusLocation from "../../pages/school/SetCampusLocation";
+import SetSchoolLocation from "../../pages/school/SetSchoolLocation";
 import SetUpSchool from "../../pages/school/SetupSchool";
 import Student from "../../pages/school/Student";
 import StudentReport from "../../pages/school/StudentReport";
@@ -66,6 +68,17 @@ export default (
       <Route path="business">
         <Route path="schools" element={<Schools />} />
         <Route path="school">
+          <Route path=":sid">
+            <Route index element={<School />} />
+            <Route
+              path="manage/attendance"
+              element={<ManageSchoolAttendance />}
+            />
+            <Route
+              path="set-location"
+              element={<SetSchoolLocation />}
+            />
+          </Route>
           <Route path="manage/:level_name/:sid" element={<Classes />} />
           <Route path="manage/faculties/:sid" element={<ManageFaculties />} />
           <Route
@@ -86,10 +99,8 @@ export default (
           <Route path="upload-logo/:sid" element={<UploadSchoolLogo />} />
           <Route path="change-logo/:sid" element={<ChangeSchoolLogo />} />
           <Route path="campus/upload-photo" element={<UploadCampusPhoto />} />
-          <Route path=":id" element={<School />} />
           <Route path="join-request/:id" element={<JoinRequest />} />
           <Route path="edit/:id" element={<EditSchool />} />
-          <Route path="profile/:id" element={<School />} />
           <Route path="setup/:id" element={<SetUpSchool />} />
           <Route path=":scid/student/profile/:stid" element={<Student />} />
           <Route path="teacher/profile/:id" element={<Teacher />} />

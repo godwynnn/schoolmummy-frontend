@@ -1,10 +1,12 @@
 import { Button as FBButton } from "flowbite-react";
+import { Loader2 } from "lucide-react";
 import { Link } from "react-router-dom";
 
 function Button({
   text,
   color = "teal", // brand color
   pill = true,
+  isLoading,
   size = "sm",
   onClick,
   disabled,
@@ -66,7 +68,7 @@ function Button({
         ${className}
       `}
     >
-      {Icon && <Icon className="w-4 h-4 mr-2" />}
+      {isLoading?<Loader2 size={15} className="animate-spin  mr-2" /> : Icon && <Icon className="w-4 h-4 mr-2" />}
       {text}
     </FBButton>
   );
