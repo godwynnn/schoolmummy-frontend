@@ -7,6 +7,7 @@ import {
 } from "@material-tailwind/react";
 import { useEffect, useState } from "react";
 import { useOutletContext, useParams, useSearchParams } from "react-router-dom";
+import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../../components/CircularLoading";
 import AIReview from "./components/AIReview";
 import StudentProfile from "./components/StudentProfile";
@@ -23,7 +24,7 @@ function Student() {
   // Get tab from URL or default to profile
   const tabFromUrl = searchParams.get("tab") || "profile";
   const [activeTab, setActiveTab] = useState(tabFromUrl || "profile");
-
+  const { width: UIWidth, ref:UIRef } = useResizeObserver();
   useEffect(() => {
     if (classProfile && studentId) {
       setStudentProfile(
@@ -73,12 +74,15 @@ function Student() {
         content:
           reports != null ? (
             <AIReview
-              data={reports.flatMap((report) =>
-                report.scores.map((score) => ({
-                  subject: score.subject,
-                  scores: score.scores,
-                }))
-              )}
+              data={{
+                student: `${studentProfile.user.first_name} ${studentProfile.user.last_name}`,
+                scores: reports.flatMap((report) =>
+                  report.scores.map((score) => ({
+                    subject: score.subject,
+                    scores: score.scores,
+                  }))
+                ),
+              }}
             />
           ) : (
             <CircularLoading />
@@ -112,38 +116,41 @@ function Student() {
       },
     ]);
   }, [studentProfile, reports]);
-
+console.log(UIWidth)
   return (
-    <Tabs value={activeTab} onChange={(val) => setActiveTab(val)}>
-      <TabsHeader
-        className="rounded-none bg-transparent p-0 flex-wrap flex flex-row gap-5"
-        indicatorProps={{
-          className:
-            "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none transition-all duration-300",
-        }}
-      >
-        {tabData.map(({ label, value }) => (
-          <Tab
-            key={value}
-            value={value}
-            onClick={() => setActiveTab(value)}
-            className={`${
-              activeTab === value ? "text-teal-700" : ""
-            } w-max text-sm p-2`}
-          >
-            {label}
-          </Tab>
-        ))}
-      </TabsHeader>
+    <div ref={UIRef} className="">
+      <Tabs value={activeTab} onChange={(val) => setActiveTab(val)}>
+        <TabsHeader
+          className="rounded-none p-0 flex-wrap flex flex-row gap-5 fixed bg-white z-10"
+          style={{ width: UIWidth }}
+          indicatorProps={{
+            className:
+              "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none transition-all duration-300",
+          }}
+        >
+          {tabData.map(({ label, value }) => (
+            <Tab
+              key={value}
+              value={value}
+              onClick={() => setActiveTab(value)}
+              className={`${
+                activeTab === value ? "text-teal-700" : ""
+              } w-max text-sm p-2`}
+            >
+              {label}
+            </Tab>
+          ))}
+        </TabsHeader>
 
-      <TabsBody>
-        {tabData.map(({ value, content }) => (
-          <TabPanel key={value} value={value}>
-            {content}
-          </TabPanel>
-        ))}
-      </TabsBody>
-    </Tabs>
+        <TabsBody className="pt-15">
+          {tabData.map(({ value, content }) => (
+            <TabPanel key={value} value={value}>
+              {content}
+            </TabPanel>
+          ))}
+        </TabsBody>
+      </Tabs>
+    </div>
   );
 }
 
