@@ -3,6 +3,7 @@ import {
   Building2,
   CalendarDays,
   FileQuestion,
+  Footprints,
   GitBranch,
   GraduationCap,
   History,
@@ -37,7 +38,7 @@ function School() {
   const [school, setSchool] = useState(null);
   const { user } = useUserContext();
   const params = useParams();
-  const schoolId = params.id;
+  const schoolId = params.sid;
   const navigate = useNavigate();
   const { setModalStatus } = useModalContext();
 
@@ -82,6 +83,13 @@ function School() {
       color: "border-green-200",
       icon: UserStar,
       url: `/business/school/teachers/${schoolId}`,
+      desc: "Teachers manager - add and remove classes",
+    },
+    {
+      title: "Attendance",
+      color: "border-green-200",
+      icon: Footprints,
+      url: `/business/school/${schoolId}/manage/attendance/`,
       desc: "Teachers manager - add and remove classes",
     },
     {

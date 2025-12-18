@@ -43,19 +43,26 @@ export default function MarkAttendance() {
     if (!schoolProfiles?.length) return;
 
     const targets = schoolProfiles.flatMap((profile) => {
-      const hasCampuses =
-        Array.isArray(profile.campuses) && profile.campuses.length > 0;
+      const campusProfiles = Array.isArray(profile.campus_profiles)
+        ? profile.campus_profiles
+        : [];
 
-      if (hasCampuses) {
-        return profile.campuses.map((campus) => ({
-          id: campus.id,
-          name: campus.name,
+      // ─────────────────────────────────────────
+      // Teacher belongs to specific campuses
+      // ─────────────────────────────────────────
+      if (campusProfiles.length > 0) {
+        return campusProfiles.map((cp) => ({
+          id: cp.campus.id,
+          name: cp.campus.name,
           type: "campus",
-          latitude: campus.latitude,
-          longitude: campus.longitude,
+          latitude: cp.campus.latitude,
+          longitude: cp.campus.longitude,
         }));
       }
 
+      // ─────────────────────────────────────────
+      // School has no campuses → school attendance
+      // ─────────────────────────────────────────
       return [
         {
           id: profile.school.id,
@@ -76,9 +83,7 @@ export default function MarkAttendance() {
   useEffect(() => {
     if (!form.target_id) return;
 
-    const target = attendanceTargets.find(
-      (t) => t.id === form.target_id
-    );
+    const target = attendanceTargets.find((t) => t.id === form.target_id);
 
     setSelectedTarget(target || null);
     setAttendances([]);
@@ -94,9 +99,7 @@ export default function MarkAttendance() {
    ENABLE BUTTON
   ----------------------------------------------*/
   useEffect(() => {
-    setBtnDisabled(
-      !(coords?.latitude && coords?.longitude && form.target_id)
-    );
+    setBtnDisabled(!(coords?.latitude && coords?.longitude && form.target_id));
   }, [coords, form.target_id]);
 
   /* ---------------------------------------------
@@ -200,8 +203,7 @@ export default function MarkAttendance() {
         setAttendances(res.attendances || []);
         toast.success(res.message || "Attendance marked successfully");
       },
-      onError: (err) =>
-        toast.error(err?.error || "Attendance failed"),
+      onError: (err) => toast.error(err?.error || "Attendance failed"),
       onFinally: () => setIsLoading(false),
     });
   };
@@ -264,9 +266,7 @@ export default function MarkAttendance() {
             <div className="fixed right-5 bottom-[60px] sm:mr-10">
               <button
                 disabled={
-                  btnDisabled ||
-                  todayAttendance?.is_clocked_out ||
-                  isLoading
+                  btnDisabled || todayAttendance?.is_clocked_out || isLoading
                 }
                 onClick={submitMarkAttendance}
                 className={`flex items-center justify-center rounded-full h-12 w-12 shadow-lg ${
