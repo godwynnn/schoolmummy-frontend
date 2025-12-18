@@ -147,7 +147,7 @@ export default function QuestionBank({ testId }) {
 
 
       submitRequest({
-        url: `/cbt/mock-test/generate`,
+        url: `/cbt/mock-test`,
         method: 'POST',
         data: aiForm,
         onSuccess: (response) => {
@@ -158,7 +158,7 @@ export default function QuestionBank({ testId }) {
             setIsGenerating(false);
             setQuestions(response.data);
             // window.location.reload();
-            navigate(currentPathname)
+            navigate(`/student-area/mock/${response.data.id}`)
           }
         },
         onError: (response) => {
@@ -232,7 +232,7 @@ export default function QuestionBank({ testId }) {
             </button>
 
             <button
-              onClick={() => setMode("select")}
+              onClick={() => setMode("ai")}
               className="flex items-center justify-center bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition w-full sm:w-auto"
             >
               <PlusCircle className="w-5 h-5 mr-2" /> Add Question
@@ -257,31 +257,7 @@ export default function QuestionBank({ testId }) {
         )}
       </AnimatePresence>
 
-      {/* Mode Selector */}
-      <AnimatePresence>
-        {mode === "select" && (
-          <motion.div key="select" {...slideDown} className="bg-teal-50 p-4 sm:p-6 rounded-lg mb-6 shadow text-center">
-            <p className="text-gray-700 mb-4 font-medium text-sm sm:text-base">
-              How would you like to add questions?
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <button
-                onClick={() => setMode("ai")}
-                className="flex items-center justify-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition"
-              >
-                <Brain className="w-5 h-5" /> Generate Using AI
-              </button>
-             
-              <button
-                onClick={() => setMode("default")}
-                className="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition"
-              >
-                Cancel
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      
 
       {/* AI Form */}
       <AnimatePresence>
@@ -471,22 +447,7 @@ export default function QuestionBank({ testId }) {
                     )}
                   </AnimatePresence>
 
-                  {!q.generated_by_ai && (
-                    <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 mt-3">
-                      <button
-                        onClick={() => handleEdit(q)}
-                        className={`flex items-center justify-center px-3 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition`}
-                      >
-                        <Edit className="w-4 h-4 mr-2" /> Edit
-                      </button>
-                      <button
-                        onClick={() => handleDelete(q.id)}
-                        className="flex items-center justify-center px-3 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition"
-                      >
-                        <Trash2 className="w-4 h-4 mr-2" /> Delete
-                      </button>
-                    </div>
-                  )}
+                
                 </>
               )}
             </div>

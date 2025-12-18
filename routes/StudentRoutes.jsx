@@ -18,6 +18,7 @@ import SchoolInvitation from "../pages/students/school/schoolInvitation";
 import Schools from "../pages/students/school/Schools";
 import SelectSchool from "../pages/students/SelectSchool";
 import StudentProfile from "../pages/students/StudentProfile";
+import TakeMockTest from "../pages/students/mock/TakeMockTest";
 
 const StudentRoutes = (
   <>
@@ -27,6 +28,7 @@ const StudentRoutes = (
     >
       <Route path="reports" element={<Reports />} />
       <Route path="mock" element={<Mock />} />
+      <Route path="mock/:mid" element={<TakeMockTest />} />
       <Route path="report/:id" element={<Report />} />
       <Route path="school" element={<StudentSchoolHOC />}>
         <Route path=":spid">
