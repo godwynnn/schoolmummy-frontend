@@ -10,6 +10,7 @@ import { PlanContextProvider } from "../contexts/PlanContext";
 import { SessionsContextProvider } from "../contexts/SessionsContext";
 import { SubjectsContextProvider } from "../contexts/SubjectsContext";
 import { TeacherProfilesContextProvider } from "../contexts/teacher/TeacherProfiles";
+import { TeacherSchoolProfilesContextProvider } from "../contexts/teacher/TeacherSchoolProfilesContext";
 import { TermsContextProvider } from "../contexts/TermsContext";
 import MainLayout from "./MainLayout";
 
@@ -18,6 +19,7 @@ export function MainLayoutWrapper({rightSidebarComponents}) {
     <>
       <SchoolsContextProvider>
         <TeachersContextProvider>
+          <TeacherSchoolProfilesContextProvider>
           <TeacherProfilesContextProvider>
             <SessionsContextProvider>
               <ClassesContextProvider>
@@ -39,6 +41,7 @@ export function MainLayoutWrapper({rightSidebarComponents}) {
               </ClassesContextProvider>
             </SessionsContextProvider>
           </TeacherProfilesContextProvider>
+          </TeacherSchoolProfilesContextProvider>
         </TeachersContextProvider>
       </SchoolsContextProvider>
     </>
