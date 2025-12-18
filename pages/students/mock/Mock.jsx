@@ -33,11 +33,10 @@ export default function QuestionBank({ testId }) {
     answer: ""
   });
   const [aiForm, setAiForm] = useState({
-    topics: [],
     description: "",
     numQuestions: 1,
   });
-  // console.log(aiForm)
+  console.log(questions)
   const [isSyncing, setIsSyncing] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
   const [toast, setToast] = useState("");
@@ -53,11 +52,11 @@ export default function QuestionBank({ testId }) {
     const load = async () => {
       const data = await fetchQuestions(testId);
 
-      setQuestions(data.data.questions);
-      setNewQuestion({
-        ...newQuestion,
-        options: Array(data.data.no_of_options_per_questions).fill('')
-      })
+      setQuestions(data.data);
+      // setNewQuestion({
+      //   ...newQuestion,
+      //   options: Array(data.data.no_of_options_per_questions).fill('')
+      // })
     };
     load();
   }, [testId]);
@@ -148,7 +147,7 @@ export default function QuestionBank({ testId }) {
 
 
       submitRequest({
-        url: `/cbt/question/ai/${params.id}`,
+        url: `/cbt/mock-test/generate`,
         method: 'POST',
         data: aiForm,
         onSuccess: (response) => {
@@ -291,36 +290,7 @@ export default function QuestionBank({ testId }) {
             <h3 className="text-base sm:text-lg font-semibold mb-3 text-purple-700">🧠 AI Question Generator</h3>
 
             <div className="space-y-4">
-              <div>
-                <label className="font-medium text-sm sm:text-base">Select Topics</label>
-                <input
-                  type="text"
-                  className="w-full mt-1 border border-purple-200 rounded-lg px-3 py-2"
-                  placeholder="e.g., Algebra, Trigonometry"
-                  required
-                  onChange={(e) =>
-                    setAiForm((f) => ({
-                      ...f,
-                      topics: e.target.value,
-                      // topics: e.target.value.split(",").map((t) => t.trim()),
-                    }))
-                  }
-                />
-              </div>
-
-              <div>
-                {/* <label className="font-medium text-sm sm:text-base">Describe the exam</label> */}
-                <Input label={'Describe the exam'}
-                  name={'Description'}
-                  value={aiForm.description}
-                  onChange={(v) => setAiForm((f) => ({ ...f, description: v }))}
-                  type={'textarea'} aiAssist />
-                {/* <textarea
-                  rows={3}
-                  className="w-full mt-1 border border-purple-200 rounded-lg px-3 py-2"
-                  onChange={(e) => setAiForm((f) => ({ ...f, description: e.target.value }))}
-                /> */}
-              </div>
+             
 
               <div>
                 <label className="font-medium text-sm sm:text-base">Number of Questions</label>
@@ -338,6 +308,22 @@ export default function QuestionBank({ testId }) {
                   className="w-full mt-1 border border-purple-200 rounded-lg px-3 py-2"
                 />
               </div>
+
+              <div>
+                {/* <label className="font-medium text-sm sm:text-base">Describe the exam</label> */}
+                <Input label={'Describe the exam'}
+                  name={'Description'}
+                  value={aiForm.description}
+                  onChange={(v) => setAiForm((f) => ({ ...f, description: v }))}
+                  type={'textarea'} aiAssist />
+                {/* <textarea
+                  rows={3}
+                  className="w-full mt-1 border border-purple-200 rounded-lg px-3 py-2"
+                  onChange={(e) => setAiForm((f) => ({ ...f, description: e.target.value }))}
+                /> */}
+              </div>
+
+             
 
               <div className="flex flex-col sm:flex-row gap-3 mt-4">
                 <button
@@ -372,21 +358,21 @@ export default function QuestionBank({ testId }) {
 
       {/* Questions List */}
       <div className="space-y-4">
-        {questions.map((q) => {
+        {questions?.questions?.map((q,idx) => {
           // console.log(q.id)
 
           return (
             <div
-              key={q.id}
+              key={idx}
               onClick={() =>
                 // q.generated_by_ai && 
-                toggleAIExpand(q.id)}
+                toggleAIExpand(idx)}
               className={`relative bg-white border border-teal-100 p-4 sm:p-5 rounded-xl shadow-sm overflow-hidden cursor-pointer ${q.aiGenerated ? "hover:bg-gray-50 transition" : ""
                 }`}
             >
               {q.generated_by_ai && (
                 <motion.span
-                  key={`badge-${q.id}`}
+                  key={`badge-${idx}`}
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.3 }}
@@ -396,7 +382,7 @@ export default function QuestionBank({ testId }) {
                 </motion.span>
               )}
 
-              {editingId === q.id ? (
+              {editingId === idx ? (
                 <>
                   <input
                     type="text"
@@ -458,14 +444,14 @@ export default function QuestionBank({ testId }) {
               ) : (
                 <>
                   <p className="font-medium text-gray-800 mb-3 text-sm sm:text-base">
-                    {q.title}
+                    {q.question}
                   </p>
 
                   {/* 👇 AI-generated question reveal animation */}
                   <AnimatePresence>
-                    {expandedAI === q.id && (
+                    {expandedAI === idx && (
                       <motion.ul
-                        key={`options-${q.id}`}
+                        key={`options-${idx}`}
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
