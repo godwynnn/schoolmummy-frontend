@@ -11,19 +11,23 @@ import {
 } from "lucide-react";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { Form, useLocation, useNavigate, useParams } from "react-router-dom";
-import { createQuestion,
+import {
+  createQuestion,
   deleteQuestion,
   fetchQuestions,
   syncQuestions,
   updateQuestion
- } from "../../../src/services/questionService";
+} from "../../../src/services/questionService";
 import { submitRequest } from "../../../utils/submitRequest";
 import Input from "../../../components/Input";
+import TestCard from "../cbt/components/TestCard";
+
 let ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 export default function QuestionBank({ testId }) {
   // console.log(testId)
   const [questions, setQuestions] = useState([]);
+  const [Tests, setTests] = useState([]);
   const [mode, setMode] = useState("default");
   const [editingId, setEditingId] = useState(null);
   const [editQuestion, setEditQuestion] = useState(null);
@@ -36,7 +40,7 @@ export default function QuestionBank({ testId }) {
     description: "",
     numQuestions: 1,
   });
-  console.log(questions)
+  console.log(Tests)
   const [isSyncing, setIsSyncing] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
   const [toast, setToast] = useState("");
@@ -50,9 +54,12 @@ export default function QuestionBank({ testId }) {
   // --- Load questions ---
   useLayoutEffect(() => {
     const load = async () => {
-      const data = await fetchQuestions(testId);
+      const data = await submitRequest({
+        url: '/cbt/mock-test',
+        method: "GET"
+      })
 
-      setQuestions(data.data);
+      setTests(data?.data);
       // setNewQuestion({
       //   ...newQuestion,
       //   options: Array(data.data.no_of_options_per_questions).fill('')
@@ -113,7 +120,7 @@ export default function QuestionBank({ testId }) {
   const handleGenerateAI = async () => {
     setIsGenerating(true);
     const csrftoken = localStorage.getItem("csrfToken");
- 
+
     try {
 
       // fetch(`${ENDPOINT}/cbt/question/ai/${params.id}`, {
@@ -156,7 +163,7 @@ export default function QuestionBank({ testId }) {
             setMode("default");
             showToast(`✅ Generated ${aiForm.numQuestions} AI questions`);
             setIsGenerating(false);
-            setQuestions(response.data);
+            // setQuestions(response.data);
             // window.location.reload();
             navigate(`/student-area/mock/${response.data.id}`)
           }
@@ -215,30 +222,45 @@ export default function QuestionBank({ testId }) {
   return (
     <div className="relative px-3 sm:px-6 pb-10">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-        <h2 className="text-xl sm:text-2xl font-semibold text-teal-700 flex items-center gap-2">
-          Question Bank
-          {isSyncing && <Loader2 className="animate-spin text-teal-600 w-5 h-5" />}
-        </h2>
+      <div>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <h2 className="text-xl sm:text-2xl font-semibold text-teal-700 flex items-center gap-2">
+            Question Bank
+            {isSyncing && <Loader2 className="animate-spin text-teal-600 w-5 h-5" />}
+          </h2>
 
-        {mode === "default" && (
+          {mode === "default" && (
 
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              onClick={() => navigate(`/cbt/test/preview/${params.id}`)}
-              className="flex items-center justify-center cursor-pointer bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition w-full sm:w-auto"
-            >
-              <Telescope className="w-5 h-5 mr-2" /> Preview
-            </button>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                onClick={() => navigate(`/cbt/test/preview/${params.id}`)}
+                className="flex items-center justify-center cursor-pointer bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition w-full sm:w-auto"
+              >
+                <Telescope className="w-5 h-5 mr-2" /> Preview
+              </button>
 
-            <button
-              onClick={() => setMode("ai")}
-              className="flex items-center justify-center bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition w-full sm:w-auto"
-            >
-              <PlusCircle className="w-5 h-5 mr-2" /> Add Question
-            </button>
-          </div>
-        )}
+              <button
+                onClick={() => setMode("ai")}
+                className="flex items-center justify-center bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition w-full sm:w-auto"
+              >
+                <PlusCircle className="w-5 h-5 mr-2" /> Add Question
+              </button>
+            </div>
+          )}
+
+
+        </div>
+
+        <div className="grid grid-cols-3 max-sm:grid-cols-2 gap-2">
+
+         {Tests.map((test,idx)=>{
+            return <TestCard 
+            test={test}
+            url={`/student-area/mock/${test.id}`}
+            
+            />
+        })}
+        </div>
       </div>
 
       {/* Toast */}
@@ -257,7 +279,7 @@ export default function QuestionBank({ testId }) {
         )}
       </AnimatePresence>
 
-      
+
 
       {/* AI Form */}
       <AnimatePresence>
@@ -266,7 +288,7 @@ export default function QuestionBank({ testId }) {
             <h3 className="text-base sm:text-lg font-semibold mb-3 text-purple-700">🧠 AI Question Generator</h3>
 
             <div className="space-y-4">
-             
+
 
               <div>
                 <label className="font-medium text-sm sm:text-base">Number of Questions</label>
@@ -299,7 +321,7 @@ export default function QuestionBank({ testId }) {
                 /> */}
               </div>
 
-             
+
 
               <div className="flex flex-col sm:flex-row gap-3 mt-4">
                 <button
@@ -324,7 +346,7 @@ export default function QuestionBank({ testId }) {
         )}
       </AnimatePresence>
 
-     
+
 
 
 
@@ -333,127 +355,7 @@ export default function QuestionBank({ testId }) {
 
 
       {/* Questions List */}
-      <div className="space-y-4">
-        {questions?.questions?.map((q,idx) => {
-          // console.log(q.id)
-
-          return (
-            <div
-              key={idx}
-              onClick={() =>
-                // q.generated_by_ai && 
-                toggleAIExpand(idx)}
-              className={`relative bg-white border border-teal-100 p-4 sm:p-5 rounded-xl shadow-sm overflow-hidden cursor-pointer ${q.aiGenerated ? "hover:bg-gray-50 transition" : ""
-                }`}
-            >
-              {q.generated_by_ai && (
-                <motion.span
-                  key={`badge-${idx}`}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.3 }}
-                  className="absolute top-2 right-3 text-[8px] text-gray-400 italic font-light"
-                >
-                  AI Generated
-                </motion.span>
-              )}
-
-              {editingId === idx ? (
-                <>
-                  <input
-                    type="text"
-                    className="w-full border border-teal-200 rounded-lg px-3 py-2 mb-3 text-sm sm:text-base"
-                    value={editQuestion.title}
-                    onChange={(e) =>
-                      setEditQuestion({ ...editQuestion, title: e.target.value })
-                    }
-                  />
-                  <div className="space-y-2">
-                    {editQuestion.options.map((opt, i) => (
-                      <div key={i} className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3">
-                        <input
-                          type="text"
-                          className="flex-1 border border-teal-200 rounded-lg px-3 py-2 text-sm sm:text-base w-full"
-                          value={opt}
-                          onChange={(e) => {
-                            const updated = [...editQuestion.options];
-                            updated[i] = e.target.value;
-                            setEditQuestion({ ...editQuestion, options: updated });
-                          }}
-                        />
-                        <label className="flex items-center gap-1 text-xs sm:text-sm">
-                          <input
-                            type="checkbox"
-                            checked={opt == editQuestion.answer ? true : false}
-                            value={opt}
-                            onChange={(e) => {
-                              // console.log(opt,editQuestion.answer,e.target.value)
-                              // const updated = [...editQuestion.options];
-                              // updated[i].is_correct = e.target.checked;
-                              setEditQuestion({ ...editQuestion, answer: e.target.value });
-                            }}
-                          />
-                          Correct
-                        </label>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row gap-3 mt-3">
-                    <button
-                      onClick={handleUpdate}
-                      className="flex items-center justify-center px-3 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition"
-                    >
-                      <Save className="w-4 h-4 mr-2" /> Update
-                    </button>
-                    <button
-                      onClick={() => {
-                        setEditingId(null);
-                        setEditQuestion(null);
-                      }}
-                      className="flex items-center justify-center px-3 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition"
-                    >
-                      <X className="w-4 h-4 mr-2" /> Cancel
-                    </button>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <p className="font-medium text-gray-800 mb-3 text-sm sm:text-base">
-                    {q.question}
-                  </p>
-
-                  {/* 👇 AI-generated question reveal animation */}
-                  <AnimatePresence>
-                    {expandedAI === idx && (
-                      <motion.ul
-                        key={`options-${idx}`}
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="space-y-1 mb-3"
-                      >
-                        {q.options?.map((opt, i) => (
-                          <li
-                            key={i}
-                            className="px-3 py-1 rounded-md text-xs sm:text-sm bg-gray-100 text-gray-600 border border-gray-200"
-                          >
-                            {/* {opt.title} */}
-                            {opt}
-                          </li>
-                        ))}
-                      </motion.ul>
-                    )}
-                  </AnimatePresence>
-
-                
-                </>
-              )}
-            </div>
-          )
-        })}
-      </div>
+      
     </div>
   );
 }
