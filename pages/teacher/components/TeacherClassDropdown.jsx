@@ -26,7 +26,7 @@ export default function TeacherClassDropdown({ schoolProfile, classProfile }) {
             className="flex items-center gap-2"
             onClick={() =>
               navigate(
-                `/teacher-workspace/school/${schoolProfile.id}/class/${classProfile.id}/manage/reports`
+                `manage/reports`
               )
             }
           >

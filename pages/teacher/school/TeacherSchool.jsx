@@ -13,6 +13,7 @@ import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../../components/CircularLoading";
 import { useUserContext } from "../../../contexts/UserContext";
 
+import { submitRequest } from "../../../utils/submitRequest";
 import ChatContainer from "../../school/components/ChatContainer";
 import TeacherAssignmentsList from "../assignment/TeacherAssignmentsList";
 import Participants from "../components/Participants";
@@ -31,8 +32,42 @@ export default function TeacherSchool() {
   const query = new URLSearchParams(location.search);
   const initialTab = query.get("tab") || "chat";
   const [activeTab, setActiveTab] = useState(initialTab);
+  const [studentProfiles, setStudentProfiles] = useState([]);
+  const [teacherProfiles, setTeacherProfiles] = useState([]);
 
+  const getStudents = async () => {
+    submitRequest({
+      url: "/teacher/school/class/students",
+      params:{school_id:schoolProfile.school.id,school_class_id:classProfile.school_class.id},
+      method: "GET",
+      onSuccess: (res) => {
+        if (res.status == "success") {
+          setStudentProfiles(() => res.profiles);
+        }
+      },
+    });
+  };
+  const getTeachers = async () => {
+    submitRequest({
+      url: "/teacher/school/class/teachers",
+      params:{school_id:schoolProfile.school.id,school_class_id:classProfile.school_class.id},
+      method: "GET",
+      onSuccess: (res) => {
+        if (res.status == "success") {
+          setTeacherProfiles(() => res.profiles);
+        }
+      },
+    });
+  };
 
+  useEffect(() => {
+    if (classProfile) {
+      getStudents();
+      getTeachers();
+    }
+  }, [classProfile]);
+
+  
   // Sync active tab with URL
   useEffect(() => {
     const q = new URLSearchParams(location.search);
@@ -81,7 +116,7 @@ export default function TeacherSchool() {
           value: "participants",
           Icon: Users2,
           content: (
-            <Participants profile={schoolProfile} classProfile={classProfile} schoolProfile={schoolProfile}/>
+            <Participants studentProfiles={studentProfiles} classProfile={classProfile} teacherProfiles={teacherProfiles} schoolProfile={schoolProfile}/>
           ),
         },
       ]);

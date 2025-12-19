@@ -1,7 +1,7 @@
 import { CirclePlus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useOutletContext } from "react-router-dom";
 import Button from "../../../../components/Button";
 import Input from "../../../../components/Input";
 import { useModalContext } from "../../../../contexts/ModalContext";
@@ -9,12 +9,13 @@ import { ENDPOINT } from "../../../../utils/env";
 import { submitRequest } from "../../../../utils/submitRequest";
 
 export default function AssignmentForm({
-  initialValues = {},
+  assignment = {},
   isEdit = false,
-  profile,
   setAssignments,
   teacherSubjects = null,
 }) {
+  const { schoolProfile, classProfile} = useOutletContext();
+
   const navigate = useNavigate();
   const fileInputRef = useRef(null);
   const { setModalStatus } = useModalContext();
@@ -27,17 +28,16 @@ export default function AssignmentForm({
   const [form, setForm] = useState({
     title: "",
     description: "",
-    school: profile.school?.id,
-    school_class:profile.school_class.id,
+    school: schoolProfile.school?.id,
+    school_class:classProfile.school_class.id,
     week: "",
     subject: null,
     remove_attachment: false,
-    ...initialValues,
+    ...assignment,
     attachment: null, // will only hold a new uploaded file
-    due_date: normalizeDateTime(initialValues?.due_date),
+    due_date: normalizeDateTime(assignment?.due_date),
   });
 
-  console.log(form);
 
   const [previewUrl, setPreviewUrl] = useState(null);
   const [previewFileName, setPreviewFileName] = useState(null);
@@ -45,14 +45,14 @@ export default function AssignmentForm({
 
   // Setup preview on mount (for existing attachment)
   useEffect(() => {
-    if (initialValues?.attachment) {
-      const url = initialValues.attachment.startsWith("http")
-        ? initialValues.attachment
-        : `${ENDPOINT}${initialValues.attachment}`;
+    if (assignment?.attachment) {
+      const url = assignment.attachment.startsWith("http")
+        ? assignment.attachment
+        : `${ENDPOINT}${assignment.attachment}`;
       setPreviewUrl(url);
-      setPreviewFileName(initialValues.attachment.split("/").pop());
+      setPreviewFileName(assignment.attachment.split("/").pop());
     }
-  }, [initialValues]);
+  }, [assignment]);
 
   // Handle file select
   const handleFileChange = (e) => {
@@ -140,7 +140,7 @@ export default function AssignmentForm({
         title="Select subject"
         options={teacherSubjects}
         selected={teacherSubjects?.options.find(
-          (subject) => subject.value == initialValues.subject
+          (subject) => subject.value == assignment.subject
         )}
         setOptions={() => {}}
         value={form.subject}

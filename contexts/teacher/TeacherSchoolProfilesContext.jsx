@@ -8,7 +8,6 @@ export const useTeacherSchoolProfilesContext = () =>
 export const TeacherSchoolProfilesContextProvider = ({ children }) => {
   const { user } = useUserContext();
   const [schoolProfiles, setTeacherSchoolProfiles] = useState(null);
-
   const getTeacherSchoolProfiles = async () => {
     submitRequest({
       url: "/teacher/school-profiles",

@@ -9,53 +9,48 @@ import { useEffect, useState } from "react";
 import { useOutletContext, useParams, useSearchParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../../components/CircularLoading";
+import NotFound from "../../../components/NotFound";
+import { submitRequest } from "../../../utils/submitRequest";
 import AIReview from "./components/AIReview";
 import StudentProfile from "./components/StudentProfile";
 import StudentReports from "./components/StudentReports";
 
 function Student() {
-  const [studentProfile, setStudentProfile] = useState(null);
   const [reports, setReports] = useState(null);
   const { classProfile } = useOutletContext();
   const params = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const studentId = params.stid;
+  const [studentProfile, setStudentProfile] = useState(null);
 
   // Get tab from URL or default to profile
   const tabFromUrl = searchParams.get("tab") || "profile";
   const [activeTab, setActiveTab] = useState(tabFromUrl || "profile");
-  const { width: UIWidth, ref:UIRef } = useResizeObserver();
+  const { width: UIWidth, ref: UIRef } = useResizeObserver();
+
+  const getStudent = async () => {
+    submitRequest({
+      url: "/teacher/school/class/student",
+      params: {
+        school_id: classProfile.school.id,
+        school_class_id: classProfile.school_class.id,
+        student_id: studentId,
+      },
+      method: "GET",
+      onSuccess: (res) => {
+        if (res.status == "success") {
+          setStudentProfile(() => res.profile);
+        } else setStudentProfile(false);
+      },
+      onError: (res) => {
+        setStudentProfile(false);
+      },
+    });
+  };
+
   useEffect(() => {
-    if (classProfile && studentId) {
-      setStudentProfile(
-        classProfile.students.find((s) => s.user.id == studentId) || null
-      );
-      setReports(() =>
-        classProfile.reports?.length
-          ? classProfile.reports.filter((rp) => rp.user.id == studentId)
-          : []
-      );
-    }
-  }, [classProfile, studentId]);
-
-  // useEffect(() => {
-  //   if (studentProfile) {
-  //     document.title = `${studentProfile?.user?.first_name} ${studentProfile?.user?.last_name} - SchoolMummy`;
-
-  //     submitRequest({
-  //       url: "/teacher/school/student/reports",
-  //       method: "GET",
-  //       params: { student_id: studentId, school_id: classProfile.school.id },
-  //       onSuccess: (response) => {
-  //         if (response.reports) setReports(response.reports);
-  //       },
-  //       onError: (res) => {
-  //         toast.error(res.error)
-  //         setReports([]);
-  //       },
-  //     });
-  //   }
-  // }, [studentProfile]);
+    getStudent();
+  }, []);
 
   // Keep tab in sync with URL
   useEffect(() => {
@@ -66,57 +61,29 @@ function Student() {
 
   const [tabData, setTabData] = useState([]);
   useEffect(() => {
-    if (!studentProfile || reports == null) return;
+    if (!studentProfile) return;
     setTabData([
       {
         label: "AI Review",
         value: "ai",
-        content:
-          reports != null ? (
-            <AIReview
-              data={{
-                student: `${studentProfile.user.first_name} ${studentProfile.user.last_name}`,
-                scores: reports.flatMap((report) =>
-                  report.scores.map((score) => ({
-                    subject: score.subject,
-                    scores: score.scores,
-                  }))
-                ),
-              }}
-            />
-          ) : (
-            <CircularLoading />
-          ),
+        content: <AIReview studentProfile={studentProfile} />,
       },
       {
         label: "Profile",
         value: "profile",
-        content: studentProfile ? (
-          <StudentProfile studentProfile={studentProfile} />
-        ) : (
-          <CircularLoading />
-        ),
+        content: <StudentProfile studentProfile={studentProfile} />,
       },
       {
         label: "Reports",
         value: "reports",
-        content:
-          reports != null ? (
-            reports.length ? (
-              <StudentReports
-                reports={reports}
-                studentProfile={studentProfile}
-              />
-            ) : (
-              <p>No reports to show</p>
-            )
-          ) : (
-            <CircularLoading />
-          ),
+        content: <StudentReports studentProfile={studentProfile} />,
       },
     ]);
-  }, [studentProfile, reports]);
-console.log(UIWidth)
+  }, [studentProfile]);
+
+  if (studentProfile == null) return <CircularLoading />;
+  if (studentProfile == false) return <NotFound />;
+
   return (
     <div ref={UIRef} className="">
       <Tabs value={activeTab} onChange={(val) => setActiveTab(val)}>

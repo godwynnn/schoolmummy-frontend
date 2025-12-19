@@ -29,27 +29,31 @@ function AssignCampus() {
     school_id: schoolId,
   });
 
-  console.log(campusesList)
-  document.title = 'Assign Campus - SchoolMummy'
+  document.title = "Assign Campus - SchoolMummy";
   useEffect(() => {
     if (campuses && teacherSchool?.teacher_campus_profiles?.length) {
-      setTeacherCampuses((_) => (
-        teacherSchool.teacher_campus_profiles?.map((campus) => campus.campus)));
+      setTeacherCampuses((_) =>
+        teacherSchool?.teacher_campus_profiles?.length > 1
+          ? teacherSchool.teacher_campus_profiles?.map(
+              (campus) => campus.campus
+            )
+          : teacherSchool.teacher_campus_profiles?.[0].campus
+      );
     }
   }, [teacherSchool, campuses]);
 
   useEffect(() => {
     if (schools) {
-      setSchool(
-        () => schools.find((school, _) => school?.id == schoolId)
-      );
+      setSchool(() => schools.find((school, _) => school?.id == schoolId));
     }
   }, [schools]);
 
-
   useEffect(() => {
     if (teacherSchool && teacherCampuses) {
-      setAssignCampusForm((current) => ({ ...current, campus_ids:teacherCampuses }));
+      setAssignCampusForm((current) => ({
+        ...current,
+        campus_ids: teacherCampuses,
+      }));
     }
   }, [teacherSchool, teacherCampuses]);
 
@@ -61,7 +65,9 @@ function AssignCampus() {
 
   useEffect(() => {
     if (school) {
-            setTeacherSchool(school.teacher_school_profiles.find((tsp)=>tsp.user.id == teacherId))
+      setTeacherSchool(
+        school.teacher_school_profiles.find((tsp) => tsp.user.id == teacherId)
+      );
 
       let campusesList = [];
       school.campuses
@@ -69,24 +75,24 @@ function AssignCampus() {
         .map((campus, _) =>
           campusesList.push({ value: campus.id, title: campus.name })
         );
-      setCampusesList(() => (campusesList));
+      setCampusesList(() => campusesList);
     }
   }, [school]);
 
-    // useEffect(() => {
-    //   submitRequest({
-    //     url: "/academy/teacher-school-profile",
-    //     method: "GET",
-    //     params: { teacher_id: teacherId,school_id:schoolId },
-    //     setIsLoading,
-    //     onSuccess: (response) => {
-    //       setTeacherSchool(() => response.profile);
-    //     },
-    //     onError: (err) => {
-    //       toastMessage("error", err?.error || "Failed to get teacher profiles");
-    //     },
-    //   });
-    // }, []);
+  // useEffect(() => {
+  //   submitRequest({
+  //     url: "/academy/teacher-school-profile",
+  //     method: "GET",
+  //     params: { teacher_id: teacherId,school_id:schoolId },
+  //     setIsLoading,
+  //     onSuccess: (response) => {
+  //       setTeacherSchool(() => response.profile);
+  //     },
+  //     onError: (err) => {
+  //       toastMessage("error", err?.error || "Failed to get teacher profiles");
+  //     },
+  //   });
+  // }, []);
 
   const navigate = useNavigate();
 
@@ -113,14 +119,22 @@ function AssignCampus() {
 
     POST({
       url: "/academy/assign-campus",
-      body: {...assignCampusForm,campus_ids:campusesList.length>1?assignCampusForm.campus_ids:[assignCampusForm.campus_ids]},
+      body: {
+        ...assignCampusForm,
+        campus_ids:
+          campusesList.length > 1
+            ? assignCampusForm.campus_ids
+            : [assignCampusForm.campus_ids],
+      },
     })
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Campus assigned successfully");
           setSchools((current) => response.profiles);
-          navigate(`/business/school/assign/class/${schoolId}/${teacherSchool.user.id}`);
+          navigate(
+            `/business/school/assign/class/${schoolId}/${teacherSchool.user.id}`
+          );
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -174,7 +188,8 @@ function AssignCampus() {
 
                       <h2 className="text-center sm:text-2xl font-semibold mt-3">
                         {" "}
-                        {teacherSchool.user.first_name} {teacherSchool.user.last_name}
+                        {teacherSchool.user.first_name}{" "}
+                        {teacherSchool.user.last_name}
                       </h2>
                     </div>
 
@@ -182,7 +197,7 @@ function AssignCampus() {
                       <CustomSelect
                         label={"Select Campus"}
                         name={"campus"}
-                        multiple = {campusesList.length>1}
+                        multiple={campusesList.length > 1}
                         id={"campus"}
                         title={"Select Campus"}
                         options={campusesList}

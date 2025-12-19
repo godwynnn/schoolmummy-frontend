@@ -3,25 +3,26 @@ import { getDistance } from "geolib";
 import { useEffect, useState } from "react";
 import { useGeolocated } from "react-geolocated";
 import toast from "react-hot-toast";
+import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../components/CircularLoading";
 import CustomSelect from "../../components/CustomSelect";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useTeacherSchoolProfilesContext } from "../../contexts/teacher/TeacherSchoolProfilesContext";
 import { submitRequest } from "../../utils/submitRequest";
 import AttendanceItem from "./components/AttendanceItem";
 
 export default function MarkAttendance() {
   const { isLoading, setIsLoading } = useLoadingContext();
-  const { schools } = useSchoolsContext();
   const { schoolProfiles } = useTeacherSchoolProfilesContext();
-
-  const [attendanceTargets, setAttendanceTargets] = useState([]);
+  const { width: UIWidth, ref: UIRef } = useResizeObserver();
+  const [attendanceTargets, setAttendanceTargets] = useState(null);
   const [selectedTarget, setSelectedTarget] = useState(null);
   const [attendances, setAttendances] = useState([]);
   const [filteredAttendances, setFilteredAttendances] = useState([]);
   const [todayAttendance, setTodayAttendance] = useState(null);
   const [btnDisabled, setBtnDisabled] = useState(true);
+
+  console.log(schoolProfiles)
 
   const [form, setForm] = useState({
     target_id: "",
@@ -211,13 +212,15 @@ export default function MarkAttendance() {
   /* ---------------------------------------------
    RENDER
   ----------------------------------------------*/
-  if (!attendanceTargets.length) return <CircularLoading />;
+  if (attendanceTargets == null) return <CircularLoading />;
+  else if (!attendanceTargets.length)
+    return <p>You have not be added to any school yet </p>;
 
   return (
-    <section className="relative md:p-5 p-3">
+    <section className="relative md:p-5 p-3" ref={UIRef}>
       <span className="text-gray-600 text-sm">Mark Attendance</span>
 
-      <div className="mt-20 md:w-md">
+      <div className="mt-5 md:w-md">
         <CustomSelect
           label="Select Location"
           options={attendanceTargets.map((t) => ({
@@ -263,34 +266,34 @@ export default function MarkAttendance() {
           </div>
 
           {selectedTarget.latitude && selectedTarget.longitude && (
-            <div className="fixed right-5 bottom-[60px] sm:mr-10">
-              <button
-                disabled={
-                  btnDisabled || todayAttendance?.is_clocked_out || isLoading
-                }
-                onClick={submitMarkAttendance}
-                className={`flex items-center justify-center rounded-full h-12 w-12 shadow-lg ${
-                  btnDisabled || todayAttendance?.is_clocked_out
-                    ? "bg-gray-400 cursor-not-allowed"
-                    : "bg-black hover:bg-gray-800"
-                }`}
-              >
-                {isLoading ? (
-                  <span className="animate-spin text-white">⏳</span>
-                ) : todayAttendance ? (
-                  !todayAttendance?.is_clocked_out ? (
-                    <DirectionsWalk
-                      fontSize="large"
-                      className="scale-x-[-1]"
-                      htmlColor="#fff"
-                    />
+            <div style={{ width: UIWidth }} className="fixed bottom-5 flex justify-end">
+                <button
+                  disabled={
+                    btnDisabled || todayAttendance?.is_clocked_out || isLoading
+                  }
+                  onClick={submitMarkAttendance}
+                  className={`flex items-center justify-center cursor-pointer rounded-full h-12 w-12 shadow-lg ${
+                    btnDisabled || todayAttendance?.is_clocked_out
+                      ? "bg-gray-400 cursor-not-allowed"
+                      : "bg-black hover:bg-gray-800"
+                  }`}
+                >
+                  {isLoading ? (
+                    <span className="animate-spin text-white">⏳</span>
+                  ) : todayAttendance ? (
+                    !todayAttendance?.is_clocked_out ? (
+                      <DirectionsWalk
+                        fontSize="large"
+                        className="scale-x-[-1]"
+                        htmlColor="#fff"
+                      />
+                    ) : (
+                      <Check fontSize="large" htmlColor="#fff" />
+                    )
                   ) : (
-                    <Check fontSize="large" htmlColor="#fff" />
-                  )
-                ) : (
-                  <DirectionsWalk fontSize="large" htmlColor="#fff" />
-                )}
-              </button>
+                    <DirectionsWalk fontSize="large" htmlColor="#fff" />
+                  )}
+                </button>
             </div>
           )}
         </>

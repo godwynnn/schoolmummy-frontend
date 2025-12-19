@@ -9,38 +9,45 @@ import { InvoicesContextProvider } from "../contexts/InvoicesContext";
 import { PlanContextProvider } from "../contexts/PlanContext";
 import { SessionsContextProvider } from "../contexts/SessionsContext";
 import { SubjectsContextProvider } from "../contexts/SubjectsContext";
+import { TeacherClassProfilesContextProvider } from "../contexts/teacher/TeacherClassProfilesContext";
 import { TeacherProfilesContextProvider } from "../contexts/teacher/TeacherProfiles";
 import { TeacherSchoolProfilesContextProvider } from "../contexts/teacher/TeacherSchoolProfilesContext";
 import { TermsContextProvider } from "../contexts/TermsContext";
 import MainLayout from "./MainLayout";
 
-export function MainLayoutWrapper({rightSidebarComponents}) {
+export function MainLayoutWrapper({ rightSidebarComponents }) {
   return (
     <>
       <SchoolsContextProvider>
         <TeachersContextProvider>
           <TeacherSchoolProfilesContextProvider>
-          <TeacherProfilesContextProvider>
-            <SessionsContextProvider>
-              <ClassesContextProvider>
-                <TermsContextProvider>
-                  <SubjectsContextProvider>
-                    <CampusesContextProvider>
-                      <StatusesContextProvider>
-                        <DashboardContextProvider>
-                          <InvoicesContextProvider>
-                            <PlanContextProvider>
-                              <MainLayout rightSidebarComponent={rightSidebarComponents} />
-                            </PlanContextProvider>
-                          </InvoicesContextProvider>
-                        </DashboardContextProvider>
-                      </StatusesContextProvider>
-                    </CampusesContextProvider>
-                  </SubjectsContextProvider>
-                </TermsContextProvider>
-              </ClassesContextProvider>
-            </SessionsContextProvider>
-          </TeacherProfilesContextProvider>
+            <TeacherClassProfilesContextProvider>
+              <TeacherProfilesContextProvider>
+                <SessionsContextProvider>
+                  <ClassesContextProvider>
+                    <TermsContextProvider>
+                      <SubjectsContextProvider>
+                        <CampusesContextProvider>
+                          <StatusesContextProvider>
+                            <DashboardContextProvider>
+                              <InvoicesContextProvider>
+                                <PlanContextProvider>
+                                  <MainLayout
+                                    rightSidebarComponent={
+                                      rightSidebarComponents
+                                    }
+                                  />
+                                </PlanContextProvider>
+                              </InvoicesContextProvider>
+                            </DashboardContextProvider>
+                          </StatusesContextProvider>
+                        </CampusesContextProvider>
+                      </SubjectsContextProvider>
+                    </TermsContextProvider>
+                  </ClassesContextProvider>
+                </SessionsContextProvider>
+              </TeacherProfilesContextProvider>
+            </TeacherClassProfilesContextProvider>
           </TeacherSchoolProfilesContextProvider>
         </TeachersContextProvider>
       </SchoolsContextProvider>

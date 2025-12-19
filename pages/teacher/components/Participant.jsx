@@ -40,7 +40,7 @@ function Participant({ participant, profile, isAdmin, isTeacher, showMenu, class
       {/* PARTICIPANT INFO */}
       <Link
         className="flex-1"
-        to={isTeacher ? false : `/teacher-workspace/school/${schoolProfile.id}/class/${classProfile.id}/student/profile/${profile.user.id}`}
+        to={isTeacher ? false : `student/profile/${profile.user.id}`}
       >
         <div className="flex flex-row items-center gap-3">
           <div className="relative">
