@@ -77,7 +77,10 @@ const requestWithRetry = async (axiosRequest) => {
         } catch (retryError) {
           return handleError(retryError);
         }
-      } else { 
+      } else {
+        if (!window.location.href.includes("auth")) {
+          window.location = "/auth/login";
+        }
         return { error: "Session expired. Please log in again." };
       }
     }
@@ -102,7 +105,7 @@ export const POST = async ({
   headersObj = { "Content-Type": "application/json" },
 }) => {
   const csrftoken = localStorage.getItem("csrfToken");
-  console.log(csrftoken)
+  console.log(csrftoken);
 
   return requestWithRetry(() =>
     axios.post(`${ENDPOINT}${url}`, body, {

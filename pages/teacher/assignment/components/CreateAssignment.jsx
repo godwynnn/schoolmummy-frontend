@@ -1,8 +1,11 @@
 import { useState } from "react";
+import { useOutletContext } from "react-router-dom";
 import { useSubjectsContext } from "../../../../contexts/SubjectsContext";
 import AssignmentForm from "./AssignmentForm";
 
-function CreateAssignment({profile, setAssignments}) {
+function CreateAssignment({setAssignments}) {
+    const { schoolProfile, classProfile} = useOutletContext();
+  
   const { subjects } = useSubjectsContext();
   const [teacherSubjects, setTeacherSubjects] = useState(null);
 
@@ -42,11 +45,7 @@ function CreateAssignment({profile, setAssignments}) {
 
         <AssignmentForm
           isEdit={false}
-          initialValues={{
-            profile: profile.id,
-          }}
           setAssignments={setAssignments}
-          profile={profile}
         />
       </div>
     </section>

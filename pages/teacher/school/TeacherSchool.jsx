@@ -13,6 +13,7 @@ import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../../components/CircularLoading";
 import { useUserContext } from "../../../contexts/UserContext";
 
+import { submitRequest } from "../../../utils/submitRequest";
 import ChatContainer from "../../school/components/ChatContainer";
 import TeacherAssignmentsList from "../assignment/TeacherAssignmentsList";
 import Participants from "../components/Participants";
@@ -21,7 +22,7 @@ import TeacherClassDropdown from "../components/TeacherClassDropdown";
 export default function TeacherSchool() {
   const { ref: chatUI } = useResizeObserver();
   const { ref: containerRef, width: containerWidth } = useResizeObserver();
-  const { schoolProfile, classProfile} = useOutletContext();
+  const { schoolProfile, classProfile } = useOutletContext();
 
   const { user } = useUserContext();
   const navigate = useNavigate();
@@ -31,7 +32,46 @@ export default function TeacherSchool() {
   const query = new URLSearchParams(location.search);
   const initialTab = query.get("tab") || "chat";
   const [activeTab, setActiveTab] = useState(initialTab);
+  const [studentProfiles, setStudentProfiles] = useState([]);
+  const [teacherProfiles, setTeacherProfiles] = useState([]);
 
+  const getStudents = async () => {
+    submitRequest({
+      url: "/teacher/school/class/students",
+      params: {
+        school_id: schoolProfile.school.id,
+        school_class_id: classProfile.school_class.id,
+      },
+      method: "GET",
+      onSuccess: (res) => {
+        if (res.status == "success") {
+          setStudentProfiles(() => res.profiles);
+        }
+      },
+    });
+  };
+  const getTeachers = async () => {
+    submitRequest({
+      url: "/teacher/school/class/teachers",
+      params: {
+        school_id: schoolProfile.school.id,
+        school_class_id: classProfile.school_class.id,
+      },
+      method: "GET",
+      onSuccess: (res) => {
+        if (res.status == "success") {
+          setTeacherProfiles(() => res.profiles);
+        }
+      },
+    });
+  };
+
+  useEffect(() => {
+    if (classProfile) {
+      getStudents();
+      getTeachers();
+    }
+  }, [classProfile]);
 
   // Sync active tab with URL
   useEffect(() => {
@@ -77,11 +117,16 @@ export default function TeacherSchool() {
           content: <TeacherAssignmentsList profile={schoolProfile} />,
         },
         {
-          label: "Participants",
-          value: "participants",
+          label: "Students",
+          value: "students",
           Icon: Users2,
           content: (
-            <Participants profile={schoolProfile} classProfile={classProfile} schoolProfile={schoolProfile}/>
+            <Participants
+              studentProfiles={studentProfiles}
+              classProfile={classProfile}
+              teacherProfiles={teacherProfiles}
+              schoolProfile={schoolProfile}
+            />
           ),
         },
       ]);
@@ -118,11 +163,15 @@ export default function TeacherSchool() {
             <div className="flex items-center justify-between">
               <div>
                 <div className="font-medium text-xs text-gray-600">
-                  {classProfile?.school_class.name} - {schoolProfile.school?.name}
+                  {classProfile?.school_class.name} -{" "}
+                  {schoolProfile.school?.name}
                 </div>
               </div>
 
-              <TeacherClassDropdown schoolProfile={schoolProfile} classProfile={classProfile} />
+              <TeacherClassDropdown
+                schoolProfile={schoolProfile}
+                classProfile={classProfile}
+              />
             </div>
           </div>
         </div>
@@ -164,7 +213,7 @@ export default function TeacherSchool() {
                 ))}
               </TabsHeader>
 
-              <div className="flex-1" ref={chatUI}>
+              <div className="" ref={chatUI}>
                 <TabsBody>
                   {tabsData.map(({ value, content }) => (
                     <TabPanel key={value} value={value} className="p-0">

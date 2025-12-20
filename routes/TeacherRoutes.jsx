@@ -45,7 +45,7 @@ export default (
           <Route path="manage">
             <Route path="reports" element={<ManageReports />} />
             <Route path="lessons" element={<ManageLessons />} />
-            <Route path="school-test" element={<ManageSchoolClassTests />} />
+            <Route path="tests" element={<ManageSchoolClassTests />} />
             <Route path="create-class-test" element={<CreateSchoolClassTest />} />
           </Route>
           <Route path="assignment/:asid">
