@@ -96,7 +96,7 @@ function AddClassForm({ school, setSchools }) {
         <div className=" mt-4 ">
           <Input
             type="number"
-            label={"Index"}
+            label={"Index/Position"}
             placeholder={'e.g 1 for grade 1, 2 for grade 2'}
             value={classForm?.index}
             className=""
@@ -116,7 +116,7 @@ function AddClassForm({ school, setSchools }) {
         <Button
           disabled={btnDisabled || isLoading}
           variant={"filled"}
-          text={`${school?.academic_class_name || "Class"}`}
+          text={`Add ${school?.academic_class_name || "Class"}`}
         />
       </p>
     </form>

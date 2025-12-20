@@ -22,7 +22,7 @@ import TeacherClassDropdown from "../components/TeacherClassDropdown";
 export default function TeacherSchool() {
   const { ref: chatUI } = useResizeObserver();
   const { ref: containerRef, width: containerWidth } = useResizeObserver();
-  const { schoolProfile, classProfile} = useOutletContext();
+  const { schoolProfile, classProfile } = useOutletContext();
 
   const { user } = useUserContext();
   const navigate = useNavigate();
@@ -38,7 +38,10 @@ export default function TeacherSchool() {
   const getStudents = async () => {
     submitRequest({
       url: "/teacher/school/class/students",
-      params:{school_id:schoolProfile.school.id,school_class_id:classProfile.school_class.id},
+      params: {
+        school_id: schoolProfile.school.id,
+        school_class_id: classProfile.school_class.id,
+      },
       method: "GET",
       onSuccess: (res) => {
         if (res.status == "success") {
@@ -50,7 +53,10 @@ export default function TeacherSchool() {
   const getTeachers = async () => {
     submitRequest({
       url: "/teacher/school/class/teachers",
-      params:{school_id:schoolProfile.school.id,school_class_id:classProfile.school_class.id},
+      params: {
+        school_id: schoolProfile.school.id,
+        school_class_id: classProfile.school_class.id,
+      },
       method: "GET",
       onSuccess: (res) => {
         if (res.status == "success") {
@@ -67,7 +73,6 @@ export default function TeacherSchool() {
     }
   }, [classProfile]);
 
-  
   // Sync active tab with URL
   useEffect(() => {
     const q = new URLSearchParams(location.search);
@@ -112,11 +117,16 @@ export default function TeacherSchool() {
           content: <TeacherAssignmentsList profile={schoolProfile} />,
         },
         {
-          label: "Participants",
-          value: "participants",
+          label: "Students",
+          value: "students",
           Icon: Users2,
           content: (
-            <Participants studentProfiles={studentProfiles} classProfile={classProfile} teacherProfiles={teacherProfiles} schoolProfile={schoolProfile}/>
+            <Participants
+              studentProfiles={studentProfiles}
+              classProfile={classProfile}
+              teacherProfiles={teacherProfiles}
+              schoolProfile={schoolProfile}
+            />
           ),
         },
       ]);
@@ -153,11 +163,15 @@ export default function TeacherSchool() {
             <div className="flex items-center justify-between">
               <div>
                 <div className="font-medium text-xs text-gray-600">
-                  {classProfile?.school_class.name} - {schoolProfile.school?.name}
+                  {classProfile?.school_class.name} -{" "}
+                  {schoolProfile.school?.name}
                 </div>
               </div>
 
-              <TeacherClassDropdown schoolProfile={schoolProfile} classProfile={classProfile} />
+              <TeacherClassDropdown
+                schoolProfile={schoolProfile}
+                classProfile={classProfile}
+              />
             </div>
           </div>
         </div>
@@ -199,7 +213,7 @@ export default function TeacherSchool() {
                 ))}
               </TabsHeader>
 
-              <div className="flex-1" ref={chatUI}>
+              <div className="" ref={chatUI}>
                 <TabsBody>
                   {tabsData.map(({ value, content }) => (
                     <TabPanel key={value} value={value} className="p-0">
