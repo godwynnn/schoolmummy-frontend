@@ -222,66 +222,7 @@ export default function QuestionBank({ testId }) {
   return (
     <div className="relative px-3 sm:px-6 pb-10">
       {/* Header */}
-      <div>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-          <h2 className="text-xl sm:text-2xl font-semibold text-teal-700 flex items-center gap-2">
-            Question Bank
-            {isSyncing && <Loader2 className="animate-spin text-teal-600 w-5 h-5" />}
-          </h2>
-
-          {mode === "default" && (
-
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                onClick={() => navigate(`/cbt/test/preview/${params.id}`)}
-                className="flex items-center justify-center cursor-pointer bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition w-full sm:w-auto"
-              >
-                <Telescope className="w-5 h-5 mr-2" /> Preview
-              </button>
-
-              <button
-                onClick={() => setMode("ai")}
-                className="flex items-center justify-center bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition w-full sm:w-auto"
-              >
-                <PlusCircle className="w-5 h-5 mr-2" /> Add Question
-              </button>
-            </div>
-          )}
-
-
-        </div>
-
-        <div className="grid grid-cols-3 max-sm:grid-cols-2 gap-2">
-
-         {Tests.map((test,idx)=>{
-            return <TestCard 
-            test={test}
-            url={`/student-area/mock/${test.id}`}
-            
-            />
-        })}
-        </div>
-      </div>
-
-      {/* Toast */}
-      <AnimatePresence>
-        {toast && (
-          <motion.div
-            key="toast"
-            initial={{ opacity: 0, y: -20, x: 50 }}
-            animate={{ opacity: 1, y: 0, x: 0 }}
-            exit={{ opacity: 0, y: -20, x: 50 }}
-            transition={{ duration: 0.3 }}
-            className="fixed top-4 right-4 bg-teal-600 text-white px-4 py-2 rounded-lg shadow-md z-50 text-sm sm:text-base"
-          >
-            {toast}
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-
-
-      {/* AI Form */}
+         {/* AI Form */}
       <AnimatePresence>
         {mode === "ai" && (
           <motion.div key="ai-form" {...slideDown} className="bg-purple-50 p-4 sm:p-6 rounded-lg mb-6 shadow">
@@ -345,6 +286,68 @@ export default function QuestionBank({ testId }) {
           </motion.div>
         )}
       </AnimatePresence>
+
+      
+      <div>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <h2 className="text-xl sm:text-2xl font-semibold text-teal-700 flex items-center gap-2">
+            Question Bank
+            {isSyncing && <Loader2 className="animate-spin text-teal-600 w-5 h-5" />}
+          </h2>
+
+          {mode === "default" && (
+
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                onClick={() => navigate(`/cbt/test/preview/${params.id}`)}
+                className="flex items-center justify-center cursor-pointer bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition w-full sm:w-auto"
+              >
+                <Telescope className="w-5 h-5 mr-2" /> Preview
+              </button>
+
+              <button
+                onClick={() => setMode("ai")}
+                className="flex items-center justify-center bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition w-full sm:w-auto"
+              >
+                <PlusCircle className="w-5 h-5 mr-2" /> Add Question
+              </button>
+            </div>
+          )}
+
+
+        </div>
+
+        <div className="grid grid-cols-3 max-sm:grid-cols-2 gap-2">
+
+         {Tests.map((test,idx)=>{
+            return <TestCard 
+            test={test}
+            url={`/student-area/mock/${test.id}`}
+            
+            />
+        })}
+        </div>
+      </div>
+
+      {/* Toast */}
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            key="toast"
+            initial={{ opacity: 0, y: -20, x: 50 }}
+            animate={{ opacity: 1, y: 0, x: 0 }}
+            exit={{ opacity: 0, y: -20, x: 50 }}
+            transition={{ duration: 0.3 }}
+            className="fixed top-4 right-4 bg-teal-600 text-white px-4 py-2 rounded-lg shadow-md z-50 text-sm sm:text-base"
+          >
+            {toast}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+
+
+   
 
 
 

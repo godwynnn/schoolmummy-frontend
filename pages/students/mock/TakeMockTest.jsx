@@ -290,7 +290,7 @@ const TakeMockTest = () => {
         transition={{ duration: 0.3 }}
         className="bg-white shadow-md p-6 rounded-2xl"
       >
-        <p className="text-gray-800 font-medium mb-4">{q.title}</p>
+        <p className="text-gray-800 font-medium mb-4">{q?.title||q?.question}</p>
 
         {/* Options */}
         <div className="space-y-3">
