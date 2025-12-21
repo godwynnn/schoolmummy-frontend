@@ -1,7 +1,7 @@
 import { Dropdown, DropdownItem, Button as FButton } from "flowbite-react";
 import { MoreVertical, UserPlus2 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import SearchInput from "../../components/SearchInput";
@@ -15,8 +15,9 @@ export default function SchoolStudents() {
   const [school, setSchool] = useState(null);
   const params = useParams();
   const schoolId = params.sid;
-  const navigate = useNavigate();
   const { setModalStatus } = useModalContext();
+
+  document.title = "Students - SchoolMummy"
 
   useEffect(() => {
     if (schools) {

@@ -6,10 +6,11 @@ import {
   TabsHeader,
 } from "@material-tailwind/react";
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useParams, useSearchParams } from "react-router-dom";
-import CircularLoading from "../../components/CircularLoading";
 import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { submitRequest } from "../../utils/submitRequest";
+import AIReview from "./components/AIReview";
 import StudentProfile from "./components/StudentProfile";
 import StudentReports from "./components/StudentReports";
 
@@ -19,7 +20,7 @@ function Student() {
   const [studentProfile, setStudentProfile] = useState(null);
   const [reports, setReports] = useState(null);
   const [campus, setCampus] = useState(false);
-  console.log(studentProfile)
+  console.log(studentProfile);
 
   const params = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -41,35 +42,38 @@ function Student() {
 
   useEffect(() => {
     if (school && studentId) {
-      setStudentProfile(school.students.find((s) => s.user.id == studentId) || null);
+      setStudentProfile(
+        school.students.find((s) => s.user.id == studentId) || null
+      );
     }
   }, [school, studentId]);
 
   useEffect(() => {
     if (schools) {
-      setSchool(
-        schools.find((profile) => profile.id == schoolId) || null
-      );
+      setSchool(schools.find((profile) => profile.id == schoolId) || null);
     }
   }, [schools, schoolId]);
 
+      document.title = `${studentProfile?.user?.first_name} ${studentProfile?.user?.last_name} - SchoolMummy`;
+
   useEffect(() => {
     if (studentProfile) {
-      document.title = `${studentProfile?.user?.first_name} ${studentProfile?.user?.last_name} - SchoolMummy`;
 
       submitRequest({
         url: "/academy/student/reports",
         method: "GET",
-        params: { student_id: studentId, school_id: schoolId },
+        params: { student_id: studentProfile.user.id, school_id: studentProfile.school },
         onSuccess: (response) => {
           if (response.reports) setReports(response.reports);
-        },
-        onError: () => {
+        }, 
+        onError: (res) => {
+          toast.error(res.error || "Reports could not be fetched")
           setReports([]);
-        },
+        }, 
       });
     }
   }, [studentProfile]);
+
 
   // Keep tab in sync with URL
   useEffect(() => {
@@ -80,41 +84,25 @@ function Student() {
 
   const [tabData, setTabData] = useState([]);
   useEffect(() => {
+    studentProfile &&
     setTabData([
+      {
+        label: "AI Review",
+        value: "ai",
+        content: <AIReview studentProfile={studentProfile} reports={reports}/>,
+      },
       {
         label: "Profile",
         value: "profile",
-        content:
-          studentProfile ? (
-            <StudentProfile
-              studentProfile={studentProfile}
-              school={school}
-              campus={campus}
-            />
-          ) : (
-            <CircularLoading />
-          ),
+        content: <StudentProfile studentProfile={studentProfile} />,
       },
       {
         label: "Reports",
         value: "reports",
-        content:
-          reports != null ? (
-            reports.length ? (
-              <StudentReports
-                reports={reports}
-                studentProfile={studentProfile}
-                schoolId={schoolId}
-              />
-            ) : (
-              <p>No reports to show</p>
-            )
-          ) : (
-            <CircularLoading />
-          ),
+        content: <StudentReports studentProfile={studentProfile} reports={reports} />,
       },
     ]);
-  }, [studentProfile, campus, reports]);
+  }, [studentProfile, reports]);
 
   return (
     <Tabs value={activeTab} onChange={(val) => setActiveTab(val)}>

@@ -11,7 +11,7 @@ import toastMessage from "../../../utils/toast";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
-function StudentProfile({ studentProfile, school, campus }) {
+function StudentProfile({ studentProfile }) {
   const { setSchools } = useSchoolsContext();
 
   const { setIsLoading } = useLoadingContext();
@@ -26,8 +26,8 @@ function StudentProfile({ studentProfile, school, campus }) {
       url: "/academy/students",
       data: {
         student_id: studentProfile.id,
-        school_id: school.id,
-        campus_id: campus.id,
+        school_id: studentProfile.school.id,
+        campus_id: studentProfile.campus?.id,
       },
       method:"DELETE",
       setIsLoading,
@@ -37,7 +37,7 @@ function StudentProfile({ studentProfile, school, campus }) {
             isOpen: true,
             message: "Student removed",
           }))
-          navigate(`/business/school/${school.id}`);
+          navigate(`/business/school/${studentProfile.school.id}`);
           setSchools(response.profiles)
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
@@ -94,7 +94,7 @@ function StudentProfile({ studentProfile, school, campus }) {
           </div>
           <div>
             <Button
-              to={`/business/school/${school.id}/student/profile/edit/${studentProfile.user.id}`}
+              to={`/business/school/${studentProfile.school.id}/student/profile/edit/${studentProfile.user.id}`}
               text={"Edit Student Profile"}
             />
           </div>
@@ -166,7 +166,7 @@ function StudentProfile({ studentProfile, school, campus }) {
                     message: (
                       <p>
                         This student will be removed from{" "}
-                        <strong>{school.name}</strong>
+                        <strong>{studentProfile.school.name}</strong>
                       </p>
                     ),
                     status: "danger",

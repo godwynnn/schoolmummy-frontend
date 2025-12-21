@@ -6,11 +6,11 @@ import { useEffect, useRef, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
-import ResultMetrics from "../../components/ResultMetrics";
+import ReportTemplate from "../../components/ReportTemplate";
 import { GET } from "../../utils/request";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
-import ReportTemplate from "./components/ReportTemplate";
+import ResultMetrics from "./components/ResultMetrics";
 
 function StudentReport() {
   const params = useParams();

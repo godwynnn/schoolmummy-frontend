@@ -25,6 +25,8 @@ export function AddEditStudentForm({
     },
   ];
 
+  console.log(form)
+
   useEffect(() => {
     let emptyFields = 0;
     Object.entries(form).forEach((entry) => {
@@ -92,6 +94,7 @@ export function AddEditStudentForm({
                   id={"campus"}
                   title={"Select campus"}
                   value={form.campus}
+                  selected={form.campus}
                   options={school?.campuses.map((campus) => ({
                     title: campus.name,
                     value: campus.id,

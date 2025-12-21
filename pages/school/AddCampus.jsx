@@ -72,6 +72,8 @@ function AddCampus() {
   };
 
   const { plan } = usePlanContext();
+
+  console.log(school)
   return school ? (
     <PageUpgradeWrapper
       element={
@@ -105,12 +107,11 @@ function AddCampus() {
           </div>
         </section>
       }
-      plan={plan}
       text={"Upgrade now to add more campuses"}
-      plans={[
-        { name: "free", limit: 1 },
-        { name: "basic", limit: -1 },
-        { name: "premium", limit: -1 },
+      limits={[
+        { plan: "free", limit: 1 },
+        { plan: "basic", limit: -1 },
+        { plan: "premium", limit: -1 },
       ]}
       used={school.campuses.length}
     />
