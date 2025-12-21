@@ -10,17 +10,20 @@ import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 import { useParams } from "react-router-dom";
+import { useOutletContext } from "react-router-dom";
+
 
 const CreateSchoolClassTest = () => {
   // const { schools } = useSchoolsContext();
-  const[schools,setSchools]=useState(null)
+  // const[schools,setSchools]=useState(null)
   const { setIsLoading } = useLoadingContext();
   const [selectedAcademicCycle, setSelectedAcademicCycle] = useState("");
   const { setSnackBarContext } = useSnackBarContext();
   const navigate = useNavigate();
   const location = useLocation();
   const params = useParams();
-
+  const { schoolProfile, classProfile } = useOutletContext();
+ 
   const onCreated = location.state?.onCreated; // ✅ get callback from CbtHome
 
   const [loading, setLoading] = useState(false);
@@ -35,6 +38,7 @@ const CreateSchoolClassTest = () => {
     // campus: "",
     class: classId,
     subject: "",
+    forSchoolClass:true,
     // topics:"",
     // generate_by_ai: "",
     score:1,
@@ -48,10 +52,9 @@ const CreateSchoolClassTest = () => {
   });
 
 
-
+  console.log(classProfile)
   // ✅ Enable or disable submit button
   useEffect(() => {
-    console.log(form)
      const { academic_cycle,test_type, ...rest } = form;   // 🚫 exclude academic_cycle
     const hasEmpty = Object.values(rest).some((val) => val === "");
     setBtnStatus(hasEmpty);
@@ -130,6 +133,8 @@ const CreateSchoolClassTest = () => {
             no_of_options_per_questions: 4,
             applicationDeadline: "",
             competitionDate: "",
+            forSchoolClass:true
+            
           });
 
           // ✅ Trigger dashboard refresh if callback exists
@@ -173,7 +178,7 @@ const CreateSchoolClassTest = () => {
           label="School"
           name="school"
           options={
-            schools?.map((s) => ({ title: s.name, value: s.id })) || []
+            classProfile?.school?.map((s) => ({ title: s.name, value: s.id })) || []
           }
           value={classroom?.school?.name}
           onChange={(val) =>
@@ -224,7 +229,7 @@ const CreateSchoolClassTest = () => {
           onChange={(val) => setForm((p) => ({ ...p, subject: val }))}
           options={
             
-              classroom?.school?.subjects.map((sub) => ({ title: sub.name, value: sub.id })) || []
+              classProfile?.school?.subjects.map((sub) => ({ title: sub.name, value: sub.id })) || []
           }
           // options={
           //   schools
@@ -240,7 +245,7 @@ const CreateSchoolClassTest = () => {
           name="academic_cycle"
           options={
             
-              classroom?.school?.academic_cycles.map((sub) => ({ title: sub.name, value: sub.id })) || []
+              classProfile?.school?.academic_cycles.map((sub) => ({ title: sub.name, value: sub.id })) || []
           }
           // options={
           //   schools
@@ -263,7 +268,7 @@ const CreateSchoolClassTest = () => {
           onChange={(val) => setForm((p) => ({ ...p, test_type: val }))}
             options={
             
-              classroom?.school?.test_types.map((sub) => ({ title: sub.name, value: sub.id })) || []
+              classProfile?.school?.test_types.map((sub) => ({ title: sub.name, value: sub.id })) || []
           }
           required
         />
