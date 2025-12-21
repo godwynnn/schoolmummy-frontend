@@ -141,13 +141,12 @@ function AddStudent({ school }) {
         </div>
       }
       text={"Upgrade now to add more students"}
-      plans={[
-        { name: "free", limit: 100 },
-        { name: "basic", limit: -1 },
-        { name: "premium", limit: -1 },
+      limits={[
+        { plan: "free", limit: 50 },
+        { plan: "basic", limit: -1 },
+        { plan: "premium", limit: -1 },
       ]}
       used={school.students?.length}
-      plan={plan}
     />
   ) : (
     <CircularLoading />

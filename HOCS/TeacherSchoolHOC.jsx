@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Outlet, useParams } from "react-router-dom";
 import CircularLoading from "../components/CircularLoading";
+import InfoCard from "../components/InfoCard";
 import NotFound from "../components/NotFound";
 import { useTeacherClassProfilesContext } from "../contexts/teacher/TeacherClassProfilesContext";
 import { useTeacherSchoolProfilesContext } from "../contexts/teacher/TeacherSchoolProfilesContext";
@@ -15,15 +16,16 @@ export default function TeacherSchoolHOC() {
 
   useEffect(() => {
     if (!schoolProfiles?.length || !spid) return;
-    let profile = schoolProfiles.find((p) => String(p.school.id) === String(spid));
+    let profile = schoolProfiles.find(
+      (p) => String(p.school.id) === String(spid)
+    );
 
     if (profile) {
-      setSchoolProfile(()=>profile);
+      setSchoolProfile(() => profile);
     } else {
       setSchoolProfile(false);
     }
   }, [schoolProfiles, spid]);
-
 
   useEffect(() => {
     if (!classProfiles) return;
@@ -38,12 +40,12 @@ export default function TeacherSchoolHOC() {
     }
   }, [classProfiles]);
 
-
   if (schoolProfile == null || classProfile == null) return <CircularLoading />;
 
   if (schoolProfile === false || classProfile == false) return <NotFound />;
+  console.log(schoolProfile.school)
 
-  return (
+  return !schoolProfile.school.unpaid_invoices ? (
     <Outlet
       context={{
         schoolProfile,
@@ -51,5 +53,15 @@ export default function TeacherSchoolHOC() {
         setSchoolProfile,
       }}
     />
+  ) : (
+    <div className="p-2">
+
+      <InfoCard
+        status={"warning"}
+        message={
+          "Hello there!, it seems this school's subscription has expired. Kindly check with an Administrator and try again."
+        }
+      />
+    </div>
   );
 }
