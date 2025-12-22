@@ -1,6 +1,6 @@
 import { XMarkIcon } from "@heroicons/react/20/solid";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useOutletContext } from "react-router-dom";
 import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
 import InfoCard from "../../../components/InfoCard";
@@ -13,8 +13,9 @@ import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
-function TeacherProfile({ teacherSchool, school }) {
+function TeacherProfile({ teacherSchool }) {
   const { setIsLoading } = useLoadingContext();
+  const {school} = useOutletContext()
   const [teacher, setTeacher] = useState(null);
   const [teacherSubjects, setTeacherSubjects] = useState(null);
   const [teacherAdminCampuses, setTeacherAdminCampuses] = useState(null);

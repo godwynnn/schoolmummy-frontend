@@ -1,42 +1,33 @@
 import { Dropdown, DropdownItem, Button as FButton } from "flowbite-react";
 import { MoreVertical, UserPlus2 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useOutletContext, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import SearchInput from "../../components/SearchInput";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import AddStudent from "./AddStudent";
 import StudentItem from "./components/StudentItem";
 
 export default function SchoolStudents() {
-  const { schools } = useSchoolsContext();
-  const [school, setSchool] = useState(null);
+  const { school, setSchool } = useOutletContext();
   const params = useParams();
   const schoolId = params.sid;
   const { setModalStatus } = useModalContext();
 
   document.title = "Students - SchoolMummy"
-
-  useEffect(() => {
-    if (schools) {
-      setSchool(() => schools.find((s) => s.id == schoolId) || "");
-    }
-  }, [schools, schoolId]);
-
   const [filteredStudents, setFilteredStudents] = useState([]);
 
   const [filteredStudentsData, setFilteredStudentsData] = useState([]);
 
   useEffect(() => {
-    school && setFilteredStudents(school?.students);
+    school && setFilteredStudents(school?.student_school_profiles);
   }, [school]);
 
   useEffect(() => {
     filteredStudentsData &&
       setFilteredStudents(
-        school?.students.filter((tsp) =>
+        school?.student_school_profiles.filter((tsp) =>
           filteredStudentsData.map((ftd) => ftd.id).includes(tsp.user.id)
         )
       );
@@ -78,12 +69,12 @@ export default function SchoolStudents() {
       </div>
 
       <div className="w-full">
-        {school?.students?.length > 0 ? (
+        {school?.student_school_profiles?.length > 0 ? (
           <div className="flex flex-col md:gap-1 gap-1">
             <div className="mt-5">
               <div className="flex justify-center">
                 <SearchInput
-                  data={school?.students.map((student, _) => ({
+                  data={school?.student_school_profiles.map((student, _) => ({
                     ...student.user,
                   }))}
                   setter={setFilteredStudentsData}

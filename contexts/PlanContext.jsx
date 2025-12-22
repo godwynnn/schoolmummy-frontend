@@ -15,7 +15,7 @@ export const PlanContextProvider = ({ children }) => {
             // localStorage.setItem("plan", JSON.stringify(response.plan));
           
         } else if (response.error) {
-          toastMessage("error", response.error);
+          setPlan('');
         }
       })
       .catch((error) => {

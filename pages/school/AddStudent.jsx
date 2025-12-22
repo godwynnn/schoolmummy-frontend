@@ -145,7 +145,7 @@ function AddStudent({ school, campus }) {
         { plan: "basic", limit: -1 },
         { plan: "premium", limit: -1 },
       ]}
-      used={school.students?.length}
+      used={school.student_school_profiles?.length}
     />
   ) : (
     <CircularLoading />

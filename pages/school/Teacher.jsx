@@ -1,16 +1,15 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useOutletContext, useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 import TeacherProfile from "./components/TeacherProfile";
 
 function Teacher() {
-  const { schools } = useSchoolsContext();
-  const [school, setSchool] = useState(null);
+  const { school, setSchool } = useOutletContext();
+
   const [teacherSchool, setTeacherSchool] = useState(null);
   const params = useParams();
   const teacherId = params.id;
@@ -34,13 +33,6 @@ function Teacher() {
     }, []);
  
 
-
-  useEffect(() => {
-    if (schools) {
-      setSchool((_) => schools.find((school) => school.id == schoolId));
-    }
-  }, [schools]);
-
   const { ref, width, height } = useResizeObserver();
   const [activeTab, setActiveTab] = useState(0);
   return (
@@ -48,7 +40,7 @@ function Teacher() {
       <div className="">
         <p className="text-2xl font-semibold">Teacher</p>
       </div>
-      {teacherSchool && school && schools ? (
+      {teacherSchool && school ? (
         <div className="">
           <TeacherProfile
             teacherSchool={teacherSchool}

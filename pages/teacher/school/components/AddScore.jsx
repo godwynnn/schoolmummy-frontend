@@ -22,7 +22,8 @@ function AddScore({
       return acc;
     }, {}),
     school_id: schoolProfile.school.id,
-    student_school_profile: "",
+    school:schoolProfile.school.id,
+    user: "",
     final_exam: 0,
     subject: subject,
     school_class: classProfile?.school_class.id,
@@ -45,7 +46,7 @@ function AddScore({
     if (
       total == 0 ||
       !addScoreForm.subject ||
-      !addScoreForm.student_school_profile ||
+      !addScoreForm.user ||
       !addScoreForm.school_class ||
       !addScoreForm.academic_cycle
     )
@@ -67,7 +68,7 @@ function AddScore({
           setScores((_) => response.scores);
           setAddScoreForm((current) => ({
             ...current,
-            student_school_profile: "",
+            user: "",
             scores: schoolProfile.school.test_types.reduce((acc, t) => {
               acc[t.code] = 0;
               return acc;
@@ -93,7 +94,7 @@ function AddScore({
     if (classProfile.students.length > 0) {
       setStudentsList(() =>
         classProfile.students.map((student) => ({
-          value: student.id,
+          value: student.user.id,
           title: `${student.user.first_name} ${student.user.last_name}`,
         }))
       );
@@ -110,12 +111,12 @@ function AddScore({
           <CustomSelect
             searchable={true}
             label={"Search Students"}
-            value={addScoreForm.student_school_profile}
+            value={addScoreForm.user}
             options={studentsList}
             onChange={(value) => {
               setAddScoreForm((current) => ({
                 ...current,
-                student_school_profile: value,
+                user: value,
               }));
             }}
           />

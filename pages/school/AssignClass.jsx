@@ -1,17 +1,15 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useOutletContext, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import CustomSelect from "../../components/CustomSelect";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { ENDPOINT } from "../../utils/env";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 
 function AssignClass() {
-  const { schools, setSchools } = useSchoolsContext();
-  const [school, setSchool] = useState(null);
+  const {school, setSchool} = useOutletContext()
   const [teacherSchool, setTeacherSchool] = useState(null);
   const params = useParams();
   const teacherId = params.tid;
@@ -41,13 +39,6 @@ function AssignClass() {
     }
   }, [teacherSchool, school]);
 
-  useEffect(() => {
-    if (schools) {
-      setSchool(() =>
-        schools.find((profile, _) => profile.id == schoolId)
-      );
-    }
-  }, [schools]);
 
   useEffect(() => {
     if (school) {
@@ -129,7 +120,7 @@ function AssignClass() {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Class assigned successfully");
-          setSchools((current) => response.profiles);
+          // setSchools((current) => response.profiles);
           navigate(`/business/school/assign/subject/${schoolId}/${teacherId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

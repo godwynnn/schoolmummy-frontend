@@ -226,6 +226,14 @@ function ReportTemplate({ report }) {
                   </div>
                 )}
               </div>
+                   <div className="p-[2px] flex justify-end mt-10">
+              <QRCode
+                data={`https://schoolmummy.com/verify-report/${report?.id}`}
+                size={100}
+                fgColor="#000000"
+                bgColor="#ffffff"
+              />
+            </div>
             </div>
           </div>
 
@@ -244,14 +252,7 @@ function ReportTemplate({ report }) {
                 Authorized Signatory
               </p>
             </div>
-            <div className="p-[2px]">
-              <QRCode
-                data={`https://schoolmummy.com/verify-report/${report?.id}`}
-                size={100}
-                fgColor="#000000"
-                bgColor="#ffffff"
-              />
-            </div>
+       
           </div>
         </div>
       </div>

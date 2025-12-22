@@ -6,7 +6,7 @@ import SchoolCard from "../components/SchoolCard";
 
 function Schools() {
   const { user } = useUserContext();
-  const { schoolProfiles } = useTeacherSchoolProfilesContext();
+  const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   const { classProfiles } = useTeacherClassProfilesContext();
 
   document.title = "My Schools - SchoolMummy";
@@ -18,9 +18,9 @@ function Schools() {
       </div>
 
       <div className="mt-10 w-full">
-        {schoolProfiles == null || classProfiles == null ? (
+        {teacherSchoolProfiles == null || classProfiles == null ? (
           <CircularLoading />
-        ) : schoolProfiles.length === 0 ? (
+        ) : teacherSchoolProfiles.length === 0 ? (
           // Teacher has no schools
           <div className="mt-5 p-10 rounded-2xl border border-neutral-200 text-center">
             <p className="text-sm">

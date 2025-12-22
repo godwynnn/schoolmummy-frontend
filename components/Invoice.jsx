@@ -50,9 +50,6 @@ function Invoice({ invoice }) {
               <Button
                 text={"Pay"}
                 to={`/pay/make-payment/${invoice.id}`}
-                variant="standard"
-                className="px-1text-green-800 text-sm shadow-md"
-                color="primary"
               />
             )}
           </div>

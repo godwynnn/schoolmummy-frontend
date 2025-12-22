@@ -10,6 +10,7 @@ import { PlanContextProvider } from "../contexts/PlanContext";
 import { SessionsContextProvider } from "../contexts/SessionsContext";
 import { SubjectsContextProvider } from "../contexts/SubjectsContext";
 import { TeacherProfilesContextProvider } from "../contexts/teacher/TeacherProfiles";
+import { TeacherSchoolProfilesContextProvider } from "../contexts/teacher/TeacherSchoolProfilesContext";
 import { TermsContextProvider } from "../contexts/TermsContext";
 import BusinessLayout from "./BusinessLayout";
 
@@ -18,28 +19,29 @@ export function BusinessLayoutWrapper() {
     <>
       <SchoolsContextProvider>
         <TeachersContextProvider>
-          <TeacherProfilesContextProvider>
+          <TeacherSchoolProfilesContextProvider>
+            <TeacherProfilesContextProvider>
               <SessionsContextProvider>
-            <ClassesContextProvider>
-                <TermsContextProvider>
-                  <SubjectsContextProvider>
-                    <CampusesContextProvider>
-                            <StatusesContextProvider>
-
-                      <DashboardContextProvider>
-                        <InvoicesContextProvider>
-                          <PlanContextProvider>
-                            <BusinessLayout />
-                          </PlanContextProvider>
-                        </InvoicesContextProvider>
-                      </DashboardContextProvider>
-                      </StatusesContextProvider>
-                    </CampusesContextProvider>
-                  </SubjectsContextProvider>
-                </TermsContextProvider>
-            </ClassesContextProvider>
+                <ClassesContextProvider>
+                  <TermsContextProvider>
+                    <SubjectsContextProvider>
+                      <CampusesContextProvider>
+                        <StatusesContextProvider>
+                          <DashboardContextProvider>
+                            <InvoicesContextProvider>
+                              <PlanContextProvider>
+                                <BusinessLayout />
+                              </PlanContextProvider>
+                            </InvoicesContextProvider>
+                          </DashboardContextProvider>
+                        </StatusesContextProvider>
+                      </CampusesContextProvider>
+                    </SubjectsContextProvider>
+                  </TermsContextProvider>
+                </ClassesContextProvider>
               </SessionsContextProvider>
-          </TeacherProfilesContextProvider>
+            </TeacherProfilesContextProvider>
+          </TeacherSchoolProfilesContextProvider>
         </TeachersContextProvider>
       </SchoolsContextProvider>
     </>

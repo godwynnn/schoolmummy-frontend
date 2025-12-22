@@ -5,6 +5,7 @@ import { BusinessLayoutWrapper } from "../../layouts/BusinessLayoutWrapper";
 import TeacherClassRoomLayout from "../../layouts/ClassroomLayout";
 import MarkAttendance from "../../pages/attendance/MarkAttendance";
 
+import AdminSchoolHOC from "../../HOCS/AdminSchoolHOC";
 import BusinessDashboard from "../../pages/business/cbt/BusinessDashboard";
 import ComingSoon from "../../pages/ComingSoon";
 import CompetitionComingSoon from "../../pages/competition/ComingSoon";
@@ -18,6 +19,8 @@ import AdminProfile from "../../pages/school/AdminProfile";
 import AssignCampus from "../../pages/school/AssignCampus";
 import AssignClass from "../../pages/school/AssignClass";
 import AssignSchool from "../../pages/school/AssignSchool";
+import AssignStudentCampus from "../../pages/school/AssignStudentCampus";
+import AssignStudentClass from "../../pages/school/AssignStudentClass";
 import AssignSubject from "../../pages/school/AssignSubject";
 import Campus from "../../pages/school/campus";
 import Campuses from "../../pages/school/Campuses";
@@ -67,13 +70,17 @@ export default (
       <Route path="/business-dashboard" element={<BusinessDashboard />} />
       <Route path="business">
         <Route path="schools" element={<Schools />} />
-        <Route path="school">
+        <Route path="school" element={<AdminSchoolHOC />}>
           <Route path=":sid">
             <Route index element={<School />} />
             <Route
               path="manage/attendance"
               element={<ManageSchoolAttendance />}
             />
+            
+          <Route path="student/:stid/assign-campus" element={<AssignStudentCampus />} />
+          <Route path="student/:stid/assign-class" element={<AssignStudentClass />} />
+     
             <Route
               path="set-location"
               element={<SetSchoolLocation />}
@@ -102,7 +109,7 @@ export default (
           <Route path="join-request/:id" element={<JoinRequest />} />
           <Route path="edit/:id" element={<EditSchool />} />
           <Route path="setup/:id" element={<SetUpSchool />} />
-          <Route path=":scid/student/profile/:stid" element={<Student />} />
+          <Route path=":sid/student/profile/:stid" element={<Student />} />
           <Route path="teacher/profile/:id" element={<Teacher />} />
           <Route path="teacher/profile/:sid/:id" element={<Teacher />} />
           <Route path="campus/:sid/:cid" element={<Campus />} />

@@ -8,15 +8,15 @@ import { useTeacherSchoolProfilesContext } from "../contexts/teacher/TeacherScho
 
 export default function TeacherSchoolHOC() {
   const { spid, cpid } = useParams();
-  const { schoolProfiles } = useTeacherSchoolProfilesContext();
+  const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   const { classProfiles } = useTeacherClassProfilesContext();
 
   const [schoolProfile, setSchoolProfile] = useState(null);
   const [classProfile, setClassProfile] = useState(null);
 
   useEffect(() => {
-    if (!schoolProfiles?.length || !spid) return;
-    let profile = schoolProfiles.find(
+    if (!teacherSchoolProfiles?.length || !spid) return;
+    let profile = teacherSchoolProfiles.find(
       (p) => String(p.school.id) === String(spid)
     );
 
@@ -25,7 +25,7 @@ export default function TeacherSchoolHOC() {
     } else {
       setSchoolProfile(false);
     }
-  }, [schoolProfiles, spid]);
+  }, [teacherSchoolProfiles, spid]);
 
   useEffect(() => {
     if (!classProfiles) return;
@@ -43,8 +43,6 @@ export default function TeacherSchoolHOC() {
   if (schoolProfile == null || classProfile == null) return <CircularLoading />;
 
   if (schoolProfile === false || classProfile == false) return <NotFound />;
-  console.log(schoolProfile.school)
-
   return !schoolProfile.school.unpaid_invoices ? (
     <Outlet
       context={{

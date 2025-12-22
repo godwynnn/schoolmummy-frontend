@@ -1,9 +1,9 @@
 import {
-  Tab,
-  TabPanel,
-  Tabs,
-  TabsBody,
-  TabsHeader,
+    Tab,
+    TabPanel,
+    Tabs,
+    TabsBody,
+    TabsHeader,
 } from "@material-tailwind/react";
 import { File, MessageCircle, Video } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -56,8 +56,8 @@ export default function StudentSchool() {
   // Student validation (must belong to the school)
   const isStudentMember =
     school &&
-    school.students &&
-    school.students.some((s) => s.user.id === user.id);
+    school.student_school_profiles &&
+    school.student_school_profiles.some((s) => s.user.id === user.id);
 
   const [tabsData, setTabData] = useState(null);
   // console.log(containerWidth)

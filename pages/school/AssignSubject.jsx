@@ -1,19 +1,18 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useOutletContext, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import CustomSelect from "../../components/CustomSelect";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { UseCampusesContext } from "../../contexts/business/school/CampusesContext";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { ENDPOINT } from "../../utils/env";
 import { submitRequest } from "../../utils/submitRequest";
 
 function AssignSubject() {
   const { campuses } = UseCampusesContext();
-  const { schools, setSchools } = useSchoolsContext();
-  const [school, setSchool] = useState(false);
+  const { school, setSchool } = useOutletContext();
+
   const [campus, setCampus] = useState(false);
   const [teacherSchoolProfile, setTeacherSchoolProfile] = useState(null);
   const params = useParams();
@@ -25,13 +24,11 @@ function AssignSubject() {
   const [teacherSubjects, setTeacherSubjects] = useState(null);
   const [teacherCampusProfiles, setTeacherCampusProfiles] = useState([]);
   const [assignSubjectForm, setAssignSubjectForm] = useState({
-    class_profile_id: "",
+    school_class_id: "",
     teacher_id: teacherId,
     school_id: schoolId,
     subject_ids: "",
   });
-
-  console.log(teacherId);
 
   useEffect(() => {
     if (school && teacherSchoolProfile) {
@@ -63,11 +60,6 @@ function AssignSubject() {
   //   });
   // }, []);
 
-  useEffect(() => {
-    if (schools) {
-      setSchool(() => schools.find((profile, _) => profile.id == schoolId));
-    }
-  }, [schools]);
 
   useEffect(() => {
     if (school) {
@@ -85,7 +77,7 @@ function AssignSubject() {
     if (teacherSchoolProfile) {
       setTeacherClasses((current) =>
         teacherSchoolProfile.teacher_class_profiles?.map((cp) => ({
-          value: cp.id,
+          value: cp.school_class.id,
           title: `${cp.school_class.name} ${cp.campus?.name || ""}`,
         }))
       );
@@ -115,13 +107,13 @@ function AssignSubject() {
         let subjectsList = teacherSchoolProfile.teacher_class_profiles
           .find(
             (teacherClassProfile, _) =>
-              teacherClassProfile.id == assignSubjectForm.class_profile_id
+              teacherClassProfile.id == assignSubjectForm.school_class_id
           )
           ?.subjects.map((subject) => subject.id);
         setTeacherSubjects((current) => subjectsList);
       }
     }
-  }, [assignSubjectForm.class_profile_id]);
+  }, [assignSubjectForm.school_class_id]);
 
   const navigate = useNavigate();
 
@@ -153,7 +145,6 @@ function AssignSubject() {
       onSuccess: (res) => {
         if (res["status"] == "success") {
           toast.success("Subjects assigned successfully");
-          setSchools((current) => res.profiles);
           navigate(`/business/school/teacher/profile/${schoolId}/${teacherId}`);
         } else if (res["status"] == "error") {
           toast.error(res["error"]);
@@ -238,13 +229,13 @@ function AssignSubject() {
                         // selected={campus.sections.split("|")}
                         id={"class"}
                         title={"Select Class"}
-                        value={assignSubjectForm.class_profile_id}
+                        value={assignSubjectForm.school_class_id}
                         options={teacherClasses}
                         // selected={teacherClasses}
                         onChange={(value) =>
                           setAssignSubjectForm((current) => ({
                             ...current,
-                            class_profile_id: value,
+                            school_class_id: value,
                           }))
                         }
                       ></CustomSelect>

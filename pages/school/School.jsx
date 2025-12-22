@@ -15,16 +15,22 @@ import {
   UserStar,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import {
+  Link,
+  useLocation,
+  useNavigate,
+  useOutletContext,
+  useParams,
+} from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import InfoCard from "../../components/InfoCard";
 import LargeOverviewCard from "../../components/LargeOverviewCard";
 import NotFound from "../../components/NotFound";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useModalContext } from "../../contexts/ModalContext";
 import { useUserContext } from "../../contexts/UserContext";
+import { submitRequest } from "../../utils/submitRequest";
 import AddStudent from "./AddStudent";
 import AdminCampusUI from "./components/AdminCampusUI";
 import CampusCard from "./components/CampusCard";
@@ -34,8 +40,8 @@ import Teachers from "./components/Teachers";
 
 function School() {
   const { ref } = useResizeObserver();
-  const { schools } = useSchoolsContext();
-  const [school, setSchool] = useState(null);
+  const { school, setSchool } = useOutletContext();
+
   const { user } = useUserContext();
   const params = useParams();
   const schoolId = params.sid;
@@ -54,18 +60,22 @@ function School() {
   }, [location.search]);
 
   useEffect(() => {
-    if (schools) {
-      setSchool(() => schools.find((s) => s.id == schoolId) || "");
-    }
-  }, [schools, schoolId]);
-
-  useEffect(() => {
     if (school) {
-      setTeacherCampusProfiles(
-        () =>
-          school.teacher_campus_profiles.filter((p) => p.user.id == user.id) ||
-          ""
-      );
+      submitRequest({
+        url: "/academy/school/teacher/campus-profiles",
+        params: {
+          school_id: school.id,
+        },
+        method: "GET",
+        onSuccess: (res) => {
+          if (res.status == "success") {
+            setTeacherCampusProfiles(() => res.profiles);
+          } else setTeacherCampusProfiles(false);
+        },
+        onError: (res) => {
+          setTeacherCampusProfiles(false);
+        },
+      });
     }
   }, [school]);
 
@@ -242,14 +252,14 @@ function School() {
                 <div className="flex-1 grid border-gray-200 md:grid-cols-2 gap-5 p-2">
                   <LargeOverviewCard
                     title={"Students"}
-                    number={school?.students?.length}
+                    number={school?.student_school_profiles?.length}
                     text={
-                      !school?.students?.length
+                      !school?.student_school_profiles?.length
                         ? "You have not added any student."
                         : false
                     }
                     Button={
-                      !school?.students?.length ? (
+                      !school?.student_school_profiles?.length ? (
                         <Button
                           onClick={() =>
                             setModalStatus(() => ({
@@ -258,7 +268,7 @@ function School() {
                               title: "Add Student",
                             }))
                           }
-                          text={'Add student'}
+                          text={"Add student"}
                         />
                       ) : (
                         <Button

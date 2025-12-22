@@ -9,14 +9,14 @@ function StudentItem({ studentProfile }) {
     <div className="w-full">
       <Link
         className="text-sm hover:bg-teal-50 block py-2 p-3 rounded-lg"
-        to={`/business/school/${studentProfile.school}/student/profile/${studentProfile.user.id}`}
+        to={`/business/school/${studentProfile.school.id}/student/profile/${studentProfile.user.id}`}
       >
         <div className="flex items-center">
           <div className="shrink-0">
             <img
               className="w-8 h-8 rounded-full"
               src={ENDPOINT + studentProfile.user.avatar}
-              alt="Neil image"
+              alt={studentProfile.user.first_name[0]}
             />
           </div>
           <div className="flex-1 min-w-0 ms-4">
