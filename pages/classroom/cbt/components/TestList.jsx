@@ -1,9 +1,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { BookOpen, Calendar, ClipboardList, Clock, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { submitRequest } from "../../../../utils/submitRequest";
-import { useParams } from "react-router-dom";
 
 import { formatDateTime } from "../../../../utils/DateTimeFormat";
 
@@ -47,13 +46,6 @@ const TestList = ({ }) => {
             View all your available and upcoming tests
           </p>
         </div>
-
-        <button
-          onClick={() => navigate("/")}
-          className="mt-4 sm:mt-0 px-5 py-2 bg-teal-600 text-white rounded-xl shadow hover:bg-teal-700 transition-all"
-        >
-          ← Back to Dashboard
-        </button>
       </div>
 
       {/* Loading Spinner */}
@@ -85,7 +77,7 @@ const TestList = ({ }) => {
                   transition={{ delay: i * 0.1 }}
                   onClick={() => {
                     !val?.completed?
-                    navigate(`/classroom/${clid}/competition/${val?.test?.id}/questions`)
+                    navigate(`../test/${val?.test?.id}/questions`)
                     :
                     ''
                   
@@ -121,7 +113,7 @@ const TestList = ({ }) => {
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
-                      navigate(`/classroom/${clid}/competition/${val?.test?.id}/questions`);
+                      navigate(`../test/${val?.test?.id}/questions`);
                     }}
                     className={`mt-4 px-4 py-2 bg-gradient-to-r ${val?.completed ? "bg-gray-400" : "from-teal-500 to-teal-600"} text-white 
                              rounded-xl text-sm font-semibold shadow hover:from-teal-600 

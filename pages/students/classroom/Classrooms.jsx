@@ -1,11 +1,11 @@
 import CircularLoading from "../../../components/CircularLoading";
-import { useClassroomContext } from "../../../contexts/business/school/ClassroomsContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { useClassroomContext } from "../../../contexts/student/ClassroomsContext";
 import { useUserContext } from "../../../contexts/UserContext";
 import ClassroomCard from "../components/ClassRoomCard";
 
 function Classrooms() {
-  const { classrooms, setClassrooms } = useClassroomContext();
+  const { classrooms } = useClassroomContext();
   const { isLoading, setIsLoading } = useLoadingContext();
   const { user } = useUserContext();
   document.title = 'Classrooms - SchoolMummy'

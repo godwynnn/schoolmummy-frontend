@@ -1,35 +1,27 @@
 import {
-    Tab,
-    TabPanel,
-    Tabs,
-    TabsBody,
-    TabsHeader,
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
 import { File, MessageCircle, Video } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate, useOutletContext, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useOutletContext } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 
 import CircularLoading from "../../../components/CircularLoading";
 import NotFound from "../../../components/NotFound";
-import { useStudentSchoolsContext } from "../../../contexts/student/StudentSchoolsContext";
 import { useUserContext } from "../../../contexts/UserContext";
 
 import ChatContainer from "../../school/components/ChatContainer";
-import StudentAssignmentsList from "../classroom/assignment/StudentAssignmentsList";
+import StudentAssignmentsList from "../classroom/assignment/StudentAssignmentsList2";
 import StudentClassDropdown from "../components/StudentClassDropdown";
 
 export default function StudentSchool() {
-    const { schoolProfile, school } = useOutletContext();
+    const { studentSchoolProfile, school } = useOutletContext();
   const { ref: chatUI, width: chatUIWidth } = useResizeObserver();
   const { ref: containerRef, width: containerWidth } = useResizeObserver();
-  console.log(schoolProfile)
-
-  const { schoolProfiles } = useStudentSchoolsContext();
-
-  const params = useParams();
-  const profileId = params.spid;
-
 
   const { user } = useUserContext();
   const navigate = useNavigate();
@@ -62,7 +54,7 @@ export default function StudentSchool() {
   const [tabsData, setTabData] = useState(null);
   // console.log(containerWidth)
   useEffect(() => {
-    if (schoolProfile && containerWidth) {
+    if (studentSchoolProfile && containerWidth) {
       setTabData([
         {
           label: "Chat",
@@ -71,7 +63,7 @@ export default function StudentSchool() {
           content: (
             <ChatContainer
               isAdmin={false}
-              profile={classProfile}
+              profile={studentSchoolProfile.class_profile}
               chatUIWidth={containerWidth}
             />
           ),
@@ -86,28 +78,28 @@ export default function StudentSchool() {
           label: "Assignments",
           value: "assignment",
           Icon: File,
-          content: schoolProfile ? <StudentAssignmentsList profile={schoolProfile} /> : <CircularLoading />,
+          content: studentSchoolProfile ? <StudentAssignmentsList profile={studentSchoolProfile} /> : <CircularLoading />,
         },
         // {
         //   label: "Students",
         //   value: "students",
         //   Icon: Users2,
         //   content: (
-        //     <Participants profile={classProfile}/>
+        //     <Participants profile={studentSchoolProfile.class_profile}/>
         //   ),
         // },
       ]);
     }
-  }, [schoolProfile, containerWidth]);
+  }, [studentSchoolProfile, containerWidth]);
 
   // ===============================
   //          RENDER LOGIC
   // ===============================
-  if (schoolProfile === null || school === null) {
+  if (studentSchoolProfile === null || school === null) {
     return <CircularLoading />;
   }
 
-  if (schoolProfile === "" || school === "") {
+  if (studentSchoolProfile === "" || school === "") {
     return <NotFound />;
   }
 
@@ -123,7 +115,7 @@ export default function StudentSchool() {
             <div className="flex items-center justify-between">
               <div>
                 <div className="font-medium text-xs text-gray-600">
-                  {classProfile.school_class.name} -{" "}
+                  {studentSchoolProfile.class_profile.school_class.name} -{" "}
                   {school?.name}
                 </div>
               </div>

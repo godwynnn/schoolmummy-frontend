@@ -1,3 +1,4 @@
+import toast from "react-hot-toast";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
@@ -21,13 +22,10 @@ export default function JoinClassroom({ classroom, setClassroom }) {
       setIsLoading,
       onSuccess: (response) => {
         if (response.status == "success") setClassroom(response.classroom);
-        setSnackBarContext(() => ({
-          isOpen: true,
-          message: "You joined successfully",
-        }));
+        toast.success("You joined successfully");
       },
-      onError: (err) => {
-        toastMessage("error", err?.error || "An error occured. Try again later");
+      onError: (res) => {
+        toast.error(res?.error || "An error occured. Try again later");
       },
     });
   };

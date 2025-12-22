@@ -21,13 +21,14 @@ import SubmissionDetails from "../pages/teacher/assignment/components/Submission
 import TeacherAssignmentDetails from "../pages/teacher/assignment/components/TeacherAssignmentDetails";
 import Report from "../pages/teacher/Report";
 import Reports from "../pages/teacher/Reports";
+import CreateSchoolClassTest from "../pages/teacher/school/CreateSchoolClassTest";
 import ManageLessons from "../pages/teacher/school/lesson/ManageLessons";
 import ManageReports from "../pages/teacher/school/ManageReports";
+import ManageSchoolClassTests from "../pages/teacher/school/ManageSchoolClassTests";
 import Schools from "../pages/teacher/school/Schools";
 import Student from "../pages/teacher/school/Student";
 import TeacherSchool from "../pages/teacher/school/TeacherSchool";
-import ManageSchoolClassTests from "../pages/teacher/school/ManageSchoolClassTests";
-import CreateSchoolClassTest from "../pages/teacher/school/CreateSchoolClassTest";
+import ClassroomRoutes from "./business/ClassroomRoutes";
 
 export default (
   <>
@@ -35,6 +36,7 @@ export default (
       path="/teacher-workspace"
       element={<Authenticator element={<TeacherLayoutWrapper />} />}
     >
+      {ClassroomRoutes}
       <Route path="reports" element={<Reports />} />
       <Route path="mock" element={<Mock />} />
       <Route path="school/:spid" element={<TeacherSchoolHOC />}>

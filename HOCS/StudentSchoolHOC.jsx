@@ -5,17 +5,17 @@ import NotFound from "../components/NotFound";
 import { useStudentSchoolsContext } from "../contexts/student/StudentSchoolsContext";
 
 export default function StudentSchoolHOC() {
-  const { spid } = useParams();
-  const { schoolProfiles } = useStudentSchoolsContext();
+  const { sid } = useParams();
+  const { studentSchoolProfiles } = useStudentSchoolsContext();
 
-  const [schoolProfile, setSchoolProfile] = useState(null);
+  const [studentSchoolProfile, setSchoolProfile] = useState(null);
   const [school, setSchool] = useState(null);
 
   useEffect(() => {
-    if (!schoolProfiles?.length || !spid) return;
+    if (!studentSchoolProfiles?.length || !sid) return;
 
-    const profile = schoolProfiles.find(
-      (p) => String(p.id) === String(spid)
+    const profile = studentSchoolProfiles.find(
+      (p) => String(p.school.id) === String(sid)
     );
 
     if (profile) {
@@ -25,15 +25,15 @@ export default function StudentSchoolHOC() {
       setSchoolProfile(false);
       setSchool(false);
     }
-  }, [schoolProfiles, spid]);
+  }, [studentSchoolProfiles, sid]);
 
-  if (schoolProfile === null) return <CircularLoading />;
-  if (schoolProfile === false) return <NotFound />;
+  if (studentSchoolProfile === null) return <CircularLoading />;
+  if (studentSchoolProfile === false) return <NotFound />;
 
   return (
     <Outlet
       context={{
-        schoolProfile,
+        studentSchoolProfile,
         school,
       }}
     />
