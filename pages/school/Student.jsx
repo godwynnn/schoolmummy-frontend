@@ -8,6 +8,7 @@ import {
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useOutletContext, useParams, useSearchParams } from "react-router-dom";
+import CircularLoading from "../../components/CircularLoading";
 import { submitRequest } from "../../utils/submitRequest";
 import AIReview from "./components/AIReview";
 import StudentProfile from "./components/StudentProfile";
@@ -63,7 +64,7 @@ function Student() {
 
 
 
-      document.title = `${studentProfile?.user?.first_name} ${studentProfile?.user?.last_name} - SchoolMummy`;
+      document.title = `${studentProfile? `${studentProfile.user?.first_name} ${studentProfile?.user?.last_name}`:'Student Profile'} - SchoolMummy`;
 
   useEffect(() => {
     if (studentProfile) {
@@ -83,6 +84,7 @@ function Student() {
     }
   }, [studentProfile]);
 
+  console.log(studentProfile, reports)
 
   // Keep tab in sync with URL
   useEffect(() => {
@@ -113,6 +115,7 @@ function Student() {
     ]);
   }, [studentProfile, reports]);
 
+  if (!studentProfile) return <CircularLoading />
   return (
     <Tabs value={activeTab} onChange={(val) => setActiveTab(val)}>
       <TabsHeader

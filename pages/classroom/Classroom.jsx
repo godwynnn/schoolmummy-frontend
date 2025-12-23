@@ -192,7 +192,7 @@ export default function Classroom() {
         },
       ]);
     }
-  }, [classroom]);
+  }, [classroom, chatUIWidth]);
 
   return classroom != null ? (
     classroom ? (
@@ -207,7 +207,7 @@ export default function Classroom() {
                 <div className="flex  items-center justify-between ">
                   <div>
                     <div className="font-medium text-xs text-gray-600">
-                      {classroom?.name} a
+                      {classroom?.name}
                     </div>
                   </div>
                   {isAdmin ? (
@@ -250,7 +250,7 @@ export default function Classroom() {
                             activeTab === value
                               ? "text-teal-600 font-medium"
                               : "text-gray-700"
-                          } text-sm p-2 w-full flex flex-col items-center text-gray-500 justify-center hover:bg-gray-100 group  rounded-lg cursor-pointer`}
+                          } text-sm p-1 w-full flex flex-col items-center text-gray-500 justify-center hover:bg-gray-100 group  rounded-lg cursor-pointer`}
                         >
                           <div
                             className=" flex md:hidden flex-col items-center justify-center"
@@ -287,7 +287,7 @@ export default function Classroom() {
                                     ? "text-teal-600 font-medium"
                                     : "text-gray-500"
                                 } text-gray-500 group-hover:text-teal-600`}
-                                size={20}
+                                size={15}
                               />
                             </span>
                             <span

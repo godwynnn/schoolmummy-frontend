@@ -151,7 +151,7 @@ function TeacherProfile({ teacherSchool }) {
                 />
               )}
             </div> */}
-            <div className=" bg-gray-100 p-3 rounded-lg">
+            {/* <div className=" bg-gray-100 p-3 rounded-lg">
               <div className="flex flex-wrap gap-5">
                 <span className="font-semibold">
                   {" "}
@@ -181,7 +181,7 @@ function TeacherProfile({ teacherSchool }) {
                   className={"py-1 mt-5"}
                 />
               </div>
-            </div>
+            </div> */}
             <div className="border-b border-neutral-200 bg-gray-100 p-3 rounded-lg">
               <div className="">
                 <p className="font-semibold"> Classes:</p>{" "}

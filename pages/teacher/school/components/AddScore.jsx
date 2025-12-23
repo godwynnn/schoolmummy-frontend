@@ -23,6 +23,7 @@ function AddScore({
     }, {}),
     school_id: schoolProfile.school.id,
     school:schoolProfile.school.id,
+    campus:classProfile.campus?.id || null,
     user: "",
     final_exam: 0,
     subject: subject,
@@ -32,6 +33,24 @@ function AddScore({
 
   const [btnDisabled, setBtnDisabled] = useState(false);
   const { setIsLoading } = useLoadingContext();
+  const [studentProfiles, setStudentProfiles] = useState(null);
+
+  useEffect(() => {
+      submitRequest({
+        url: "/teacher/school/class/students",
+        params: {
+          school_id: schoolProfile.school.id,
+          campus_id:classProfile.campus?.id || '',
+          school_class_id: classProfile.school_class.id,
+        },
+        method: "GET",
+        onSuccess: (res) => {
+          if (res.status == "success") {
+            setStudentProfiles(() => res.profiles);
+          }
+        },
+      });
+    },[])
 
   useEffect(() => {
     let total = 0;
@@ -74,12 +93,6 @@ function AddScore({
               return acc;
             }, {}),
           }));
-          // setStudentsList(() =>
-          //   students.map((student) => ({
-          //     value: student.id,
-          //     title: `${student.user.first_name} ${student.user.last_name}`,
-          //   }))
-          // );
         } else if (response.error) {
           toast.error(response["error"]);
         }
@@ -91,15 +104,15 @@ function AddScore({
   };
 
   useEffect(() => {
-    if (classProfile.students.length > 0) {
+    if (studentProfiles?.length > 0) {
       setStudentsList(() =>
-        classProfile.students.map((student) => ({
+        studentProfiles.map((student) => ({
           value: student.user.id,
           title: `${student.user.first_name} ${student.user.last_name}`,
         }))
       );
     }
-  }, [classProfile]);
+  }, [studentProfiles]);
 
   return (
     <form

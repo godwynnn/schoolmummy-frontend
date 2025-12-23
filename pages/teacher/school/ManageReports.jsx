@@ -31,7 +31,8 @@ export default function ManageReports() {
           academic_cycle_id: selectedAcademicCycle,
           subject_id: selectedSubject,
           school_class: classProfile?.school_class?.id,
-          school_id:classProfile.school.id
+          school_id:classProfile.school.id,
+          campus_id:classProfile.campus?.id || '',
         },
         onSuccess: (response) => {
           if (response.status == "success") {

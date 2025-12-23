@@ -23,6 +23,9 @@ function SchoolCard({ classProfile }) {
             <p className="font-medium leading-none">
               {classProfile.school.name}
             </p>
+            <p className="text-xs leading-none">
+              {classProfile?.campus?.name}
+            </p>
             <p className="text-gray-600 text-xs leading-none">
               {classProfile?.school_class.name}
             </p>

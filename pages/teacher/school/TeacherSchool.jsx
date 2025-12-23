@@ -32,7 +32,7 @@ export default function TeacherSchool() {
   const query = new URLSearchParams(location.search);
   const initialTab = query.get("tab") || "chat";
   const [activeTab, setActiveTab] = useState(initialTab);
-  const [studentProfiles, setStudentProfiles] = useState([]);
+  const [studentProfiles, setStudentProfiles] = useState(null);
   const [teacherProfiles, setTeacherProfiles] = useState([]);
 
   const getStudents = async () => {
@@ -40,11 +40,13 @@ export default function TeacherSchool() {
       url: "/teacher/school/class/students",
       params: {
         school_id: schoolProfile.school.id,
+        campus_id:classProfile.campus?.id || '',
         school_class_id: classProfile.school_class.id,
       },
       method: "GET",
       onSuccess: (res) => {
         if (res.status == "success") {
+          console.log(res.profiles)
           setStudentProfiles(() => res.profiles);
         }
       },
@@ -55,6 +57,7 @@ export default function TeacherSchool() {
       url: "/teacher/school/class/teachers",
       params: {
         school_id: schoolProfile.school.id,
+        campus_id:classProfile.campus?.id || '',
         school_class_id: classProfile.school_class.id,
       },
       method: "GET",
@@ -131,7 +134,7 @@ export default function TeacherSchool() {
         },
       ]);
     }
-  }, [classProfile, containerWidth]);
+  }, [classProfile,studentProfiles, containerWidth]);
 
   // ===============================
   //          RENDER LOGIC

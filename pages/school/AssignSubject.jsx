@@ -29,21 +29,25 @@ function AssignSubject() {
     school_id: schoolId,
     subject_ids: "",
   });
-
+document.title = "Assign Subject - SchoolMummy"
   useEffect(() => {
-    if (school && teacherSchoolProfile) {
-      teacherSchoolProfile.teacher_campus_profiles.length &&
+    if (teacherSchoolProfile) {
+      teacherSchoolProfile.teacher_class_profiles.length &&
         setCampusesList(() =>
-          teacherSchoolProfile.teacher_campus_profiles?.map((cp) => {
-            let campus = school.campuses?.find((c) => c.id == cp.campus);
-            return {
-              value: campus.id,
-              title: campus.name,
-            };
-          })
+          Array.from(
+            new Map(
+              teacherSchoolProfile.teacher_class_profiles?.map((clp) => [
+                clp.campus.id,
+                {
+                  value: clp.campus.id,
+                  title: clp.campus.name,
+                },
+              ]) || []
+            ).values()
+          )
         );
     }
-  }, [school, teacherSchoolProfile]);
+  }, [teacherSchoolProfile]);
 
   // useEffect(() => {
   //   submitRequest({
@@ -60,7 +64,6 @@ function AssignSubject() {
   //   });
   // }, []);
 
-
   useEffect(() => {
     if (school) {
       setTeacherSchoolProfile(
@@ -70,8 +73,6 @@ function AssignSubject() {
       setAssignSubjectForm((current) => ({ ...current, school_id: schoolId }));
     }
   }, [school]);
-
-  console.log(teacherClasses);
 
   useEffect(() => {
     if (teacherSchoolProfile) {
@@ -84,20 +85,18 @@ function AssignSubject() {
     }
   }, [teacherSchoolProfile]);
 
-  useEffect(() => {
-    if (teacherSchoolProfile) {
-      setTeacherClasses((current) =>
-        school.teacher_campus_profiles
-          ?.find((profile) => profile.campus == assignSubjectForm.campus_id)
-          ?.teacher_class_profiles.map((clp) => ({
-            value: clp.school_class.id,
-            title: clp.school_class.name,
-          }))
-      );
-    }
-  }, [assignSubjectForm.campus_id]);
+  // useEffect(() => {
+  //   if (teacherSchoolProfile) {
+  //     setTeacherClasses((current) =>
+  //       school.teacher_class_profiles
+  //         ?.filter((profile) => profile.campus.id == assignSubjectForm.campus_id).map((clp) => ({
+  //           value: clp.school_class.id,
+  //           title: clp.school_class.name,
+  //         }))
+  //     );
+  //   }
+  // }, [assignSubjectForm.campus_id]);
 
-  console.log(teacherSubjects);
   useEffect(() => {
     if (teacherSchoolProfile) {
       setAssignSubjectForm((current) => ({ ...current, subject_ids: "" }));

@@ -1,6 +1,7 @@
 import { ArrowDownward as ArrowDownwardIcon } from "@mui/icons-material";
 import { Button } from "flowbite-react";
 import { useEffect, useRef, useState } from "react";
+import toast from "react-hot-toast";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import ChatInput from "../../../components/ChatInput";
@@ -8,11 +9,11 @@ import ChatMessageList from "../../../components/ChatMessageList";
 import CircularLoading from "../../../components/CircularLoading";
 import { useUserContext } from "../../../contexts/UserContext";
 import { ENDPOINT } from "../../../utils/env";
-import { GET, POST } from "../../../utils/request";
+import { POST } from "../../../utils/request";
+import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
-
-const ChatContainer = ({ profile,isAdmin, chatUIWidth }) => {
+const ChatContainer = ({ profile, isAdmin, chatUIWidth }) => {
   const { user } = useUserContext();
   const [messages, setMessages] = useState(null);
   const [file, setFile] = useState(null);
@@ -20,7 +21,8 @@ const ChatContainer = ({ profile,isAdmin, chatUIWidth }) => {
     text: "",
     file: "",
     school: profile.school.id,
-    school_class:profile.school_class.id
+    school_class: profile.school_class.id,
+    campus: profile.campus?.id || "",
   });
 
   const chatRef = useRef(null);
@@ -108,13 +110,15 @@ const ChatContainer = ({ profile,isAdmin, chatUIWidth }) => {
     if (!profile) return;
 
     const fetchMessages = () => {
-      GET({
+      submitRequest({
         url: "/teacher/school-messages",
+        method:"GET",
         params: {
-          school_id: profile.school.id,school_class_id:profile.school_class.id
+          school_id: profile.school.id,
+          campus_id: profile.campus?.id || "",
+          school_class_id: profile.school_class.id,
         },
-      })
-        .then((response) => {
+        onSuccess: (response) => {
           if (response.messages) {
             // If we already have messages and user is not at bottom, compute delta
             if (messages && !isAtBottom) {
@@ -158,16 +162,18 @@ const ChatContainer = ({ profile,isAdmin, chatUIWidth }) => {
           } else if (response.error) {
             // toastMessage("error", response.error);
           }
-        })
-        .catch((err) => {
-          // toastMessage("error", err);
-        });
+        },
+
+        onError: (res) => {
+          toast.error(res.error || "Couldn't fetch messages");
+        },
+      });
     };
 
     // initial fetch + polling
-    // fetchMessages();
-    // const interval = setInterval(fetchMessages, 5000);
-    // return () => clearInterval(interval);
+    fetchMessages();
+    const interval = setInterval(fetchMessages, 5000);
+    return () => clearInterval(interval);
     // keep messages and isAtBottom in deps so we use latest values when fetchMessages runs
   }, [profile, messages, isAtBottom, hasScrolledInitially]);
 
@@ -252,7 +258,7 @@ const ChatContainer = ({ profile,isAdmin, chatUIWidth }) => {
   };
 
   return (
-    <div className="" style={{width:chatUIWidth}}>
+    <div className="" style={{ width: chatUIWidth }}>
       <div
         ref={chatRef}
         onScroll={(e) => {
