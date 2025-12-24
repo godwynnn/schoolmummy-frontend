@@ -1,7 +1,7 @@
 // src/pages/cbt/CreateClassTest.jsx
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useOutletContext, useParams } from "react-router-dom";
 import CustomSelect from "../../../components/CustomSelect";
 import Input from "../../../components/Input";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
@@ -9,30 +9,34 @@ import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
+
 const CreateSchoolClassTest = () => {
   // const { schools } = useSchoolsContext();
-  const[schools,setSchools]=useState(null)
+  // const[schools,setSchools]=useState(null)
   const { setIsLoading } = useLoadingContext();
   const [selectedAcademicCycle, setSelectedAcademicCycle] = useState("");
   const { setSnackBarContext } = useSnackBarContext();
   const navigate = useNavigate();
   const location = useLocation();
   const params = useParams();
-
+  const { schoolProfile, classProfile } = useOutletContext();
+ 
   const onCreated = location.state?.onCreated; // ✅ get callback from CbtHome
 
   const [loading, setLoading] = useState(false);
   const [campusOptions, setCampusOptions] = useState([]);
   const [btnDisabled, setBtnStatus] = useState(true);
   const [classroom, setClassroom] = useState(null);
-  const classId = params.clid;
+  const classId = params.cpid;
+  const SchoolId=params.spid
 
   const [form, setForm] = useState({
     // title: "",
-    // school: "",
+    school: SchoolId,
     // campus: "",
     class: classId,
     subject: "",
+    forSchoolClass:true,
     // topics:"",
     // generate_by_ai: "",
     score:1,
@@ -46,10 +50,9 @@ const CreateSchoolClassTest = () => {
   });
 
 
-
+  // console.log(classProfile)
   // ✅ Enable or disable submit button
   useEffect(() => {
-    console.log(form)
      const { academic_cycle,test_type, ...rest } = form;   // 🚫 exclude academic_cycle
     const hasEmpty = Object.values(rest).some((val) => val === "");
     setBtnStatus(hasEmpty);
@@ -93,6 +96,7 @@ const CreateSchoolClassTest = () => {
     e.preventDefault();
     setIsLoading(true);
     setLoading(true);
+    console.log(form)
 
     submitRequest({
       url: "/cbt/tests",
@@ -117,9 +121,9 @@ const CreateSchoolClassTest = () => {
           // ✅ Reset form
           setForm({
             // topics: "",
-            school: "",
+            school: SchoolId,
             // campus: "",
-            // class: "",
+            class: classId,
             score:0,
             subject: "",
             academic_cycle: "",
@@ -128,6 +132,8 @@ const CreateSchoolClassTest = () => {
             no_of_options_per_questions: 4,
             applicationDeadline: "",
             competitionDate: "",
+            forSchoolClass:true
+            
           });
 
           // ✅ Trigger dashboard refresh if callback exists
@@ -161,7 +167,7 @@ const CreateSchoolClassTest = () => {
       className="p-6 bg-white shadow-lg rounded-2xl max-w-3xl mx-auto mt-6"
     >
       <h2 className="text-2xl font-semibold text-gray-800 text-center mb-6">
-        🧠 Create Class Test
+        🧠 Create Class Test?
       </h2>
 
       <form onSubmit={submitAddTestForm} className="space-y-4">
@@ -171,7 +177,7 @@ const CreateSchoolClassTest = () => {
           label="School"
           name="school"
           options={
-            schools?.map((s) => ({ title: s.name, value: s.id })) || []
+            classProfile?.school?.map((s) => ({ title: s.name, value: s.id })) || []
           }
           value={classroom?.school?.name}
           onChange={(val) =>
@@ -222,7 +228,7 @@ const CreateSchoolClassTest = () => {
           onChange={(val) => setForm((p) => ({ ...p, subject: val }))}
           options={
             
-              classroom?.school?.subjects.map((sub) => ({ title: sub.name, value: sub.id })) || []
+              classProfile?.school?.subjects.map((sub) => ({ title: sub.name, value: sub.id })) || []
           }
           // options={
           //   schools
@@ -238,7 +244,7 @@ const CreateSchoolClassTest = () => {
           name="academic_cycle"
           options={
             
-              classroom?.school?.academic_cycles.map((sub) => ({ title: sub.name, value: sub.id })) || []
+              classProfile?.school?.academic_cycles.map((sub) => ({ title: sub.name, value: sub.id })) || []
           }
           // options={
           //   schools
@@ -261,7 +267,7 @@ const CreateSchoolClassTest = () => {
           onChange={(val) => setForm((p) => ({ ...p, test_type: val }))}
             options={
             
-              classroom?.school?.test_types.map((sub) => ({ title: sub.name, value: sub.id })) || []
+              classProfile?.school?.test_types.map((sub) => ({ title: sub.name, value: sub.id })) || []
           }
           required
         />

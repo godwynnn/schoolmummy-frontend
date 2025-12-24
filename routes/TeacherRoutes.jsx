@@ -8,7 +8,6 @@ import PageNotFound from "../pages/PageNotFound";
 import Admission from "../pages/students/Admission";
 import Apply from "../pages/students/Apply";
 import Chat from "../pages/students/Chat";
-import Dashboard from "../pages/teacher/Dashboard";
 import Mock from "../pages/students/mock/Mock";
 import SelectSchool from "../pages/students/SelectSchool";
 import StudentProfile from "../pages/students/StudentProfile";
@@ -16,6 +15,7 @@ import AssignmentSubmissions from "../pages/teacher/assignment/components/Assign
 import EditAssignment from "../pages/teacher/assignment/components/EditAssignment";
 import SubmissionDetails from "../pages/teacher/assignment/components/SubmissionDetails";
 import TeacherAssignmentDetails from "../pages/teacher/assignment/components/TeacherAssignmentDetails";
+import Dashboard from "../pages/teacher/Dashboard";
 import Report from "../pages/teacher/Report";
 import Reports from "../pages/teacher/Reports";
 import CreateSchoolClassTest from "../pages/teacher/school/CreateSchoolClassTest";
@@ -45,11 +45,8 @@ export default (
           <Route path="manage">
             <Route path="reports" element={<ManageReports />} />
             <Route path="lessons" element={<ManageLessons />} />
-            <Route path="school-test" element={<ManageSchoolClassTests />} />
-            <Route
-              path="create-class-test"
-              element={<CreateSchoolClassTest />}
-            />
+            <Route path="tests" element={<ManageSchoolClassTests />} />
+            <Route path="test/create" element={<CreateSchoolClassTest />} />
           </Route>
           <Route path="assignment/:asid">
             <Route index element={<TeacherAssignmentDetails />} />
