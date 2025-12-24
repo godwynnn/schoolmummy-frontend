@@ -30,11 +30,12 @@ const CreateSchoolClassTest = () => {
   const [campusOptions, setCampusOptions] = useState([]);
   const [btnDisabled, setBtnStatus] = useState(true);
   const [classroom, setClassroom] = useState(null);
-  const classId = params.clid;
+  const classId = params.cpid;
+  const SchoolId=params.spid
 
   const [form, setForm] = useState({
     // title: "",
-    // school: "",
+    school: SchoolId,
     // campus: "",
     class: classId,
     subject: "",
@@ -52,7 +53,7 @@ const CreateSchoolClassTest = () => {
   });
 
 
-  console.log(classProfile)
+  // console.log(classProfile)
   // ✅ Enable or disable submit button
   useEffect(() => {
      const { academic_cycle,test_type, ...rest } = form;   // 🚫 exclude academic_cycle
@@ -98,6 +99,7 @@ const CreateSchoolClassTest = () => {
     e.preventDefault();
     setIsLoading(true);
     setLoading(true);
+    console.log(form)
 
     submitRequest({
       url: "/cbt/tests",
@@ -122,9 +124,9 @@ const CreateSchoolClassTest = () => {
           // ✅ Reset form
           setForm({
             // topics: "",
-            school: "",
+            school: SchoolId,
             // campus: "",
-            // class: "",
+            class: classId,
             score:0,
             subject: "",
             academic_cycle: "",
@@ -168,7 +170,7 @@ const CreateSchoolClassTest = () => {
       className="p-6 bg-white shadow-lg rounded-2xl max-w-3xl mx-auto mt-6"
     >
       <h2 className="text-2xl font-semibold text-gray-800 text-center mb-6">
-        🧠 Create Class Test
+        🧠 Create Class Test?
       </h2>
 
       <form onSubmit={submitAddTestForm} className="space-y-4">
