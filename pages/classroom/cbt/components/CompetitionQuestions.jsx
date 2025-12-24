@@ -225,7 +225,7 @@ const CompetitionQuestions = () => {
           Check back later when this competition is ready.
         </p>
         <button
-          onClick={() => navigate(`/classroom/${clid}/tests`)}
+          onClick={() => navigate(`/student-area/classroom/${clid}/tests`)}
           className="px-6 py-3 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition"
         >
           Back to Dashboard

@@ -1,17 +1,17 @@
 // TeacherLesson.jsx
 import { useEffect, useState } from "react";
-import { ENDPOINT } from "../../../../utils/env";
-import { submitRequest } from "../../../../utils/submitRequest";
+import { ENDPOINT } from "../../../../../utils/env";
+import { submitRequest } from "../../../../../utils/submitRequest";
 
-import AttachmentLightbox from "../../../../components/AttachmentLightbox";
-import CircularLoading from "../../../../components/CircularLoading";
-import { useModalContext } from "../../../../contexts/ModalContext";
-import groupModules from "../../../../utils/groupModules";
-import MainPanel from "../../components/MainPanel"; // below
-import MediaForm from "../../components/MediaForm";
-import ModuleForm from "../../components/ModuleForm";
-import Sidebar from "../../components/Sidebar"; // same Sidebar used by StudentLesson
-import TopicForm from "../../components/TopicForm";
+import AttachmentLightbox from "../../../../../components/AttachmentLightbox";
+import CircularLoading from "../../../../../components/CircularLoading";
+import { useModalContext } from "../../../../../contexts/ModalContext";
+import groupModules from "../../../../../utils/groupModules";
+import MainPanel from "../../../../classroom/components/MainPanel"; // below
+import MediaForm from "../../../../classroom/components/MediaForm";
+import ModuleForm from "../../../../classroom/components/ModuleForm";
+import Sidebar from "../../../../classroom/components/Sidebar"; // same Sidebar used by StudentLesson
+import TopicForm from "../../../../classroom/components/TopicForm";
 
 export default function StudentLesson({
   classroom,

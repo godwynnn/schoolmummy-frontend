@@ -2,13 +2,19 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
+import UpgradeWrapper from "../../components/UpgradeWrapper";
 import { useLoadingContext } from "../../contexts/LoadingContext";
+import { usePlanContext } from "../../contexts/PlanContext";
+import { useUserContext } from "../../contexts/UserContext";
 import { submitRequest } from "../../utils/submitRequest";
 import ClassroomCard from "./components/ClassRoomCard";
 
 function Classrooms() {
-  const [classroooms, setClassrooms] = useState(null);
+  const [classrooms, setClassrooms] = useState(null);
   const { setIsLoading } = useLoadingContext();
+  const { plan } = usePlanContext();
+  const { user } = useUserContext();
+
   document.title = "Classrooms - SchoolMummy";
   // Fetch classrooms
   useEffect(() => {
@@ -25,27 +31,67 @@ function Classrooms() {
     });
   }, []);
 
-
   return (
-    <section className="md:p-5 p-2">
+    <section className="p-2">
       <div className="container pb-3 ">
         <span className="text-gray-600 font-semibold">Classrooms</span>
       </div>
-      <div className="flex flex-row justify-end">
-        <Button text={"Create e-classroom"} to={"/business/classroom/create"} />
-      </div>
+
       <div className="mt-10">
-        <div className="mt-10 w-full">
-          {classroooms != null ? (
-            <div className="grid md:grid-cols-3 gap-2">
-              <>
-                <>
-                  {classroooms?.map((classroom, index) => (
-                    <ClassroomCard classroom={classroom} key={classroom.id} />
-                  ))}
-                </>
-              </>
-            </div>
+        <div className="w-full">
+          {classrooms != null ? (
+            classrooms?.length > 0 ? (
+              <div>
+                  <UpgradeWrapper
+                    defaultPlan={plan}
+                    used={
+                      classrooms.filter(
+                        (classroom) => classroom.user.id == user.id
+                      )?.length
+                    }
+                    text={"Upgrade now to add more classrooms"}
+                    limits={[
+                      { plan: "free", limit: 1 },
+                      { plan: "basic", limit: -1 },
+                    ]}
+                    element={
+                      <div className="flex flex-row justify-end">
+                        <Button
+                          text={"Create e-classroom"}
+                          to={"/business/classroom/create"}
+                        />
+                      </div>
+                    }
+                  />
+                <div className="grid md:grid-cols-3 gap-2 mt-5">
+                  <>
+                    <>
+                      {classrooms?.map((classroom, index) => (
+                        <ClassroomCard
+                          classroom={classroom}
+                          key={classroom.id}
+                        />
+                      ))}
+                    </>
+                  </>
+                </div>
+              </div>
+            ) : (
+              <div className="mt-5 p-10 rounded-2xl border border-neutral-200 text-center">
+                <p className="text-sm">
+                  Hi <b>{user.first_name}</b>, you have not added any classroom
+                  yet. Click on the button below to add.
+                </p>
+
+                <p className="mt-10">
+                  <Button
+                    to={"/business/classroom/create"}
+                    text={"Create School"}
+                    icon={<PlusCircleIcon width={22} />}
+                  />
+                </p>
+              </div>
+            )
           ) : (
             <CircularLoading />
           )}

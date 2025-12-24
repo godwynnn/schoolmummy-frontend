@@ -2,14 +2,14 @@ import { MenuIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
-import CircularLoading from "../../../../components/CircularLoading";
-import NotFound from "../../../../components/NotFound";
-import { useConfirmContext } from "../../../../contexts/ConfirmDialogContext";
-import { useLoadingContext } from "../../../../contexts/LoadingContext";
-import { useModalContext } from "../../../../contexts/ModalContext";
-import { useUserContext } from "../../../../contexts/UserContext";
-import { submitRequest } from "../../../../utils/submitRequest";
-import toastMessage from "../../../../utils/toast";
+import CircularLoading from "../../../../../components/CircularLoading";
+import NotFound from "../../../../../components/NotFound";
+import { useConfirmContext } from "../../../../../contexts/ConfirmDialogContext";
+import { useLoadingContext } from "../../../../../contexts/LoadingContext";
+import { useModalContext } from "../../../../../contexts/ModalContext";
+import { useUserContext } from "../../../../../contexts/UserContext";
+import { submitRequest } from "../../../../../utils/submitRequest";
+import toastMessage from "../../../../../utils/toast";
 import StudentLesson from "./StudentLesson";
 
 export default function Study() {
@@ -57,7 +57,7 @@ export default function Study() {
             <div>
               <div className="p-2 border-b border-gray-200">
                 <p className="text-gray-600 text-xs font-normal">
-                 study
+                 Study
                 </p>{" "}
                 <p className="text-gray-700 font-medium leading-normal text-sm">
                   {classroom?.name}

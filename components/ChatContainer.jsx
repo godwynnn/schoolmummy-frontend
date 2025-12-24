@@ -163,9 +163,9 @@ const ChatContainer = ({ classroom, chatUIWidth }) => {
     };
 
     // initial fetch + polling
-    // fetchMessages();
-    // const interval = setInterval(fetchMessages, 5000);
-    // return () => clearInterval(interval);
+    fetchMessages();
+    const interval = setInterval(fetchMessages, 5000);
+    return () => clearInterval(interval);
     // keep messages and isAtBottom in deps so we use latest values when fetchMessages runs
   }, [classroom, messages, isAtBottom, hasScrolledInitially]);
 
@@ -259,7 +259,7 @@ const ChatContainer = ({ classroom, chatUIWidth }) => {
           setIsAtBottom(atBottom);
           if (atBottom) setUnreadCount(0);
         }}
-        className="flex-1 overflow-y-auto p-4 space-y-3 fixed bottom-17 top-[110px]"
+        className="flex-1 overflow-y-auto p-4 space-y-3 fixed bottom-17 top-[130px]"
         style={{ width: chatUIWidth }}
       >
         {messages ? (

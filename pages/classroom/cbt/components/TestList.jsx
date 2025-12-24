@@ -77,7 +77,7 @@ const TestList = ({ }) => {
                   transition={{ delay: i * 0.1 }}
                   onClick={() => {
                     !val?.completed?
-                    navigate(`../test/${val?.test?.id}/questions`)
+                    navigate(`${val?.test?.id}/questions`)
                     :
                     ''
                   
@@ -113,7 +113,7 @@ const TestList = ({ }) => {
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
-                      navigate(`../test/${val?.test?.id}/questions`);
+                      navigate(`${val?.test?.id}/questions`);
                     }}
                     className={`mt-4 px-4 py-2 bg-gradient-to-r ${val?.completed ? "bg-gray-400" : "from-teal-500 to-teal-600"} text-white 
                              rounded-xl text-sm font-semibold shadow hover:from-teal-600 
