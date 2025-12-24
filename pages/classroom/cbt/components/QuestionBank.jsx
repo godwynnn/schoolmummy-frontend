@@ -48,6 +48,7 @@ export default function QuestionBank({ testId }) {
   const navigate = useNavigate();
   const location = useLocation();
   const currentPathname = location.pathname;
+  console.log(params)
 
   // --- Load questions ---
   useLayoutEffect(() => {

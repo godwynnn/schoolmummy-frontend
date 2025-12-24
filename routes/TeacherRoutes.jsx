@@ -28,6 +28,7 @@ import Student from "../pages/teacher/school/Student";
 import TeacherSchool from "../pages/teacher/school/TeacherSchool";
 import ManageSchoolClassTests from "../pages/teacher/school/ManageSchoolClassTests";
 import CreateSchoolClassTest from "../pages/teacher/school/CreateSchoolClassTest";
+import CreatorTestDetails from "../pages/teacher/school/CreatorTestDetails";
 
 export default (
   <>
@@ -46,7 +47,11 @@ export default (
             <Route path="reports" element={<ManageReports />} />
             <Route path="lessons" element={<ManageLessons />} />
             <Route path="tests" element={<ManageSchoolClassTests />} />
-            <Route path="test/create" element={<CreateSchoolClassTest />} />
+            <Route path="test">
+            <Route path="create" element={<CreateSchoolClassTest />} />
+            <Route path=":id" element={<CreatorTestDetails />} />
+            </Route>
+            
           </Route>
           <Route path="assignment/:asid">
             <Route index element={<TeacherAssignmentDetails />} />

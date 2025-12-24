@@ -13,10 +13,12 @@ export default function ManageSchoolClassTests() {
   const { user } = useUserContext();
   const navigate = useNavigate();
   const params = useParams();
-  const classroomId = params.clid;
+  const classroomId = params.cpid;
   const [classroom, setClassroom] = useState(null);
   const { setIsLoading } = useLoadingContext();
   const [tests, setTests] = useState([]);
+  const schoolId=params.spid
+
   useEffect(() => {
     // Fetch tests from API (mocked here)
     submitRequest({
@@ -67,7 +69,8 @@ export default function ManageSchoolClassTests() {
       <div>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           {tests.map((test, i) => (
-            <TestCard test={test} key={i} classroom={classroom}/>
+            
+            <TestCard test={test} key={i} url={`/teacher-workspace/school/${schoolId}/class/${classroomId}/manage/test/${test.id}`}/>
           ))}
         </div>
       </div>
