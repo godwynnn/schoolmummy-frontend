@@ -4,7 +4,6 @@ import { useNavigate, useOutletContext } from "react-router-dom";
 import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
 import InfoCard from "../../../components/InfoCard";
-import InlineItem from "../../../components/InlineItem";
 import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
@@ -244,7 +243,7 @@ function TeacherProfile({ teacherSchool }) {
             <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
               <p className="font-semibold md:text-lg">Access and Privileges</p>
             </div>
-            <div className="border-b border-neutral-200 bg-gray-100 p-3 rounded-lg">
+            {/* <div className="border-b border-neutral-200 bg-gray-100 p-3 rounded-lg">
               <div className="flex flex-wrap gap-5">
                 <span className="font-semibold"> Administrator</span>
               </div>
@@ -290,7 +289,7 @@ function TeacherProfile({ teacherSchool }) {
                   />
                 </div>
               )}
-            </div>
+            </div> */}
             <div className="border-b border-neutral-200 bg-gray-100 p-3 rounded-lg">
               <div className="">
                 <span className="font-semibold text-red-600">

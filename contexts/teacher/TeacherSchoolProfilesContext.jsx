@@ -14,7 +14,6 @@ export const TeacherSchoolProfilesContextProvider = ({ children }) => {
       method: "GET",
       onSuccess: (res) => {
         if (res.status == "success") {
-          console.log(res.profiles)
           setTeacherSchoolProfiles(() => res.profiles);
         }
       },

@@ -42,7 +42,18 @@ export default function TeacherSchoolHOC() {
 
   if (schoolProfile == null || classProfile == null) return <CircularLoading />;
 
-  if (schoolProfile === false || classProfile == false) return <NotFound />;
+  if (schoolProfile === false) return <NotFound />;
+  if (classProfile === false)
+    return (
+      <div className="p-2">
+        <InfoCard
+          status={"info"}
+          message={
+            `Hello there!, it seems you have not been assigned any classrooms yet in ${schoolProfile.school.name}. Kindly check with an Administrator and try again.`
+          }
+        />
+      </div>
+    );
   return !schoolProfile.school.unpaid_invoices ? (
     <Outlet
       context={{
@@ -53,7 +64,6 @@ export default function TeacherSchoolHOC() {
     />
   ) : (
     <div className="p-2">
-
       <InfoCard
         status={"warning"}
         message={

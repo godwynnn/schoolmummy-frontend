@@ -15,7 +15,6 @@ export const SchoolsContextProvider = ({ children }) => {
         method: "GET",
         onSuccess: (response) => {
           if (response.status == "success"){
-            console.log(response.profiles)
             setSchools(() => response.profiles);
           }
           else setSchools([]);

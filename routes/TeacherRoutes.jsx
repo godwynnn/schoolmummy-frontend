@@ -12,7 +12,6 @@ import Apply from "../pages/students/Apply";
 import Chat from "../pages/students/Chat";
 import Dashboard from "../pages/students/Dashboard";
 import Mock from "../pages/students/mock/Mock";
-import SchoolInvitation from "../pages/students/school/schoolInvitation";
 import SelectSchool from "../pages/students/SelectSchool";
 import StudentProfile from "../pages/students/StudentProfile";
 import AssignmentSubmissions from "../pages/teacher/assignment/components/AssignmentSubmissions";
@@ -25,6 +24,7 @@ import CreateSchoolClassTest from "../pages/teacher/school/CreateSchoolClassTest
 import ManageLessons from "../pages/teacher/school/lesson/ManageLessons";
 import ManageReports from "../pages/teacher/school/ManageReports";
 import ManageSchoolClassTests from "../pages/teacher/school/ManageSchoolClassTests";
+import SchoolInvitation from "../pages/teacher/school/schoolInvitation";
 import Schools from "../pages/teacher/school/Schools";
 import Student from "../pages/teacher/school/Student";
 import TeacherSchool from "../pages/teacher/school/TeacherSchool";
@@ -36,6 +36,7 @@ export default (
       path="/teacher-workspace"
       element={<Authenticator element={<TeacherLayoutWrapper />} />}
     >
+      
       {ClassroomRoutes}
       <Route path="reports" element={<Reports />} />
       <Route path="mock" element={<Mock />} />

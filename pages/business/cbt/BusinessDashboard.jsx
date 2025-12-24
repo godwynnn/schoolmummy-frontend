@@ -3,6 +3,7 @@ import CircularLoading from "../../../components/CircularLoading";
 import { useClassroomContext } from "../../../contexts/business/school/ClassroomsContext";
 import { useSchoolsContext } from "../../../contexts/business/school/SchoolsContext";
 import ClassroomCard from "../../classroom/components/ClassRoomCard";
+import SchoolCard from "../../school/components/SchoolCard";
 
 export default function BusinessDashboard() {
   const { classrooms } = useClassroomContext();
@@ -65,14 +66,14 @@ export default function BusinessDashboard() {
           {schools != null ? schools.length ? (
             <div className="grid md:grid-cols-2 gap-2">
               <>
-                {schools.slice(0,2)?.map((classroom, index) => (
-                  <ClassroomCard classroom={classroom} key={classroom.id} />
+                {schools.slice(0,2)?.map((school, index) => (
+                  <SchoolCard key={school.id} school={school} />
                 ))}
               </>
             </div>
           ): 
             <div className="text-sm">
-              <p>You have not created nor joined any classroom yet</p>
+              <p>You have not created nor joined any school yet</p>
             </div>
           : (
             <CircularLoading />

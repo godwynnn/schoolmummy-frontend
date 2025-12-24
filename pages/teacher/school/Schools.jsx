@@ -33,7 +33,7 @@ function Schools() {
           <div className="mt-5 p-10 rounded-2xl border border-neutral-200 text-center">
             <p className="text-sm">
               Hi <b>{user.first_name}</b>, no class has been assigned to you in
-              any of your schools.
+              any of your schools. Kindly check with your school's administrator(s)
             </p>
           </div>
         ) : (

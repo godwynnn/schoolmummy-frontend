@@ -44,7 +44,6 @@ import ManageSchool from "../../pages/school/ManageSchool";
 import ManageSchoolAttendance from "../../pages/school/ManageSchoolAttendance";
 import School from "../../pages/school/School";
 import SchoolIdCards from "../../pages/school/SchoolIdCards";
-import SchoolInvitation from "../../pages/school/schoolInvitation";
 import Schools from "../../pages/school/Schools";
 import SchoolStudents from "../../pages/school/SchoolStudents";
 import SchoolTeachers from "../../pages/school/SchoolTeachers";
@@ -156,7 +155,6 @@ export default (
             path="student/report/:scid/:stid/:rid"
             element={<StudentReport />}
           />
-          <Route path="invite/:iid" element={<SchoolInvitation />} />
           <Route path="profile" element={<AdminProfile />} />
           <Route path="comingsoon" element={<ComingSoon />} />
           <Route

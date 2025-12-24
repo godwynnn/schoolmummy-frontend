@@ -1,4 +1,5 @@
 import { useState } from "react";
+import toast from "react-hot-toast";
 import Button from "../../../components/Button";
 import Input from "../../../components/Input";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
@@ -28,17 +29,14 @@ function InviteTeacher({ school }) {
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: "Invitation sent",
-          }));
-          setModalStatus(() => ({ isOpen: false }));
+        toast.success("Invitation sent")
+        setModalStatus(() => ({ isOpen: false }));
         } else if (response.error) {
           toastMessage("error", response["error"]);
         }
       })
-      .catch((error) => {
-        toastMessage("error", error);
+      .catch((res) => {
+        toast.error(res.error || "Couldn't invite teacher. Try again later");
         setIsLoading(() => false);
       });
   };
