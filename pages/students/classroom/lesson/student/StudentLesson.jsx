@@ -7,11 +7,11 @@ import AttachmentLightbox from "../../../../../components/AttachmentLightbox";
 import CircularLoading from "../../../../../components/CircularLoading";
 import { useModalContext } from "../../../../../contexts/ModalContext";
 import groupModules from "../../../../../utils/groupModules";
-import MainPanel from "../../../../classroom/components/MainPanel"; // below
-import MediaForm from "../../../../classroom/components/MediaForm";
-import ModuleForm from "../../../../classroom/components/ModuleForm";
-import Sidebar from "../../../../classroom/components/Sidebar"; // same Sidebar used by StudentLesson
-import TopicForm from "../../../../classroom/components/TopicForm";
+import MainPanel from "../../../../teacher/classroom/components/MainPanel"; // below
+import MediaForm from "../../../../teacher/classroom/components/MediaForm";
+import ModuleForm from "../../../../teacher/classroom/components/ModuleForm";
+import Sidebar from "../../../../teacher/classroom/components/Sidebar"; // same Sidebar used by StudentLesson
+import TopicForm from "../../../../teacher/classroom/components/TopicForm";
 
 export default function StudentLesson({
   classroom,

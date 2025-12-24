@@ -3,14 +3,12 @@ import TeacherSchoolHOC from "../HOCS/TeacherSchoolHOC";
 import Authenticator from "../layouts/Authenticator";
 import ClassRoomLayout from "../layouts/StudentClassroomLayout";
 import { TeacherLayoutWrapper } from "../layouts/TeacherLayoutWrapper";
-import Classroom from "../pages/classroom/Classroom";
-import Classrooms from "../pages/classroom/Classrooms";
 import ComingSoon from "../pages/ComingSoon";
 import PageNotFound from "../pages/PageNotFound";
 import Admission from "../pages/students/Admission";
 import Apply from "../pages/students/Apply";
 import Chat from "../pages/students/Chat";
-import Dashboard from "../pages/students/Dashboard";
+import Dashboard from "../pages/teacher/Dashboard";
 import Mock from "../pages/students/mock/Mock";
 import SelectSchool from "../pages/students/SelectSchool";
 import StudentProfile from "../pages/students/StudentProfile";
@@ -28,7 +26,7 @@ import SchoolInvitation from "../pages/teacher/school/schoolInvitation";
 import Schools from "../pages/teacher/school/Schools";
 import Student from "../pages/teacher/school/Student";
 import TeacherSchool from "../pages/teacher/school/TeacherSchool";
-import ClassroomRoutes from "./business/ClassroomRoutes";
+import TeacherClassroomRoutes from "./TeacherClassroomRoutes";
 
 export default (
   <>
@@ -36,8 +34,7 @@ export default (
       path="/teacher-workspace"
       element={<Authenticator element={<TeacherLayoutWrapper />} />}
     >
-      
-      {ClassroomRoutes}
+      {TeacherClassroomRoutes}
       <Route path="reports" element={<Reports />} />
       <Route path="mock" element={<Mock />} />
       <Route path="school/:spid" element={<TeacherSchoolHOC />}>
@@ -49,7 +46,10 @@ export default (
             <Route path="reports" element={<ManageReports />} />
             <Route path="lessons" element={<ManageLessons />} />
             <Route path="school-test" element={<ManageSchoolClassTests />} />
-            <Route path="create-class-test" element={<CreateSchoolClassTest />} />
+            <Route
+              path="create-class-test"
+              element={<CreateSchoolClassTest />}
+            />
           </Route>
           <Route path="assignment/:asid">
             <Route index element={<TeacherAssignmentDetails />} />
@@ -75,12 +75,12 @@ export default (
       <Route path="school/invite/:iid" element={<SchoolInvitation />} />
 
       <Route path="profile" element={<StudentProfile />} />
-      <Route path="classrooms" element={<Classrooms />} />
+      {/* <Route path="classrooms" element={<Classrooms />} />
       <Route path="classroom">
         <Route path=":clid">
           <Route index element={<Classroom />} />
         </Route>
-      </Route>
+      </Route> */}
 
       <Route path="comingsoon" element={<ComingSoon />} />
       <Route path="*" element={<PageNotFound />} />

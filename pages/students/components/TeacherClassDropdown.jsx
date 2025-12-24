@@ -47,7 +47,7 @@ export default function TeacherClassDropdown({ classroom, setClassroom }) {
       onSuccess: (response) => {
         if (response.status == "success") {
           toast.success("Classroom deleted");
-          navigate("/business/classrooms");
+          navigate("/teacher-workspace/classrooms");
         }
       },
       onError: (err) => {
@@ -75,7 +75,7 @@ export default function TeacherClassDropdown({ classroom, setClassroom }) {
           <DropdownItem
             className="flex items-center gap-2"
             onClick={() =>
-              navigate(`/business/classroom/${classroom.id}/manage/lessons`)
+              navigate(`/teacher-workspace/classrooms/${classroom.id}/manage/lessons`)
             }
           >
             <Book size={15} />
@@ -85,7 +85,7 @@ export default function TeacherClassDropdown({ classroom, setClassroom }) {
           
           <DropdownItem
             className="flex items-center gap-2"
-            onClick={() => navigate(`/business/classroom/${classroom.id}/manage/tests`)}
+            onClick={() => navigate(`/teacher-workspace/classrooms/${classroom.id}/manage/tests`)}
           >
             <Calculator size={15} />
             <span>Tests</span>

@@ -2,12 +2,14 @@ import { Link } from "react-router-dom";
 import CircularLoading from "../../../components/CircularLoading";
 import { useClassroomContext } from "../../../contexts/business/school/ClassroomsContext";
 import { useSchoolsContext } from "../../../contexts/business/school/SchoolsContext";
-import ClassroomCard from "../../classroom/components/ClassRoomCard";
+import { useUserContext } from "../../../contexts/UserContext";
 import SchoolCard from "../../school/components/SchoolCard";
+import ClassroomCard from "../../teacher/classroom/components/ClassRoomCard";
 
 export default function BusinessDashboard() {
   const { classrooms } = useClassroomContext();
   const { schools } = useSchoolsContext();
+  const {user} = useUserContext()
 
   // useEffect(()=>{
   //   getSchools()
@@ -25,24 +27,24 @@ export default function BusinessDashboard() {
             Your Classrooms
           </span>
           <Link
-            to={"/business/classrooms"}
+            to={"/teacher-workspace/classrooms"}
             className="text-black hover:bg-gray-100 px-2 flex items-center justify-center rounded-full text-xs p-1"
           >
             See all
           </Link>
         </div>
         <div className="mt-10 w-full">
-          {classrooms != null ? classrooms.length ? (
+          {classrooms != null ? classrooms.filter((clr)=>clr.user.id==user.id).length ? (
             <div className="grid md:grid-cols-2 gap-2">
               <>
-                {classrooms.slice(0,2)?.map((classroom, index) => (
+                {classrooms.filter((clr)=>clr.user.id==user.id).slice(0,2)?.map((classroom, index) => (
                   <ClassroomCard classroom={classroom} key={classroom.id} />
                 ))}
               </>
             </div>
           ): 
             <div className="text-center">
-              <p className="text-sm">You have not created nor joined any classroom yet</p>
+              <p className="text-sm">You have not created any classroom yet</p>
             </div>
           : (
             <CircularLoading />

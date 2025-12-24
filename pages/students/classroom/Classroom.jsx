@@ -5,7 +5,7 @@ import {
   TabsBody,
   TabsHeader,
 } from "@material-tailwind/react";
-import { File, MessageCircle, Users2, Video } from "lucide-react";
+import { File, MessageCircle, Users2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import {
   useLocation,
@@ -93,12 +93,12 @@ export default function Classroom() {
             <ChatContainer classroom={classroom} chatUIWidth={chatUIWidth} />
           ),
         },
-        {
-          label: "Live",
-          value: "live",
-          Icon: Video,
-          content: <div>Live Classroom</div>,
-        },
+        // {
+        //   label: "Live",
+        //   value: "live",
+        //   Icon: Video,
+        //   content: <div>Live Classroom</div>,
+        // },
         {
           label: "Assignments",
           value: "assignment",

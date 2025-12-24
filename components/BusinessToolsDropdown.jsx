@@ -117,7 +117,7 @@ export default function BusinessToolsDropdown() {
                             <li>
                               <Link
                                 onClick={close}
-                                to={`/business/classroom/${classroom.id}`}
+                                to={`/teacher-workspace/classrooms/${classroom.id}`}
                                 className="flex-row hover:bg-gray-100 p-2 gap-3 flex items-center rounded-xl"
                               >
                                 <span className="">
@@ -140,7 +140,7 @@ export default function BusinessToolsDropdown() {
                   <div className="flex justify-end">
                     <Link
                       className="text-xs hover:underline hover:text-teal-600"
-                      to={"/business/classrooms"}
+                      to={"/teacher-workspace/classrooms"}
                     >
                       See all
                     </Link>

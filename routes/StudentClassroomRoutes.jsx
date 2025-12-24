@@ -1,18 +1,18 @@
 // routes/MainRoutes.jsx
 import { Route } from "react-router-dom";
 import RegisterCompetition from "../pages/business/cbt/components/RegisterCompetition";
-import AssignmentSubmissions from "../pages/classroom/assignment/teacher/AssignmentSubmissions";
-import StartTest from "../pages/classroom/cbt/components/StartTest";
-import TestList from "../pages/classroom/cbt/components/TestList";
-import CreatorTestDetails from "../pages/classroom/cbt/CreatorTestDetails";
-import PreviewTest from "../pages/classroom/cbt/PreviewTest";
 import PageNotFound from "../pages/PageNotFound";
 import Study from "../pages/students/classroom/lesson/student/Study";
+import AssignmentSubmissions from "../pages/teacher/classroom/assignment/teacher/AssignmentSubmissions";
+import StartTest from "../pages/teacher/classroom/cbt/components/StartTest";
+import TestList from "../pages/teacher/classroom/cbt/components/TestList";
+import CreatorTestDetails from "../pages/teacher/classroom/cbt/CreatorTestDetails";
+import PreviewTest from "../pages/teacher/classroom/cbt/PreviewTest";
 // import { createTest } from "../src/services/cbtService";
-import CompetitionList from "../pages/classroom/cbt/components/CompetitionList";
-import CompetitionQuestions from "../pages/classroom/cbt/components/CompetitionQuestions";
 import StudentAssignmentDetails from "../pages/students/classroom/assignment/StudentAssignmentDetails";
 import StudentAssignmentsList from "../pages/students/classroom/assignment/StudentAssignmentsList";
+import CompetitionList from "../pages/teacher/classroom/cbt/components/CompetitionList";
+import CompetitionQuestions from "../pages/teacher/classroom/cbt/components/CompetitionQuestions";
 
 export default (
   <Route>

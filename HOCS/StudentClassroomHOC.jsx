@@ -6,7 +6,7 @@ import NotFound from "../components/NotFound";
 import { useLoadingContext } from "../contexts/LoadingContext";
 import { useClassroomContext } from "../contexts/student/ClassroomsContext";
 import { useUserContext } from "../contexts/UserContext";
-import JoinClassroom from "../pages/classroom/JoinClassroom";
+import JoinClassroom from "../pages/teacher/classroom/JoinClassroom";
 import { submitRequest } from "../utils/submitRequest";
 
 export default function StudentClassroomHOC() {

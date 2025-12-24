@@ -4,7 +4,7 @@ export default function TestCard({ test, classroom }) {
   const navigate = useNavigate();
   return (
     <div
-      onClick={() => navigate(`/business/classroom/${classroom.id}/manage/test/${test.id}`)}
+      onClick={() => navigate(`/teacher-workspace/classrooms/${classroom.id}/manage/test/${test.id}`)}
       className="cursor-pointer bg-white shadow-md rounded-2xl p-5 border border-teal-100 hover:shadow-lg hover:bg-teal-50 transition"
     >
       <div className="flex items-center space-x-3 mb-3">

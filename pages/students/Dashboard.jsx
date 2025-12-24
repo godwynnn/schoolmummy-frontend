@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import { useClassroomContext } from "../../contexts/business/school/ClassroomsContext";
 import { useSchoolsContext } from "../../contexts/business/school/SchoolsContext";
-import ClassroomCard from "../classroom/components/ClassRoomCard";
+import ClassroomCard from "../../pages/teacher/classroom/components/ClassRoomCard";
 
 function Dashboard() {
   const { classrooms } = useClassroomContext();

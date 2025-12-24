@@ -58,7 +58,6 @@ import Teacher from "../../pages/school/Teacher";
 import { TestTypes } from "../../pages/school/TestTypes";
 import UploadCampusPhoto from "../../pages/school/UploadCampusPhoto";
 import UploadSchoolLogo from "../../pages/school/UploadSchoolLogo";
-import ClassroomRoutes from "./ClassroomRoutes";
 
 export default (
   <>
@@ -169,7 +168,6 @@ export default (
           <Route path="attendance" element={<MarkAttendance />} />
         </Route>
         {/* Classroom routes */}
-        {ClassroomRoutes}
 
         {/* CBT ROUTES */}
         {/* {CBTRoutes} */}

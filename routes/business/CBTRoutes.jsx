@@ -1,17 +1,17 @@
 import { Route, useNavigate } from "react-router-dom";
-import CompetitionList from "../../pages/classroom/cbt/components/CompetitionList";
-import CompetitionQuestions from "../../pages/classroom/cbt/components/CompetitionQuestions";
-import OrganizationManagement from "../../pages/classroom/cbt/components/OrganizationManagement";
-import RegisterCompetition from "../../pages/classroom/cbt/components/RegisterCompetition";
-import StartTest from "../../pages/classroom/cbt/components/StartTest";
-import TestForm from "../../pages/classroom/cbt/components/TestForm";
-import CreateClassTest from "../../pages/classroom/cbt/CreateClassTest";
-import CreateCompetitionTest from "../../pages/classroom/cbt/CreateCompetitionTest";
-import CreateTestPage from "../../pages/classroom/cbt/CreateTestPage";
-import CreatorTestDetails from "../../pages/classroom/cbt/CreatorTestDetails";
-import PreviewTest from "../../pages/classroom/cbt/PreviewTest";
-import ManageTests from "../../pages/classroom/cbt/teacher/ManageTests";
 import PageNotFound from "../../pages/PageNotFound";
+import CompetitionList from "../../pages/teacher/classroom/cbt/components/CompetitionList";
+import CompetitionQuestions from "../../pages/teacher/classroom/cbt/components/CompetitionQuestions";
+import OrganizationManagement from "../../pages/teacher/classroom/cbt/components/OrganizationManagement";
+import RegisterCompetition from "../../pages/teacher/classroom/cbt/components/RegisterCompetition";
+import StartTest from "../../pages/teacher/classroom/cbt/components/StartTest";
+import TestForm from "../../pages/teacher/classroom/cbt/components/TestForm";
+import CreateClassTest from "../../pages/teacher/classroom/cbt/CreateClassTest";
+import CreateCompetitionTest from "../../pages/teacher/classroom/cbt/CreateCompetitionTest";
+import CreateTestPage from "../../pages/teacher/classroom/cbt/CreateTestPage";
+import CreatorTestDetails from "../../pages/teacher/classroom/cbt/CreatorTestDetails";
+import PreviewTest from "../../pages/teacher/classroom/cbt/PreviewTest";
+import ManageTests from "../../pages/teacher/classroom/cbt/teacher/ManageTests";
 
 // ✅ Inline wrapper so navigation works inside routes
 function TestFormWithNav() {

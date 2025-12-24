@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import { useClassroomContext } from "../../contexts/business/school/ClassroomsContext";
-import { useSchoolsContext } from "../../contexts/business/school/SchoolsContext";
-import ClassroomCard from "../classroom/components/ClassRoomCard";
+import { useUserContext } from "../../contexts/UserContext";
+import ClassroomCard from "./classroom/components/ClassRoomCard";
 
 function Dashboard() {
   const { classrooms } = useClassroomContext();
-  const { schools } = useSchoolsContext();
+  const { user } = useUserContext();
 
   // useEffect(()=>{
   //   getSchools()
@@ -31,10 +31,10 @@ function Dashboard() {
           </Link>
         </div>
         <div className="mt-10 w-full">
-          {classrooms != null ? classrooms.length ? (
+          {classrooms != null ?  classrooms.filter((clr)=>clr.user.id==user.id)?.length ? (
             <div className="grid md:grid-cols-2 gap-2">
               <>
-                {classrooms.slice(0,2)?.map((classroom, index) => (
+                { classrooms.filter((clr)=>clr.user.id==user.id)?.slice(0,2)?.map((classroom, index) => (
                   <ClassroomCard classroom={classroom} key={classroom.id} />
                 ))}
               </>

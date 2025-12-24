@@ -56,7 +56,7 @@ export const menuItems = (group) => {
       // { title: "Learn", icon: BrainCircuit, to: "/" },
       { title: "Home", tag: "business", icon: Home, to: "/business-dashboard" },
       // { title: "Reports", icon: BarChart3, to: "/reports" },
-      { title: "Classrooms", icon: Video, to: "/business/classrooms" },
+      { title: "Classrooms", icon: Video, to: "/teacher-workspace/classrooms" },
       // { title: "Community", icon: MessageSquare, to: "/community" },
 
       // { title: "CBT", icon: ClipboardList, to: "/business/cbt" },

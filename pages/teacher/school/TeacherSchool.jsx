@@ -5,7 +5,7 @@ import {
   TabsBody,
   TabsHeader,
 } from "@material-tailwind/react";
-import { File, MessageCircle, Users2, Video } from "lucide-react";
+import { File, MessageCircle, Users2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useOutletContext } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
@@ -107,12 +107,12 @@ export default function TeacherSchool() {
             />
           ),
         },
-        {
-          label: "Live",
-          value: "live",
-          Icon: Video,
-          content: <div>Live Session</div>,
-        },
+        // {
+        //   label: "Live",
+        //   value: "live",
+        //   Icon: Video,
+        //   content: <div>Live Session</div>,
+        // },
         {
           label: "Assignments",
           value: "assignment",
