@@ -13,7 +13,7 @@ import AttendanceItem from "./components/AttendanceItem";
 
 export default function MarkAttendance() {
   const { isLoading, setIsLoading } = useLoadingContext();
-  const { schoolProfiles } = useTeacherSchoolProfilesContext();
+  const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   const { width: UIWidth, ref: UIRef } = useResizeObserver();
   const [attendanceTargets, setAttendanceTargets] = useState(null);
   const [selectedTarget, setSelectedTarget] = useState(null);
@@ -22,7 +22,6 @@ export default function MarkAttendance() {
   const [todayAttendance, setTodayAttendance] = useState(null);
   const [btnDisabled, setBtnDisabled] = useState(true);
 
-  console.log(schoolProfiles)
 
   const [form, setForm] = useState({
     target_id: "",
@@ -41,9 +40,9 @@ export default function MarkAttendance() {
    BUILD ATTENDANCE TARGETS
   ----------------------------------------------*/
   useEffect(() => {
-    if (!schoolProfiles?.length) return;
+    if (!teacherSchoolProfiles?.length) return;
 
-    const targets = schoolProfiles.flatMap((profile) => {
+    const targets = teacherSchoolProfiles.flatMap((profile) => {
       const campusProfiles = Array.isArray(profile.campus_profiles)
         ? profile.campus_profiles
         : [];
@@ -76,7 +75,7 @@ export default function MarkAttendance() {
     });
 
     setAttendanceTargets(targets);
-  }, [schoolProfiles]);
+  }, [teacherSchoolProfiles]);
 
   /* ---------------------------------------------
    HANDLE TARGET CHANGE
@@ -92,7 +91,7 @@ export default function MarkAttendance() {
     setTodayAttendance(null);
 
     if (!(target?.latitude && target?.longitude)) {
-      toast.error("Attendance location not configured");
+      toast.error("Attendance location not configured. Contact admin");
     }
   }, [form.target_id, attendanceTargets]);
 
@@ -214,7 +213,7 @@ export default function MarkAttendance() {
   ----------------------------------------------*/
   if (attendanceTargets == null) return <CircularLoading />;
   else if (!attendanceTargets.length)
-    return <p>You have not be added to any school yet </p>;
+    return <p>You have not been added to any school yet </p>;
 
   return (
     <section className="relative md:p-5 p-3" ref={UIRef}>

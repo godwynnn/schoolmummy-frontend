@@ -28,7 +28,7 @@ function SchoolCard({ school }) {
         <span className="absolute right-2 top-0">
 
               <CustomBadge
-                text={school.user.id == user?.id ? "Owner" : "Member"}
+                text={school.user.id == user?.id ? "Owner" : "Admin"}
               />
         </span>
       </Link>
