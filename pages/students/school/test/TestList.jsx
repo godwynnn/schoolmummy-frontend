@@ -46,7 +46,7 @@ const TestList = ({}) => {
               <div key={test?.id} className="rounded-xl flex flex-col gap-4 border border-gray-200 p-4">
 
                 <div onClick={() => {
-                  !test.completed ? navigate(`${test?.id}/questions`) : "";
+                  !test.completed ? navigate(`${test?.id}/start`) : "";
                 }}>
                   <div className="flex items-center mb-3">
                     <BookOpen className="w-8 h-8 text-teal-500 mr-3" />
@@ -72,7 +72,7 @@ const TestList = ({}) => {
                 </div>
 
                 <Button
-                  to={`${test?.id}`}
+                  to={`${test?.id}/start`}
                   
                   disabled={test.completed}
                   text={test.completed ? "completed" : "Start Test →"}
