@@ -40,13 +40,12 @@ const TestSettings = ({ test, onUpdate, onDelete }) => {
         <>
           <div className="space-y-2 sm:space-y-3 text-sm sm:text-base text-gray-700">
             <p><span className="font-medium">Title:</span> {form.title || "—"}</p>
-            <p><span className="font-medium">School:</span> {form.school || "—"}</p>
-            <p><span className="font-medium">Campus:</span> {form.campus || "—"}</p>
-            <p><span className="font-medium">Class:</span> {form.className || "—"}</p>
-            <p><span className="font-medium">Subject:</span> {form.subject || "—"}</p>
-            <p><span className="font-medium">Test Type:</span> {form.testType || "—"}</p>
-            <p><span className="font-medium">Exam Type:</span> {form.examType || "—"}</p>
-            <p><span className="font-medium">Options per Question:</span> {form.optionsCount || "—"}</p>
+            <p><span className="font-medium">School:</span> {form.school.name || "—"}</p>
+            <p><span className="font-medium">Campus:</span> {form.campus.name || "—"}</p>
+            <p><span className="font-medium">Class:</span> {form.school_class.name || "—"}</p>
+            <p><span className="font-medium">Subject:</span> {form.subject.name || "—"}</p>
+            <p><span className="font-medium">Test Type:</span> {form.test_type.name || "—"}</p>
+            <p><span className="font-medium">Options per Question:</span> {form.no_of_options_per_questions || "—"}</p>
           </div>
 
           <div className="flex flex-col sm:flex-row justify-end gap-3 mt-6">
@@ -78,7 +77,7 @@ const TestSettings = ({ test, onUpdate, onDelete }) => {
           <Input
             label="School"
             name="school"
-            value={form.school || ""}
+            value={form.school.name || ""}
             onChange={(val) => handleChange("school", val)}
             placeholder="Enter school name"
             required
@@ -87,7 +86,7 @@ const TestSettings = ({ test, onUpdate, onDelete }) => {
           <Input
             label="Campus"
             name="campus"
-            value={form.campus || ""}
+            value={form.campus.name || ""}
             onChange={(val) => handleChange("campus", val)}
             placeholder="e.g. Main Campus"
             required
@@ -105,7 +104,7 @@ const TestSettings = ({ test, onUpdate, onDelete }) => {
           <Input
             label="Subject"
             name="subject"
-            value={form.subject || ""}
+            value={form.subject.name || ""}
             onChange={(val) => handleChange("subject", val)}
             placeholder="e.g. Mathematics"
             required
@@ -114,7 +113,7 @@ const TestSettings = ({ test, onUpdate, onDelete }) => {
           <CustomSelect
             label="Test Type"
             name="testType"
-            value={form.testType || ""}
+            value={form.test_type.name || ""}
             onChange={(val) => handleChange("testType", val)}
             options={[
               { title: "Class Test", value: "class" },
@@ -143,7 +142,7 @@ const TestSettings = ({ test, onUpdate, onDelete }) => {
             max="6"
             label="Number of Options per Question"
             name="optionsCount"
-            value={form.optionsCount || 4}
+            value={form.no_of_options_per_questions || 4}
             onChange={(val) => handleChange("optionsCount", val)}
             required
           />

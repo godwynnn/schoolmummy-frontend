@@ -21,11 +21,11 @@ import StudentAssignmentDetails from "../pages/students/school/assignment/Studen
 import School from "../pages/students/school/School";
 import SchoolInvitation from "../pages/students/school/schoolInvitation";
 import Schools from "../pages/students/school/Schools";
+import TestList from "../pages/students/school/test/TestList";
 import SelectSchool from "../pages/students/SelectSchool";
 import StudentProfile from "../pages/students/StudentProfile";
 import CompetitionQuestions from "../pages/teacher/classroom/cbt/components/CompetitionQuestions";
 import StartTest from "../pages/teacher/classroom/cbt/components/StartTest";
-import TestList from "../pages/teacher/classroom/cbt/components/TestList";
 import PreviewTest from "../pages/teacher/classroom/cbt/PreviewTest";
 import StudentClassroomRoutes from "./StudentClassroomRoutes";
 

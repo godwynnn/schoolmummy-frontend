@@ -16,7 +16,7 @@ export default function ManageSchoolClassTests() {
 
   useEffect(() => {
     submitRequest({
-      url: "/teacher/school/class/tests",
+      url: "/cbt/school/class/tests",
       method: "GET",
       params: {
         school_class_id: classProfile.school_class.id,

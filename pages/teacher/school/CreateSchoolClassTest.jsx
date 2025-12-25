@@ -69,7 +69,7 @@ const CreateSchoolClassTest = () => {
     console.log(form)
 
     submitRequest({
-      url: "/teacher/school/class/tests",
+      url: "/cbt/school/class/tests",
       method: "POST",
       data: form,
       setIsLoading,
@@ -80,9 +80,6 @@ const CreateSchoolClassTest = () => {
         if (response.status === "success") {
           // ✅ Success feedback
           toast.success(response.message || "test created sucessfully");
-
-          console.log(response)
-
           // ✅ Navigate back to CBT home (dashboard)
           navigate(`..`, 
             { state: { refresh: true } });
