@@ -9,6 +9,7 @@ import {
   Home,
   LayoutDashboard,
   MessageCircle,
+  MessagesSquare,
   School2,
   User2,
   UserStar,
@@ -24,9 +25,11 @@ export const menuItems = (group) => {
       { title: "Teacher workspace", icon: UserStar, to: "/teacher-workspace/dashboard" },
       { title: "Business tools", icon: ChartBar, to: "/business-dashboard" },
       { title: "Attendance", icon: Footprints, to: "/attendance" },
+      { title: "Community", icon: MessagesSquare, to: "/community" },
       { title: "Games for kids", icon: Gamepad2, to: "/games" },
       { title: "Jobs", icon: Briefcase, to: "/job/market" },
       { title: "Feedback", icon: MessageCircle, to: "/feedback" },
+
     ];
   } 
   else if (group === "student") {

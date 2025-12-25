@@ -4,7 +4,7 @@ import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import UpgradeWrapper from "../../components/UpgradeWrapper";
 import { usePlanContext } from "../../contexts/PlanContext";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
+import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
 import CampusCard from "./components/CampusCard";
 
 export default function Campuses() {
@@ -43,7 +43,7 @@ export default function Campuses() {
                 element={
                   <Button
                     text={"Add campus"}
-                    to={`/business/school/add-campus/${school?.id}`}
+                    to={`/business/schools/add-campus/${school?.id}`}
                   />
                 }
               />
@@ -62,7 +62,7 @@ export default function Campuses() {
           <div>No campuses added</div>
           <Button
             text={"Add campus"}
-            to={`/business/school/add-campus/${school.id}`}
+            to={`/business/schools/add-campus/${school.id}`}
             className={"mt-5"}
           />
         </div>

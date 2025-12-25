@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import Button from "../../../components/Button";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
+import { useSchoolsContext } from "../../../contexts/business/schools/schoolsContext";
 import { ENDPOINT } from "../../../utils/env";
 import { PUT } from "../../../utils/request";
 import toastMessage from "../../../utils/toast";
@@ -25,7 +25,7 @@ function SchoolSettings({ school }) {
         if (response["status"] == "success") {
           // toastMessage("success", "School edited successfully");
           setSchools((current) => response.profiles);
-          // navigate(`/business/school/${school.id}`);
+          // navigate(`/business/schools/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -76,7 +76,7 @@ function SchoolSettings({ school }) {
                     src={ENDPOINT + school.logo}
                   />
                   <Link
-                    to={`/business/school/change-logo/${school.id}`}
+                    to={`/business/schools/change-logo/${school.id}`}
                     className={
                       "bg-transparent border border-blue-600 rounded-lg text-sm  p-2 text-blue-600 hover:bg-blue-50"
                     }
@@ -87,7 +87,7 @@ function SchoolSettings({ school }) {
               </>
             ) : (
                 <Link
-                    to={`/business/school/change-logo/${school.id}`}
+                    to={`/business/schools/change-logo/${school.id}`}
                     className={
                       "bg-transparent border border-blue-600 rounded-lg text-sm  p-2 text-blue-600 hover:bg-blue-50"
                     }
@@ -100,7 +100,7 @@ function SchoolSettings({ school }) {
         <div>
 
         <Button
-          to={`/business/school/edit/${school.id}`}
+          to={`/business/schools/edit/${school.id}`}
           text={"Edit Profile"}
         />
         </div>

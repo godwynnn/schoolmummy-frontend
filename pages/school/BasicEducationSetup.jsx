@@ -1,20 +1,17 @@
 import { CircularProgress } from "@mui/material";
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import toast from "react-hot-toast";
+import { useNavigate, useOutletContext } from "react-router-dom";
 import Button from "../../components/Button";
 import CustomSelect from "../../components/CustomSelect";
 import Input from "../../components/Input";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
 import { PUT } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 
 function BasicEducationSetup() {
-  const { schools, setSchools } = useSchoolsContext();
-  const [school, setSchool] = useState(false);
-  const params = useParams();
-  const schoolId = params.id;
+  const { school, getSchool } = useOutletContext();
 
   const academic_cycle_types = [
     {
@@ -150,12 +147,6 @@ function BasicEducationSetup() {
   ]);
 
   const [editSchoolForm, setEditSchoolForm] = useState(null);
-  console.log(editSchoolForm)
-  useEffect(() => {
-    if (schools) {
-      setSchool((_) => schools.find((school) => school.id == schoolId));
-    }
-  }, [schoolId, schools]);
 
   useEffect(() => {
     if (school) {
@@ -207,12 +198,9 @@ function BasicEducationSetup() {
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: "Settings saved",
-          }));
-          setSchools((current) => response.profiles);
-          navigate(`/business/school/${school.id}`);
+         toast.success("Settings saved")
+          getSchool();
+          navigate(`/business/schools/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

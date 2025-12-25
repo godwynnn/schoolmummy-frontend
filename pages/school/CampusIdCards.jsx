@@ -1,15 +1,15 @@
 import {
-  Tab,
-  TabPanel,
-  Tabs,
-  TabsBody,
-  TabsHeader,
+    Tab,
+    TabPanel,
+    Tabs,
+    TabsBody,
+    TabsHeader,
 } from "@material-tailwind/react";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
+import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
 import StudentIdCards from "./components/StudentIdCards";
 import TeacherIdCards from "./components/TeacherIdCards";
 

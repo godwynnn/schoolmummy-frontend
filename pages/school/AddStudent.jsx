@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
+import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
@@ -87,7 +87,7 @@ function AddStudent({ school, campus }) {
           setModalStatus({})
           setSchools((current) => response.profiles);
           // navigate(
-          //   `/business/school/${school?.id}/student/profile/${response.student_school_profile.id}`
+          //   `/business/schools/${school?.id}/student/profile/${response.student_school_profile.id}`
           // );
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

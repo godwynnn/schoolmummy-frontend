@@ -13,7 +13,7 @@ export const DashboardContextProvider = ({ children }) => {
       url: user.is_teacher
         ? "/teacher/dashboard"
         : user.is_admin
-        ? "/business/school/dashboard"
+        ? "/business/schools/dashboard"
         : "",
     }).then((response) => {
       if (response.status == "success") {

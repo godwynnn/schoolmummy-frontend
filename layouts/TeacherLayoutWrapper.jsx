@@ -1,6 +1,6 @@
 import "react-toastify/dist/ReactToastify.css";
-import { ClassroomContextProvider } from "../contexts/business/school/ClassroomsContext";
-import { DashboardContextProvider } from "../contexts/business/school/DashboardContext";
+import { ClassroomContextProvider } from "../contexts/business/schools/ClassroomsContext";
+import { DashboardContextProvider } from "../contexts/business/schools/DashboardContext";
 import { InvoicesContextProvider } from "../contexts/InvoicesContext";
 import { PlanContextProvider } from "../contexts/PlanContext";
 import { TeacherClassProfilesContextProvider } from "../contexts/teacher/TeacherClassProfilesContext";

@@ -1,23 +1,9 @@
 import { CircularProgress } from "@mui/material";
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
+import { useOutletContext } from "react-router-dom";
 import BasicEducationSetup from "./BasicEducationSetup";
 
 function SetUpSchool() {
-  const { schools, setSchools } = useSchoolsContext();
-  const [school, setSchool] = useState(null);
-  const params = useParams();
-  const schoolId = params.id;
-
-  useEffect(() => {
-    if (schools) {
-      setSchool(
-        (_) =>
-          schools.find((school) => school.id == schoolId)
-      );
-    }
-  }, [schoolId, schools]);
+  const { school } = useOutletContext();
 
   return school != null ? (
     // school.category == "basic" ? (

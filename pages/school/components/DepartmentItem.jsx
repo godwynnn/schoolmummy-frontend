@@ -3,7 +3,7 @@ import { Trash } from "lucide-react";
 import toast from "react-hot-toast";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
+import { useSchoolsContext } from "../../../contexts/business/schools/schoolsContext";
 import { submitRequest } from "../../../utils/submitRequest";
 
 export default function DepartmentItem({ school, department }) {

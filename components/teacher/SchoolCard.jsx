@@ -6,7 +6,7 @@ function SchoolCard({ school }) {
   return (
     <div className="rounded-xl relative lg:w-[48%] md:w-[30%] sm:w-[100%] w-[100%]
     border-neutral-200 border bg-white ">
-      <Link className="p-5 block" to={`/business/school/${school.id}`}>
+      <Link className="p-5 block" to={`/business/schools/${school.id}`}>
       <p className="font-display mb-2 font-semibold">
         {school.name}
       </p>{" "}

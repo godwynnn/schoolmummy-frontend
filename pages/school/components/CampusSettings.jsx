@@ -26,7 +26,7 @@ function CampusSettings({ campus, school }) {
         </div>
         <div className="mt-3">
           <Button
-            to={`/business/school/campus/edit/${school?.id}/${campus?.id}`}
+            to={`/business/schools/campus/edit/${school?.id}/${campus?.id}`}
             text={"Edit Profile"}
           />
         </div>

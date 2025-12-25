@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../components/CircularLoading";
 import InfoCard from "../../components/InfoCard";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
+import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
 import { useUserContext } from "../../contexts/UserContext";
 import AdminClassUI from "./AdminClassUI";
 import TeacherClassUI from "./components/TeacherClassUI";

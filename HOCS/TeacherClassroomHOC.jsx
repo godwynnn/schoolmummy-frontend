@@ -3,7 +3,7 @@ import toast from "react-hot-toast";
 import { Outlet, useParams } from "react-router-dom";
 import CircularLoading from "../components/CircularLoading";
 import NotFound from "../components/NotFound";
-import { useClassroomContext } from "../contexts/business/school/ClassroomsContext";
+import { useClassroomContext } from "../contexts/business/schools/ClassroomsContext";
 import { useLoadingContext } from "../contexts/LoadingContext";
 import { useUserContext } from "../contexts/UserContext";
 import { submitRequest } from "../utils/submitRequest";

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
+import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { usePlanContext } from "../../contexts/PlanContext";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
@@ -47,7 +47,7 @@ function AddSchool() {
             message: "School added",
           }));
           setSchools((_) => response.profiles);
-          navigate(`/business/school/setup/${response.school.id}`);
+          navigate(`/business/schools/${response.school.id}/setup`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -58,6 +58,8 @@ function AddSchool() {
       },
     });
   };
+
+  document.title = "Add School - SchoolMummy"
 
   const { plan } = usePlanContext();
   return schools != null ? (
@@ -94,10 +96,10 @@ function AddSchool() {
       }
       text={"Upgrade now to add more schools"}
       plan={plan}
-      plans={[
-        { name: "free", limit: 1 },
-        { name: "basic", limit: 1 },
-        { name: "premium", limit: -1 },
+      limits={[
+        { plan: "free", limit: 1 },
+        { plan: "basic", limit: 1 },
+        { plan: "premium", limit: -1 },
       ]}
       used={
         schools?.filter((profile) => profile.user.id == user.id)

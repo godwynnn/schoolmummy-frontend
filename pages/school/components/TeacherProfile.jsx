@@ -4,7 +4,6 @@ import { useNavigate, useOutletContext } from "react-router-dom";
 import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
 import InfoCard from "../../../components/InfoCard";
-import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
@@ -14,15 +13,16 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function TeacherProfile({ teacherSchool }) {
   const { setIsLoading } = useLoadingContext();
-  const {school} = useOutletContext()
+  const { school, getSchool } = useOutletContext();
   const [teacher, setTeacher] = useState(null);
   const [teacherSubjects, setTeacherSubjects] = useState(null);
   const [teacherAdminCampuses, setTeacherAdminCampuses] = useState(null);
   const [teacherCampusProfiles, setSchoolCampusProfiles] = useState(null);
-  const { setSchools } = useSchoolsContext();
   const { setSnackBarContext } = useSnackBarContext();
   const { setConfirmStatus } = useConfirmContext();
   const navigate = useNavigate();
+
+  console.log(school)
 
   useEffect(() => {
     if (teacherSchool) {
@@ -70,8 +70,8 @@ function TeacherProfile({ teacherSchool }) {
             isOpen: true,
             message: "Teacher removed",
           }));
-          setSchools((current) => response.profiles);
-          navigate(`/business/school/${school.id}`);
+          getSchool();
+          navigate(`/business/schools/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -142,7 +142,7 @@ function TeacherProfile({ teacherSchool }) {
               {schools.length > 1 && (
                 <Button
                   icon={<ArrowForwardOutlined />}
-                  to={`/assign/business/school/${teacher.user.id}`}
+                  to={`/assign/business/schools/${teacher.user.id}`}
                   text={`${
                     school ? "Transfer to another School" : "Assign School"
                   }`}
@@ -171,7 +171,7 @@ function TeacherProfile({ teacherSchool }) {
               </div>
               <div className={"py-1 mt-5"}>
                 <Button
-                  to={`/business/school/assign/campus/${school?.id}/${teacher.user.id}`}
+                  to={`/business/schools/assign/campus/${school?.id}/${teacher.user.id}`}
                   text={`${
                     teacherCampusProfiles?.length > 0
                       ? "Change campus"
@@ -186,19 +186,20 @@ function TeacherProfile({ teacherSchool }) {
                 <p className="font-semibold"> Classes:</p>{" "}
                 <p>
                   {teacherSchool.teacher_class_profiles?.length
-                    ? teacherSchool.teacher_class_profiles
-                        .map(
-                          (class_profile, _) =>
-                            `${class_profile?.school_class.name}`
-                        )
-                        .join(", ")
+                    ? [
+                        ...new Set(
+                          teacherSchool.teacher_class_profiles.map(
+                            (class_profile) => class_profile?.school_class?.name
+                          )
+                        ),
+                      ].join(", ")
                     : "Not assigned"}
                 </p>
               </div>
 
               <div className={"py-1 mt-5"}>
                 <Button
-                  to={`/business/school/assign/class/${school.id}/${teacher.user.id}`}
+                  to={`/business/schools/assign/class/${school.id}/${teacher.user.id}`}
                   text={
                     teacherCampusProfiles?.length
                       ? "Change Classes"
@@ -213,14 +214,14 @@ function TeacherProfile({ teacherSchool }) {
                 <span className="font-semibold"> Subjects:</span>{" "}
                 <span>
                   {teacherSubjects?.length
-                    ? teacherSubjects.join(", ")
+                    ? [...new Set(teacherSubjects)].join(", ")
                     : "Not assigned"}
                 </span>
               </div>
               {teacherSchool.teacher_class_profiles?.length ? (
                 <div className={"py-1 mt-5"}>
                   <Button
-                    to={`/business/school/assign/subject/${school.id}/${teacher.user.id}`}
+                    to={`/business/schools/assign/subject/${school.id}/${teacher.user.id}`}
                     text={
                       teacherSubjects?.length
                         ? "Change Subjects"
@@ -273,7 +274,7 @@ function TeacherProfile({ teacherSchool }) {
               {teacherCampusProfiles?.length ? (
                 <div className={"py-1 mt-5"}>
                   <Button
-                    to={`/business/school/make-campus-school/${school.id}/${teacher.user.id}`}
+                    to={`/business/schools/make-campus-school/${school.id}/${teacher.user.id}`}
                     text={`${
                       teacherAdminCampuses?.length > 0
                         ? "Change Admin privilege"
@@ -290,6 +291,8 @@ function TeacherProfile({ teacherSchool }) {
                 </div>
               )}
             </div> */}
+            {
+              teacherSchool.user.id != school.user.id &&
             <div className="border-b border-neutral-200 bg-gray-100 p-3 rounded-lg">
               <div className="">
                 <span className="font-semibold text-red-600">
@@ -328,6 +331,7 @@ function TeacherProfile({ teacherSchool }) {
                 ></Button>
               </div>
             </div>
+            }
           </div>
         </div>
       ) : (

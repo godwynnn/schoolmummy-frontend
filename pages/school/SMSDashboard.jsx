@@ -1,14 +1,14 @@
 import {
-  BuildingOfficeIcon,
+    BuildingOfficeIcon,
 } from "@heroicons/react/24/outline";
 import { PersonOutline, School } from "@mui/icons-material";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import OverviewCard from "../../components/OverviewCard";
 import UpgradeButton from "../../components/UpgradeButton";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
-import { useTeacherSchoolProfilesContext } from "../../contexts/business/school/TeacherSchoolProfilesContext";
-import { UseStudentsContext } from "../../contexts/business/school/tudentsContext";
+import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
+import { useTeacherSchoolProfilesContext } from "../../contexts/business/schools/TeacherSchoolProfilesContext";
+import { UseStudentsContext } from "../../contexts/business/schools/tudentsContext";
 import { usePlanContext } from "../../contexts/PlanContext";
 import { useUserContext } from "../../contexts/UserContext";
 

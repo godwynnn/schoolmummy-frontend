@@ -1,9 +1,9 @@
 import {
-  Tab,
-  TabPanel,
-  Tabs,
-  TabsBody,
-  TabsHeader,
+    Tab,
+    TabPanel,
+    Tabs,
+    TabsBody,
+    TabsHeader,
 } from "@material-tailwind/react";
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
@@ -11,7 +11,7 @@ import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../components/CircularLoading";
 import InfoCard from "../../components/InfoCard";
 import LargeOverviewCard from "../../components/LargeOverviewCard";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
+import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
 import { GET } from "../../utils/request";
 import Report from "./Reports";
 

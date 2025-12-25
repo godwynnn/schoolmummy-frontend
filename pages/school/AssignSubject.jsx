@@ -5,7 +5,7 @@ import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import CustomSelect from "../../components/CustomSelect";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { UseCampusesContext } from "../../contexts/business/school/CampusesContext";
+import { UseCampusesContext } from "../../contexts/business/schools/CampusesContext";
 import { ENDPOINT } from "../../utils/env";
 import { submitRequest } from "../../utils/submitRequest";
 
@@ -144,7 +144,7 @@ document.title = "Assign Subject - SchoolMummy"
       onSuccess: (res) => {
         if (res["status"] == "success") {
           toast.success("Subjects assigned successfully");
-          navigate(`/business/school/teacher/profile/${schoolId}/${teacherId}`);
+          navigate(`/business/schools/teacher/profile/${schoolId}/${teacherId}`);
         } else if (res["status"] == "error") {
           toast.error(res["error"]);
         }

@@ -1,11 +1,11 @@
 import "react-toastify/dist/ReactToastify.css";
 import { InvoicesContextProvider } from "../contexts/InvoicesContext";
 import { PlanContextProvider } from "../contexts/PlanContext";
-import { CampusesContextProvider } from "../contexts/business/school/CampusesContext";
-import { ClassesContextProvider } from "../contexts/business/school/ClassesContext";
-import { DashboardContextProvider } from "../contexts/business/school/DashboardContext";
-import { TeachersContextProvider } from "../contexts/business/school/TeacherSchoolProfilesContext";
-import { SchoolsContextProvider } from "../contexts/business/school/schoolsContext";
+import { CampusesContextProvider } from "../contexts/business/schools/CampusesContext";
+import { ClassesContextProvider } from "../contexts/business/schools/ClassesContext";
+import { DashboardContextProvider } from "../contexts/business/schools/DashboardContext";
+import { TeachersContextProvider } from "../contexts/business/schools/TeacherSchoolProfilesContext";
+import { SchoolsContextProvider } from "../contexts/business/schools/schoolsContext";
 import { TeacherProfilesContextProvider } from "../contexts/teacher/TeacherProfiles";
 import CBTLayout from "./CBTLayout";
 

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
-import { useClassroomContext } from "../../contexts/business/school/ClassroomsContext";
+import { useClassroomContext } from "../../contexts/business/schools/ClassroomsContext";
 import { useTeacherClassProfilesContext } from "../../contexts/teacher/TeacherClassProfilesContext";
 import { useUserContext } from "../../contexts/UserContext";
 import ClassroomCard from "./classroom/components/ClassRoomCard";

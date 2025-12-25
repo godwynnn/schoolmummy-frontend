@@ -1,26 +1,26 @@
 import { SettingsOutlined } from "@mui/icons-material";
 import {
-  Building2,
-  CalendarDays,
-  FileQuestion,
-  Footprints,
-  GitBranch,
-  GraduationCap,
-  History,
-  IdCard,
-  NotebookText,
-  School2,
-  Settings,
-  Users,
-  UserStar,
+    Building2,
+    CalendarDays,
+    FileQuestion,
+    Footprints,
+    GitBranch,
+    GraduationCap,
+    History,
+    IdCard,
+    NotebookText,
+    School2,
+    Settings,
+    Users,
+    UserStar,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
-  Link,
-  useLocation,
-  useNavigate,
-  useOutletContext,
-  useParams,
+    Link,
+    useLocation,
+    useNavigate,
+    useOutletContext,
+    useParams,
 } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import Button from "../../components/Button";
@@ -79,28 +79,28 @@ function School() {
       title: "Students",
       color: "border-green-200",
       icon: Users,
-      url: `/business/school/students/${schoolId}`,
+      url: `/business/schools/students/${schoolId}`,
       desc: "Teachers manager - add and remove classes",
     },
     {
       title: "Teachers",
       color: "border-green-200",
       icon: UserStar,
-      url: `/business/school/teachers/${schoolId}`,
+      url: `/business/schools/teachers/${schoolId}`,
       desc: "Teachers manager - add and remove classes",
     },
     {
       title: "Attendance",
       color: "border-green-200",
       icon: Footprints,
-      url: `/business/school/${schoolId}/manage/attendance/`,
+      url: `/business/schools/${schoolId}/manage/attendance/`,
       desc: "Teachers manager - add and remove classes",
     },
     {
       title: `${school?.academic_class_name || "Classes"}`,
       color: "border-green-200",
       icon: School2,
-      url: `/business/school/manage/${school?.academic_class_name}/${schoolId}`,
+      url: `/business/schools/manage/${school?.academic_class_name}/${schoolId}`,
       desc: `${
         school?.academic_class_name || "Class"
       } manager - add and remove ${school?.academic_class_name || "classes"} `,
@@ -109,28 +109,28 @@ function School() {
       title: "Faculties",
       color: "border-green-200",
       icon: GraduationCap,
-      url: `/business/school/manage/faculties/${schoolId}`,
+      url: `/business/schools/manage/faculties/${schoolId}`,
       desc: "Faculties manager - add and remove faculties",
     },
     {
       title: "Departments",
       color: "border-green-200",
       icon: GitBranch,
-      url: `/business/school/manage/departments/${schoolId}`,
+      url: `/business/schools/manage/departments/${schoolId}`,
       desc: "Departments manager - add and remove departments",
     },
     {
       title: "Subjects",
       color: "border-purple-200",
       icon: NotebookText,
-      url: `/business/school/subjects/${schoolId}`,
+      url: `/business/schools/subjects/${schoolId}`,
       desc: "Subjects manager - add and remove subjects",
     },
     {
       title: "Sessions",
       color: "border-purple-200",
       icon: CalendarDays,
-      url: `/business/school/sessions/${schoolId}`,
+      url: `/business/schools/sessions/${schoolId}`,
       desc: "Sessions manager - add and remove session",
     },
     {
@@ -138,35 +138,35 @@ function School() {
       label: "Academic Cycles",
       color: "border-purple-200",
       icon: History,
-      url: `/business/school/academic-cycles/${schoolId}`,
+      url: `/business/schools/academic-cycles/${schoolId}`,
       desc: "Academic cycles manager - add and remove terms/semesters",
     },
     {
       title: "Campuses",
       color: "border-purple-200",
       icon: Building2,
-      url: `/business/school/campuses/${schoolId}`,
+      url: `/business/schools/campuses/${schoolId}`,
       desc: "Campuses manager - add and remove campuses, etc",
     },
     {
       title: "Test Types",
       color: "border-purple-200",
       icon: FileQuestion,
-      url: `/business/school/tests/${schoolId}`,
+      url: `/business/schools/tests/${schoolId}`,
       desc: "Tests manager - add and remove test types like tests, exams etc",
     },
     {
       title: "ID Cards",
       color: "border-purple-200",
       icon: IdCard,
-      url: `/business/school/${schoolId}/manage/cards`,
+      url: `/business/schools/${schoolId}/manage/cards`,
       desc: "ID manager - View and download teacher and student ID cards",
     },
     {
       title: "Profile",
       color: "border-gray-200",
       icon: Settings,
-      url: `/business/school/profile/${schoolId}`,
+      url: `/business/schools/profile/${schoolId}`,
       desc: "Change school profile and other settings",
     },
   ];
@@ -205,7 +205,7 @@ function School() {
             {school.user.id == user.id && (
               <div title={"Manage"} className="inline md:hidden">
                 <Link
-                  to={`/business/school/manage/${school.id}`}
+                  to={`/business/schools/manage/${school.id}`}
                   className="flex flex-row gap-2 items-center p-2 px-3 rounded-xl hover:bg-teal-50"
                 >
                   <SettingsOutlined fontSize="small" title={"Manage"} />{" "}
@@ -265,7 +265,7 @@ function School() {
                 ) : (
                   <Button
                     size="sm"
-                    to={`/business/school/students/${school?.id}`}
+                    to={`/business/schools/students/${school?.id}`}
                     text={"View students"}
                   />
                 )
@@ -295,7 +295,7 @@ function School() {
                 ) : (
                   <Button
                     size="sm"
-                    to={`/business/school/teachers/${school?.id}`}
+                    to={`/business/schools/teachers/${school?.id}`}
                     text={"View teachers"}
                   />
                 )

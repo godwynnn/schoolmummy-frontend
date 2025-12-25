@@ -68,105 +68,117 @@ export default (
     >
       <Route path="/business-dashboard" element={<BusinessDashboard />} />
       <Route path="business">
-        <Route path="schools" element={<Schools />} />
-        <Route path="school" element={<AdminSchoolHOC />}>
-          <Route path=":sid">
-            <Route index element={<School />} />
-            <Route
-              path="manage/attendance"
-              element={<ManageSchoolAttendance />}
-            />
-            
-          <Route path="student/:stid/assign-campus" element={<AssignStudentCampus />} />
-          <Route path="student/:stid/assign-class" element={<AssignStudentClass />} />
-     
-            <Route
-              path="set-location"
-              element={<SetSchoolLocation />}
-            />
-          </Route>
-          <Route path="manage/:level_name/:sid" element={<Classes />} />
-          <Route path="manage/faculties/:sid" element={<ManageFaculties />} />
-          <Route
-            path="manage/departments/:sid"
-            element={<ManageDepartments />}
-          />
-          <Route path="tests/:sid" element={<TestTypes />} />
-          <Route path="sessions/:sid" element={<SessionsManager />} />
-          <Route
-            path="academic-cycles/:sid"
-            element={<AcademicCycleManager />}
-          />
-          <Route path="students/:sid" element={<SchoolStudents />} />
-          <Route path="teachers/:sid" element={<SchoolTeachers />} />
-          <Route path="manage/:sid" element={<ManageSchool />} />
-          <Route path="campuses/:sid" element={<Campuses />} />
-          <Route path="subjects/:sid" element={<Subjects />} />
-          <Route path="upload-logo/:sid" element={<UploadSchoolLogo />} />
-          <Route path="change-logo/:sid" element={<ChangeSchoolLogo />} />
-          <Route path="campus/upload-photo" element={<UploadCampusPhoto />} />
-          <Route path="join-request/:id" element={<JoinRequest />} />
-          <Route path="edit/:id" element={<EditSchool />} />
-          <Route path="setup/:id" element={<SetUpSchool />} />
-          <Route path=":sid/student/profile/:stid" element={<Student />} />
-          <Route path="teacher/profile/:id" element={<Teacher />} />
-          <Route path="teacher/profile/:sid/:id" element={<Teacher />} />
-          <Route path="campus/:sid/:cid" element={<Campus />} />
-          <Route path="campus/edit/:sid/:cid" element={<EditCampus />} />
-          <Route path="campus/manage/pins/:sid/:cid" element={<ReportPins />} />
-          <Route
-            path="campus/manage/settings/:sid/:cid"
-            element={<CampusSettings />}
-          />
-          <Route
-            path="campus/manage/attendance/:sid/:cid"
-            element={<ManageCampusAttendance />}
-          />
-          <Route
-            path="campus/manage/cards/:sid/:cid"
-            element={<CampusIdCards />}
-          />
-          <Route path=":sid/manage/cards/" element={<SchoolIdCards />} />
-          <Route
-            path="campus/set-location/:sid/:cid"
-            element={<SetCampusLocation />}
-          />
-          <Route
-            path="assign/business/school/:tid"
-            element={<AssignSchool />}
-          />
-          <Route path="assign/class/:sid/:tid" element={<AssignClass />} />
-          <Route path="assign/subject/:sid/:tid" element={<AssignSubject />} />
-          <Route path="invite-teacher" element={<InviteTeacher />} />
-          <Route
-            path="make-campus-school/:sid/:tid"
-            element={<MakeCampusAdmin />}
-          />
-          <Route path="assign/campus/:sid/:tid" element={<AssignCampus />} />
-          <Route path="add-campus/:id" element={<AddCampus />} />
+        <Route path="schools">
+          <Route index element={<Schools />} />
           <Route path="add" element={<AddSchool />} />
-          <Route path="add-student/:sid/:cid" element={<AddStudent />} />
-          <Route path="add-student/:sid" element={<AddStudent />} />
-          <Route
-            path=":scid/student/profile/edit/:stid"
-            element={<EditStudent />}
-          />
-          <Route
-            path="student/report/:scid/:stid/:rid"
-            element={<StudentReport />}
-          />
-          <Route path="profile" element={<AdminProfile />} />
-          <Route path="comingsoon" element={<ComingSoon />} />
-          <Route
-            path="school/student/profile/:caid/:stid"
-            element={<Student />}
-          />
-          <Route path="view/teacher/:cid/:id" element={<Teacher />} />
-          <Route path="class/:sid/:cid/:clid" element={<Class />} />
-          <Route path="join-school" element={<JoinSchool />} />
-          <Route path="job" element={<Job />} />
+          <Route path="" element={<AdminSchoolHOC />}>
+            <Route path=":sid">
+              <Route index element={<School />} />
+              <Route
+                path="manage/attendance"
+                element={<ManageSchoolAttendance />}
+              />
 
-          <Route path="attendance" element={<MarkAttendance />} />
+              <Route
+                path="student/:stid/assign-campus"
+                element={<AssignStudentCampus />}
+              />
+              <Route
+                path="student/:stid/assign-class"
+                element={<AssignStudentClass />}
+              />
+
+            <Route path="setup" element={<SetUpSchool />} />
+              <Route path="set-location" element={<SetSchoolLocation />} />
+            </Route>
+            <Route path="manage/:level_name/:sid" element={<Classes />} />
+            <Route path="manage/faculties/:sid" element={<ManageFaculties />} />
+            <Route
+              path="manage/departments/:sid"
+              element={<ManageDepartments />}
+            />
+            <Route path="tests/:sid" element={<TestTypes />} />
+            <Route path="sessions/:sid" element={<SessionsManager />} />
+            <Route
+              path="academic-cycles/:sid"
+              element={<AcademicCycleManager />}
+            />
+            <Route path="students/:sid" element={<SchoolStudents />} />
+            <Route path="teachers/:sid" element={<SchoolTeachers />} />
+            <Route path="manage/:sid" element={<ManageSchool />} />
+            <Route path="campuses/:sid" element={<Campuses />} />
+            <Route path="subjects/:sid" element={<Subjects />} />
+            <Route path="upload-logo/:sid" element={<UploadSchoolLogo />} />
+            <Route path="change-logo/:sid" element={<ChangeSchoolLogo />} />
+            <Route path="campus/upload-photo" element={<UploadCampusPhoto />} />
+            <Route path="join-request/:id" element={<JoinRequest />} />
+            <Route path="edit/:id" element={<EditSchool />} />
+            <Route path=":sid/student/profile/:stid" element={<Student />} />
+            <Route path="teacher/profile/:id" element={<Teacher />} />
+            <Route path="teacher/profile/:sid/:id" element={<Teacher />} />
+            <Route path="campus/:sid/:cid" element={<Campus />} />
+            <Route path="campus/edit/:sid/:cid" element={<EditCampus />} />
+            <Route
+              path="campus/manage/pins/:sid/:cid"
+              element={<ReportPins />}
+            />
+            <Route
+              path="campus/manage/settings/:sid/:cid"
+              element={<CampusSettings />}
+            />
+            <Route
+              path="campus/manage/attendance/:sid/:cid"
+              element={<ManageCampusAttendance />}
+            />
+            <Route
+              path="campus/manage/cards/:sid/:cid"
+              element={<CampusIdCards />}
+            />
+            <Route path=":sid/manage/cards/" element={<SchoolIdCards />} />
+            <Route
+              path="campus/set-location/:sid/:cid"
+              element={<SetCampusLocation />}
+            />
+            <Route
+              path="assign/business/schools/:tid"
+              element={<AssignSchool />}
+            />
+            <Route path="assign/class/:sid/:tid" element={<AssignClass />} />
+            <Route
+              path="assign/subject/:sid/:tid"
+              element={<AssignSubject />}
+            />
+            <Route path="invite-teacher" element={<InviteTeacher />} />
+            <Route
+              path="make-campus-school/:sid/:tid"
+              element={<MakeCampusAdmin />}
+            />
+            <Route path="assign/campus/:sid/:tid" element={<AssignCampus />} />
+            <Route path="add-campus/:id" element={<AddCampus />} />
+
+            <Route path="add-student/:sid/:cid" element={<AddStudent />} />
+            <Route path="add-student/:sid" element={<AddStudent />} />
+            <Route
+              path=":scid/student/profile/edit/:stid"
+              element={<EditStudent />}
+            />
+            <Route
+              path="student/report/:scid/:stid/:rid"
+              element={<StudentReport />}
+            />
+            <Route path="profile" element={<AdminProfile />} />
+            <Route path="comingsoon" element={<ComingSoon />} />
+            <Route
+              path="school/student/profile/:caid/:stid"
+              element={<Student />}
+            />
+            <Route path="view/teacher/:cid/:id" element={<Teacher />} />
+            <Route path="class/:sid/:cid/:clid" element={<Class />} />
+            <Route path="join-school" element={<JoinSchool />} />
+            <Route path="job" element={<Job />} />
+
+            <Route path="attendance" element={<MarkAttendance />} />
+          </Route>
         </Route>
         {/* Classroom routes */}
 
@@ -179,7 +191,7 @@ export default (
           path="sms/teacher"
           element={<Authenticator element={<TeacherClassRoomLayout />} />}
         >
-                <Route path="feedback" element={<FeedbackForm />} />
+          <Route path="feedback" element={<FeedbackForm />} />
 
           {/* <Route path="classroom/chat/:sid/:cpid/:clid" element={<Chat />} /> */}
           <Route path="comingsoon" element={<ComingSoon />} />

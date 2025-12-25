@@ -1,8 +1,8 @@
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import { Building2, ChevronDown, Plus, School2, Users2 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useClassroomContext } from "../contexts/business/school/ClassroomsContext";
-import { useSchoolsContext } from "../contexts/business/school/SchoolsContext";
+import { useClassroomContext } from "../contexts/business/schools/ClassroomsContext";
+import { useSchoolsContext } from "../contexts/business/schools/SchoolsContext";
 import CircularLoading from "./CircularLoading";
 import TwoIcons from "./TwoIcons";
 
@@ -73,7 +73,7 @@ export default function BusinessToolsDropdown() {
                           <li>
                             <Link
                               onClick={close}
-                              to={`/business/school/${school.id}`}
+                              to={`/business/schools/${school.id}`}
                               className="flex-row hover:bg-gray-100 p-2 gap-3 flex items-center rounded-xl"
                             >
                               <span className="">

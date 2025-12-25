@@ -2,7 +2,7 @@ import { PlusCircleIcon } from "@heroicons/react/20/solid";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import UpgradeWrapper from "../../components/UpgradeWrapper";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
+import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
 import { usePlanContext } from "../../contexts/PlanContext";
 import { useUserContext } from "../../contexts/UserContext";
 import SchoolCard from "./components/SchoolCard";
@@ -36,7 +36,7 @@ function Schools() {
                     { plan: "basic", limit: 1 },
                   ]}
                   element={
-                    <Button to={"/business/school/add-school"} text={"Add School"} />
+                    <Button to={"/business/schools/add"} text={"Add School"} />
                   }
                 />
               </div>
@@ -56,7 +56,7 @@ function Schools() {
 
               <p className="mt-10">
                 <Button
-                  to={"/business/school/add"}
+                  to={"/business/schools/add"}
                   text={"Add School"}
                   icon={<PlusCircleIcon width={22} />}
                 />

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
+import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
 
 function CampusSettings() {
   const params = useParams();
@@ -65,7 +65,7 @@ function CampusSettings() {
             </div>
             <div className="mt-3">
               <Button
-                to={`/business/school/campus/edit/${schoolId}/${campusId}`}
+                to={`/business/schools/campus/edit/${schoolId}/${campusId}`}
                 text={"Edit Profile"}
               />
             </div>

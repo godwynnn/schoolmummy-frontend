@@ -24,7 +24,7 @@ function Upgrade() {
         [
           "Upload reports",
           "Add 1 School",
-          "Add Unlimited Campuses (branches)",
+          "Add Unlimited Campuses",
           "Report Checking",
           "Unlimited No. of Students",
           "E-Classroom",

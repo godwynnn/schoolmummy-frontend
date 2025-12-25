@@ -4,7 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
+import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
 import { submitRequest } from "../../utils/submitRequest";
 import { AddEditStudentForm } from "./components/AddEditStudentForm";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
@@ -88,7 +88,7 @@ function EditStudent() {
           toast.success("Profile edited");
           setSchools((current) => response.profiles);
           navigate(
-            `/business/school/${studentProfile.school}/student/profile/${studentProfile.user.id}`
+            `/business/schools/${studentProfile.school}/student/profile/${studentProfile.user.id}`
           );
         } else if (response.error) {
           toast.error(response["error"]);

@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { useSchoolsContext } from "../../../../contexts/business/school/schoolsContext";
+import { useSchoolsContext } from "../../../../contexts/business/schools/schoolsContext";
 import { useConfirmContext } from "../../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../../../contexts/SnackBarContext";
@@ -33,7 +33,7 @@ function StudentProfile({ studentProfile}) {
             isOpen: true,
             message: "Student removed",
           }))
-          navigate(`/business/school/${studentProfile.school.id}`);
+          navigate(`/business/schools/${studentProfile.school.id}`);
           setSchools(response.profiles)
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

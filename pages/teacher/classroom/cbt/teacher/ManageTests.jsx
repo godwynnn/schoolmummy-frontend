@@ -2,7 +2,7 @@ import { PlusCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../../../../components/Button";
-import { useClassroomContext } from "../../../../../contexts/business/school/ClassroomsContext";
+import { useClassroomContext } from "../../../../../contexts/business/schools/ClassroomsContext";
 import { useLoadingContext } from "../../../../../contexts/LoadingContext";
 import { useUserContext } from "../../../../../contexts/UserContext";
 import { submitRequest } from "../../../../../utils/submitRequest";

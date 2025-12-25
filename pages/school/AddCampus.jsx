@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
+import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { usePlanContext } from "../../contexts/PlanContext";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
@@ -60,7 +60,7 @@ function AddCampus() {
           }));
           setSchools((current) => response.profiles);
 
-          navigate(`/business/school/campus/${schoolId}/${response.campus.id}`);
+          navigate(`/business/schools/campus/${schoolId}/${response.campus.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

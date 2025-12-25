@@ -112,7 +112,7 @@ function AssignClass() {
         if (response["status"] == "success") {
           toastMessage("success", "Class assigned successfully");
           // setSchool((current) => response.profile);
-          navigate(`/business/school/assign/subject/${schoolId}/${teacherId}`);
+          navigate(`/business/schools/assign/subject/${schoolId}/${teacherId}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

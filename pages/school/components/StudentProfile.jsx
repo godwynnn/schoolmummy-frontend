@@ -2,7 +2,7 @@ import { XMarkIcon } from "@heroicons/react/24/outline";
 import { useNavigate } from "react-router-dom";
 import Button from "../../../components/Button";
 import InfoCard from "../../../components/InfoCard";
-import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
+import { useSchoolsContext } from "../../../contexts/business/schools/schoolsContext";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
@@ -36,7 +36,7 @@ function StudentProfile({ studentProfile }) {
             isOpen: true,
             message: "Student removed",
           }));
-          navigate(`/business/school/${studentProfile.school.id}/students`);
+          navigate(`/business/schools/${studentProfile.school.id}/students`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -95,7 +95,7 @@ function StudentProfile({ studentProfile }) {
           {studentProfile.is_admin_created && (
             <div>
               <Button
-                to={`/business/school/${studentProfile.school.id}/student/profile/edit/${studentProfile.user.id}`}
+                to={`/business/schools/${studentProfile.school.id}/student/profile/edit/${studentProfile.user.id}`}
                 text={"Edit Student Profile"}
               />
             </div>
@@ -115,7 +115,7 @@ function StudentProfile({ studentProfile }) {
               </div>
               <div>
                 <Button
-                  to={`/business/school/${studentProfile.school.id}/student/${studentProfile.user.id}/assign-campus`}
+                  to={`/business/schools/${studentProfile.school.id}/student/${studentProfile.user.id}/assign-campus`}
                   text={"Assign campus"}
                 />
               </div>
@@ -127,7 +127,7 @@ function StudentProfile({ studentProfile }) {
               </div>
               <div>
                 <Button
-                  to={`/business/school/${studentProfile.school.id}/student/${studentProfile.user.id}/assign-class`}
+                  to={`/business/schools/${studentProfile.school.id}/student/${studentProfile.user.id}/assign-class`}
                   text={"Assign class"}
                 />
               </div>

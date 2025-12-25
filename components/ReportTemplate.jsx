@@ -237,7 +237,7 @@ function ReportTemplate({ report }) {
             </div>
           </div>
 
-          <div className="flex  items-center justify-between mt-10">
+          {/* <div className="flex  items-center justify-between mt-10">
             <div className="flex flex-col items-center">
               <img
                 src={`/images/signature.png`}
@@ -253,7 +253,7 @@ function ReportTemplate({ report }) {
               </p>
             </div>
        
-          </div>
+          </div> */}
         </div>
       </div>
     </div>
