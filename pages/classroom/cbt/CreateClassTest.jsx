@@ -237,7 +237,7 @@ const CreateClassTest = () => {
           required
         />
 
-        <CustomSelect
+        {/* <CustomSelect
           label="Academic Cycle"
           name="academic_cycle"
           options={
@@ -256,9 +256,11 @@ const CreateClassTest = () => {
           onChange={(val) => setForm((p) => ({ ...p, academic_cycle: val }))}
           placeholder="Select academic cycle"
           required
-        />
+        /> */}
 
-        <CustomSelect
+
+
+        {/* <CustomSelect
           label="Test Type"
           name="test_type"
           value={form.test_type}
@@ -268,7 +270,7 @@ const CreateClassTest = () => {
               classroom?.school?.test_types.map((sub) => ({ title: sub.name, value: sub.id })) || []
           }
           required
-        />
+        /> */}
 
         <Input
           type="number"

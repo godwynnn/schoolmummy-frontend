@@ -5,6 +5,7 @@ import CircularLoading from "../../../../components/CircularLoading";
 import CustomBadge from "../../../../components/CustomBadge";
 import { GET } from "../../../../utils/request";
 import toastMessage from "../../../../utils/toast";
+import { useOutletContext } from "react-router-dom";
 
 export default function StudentAssignmentsList({ profile }) {
   const [assignments, setAssignments] = useState(null);
@@ -14,6 +15,8 @@ export default function StudentAssignmentsList({ profile }) {
   const [selectedSubject, setSelectedSubject] = useState("");
   const [selectedWeek, setSelectedWeek] = useState("");
   const navigate = useNavigate();
+  const {schoolProfile}=useOutletContext()
+  console.log(schoolProfile)
 
   document.title = "Assignments - SchoolMummy";
 

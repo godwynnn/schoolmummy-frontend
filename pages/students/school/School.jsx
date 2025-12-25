@@ -20,7 +20,7 @@ import StudentAssignmentsList from "../classroom/assignment/StudentAssignmentsLi
 import StudentClassDropdown from "../components/StudentClassDropdown";
 
 export default function StudentSchool() {
-    const { schoolProfile, school } = useOutletContext();
+    const { schoolProfile, school,classProfile } = useOutletContext();
   const { ref: chatUI, width: chatUIWidth } = useResizeObserver();
   const { ref: containerRef, width: containerWidth } = useResizeObserver();
   console.log(schoolProfile)
@@ -71,7 +71,7 @@ export default function StudentSchool() {
           content: (
             <ChatContainer
               isAdmin={false}
-              profile={classProfile}
+              profile={schoolProfile}
               chatUIWidth={containerWidth}
             />
           ),
@@ -123,7 +123,7 @@ export default function StudentSchool() {
             <div className="flex items-center justify-between">
               <div>
                 <div className="font-medium text-xs text-gray-600">
-                  {classProfile.school_class.name} -{" "}
+                  {classProfile?.school_class?.name} -{" "}
                   {school?.name}
                 </div>
               </div>

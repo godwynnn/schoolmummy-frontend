@@ -28,7 +28,7 @@ export default function StudentClassDropdown({classroom}) {
         </DropdownItem>
         <DropdownItem
           className="flex items-center gap-2"
-          onClick={() => navigate(`/classroom/${classroom.id}/tests`)}
+          onClick={() => navigate(`tests`)}
         >
           <Calculator size={15} />
           <span>Tests</span>
