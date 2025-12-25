@@ -19,6 +19,7 @@ import StudentSubmissions from "../pages/teacher/school/assignment/StudentSubmis
 import SubmissionDetails from "../pages/teacher/school/assignment/SubmissionDetails";
 import TeacherAssignmentDetails from "../pages/teacher/school/assignment/TeacherAssignmentDetails";
 import CreateSchoolClassTest from "../pages/teacher/school/CreateSchoolClassTest";
+import CreatorTestDetails from "../pages/teacher/school/CreatorTestDetails";
 import ManageLessons from "../pages/teacher/school/lesson/ManageLessons";
 import ManageReports from "../pages/teacher/school/ManageReports";
 import ManageSchoolClassTests from "../pages/teacher/school/ManageSchoolClassTests";
@@ -26,7 +27,6 @@ import SchoolInvitation from "../pages/teacher/school/schoolInvitation";
 import Schools from "../pages/teacher/school/Schools";
 import Student from "../pages/teacher/school/Student";
 import TeacherSchool from "../pages/teacher/school/TeacherSchool";
-import TeacherClassroomRoutes from "./TeacherClassroomRoutes";
 
 export default (
   <>
@@ -46,7 +46,8 @@ export default (
             <Route path="reports" element={<ManageReports />} />
             <Route path="lessons" element={<ManageLessons />} />
             <Route path="tests" element={<ManageSchoolClassTests />} />
-            <Route path="test/create" element={<CreateSchoolClassTest />} />
+            <Route path="test">
+            <Route path="create" element={<CreateSchoolClassTest />} />
             <Route path="assignments">
               {/* <Route path="topic/create/:clid" element={<CreateTopic />} /> */}
               <Route path=":asid">
@@ -62,6 +63,9 @@ export default (
                 />
               </Route>
             </Route>
+            <Route path=":id" element={<CreatorTestDetails />} />
+            </Route>
+            
           </Route>
           {/* <Route path="assignment/:asid">
             <Route index element={<TeacherAssignmentDetails />} />
