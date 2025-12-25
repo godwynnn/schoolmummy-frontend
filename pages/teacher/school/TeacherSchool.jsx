@@ -33,7 +33,7 @@ export default function TeacherSchool() {
   const [activeTab, setActiveTab] = useState(initialTab);
   const [studentProfiles, setStudentProfiles] = useState(null);
   const [teacherProfiles, setTeacherProfiles] = useState([]);
-  document.title = ` ${classProfile?.school_class?.name} - ${classProfile?.campus?.name} -
+  document.title = ` ${classProfile?.school_class?.name} ${classProfile?.campus?.name ? ` - ${classProfile?.campus?.name}` : '' } -
                   ${schoolProfile.school?.name} - SchoolMummy`
   const getStudents = async () => {
     submitRequest({
@@ -166,8 +166,7 @@ export default function TeacherSchool() {
             <div className="flex items-center justify-between">
               <div>
                 <div className="font-medium text-xs text-gray-600">
-                  {classProfile?.school_class.name} - {classProfile?.campus.name} -
-                  {schoolProfile.school?.name}
+                  {classProfile?.school_class?.name} {classProfile?.campus?.name ? ` - ${classProfile?.campus?.name}` : '' } - {schoolProfile.school?.name} 
                 </div>
               </div>
 
