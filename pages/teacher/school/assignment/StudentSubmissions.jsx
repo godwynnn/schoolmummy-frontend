@@ -9,7 +9,7 @@ import { ENDPOINT } from "../../../../utils/env";
 import { submitRequest } from "../../../../utils/submitRequest";
 import toastMessage from "../../../../utils/toast";
 
-export default function AssignmentSubmissions() {
+export default function StudentSubmissions() {
   const { asid, stid } = useParams();
   const { schoolProfile, classProfile} = useOutletContext();
 
@@ -130,7 +130,7 @@ export default function AssignmentSubmissions() {
               className="w-full md:w-2/3 lg:w-1/2 cursor-pointer relative"
               onClick={() =>
                 navigate(
-                  `/teacher-workspace/school/${schoolProfile.id}/class/${classProfile.id}/assignment/${submission.assignment}/submission/${submission.id}/grade`
+                  `submission/${submission.id}/grade`
                 )
               }
             >

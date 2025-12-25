@@ -1,21 +1,20 @@
 import { CirclePlus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
-import { useNavigate, useOutletContext } from "react-router-dom";
-import Button from "../../../../components/Button";
-import Input from "../../../../components/Input";
-import { useModalContext } from "../../../../contexts/ModalContext";
-import { ENDPOINT } from "../../../../utils/env";
-import { submitRequest } from "../../../../utils/submitRequest";
+import { useNavigate } from "react-router-dom";
+import Button from "../../../../../components/Button";
+import Input from "../../../../../components/Input";
+import { useModalContext } from "../../../../../contexts/ModalContext";
+import { ENDPOINT } from "../../../../../utils/env";
+import { submitRequest } from "../../../../../utils/submitRequest";
 
 export default function AssignmentForm({
   assignment = {},
   isEdit = false,
   setAssignments,
+  classProfile,
   teacherSubjects = null,
 }) {
-  const { schoolProfile, classProfile} = useOutletContext();
-
   const navigate = useNavigate();
   const fileInputRef = useRef(null);
   const { setModalStatus } = useModalContext();
@@ -26,18 +25,21 @@ export default function AssignmentForm({
   };
 
   const [form, setForm] = useState({
-    title: "",
-    description: "",
-    school: schoolProfile.school?.id,
-    school_class:classProfile.school_class.id,
-    week: "",
+    title: assignment?.title || "",
+    description: assignment?.description || "",
+
+    school: classProfile.school?.id,
+    school_class: classProfile.school_class.id,
+    campus: classProfile.campus.id,
+    id: assignment?.id || "",
+    week: assignment?.week || "",
     subject: null,
     remove_attachment: false,
-    ...assignment,
     attachment: null, // will only hold a new uploaded file
     due_date: normalizeDateTime(assignment?.due_date),
   });
 
+  console.log(form);
 
   const [previewUrl, setPreviewUrl] = useState(null);
   const [previewFileName, setPreviewFileName] = useState(null);
@@ -104,9 +106,7 @@ export default function AssignmentForm({
       setIsLoading: setIsSubmitting,
       onSuccess: (response) => {
         if (response.status === "success") {
-          setAssignments((prev) => [
-            response.assignments,
-          ]);
+          setAssignments((prev) => [response.assignments]);
           setModalStatus(() => ({
             isOpen: false,
           }));
@@ -174,7 +174,6 @@ export default function AssignmentForm({
         onChange={(val) => handleChange("week", val)}
       />
 
-
       <div className="flex justify-center">
         <Button
           disabled={isFormInvalid}
@@ -183,9 +182,7 @@ export default function AssignmentForm({
           }`}
           text={isEdit ? "Update Assignment" : "Create Assignment"}
           Icon={CirclePlus}
-        >
-          
-        </Button>
+        ></Button>
       </div>
     </form>
   );

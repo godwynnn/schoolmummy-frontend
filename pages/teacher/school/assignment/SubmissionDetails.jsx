@@ -95,9 +95,9 @@ export default function SubmissionDetails() {
       setIsLoading,
       onSuccess: () => {
         toast.success("Grade saved");
-        navigate(
-          `/teacher-workspace/school/${schoolProfile.id}/class/${classProfile.id}/assignment/${assignmentId}/submissions/${submission.user.id}`
-        );
+        // navigate(
+        //   `/teacher-workspace/school/${schoolProfile.school.id}/class/${classProfile.school_class.id}/assignments/${assignmentId}/submissions/${submission.user.id}`
+        // );
       },
       onError: (response) => {
         toast.error(response.error || "An error occured");

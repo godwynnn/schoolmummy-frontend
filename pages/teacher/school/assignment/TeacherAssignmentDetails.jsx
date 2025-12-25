@@ -20,11 +20,13 @@ import { submitRequest } from "../../../../utils/submitRequest";
 import toastMessage from "../../../../utils/toast";
 
 import AttachmentLightbox from "../../../../components/AttachmentLightbox";
+import { useModalContext } from "../../../../contexts/ModalContext";
 import { ENDPOINT } from "../../../../utils/env";
 import AssignmentAttachmentCard from "../../components/AssignmentAttachmentCard";
 import AssignmentDescriptionCard from "../../components/AssignmentDescriptionCard";
 import AssignmentDetailsCard from "../../components/AssignmentDetailsCard";
 import StudentSubmissionCard from "../../components/StudentSubmissionCard";
+import EditAssignment from "./components/EditAssignment";
 
 export default function TeacherAssignmentDetails() {
   const params = useParams();
@@ -39,6 +41,7 @@ export default function TeacherAssignmentDetails() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   document.title = `${ assignment ? assignment.subject.name  : ''} Assignment - SchoolMummy`
   const navigate = useNavigate();
+  const { setModalStatus } = useModalContext();
 
   useEffect(() => {
     const fetchAssignment = async () => {
@@ -146,11 +149,13 @@ export default function TeacherAssignmentDetails() {
             >
               <DropdownItem
                 className="flex items-center gap-2"
-                onClick={() =>
-                  navigate(
-                    `/classroom/assignment/edit/${assignment.school?.id}/${assignment.campus?.id}/${assignment.class?.id}/${assignment.id}`
-                  )
-                }
+                 onClick={() =>
+                             setModalStatus(() => ({
+                               isOpen: true,
+                               content: <EditAssignment assignment={assignment} classProfile={classProfile} setAssignment={setAssignment} />,
+                               title: "Create Assignment",
+                             }))
+                           }
               >
                 <EditOutlined sx={{ fontSize: 20 }} />
                 <span>Edit</span>

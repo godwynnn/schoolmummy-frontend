@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useOutletContext } from "react-router-dom";
-import { useSubjectsContext } from "../../../../contexts/SubjectsContext";
+import { useSubjectsContext } from "../../../../../contexts/SubjectsContext";
 import AssignmentForm from "./AssignmentForm";
 
 function CreateAssignment({setAssignments}) {

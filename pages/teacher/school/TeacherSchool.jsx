@@ -15,9 +15,9 @@ import { useUserContext } from "../../../contexts/UserContext";
 
 import { submitRequest } from "../../../utils/submitRequest";
 import ChatContainer from "../../school/components/ChatContainer";
-import TeacherAssignmentsList from "../assignment/TeacherAssignmentsList";
 import Participants from "../components/Participants";
 import TeacherClassDropdown from "../components/TeacherClassDropdown";
+import TeacherAssignmentsList from "../school/assignment/TeacherAssignmentsList";
 
 export default function TeacherSchool() {
   const { ref: chatUI } = useResizeObserver();

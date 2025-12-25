@@ -11,13 +11,13 @@ import Chat from "../pages/students/Chat";
 import Mock from "../pages/students/mock/Mock";
 import SelectSchool from "../pages/students/SelectSchool";
 import StudentProfile from "../pages/students/StudentProfile";
-import AssignmentSubmissions from "../pages/teacher/assignment/components/AssignmentSubmissions";
-import EditAssignment from "../pages/teacher/assignment/components/EditAssignment";
-import SubmissionDetails from "../pages/teacher/assignment/components/SubmissionDetails";
-import TeacherAssignmentDetails from "../pages/teacher/assignment/components/TeacherAssignmentDetails";
 import Dashboard from "../pages/teacher/Dashboard";
 import Report from "../pages/teacher/Report";
 import Reports from "../pages/teacher/Reports";
+import EditAssignment from "../pages/teacher/school/assignment/components/EditAssignment";
+import StudentSubmissions from "../pages/teacher/school/assignment/StudentSubmissions";
+import SubmissionDetails from "../pages/teacher/school/assignment/SubmissionDetails";
+import TeacherAssignmentDetails from "../pages/teacher/school/assignment/TeacherAssignmentDetails";
 import CreateSchoolClassTest from "../pages/teacher/school/CreateSchoolClassTest";
 import ManageLessons from "../pages/teacher/school/lesson/ManageLessons";
 import ManageReports from "../pages/teacher/school/ManageReports";
@@ -47,8 +47,23 @@ export default (
             <Route path="lessons" element={<ManageLessons />} />
             <Route path="tests" element={<ManageSchoolClassTests />} />
             <Route path="test/create" element={<CreateSchoolClassTest />} />
+            <Route path="assignments">
+              {/* <Route path="topic/create/:clid" element={<CreateTopic />} /> */}
+              <Route path=":asid">
+                <Route index element={<TeacherAssignmentDetails />} />
+                <Route path="edit" element={<EditAssignment />} />
+                <Route
+                  path="submissions/:stid/submission/:subid/grade"
+                  element={<SubmissionDetails />}
+                />
+                <Route
+                  path="submissions/:stid"
+                  element={<StudentSubmissions />}
+                />
+              </Route>
+            </Route>
           </Route>
-          <Route path="assignment/:asid">
+          {/* <Route path="assignment/:asid">
             <Route index element={<TeacherAssignmentDetails />} />
             <Route path="edit" element={<EditAssignment />} />
             <Route
@@ -57,9 +72,9 @@ export default (
             />
             <Route
               path="submissions/:stid"
-              element={<AssignmentSubmissions />}
+              element={<StudentSubmissions />}
             />
-          </Route>
+          </Route> */}
         </Route>
       </Route>
 

@@ -3,11 +3,11 @@ import { CirclePlus } from "lucide-react";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate, useOutletContext } from "react-router-dom";
-import Button from "../../../components/Button";
-import CircularLoading from "../../../components/CircularLoading";
-import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { useModalContext } from "../../../contexts/ModalContext";
-import { submitRequest } from "../../../utils/submitRequest";
+import Button from "../../../../components/Button";
+import CircularLoading from "../../../../components/CircularLoading";
+import { useLoadingContext } from "../../../../contexts/LoadingContext";
+import { useModalContext } from "../../../../contexts/ModalContext";
+import { submitRequest } from "../../../../utils/submitRequest";
 import CreateAssignment from "./components/CreateAssignment";
 
 export default function TeacherAssignmentsList() {
@@ -66,7 +66,7 @@ export default function TeacherAssignmentsList() {
                   className="flex flex-col justify-between h-full cursor-pointer hover:shadow-lg transition"
                   onClick={() =>
                     navigate(
-                      `/teacher-workspace/school/${schoolProfile.id}/class/${classProfile.school_class.id}/assignment/${a.id}`
+                      `/teacher-workspace/school/${schoolProfile.school.id}/class/${classProfile.school_class.id}/manage/assignments/${a.id}`
                     )
                   }
                 >
