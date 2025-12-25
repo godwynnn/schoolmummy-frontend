@@ -1,12 +1,16 @@
+import { PlusCircle } from "lucide-react";
 import { useState } from "react";
 import Button from "../../../components/Button";
 import SearchInput from "../../../components/SearchInput";
+import { useModalContext } from "../../../contexts/ModalContext";
+import AddStudent from "../AddStudent";
 import StudentItem from "./StudentItem";
 
-function Students({ students, campus }) {
+function Students({ students, campus, school }) {
   const [filteredStudents, setFilteredStudents] = useState(
     students?.map((student) => ({ ...student.user, ...student }))
   );
+  const { setModalStatus } = useModalContext();
 
   // Build searchable arrays for each student
   const searchableData = students.map((student) => [
@@ -19,25 +23,30 @@ function Students({ students, campus }) {
 
   // Matching function to check if search term exists in any field
   const matcher = (studentArray, value) =>
-    studentArray.some((field) =>
-      String(field).toLowerCase().includes(value)
-    );
+    studentArray.some((field) => String(field).toLowerCase().includes(value));
 
   return (
     <div className="w-full">
       {students?.length > 0 ? (
-        <div className="flex flex-col gap-1 md:w-md">
+        <div className="">
           {campus && (
-            <div className="mt-5 flex">
+            <div className="mt-5 flex justify-end">
               <Button
                 size="sm"
-                to={`/business/school/add-student/${campus?.school}/${campus?.id}`}
-                text={"+ Add Student"}
+                onClick={() =>
+                  setModalStatus(() => ({
+                    isOpen: true,
+                    content: <AddStudent campus={campus} school={school} />,
+                    title: "Add Student",
+                  }))
+                }
+                Icon={PlusCircle}
+                text={"Add Student"}
               />
             </div>
           )}
 
-          <div className="mt-5">
+          <div className="mt-5 justify-center flex">
             <SearchInput
               data={searchableData}
               setFiltered={(filteredData) => {
@@ -51,7 +60,8 @@ function Students({ students, campus }) {
               placeholder="Enter student name to search"
               matcher={matcher}
             />
-
+          </div>
+          <div>
             <div className="mt-10">
               {filteredStudents.map((studentProfile) => (
                 <StudentItem
@@ -65,14 +75,20 @@ function Students({ students, campus }) {
         </div>
       ) : (
         <div className="mt-5 p-10 rounded-2xl border border-gray-200 text-center w-full">
-          <p>No students found</p>
+          <p>No student has been assigned to this campus</p>
           {!campus ? (
             <p className="font-semibold">Students are added through campuses</p>
           ) : (
             <div className="mt-5">
               <Button
                 text="Add Student"
-                to={`/business/school/add-student/${campus?.school}/${campus?.id}`}
+                onClick={() =>
+                  setModalStatus(() => ({
+                    isOpen: true,
+                    content: <AddStudent campus={campus} school={school} />,
+                    title: "Add Student",
+                  }))
+                }
               />
             </div>
           )}

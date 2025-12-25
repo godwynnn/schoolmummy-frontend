@@ -12,6 +12,7 @@ function Schools() {
   const { schools } = useSchoolsContext();
   const { plan } = usePlanContext();
 
+
   document.title = "Schools - SchoolMummy";
   return (
     <div className="md:p-5 p-3">

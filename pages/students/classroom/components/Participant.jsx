@@ -1,0 +1,81 @@
+import { Button, Dropdown, DropdownItem } from "flowbite-react";
+import { MoreVertical, UserX } from "lucide-react";
+import { Link } from "react-router-dom";
+import CustomBadge from "../../../../components/CustomBadge";
+import { ENDPOINT } from "../../../../utils/env";
+
+function Participant({
+  participant,
+  classroom,
+  isAdmin,
+  isTeacher,
+  showMenu,
+  setClassroom,
+}) {
+
+  return (
+    <div className="p-2 hover:bg-gray-50 flex justify-between items-center transition-colors duration-150 rounded-md">
+      {/* PARTICIPANT INFO */}
+      <Link className="flex-1" to={`/p/${participant.username}`}>
+        <div className="flex flex-row items-center gap-3">
+          <div className="relative">
+            {participant.avatar ? (
+              <img
+                className="w-9 h-9 rounded-full object-cover"
+                src={ENDPOINT + participant.avatar}
+                alt={participant.first_name[0]}
+              />
+            ) : (
+              <div className="w-9 h-9 rounded-full bg-teal-100 flex items-center justify-center">
+                <span className="text-sm font-medium text-teal-800">
+                  {participant?.first_name[0]}
+                </span>
+              </div>
+            )}
+          </div>
+
+          <div>
+            {participant && (
+              <p className="font-semibold text-gray-800 truncate">
+                {participant.first_name} {participant.last_name}{" "}
+                {(isAdmin || isTeacher) && <CustomBadge text="Admin" />}
+              </p>
+            )}
+            {participant.username && (
+              <p className="text-gray-500 text-xs truncate">@{participant.username}</p>
+            )}
+          </div>
+        </div>
+      </Link>
+
+      {/* MENU */}
+      {showMenu && (
+        <div className="flex items-center gap-2">
+          <Dropdown
+            label={
+              <Button
+                color="light"
+                size="xs"
+                className="border-0 hover:bg-gray-100 text-gray-600 h-8 w-8 rounded-full p-0 flex items-center justify-center"
+              >
+                <MoreVertical size={18} />
+              </Button>
+            }
+            arrowIcon={false}
+            inline
+          >
+            <DropdownItem
+              className="flex items-center gap-2 text-red-600 hover:bg-red-50"
+              onClick={submitRemoveParticipant}
+            >
+              <UserX size={18} />
+              <span>Remove</span>
+            </DropdownItem>
+          </Dropdown>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default Participant;

@@ -5,19 +5,18 @@ import {
   TabsBody,
   TabsHeader,
 } from "@material-tailwind/react";
-import { File, MessageCircle, Users2, Video } from "lucide-react";
+import { File, MessageCircle, Users2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useOutletContext } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 
 import CircularLoading from "../../../components/CircularLoading";
 import { useUserContext } from "../../../contexts/UserContext";
-
 import { submitRequest } from "../../../utils/submitRequest";
 import ChatContainer from "../../school/components/ChatContainer";
-import TeacherAssignmentsList from "../assignment/TeacherAssignmentsList";
 import Participants from "../components/Participants";
 import TeacherClassDropdown from "../components/TeacherClassDropdown";
+import TeacherAssignmentsList from "../school/assignment/TeacherAssignmentsList";
 
 export default function TeacherSchool() {
   const { ref: chatUI } = useResizeObserver();
@@ -32,19 +31,22 @@ export default function TeacherSchool() {
   const query = new URLSearchParams(location.search);
   const initialTab = query.get("tab") || "chat";
   const [activeTab, setActiveTab] = useState(initialTab);
-  const [studentProfiles, setStudentProfiles] = useState([]);
+  const [studentProfiles, setStudentProfiles] = useState(null);
   const [teacherProfiles, setTeacherProfiles] = useState([]);
-
+  document.title = ` ${classProfile?.school_class?.name} ${classProfile?.campus?.name ? ` - ${classProfile?.campus?.name}` : '' } -
+                  ${schoolProfile.school?.name} - SchoolMummy`
   const getStudents = async () => {
     submitRequest({
       url: "/teacher/school/class/students",
       params: {
         school_id: schoolProfile.school.id,
+        campus_id:classProfile.campus?.id || '',
         school_class_id: classProfile.school_class.id,
       },
       method: "GET",
       onSuccess: (res) => {
         if (res.status == "success") {
+          console.log(res.profiles)
           setStudentProfiles(() => res.profiles);
         }
       },
@@ -55,6 +57,7 @@ export default function TeacherSchool() {
       url: "/teacher/school/class/teachers",
       params: {
         school_id: schoolProfile.school.id,
+        campus_id:classProfile.campus?.id || '',
         school_class_id: classProfile.school_class.id,
       },
       method: "GET",
@@ -104,12 +107,12 @@ export default function TeacherSchool() {
             />
           ),
         },
-        {
-          label: "Live",
-          value: "live",
-          Icon: Video,
-          content: <div>Live Session</div>,
-        },
+        // {
+        //   label: "Live",
+        //   value: "live",
+        //   Icon: Video,
+        //   content: <div>Live Session</div>,
+        // },
         {
           label: "Assignments",
           value: "assignment",
@@ -131,7 +134,7 @@ export default function TeacherSchool() {
         },
       ]);
     }
-  }, [classProfile, containerWidth]);
+  }, [classProfile,studentProfiles, containerWidth]);
 
   // ===============================
   //          RENDER LOGIC
@@ -163,8 +166,7 @@ export default function TeacherSchool() {
             <div className="flex items-center justify-between">
               <div>
                 <div className="font-medium text-xs text-gray-600">
-                  {classProfile?.school_class.name} -{" "}
-                  {schoolProfile.school?.name}
+                  {classProfile?.school_class?.name} {classProfile?.campus?.name ? ` - ${classProfile?.campus?.name}` : '' } - {schoolProfile.school?.name} 
                 </div>
               </div>
 

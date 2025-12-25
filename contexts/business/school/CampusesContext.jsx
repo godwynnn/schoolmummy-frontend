@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useState } from "react";
 import { useSchoolsContext } from "./SchoolsContext";
 
 const CampusesContext = createContext();
@@ -7,18 +7,18 @@ export const CampusesContextProvider = ({ children }) => {
   const [campuses, setCampuses] = useState(null);
   const { schools } = useSchoolsContext();
 
-  useEffect(() => {
-    if (schools) {
-      let campuses = [];
-      for (let i = 0; i < schools.length; i++) {
-        for (let c = 0; c < schools[i].campuses.length; c++) {
-          campuses.push(schools[i].campuses[c]);
-        }
-      }
+  // useEffect(() => {
+  //   if (schools) {
+  //     let campuses = [];
+  //     for (let i = 0; i < schools.length; i++) {
+  //       for (let c = 0; c < schools[i].campuses.length; c++) {
+  //         campuses.push(schools[i].campuses[c]);
+  //       }
+  //     }
 
-      setCampuses(() => campuses);
-    }
-  }, [schools]);
+  //     setCampuses(() => campuses);
+  //   }
+  // }, [schools]);
 
   return (
     <CampusesContext.Provider value={{ campuses, setCampuses }}>

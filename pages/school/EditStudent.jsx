@@ -20,7 +20,7 @@ function EditStudent() {
   useEffect(() => {
     if (school && studentId) {
       setStudentProfle((_) =>
-        school.students.find(
+        school.student_school_profiles.find(
           (studentProfile) => studentProfile.user.id == studentId
         )
       );

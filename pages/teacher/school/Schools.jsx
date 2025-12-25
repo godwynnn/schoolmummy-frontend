@@ -6,7 +6,7 @@ import SchoolCard from "../components/SchoolCard";
 
 function Schools() {
   const { user } = useUserContext();
-  const { schoolProfiles } = useTeacherSchoolProfilesContext();
+  const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   const { classProfiles } = useTeacherClassProfilesContext();
 
   document.title = "My Schools - SchoolMummy";
@@ -18,9 +18,9 @@ function Schools() {
       </div>
 
       <div className="mt-10 w-full">
-        {schoolProfiles == null || classProfiles == null ? (
+        {teacherSchoolProfiles == null || classProfiles == null ? (
           <CircularLoading />
-        ) : schoolProfiles.length === 0 ? (
+        ) : teacherSchoolProfiles.length === 0 ? (
           // Teacher has no schools
           <div className="mt-5 p-10 rounded-2xl border border-neutral-200 text-center">
             <p className="text-sm">
@@ -33,12 +33,12 @@ function Schools() {
           <div className="mt-5 p-10 rounded-2xl border border-neutral-200 text-center">
             <p className="text-sm">
               Hi <b>{user.first_name}</b>, no class has been assigned to you in
-              any of your schools.
+              any of your schools. Kindly check with your school's administrator(s)
             </p>
           </div>
         ) : (
           // Teacher has class assignments – show cards
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5 max-w-7xl mt-10">
+          <div className="grid md:grid-cols-2 gap-5 max-w-7xl mt-10 p-2">
             {classProfiles.map((cp) => (
               <SchoolCard classProfile={cp} key={cp?.id} />
             ))}

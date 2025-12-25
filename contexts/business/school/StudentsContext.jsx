@@ -11,7 +11,7 @@ export const StudentsContextProvider = ({ children }) => {
     if (schools) {
       let profiles = [];
       for (let i = 0; i < schools.length; i++) {
-            profiles.push(...schools[i]?.school?.students);        
+            profiles.push(...schools[i]?.school?.student_school_profiles);        
       }
       setStudentsProfiles(()=>profiles)
     }

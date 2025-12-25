@@ -1,10 +1,9 @@
 import { XMarkIcon } from "@heroicons/react/20/solid";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useOutletContext } from "react-router-dom";
 import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
 import InfoCard from "../../../components/InfoCard";
-import InlineItem from "../../../components/InlineItem";
 import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
@@ -13,8 +12,9 @@ import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
-function TeacherProfile({ teacherSchool, school }) {
+function TeacherProfile({ teacherSchool }) {
   const { setIsLoading } = useLoadingContext();
+  const {school} = useOutletContext()
   const [teacher, setTeacher] = useState(null);
   const [teacherSubjects, setTeacherSubjects] = useState(null);
   const [teacherAdminCampuses, setTeacherAdminCampuses] = useState(null);
@@ -150,7 +150,7 @@ function TeacherProfile({ teacherSchool, school }) {
                 />
               )}
             </div> */}
-            <div className=" bg-gray-100 p-3 rounded-lg">
+            {/* <div className=" bg-gray-100 p-3 rounded-lg">
               <div className="flex flex-wrap gap-5">
                 <span className="font-semibold">
                   {" "}
@@ -180,7 +180,7 @@ function TeacherProfile({ teacherSchool, school }) {
                   className={"py-1 mt-5"}
                 />
               </div>
-            </div>
+            </div> */}
             <div className="border-b border-neutral-200 bg-gray-100 p-3 rounded-lg">
               <div className="">
                 <p className="font-semibold"> Classes:</p>{" "}
@@ -243,7 +243,7 @@ function TeacherProfile({ teacherSchool, school }) {
             <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
               <p className="font-semibold md:text-lg">Access and Privileges</p>
             </div>
-            <div className="border-b border-neutral-200 bg-gray-100 p-3 rounded-lg">
+            {/* <div className="border-b border-neutral-200 bg-gray-100 p-3 rounded-lg">
               <div className="flex flex-wrap gap-5">
                 <span className="font-semibold"> Administrator</span>
               </div>
@@ -289,7 +289,7 @@ function TeacherProfile({ teacherSchool, school }) {
                   />
                 </div>
               )}
-            </div>
+            </div> */}
             <div className="border-b border-neutral-200 bg-gray-100 p-3 rounded-lg">
               <div className="">
                 <span className="font-semibold text-red-600">

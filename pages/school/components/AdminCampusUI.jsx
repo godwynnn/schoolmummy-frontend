@@ -87,7 +87,7 @@ function AdminCampusUI({campus, school, teacherCampusProfile}) {
         {
           label: "Students",
           value: "students",
-          content: <Students campus={campus} students={campus?.students} />,
+          content: <Students  school={school} campus={campus} students={campus?.students} />,
         },
         {
           label: "Teachers",

@@ -1,15 +1,13 @@
 // src/pages/cbt/CreateClassTest.jsx
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import CustomSelect from "../../../components/CustomSelect";
 import Input from "../../../components/Input";
-import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
-import { useParams } from "react-router-dom";
 
 const CreateClassTest = () => {
   // const { schools } = useSchoolsContext();
@@ -139,7 +137,7 @@ const CreateClassTest = () => {
           console.log(response)
 
           // ✅ Navigate back to CBT home (dashboard)
-          navigate(`/business/classroom/${classId}/manage/test/${response.data.id}`, 
+          navigate(`/teacher-workspace/classrooms/${classId}/manage/test/${response.data.id}`, 
             { state: { refresh: true } });
         } else {
           toastMessage("error", response.error || "Failed to create test.");

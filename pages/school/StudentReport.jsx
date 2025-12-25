@@ -1,4 +1,10 @@
-import { Tab, TabPanel, Tabs, TabsBody, TabsHeader } from "@material-tailwind/react";
+import {
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
+} from "@material-tailwind/react";
 import { Download } from "@mui/icons-material";
 import html2canvas from "html2canvas-pro";
 import jsPDF from "jspdf";
@@ -6,105 +12,153 @@ import { useEffect, useRef, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
-import ResultMetrics from "../../components/ResultMetrics";
+import ReportTemplate from "../../components/ReportTemplate";
 import { GET } from "../../utils/request";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
-import ReportTemplate from "./components/ReportTemplate";
+import ResultMetrics from "./components/ResultMetrics";
 
 function StudentReport() {
-  const params = useParams();
-  const studentId = params.stid;
-  const reportId = params.rid;
-  const schoolId = params.scid;
+  const { stid: studentId, rid: reportId, scid: schoolId } = useParams();
 
   const [student, setStudent] = useState(null);
   const [report, setReport] = useState(null);
+  const [isExporting, setIsExporting] = useState(false);
 
-  const [searchParams, setSearchParams] = useSearchParams();
   const reportRef = useRef(null);
 
-  // Initialize activeTab from URL
-  const tabFromUrl = searchParams.get("tab") || "preview";
-  const [activeTab, setActiveTab] = useState(tabFromUrl);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeTab = searchParams.get("tab") || "preview";
 
-  document.title = `${student?.user?.first_name || ""} ${
-    student?.user?.last_name || ""
-  } Report - SchoolMummy`;
-
-  // Fetch student profile
-  useEffect(() => {
-    if (studentId) {
-      GET({
-        url: "/academy/student-profile",
-        params: { student_profile_id: studentId, school_id: schoolId },
-      }).then((response) => {
-        if (response.student_profile) setStudent(response.student_profile);
-        else if (response.error) toastMessage("error", response.error);
-      });
-    }
-  }, [studentId, schoolId]);
-
-  // Fetch report
-
+  /* ----------------------------- Page title ----------------------------- */
   useEffect(() => {
     if (student) {
-        submitRequest({
-          url: "/academy/student/reports",
-          method: "GET",
-          params: { student_id: studentId, school_id: schoolId },
-          onSuccess: (response) => {
-           setReport(response.reports.find((r) => r.id == reportId) || null);
-          },
-          onError: () => {
-            setReport('');
-          },
-        });
+      document.title = `${student.user.first_name} ${student.user.last_name} Report - SchoolMummy`;
     }
-  }, [student, reportId]);
+  }, [student]);
 
-  // Sync tab changes to URL
+  /* -------------------------- Fetch student profile -------------------------- */
   useEffect(() => {
-    setSearchParams({ tab: activeTab }, { replace: false });
-  }, [activeTab, setSearchParams]);
+    if (!studentId) return;
 
-  // Sync URL changes (back/forward navigation) to activeTab
+    GET({
+      url: "/academy/student-profile",
+      params: {
+        student_profile_id: studentId,
+        school_id: schoolId,
+      },
+    }).then((response) => {
+      if (response.student_profile) {
+        setStudent(response.student_profile);
+      } else if (response.error) {
+        toastMessage("error", response.error);
+      }
+    });
+  }, [studentId, schoolId]);
+
+  /* ----------------------------- Fetch report ----------------------------- */
   useEffect(() => {
-    const currentTab = searchParams.get("tab") || "preview";
-    if (currentTab !== activeTab) {
-      setActiveTab(currentTab);
-    }
-  }, [searchParams]);
+    if (!student) return;
 
-  const downloadPDF = async () => {
-    const element = reportRef.current;
-    if (!element) return alert("No element found");
+    submitRequest({
+      url: "/academy/student/reports",
+      method: "GET",
+      params: {
+        student_id: studentId,
+        school_id: schoolId,
+      },
+      onSuccess: (response) => {
+        const found = response.reports?.find(
+          (r) => String(r.id) === String(reportId)
+        );
+        setReport(found || null);
+      },
+      onError: () => setReport(null),
+    });
+  }, [student, reportId, studentId, schoolId]);
 
-    const reportCanvas = await html2canvas(element);
-    const reportData = reportCanvas.toDataURL("image/png");
-    const reportPdf = new jsPDF({ orientation: "portrait", unit: "px", format: "A4" });
-    reportPdf.addImage(reportData, "png", 0, 0, 450, 630);
-    reportPdf.save(
-      `${student.user.first_name}-${student.user.last_name}-${report.school_class.name}-${report.academic_cycle.name}-report.pdf`
-    );
+  /* --------------------------- Tab URL sync --------------------------- */
+  const handleTabChange = (value) => {
+    setSearchParams({ tab: value }, { replace: false });
   };
 
+  /* ----------------------------- PDF Export ----------------------------- */
+  const downloadPDF = async () => {
+    const element = reportRef.current;
+    if (!element) return;
+
+    try {
+      setIsExporting(true);
+
+      // Apply PDF-only layout constraint
+      element.classList.add("pdf-mode");
+
+      const canvas = await html2canvas(element, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: "#ffffff",
+      });
+
+      const imgData = canvas.toDataURL("image/png");
+      const pdf = new jsPDF("p", "px", "a4");
+
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = pdf.internal.pageSize.getHeight();
+
+      const imgWidth = pdfWidth;
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+      let heightLeft = imgHeight;
+      let position = 0;
+
+      // First page
+      pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+      heightLeft -= pdfHeight;
+
+      // Remaining pages
+      while (heightLeft > 0) {
+        position -= pdfHeight;
+        pdf.addPage();
+        pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+        heightLeft -= pdfHeight;
+      }
+
+      pdf.save(
+        `${student.user.first_name}-${student.user.last_name}-${report.school_class.name}-${report.academic_cycle.name}-report.pdf`
+      );
+    } finally {
+      element.classList.remove("pdf-mode");
+      setIsExporting(false);
+    }
+  };
+
+  /* ----------------------------- Tabs config ----------------------------- */
   const tabsData = [
     {
       label: "Preview",
       value: "preview",
       content: report ? (
-        <>
-          <div className="p-2">
-            <div className="flex justify-end">
-
-          <Button onClick={downloadPDF} text="Download" icon={<Download />} />
-            </div>
-            <div className="relative w-[900px] h-[1260px] mt-10" ref={reportRef}>
-              {report.scores.length && student ? <ReportTemplate report={report} student={student} /> : <p>No report found</p>}
-            </div>
+        <div className="p-2 overflow-x-auto">
+          <div className="flex justify-end mb-4">
+            <Button
+              onClick={downloadPDF}
+              text={isExporting ? "Preparing PDF..." : "Download"}
+              icon={<Download />}
+              disabled={isExporting}
+            />
           </div>
-        </>
+
+          <div
+            ref={reportRef}
+            className="bg-white w-full max-w-[900px] mx-auto"
+          >
+            {report.scores?.length ? (
+              <ReportTemplate report={report} student={student} />
+            ) : (
+              <p>No report found</p>
+            )}
+          </div>
+        </div>
       ) : (
         <CircularLoading />
       ),
@@ -112,53 +166,62 @@ function StudentReport() {
     {
       label: "Metrics",
       value: "metrics",
-      content: report ? <ResultMetrics report={report} /> : <CircularLoading />,
+      content: report ? (
+        <ResultMetrics report={report} />
+      ) : (
+        <CircularLoading />
+      ),
     },
   ];
 
+  /* ----------------------------- Render ----------------------------- */
+  if (!student || !report) {
+    return <CircularLoading />;
+  }
+
   return (
     <div>
-      {student && report ? (
-        <>
-          <div className="p-2">
-            <span className="text-2xl font-semibold">Student Report</span>
-            <p className="md:text-sm">
-              <span className="font-semibold">{student?.user?.first_name} {student?.user?.last_name}</span>{" "}
-              {report && `- ${report?.school_class.name} - ${report.academic_cycle.name} ${report.academic_cycle.session.name}`}
-            </p>
-          </div>
+      <div className="p-2">
+        <span className="text-2xl font-semibold">Student Report</span>
+        <p className="md:text-sm">
+          <span className="font-semibold">
+            {student.user.first_name} {student.user.last_name}
+          </span>{" "}
+          – {report.school_class.name} – {report.academic_cycle.name}{" "}
+          {report.academic_cycle.session.name}
+        </p>
+      </div>
 
-          <div className="">
-            <Tabs key={activeTab} value={activeTab} className="w-full">
-              <TabsHeader
-                className="rounded-none bg-transparent p-0 flex-wrap flex flex-row gap-5"
-                indicatorProps={{ className: "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none" }}
-              >
-                {tabsData.map(({ label, value }) => (
-                  <Tab
-                    key={value}
-                    value={value}
-                    onClick={() => setActiveTab(value)}
-                    className={`${activeTab === value ? "text-teal-700" : ""} w-max text-sm p-2`}
-                  >
-                    {label}
-                  </Tab>
-                ))}
-              </TabsHeader>
+      <Tabs value={activeTab} className="w-full">
+        <TabsHeader
+          className="rounded-none bg-transparent p-0 flex flex-row gap-5"
+          indicatorProps={{
+            className:
+              "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
+          }}
+        >
+          {tabsData.map(({ label, value }) => (
+            <Tab
+              key={value}
+              value={value}
+              onClick={() => handleTabChange(value)}
+              className={`w-max text-sm p-2 ${
+                activeTab === value ? "text-teal-700" : ""
+              }`}
+            >
+              {label}
+            </Tab>
+          ))}
+        </TabsHeader>
 
-              <TabsBody className="mt-5">
-                {tabsData.map(({ value, content }) => (
-                  <TabPanel key={value} value={value} className="p-2">
-                    {content}
-                  </TabPanel>
-                ))}
-              </TabsBody>
-            </Tabs>
-          </div>
-        </>
-      ) : (
-        <CircularLoading />
-      )}
+        <TabsBody className="mt-5">
+          {tabsData.map(({ value, content }) => (
+            <TabPanel key={value} value={value} className="p-2">
+              {content}
+            </TabPanel>
+          ))}
+        </TabsBody>
+      </Tabs>
     </div>
   );
 }

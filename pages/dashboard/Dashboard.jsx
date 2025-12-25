@@ -1,12 +1,18 @@
-import { Link } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import { useClassroomContext } from "../../contexts/business/school/ClassroomsContext";
-import { useSchoolsContext } from "../../contexts/business/school/SchoolsContext";
-import ClassroomCard from "../classroom/components/ClassRoomCard";
+import { useStudentSchoolsContext } from "../../contexts/student/StudentSchoolsContext";
+import { useTeacherClassProfilesContext } from "../../contexts/teacher/TeacherClassProfilesContext";
+import { useUserContext } from "../../contexts/UserContext";
+import StudentClassroomCard from "../students/components/ClassroomCard";
+import SchoolCard from "../students/components/SchoolCard";
+import ClassroomCard from "../teacher/classroom/components/ClassroomCard";
+import TeacherSchoolCard from "../teacher/components/SchoolCard";
 
 function Dashboard() {
   const { classrooms } = useClassroomContext();
-  const { schools } = useSchoolsContext();
+  const { user } = useUserContext();
+  const { studentSchoolProfiles } = useStudentSchoolsContext();
+  const { classProfiles } = useTeacherClassProfilesContext();
 
   // useEffect(()=>{
   //   getSchools()
@@ -23,32 +29,75 @@ function Dashboard() {
           <span className="rounded-full p-1 bg-blue-50 px-3 font-medium text-xs">
             Your Classrooms
           </span>
-          <Link
-            to={"/classrooms"}
-            className="text-black hover:bg-gray-100 px-2 flex items-center justify-center rounded-full text-xs p-1"
-          >
-            See all
-          </Link>
+
         </div>
         <div className="mt-10 w-full">
-          {classrooms != null ? classrooms.length ? (
-            <div className="grid md:grid-cols-2 gap-2">
-              <>
-                {classrooms.slice(0,2)?.map((classroom, index) => (
-                  <ClassroomCard classroom={classroom} key={classroom.id} />
-                ))}
-              </>
-            </div>
-          ): 
-            <div>
-              <p>You have not created nor joined any classroom yet</p>
-            </div>
-          : (
+          {classrooms != null ? (
+            classrooms.length ? (
+              <div className="grid md:grid-cols-2 gap-2">
+                <>
+                  {classrooms
+                    .slice(0, 2)
+                    ?.map((classroom, index) =>
+                      classroom.user.id == user.id ? (
+                        <ClassroomCard
+                          classroom={classroom}
+                          key={classroom.id}
+                        />
+                      ) : (
+                        <StudentClassroomCard
+                          classroom={classroom}
+                          key={classroom.id}
+                        />
+                      )
+                    )}
+                </>
+              </div>
+            ) : (
+              <div>
+                <p>You have not created nor joined any classroom yet</p>
+              </div>
+            )
+          ) : (
             <CircularLoading />
           )}
         </div>
       </div>
 
+      <div className="border p-5 mt-10 border-neutral-200 rounded-xl ">
+        <div className=" flex justify-between">
+          <span className="rounded-full p-1 bg-blue-50 px-3 font-medium text-xs">
+            Your schools
+          </span>
+         
+        </div>
+        <div className="mt-10 w-full">
+          {studentSchoolProfiles != null && classProfiles != null ? (
+            studentSchoolProfiles.length || classProfiles.length ? (
+              <>
+                <div className="grid md:grid-cols-2  gap-5 mt-10">
+                  {studentSchoolProfiles.map((p, index) => (
+                    <SchoolCard profile={p} key={p?.id} />
+                  ))}
+
+                  {classProfiles.slice(0, 2).map((cp) => (
+                    <TeacherSchoolCard classProfile={cp} key={cp?.id} />
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div className="mt-5 p-10 rounded-2xl border border-neutral-200 text-center">
+                <p className="text-xs">
+                  You have not been added to any school yet. Check with your
+                  school(s).
+                </p>
+              </div>
+            )
+          ) : (
+            <CircularLoading />
+          )}
+        </div>
+      </div>
     </div>
   );
 }

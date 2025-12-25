@@ -47,21 +47,21 @@ function ScoreItem({ score, setScores, schoolProfile }) {
       >
         <div className="flex items-center">
           <div className="shrink-0 hidden md:block">
-            {score.student?.passport_photograph ? (
+            {score.user?.avatar ? (
               <img
                 className="w-8 h-8 rounded-full"
-                src={ENDPOINT + score.student.passport_photograph}
+                src={ENDPOINT + score.user.avatar}
                 alt="Neil image"
               />
             ) : (
               <div className="w-8 h-8 rounded-full bg-green-200 items-center justify-center flex">
-                {score.student.user.first_name[0]}
+                {score.user.first_name[0]}
               </div>
             )}
           </div>
           <div className="flex-1 ml-1">
             <p className="text-xs md:text-sm font-medium text-gray-900 truncate ">
-              {score.student.user.first_name} {score.student.user.last_name}
+              {score.user.first_name} {score.user.last_name}
             </p>
           </div>
         </div>

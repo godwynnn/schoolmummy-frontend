@@ -11,10 +11,10 @@ function ResultMetrics({report}) {
     days_present: report?.days_present,
     days_absent: report?.days_absent,
     term_days: report?.term_days,
-    student_id: report?.student_school_profile.id,
+    student_id: report?.user.id,
     report_id: report?.id,
     comment: report?.comment,
-    school_id:report?.student_school_profile.school.id,
+    school_id:report?.school.id,
   });
 
   const [btnDisabled, setBtnDisabled] = useState(false);
@@ -39,10 +39,10 @@ function ResultMetrics({report}) {
         days_present: report?.days_present,
         days_absent: report?.days_absent,
         term_days: report.term_days,
-        student_id: report?.student_school_profile.id,
+        student_id: report?.user.id,
         comment: report?.comment,
         report_id:report?.id,
-        school_id:report?.student_school_profile.school,
+        school_id:report?.school.id,
 
       }));
     }

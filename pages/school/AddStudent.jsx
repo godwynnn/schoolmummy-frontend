@@ -9,18 +9,15 @@ import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
 import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
-import { usePlanContext } from "../../contexts/PlanContext";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 import { AddEditStudentForm } from "./components/AddEditStudentForm";
 import InviteStudent from "./components/InviteStudent";
 
-function AddStudent({ school }) {
+function AddStudent({ school, campus }) {
   const { setSchools } = useSchoolsContext();
-  const [campus, setCampus] = useState(false);
-  const { setModalStatus } = useModalContext();
-  const { plan } = usePlanContext();
+  const {setModalStatus} = useModalContext()
 
   const [AddStudentForm, setAddStudentForm] = useState({
     first_name: "",
@@ -30,7 +27,8 @@ function AddStudent({ school }) {
     school: school.id,
     gender: "",
     avatar: "",
-    // campus_id: campusId,
+    campus_id: campus?.id,
+    campus: campus?.id,
   });
 
   // useEffect(() => {
@@ -86,7 +84,7 @@ function AddStudent({ school }) {
       onSuccess: (response) => {
         if (response["status"] == "success") {
           toast.success("Student added");
-
+          setModalStatus({})
           setSchools((current) => response.profiles);
           // navigate(
           //   `/business/school/${school?.id}/student/profile/${response.student_school_profile.id}`
@@ -141,13 +139,13 @@ function AddStudent({ school }) {
         </div>
       }
       text={"Upgrade now to add more students"}
-      plans={[
-        { name: "free", limit: 100 },
-        { name: "basic", limit: -1 },
-        { name: "premium", limit: -1 },
+      plan = {school.plan}
+      limits={[
+        { plan: "free", limit: 50 },
+        { plan: "basic", limit: -1 },
+        { plan: "premium", limit: -1 },
       ]}
-      used={school.students?.length}
-      plan={plan}
+      used={school.student_school_profiles?.length}
     />
   ) : (
     <CircularLoading />

@@ -5,9 +5,11 @@ import { BusinessLayoutWrapper } from "../../layouts/BusinessLayoutWrapper";
 import TeacherClassRoomLayout from "../../layouts/ClassroomLayout";
 import MarkAttendance from "../../pages/attendance/MarkAttendance";
 
+import AdminSchoolHOC from "../../HOCS/AdminSchoolHOC";
 import BusinessDashboard from "../../pages/business/cbt/BusinessDashboard";
 import ComingSoon from "../../pages/ComingSoon";
 import CompetitionComingSoon from "../../pages/competition/ComingSoon";
+import FeedbackForm from "../../pages/FeedbackForm";
 import Job from "../../pages/job/Job";
 import PageNotFound from "../../pages/PageNotFound";
 import { AcademicCycleManager } from "../../pages/school/AcademicCycleManager";
@@ -18,6 +20,8 @@ import AdminProfile from "../../pages/school/AdminProfile";
 import AssignCampus from "../../pages/school/AssignCampus";
 import AssignClass from "../../pages/school/AssignClass";
 import AssignSchool from "../../pages/school/AssignSchool";
+import AssignStudentCampus from "../../pages/school/AssignStudentCampus";
+import AssignStudentClass from "../../pages/school/AssignStudentClass";
 import AssignSubject from "../../pages/school/AssignSubject";
 import Campus from "../../pages/school/campus";
 import Campuses from "../../pages/school/Campuses";
@@ -41,7 +45,6 @@ import ManageSchool from "../../pages/school/ManageSchool";
 import ManageSchoolAttendance from "../../pages/school/ManageSchoolAttendance";
 import School from "../../pages/school/School";
 import SchoolIdCards from "../../pages/school/SchoolIdCards";
-import SchoolInvitation from "../../pages/school/schoolInvitation";
 import Schools from "../../pages/school/Schools";
 import SchoolStudents from "../../pages/school/SchoolStudents";
 import SchoolTeachers from "../../pages/school/SchoolTeachers";
@@ -56,7 +59,6 @@ import Teacher from "../../pages/school/Teacher";
 import { TestTypes } from "../../pages/school/TestTypes";
 import UploadCampusPhoto from "../../pages/school/UploadCampusPhoto";
 import UploadSchoolLogo from "../../pages/school/UploadSchoolLogo";
-import ClassroomRoutes from "./ClassroomRoutes";
 
 export default (
   <>
@@ -67,13 +69,17 @@ export default (
       <Route path="/business-dashboard" element={<BusinessDashboard />} />
       <Route path="business">
         <Route path="schools" element={<Schools />} />
-        <Route path="school">
+        <Route path="school" element={<AdminSchoolHOC />}>
           <Route path=":sid">
             <Route index element={<School />} />
             <Route
               path="manage/attendance"
               element={<ManageSchoolAttendance />}
             />
+            
+          <Route path="student/:stid/assign-campus" element={<AssignStudentCampus />} />
+          <Route path="student/:stid/assign-class" element={<AssignStudentClass />} />
+     
             <Route
               path="set-location"
               element={<SetSchoolLocation />}
@@ -102,7 +108,7 @@ export default (
           <Route path="join-request/:id" element={<JoinRequest />} />
           <Route path="edit/:id" element={<EditSchool />} />
           <Route path="setup/:id" element={<SetUpSchool />} />
-          <Route path=":scid/student/profile/:stid" element={<Student />} />
+          <Route path=":sid/student/profile/:stid" element={<Student />} />
           <Route path="teacher/profile/:id" element={<Teacher />} />
           <Route path="teacher/profile/:sid/:id" element={<Teacher />} />
           <Route path="campus/:sid/:cid" element={<Campus />} />
@@ -149,7 +155,6 @@ export default (
             path="student/report/:scid/:stid/:rid"
             element={<StudentReport />}
           />
-          <Route path="invite/:iid" element={<SchoolInvitation />} />
           <Route path="profile" element={<AdminProfile />} />
           <Route path="comingsoon" element={<ComingSoon />} />
           <Route
@@ -164,7 +169,6 @@ export default (
           <Route path="attendance" element={<MarkAttendance />} />
         </Route>
         {/* Classroom routes */}
-        {ClassroomRoutes}
 
         {/* CBT ROUTES */}
         {/* {CBTRoutes} */}
@@ -175,6 +179,8 @@ export default (
           path="sms/teacher"
           element={<Authenticator element={<TeacherClassRoomLayout />} />}
         >
+                <Route path="feedback" element={<FeedbackForm />} />
+
           {/* <Route path="classroom/chat/:sid/:cpid/:clid" element={<Chat />} /> */}
           <Route path="comingsoon" element={<ComingSoon />} />
         </Route>

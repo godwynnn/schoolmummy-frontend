@@ -9,7 +9,7 @@ export default function StudentSubmissionCard({ user }) {
 const navigate = useNavigate() 
   return (
     <Card className="flex w-full md:w-2/3 lg:w-1/2 relative cursor-pointer" onClick={()=>
-        navigate(`/business/classroom/assignment/${latest.assignment}/submissions/${latest.user.id}`)
+        navigate(`/teacher-workspace/classrooms/assignment/${latest.assignment}/submissions/${latest.user.id}`)
     }>
       <div className="flex flex-row gap-4 w-full items-center">
         <div className="relative">

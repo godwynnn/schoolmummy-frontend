@@ -11,7 +11,7 @@ import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../../components/CircularLoading";
 import NotFound from "../../../components/NotFound";
 import { submitRequest } from "../../../utils/submitRequest";
-import AIReview from "./components/AIReview";
+import AIReview from "../../school/components/AIReview";
 import StudentProfile from "./components/StudentProfile";
 import StudentReports from "./components/StudentReports";
 
@@ -48,9 +48,34 @@ function Student() {
     });
   };
 
+
+    const getStudentReports = async () => {
+      submitRequest({
+        url: "/teacher/school/class/student/reports",
+        params: {
+          school_id: studentProfile.school.id,
+          school_class_id: studentProfile.class_profile.school_class.id,
+          student_id: studentProfile.user.id,
+        },
+        method: "GET",
+        onSuccess: (res) => {
+          if (res.status == "success") {
+            setReports(() => res.reports);
+          }
+        },
+      });
+    };
+
   useEffect(() => {
+    if(classProfile)
     getStudent();
-  }, []);
+  }, [classProfile]);
+
+
+  useEffect(() => {
+    if(studentProfile)
+    getStudentReports()
+  }, [studentProfile]);
 
   // Keep tab in sync with URL
   useEffect(() => {
@@ -61,12 +86,12 @@ function Student() {
 
   const [tabData, setTabData] = useState([]);
   useEffect(() => {
-    if (!studentProfile) return;
+    (studentProfile && reports) &&
     setTabData([
       {
         label: "AI Review",
         value: "ai",
-        content: <AIReview studentProfile={studentProfile} />,
+        content: <AIReview studentProfile={studentProfile} reports={reports} />,
       },
       {
         label: "Profile",
@@ -76,10 +101,10 @@ function Student() {
       {
         label: "Reports",
         value: "reports",
-        content: <StudentReports studentProfile={studentProfile} />,
+        content: <StudentReports studentProfile={studentProfile} reports={reports} />,
       },
     ]);
-  }, [studentProfile]);
+  }, [studentProfile, reports]);
 
   if (studentProfile == null) return <CircularLoading />;
   if (studentProfile == false) return <NotFound />;

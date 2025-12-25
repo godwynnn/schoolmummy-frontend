@@ -5,7 +5,7 @@ import SchoolCard from "../components/SchoolCard";
 
 function Schools() {
   const { user } = useUserContext();
-  const { schoolProfiles } = useStudentSchoolsContext();
+  const { studentSchoolProfiles } = useStudentSchoolsContext();
 
   document.title = "My Schools - SchoolMummy";
   return (
@@ -14,11 +14,11 @@ function Schools() {
         <span className="text-gray-600">Schools</span>
       </div>
       <div className="mt-10 w-full">
-        {schoolProfiles != null ? (
-          schoolProfiles?.length > 0 ? (
+        {studentSchoolProfiles != null ? (
+          studentSchoolProfiles?.length > 0 ? (
             <div>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5 max-w-7xl mt-10">
-                {schoolProfiles.map((p, index) => (
+                {studentSchoolProfiles.map((p, index) => (
                   <SchoolCard profile={p} key={p?.id} />
                 ))}
               </div>

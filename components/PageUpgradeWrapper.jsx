@@ -1,26 +1,26 @@
 import { useEffect, useState } from "react";
-import { usePlanContext } from "../contexts/PlanContext";
 import CircularLoading from "./CircularLoading";
 import UpgradeCard from "./UpgradeCard";
 
-function PageUpgradeWrapper({ element, plans, used, text }) {
+function PageUpgradeWrapper({ element, limits, used, plan, text }) {
   const [planObj, setPlanObj] = useState(null);
-  const {plan} = usePlanContext()
+  // const {plan} = usePlanContext()
+
   useEffect(() => {
     if (plan) {
       setPlanObj(
         () =>
-          plans?.filter(
-            (planObj, _) =>
-              planObj?.name.toLowerCase() == plan?.name?.toLowerCase()
-          )[0]
+          limits?.find(
+            (limit, _) =>
+              limit?.plan.toLowerCase() == plan?.name?.toLowerCase()
+          )
       );
     }
   }, [plan]);
   return (
     <div className="">
       {planObj != null ? (
-        planObj?.name.toLowerCase() == "premium" || planObj.limit == -1 ? (
+        planObj?.plan.toLowerCase() == "premium" || planObj.limit == -1 ? (
           element
         ) : used < planObj.limit ? (
           element

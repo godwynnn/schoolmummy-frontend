@@ -7,11 +7,11 @@ const StudentSchoolsContext = createContext();
 export const useStudentSchoolsContext = () => useContext(StudentSchoolsContext);
 export const StudentSchoolsContextProvider = ({ children }) => {
   const { user } = useUserContext();
-  const [schoolProfiles, setStudentSchoolProfiles] = useState(null);
+  const [studentSchoolProfiles, setStudentSchoolProfiles] = useState(null);
 
   const getStudentSchools = async () => {
     submitRequest({
-      url: "/student/schools",
+      url: "/student/school-profiles",
       method: "GET",
       onSuccess: (res) => {
         if (res.status == "success") {
@@ -31,7 +31,7 @@ export const StudentSchoolsContextProvider = ({ children }) => {
   }, [user]);
 
   return (
-    <StudentSchoolsContext.Provider value={{ schoolProfiles}}>
+    <StudentSchoolsContext.Provider value={{ studentSchoolProfiles}}>
       {children}
     </StudentSchoolsContext.Provider>
   );

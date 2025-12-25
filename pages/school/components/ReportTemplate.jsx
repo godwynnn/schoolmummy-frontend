@@ -21,8 +21,8 @@ function ReportTemplate({ report, student}) {
   };
 
   useEffect(() => {
-    if (report.school.logo) {
-      handleConvert(`${ENDPOINT + report.school.logo}`).then((result) => {
+    if (report.school?.logo) {
+      handleConvert(`${ENDPOINT + report.school?.logo}`).then((result) => {
         setBase64(() => result);
       });
     }
@@ -87,10 +87,10 @@ function ReportTemplate({ report, student}) {
           />
           <div className="flex flex-col items-center">
             <img src={`${base64}`} alt="" style={{ width: "80px" }} />
-            <p className="text-gray text-4xl font-semibold">{report.school.name}</p>
-            <p className="text-gray text-xl font-semibold">{report.campus.name}</p>
-            <p className="text-xs font-semibold">{report.school.motto}</p>
-            <p className="text-xs">{report.school.location}</p>
+            <p className="text-gray text-4xl font-semibold">{report.school?.name}</p>
+            <p className="text-gray text-xl font-semibold">{report.campus?.name}</p>
+            <p className="text-xs font-semibold">{report.school?.motto}</p>
+            <p className="text-xs">{report.school?.location}</p>
           </div>
           <div className="mt-5">
             <p className="text-center font-semibold text-3xl">
@@ -136,7 +136,7 @@ function ReportTemplate({ report, student}) {
                       {" "}
                       <th className="p-1 border">SUBJECT</th>
                       {
-                 report.school.test_types?.sort((a,b)=>a.code.localeCompare(b.code)).map((ts)=>
+                 report.school?.test_types?.sort((a,b)=>a.code.localeCompare(b.code)).map((ts)=>
                     <th scope="col" className="px-6 py-3 uppercase" title={ts.name}>
                   {ts.code}
                 </th>
@@ -234,7 +234,7 @@ function ReportTemplate({ report, student}) {
               />
               <hr className="border border-gray-900 w-full" />
               <p className="font-semibold">
-                {report.school.user.first_name} {report.school.user.last_name}
+                {report.school?.user.first_name} {report.school?.user.last_name}
               </p>
               <p className="m-0">
                 {" "}

@@ -11,9 +11,8 @@ import toastMessage from "../../../utils/toast";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
-function StudentProfile({ studentProfile, school, campus }) {
+function StudentProfile({ studentProfile }) {
   const { setSchools } = useSchoolsContext();
-
   const { setIsLoading } = useLoadingContext();
   const { setConfirmStatus } = useConfirmContext();
   const navigate = useNavigate();
@@ -26,19 +25,18 @@ function StudentProfile({ studentProfile, school, campus }) {
       url: "/academy/students",
       data: {
         student_id: studentProfile.id,
-        school_id: school.id,
-        campus_id: campus.id,
+        school_id: studentProfile.school.id,
+        campus_id: studentProfile.campus?.id,
       },
-      method:"DELETE",
+      method: "DELETE",
       setIsLoading,
       onSuccess: (response) => {
         if (response["status"] == "success") {
           setSnackBarContext(() => ({
             isOpen: true,
             message: "Student removed",
-          }))
-          navigate(`/business/school/${school.id}`);
-          setSchools(response.profiles)
+          }));
+          navigate(`/business/school/${studentProfile.school.id}/students`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -78,7 +76,9 @@ function StudentProfile({ studentProfile, school, campus }) {
               {studentProfile?.user?.last_name}
             </h2>
             <p className="text-gray-600 text-sm">
-              {studentProfile.department.name}
+              {studentProfile.class_profile.school_class.name}{" "}
+              {studentProfile.department.name &&
+                `- ${studentProfile.department.name}`}
             </p>
           </div>
         </div>
@@ -92,13 +92,51 @@ function StudentProfile({ studentProfile, school, campus }) {
             <p className="font-semibold">Gender:</p>{" "}
             <p>{studentProfile?.user?.gender}</p>
           </div>
-          <div>
-            <Button
-              to={`/business/school/${school.id}/student/profile/edit/${studentProfile.user.id}`}
-              text={"Edit Student Profile"}
-            />
+          {studentProfile.is_admin_created && (
+            <div>
+              <Button
+                to={`/business/school/${studentProfile.school.id}/student/profile/edit/${studentProfile.user.id}`}
+                text={"Edit Student Profile"}
+              />
+            </div>
+          )}
+        </div>
+        <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize bg-gray-50 mt-10">
+          <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
+            <p className="font-semibold text-lg text-blue-600">
+              School Profile
+            </p>{" "}
+          </div>
+          <div className="flex-col flex gap-5">
+            <div className="flex flex-col gap-5">
+              <div className="flex flex-wrap gap-5 text-sm">
+                <p className="font-semibold">Campus:</p>{" "}
+                <p>{studentProfile?.campus?.name}</p>
+              </div>
+              <div>
+                <Button
+                  to={`/business/school/${studentProfile.school.id}/student/${studentProfile.user.id}/assign-campus`}
+                  text={"Assign campus"}
+                />
+              </div>
+            </div>
+            <div className="flex flex-col gap-5">
+              <div className="flex flex-wrap gap-5  text-sm">
+                <p className="font-semibold">Class:</p>{" "}
+                <p>{studentProfile?.class_profile.school_class?.name}</p>
+              </div>
+              <div>
+                <Button
+                  to={`/business/school/${studentProfile.school.id}/student/${studentProfile.user.id}/assign-class`}
+                  text={"Assign class"}
+                />
+              </div>
+            </div>
           </div>
         </div>
+
+        {
+          studentProfile.is_admin_created &&
         <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize mt-5 bg-gray-50">
           <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
             <p className="font-semibold text-lg text-red-600">Security</p>{" "}
@@ -108,11 +146,7 @@ function StudentProfile({ studentProfile, school, campus }) {
             <p className="flex flex-col gap-2">
               <span className="font-semibold"> Password</span>{" "}
               <span>{studentProfile?.password}</span>
-              {/* <Button
-                to={`/profile/password/change`}
-                text={"Change Password"}
-                className={"py-1"}
-              /> */}
+            
             </p>
           </div>
 
@@ -123,20 +157,16 @@ function StudentProfile({ studentProfile, school, campus }) {
             </p>
           </div>
 
-          {/* {student?.user.email?.startsWith(student?.user.username) && (
+          {studentProfile?.user.email?.startsWith(studentProfile?.user.username) && (
             <div className="mt-5">
               <p className="flex flex-col gap-2">
                 <span className="font-semibold"> Email:</span>
-                <span className="lowercase"> {student?.user.email}</span>
-                <Button
-                to={`/profile/email/change`}
-                text={"Change Email"}
-                className={"py-1"}
-              /> 
+                <span className="lowercase"> {studentProfile?.user.email}</span>
               </p>
             </div>
-          )} */}
+          )}
         </div>
+        }
 
         <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize mt-5 bg-gray-50">
           <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
@@ -166,7 +196,7 @@ function StudentProfile({ studentProfile, school, campus }) {
                     message: (
                       <p>
                         This student will be removed from{" "}
-                        <strong>{school.name}</strong>
+                        <strong>{studentProfile.school.name}</strong>
                       </p>
                     ),
                     status: "danger",

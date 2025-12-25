@@ -9,7 +9,7 @@ function UpgradeCard({ text, element }) {
         {element}
         <div className="absolute top-0 w-full h-full opacity-15 cursor-not-allowed"></div>
       </div> */}
-      <p className="text-sm font-semibold">
+      <p className="text-sm font-medium">
         {text || "Subscribe to unlock new features"}
       </p>
 <div className="mt-5">

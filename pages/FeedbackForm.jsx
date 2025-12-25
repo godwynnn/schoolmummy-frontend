@@ -1,10 +1,10 @@
-import React, { useState } from "react";
-import { submitRequest } from "../utils/submitRequest";
-import { useSnackBarContext } from "../contexts/SnackBarContext";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
 import Input from "../components/Input";
 import { useLoadingContext } from "../contexts/LoadingContext";
-import { useNavigate } from "react-router-dom";
+import { useSnackBarContext } from "../contexts/SnackBarContext";
+import { submitRequest } from "../utils/submitRequest";
 
 const FeedbackForm = () => {
   const [feedbackType, setFeedbackType] = useState("thought");

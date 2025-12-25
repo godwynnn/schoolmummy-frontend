@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useOutletContext, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import CustomSelect from "../../components/CustomSelect";
-import { UseCampusesContext } from "../../contexts/business/school/CampusesContext";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { ENDPOINT } from "../../utils/env";
@@ -13,11 +11,8 @@ import toastMessage from "../../utils/toast";
 
 function AssignCampus() {
   const { user, setUser } = useUserContext();
-  const { campuses } = UseCampusesContext();
-  const { schools, setSchools } = useSchoolsContext();
-  const [school, setSchool] = useState(false);
-  const [campus, setCampus] = useState(false);
-  const [teacherSchool, setTeacherSchool] = useState(false);
+  const { school, setSchool } = useOutletContext();
+  const [teacherSchoolProfile, setTeacherSchool] = useState(false);
   const params = useParams();
   const teacherId = params.tid;
   const schoolId = params.sid;
@@ -30,38 +25,29 @@ function AssignCampus() {
   });
 
   document.title = "Assign Campus - SchoolMummy";
+
   useEffect(() => {
-    if (campuses && teacherSchool?.teacher_campus_profiles?.length) {
+    if (teacherSchoolProfile?.teacher_campus_profiles?.length) {
       setTeacherCampuses((_) =>
-        teacherSchool?.teacher_campus_profiles?.length > 1
-          ? teacherSchool.teacher_campus_profiles?.map(
-              (campus) => campus.campus
-            )
-          : teacherSchool.teacher_campus_profiles?.[0].campus
+        teacherSchoolProfile.teacher_campus_profiles?.map((cp) => cp.campus.id)
       );
     }
-  }, [teacherSchool, campuses]);
+  }, [teacherSchoolProfile]);
 
   useEffect(() => {
-    if (schools) {
-      setSchool(() => schools.find((school, _) => school?.id == schoolId));
-    }
-  }, [schools]);
-
-  useEffect(() => {
-    if (teacherSchool && teacherCampuses) {
+    if (teacherSchoolProfile && teacherCampuses) {
       setAssignCampusForm((current) => ({
         ...current,
         campus_ids: teacherCampuses,
       }));
     }
-  }, [teacherSchool, teacherCampuses]);
+  }, [teacherSchoolProfile, teacherCampuses]);
 
   // useEffect(() => {
-  //   if (teacherSchool) {
-  //     setAssignCampusForm((current) => ({ ...current, teacher_id: teacherSchool.teacherSchool }));
+  //   if (teacherSchoolProfile) {
+  //     setAssignCampusForm((current) => ({ ...current, teacher_id: teacherSchoolProfile.teacherSchoolProfile }));
   //   }
-  // }, [teacherSchool]);
+  // }, [teacherSchoolProfile]);
 
   useEffect(() => {
     if (school) {
@@ -131,9 +117,9 @@ function AssignCampus() {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Campus assigned successfully");
-          setSchools((current) => response.profiles);
+          setSchool((current) => response.profile);
           navigate(
-            `/business/school/assign/class/${schoolId}/${teacherSchool.user.id}`
+            `/business/school/assign/class/${schoolId}/${teacherSchoolProfile.user.id}`
           );
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
@@ -162,7 +148,7 @@ function AssignCampus() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {teacherSchool && campusesList ? (
+              {teacherSchoolProfile && campusesList ? (
                 <form
                   method="post"
                   id="application-form"
@@ -172,24 +158,24 @@ function AssignCampus() {
                 >
                   <div className="">
                     <div className="w-full">
-                      {teacherSchool.user.avatar ? (
+                      {teacherSchoolProfile.user.avatar ? (
                         <img
                           className="md:w-24 md:h-24 h-20 w-20 mx-auto rounded-full"
-                          src={ENDPOINT + teacherSchool.user.avatar}
-                          alt={teacherSchool.user.first_name}
+                          src={ENDPOINT + teacherSchoolProfile.user.avatar}
+                          alt={teacherSchoolProfile.user.first_name}
                         />
                       ) : (
                         <div className="md:w-20 md:h-20 h-16 w-16 rounded-full mx-auto bg-green-200 items-center justify-center flex">
                           <span className="text-4xl">
-                            {teacherSchool?.user?.first_name[0]}
+                            {teacherSchoolProfile?.user?.first_name[0]}
                           </span>
                         </div>
                       )}
 
                       <h2 className="text-center sm:text-2xl font-semibold mt-3">
                         {" "}
-                        {teacherSchool.user.first_name}{" "}
-                        {teacherSchool.user.last_name}
+                        {teacherSchoolProfile.user.first_name}{" "}
+                        {teacherSchoolProfile.user.last_name}
                       </h2>
                     </div>
 

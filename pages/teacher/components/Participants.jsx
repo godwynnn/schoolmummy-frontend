@@ -11,38 +11,38 @@ import { submitRequest } from "../../../utils/submitRequest";
 import Participant from "./Participant";
 import WaitingStudents from "./WaitingStudents";
 
-function Participants({ classProfile, schoolProfile }) {
+function Participants({ classProfile, schoolProfile, studentProfiles, setStudentProfiles }) {
   const { user } = useUserContext();
-  const [studentProfiles, setStudentProfiles] = useState(null);
+  // const [studentProfiles, setStudentProfiles] = useState(null);
   const [selectedStudents, setSelectedStudents] = useState([]);
   const { setIsLoading } = useLoadingContext();
   const [waitingStudents, setWaitingStudents] = useState(null);
   const { setModalStatus } = useModalContext();
 
-  const getStudents = async () => {
-    submitRequest({
-      url: "/teacher/school/class/students",
-      params: {
-        school_id: schoolProfile.school.id,
-        school_class_id: classProfile.school_class.id,
-      },
-      method: "GET",
-      onSuccess: (res) => {
-        if (res.status == "success") {
-          setStudentProfiles(() =>
-            res.profiles.filter((p) => !p.awaiting_acceptance)
-          );
-          setWaitingStudents(() =>
-            res.profiles.filter((p) => p.awaiting_acceptance)
-          );
-        }
-      },
-      onError: () => {
-        setStudentProfiles(() => "");
-        setWaitingStudents(() => "");
-      },
-    });
-  };
+  // const getStudents = async () => {
+  //   submitRequest({
+  //     url: "/teacher/school/class/students",
+  //     params: {
+  //       school_id: schoolProfile.school.id,
+  //       school_class_id: classProfile.school_class.id,
+  //     },
+  //     method: "GET",
+  //     onSuccess: (res) => {
+  //       if (res.status == "success") {
+  //         setStudentProfiles(() =>
+  //           res.profiles.filter((p) => !p.awaiting_acceptance)
+  //         );
+  //         setWaitingStudents(() =>
+  //           res.profiles.filter((p) => p.awaiting_acceptance)
+  //         );
+  //       }
+  //     },
+  //     onError: () => {
+  //       setStudentProfiles(() => "");
+  //       setWaitingStudents(() => "");
+  //     },
+  //   });
+  // };
 
   const promoteDemoteStudent = (action) => {
     submitRequest({
@@ -69,11 +69,11 @@ function Participants({ classProfile, schoolProfile }) {
       },
     });
   };
-  useEffect(() => {
-    if (classProfile) {
-      getStudents();
-    }
-  }, [classProfile]);
+  // useEffect(() => {
+  //   if (classProfile) {
+  //     getStudents();
+  //   }
+  // }, [classProfile]);
 
   const [filteredStudents, setFilteredStudents] = useState([]);
 

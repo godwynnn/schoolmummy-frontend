@@ -14,8 +14,9 @@ export const SchoolsContextProvider = ({ children }) => {
         url: "/academy/school-profiles",
         method: "GET",
         onSuccess: (response) => {
-          if (response.status == "success")
+          if (response.status == "success"){
             setSchools(() => response.profiles);
+          }
           else setSchools([]);
         },
         onError: (err) => {

@@ -1,9 +1,9 @@
 import {
-  Tab,
-  TabPanel,
-  Tabs,
-  TabsBody,
-  TabsHeader,
+    Tab,
+    TabPanel,
+    Tabs,
+    TabsBody,
+    TabsHeader,
 } from "@material-tailwind/react";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
@@ -53,7 +53,7 @@ export default function SchoolIdCards() {
       value: "students",
       content: (
         <StudentIdCards
-          data={school.students || []}
+          data={school.student_school_profiles || []}
           school={school}
           role="Student"
         />
