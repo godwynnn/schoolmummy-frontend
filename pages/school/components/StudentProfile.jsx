@@ -1,30 +1,27 @@
 import { XMarkIcon } from "@heroicons/react/24/outline";
-import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
+import { useNavigate, useOutletContext } from "react-router-dom";
 import Button from "../../../components/Button";
 import InfoCard from "../../../components/InfoCard";
-import { useSchoolsContext } from "../../../contexts/business/schools/schoolsContext";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function StudentProfile({ studentProfile }) {
-  const { setSchools } = useSchoolsContext();
   const { setIsLoading } = useLoadingContext();
   const { setConfirmStatus } = useConfirmContext();
+  const { getSchool } = useOutletContext();
   const navigate = useNavigate();
-
-  const { setSnackBarContext } = useSnackBarContext();
 
   const removeStudentFromSchool = () => {
     setIsLoading(() => true);
     submitRequest({
       url: "/academy/students",
       data: {
-        student_id: studentProfile.id,
+        student_id: studentProfile.user.id,
         school_id: studentProfile.school.id,
         campus_id: studentProfile.campus?.id,
       },
@@ -32,10 +29,8 @@ function StudentProfile({ studentProfile }) {
       setIsLoading,
       onSuccess: (response) => {
         if (response["status"] == "success") {
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: "Student removed",
-          }));
+          getSchool()
+          toast.success("Student removed");
           navigate(`/business/schools/${studentProfile.school.id}/students`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
@@ -135,38 +130,41 @@ function StudentProfile({ studentProfile }) {
           </div>
         </div>
 
-        {
-          studentProfile.is_admin_created &&
-        <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize mt-5 bg-gray-50">
-          <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
-            <p className="font-semibold text-lg text-red-600">Security</p>{" "}
-          </div>
+        {studentProfile.is_admin_created && (
+          <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize mt-5 bg-gray-50">
+            <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
+              <p className="font-semibold text-lg text-red-600">Security</p>{" "}
+            </div>
 
-          <div className="">
-            <p className="flex flex-col gap-2">
-              <span className="font-semibold"> Password</span>{" "}
-              <span>{studentProfile?.password}</span>
-            
-            </p>
-          </div>
-
-          <div className="mt-5">
-            <p className="flex flex-col gap-2">
-              <span className="font-semibold"> SIDN:</span>
-              <span className="lowercase"> {studentProfile?.sidn}</span>
-            </p>
-          </div>
-
-          {studentProfile?.user.email?.startsWith(studentProfile?.user.username) && (
-            <div className="mt-5">
+            <div className="">
               <p className="flex flex-col gap-2">
-                <span className="font-semibold"> Email:</span>
-                <span className="lowercase"> {studentProfile?.user.email}</span>
+                <span className="font-semibold"> Password</span>{" "}
+                <span>{studentProfile?.password}</span>
               </p>
             </div>
-          )}
-        </div>
-        }
+
+            <div className="mt-5">
+              <p className="flex flex-col gap-2">
+                <span className="font-semibold"> SIDN:</span>
+                <span className="lowercase"> {studentProfile?.sidn}</span>
+              </p>
+            </div>
+
+            {studentProfile?.user.email?.startsWith(
+              studentProfile?.user.username
+            ) && (
+              <div className="mt-5">
+                <p className="flex flex-col gap-2">
+                  <span className="font-semibold"> Email:</span>
+                  <span className="lowercase">
+                    {" "}
+                    {studentProfile?.user.email}
+                  </span>
+                </p>
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize mt-5 bg-gray-50">
           <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">

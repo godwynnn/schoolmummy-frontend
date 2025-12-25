@@ -73,6 +73,8 @@ export default (
           <Route path="add" element={<AddSchool />} />
           <Route path="" element={<AdminSchoolHOC />}>
             <Route path=":sid">
+              <Route path="teachers" element={<SchoolTeachers />} />
+                <Route path="students" element={<SchoolStudents />} />
               <Route index element={<School />} />
               <Route
                 path="manage/attendance"
@@ -87,6 +89,10 @@ export default (
                 path="student/:stid/assign-class"
                 element={<AssignStudentClass />}
               />
+            <Route
+              path="student/profile/edit/:stid"
+              element={<EditStudent />}
+            />
 
             <Route path="setup" element={<SetUpSchool />} />
               <Route path="set-location" element={<SetSchoolLocation />} />
@@ -103,8 +109,6 @@ export default (
               path="academic-cycles/:sid"
               element={<AcademicCycleManager />}
             />
-            <Route path="students/:sid" element={<SchoolStudents />} />
-            <Route path="teachers/:sid" element={<SchoolTeachers />} />
             <Route path="manage/:sid" element={<ManageSchool />} />
             <Route path="campuses/:sid" element={<Campuses />} />
             <Route path="subjects/:sid" element={<Subjects />} />
@@ -158,10 +162,6 @@ export default (
 
             <Route path="add-student/:sid/:cid" element={<AddStudent />} />
             <Route path="add-student/:sid" element={<AddStudent />} />
-            <Route
-              path=":scid/student/profile/edit/:stid"
-              element={<EditStudent />}
-            />
             <Route
               path="student/report/:scid/:stid/:rid"
               element={<StudentReport />}

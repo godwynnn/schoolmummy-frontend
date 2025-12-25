@@ -1,26 +1,26 @@
 import { SettingsOutlined } from "@mui/icons-material";
 import {
-    Building2,
-    CalendarDays,
-    FileQuestion,
-    Footprints,
-    GitBranch,
-    GraduationCap,
-    History,
-    IdCard,
-    NotebookText,
-    School2,
-    Settings,
-    Users,
-    UserStar,
+  Building2,
+  CalendarDays,
+  FileQuestion,
+  Footprints,
+  GitBranch,
+  GraduationCap,
+  History,
+  IdCard,
+  NotebookText,
+  School2,
+  Settings,
+  Users,
+  UserStar,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
-    Link,
-    useLocation,
-    useNavigate,
-    useOutletContext,
-    useParams,
+  Link,
+  useLocation,
+  useNavigate,
+  useOutletContext,
+  useParams,
 } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import Button from "../../components/Button";
@@ -265,7 +265,7 @@ function School() {
                 ) : (
                   <Button
                     size="sm"
-                    to={`/business/schools/students/${school?.id}`}
+                    to={`/business/schools/${school?.id}/students`}
                     text={"View students"}
                   />
                 )
@@ -295,7 +295,7 @@ function School() {
                 ) : (
                   <Button
                     size="sm"
-                    to={`/business/schools/teachers/${school?.id}`}
+                    to={`/business/schools/${school?.id}/teachers`}
                     text={"View teachers"}
                   />
                 )

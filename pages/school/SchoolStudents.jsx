@@ -10,7 +10,7 @@ import AddStudent from "./AddStudent";
 import StudentItem from "./components/StudentItem";
 
 export default function SchoolStudents() {
-  const { school, setSchool } = useOutletContext();
+  const { school, getSchool } = useOutletContext();
   const params = useParams();
   const schoolId = params.sid;
   const { setModalStatus } = useModalContext();
@@ -53,7 +53,7 @@ export default function SchoolStudents() {
               onClick={() =>
                 setModalStatus(() => ({
                   isOpen: true,
-                  content: <AddStudent school={school} />,
+                  content: <AddStudent getSchool={getSchool} school={school} />,
                   title: "Add Student",
                 }))
               }
@@ -103,7 +103,7 @@ export default function SchoolStudents() {
                   onClick={() =>
                     setModalStatus(() => ({
                       isOpen: true,
-                      content: <AddStudent school={school} />,
+                      content: <AddStudent getSchool={getSchool} school={school} />,
                       title: "Add Student",
                     }))
                   }
