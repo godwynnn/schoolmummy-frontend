@@ -26,8 +26,7 @@ function Classrooms() {
             ) : (
               <div className="mt-5 p-10 rounded-2xl border border-gray-200 text-center ">
                 <p className="text-sm">
-                  Hi <b>{user.first_name}</b>, <br /> you have not been added to
-                  any classroom yet. Check with your school(s)
+                  Hi <b>{user.first_name}</b>, <br /> you have not joined any classroom.
                   <br />
                 </p>
               </div>

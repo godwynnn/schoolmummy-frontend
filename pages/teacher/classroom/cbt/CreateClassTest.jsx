@@ -2,7 +2,6 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import CustomSelect from "../../../../components/CustomSelect";
 import Input from "../../../../components/Input";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../../../contexts/SnackBarContext";
@@ -216,57 +215,6 @@ const CreateClassTest = () => {
           placeholder="e.g. Respiratory organ"
           // required
         /> */}
-
-        <CustomSelect
-          label="Subject"
-          name="subject"
-          value={form.subject}
-          onChange={(val) => setForm((p) => ({ ...p, subject: val }))}
-          options={
-            
-              classroom?.school?.subjects.map((sub) => ({ title: sub.name, value: sub.id })) || []
-          }
-          // options={
-          //   schools
-          //     ?.find((s) => s.id === form.school)
-          //     ?.subjects.map((sub) => ({ title: sub.name, value: sub.id })) || []
-          // }
-          placeholder="Select subject"
-          required
-        />
-
-        <CustomSelect
-          label="Academic Cycle"
-          name="academic_cycle"
-          options={
-            
-              classroom?.school?.academic_cycles.map((sub) => ({ title: sub.name, value: sub.id })) || []
-          }
-          // options={
-          //   schools
-          //     ?.find((s) => s.id === form.school)
-          //     ?.academic_cycles?.map((cycle) => ({
-          //       title: `${cycle.name} ${cycle.session?.name || ""}`,
-          //       value: cycle.id,
-          //     })) || []
-          // }
-          value={form.academic_cycle}
-          onChange={(val) => setForm((p) => ({ ...p, academic_cycle: val }))}
-          placeholder="Select academic cycle"
-          required
-        />
-
-        <CustomSelect
-          label="Test Type"
-          name="test_type"
-          value={form.test_type}
-          onChange={(val) => setForm((p) => ({ ...p, test_type: val }))}
-            options={
-            
-              classroom?.school?.test_types.map((sub) => ({ title: sub.name, value: sub.id })) || []
-          }
-          required
-        />
 
         <Input
           type="number"

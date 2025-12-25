@@ -15,7 +15,7 @@ export const TeacherClassProfilesContextProvider = ({ children }) => {
       onSuccess: (res) => {
         if (res.status == "success") {
           setTeacherClassProfiles(() => res.profiles);
-        }
+        } else setTeacherClassProfiles(false);
       },
     });
   };

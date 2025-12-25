@@ -3,9 +3,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
-import ParticipantsList from "../cbt/components/ParticipantsList";
-import QuestionBank from "../../classroom/cbt/components/QuestionBank";
-import TestSettings from "../../classroom/cbt/TestSettings";
+import ParticipantsList from "../classroom/cbt/components/ParticipantsList";
+import QuestionBank from "../classroom/cbt/components/QuestionBank";
+import TestSettings from "../classroom/cbt/TestSettings";
 
 const tabs = [
   { id: 0, title: "Question Bank" },

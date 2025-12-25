@@ -7,7 +7,7 @@ import { useTeacherClassProfilesContext } from "../contexts/teacher/TeacherClass
 import { useTeacherSchoolProfilesContext } from "../contexts/teacher/TeacherSchoolProfilesContext";
 
 export default function TeacherSchoolHOC() {
-  const { spid, cpid } = useParams();
+  const { spid, cpid, campid } = useParams();
   const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   const { classProfiles } = useTeacherClassProfilesContext();
 
@@ -31,7 +31,7 @@ export default function TeacherSchoolHOC() {
     if (!classProfiles) return;
 
     const class_profile = classProfiles?.find(
-      (p) => String(p.school_class.id) === String(cpid) || false
+      (p) => String(p.id) === String(cpid) || false
     );
     if (class_profile) {
       setClassProfile(class_profile);

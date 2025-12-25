@@ -4,6 +4,7 @@ import Authenticator from "../layouts/Authenticator";
 import ClassRoomLayout from "../layouts/StudentClassroomLayout";
 import { TeacherLayoutWrapper } from "../layouts/TeacherLayoutWrapper";
 import ComingSoon from "../pages/ComingSoon";
+import FeedbackForm from "../pages/FeedbackForm";
 import PageNotFound from "../pages/PageNotFound";
 import Admission from "../pages/students/Admission";
 import Apply from "../pages/students/Apply";
@@ -27,6 +28,7 @@ import SchoolInvitation from "../pages/teacher/school/schoolInvitation";
 import Schools from "../pages/teacher/school/Schools";
 import Student from "../pages/teacher/school/Student";
 import TeacherSchool from "../pages/teacher/school/TeacherSchool";
+import TeacherClassroomRoutes from "./TeacherClassroomRoutes";
 
 export default (
   <>
@@ -45,11 +47,7 @@ export default (
           <Route path="manage">
             <Route path="reports" element={<ManageReports />} />
             <Route path="lessons" element={<ManageLessons />} />
-            <Route path="tests" element={<ManageSchoolClassTests />} />
-            <Route path="test">
-            <Route path="create" element={<CreateSchoolClassTest />} />
             <Route path="assignments">
-              {/* <Route path="topic/create/:clid" element={<CreateTopic />} /> */}
               <Route path=":asid">
                 <Route index element={<TeacherAssignmentDetails />} />
                 <Route path="edit" element={<EditAssignment />} />
@@ -62,10 +60,13 @@ export default (
                   element={<StudentSubmissions />}
                 />
               </Route>
+            </Route>{" "}
+            <Route path="tests">
+            <Route  index element={<ManageSchoolClassTests />} />
+              <Route path="create" element={<CreateSchoolClassTest />} />
+
+              <Route path=":id" element={<CreatorTestDetails />} />
             </Route>
-            <Route path=":id" element={<CreatorTestDetails />} />
-            </Route>
-            
           </Route>
           {/* <Route path="assignment/:asid">
             <Route index element={<TeacherAssignmentDetails />} />
@@ -98,6 +99,7 @@ export default (
         </Route>
       </Route> */}
 
+      <Route path="feedback" element={<FeedbackForm />} />
       <Route path="comingsoon" element={<ComingSoon />} />
       <Route path="*" element={<PageNotFound />} />
     </Route>

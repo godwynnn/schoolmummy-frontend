@@ -38,7 +38,7 @@ function Schools() {
           </div>
         ) : (
           // Teacher has class assignments – show cards
-          <div className="grid sm:grid-cols-2 md:grid-cols-2 gap-5 max-w-7xl mt-10 p-2">
+          <div className="grid md:grid-cols-2 gap-5 max-w-7xl mt-10 p-2">
             {classProfiles.map((cp) => (
               <SchoolCard classProfile={cp} key={cp?.id} />
             ))}

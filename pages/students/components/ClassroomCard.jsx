@@ -9,7 +9,7 @@ function ClassroomCard({ classroom }) {
   return (
     <div className="rounded-xl relative hover:bg-teal-50
     border-neutral-100 border ">
-      <Link to={`/student-area/classroom/${classroom?.id}`} className="text-black block lg:p-6 p-5 ">
+      <Link to={`/student-area/classrooms/${classroom?.id}`} className="text-black block lg:p-6 p-5 ">
         <div className="flex flex-col gap-1">
           <p className="flex items-center gap-2 flex-wrap">
             {classroom?.name} 

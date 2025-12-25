@@ -1,9 +1,9 @@
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ChevronLeft,
-  ChevronRight,
-  Clock,
-  Loader2
+    ChevronLeft,
+    ChevronRight,
+    Clock,
+    Loader2
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
@@ -53,7 +53,7 @@ const CompetitionQuestions = () => {
       method: "PUT",
       onSuccess: (response) => {
         toast.success("Test submitted successfully!");
-        navigate(`/student-area/classroom/${clid}/tests`);
+        navigate(`/student-area/classrooms/${clid}/tests`);
       }
     })
   }
@@ -225,7 +225,7 @@ const CompetitionQuestions = () => {
           Check back later when this competition is ready.
         </p>
         <button
-          onClick={() => navigate(`/student-area/classroom/${clid}/tests`)}
+          onClick={() => navigate(`/student-area/classrooms/${clid}/tests`)}
           className="px-6 py-3 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition"
         >
           Back to Dashboard

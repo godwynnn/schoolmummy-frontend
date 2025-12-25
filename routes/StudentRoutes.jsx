@@ -5,6 +5,7 @@ import Authenticator from "../layouts/Authenticator";
 import ClassRoomLayout from "../layouts/StudentClassroomLayout";
 import { StudentLayoutWrapper } from "../layouts/StudentLayoutWrapper";
 import ComingSoon from "../pages/ComingSoon";
+import FeedbackForm from "../pages/FeedbackForm";
 import PageNotFound from "../pages/PageNotFound";
 import Admission from "../pages/students/Admission";
 import Apply from "../pages/students/Apply";
@@ -34,7 +35,8 @@ const StudentRoutes = (
       <Route path="mock" element={<Mock />} />
       <Route path="mock/:mid" element={<TakeMockTest />} />
       <Route path="report/:id" element={<Report />} />
-      <Route path="school" element={<StudentSchoolHOC />}>
+      <Route path="schools" element={<Schools />} />
+      <Route path="schools" element={<StudentSchoolHOC />}>
         <Route path=":sid">
           <Route index element={<School />} />
           <Route path="assignment">
@@ -43,7 +45,7 @@ const StudentRoutes = (
         </Route>
       </Route>
       <Route path="classrooms" element={<Classrooms />} />
-      <Route path="classroom" element={<StudentClassroomHOC />}>
+      <Route path="classrooms" element={<StudentClassroomHOC />}>
         <Route path=":clid">
           <Route index element={<Classroom />} />
           {StudentClassroomRoutes}
@@ -55,8 +57,8 @@ const StudentRoutes = (
       <Route path="admission" element={<Admission />} />
       <Route path="apply/:id" element={<Apply />} />
       <Route path="select-school" element={<SelectSchool />} />
-      <Route path="schools" element={<Schools />} />
       <Route path="school/invite/:iid" element={<SchoolInvitation />} />
+      <Route path="feedback" element={<FeedbackForm />} />
 
       <Route path="profile" element={<StudentProfile />} />
 

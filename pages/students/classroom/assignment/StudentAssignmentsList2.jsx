@@ -130,7 +130,7 @@ export default function StudentAssignmentsList2({ profile }) {
                   key={a.id}
                   className="flex flex-col justify-between h-full cursor-pointer hover:shadow-lg transition relative"
                   onClick={() =>
-                    navigate(`/student-area/school/${profile?.id}/assignment/${a.id}`)
+                    navigate(`/student-area/schools/${profile?.id}/assignment/${a.id}`)
                   }
                 >
                   <div className="flex flex-col gap-1">

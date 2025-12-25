@@ -1,77 +1,74 @@
 import { PlusCircle } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useOutletContext, useParams } from "react-router-dom";
 import Button from "../../../components/Button";
-import { useClassroomContext } from "../../../contexts/business/school/ClassroomsContext";
+import CircularLoading from "../../../components/CircularLoading";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { useUserContext } from "../../../contexts/UserContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import TestCard from "../../students/cbt/components/TestCard";
 
 export default function ManageSchoolClassTests() {
-  const { classrooms } = useClassroomContext();
-  const { user } = useUserContext();
+  const { classProfile } = useOutletContext();
   const navigate = useNavigate();
   const params = useParams();
-  const classroomId = params.cpid;
-  const [classroom, setClassroom] = useState(null);
   const { setIsLoading } = useLoadingContext();
-  const [tests, setTests] = useState([]);
-  const schoolId=params.spid
+  const [tests, setTests] = useState(null);
 
   useEffect(() => {
-    // Fetch tests from API (mocked here)
     submitRequest({
-      url: "/cbt/tests",
+      url: "/teacher/school/class/tests",
       method: "GET",
-      params: { classroom_id: classroomId },
+      params: {
+        school_class_id: classProfile.school_class.id,
+        school_id: classProfile.school.id,
+      },
       onSuccess: (response) => {
         setTests(response.data);
       },
+
+      onError:(res)=>{
+        setTests(false)
+      }
     });
   }, []);
 
-  useEffect(() => {
-    if (classroomId && setIsLoading) {
-      submitRequest({
-        url: "/classroom/classroom",
-        method: "GET",
-        params: { classroom_id: classroomId },
-        setIsLoading,
-        onSuccess: (response) => {
-          setClassroom(() => response.classroom);
-        },
-        onError: (err) => {
-          toastMessage("error", err?.error || "Failed to load classroom");
-        },
-      });
-    }
-  }, [classroomId, setIsLoading]);
-
   return (
-    <div className="p-6 bg-gray-50 min-h-screen">
+    <div className="p-2">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-teal-700">CBT Dashboard</h1>
-        <p className="text-gray-600">Manage and take tests with ease</p>
+        <p className="text-gray-600">Tests Manager</p>
       </div>
 
       {/* Create Test Button */}
-      <div className="flex items-center justify-between mb-10">
-        <h1 className="text-3xl font-bold text-gray-800">CBT</h1>
+      <div className="flex items-center justify-end mb-10">
         <Button
-          onClick={() => navigate(`../test/create`)}
+          onClick={() => navigate(`create`)}
           text={"Create test"}
           Icon={PlusCircle}
         />
       </div>
 
       <div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {tests.map((test, i) => (
-            
-            <TestCard test={test} key={i} url={`/teacher-workspace/school/${schoolId}/class/${classroomId}/manage/test/${test.id}`}/>
-          ))}
+        <div className="mt-10 w-full">
+          {tests != null ? (
+            tests?.length > 0 ? (
+              <div>
+                <div className="grid sm:grid-cols-2 gap-5 max-w-7xl mt-10">
+                  {tests.map((test, i) => (
+                    <TestCard test={test} key={i} url={`${test.id}`} />
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="mt-5 p-10 rounded-2xl border border-neutral-200 text-center">
+                <p className="text-sm">
+                 You have not created any test
+                </p>
+              </div>
+            )
+          ) : (
+            <CircularLoading />
+          )}
         </div>
       </div>
     </div>

@@ -12,7 +12,6 @@ import useResizeObserver from "use-resize-observer";
 
 import CircularLoading from "../../../components/CircularLoading";
 import { useUserContext } from "../../../contexts/UserContext";
-
 import { submitRequest } from "../../../utils/submitRequest";
 import ChatContainer from "../../school/components/ChatContainer";
 import Participants from "../components/Participants";
@@ -34,7 +33,8 @@ export default function TeacherSchool() {
   const [activeTab, setActiveTab] = useState(initialTab);
   const [studentProfiles, setStudentProfiles] = useState(null);
   const [teacherProfiles, setTeacherProfiles] = useState([]);
-
+  document.title = ` ${classProfile?.school_class?.name} - ${classProfile?.campus?.name} -
+                  ${schoolProfile.school?.name} - SchoolMummy`
   const getStudents = async () => {
     submitRequest({
       url: "/teacher/school/class/students",
@@ -166,7 +166,7 @@ export default function TeacherSchool() {
             <div className="flex items-center justify-between">
               <div>
                 <div className="font-medium text-xs text-gray-600">
-                  {classProfile?.school_class.name} -{" "}
+                  {classProfile?.school_class.name} - {classProfile?.campus.name} -
                   {schoolProfile.school?.name}
                 </div>
               </div>

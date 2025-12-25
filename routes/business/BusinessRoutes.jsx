@@ -9,6 +9,7 @@ import AdminSchoolHOC from "../../HOCS/AdminSchoolHOC";
 import BusinessDashboard from "../../pages/business/cbt/BusinessDashboard";
 import ComingSoon from "../../pages/ComingSoon";
 import CompetitionComingSoon from "../../pages/competition/ComingSoon";
+import FeedbackForm from "../../pages/FeedbackForm";
 import Job from "../../pages/job/Job";
 import PageNotFound from "../../pages/PageNotFound";
 import { AcademicCycleManager } from "../../pages/school/AcademicCycleManager";
@@ -178,6 +179,8 @@ export default (
           path="sms/teacher"
           element={<Authenticator element={<TeacherClassRoomLayout />} />}
         >
+                <Route path="feedback" element={<FeedbackForm />} />
+
           {/* <Route path="classroom/chat/:sid/:cpid/:clid" element={<Chat />} /> */}
           <Route path="comingsoon" element={<ComingSoon />} />
         </Route>

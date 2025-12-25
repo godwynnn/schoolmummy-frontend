@@ -3,18 +3,16 @@ import {
   Briefcase,
   Building2,
   ChartBar,
-  ClipboardList,
   Computer,
   Footprints,
   Gamepad2,
   Home,
   LayoutDashboard,
   MessageCircle,
-  MessageSquare,
   School2,
   User2,
   UserStar,
-  Video,
+  Video
 } from "lucide-react";
 
 export const menuItems = (group) => {
@@ -39,7 +37,7 @@ export const menuItems = (group) => {
       { title: "Schools", icon: School2, to: "/student-area/schools" },
       { title: "Classrooms", icon: Video, to: "/student-area/classrooms" },
       { title: "Reports", icon: BarChart3, to: "/student-area/reports" },
-      { title: "Feedback", icon: MessageCircle, to: "/feedback" },
+      { title: "Feedback", icon: MessageCircle, to: "/student-area/feedback" },
     ];
   } 
   else if (group === "teacher") {
@@ -48,7 +46,7 @@ export const menuItems = (group) => {
       { title: "Dashboard", icon: LayoutDashboard, to: "/teacher-workspace/dashboard" },
       { title: "Schools", icon: School2, to: "/teacher-workspace/schools" },
       { title: "Classrooms", icon: Video, to: "/teacher-workspace/classrooms" },
-      { title: "Feedback", icon: MessageCircle, to: "/feedback" },
+      { title: "Feedback", icon: MessageCircle, to: "/teacher-workspace/feedback" },
     ];
   } 
   else if (group === "business") {
@@ -64,22 +62,7 @@ export const menuItems = (group) => {
       // { title: "Business tools", icon: ChartBar, to: "/cbt" },
       { title: "Manage Schools", icon: Building2, to: "/business/schools" },
       { title: "Attendance", icon: Footprints, to: "/business/attendance" },
-      { title: "Feedback", icon: MessageCircle, to: "/feedback" },
-    ];
-  } else if (group === "student") {
-    return [
-      // { title: "Learn", icon: BrainCircuit, to: "/" },
-
-      { title: "Dashboard", icon: LayoutDashboard, to: "/" },
-      { title: "Reports", icon: BarChart3, to: "/reports" },
-      { title: "Classrooms", icon: Video, to: "/classrooms" },
-      { title: "Manage Schools", icon: Building2, to: "/schools" },
-      { title: "Attendance", icon: Footprints, to: "/attendance" },
-      { title: "Community", icon: MessageSquare, to: "/community" },
-      { title: "Jobs", icon: Briefcase, to: "/job/market" },
-      { title: "CBT", icon: ClipboardList, to: "/cbt" },
-      { title: "Game", icon: Gamepad2, to: "/games" },
-      { title: "Feedback", icon: MessageCircle, to: "/feedback" },
+      { title: "Feedback", icon: MessageCircle, to: "/business/feedback" },
     ];
   }
 };
