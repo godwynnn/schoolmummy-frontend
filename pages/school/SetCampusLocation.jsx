@@ -134,7 +134,7 @@ function SetCampusLocation() {
         setIsLoading(false);
         toastMessage("success", "Campus Location updated successfully");
         setSchools(() => response.profiles);
-        navigate(`/business/schools/campus/${schoolId}/${campusId}`);
+        navigate(`/business/schools/${schoolId}/manage/campus/${campusId}`);
       },
       onError: (error) => {
         setIsLoading(false);

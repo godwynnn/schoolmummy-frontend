@@ -22,7 +22,6 @@ export default function MarkAttendance() {
   const [todayAttendance, setTodayAttendance] = useState(null);
   const [btnDisabled, setBtnDisabled] = useState(true);
 
-
   const [form, setForm] = useState({
     target_id: "",
     target_type: "", // "campus" | "school"
@@ -40,7 +39,8 @@ export default function MarkAttendance() {
    BUILD ATTENDANCE TARGETS
   ----------------------------------------------*/
   useEffect(() => {
-    if (!teacherSchoolProfiles?.length) return;
+    if (teacherSchoolProfiles == null) return;
+    if (!teacherSchoolProfiles?.length) setAttendanceTargets(false);
 
     const targets = teacherSchoolProfiles.flatMap((profile) => {
       const campusProfiles = Array.isArray(profile.campus_profiles)
@@ -213,7 +213,7 @@ export default function MarkAttendance() {
   ----------------------------------------------*/
   if (attendanceTargets == null) return <CircularLoading />;
   else if (!attendanceTargets.length)
-    return <p>You have not been added to any school yet </p>;
+    return <p className="p-2">You have not been added to any school yet </p>;
 
   return (
     <section className="relative md:p-5 p-3" ref={UIRef}>

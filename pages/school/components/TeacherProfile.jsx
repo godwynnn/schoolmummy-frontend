@@ -22,7 +22,6 @@ function TeacherProfile({ teacherSchool }) {
   const { setConfirmStatus } = useConfirmContext();
   const navigate = useNavigate();
 
-  console.log(school)
 
   useEffect(() => {
     if (teacherSchool) {
@@ -104,7 +103,7 @@ function TeacherProfile({ teacherSchool }) {
               {teacher.user.first_name} {teacher.user.last_name}
             </p>
             {teacher?.professional_profile.username && (
-              <div className="text-center">
+              <div className="text-center mt-5">
                 <Button
                   text={"Professional Profile"}
                   to={`/p/${teacher?.professional_profile.username}`}
@@ -199,7 +198,7 @@ function TeacherProfile({ teacherSchool }) {
 
               <div className={"py-1 mt-5"}>
                 <Button
-                  to={`/business/schools/assign/class/${school.id}/${teacher.user.id}`}
+                  to={`/business/schools/${school.id}/assign/class/${teacher.user.id}`}
                   text={
                     teacherCampusProfiles?.length
                       ? "Change Classes"
@@ -221,7 +220,7 @@ function TeacherProfile({ teacherSchool }) {
               {teacherSchool.teacher_class_profiles?.length ? (
                 <div className={"py-1 mt-5"}>
                   <Button
-                    to={`/business/schools/assign/subject/${school.id}/${teacher.user.id}`}
+                    to={`/business/schools/${school.id}/assign/subject/${teacher.user.id}`}
                     text={
                       teacherSubjects?.length
                         ? "Change Subjects"

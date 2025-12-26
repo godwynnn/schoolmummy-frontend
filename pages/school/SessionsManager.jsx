@@ -1,31 +1,16 @@
 // src/pages/Sessions.jsx
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useOutletContext } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
 import { submitRequest } from "../../utils/submitRequest";
 import AddSessionsForm from "./components/AddSessionsForm";
 import SessionItem from "./components/SessionItem";
 
 export const SessionsManager = () => {
-  const { schools, setSchools } = useSchoolsContext();
-  const [school, setSchool] = useState(null);
-  const params = useParams();
-  const schoolId = params.sid;
+  const { school, getSchool } = useOutletContext();
+
   const { setModalStatus } = useModalContext();
-
-  document.title = "Sessions - SchoolMummy";
-
-  useEffect(() => {
-    if (schools) {
-      setSchool(
-        (_) =>
-          schools.find((profile) => profile.id == schoolId)
-      );
-    }
-  }, [schoolId, schools]);
 
   const handleRename = async (cls) => {
     const newName = prompt("Enter new session name:", cls.name);
@@ -58,16 +43,12 @@ export const SessionsManager = () => {
   };
 
   return (
-    <div className="p-6">
+    <div className="">
       {/* Header */}
 
       <div>
         <span className="text-gray-500">School Sessions</span>
       </div>
-      <div className="container pb-3">
-        <p className="text-xl font-semibold ">{school?.name}</p>
-      </div>
-
       {school != null ? (
         <>
           <div className="flex justify-end mb-6">
@@ -80,7 +61,7 @@ export const SessionsManager = () => {
                   content: (
                     <AddSessionsForm
                       school={school}
-                      setSchools={setSchools}
+                      getSchool={getSchool}
                     />
                   ),
                   title: "Add Session",

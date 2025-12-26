@@ -1,19 +1,16 @@
 // src/pages/cbt/CreateClassTest.jsx
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useOutletContext, useParams } from "react-router-dom";
 import Input from "../../../../components/Input";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
-import { useSnackBarContext } from "../../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../../utils/submitRequest";
 import toastMessage from "../../../../utils/toast";
 
 const CreateClassTest = () => {
-  // const { schools } = useSchoolsContext();
-  const[schools,setSchools]=useState(null)
+  // const { schools } = useSchoolsContext();,
+    const { classroom } = useOutletContext();
   const { setIsLoading } = useLoadingContext();
-  const [selectedAcademicCycle, setSelectedAcademicCycle] = useState("");
-  const { setSnackBarContext } = useSnackBarContext();
   const navigate = useNavigate();
   const location = useLocation();
   const params = useParams();
@@ -21,27 +18,21 @@ const CreateClassTest = () => {
   const onCreated = location.state?.onCreated; // ✅ get callback from CbtHome
 
   const [loading, setLoading] = useState(false);
-  const [campusOptions, setCampusOptions] = useState([]);
   const [btnDisabled, setBtnStatus] = useState(true);
-  const [classroom, setClassroom] = useState(null);
   const classId = params.clid;
 
   const [form, setForm] = useState({
     // title: "",
     // school: "",
     // campus: "",
-    class: classId,
-    subject: "",
-    forSchoolClass:false,
+    classroom: classroom.id,
     // topics:"",
     // generate_by_ai: "",
     score:1,
-    academic_cycle: "",
-    test_type: "",
     duration: 60,
     no_of_options_per_questions: 4,
-    applicationDeadline: "",
-    competitionDate: "",
+    application_deadline: "",
+    competition_date: "",
 
   });
 
@@ -50,7 +41,7 @@ const CreateClassTest = () => {
   // ✅ Enable or disable submit button
   useEffect(() => {
     console.log(form)
-     const { academic_cycle,test_type, ...rest } = form;   // 🚫 exclude academic_cycle
+     const {...rest } = form;   // 🚫 exclude academic_cycle
     const hasEmpty = Object.values(rest).some((val) => val === "");
     setBtnStatus(hasEmpty);
   }, [form]);
@@ -66,26 +57,6 @@ const CreateClassTest = () => {
   //   }
   // }, [form.school, schools]);
 
-  useEffect(() => {
-    if (classId) {
-      submitRequest({
-        url: "/classroom/classroom",
-        method: "GET",
-        params: { classroom_id: classId },
-        setIsLoading,
-        onSuccess: (response) => {
-          setClassroom(() => response.classroom);
-          // setSchools(response?.classroom?.)
-        },
-        onError: (err) => {
-          setClassroom("");
-          toastMessage("error", err?.error || "Failed to load classroom");
-        },
-      });
-    }
-  }, [classId]);
-
-
 
 
   // ✅ Submit handler
@@ -95,7 +66,7 @@ const CreateClassTest = () => {
     setLoading(true);
 
     submitRequest({
-      url: "/cbt/tests",
+      url: "/cbt/classroom/tests",
       method: "POST",
       data: form,
       setIsLoading,
@@ -116,29 +87,19 @@ const CreateClassTest = () => {
 
           // ✅ Reset form
           setForm({
-            // topics: "",
-            school: "",
-            // campus: "",
-            // class: "",
-            forSchoolClass:false,
             score:0,
-            subject: "",
-            academic_cycle: "",
-            test_type: "",
             duration: 60,
             no_of_options_per_questions: 4,
-            applicationDeadline: "",
-            competitionDate: "",
+            application_deadline: "",
+            competition_date: "",
           });
 
           // ✅ Trigger dashboard refresh if callback exists
           if (onCreated) {
             onCreated(createdTest);
           }
-          console.log(response)
-
           // ✅ Navigate back to CBT home (dashboard)
-          navigate(`/teacher-workspace/classrooms/${classId}/manage/test/${response.data.id}`, 
+          navigate(`/teacher-workspace/classrooms/${classId}/manage/tests/${response.data.id}`, 
             { state: { refresh: true } });
         } else {
           toastMessage("error", response.error || "Failed to create test.");
@@ -162,59 +123,10 @@ const CreateClassTest = () => {
       className="p-6 bg-white shadow-lg rounded-2xl max-w-3xl mx-auto mt-6"
     >
       <h2 className="text-2xl font-semibold text-gray-800 text-center mb-6">
-        🧠 Create Class Test
+        Create Class Test
       </h2>
 
       <form onSubmit={submitAddTestForm} className="space-y-4">
-
-
-        {/* <CustomSelect
-          label="School"
-          name="school"
-          options={
-            schools?.map((s) => ({ title: s.name, value: s.id })) || []
-          }
-          value={classroom?.school?.name}
-          onChange={(val) =>
-            setForm((p) => ({ ...p, school: val }))
-          }
-          placeholder="Select school"
-          required
-          
-        /> */}
-
-        {/* <CustomSelect
-          label="Campus"
-          name="campus"
-          value={form.campus}
-          options={campusOptions}
-          onChange={(val) => setForm((p) => ({ ...p, campus: val }))}
-          placeholder="Select campus"
-          required
-        /> */}
-
-        {/* <CustomSelect
-          label="Class"
-          name="class"
-          // options={
-          //   schools
-          //     ?.find((s) => s.id === form.school)
-          //     ?.classes.map((cls) => ({ title: cls.name, value: cls.id })) || []
-          // }
-          value={classroom?.name}
-          onChange={(val) => setForm((p) => ({ ...p, class: val }))}
-          placeholder="Select class"
-          required
-        /> */}
-
-        {/* <Input
-          label="Topics"
-          name="topic(s)"
-          value={form.topics}
-          onChange={(val) => setForm((p) => ({ ...p, topics: val }))}
-          placeholder="e.g. Respiratory organ"
-          // required
-        /> */}
 
         <Input
           type="number"
@@ -257,10 +169,10 @@ const CreateClassTest = () => {
         <Input
           type="datetime-local"
           label="Competition Date and Time"
-          name="competitionDate"
-          value={form.competitionDate}
+          name="competition_date"
+          value={form.competition_date}
           onChange={(val) =>
-            setForm((p) => ({ ...p, competitionDate: val }))
+            setForm((p) => ({ ...p, competition_date: val }))
           }
           required
         />
@@ -268,25 +180,13 @@ const CreateClassTest = () => {
         <Input
           type="datetime-local"
           label="Application Deadline"
-          name="applicationDeadline"
-          value={form.applicationDeadline}
+          name="application_deadline"
+          value={form.application_deadline}
           onChange={(val) =>
-            setForm((p) => ({ ...p, applicationDeadline: val }))
+            setForm((p) => ({ ...p, application_deadline: val }))
           }
           required
         />
-
-
-
-        {/* <CustomSelect
-          label="Generate With AI"
-          name="generate_with _ai"
-          value={form.generate_by_ai}
-          onChange={(val) => setForm((p) => ({ ...p, generate_by_ai: val }))}
-          options={[{title:'True',value:true},{title:'False',value:false}]}
-          placeholder="Choose option"
-          required
-        /> */}
 
         <div className="flex justify-center pt-4">
           <button

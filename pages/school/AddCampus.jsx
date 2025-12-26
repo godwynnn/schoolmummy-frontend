@@ -1,42 +1,24 @@
-import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useState } from "react";
+import toast from "react-hot-toast";
 import CircularLoading from "../../components/CircularLoading";
 import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
-import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useModalContext } from "../../contexts/ModalContext";
 import { usePlanContext } from "../../contexts/PlanContext";
-import { useSnackBarContext } from "../../contexts/SnackBarContext";
 import { POST } from "../../utils/request";
-import toastMessage from "../../utils/toast";
 import AddEditCampusForm from "./components/AddEditCampusForm";
 
-function AddCampus() {
-  const { schools, setSchools } = useSchoolsContext();
-  const [school, setSchool] = useState(false);
-  const params = useParams();
-  const schoolId = params.id;
-
+function AddCampus({ school, getSchool }) {
   const [addCampusForm, setAddCampusForm] = useState({
     name: "",
-    school: schoolId,
+    school: school.id,
     school_country: true,
     country: "same",
   });
-  useEffect(() => {
-    if (schools) {
-      setSchool(
-        (_) =>
-          schools.find((school) => school.id == schoolId)
-      );
-    }
-  }, [schools]);
-  const navigate = useNavigate();
 
-  const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
+  const { setModalStatus } = useModalContext();
+
   const { isLoading, setIsLoading } = useLoadingContext();
-
-
-  const { setSnackBarContext } = useSnackBarContext();
 
   const submitaddCampusForm = async (e) => {
     setIsLoading(() => true);
@@ -54,26 +36,20 @@ function AddCampus() {
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: "Campus added",
-          }));
-          setSchools((current) => response.profiles);
-
-          navigate(`/business/schools/campus/${schoolId}/${response.campus.id}`);
+          toast.success("Campus added");
+          getSchool();
+          setModalStatus(false);
         } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
+          toast.error(response["error"]);
         }
       })
-      .catch((error) => {
-        toastMessage("error", error);
+      .catch((res) => {
+        toast.error(res.error);
         setIsLoading(() => false);
       });
   };
 
   const { plan } = usePlanContext();
-
-  console.log(school)
   return school ? (
     <PageUpgradeWrapper
       element={
@@ -100,7 +76,11 @@ function AddCampus() {
                 </div>
 
                 <div className="mt-4 p-3">
-                  <AddEditCampusForm campusForm={addCampusForm} setCampusForm={setAddCampusForm} onSubmit={submitaddCampusForm} />
+                  <AddEditCampusForm
+                    campusForm={addCampusForm}
+                    setCampusForm={setAddCampusForm}
+                    onSubmit={submitaddCampusForm}
+                  />
                 </div>
               </div>
             </div>
@@ -108,6 +88,7 @@ function AddCampus() {
         </section>
       }
       text={"Upgrade now to add more campuses"}
+      plan={plan}
       limits={[
         { plan: "free", limit: 1 },
         { plan: "basic", limit: -1 },

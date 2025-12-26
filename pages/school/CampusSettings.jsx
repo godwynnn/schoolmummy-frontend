@@ -1,26 +1,19 @@
+import { Pen } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useOutletContext, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
-import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
+import { useModalContext } from "../../contexts/ModalContext";
+import EditCampus from "./EditCampus";
 
 function CampusSettings() {
   const params = useParams();
-  const schoolId = params.sid;
   const campusId = params.cid;
-  const [school, setSchool] = useState(null);
   const [campus, setCampus] = useState(null);
-  const { schools, setSchools } = useSchoolsContext();
+  const { school, getSchool } = useOutletContext();
+  const { setModalStatus } = useModalContext();
 
   document.title = "Campus Settings - SchoolMummy";
-  useEffect(() => {
-    if (schools) {
-      setSchool(
-        (_) =>
-          schools.find((profile) => profile?.id == schoolId)
-      );
-    }
-  }, [schools]);
 
   useEffect(() => {
     if (school) {
@@ -65,12 +58,20 @@ function CampusSettings() {
             </div>
             <div className="mt-3">
               <Button
-                to={`/business/schools/campus/edit/${schoolId}/${campusId}`}
+              Icon={Pen}
+                onClick={() =>
+                  setModalStatus(() => ({
+                    isOpen: true,
+                    content: (
+                      <EditCampus campus={campus} getSchool={getSchool} school={school} />
+                    ),
+                    title: "Edit Campus Profile",
+                  }))
+                }
                 text={"Edit Profile"}
               />
             </div>
           </div>
-          
         </>
       ) : (
         <CircularLoading />

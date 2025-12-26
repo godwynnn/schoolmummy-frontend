@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import Button from "../../components/Button";
 import Input from "../../components/Input";
 import { useAnonymousUserContext } from "../../contexts/AnonymousUserContext";
@@ -14,12 +14,16 @@ function Login() {
   const { user, setUser } = useUserContext();
   const { token, setToken } = useTokenContext();
   const { setAnonymousUser } = useAnonymousUserContext();
+    const { search } = useLocation();
+  const URLObject = new URLSearchParams(search);
+  const next = URLObject.get("next");
   document.title = "Login - SchoolMummy";
   useEffect(() => {
     if (user) {
-      navigate("/");
+      navigate(next || "/");
     }
   }, [user]);
+  
   const [loginForm, setLoginForm] = useState({
     password: "",
     email: "",

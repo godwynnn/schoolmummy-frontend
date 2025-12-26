@@ -1,30 +1,16 @@
 import { CircularProgress } from "@mui/material";
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useModalContext } from "../../contexts/ModalContext";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
 import { submitRequest } from "../../utils/submitRequest";
-import toastMessage from "../../utils/toast";
 import AddEditSchoolForm from "./components/AddEditSchoolForm";
 
-function EditSchool() {
-  const { schools, setSchools } = useSchoolsContext();
-  const [school, setSchool] = useState(false);
-  const params = useParams();
-  const schoolId = params.id;
-
+function EditSchool({ school, getSchool }) {
   const [editSchoolForm, setEditSchoolForm] = useState(null);
-
-
-  useEffect(() => {
-    if (schools) {
-      setSchool(
-        (_) =>
-          schools.find((school) => school.id == schoolId)
-      );
-    }
-  }, [schoolId, schools]);
+  const { setModalStatus } = useModalContext();
 
   useEffect(() => {
     if (school) {
@@ -33,7 +19,7 @@ function EditSchool() {
         name: school?.name,
         location: school?.location,
         motto: school?.motto,
-        country:school?.country,
+        country: school?.country,
         school_id: school?.id,
       }));
     }
@@ -52,45 +38,26 @@ function EditSchool() {
       url: "/academy/schools",
       data: editSchoolForm,
       method: "PUT",
-      asJson:false,
+      asJson: false,
       setIsLoading,
       onSuccess: (response) => {
-        setIsLoading(() => false);
-
         if (response["status"] == "success") {
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: "School edited",
-          }));
-          setSchools((_) => response.profiles);
-          navigate(`/business/schools/${schoolId}`);
+          toast.success("School edited");
+          getSchool();
+          setModalStatus(false);
         } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
+          toast.error(response["error"]);
         }
       },
-      onError: (error) => {
-        toastMessage("error", error);
-        setIsLoading(() => false);
+      onError: (res) => {
+        toast.error(res.error);
       },
     });
   };
 
   return (
     <section className="">
-      {/* <div className="border-b border-b-gray-200 pb-3 mb-10 w-full">
-        <p className="text-lg">Edit School</p>
-      </div> */}
-      <div className="mt-5">
-        <div className="flex items-center flex-col">
-          <div
-            className="border-gray-300 border p-4 w-full rounded-2xl flex-col flex items-center flex-1"
-            style={{
-              maxWidth: "550px",
-            }}
-          >
-            <p className="text-center text-2xl font-semibold mt-5">
-              Edit School
-            </p>
+
 
             <div className="mt-4 p-3 w-full">
               {school && editSchoolForm != null ? (
@@ -106,9 +73,7 @@ function EditSchool() {
                 </p>
               )}
             </div>
-          </div>
-        </div>
-      </div>
+       
     </section>
   );
 }

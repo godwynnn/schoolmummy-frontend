@@ -1,33 +1,22 @@
-import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useOutletContext } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import UpgradeWrapper from "../../components/UpgradeWrapper";
+import { useModalContext } from "../../contexts/ModalContext";
 import { usePlanContext } from "../../contexts/PlanContext";
-import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
+import AddCampus from "./AddCampus";
 import CampusCard from "./components/CampusCard";
 
 export default function Campuses() {
-  const { schools } = useSchoolsContext();
-  const [school, setSchool] = useState(null);
+  const { school, getSchool } = useOutletContext();
+  const { setModalStatus } = useModalContext();
   const { plan } = usePlanContext();
-  const params = useParams();
-  const schoolId = params.sid;
-  const navigate = useNavigate();
-  useEffect(() => {
-    if (schools) {
-      setSchool(() => schools.find((s) => s.id == schoolId) || "");
-    }
-  }, [schools, schoolId]);
+
   return school != null ? (
-    <div className="p-3">
+    <div className="">
       <div>
         <span className="text-gray-500">Campus Manager</span>
       </div>
-      <div className="container pb-3">
-        <p className="text-xl font-semibold ">{school?.name}</p>
-      </div>
-
       {school.campuses?.length > 0 ? (
         <>
           <div className="flex flex-col mt-10">
@@ -43,7 +32,15 @@ export default function Campuses() {
                 element={
                   <Button
                     text={"Add campus"}
-                    to={`/business/schools/add-campus/${school?.id}`}
+                    onClick={() =>
+                      setModalStatus(() => ({
+                        isOpen: true,
+                        content: (
+                          <AddCampus school={school} getSchool={getSchool} />
+                        ),
+                        title: `Add Campus`,
+                      }))
+                    }
                   />
                 }
               />
@@ -51,7 +48,7 @@ export default function Campuses() {
             <div className="mt-5">
               <div className="grid md:grid-cols-3 gap-5 max-w-7xl mt-5">
                 {school.campuses.map((campus) => (
-                  <CampusCard campus={campus} />
+                  <CampusCard campus={campus} school={school} />
                 ))}
               </div>
             </div>
@@ -62,7 +59,13 @@ export default function Campuses() {
           <div>No campuses added</div>
           <Button
             text={"Add campus"}
-            to={`/business/schools/add-campus/${school.id}`}
+            onClick={() =>
+              setModalStatus(() => ({
+                isOpen: true,
+                content: <AddCampus school={school} getSchool={getSchool} />,
+                title: `Add Campus`,
+              }))
+            }
             className={"mt-5"}
           />
         </div>

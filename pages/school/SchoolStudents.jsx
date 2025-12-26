@@ -12,10 +12,7 @@ import StudentItem from "./components/StudentItem";
 export default function SchoolStudents() {
   const { school, getSchool } = useOutletContext();
   const params = useParams();
-  const schoolId = params.sid;
   const { setModalStatus } = useModalContext();
-
-  document.title = "Students - SchoolMummy"
   const [filteredStudents, setFilteredStudents] = useState([]);
 
   const [filteredStudentsData, setFilteredStudentsData] = useState([]);
@@ -35,7 +32,7 @@ export default function SchoolStudents() {
 
 
   return school != null ? (
-    <div className="p-3">
+    <div className="">
       <div className="flex items-center justify-between">
         <p className="text-gray-500 text-xs">Student Manager</p>
         <div className="flex items-center gap-2">
@@ -63,9 +60,6 @@ export default function SchoolStudents() {
             </DropdownItem>
           </Dropdown>
         </div>
-      </div>
-      <div className="container pb-3">
-        <p className="text-xl font-semibold ">{school?.name}</p>
       </div>
 
       <div className="w-full">

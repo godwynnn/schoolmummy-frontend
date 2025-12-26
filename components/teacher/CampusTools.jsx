@@ -1,5 +1,4 @@
-import { DirectionsWalk, Pin, SettingsOutlined } from "@mui/icons-material";
-import React from "react";
+import { DirectionsWalk, SettingsOutlined } from "@mui/icons-material";
 import { Link } from "react-router-dom";
 
 function CampusTools({ campus, school }) {
@@ -13,13 +12,13 @@ function CampusTools({ campus, school }) {
     {
       title: "Attendance",
       icon: <DirectionsWalk className="text-purple-600" />,
-      url: `/campus/tools/attendance/${school.id}/${campus.id}`,
+      url: `/campuses/tools/attendance/${school.id}/${campus.id}`,
       // desc:""
     },
     {
       title: "Settings",
       icon: <SettingsOutlined className="text-gray-600" />,
-      url: `/campus/tools/settings/${school.id}/${campus.id}`,
+      url: `/campuses/tools/settings/${school.id}/${campus.id}`,
 
       // desc:""
     },

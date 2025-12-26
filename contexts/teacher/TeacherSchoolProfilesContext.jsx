@@ -9,26 +9,30 @@ export const TeacherSchoolProfilesContextProvider = ({ children }) => {
   const { user } = useUserContext();
   const [teacherSchoolProfiles, setTeacherSchoolProfiles] = useState(null);
   const getTeacherSchoolProfiles = async () => {
-    submitRequest({
-      url: "/teacher/school-profiles",
-      method: "GET",
-      onSuccess: (res) => {
-        if (res.status == "success") {
-          setTeacherSchoolProfiles(() => res.profiles);
-        }
-      },
-    });
+    if (user) {
+      submitRequest({
+        url: "/teacher/school-profiles",
+        method: "GET",
+        onSuccess: (res) => {
+          if (res.status == "success") {
+            setTeacherSchoolProfiles(() => res.profiles);
+          }
+        },
+      });
+    }
   };
 
   useEffect(() => {
-    if (user) {
-      getTeacherSchoolProfiles();
-    }
+    getTeacherSchoolProfiles();
   }, [user]);
 
   return (
     <TeacherSchoolProfilesContext.Provider
-      value={{ teacherSchoolProfiles, setTeacherSchoolProfiles }}
+      value={{
+        teacherSchoolProfiles,
+        setTeacherSchoolProfiles,
+        getTeacherSchoolProfiles,
+      }}
     >
       {children}
     </TeacherSchoolProfilesContext.Provider>

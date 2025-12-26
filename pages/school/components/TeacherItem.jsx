@@ -46,13 +46,13 @@ function TeacherItem({ teacher }) {
     });
   };
   return (
-    <div className="w-full text-sm hover:bg-teal-50 block py-2 p-3 rounded-lg">
+    <div className="w-full text-sm hover:bg-teal-50 pr-3 block rounded-lg">
       <div className="flex items-center justify-between">
         <div
-          className="flex items-center cursor-pointer flex-1"
+          className="flex items-center cursor-pointer flex-1  py-2 p-3"
           onClick={() =>
             navigate(
-              `/business/schools/teacher/profile/${school.id}/${teacher.user.id}`
+              `/business/schools/${school.id}/teacher/profile/${teacher.user.id}`
             )
           }
         >

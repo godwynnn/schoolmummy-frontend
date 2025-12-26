@@ -10,7 +10,7 @@ import { useSubjectsContext } from "../../../contexts/SubjectsContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
-function AddSubjectsForm({ school, setSchools }) {
+function AddSubjectsForm({ school, getSchool }) {
   const [showNewSubjectForm, setShowNewSubjectForm] = useState(false);
   const [newSubjectForm, setNewSubjectForm] = useState({
     name: "",
@@ -42,7 +42,7 @@ function AddSubjectsForm({ school, setSchools }) {
             isOpen: true,
             message: "Subjects added",
           }));
-          setSchools((_) => response.profiles);
+          getSchool()
           setModalStatus(() => ({
             isOpen: false,
             content: "",

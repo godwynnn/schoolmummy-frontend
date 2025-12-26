@@ -1,7 +1,14 @@
-import { SettingsOutlined } from "@mui/icons-material";
+import {
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
+} from "@material-tailwind/react";
 import {
   Building2,
   CalendarDays,
+  ChartColumn,
   FileQuestion,
   Footprints,
   GitBranch,
@@ -12,298 +19,268 @@ import {
   School2,
   Settings,
   Users,
-  UserStar,
+  UserStar
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  Link,
   useLocation,
   useNavigate,
-  useOutletContext,
-  useParams,
+  useOutletContext
 } from "react-router-dom";
+
+
 import useResizeObserver from "use-resize-observer";
-import Button from "../../components/Button";
-import LargeOverviewCard from "../../components/LargeOverviewCard";
-import { useModalContext } from "../../contexts/ModalContext";
-import { useUserContext } from "../../contexts/UserContext";
-import { submitRequest } from "../../utils/submitRequest";
-import AddStudent from "./AddStudent";
-import InviteTeacher from "./components/InviteTeacher";
-import Teachers from "./components/Teachers";
+import { AcademicCycleManager } from "./AcademicCycleManager";
+import Campuses from "./Campuses";
+import Classes from "./Classes";
+import ManageDepartments from "./ManageDepartments";
+import ManageFaculties from "./ManageFaculties";
+import ManageSchoolAttendance from "./ManageSchoolAttendance";
+import SchoolIdCards from "./SchoolIdCards";
+import SchoolOverview from "./SchoolOverview";
+import SchoolProfile from "./SchoolProfile";
+import SchoolStudents from "./SchoolStudents";
+import SchoolTeachers from "./SchoolTeachers";
+import { SessionsManager } from "./SessionsManager";
+import { Subjects } from "./Subjects";
+import { TestTypes } from "./TestTypes";
 
 function School() {
-  const { ref } = useResizeObserver();
-  const { school, setSchool } = useOutletContext();
-
-  const { user } = useUserContext();
-  const params = useParams();
-  const schoolId = params.sid;
+  const { school, getSchool } = useOutletContext();
+  const {ref, width} = useResizeObserver()
   const navigate = useNavigate();
-  const { setModalStatus } = useModalContext();
-
   const location = useLocation();
+
+  const sidebarRef = useRef(null);
+
   const queryParams = new URLSearchParams(location.search);
-  const initialTab = queryParams.get("tab") || "overview";
-  const [activeTab, setActiveTab] = useState(initialTab);
-  const [teacherCampusProfiles, setTeacherCampusProfiles] = useState(null);
+  const tabFromUrl = queryParams.get("tab");
 
-  useEffect(() => {
-    const q = new URLSearchParams(location.search);
-    setActiveTab(q.get("tab") || "overview");
-  }, [location.search]);
+  const [activeTab, setActiveTab] = useState("overview");
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  /* ----------------------------- Tabs Config ----------------------------- */
+  const tools = useMemo(
+    () => [
+      {
+        label: "Overview",
+        value: "overview",
+        icon: ChartColumn,
+        content: <SchoolOverview school={school} />,
+      },
+      {
+        label: "Students",
+        value: "students",
+        icon: Users,
+        content: <SchoolStudents />,
+      },
+      {
+        label: "Teachers",
+        value: "teachers",
+        icon: UserStar,
+        content: <SchoolTeachers />,
+      },
+      {
+        label: "Attendance",
+        value: "attendance",
+        icon: Footprints,
+        content: <ManageSchoolAttendance />,
+      },
+      {
+        label: school?.academic_class_name || "Classes",
+        value: "classes",
+        icon: School2,
+        content: <Classes />,
+      },
+      {
+        label: "Faculties",
+        value: "faculties",
+        icon: GraduationCap,
+        content: <ManageFaculties />,
+      },
+      {
+        label: "Departments",
+        value: "departments",
+        icon: GitBranch,
+        content: <ManageDepartments />,
+      },
+      {
+        label: "Subjects",
+        value: "subjects",
+        icon: NotebookText,
+        content: <Subjects />,
+      },
+      {
+        label: "Sessions",
+        value: "sessions",
+        icon: CalendarDays,
+        content: <SessionsManager />,
+      },
+      {
+        label: "Academic Cycles",
+        value: "cycles",
+        icon: History,
+        content: <AcademicCycleManager />,
+      },
+      {
+        label: "Campuses",
+        value: "campuses",
+        icon: Building2,
+        content: <Campuses />,
+      },
+      {
+        label: "Test Types",
+        value: "test_types",
+        icon: FileQuestion,
+        content: <TestTypes />,
+      },
+      {
+        label: "ID Cards",
+        value: "id_cards",
+        icon: IdCard,
+        content: <SchoolIdCards />,
+      },
+      {
+        label: "Profile",
+        value: "profile",
+        icon: Settings,
+        content: <SchoolProfile />,
+      },
+    ],
+    [school]
+  );
+
+  /* ----------------------------- URL Sync ----------------------------- */
   useEffect(() => {
-    if (school) {
-      submitRequest({
-        url: "/academy/school/teacher/campus-profiles",
-        params: {
-          school_id: school.id,
-        },
-        method: "GET",
-        onSuccess: (res) => {
-          if (res.status == "success") {
-            setTeacherCampusProfiles(() => res.profiles);
-          } else setTeacherCampusProfiles(false);
-        },
-        onError: (res) => {
-          setTeacherCampusProfiles(false);
-        },
-      });
+    if (tabFromUrl) {
+      setActiveTab(tabFromUrl);
+    } else {
+      setActiveTab("overview");
     }
-  }, [school]);
-
-  document.title = `${school?.name || ""} - SchoolMummy`;
-  const tools = [
-    {
-      title: "Students",
-      color: "border-green-200",
-      icon: Users,
-      url: `/business/schools/students/${schoolId}`,
-      desc: "Teachers manager - add and remove classes",
-    },
-    {
-      title: "Teachers",
-      color: "border-green-200",
-      icon: UserStar,
-      url: `/business/schools/teachers/${schoolId}`,
-      desc: "Teachers manager - add and remove classes",
-    },
-    {
-      title: "Attendance",
-      color: "border-green-200",
-      icon: Footprints,
-      url: `/business/schools/${schoolId}/manage/attendance/`,
-      desc: "Teachers manager - add and remove classes",
-    },
-    {
-      title: `${school?.academic_class_name || "Classes"}`,
-      color: "border-green-200",
-      icon: School2,
-      url: `/business/schools/manage/${school?.academic_class_name}/${schoolId}`,
-      desc: `${
-        school?.academic_class_name || "Class"
-      } manager - add and remove ${school?.academic_class_name || "classes"} `,
-    },
-    {
-      title: "Faculties",
-      color: "border-green-200",
-      icon: GraduationCap,
-      url: `/business/schools/manage/faculties/${schoolId}`,
-      desc: "Faculties manager - add and remove faculties",
-    },
-    {
-      title: "Departments",
-      color: "border-green-200",
-      icon: GitBranch,
-      url: `/business/schools/manage/departments/${schoolId}`,
-      desc: "Departments manager - add and remove departments",
-    },
-    {
-      title: "Subjects",
-      color: "border-purple-200",
-      icon: NotebookText,
-      url: `/business/schools/subjects/${schoolId}`,
-      desc: "Subjects manager - add and remove subjects",
-    },
-    {
-      title: "Sessions",
-      color: "border-purple-200",
-      icon: CalendarDays,
-      url: `/business/schools/sessions/${schoolId}`,
-      desc: "Sessions manager - add and remove session",
-    },
-    {
-      title: "Cycles",
-      label: "Academic Cycles",
-      color: "border-purple-200",
-      icon: History,
-      url: `/business/schools/academic-cycles/${schoolId}`,
-      desc: "Academic cycles manager - add and remove terms/semesters",
-    },
-    {
-      title: "Campuses",
-      color: "border-purple-200",
-      icon: Building2,
-      url: `/business/schools/campuses/${schoolId}`,
-      desc: "Campuses manager - add and remove campuses, etc",
-    },
-    {
-      title: "Test Types",
-      color: "border-purple-200",
-      icon: FileQuestion,
-      url: `/business/schools/tests/${schoolId}`,
-      desc: "Tests manager - add and remove test types like tests, exams etc",
-    },
-    {
-      title: "ID Cards",
-      color: "border-purple-200",
-      icon: IdCard,
-      url: `/business/schools/${schoolId}/manage/cards`,
-      desc: "ID manager - View and download teacher and student ID cards",
-    },
-    {
-      title: "Profile",
-      color: "border-gray-200",
-      icon: Settings,
-      url: `/business/schools/profile/${schoolId}`,
-      desc: "Change school profile and other settings",
-    },
-  ];
-
-  const data = school && [
-    {
-      label: "Teachers",
-      value: "teachers",
-      content: (
-        <Teachers teachers={school?.teacher_school_profiles} school={school} />
-      ),
-    },
-    // {
-    //   label: "Campuses",
-    //   value: "campuses",
-    //   content: <Campuses school={school} />,
-    // },
-  ];
+  }, [tabFromUrl]);
 
   const handleTabChange = (value) => {
     setActiveTab(value);
-    navigate(`?tab=${value}`, { replace: false }); // 👈 push tab to URL
+    navigate(`?tab=${value}`, { replace: false });
   };
 
+  /* -------------------- Close menu on outside click -------------------- */
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const handleOutside = (e) => {
+      if (sidebarRef.current && !sidebarRef.current.contains(e.target)) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, [isMenuOpen]);
+
+  document.title = `${school?.name || ""} - SchoolMummy`;
+
   return (
-    <div className="relative" ref={ref}>
-      <>
-        <div className="border-b border-gray-200 p-2 pb-1 bg-white z-10 relative">
-          <div className="flex flex-row justify-between items-center flex-wrap">
-            {/* <div>
-                  <span className="text-gray-500 text-xs">School</span>
-                </div> */}
-            <div className="">
-              <p className="font-medium  text-sm ">{school?.name}</p>
-            </div>{" "}
-            {school.user.id == user.id && (
-              <div title={"Manage"} className="inline md:hidden">
-                <Link
-                  to={`/business/schools/manage/${school.id}`}
-                  className="flex flex-row gap-2 items-center p-2 px-3 rounded-xl hover:bg-teal-50"
+    <div className="h-screen flex flex-col  overflow-hidden" ref={ref}>
+      <div className="fixed" style={{width:width}} >
+
+      {/* ============================ HEADER ============================ */}
+      <div className="h-14 shrink-0 border-b border-gray-200 bg-white flex items-center justify-between px-3">
+        <div className="flex items-center gap-2">
+          <button
+            className="md:hidden p-2 rounded-lg hover:bg-gray-100"
+            onClick={() => setIsMenuOpen(true)}
+          >
+            <Settings size={18} />
+          </button>
+          <p className="font-medium text-sm truncate">{school?.name}</p>
+        </div>
+      </div>
+
+      {/* ============================ BACKDROP ============================ */}
+      {isMenuOpen && (
+        <div
+          className="fixed inset-0 bg-black/30 z-20 md:hidden"
+          onClick={() => setIsMenuOpen(false)}
+        />
+      )}
+
+      {/* ============================ BODY ============================ */}
+      <Tabs
+        value={activeTab}
+        onChange={handleTabChange}
+        orientation="vertical"
+        className="flex flex-1 overflow-hidden "
+      >
+        {/* ============================ SIDEBAR ============================ */}
+
+        <div className=" md:w-24 ">
+          <TabsHeader
+            ref={sidebarRef}
+            indicatorProps={{ className: "hidden" }}
+            className={`
+            bg-white border-r border-gray-200
+           z-30 overflow-y-auto
+            h-[calc(100vh-7.5rem)]
+            transform transition-transform duration-300 ease-in-out fixed
+            ${
+              isMenuOpen
+                ? "translate-x-0"
+                : "-translate-x-full md:translate-x-0"
+            }
+          `}
+          >
+            <div className="h-full flex flex-col gap-1 p-2">
+              {tools.map(({ label, value, icon: Icon }) => (
+                <Tab
+                  key={value}
+                  value={value}
+                  onClick={() => {
+                    handleTabChange(value);
+                    setIsMenuOpen(false);
+                  }}
+                  className="p-0 group relative"
                 >
-                  <SettingsOutlined fontSize="small" title={"Manage"} />{" "}
-                  <span className="hidden md:inline text-sm">Manage</span>
-                </Link>
-              </div>
-            )}
-          </div>
+                  <div
+                    className={`
+                    flex flex-col items-center justify-center p-2
+                     w-20 rounded-lg cursor-pointer
+                    ${
+                      activeTab === value
+                        ? "bg-gray-200 text-teal-600"
+                        : "text-gray-500 hover:bg-gray-200"
+                    }
+                  `}
+                  >
+                    <Icon
+                      size={15}
+                      className={`${
+                        activeTab === value
+                          ? "text-teal-600"
+                          : "group-hover:text-teal-600"
+                      }`}
+                    />
+                    <span className="text-[10px] mt-0.5">
+                      {label}
+                    </span>
+
+                  </div>
+                </Tab>
+              ))}
+            </div>
+          </TabsHeader>
         </div>
 
-        <div className="md:flex md:flex-row">
-          <div className="w-24 hidden md:block relative">
-            <div className="w-24 border-r border-gray-200  fixed h-screen pb-28">
-              <div className="items-center justify-center flex flex-col p-1 h-full overflow-y-auto ">
-                {tools.map((tool, idx) => (
-                  <div
-                    onClick={() => navigate(tool.url)}
-                    className="flex flex-col items-center text-gray-500 justify-center hover:bg-gray-200 group h-12 w-full rounded-lg cursor-pointer"
-                    title={tool.title}
-                  >
-                    <span className="hover:bg-gray-200">
-                      <tool.icon
-                        className="text-gray-500 group-hover:text-teal-600"
-                        size={15}
-                        key={idx}
-                      />
-                    </span>
-                    <span className="text-[10px] group-hover:text-teal-600">
-                      {(tool.title || tool.label).slice(0, 10)}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="flex-1 grid border-gray-200 md:grid-cols-2 gap-5 p-2">
-            <LargeOverviewCard
-              title={"Students"}
-              number={school?.student_school_profiles?.length}
-              text={
-                !school?.student_school_profiles?.length
-                  ? "You have not added any student."
-                  : false
-              }
-              Button={
-                !school?.student_school_profiles?.length ? (
-                  <Button
-                    onClick={() =>
-                      setModalStatus(() => ({
-                        isOpen: true,
-                        content: <AddStudent school={school} />,
-                        title: "Add Student",
-                      }))
-                    }
-                    text={"Add student"}
-                  />
-                ) : (
-                  <Button
-                    size="sm"
-                    to={`/business/schools/${school?.id}/students`}
-                    text={"View students"}
-                  />
-                )
-              }
-            />
-            <LargeOverviewCard
-              title={"Teachers"}
-              number={school?.teacher_school_profiles?.length}
-              text={
-                !school?.teacher_school_profiles?.length
-                  ? "You have not added any teacher."
-                  : false
-              }
-              Button={
-                !school?.teacher_school_profiles?.length ? (
-                  <Button
-                    onClick={() =>
-                      setModalStatus(() => ({
-                        isOpen: true,
-                        content: <InviteTeacher school={school} />,
-                        title: "Invite Teacher",
-                      }))
-                    }
-                    className=""
-                    text={"Invite Teacher"}
-                  />
-                ) : (
-                  <Button
-                    size="sm"
-                    to={`/business/schools/${school?.id}/teachers`}
-                    text={"View teachers"}
-                  />
-                )
-              }
-            />
-          </div>
-        </div>
-      </>
+        {/* ============================ CONTENT ============================ */}
+        <TabsBody className="flex-1 overflow-y-auto">
+          {tools.map(({ value, content }) => (
+            <TabPanel key={value} value={value} className="p-4 overflow-y-auto   h-[calc(100vh-7.5rem)]">
+              {content}
+            </TabPanel>
+          ))}
+        </TabsBody>
+      </Tabs>
+      </div>
     </div>
   );
 }

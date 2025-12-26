@@ -1,34 +1,21 @@
 import {
-    Tab,
-    TabPanel,
-    Tabs,
-    TabsBody,
-    TabsHeader,
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useState } from "react";
+import { useOutletContext } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
 import StudentIdCards from "./components/StudentIdCards";
 import TeacherIdCards from "./components/TeacherIdCards";
 
 export default function SchoolIdCards() {
-  const { sid: schoolId } = useParams();
+  const { school, getSchool } = useOutletContext();
   const { isLoading } = useLoadingContext();
-  const { schools } = useSchoolsContext();
-
-  const [school, setSchool] = useState(null);
   const [activeTab, setActiveTab] = useState("teachers");
-  document.title = "ID Card Manager - SchoolMummy";
-
-  // Load school
-  useEffect(() => {
-    if (schools) {
-      setSchool(() => schools.find((s) => s.id == schoolId) || null);
-    }
-  }, [schools, schoolId]);
-
   if (!school)
     return (
       <section className="container mx-auto py-10">
@@ -62,10 +49,9 @@ export default function SchoolIdCards() {
   ];
 
   return (
-    <section className="relative container mx-auto">
-      <div className="pb-3 p-2">
+    <section className="">
+      <div className="">
         <span className="text-gray-600 text-sm">Campus ID Cards</span>
-        <p className="text-lg font-semibold">{school?.name}</p>
       </div>
 
       <Tabs value={activeTab}>

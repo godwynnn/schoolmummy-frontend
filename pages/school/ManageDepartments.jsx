@@ -1,40 +1,20 @@
 // src/pages/Classes.jsx
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useOutletContext } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
 import { AddDepartmentForm } from "./components/AddDepartmentForm";
 import DepartmentItem from "./components/DepartmentItem";
 
 export default function ManageDepartments () {
-  const { schools, setSchools } = useSchoolsContext();
-  const [school, setSchool] = useState(null);
-  const params = useParams();
-  const schoolId = params.sid;
+  const { school, getSchool } = useOutletContext();
   const { setModalStatus } = useModalContext();
 
-  document.title = "Departments - SchoolMummy";
-
-  useEffect(() => {
-    if (schools) {
-      setSchool(
-        (_) =>
-          schools.find((profile) => profile.id == schoolId)
-      );
-    }
-  }, [schoolId, schools]);
-
-
   return (
-    <div className="p-3">
+    <div className="">
 
       <div>
         <span className="text-gray-500">School Departments</span>
-      </div>
-      <div className="container pb-3">
-        <p className="text-xl font-semibold ">{school?.name}</p>
       </div>
 
       {school != null ? (
@@ -48,8 +28,8 @@ export default function ManageDepartments () {
                   isOpen: true,
                   content: (
                     <AddDepartmentForm
-                      school={school}
-                      setSchools={setSchools}
+                    school={school}
+                    getSchool={getSchool}
                     />
                   ),
                   title: `Add Department`,

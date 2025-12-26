@@ -1,40 +1,20 @@
 // src/pages/Classes.jsx
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useOutletContext } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
 import AddClassesForm from "./components/AddClassesForm";
 import ClassItem from "./components/ClassItem";
 
 const Classes = () => {
-  const { schools, setSchools } = useSchoolsContext();
-  const [school, setSchool] = useState(null);
-  const params = useParams();
-  const schoolId = params.sid;
+  const { school, getSchool } = useOutletContext();
   const { setModalStatus } = useModalContext();
 
-  document.title = "Classes - SchoolMummy";
-
-  useEffect(() => {
-    if (schools) {
-      setSchool(
-        (_) =>
-          schools.find((profile) => profile.id == schoolId)
-      );
-    }
-  }, [schoolId, schools]);
-
-
   return (
-    <div className="p-3">
+    <div className="">
 
       <div>
         <span className="text-gray-500">School Classes</span>
-      </div>
-      <div className="container pb-3">
-        <p className="text-xl font-semibold ">{school?.name}</p>
       </div>
 
       {school != null ? (

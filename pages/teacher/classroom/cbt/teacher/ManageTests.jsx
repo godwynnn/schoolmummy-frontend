@@ -1,50 +1,30 @@
 import { PlusCircle } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useOutletContext } from "react-router-dom";
 import Button from "../../../../../components/Button";
-import { useClassroomContext } from "../../../../../contexts/business/schools/ClassroomsContext";
 import { useLoadingContext } from "../../../../../contexts/LoadingContext";
 import { useUserContext } from "../../../../../contexts/UserContext";
 import { submitRequest } from "../../../../../utils/submitRequest";
 import TestCard from "../components/TestCard";
 
 export default function ManageTests() {
-  const { classrooms } = useClassroomContext();
+  const { classroom } = useOutletContext();
   const { user } = useUserContext();
   const navigate = useNavigate();
-  const params = useParams();
-  const classroomId = params.clid;
-  const [classroom, setClassroom] = useState(null);
   const { setIsLoading } = useLoadingContext();
   const [tests, setTests] = useState([]);
   useEffect(() => {
     // Fetch tests from API (mocked here)
     submitRequest({
-      url: "/cbt/tests",
+      url: "/cbt/classroom/tests",
       method: "GET",
-      params: { classroom_id: classroomId },
+      params: { classroom_id: classroom.id },
       onSuccess: (response) => {
         setTests(response.data);
       },
     });
   }, []);
 
-  useEffect(() => {
-    if (classroomId && setIsLoading) {
-      submitRequest({
-        url: "/classroom/classroom",
-        method: "GET",
-        params: { classroom_id: classroomId },
-        setIsLoading,
-        onSuccess: (response) => {
-          setClassroom(() => response.classroom);
-        },
-        onError: (err) => {
-          toastMessage("error", err?.error || "Failed to load classroom");
-        },
-      });
-    }
-  }, [classroomId, setIsLoading]);
 
   return (
     <div className="p-6 bg-gray-50 min-h-screen">
@@ -58,7 +38,7 @@ export default function ManageTests() {
       <div className="flex items-center justify-between mb-10">
         <h1 className="text-3xl font-bold text-gray-800">CBT</h1>
         <Button
-          onClick={() => navigate(`../test/create-class-test`)}
+          onClick={() => navigate(`create`)}
           text={"Create test"}
           Icon={PlusCircle}
         />

@@ -1,27 +1,24 @@
 import {
-    Tab,
-    TabPanel,
-    Tabs,
-    TabsBody,
-    TabsHeader,
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
 import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useOutletContext } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
-import { useSchoolsContext } from "../../contexts/business/schools/SchoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { submitRequest } from "../../utils/submitRequest";
 import AttendanceRecords from "./components/AttendanceRecords";
 import SchoolAttendanceSettings from "./components/SchoolAttendanceSettings";
 
 export default function ManageSchoolAttendance() {
-  const { sid: schoolId } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
-  const [school, setSchool] = useState(null);
   const [activeTab, setActiveTab] = useState("");
-  const { schools } = useSchoolsContext();
+  const { school } = useOutletContext();
 
   // ✅ Shared states (lifted)
   const [records, setRecords] = useState([]);
@@ -29,23 +26,16 @@ export default function ManageSchoolAttendance() {
   const [dateRange, setDateRange] = useState({ start: "", end: "" });
   const {isLoading, setIsLoading} = useLoadingContext();
 
-  useEffect(() => {
-    if (schools) {
-      setSchool(() => schools.find((s) => s.id == schoolId) || "");
-    }
-  }, [schools, schoolId]);
-
   // ✅ Attendance fetcher
   const fetchRecords = useCallback(
     (page = 1) => {
-      if (!schoolId) return;
 
       submitRequest({
         url: "/academy/school-attendances",
         method: "GET",
         setIsLoading,
         params: {
-          school_id: schoolId,
+          school_id: school.id,
           start_date: dateRange.start,
           end_date: dateRange.end,
           page,
@@ -58,7 +48,7 @@ export default function ManageSchoolAttendance() {
           toast.error(res.error || "Failed to load records")},
       });
     },
-    [schoolId, dateRange]
+    [dateRange]
   );
 
   // ✅ Fetch on mount
@@ -77,7 +67,6 @@ export default function ManageSchoolAttendance() {
       value: "records",
       content: (
         <AttendanceRecords
-          schoolId={schoolId}
           school={school}
           records={records}
           pagination={pagination}
@@ -135,10 +124,9 @@ export default function ManageSchoolAttendance() {
     );
 
   return (
-    <section className="relative container">
-      <div className="pb-3 p-2">
+    <section className="">
+      <div className="">
         <span className="text-gray-600 text-sm">Manage school attendance</span>
-        <p className="text-lg font-semibold">{school?.name}</p>
       </div>
 
       <Tabs key={activeTab} value={activeTab}>
