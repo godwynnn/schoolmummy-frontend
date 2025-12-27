@@ -1,11 +1,11 @@
 import { Route, useNavigate } from "react-router-dom";
 import PageNotFound from "../../pages/PageNotFound";
 import CompetitionList from "../../pages/teacher/classroom/cbt/components/CompetitionList";
-import CompetitionQuestions from "../../pages/teacher/classroom/cbt/components/CompetitionQuestions";
 import OrganizationManagement from "../../pages/teacher/classroom/cbt/components/OrganizationManagement";
 import RegisterCompetition from "../../pages/teacher/classroom/cbt/components/RegisterCompetition";
 import StartTest from "../../pages/teacher/classroom/cbt/components/StartTest";
 import TestForm from "../../pages/teacher/classroom/cbt/components/TestForm";
+import TestQuestions from "../../pages/teacher/classroom/cbt/components/TestQuestions";
 import CreateClassTest from "../../pages/teacher/classroom/cbt/CreateClassTest";
 import CreateCompetitionTest from "../../pages/teacher/classroom/cbt/CreateCompetitionTest";
 import CreatorTestDetails from "../../pages/teacher/classroom/cbt/CreatorTestDetails";
@@ -49,7 +49,7 @@ export default (
         <Route path="competitions" element={<CompetitionList />} />
         <Route
           path="competition/questions"
-          element={<CompetitionQuestions />}
+          element={<TestQuestions />}
         />
       </Route>
     </Route>

@@ -1,21 +1,17 @@
 import { AnimatePresence, motion } from "framer-motion";
-import {
-    ChevronLeft,
-    ChevronRight,
-    Clock,
-    Loader2
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, Clock, Loader2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useOutletContext, useParams } from "react-router-dom";
 import { TestAction } from "../../../../../src/reducer/reducer";
 import { fetchCompetitionQuestions } from "../../../../../src/services/questionService";
 import { submitRequest } from "../../../../../utils/submitRequest";
 
-const CompetitionQuestions = () => {
-  const { id,clid } = useParams();
+export default function TestQuestions () {
+  const { id, clid } = useParams();
   const navigate = useNavigate();
+  const [test, setTest] = useState(null);
 
   const [loading, setLoading] = useState(true);
   const [questions, setQuestions] = useState(null);
@@ -27,12 +23,49 @@ const CompetitionQuestions = () => {
   const [timeLeft, setTimeLeft] = useState(null);
   const [initialTime, setInitialTime] = useState(null);
   const timerRef = useRef(null);
-  const dispatch = useDispatch()
-  const TestData = useSelector((state) => state.testreducer)
+  const dispatch = useDispatch();
+  const TestData = useSelector((state) => state.testreducer);
+  const { classroom } = useOutletContext();
 
 
 
+  useEffect(() => {
+    if (!classroom) return;
 
+    submitRequest({
+      url: "/cbt/classroom/tests",
+      method: "GET",
+      params: {
+        classroom_id: classroom.id,
+      },
+      onSuccess: (response) => {
+        if (response?.data) {
+          const found = response.data.find((ts) => ts.id == id);
+          setTest(found || false);
+        }
+      },
+      onError: () => {
+        setTest(false);
+      },
+    });
+  }, [classroom, id]);
+
+  useEffect(() => {
+    if(test){
+
+      submitRequest({
+        url: "/cbt/test/questions",
+        params: { test_id: test.id },
+        method: "GET",
+        onSuccess: (response) => {
+          setQuestions(response.data);
+        },
+        onError: () => {
+          setQuestions([]);
+        },
+      });
+    }
+  }, [test]);
 
   // useEffect(() => {
   //   if (questions) {
@@ -41,31 +74,34 @@ const CompetitionQuestions = () => {
   //   }
   // }, [questions, TestData]);
 
-
-
-
-
   const submitTest = () => {
     // Logic to submit the test responses
     submitRequest({
       url: `/cbt/test/${id}`,
-      data: { response: TestData.answers, countdown: timeLeft, auto_save: false, score: totalScore },
+      data: {
+        response: TestData.answers,
+        countdown: timeLeft,
+        auto_save: false,
+        score: totalScore,
+      },
       method: "PUT",
       onSuccess: (response) => {
         toast.success("Test submitted successfully!");
-        navigate(`/student-area/classrooms/${clid}/tests`);
-      }
-    })
-  }
-
+        navigate(`/student-area/classroom/${clid}/tests`);
+      },
+    });
+  };
 
   // console.log(timeLeft)
   const updateTest = () => {
-
     // Logic to submit the test responses
     submitRequest({
       url: `/cbt/test/${id}`,
-      data: { response: TestData.answers, countdown: timeLeft, auto_save: true },
+      data: {
+        response: TestData.answers,
+        countdown: timeLeft,
+        auto_save: true,
+      },
       method: "PUT",
       onSuccess: (response) => {
         // console.log(response)
@@ -73,18 +109,15 @@ const CompetitionQuestions = () => {
         // navigate("/cbt");
       },
     });
-  }
-
-
+  };
 
   // 🧩 Load competition details + questions
   useEffect(() => {
     const loadData = async () => {
       try {
         setLoading(true);
-        const qData = await fetchCompetitionQuestions(id)
-        setQuestions(qData.data.questions?.length ? qData.data.questions : [])
-        setCompetition(qData.data)
+        const qData = await fetchCompetitionQuestions(id);
+        setCompetition(qData.data);
 
         // const [qData,details] = await Promise.all([
         //   // fetchCompetitionDetails(Number(id)),
@@ -112,42 +145,34 @@ const CompetitionQuestions = () => {
         setTimeLeft(duration);
 
         setInitialTime(duration / 60);
-        dispatch(TestAction.setAnswers({ ...TestData, answers: qData.submit_data?.response }))
+        dispatch(
+          TestAction.setAnswers({
+            ...TestData,
+            answers: qData.submit_data?.response,
+          })
+        );
         setLoading(false);
       } catch (err) {
         console.error(err);
         toast.error("Failed to load competition data");
       }
-
     };
 
     loadData();
   }, [id]);
 
-
-
-
-
-  
   // 🕒 Countdown timer
   useEffect(() => {
     if (started && timeLeft > 0) {
-
       timerRef.current = setInterval(() => {
-
         setTimeLeft((t) => t - 1);
       }, 1000);
     } else if (started && timeLeft === 0) {
-     
-      handleSubmit()
-      
+      handleSubmit();
     }
     updateTest(); // auto-submit
     return () => clearInterval(timerRef.current);
   }, [started, timeLeft]);
-
-
-
 
   const startTest = () => {
     if (!questions.length) {
@@ -177,34 +202,35 @@ const CompetitionQuestions = () => {
   const handleSubmit = () => {
     clearInterval(timerRef.current);
     setShowResults(true);
-    submitTest()
+    submitTest();
   };
 
+  const totalScore = Object.entries(TestData.answers).reduce(
+    (score, [qid, ans]) => {
+      if (questions) {
+        // console.log(score, qid, ans)
 
-  const totalScore = Object.entries(TestData.answers).reduce((score, [qid, ans]) => {
-    if (questions) {
-      // console.log(score, qid, ans)
+        const q = questions.find((q) => q?.id == qid);
 
-      const q = questions.find((q) => q?.id == qid);
-
-      return score + (q?.answer == ans ? competition.score : 0);
-
-    }
-
-  }, 0);
+        return score + (q?.answer == ans ? competition.score : 0);
+      }
+    },
+    0
+  );
 
   const formatTime = (sec) => {
     // console.log(sec)
     if (sec) {
-      const h =Math.floor(sec / 3600).toString().padStart(2, "0");
-      const m = Math.floor((sec % 3600) / 60).toString().padStart(2, "0");
+      const h = Math.floor(sec / 3600)
+        .toString()
+        .padStart(2, "0");
+      const m = Math.floor((sec % 3600) / 60)
+        .toString()
+        .padStart(2, "0");
       const s = (sec % 60).toString().padStart(2, "0");
       return `${h}:${m}:${s}`;
     }
-
   };
-
-
 
   if (loading || !competition) {
     return (
@@ -215,21 +241,14 @@ const CompetitionQuestions = () => {
     );
   }
 
-  if (!questions.length) {
+  if (!questions?.length) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50 text-center p-6">
-        <h2 className="text-2xl font-semibold text-gray-700 mb-3">
+        <p className="text-2xl font-semibold text-gray-700 mb-3">
           No questions available yet
-        </h2>
-        <p className="text-gray-500 mb-6">
-          Check back later when this competition is ready.
         </p>
-        <button
-          onClick={() => navigate(`/student-area/classrooms/${clid}/tests`)}
-          className="px-6 py-3 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition"
-        >
-          Back to Dashboard
-        </button>
+     
+      
       </div>
     );
   }
@@ -278,8 +297,9 @@ const CompetitionQuestions = () => {
           Question {currentIndex + 1} / {questions.length}
         </h1>
         <div
-          className={`flex items-center gap-2 font-semibold ${timeLeft < 60 ? "text-red-600" : "text-teal-700"
-            }`}
+          className={`flex items-center gap-2 font-semibold ${
+            timeLeft < 60 ? "text-red-600" : "text-teal-700"
+          }`}
         >
           <Clock className="w-4 h-4" />
           {formatTime(timeLeft)}
@@ -309,14 +329,16 @@ const CompetitionQuestions = () => {
 
         {/* Options */}
         <div className="space-y-3">
-          {(q.options.map((opt, i) => (
+          {q.options.map((opt, i) => (
             <button
               key={i}
               onClick={() => {
-                dispatch(TestAction.setAnswers({
-                  ...TestData,
-                  answers: { ...TestData.answers || {}, [q.id]: opt }
-                }))
+                dispatch(
+                  TestAction.setAnswers({
+                    ...TestData,
+                    answers: { ...(TestData.answers || {}), [q.id]: opt },
+                  })
+                );
                 // setAnswers((prev) => ({
                 //   ...prev,
                 //   // selected: opt,
@@ -324,16 +346,16 @@ const CompetitionQuestions = () => {
 
                 // }));
                 //  updateTest()
-
               }}
-              className={`w-full text-left px-4 py-2 rounded-xl border transition ${selected == opt
-                ? "bg-teal-600 text-white border-teal-700"
-                : "bg-gray-100 hover:bg-gray-200 border-gray-300 text-gray-700"
-                }`}
+              className={`w-full text-left px-4 py-2 rounded-xl border transition ${
+                selected == opt
+                  ? "bg-teal-600 text-white border-teal-700"
+                  : "bg-gray-100 hover:bg-gray-200 border-gray-300 text-gray-700"
+              }`}
             >
               {opt}
             </button>
-          )))}
+          ))}
         </div>
       </motion.div>
 
@@ -346,12 +368,13 @@ const CompetitionQuestions = () => {
             <button
               key={i}
               onClick={() => handleJump(i)}
-              className={`w-8 h-8 rounded-md font-medium text-sm transition ${isActive
-                ? "bg-teal-700 text-white"
-                : answered
+              className={`w-8 h-8 rounded-md font-medium text-sm transition ${
+                isActive
+                  ? "bg-teal-700 text-white"
+                  : answered
                   ? "bg-green-500 text-white hover:bg-green-600"
                   : "bg-gray-300 text-gray-700 hover:bg-gray-400"
-                }`}
+              }`}
             >
               {i + 1}
             </button>
@@ -364,10 +387,11 @@ const CompetitionQuestions = () => {
         <button
           onClick={goPrevious}
           disabled={currentIndex === 0}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition ${currentIndex === 0
-            ? "bg-gray-200 text-gray-400 cursor-not-allowed"
-            : "bg-teal-600 text-white hover:bg-teal-700"
-            }`}
+          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition ${
+            currentIndex === 0
+              ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+              : "bg-teal-600 text-white hover:bg-teal-700"
+          }`}
         >
           <ChevronLeft className="w-4 h-4" /> Previous
         </button>
@@ -409,18 +433,18 @@ const CompetitionQuestions = () => {
                 Test Completed 🎉
               </h2>
               <p className="text-gray-600 mb-2">
-                Time Used:{" "}
-                <strong>{formatTime(timeLeft)}</strong>
+                Time Used: <strong>{formatTime(timeLeft)}</strong>
               </p>
               <p className="text-gray-700 text-lg mb-4">
                 Your Score:{" "}
                 <span className="font-semibold text-teal-700">
-                  {totalScore} / {parseInt(questions.length*competition.score)}
+                  {totalScore} /{" "}
+                  {parseInt(questions.length * competition.score)}
                 </span>
               </p>
 
               <button
-                onClick={() => navigate(`/classroom/${clid}/tests`)}
+                onClick={() => navigate(`/student-area/classrooms/${clid}/tests`)}
                 className="mt-5 px-6 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition"
               >
                 Back to Dashboard
@@ -432,6 +456,3 @@ const CompetitionQuestions = () => {
     </div>
   );
 };
-
-
-export default CompetitionQuestions;
