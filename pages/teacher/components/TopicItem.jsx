@@ -8,21 +8,24 @@ import {
   MoreVertical,
 } from "lucide-react";
 import toast from "react-hot-toast";
+import MediaForm from "../../../components/MediaForm";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
 import { useUserContext } from "../../../contexts/UserContext";
 import { submitRequest } from "../../../utils/submitRequest";
-import MediaForm from "./MediaForm";
 import ModuleForm from "./ModuleForm";
 import TopicForm from "./TopicForm";
 
 export default function TopicItem({
   lesson,
   setLesson,
+  setLessons,
   schoolProfile,
   classProfile,
   topic,
+  activeModule,
+  onSelectModule,
   topicProgress,
   onSelectTopic,
   groupModules,
@@ -144,7 +147,9 @@ export default function TopicItem({
                       <ModuleForm
                         schoolProfile={schoolProfile}
                         topic={topic}
-                        setSchoolProfile={setSchoolProfile}
+                        setLesson={setLesson}
+                        setLessons={setLessons}
+
                       />
                     ),
                     title: "Add Module",

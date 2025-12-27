@@ -16,8 +16,6 @@ export default function TeacherClassroomHOC() {
   const [classroom, setClassroom] = useState(null);
   const [isAdmin, setIsAdmin] = useState(null);
 
-  console.log('Here')
-
   useEffect(() => {
     if (!classrooms || !clid) return;
     const classroom =
@@ -59,6 +57,7 @@ export default function TeacherClassroomHOC() {
     <Outlet
       context={{
         classroom,
+        setClassroom,
       }}
     />
   );

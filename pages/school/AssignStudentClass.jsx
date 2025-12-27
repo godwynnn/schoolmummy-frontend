@@ -28,7 +28,7 @@ export default function AssignStudentClass() {
     if (studentSchoolProfile) {
       setAssignClassForm((current) => ({
         ...current,
-        class_id: studentSchoolProfile.class_profile.school_class.id,
+        class_id: studentSchoolProfile.class_profile?.school_class?.id,
       }));
     }
   }, [studentSchoolProfile]);

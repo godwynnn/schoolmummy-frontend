@@ -77,12 +77,12 @@ export default function MediaForm({
 
         // Update classroom state
         setModalStatus(false);
-        try {
+        // try {
           
-          setter(res);
-        } catch (e) {
-          toast.error(String(e))
-        }
+        //   setter(res);
+        // } catch (e) {
+        //   toast.error(String(e))
+        // }
 
         toast.success(`Files uploaded`);
         // setModalStatus({ isOpen: false });

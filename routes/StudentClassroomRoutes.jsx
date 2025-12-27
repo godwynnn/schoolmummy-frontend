@@ -2,7 +2,7 @@
 import { Route } from "react-router-dom";
 import RegisterCompetition from "../pages/business/cbt/components/RegisterCompetition";
 import PageNotFound from "../pages/PageNotFound";
-import Study from "../pages/students/classroom/lesson/student/Study";
+import Study from "../pages/students/classroom/lesson/Study";
 import AssignmentSubmissions from "../pages/teacher/classroom/assignment/teacher/AssignmentSubmissions";
 import StartTest from "../pages/teacher/classroom/cbt/components/StartTest";
 import TestList from "../pages/teacher/classroom/cbt/components/TestList";

@@ -17,7 +17,7 @@ const TestList = ({}) => {
       url: "/cbt/school/class/tests",
       method: "GET",
       params: {
-        school_class_id: studentSchoolProfile.class_profile.school_class.id,
+        school_class_id: studentSchoolProfile.class_profile?.school_class?.id,
         school_id: studentSchoolProfile.class_profile.school.id,
       },
       onSuccess: (response) => {

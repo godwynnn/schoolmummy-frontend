@@ -84,7 +84,6 @@ function Student() {
     }
   }, [studentProfile]);
 
-  console.log(studentProfile, reports)
 
   // Keep tab in sync with URL
   useEffect(() => {

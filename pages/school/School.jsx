@@ -55,10 +55,10 @@ function School() {
 
   const queryParams = new URLSearchParams(location.search);
   const tabFromUrl = queryParams.get("tab");
-
-  const [activeTab, setActiveTab] = useState("overview");
+  
+  const [activeTab, setActiveTab] = useState(tabFromUrl || 'overview');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
+  
   /* ----------------------------- Tabs Config ----------------------------- */
   const tools = useMemo(
     () => [

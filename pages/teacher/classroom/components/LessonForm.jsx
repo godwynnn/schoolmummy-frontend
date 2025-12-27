@@ -6,9 +6,16 @@ import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../contexts/ModalContext";
 import { submitRequest } from "../../../../utils/submitRequest";
 
-export default function LessonForm({ classroom, setClassroom,setLesson, lesson }) {
+export default function LessonForm({
+  classroom,
+  setClassroom,
+  setLesson,
+  lesson,
+  setLessons,
+}) {
   const { setModalStatus } = useModalContext();
   const { isLoading, setIsLoading } = useLoadingContext();
+  console.log(lesson)
 
   /* ---------------------------------------
    * FORM STATE
@@ -43,8 +50,12 @@ export default function LessonForm({ classroom, setClassroom,setLesson, lesson }
           toast.error(res.error || "Something went wrong");
           return;
         }
-
-        setLesson(res.lesson);
+          lesson ?
+        setLessons((prev) => [
+          ...prev.filter((ls) => ls.id != lesson.id),
+          res.data,
+        ]):
+        setLessons((prev)=>[...prev,res.data])
 
         toast.success(`Lesson ${lesson ? "updated" : "created"} successfully`);
         setModalStatus({ isOpen: false });
@@ -69,7 +80,7 @@ export default function LessonForm({ classroom, setClassroom,setLesson, lesson }
       />
 
       <Input
-      aiAssist
+        aiAssist
         label="Description"
         type="textarea"
         value={form.description}

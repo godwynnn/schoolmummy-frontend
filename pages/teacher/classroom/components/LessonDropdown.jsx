@@ -10,7 +10,7 @@ export default function LessonsDropdown({
   classroom,
   setClassroom,
   setLesson,
-  isAdmin,
+  lessons,
 }) {
   const { setModalStatus } = useModalContext();
   const [activeLessonTitle, setActiveLessonTitle] = useState("Lessons");
@@ -18,8 +18,10 @@ export default function LessonsDropdown({
   return (
     <Popover className={"w-full"}>
       <PopoverButton className="cursor-pointer w-full relative hover:text-gray-900 text-sm outline-0 flex  gap-1 items-center  p-2 rounded-lg hover:bg-gray-100 ">
-        <p className="font-medium truncate w-36 text-left">{activeLessonTitle}</p>
-          <ChevronDown size={18} />
+        <p className="font-medium truncate w-36 text-left">
+          {activeLessonTitle}
+        </p>
+        <ChevronDown size={18} />
       </PopoverButton>
 
       <PopoverPanel
@@ -33,12 +35,12 @@ export default function LessonsDropdown({
                 <p className="text-xs font-semibold text-gray-600">Lessons</p>
                 <div className="mt-5">
                   <ul>
-                    {classroom.lessons != null ? (
-                      classroom.lessons.length ? (
-                        classroom.lessons.map((lesson) => (
+                    {lessons != null ? (
+                      lessons.length ? (
+                        lessons.map((lesson) => (
                           <li
                             onClick={() => {
-                              setLesson(lesson.id);
+                              setLesson(lesson);
                               setActiveLessonTitle(lesson.title);
                               close();
                             }}
@@ -59,8 +61,7 @@ export default function LessonsDropdown({
                       <CircularLoading />
                     )}
                   </ul>
-                  {
-                    isAdmin && 
+
                   <div className="mt-5">
                     <Button
                       fullWidth
@@ -80,7 +81,6 @@ export default function LessonsDropdown({
                       Icon={PlusCircleIcon}
                     />
                   </div>
-                  }
                 </div>
               </div>
             </div>

@@ -29,7 +29,7 @@ const Classes = () => {
                   content: (
                     <AddClassesForm
                       school={school}
-                      setSchools={setSchools}
+                      getSchool={getSchool}
                     />
                   ),
                   title: `Add ${school?.academic_class_name || 'Class'}`,

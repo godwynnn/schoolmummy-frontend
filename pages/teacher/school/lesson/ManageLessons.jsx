@@ -14,9 +14,9 @@ export default function ManageLessons() {
   const { schoolProfile, setSchoolProfile, classProfile } = useOutletContext();
   const { ref, width } = useResizeObserver();
   const { setModalStatus } = useModalContext();
-  const [lessonId, setLessonId] = useState();
-  const [lessons, setLessons] = useState();
-  const [lesson, setLesson] = useState();
+  const [lessonId, setLessonId] = useState(null);
+  const [lessons, setLessons] = useState(null);
+  const [lesson, setLesson] = useState(null);
   const { setIsLoading } = useLoadingContext();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -81,6 +81,7 @@ export default function ManageLessons() {
             lessons?.length && lesson ? (
               <div>
                 <TeacherLesson
+                  setLessons={setLessons}
                   lessons={lessons}
                   classProfile={classProfile}
                   setMobileOpen={setMobileOpen}
@@ -106,6 +107,8 @@ export default function ManageLessons() {
                         isOpen: true,
                         content: (
                           <LessonForm
+                            setLesson={setLesson}
+                            setLessons={setLessons}
                             classProfile={classProfile}
                             schoolProfile={schoolProfile}
                             setSchoolProfile={setSchoolProfile}

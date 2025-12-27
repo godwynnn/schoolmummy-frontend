@@ -20,7 +20,7 @@ export default function StudentAssignmentsList2({ profile }) {
   useEffect(() => {
     GET({
       url: "/student/school/assignments",
-      params: { school_id: profile?.school.id,school_class_id:profile.class_profile.school_class.id },
+      params: { school_id: profile?.school.id,school_class_id:profile.class_profile?.school_class?.id },
     })
       .then((res) => {
         if (res.status === "success") {

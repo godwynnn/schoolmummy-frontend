@@ -1,35 +1,40 @@
 // TeacherLesson.jsx
 import { useEffect, useState } from "react";
-import { ENDPOINT } from "../../../../../utils/env";
-import { submitRequest } from "../../../../../utils/submitRequest";
+import { ENDPOINT } from "../../../../utils/env";
 
-import AttachmentLightbox from "../../../../../components/AttachmentLightbox";
-import CircularLoading from "../../../../../components/CircularLoading";
-import { useModalContext } from "../../../../../contexts/ModalContext";
-import groupModules from "../../../../../utils/groupModules";
-import MainPanel from "../../../../teacher/classroom/components/MainPanel"; // below
-import MediaForm from "../../../../teacher/classroom/components/MediaForm";
-import ModuleForm from "../../../../teacher/classroom/components/ModuleForm";
-import Sidebar from "../../../../teacher/classroom/components/Sidebar"; // same Sidebar used by StudentLesson
-import TopicForm from "../../../../teacher/classroom/components/TopicForm";
+import AttachmentLightbox from "../../../../components/AttachmentLightbox";
+import CircularLoading from "../../../../components/CircularLoading";
+import { useModalContext } from "../../../../contexts/ModalContext";
+import groupModules from "../../../../utils/groupModules";
+import MediaForm from "../components/MediaForm";
+import ModuleForm from "../components/ModuleForm";
+import Sidebar from "../components/Sidebar"; // same Sidebar used by StudentLesson
+import TeacherMainPanel from "../components/TeacherMainPanel"; // below
+import TopicForm from "../components/TopicForm";
 
-export default function StudentLesson({
+export default function TeacherLesson({
   classroom,
   setClassroom,
   lessonId,
   setLessonId,
+  setLessons,
+  setLesson,
+  lessons,
+  lesson,
   mobileOpen,
   setMobileOpen,
 }) {
   const { id: classroomId } = classroom;
   const { setModalStatus } = useModalContext();
 
-  const [profile, setProfile] = useState(null);
-  const [lesson, setLesson] = useState();
   const [topics, setTopics] = useState([]);
 
   useEffect(() => {
-    if (classroom) setLesson(classroom.lessons.find((l) => l.id == lessonId) || classroom.lessons?.[0]);
+    if (classroom)
+      setLesson(
+        classroom.lessons.find((l) => l.id == lessonId) ||
+          classroom.lessons?.[0]
+      );
   }, [classroom, lessonId]);
 
   // navigation state (same shape as StudentLesson)
@@ -63,42 +68,7 @@ export default function StudentLesson({
     setActiveTab("overview");
     setActiveTopic(null);
     setActiveModule(null);
-    fetchProfile();
   }, [lesson]);
-
-  const fetchProfile = () => {
-    submitRequest({
-      url: "/classroom/profile",
-      method: "GET",
-      params: { classroom_id: classroomId },
-      setIsLoading,
-      onSuccess: (res) => setProfile(res.profile),
-      onError: () => {},
-    });
-  };
-
-  /* Completion helpers - reuse existing endpoint */
-  const markCompleted = (moduleId) => {
-    submitRequest({
-      url: "/classroom/mark-module-completed",
-      method: "POST",
-      data: { classroom_id: classroomId, module_id: moduleId },
-      setIsLoading,
-      onSuccess: (res) => setProfile(res.profile),
-      onError: () => {},
-    });
-  };
-
-  const isModuleDone = (moduleId) =>
-    profile?.completed_modules?.some((m) => m.id === moduleId);
-
-  const moduleProgress = () => {
-    if (!profile || !topics.length) return 0;
-    const allModules = topics.flatMap((t) => t.modules || []);
-    if (!allModules.length) return 0;
-    const completed = allModules.filter((m) => isModuleDone(m.id)).length;
-    return Math.round((completed / allModules.length) * 100);
-  };
 
   // Sidebar handlers - same shape as StudentLesson
   function toggleTopicCollapse(topicId) {
@@ -208,57 +178,54 @@ export default function StudentLesson({
     setLightboxImage(fileUrl);
     setLightboxOpen(true);
   };
-console.log(lesson)
   return (
     <div className="flex min-h-screen">
-      {
-        lesson != null ?
+      {lesson != null ? (
         <>
-      <Sidebar
-      setLessonId={setLessonId}
-        lessonId={lessonId}
-        classroom={classroom}
-        setClassroom={setClassroom}
-        topics={topics}
-        setTopics={setTopics}
-        activeTab={activeTab}
-        activeTopic={activeTopic}
-        activeModule={activeModule}
-        collapsedTopics={collapsedTopics}
-        collapsedGroups={collapsedGroups}
-        mobileOpen={mobileOpen}
-        setMobileOpen={setMobileOpen}
-        onSelectOverview={selectOverview}
-        onToggleTopic={toggleTopicCollapse}
-        onToggleGroup={toggleGroupCollapse}
-        onSelectTopic={selectTopic}
-        onSelectModule={selectModule}
-        groupModules={groupModules}
-      />
+          <Sidebar
+            setLesson={setLesson}
+            lesson={lesson}
+            setLessons={setLessons}
+            lessons={lessons}
+            classroom={classroom}
+            setClassroom={setClassroom}
+            topics={topics}
+            setTopics={setTopics}
+            activeTab={activeTab}
+            activeTopic={activeTopic}
+            activeModule={activeModule}
+            collapsedTopics={collapsedTopics}
+            collapsedGroups={collapsedGroups}
+            mobileOpen={mobileOpen}
+            setMobileOpen={setMobileOpen}
+            onSelectOverview={selectOverview}
+            onToggleTopic={toggleTopicCollapse}
+            onToggleGroup={toggleGroupCollapse}
+            onSelectTopic={selectTopic}
+            onSelectModule={selectModule}
+            groupModules={groupModules}
+          />
 
-      <main className="flex-1 overflow-y-auto h-screen pb-72 w-full">
-        <MainPanel
-          classroom={classroom}
-          setClassroom={setClassroom}
-          lessonId={lessonId}
-          activeTab={activeTab}
-          activeTopic={activeTopic}
-          activeModule={activeModule}
-          onEditTopic={openEditTopicModal}
-          onAddModule={openAddModuleModal}
-          onEditModule={openEditModuleModal}
-          onManageFiles={openTopicMediaModal}
-          showLightbox={showLightbox}
-          markCompleted={markCompleted}
-          moduleProgress={moduleProgress}
-          isModuleDone={isModuleDone}
-          ENDPOINT={ENDPOINT}
-        />
-      </main>
+          <main className="flex-1 overflow-y-auto h-screen pb-72 w-full">
+            <TeacherMainPanel
+              classroom={classroom}
+              setClassroom={setClassroom}
+              lessonId={lessonId}
+              activeTab={activeTab}
+              activeTopic={activeTopic}
+              activeModule={activeModule}
+              onEditTopic={openEditTopicModal}
+              onAddModule={openAddModuleModal}
+              onEditModule={openEditModuleModal}
+              onManageFiles={openTopicMediaModal}
+              showLightbox={showLightbox}
+              ENDPOINT={ENDPOINT}
+            />
+          </main>
         </>
-        :
+      ) : (
         <CircularLoading />
-      }
+      )}
 
       {lightboxOpen && (
         <AttachmentLightbox

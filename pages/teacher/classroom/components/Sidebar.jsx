@@ -8,14 +8,12 @@ import {
   MoreVertical,
   X,
 } from "lucide-react";
-import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useConfirmContext } from "../../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../contexts/ModalContext";
 import { useUserContext } from "../../../../contexts/UserContext";
 import { submitRequest } from "../../../../utils/submitRequest";
-import updateParentMedia from "../utils/updateParentMedia";
 import LessonsDropdown from "./LessonDropdown";
 import LessonForm from "./LessonForm";
 import MediaForm from "./MediaForm";
@@ -23,11 +21,13 @@ import TopicForm from "./TopicForm";
 import TopicItem from "./TopicItem";
 
 export default function Sidebar({
-  lessonId,
+  setLessons,
   topicProgress,
   topics,
-  setLessonId,
   activeTab,
+  lesson,
+  lessons,
+  setLesson,
   setTopics,
   activeTopic,
   activeModule,
@@ -47,41 +47,19 @@ export default function Sidebar({
   const { setModalStatus } = useModalContext();
   const { setConfirmStatus } = useConfirmContext();
   const { user } = useUserContext();
-  const [lesson, setLesson] = useState();
-  const {setIsLoading} = useLoadingContext()
-  const [isAdmin, setIsAdmin] = useState(false);
-  const [isMember, setIsMember] = useState(false);
-
-  useEffect(() => {
-    if (classroom) {
-      setIsAdmin(
-        user.id == classroom.user.id ||
-          classroom.admins.find((admin) => admin.id == user.id)  ||
-          classroom.teachers.find((teacher) => teacher.user.id == user.id)
-      );
-      setIsMember(
-        user.id == classroom.user.id ||
-          classroom.admins.find((admin) => admin.id == user.id) ||
-          classroom.participants.find((participant) => participant.id == user.id) ||
-          classroom.students.find((student) => student.user.id == user.id) ||
-          classroom.teachers.find((teacher) => teacher.user.id == user.id)
-      );
-    }
-  }, [classroom]);
-
-  useEffect(() => {
-    if (classroom) setLesson(classroom.lessons.find((l) => l.id == lessonId) || classroom.lessons?.[0]);
-  }, [classroom, lessonId]);
-
+  const { setIsLoading } = useLoadingContext();
   const submitDeleteLesson = () => {
     submitRequest({
-      url: "/classroom/lessons",
+      url: "/teacher/classroom/lessons",
       method: "DELETE",
-      data: { classroom_id: classroom.id, lesson_id: lesson.id },
+      data: {
+        classroom_id: classroom.id,
+        lesson_id: lesson.id,
+      },
       setIsLoading,
       onSuccess: (response) => {
         if (response.status == "success") {
-          setClassroom(response.classroom);
+          setLessons((prev) => prev.filter((ls) => ls.id != lesson.id));
           toast.success("Lesson deleted");
         }
       },
@@ -113,11 +91,11 @@ export default function Sidebar({
           <LessonsDropdown
             classroom={classroom}
             setClassroom={setClassroom}
-            setLesson={setLessonId}
-            isAdmin = {isAdmin}
+            setLesson={setLesson}
+            setLessons={setLessons}
+            lessons={lessons}
           />
-          {
-            isAdmin && 
+
           <div className="w-10">
             <Dropdown
               label={
@@ -135,8 +113,10 @@ export default function Sidebar({
                     isOpen: true,
                     content: (
                       <LessonForm
-                        lesson={lesson}
                         classroom={classroom}
+                        lesson={lesson}
+                        setLessons={setLessons}
+                        setLesson={setLesson}
                         setClassroom={setClassroom}
                       />
                     ),
@@ -157,8 +137,8 @@ export default function Sidebar({
                       <TopicForm
                         lesson={lesson}
                         classroom={classroom}
-                        topic={activeTopic}
                         setClassroom={setClassroom}
+                        setLesson={setLesson}
                       />
                     ),
                     title: "Add Topic",
@@ -178,14 +158,7 @@ export default function Sidebar({
                       <MediaForm
                         object={lesson}
                         model={"lesson"}
-                        setter={(res) =>
-                          updateParentMedia(
-                            setClassroom,
-                            "lessons",
-                            lesson.id,
-                            res.data
-                          )
-                        }
+                        setter={(res) => res.data}
                       />
                     ),
                     title: "Manage Files",
@@ -218,7 +191,6 @@ export default function Sidebar({
               </DropdownItem>
             </Dropdown>
           </div>
-          }
         </div>
 
         <div className="flex flex-col gap-2">
@@ -237,22 +209,26 @@ export default function Sidebar({
           </div>
 
           {/* Topics */}
-          <div className="h-screen pb-72 overflow-y-auto p-2">
+          <div className="overflow-y-auto p-2  h-[calc(100vh-14.5rem)]">
             {topics.length ? (
               topics.map((topic) => (
                 <TopicItem
-                lesson={lesson}
-                classroom={classroom}
-                setClassroom={setClassroom}
+                  lesson={lesson}
+                  classroom={classroom}
+                  setClassroom={setClassroom}
+                  setLesson={setLesson}
+                  setLessons={setLessons}
+                  activeModule={activeModule}
+                  onSelectModule={onSelectModule}
                   topic={topic}
                   groupModules={groupModules}
                   topicProgress={topicProgress}
-                  onSelectTopic = {onSelectTopic}
-                  collapsedTopics = {collapsedTopics}
-                  onToggleTopic = {onToggleTopic}
-                  activeTopic = {activeTopic}
-                  onToggleGroup = {onToggleGroup}
-                  collapsedGroups = {collapsedGroups}
+                  onSelectTopic={onSelectTopic}
+                  collapsedTopics={collapsedTopics}
+                  onToggleTopic={onToggleTopic}
+                  activeTopic={activeTopic}
+                  onToggleGroup={onToggleGroup}
+                  collapsedGroups={collapsedGroups}
                 />
               ))
             ) : (

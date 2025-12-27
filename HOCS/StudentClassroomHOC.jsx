@@ -70,6 +70,7 @@ export default function StudentClassroomHOC() {
       <Outlet
         context={{
           classroomProfile,
+          setClassroomProfile,
           classroom,
         }}
       />

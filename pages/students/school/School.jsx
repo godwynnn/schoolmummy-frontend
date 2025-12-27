@@ -45,11 +45,6 @@ export default function StudentSchool() {
     }
   };
 
-  // Student validation (must belong to the school)
-  const isStudentMember =
-    school &&
-    school.student_school_profiles &&
-    school.student_school_profiles.some((s) => s.user.id === user.id);
 
   const [tabsData, setTabData] = useState(null);
   // console.log(containerWidth)
@@ -115,7 +110,7 @@ export default function StudentSchool() {
             <div className="flex items-center justify-between">
               <div>
                 <div className="font-medium text-xs text-gray-600">
-                  {studentSchoolProfile.class_profile.school_class.name} -{" "}
+                  {studentSchoolProfile.class_profile?.school_class?.name} -{" "}
                   {school?.name}
                 </div>
               </div>

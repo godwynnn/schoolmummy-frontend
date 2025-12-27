@@ -26,16 +26,14 @@ export default function TeacherMainPanel({
   onEditModule,
   onManageFiles,
   showLightbox,
-  markCompleted,
-  moduleProgress,
   classroom,
   setClassroom,
-  isModuleDone,
   ENDPOINT,
 }) {
   // For topic view -> show actions in a top bar
   const { setModalStatus } = useModalContext();
   const [lesson, setLesson] = useState();
+
 
   useEffect(() => {
     if (classroom) setLesson(classroom.lessons.find((l) => l.id == lessonId));
@@ -49,10 +47,9 @@ export default function TeacherMainPanel({
             lessonId={lessonId}
             activeTab={activeTab}
             activeTopic={activeTopic}
+            classroom={classroom}
+            setClassroom= {setClassroom}
             activeModule={activeModule}
-            markCompleted={markCompleted}
-            moduleProgress={moduleProgress}
-            isModuleDone={isModuleDone}
             ENDPOINT={ENDPOINT}
           />
         </div>
@@ -151,11 +148,9 @@ export default function TeacherMainPanel({
           <MainPanel
             lessonId={lessonId}
             activeTab={activeTab}
+            classroom={classroom}
             activeTopic={activeTopic}
             activeModule={activeModule}
-            markCompleted={markCompleted}
-            moduleProgress={moduleProgress}
-            isModuleDone={isModuleDone}
             ENDPOINT={ENDPOINT}
           />
         </div>
@@ -171,9 +166,6 @@ export default function TeacherMainPanel({
         activeTab={activeTab}
         activeTopic={activeTopic}
         activeModule={activeModule}
-        markCompleted={markCompleted}
-        moduleProgress={moduleProgress}
-        isModuleDone={isModuleDone}
         ENDPOINT={ENDPOINT}
         classroom={classroom}
       />

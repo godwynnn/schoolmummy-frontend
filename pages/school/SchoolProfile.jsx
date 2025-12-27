@@ -18,7 +18,7 @@ export default function SchoolProfile() {
   const { setModalStatus } = useModalContext();
   const { setSchools } = useSchoolsContext();
 
-  const { setIsLoading, isLoading } = useLoadingContext();
+  const { setIsLoading } = useLoadingContext();
 
   const { setConfirmStatus } = useConfirmContext();
   const navigate = useNavigate();

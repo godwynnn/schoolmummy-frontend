@@ -1,11 +1,11 @@
 import { Card } from "flowbite-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Button from "../../../../../components/Button";
-import CircularLoading from "../../../../../components/CircularLoading";
-import { useLoadingContext } from "../../../../../contexts/LoadingContext";
-import { useModalContext } from "../../../../../contexts/ModalContext";
-import CreateTopic from "../../CreateTopic";
+import Button from "../../../../components/Button";
+import CircularLoading from "../../../../components/CircularLoading";
+import { useLoadingContext } from "../../../../contexts/LoadingContext";
+import { useModalContext } from "../../../../contexts/ModalContext";
+import CreateTopic from "../CreateTopic";
 
 export default function TeacherTopicsList({ classroom, setClassroom }) {
   const [topics, setTopics] = useState(classroom.lesson.topics);

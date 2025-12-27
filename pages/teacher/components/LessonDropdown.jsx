@@ -12,6 +12,7 @@ export default function LessonsDropdown({
   classProfile,
   lessons,
   setLessonId,
+  setLessons,
   isAdmin,
 }) {
   const { setModalStatus } = useModalContext();
@@ -42,7 +43,7 @@ export default function LessonsDropdown({
                         lessons.map((lesson) => (
                           <li
                             onClick={() => {
-                              setLessonId(lesson.id);
+                              setLessonId(lesson);
                               setActiveLessonTitle(lesson.title);
                               close();
                             }}
@@ -72,6 +73,7 @@ export default function LessonsDropdown({
                           isOpen: true,
                           content: (
                             <LessonForm
+                              setLessons={setLessons}
                               classProfile={classProfile}
                               schoolProfile={schoolProfile}
                               setSchoolProfile={setSchoolProfile}

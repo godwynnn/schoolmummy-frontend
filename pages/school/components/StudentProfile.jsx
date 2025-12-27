@@ -43,6 +43,7 @@ function StudentProfile({ studentProfile }) {
     });
   };
 
+
   return (
     <>
       <div className="w-full">
@@ -71,9 +72,9 @@ function StudentProfile({ studentProfile }) {
               {studentProfile?.user?.last_name}
             </h2>
             <p className="text-gray-600 text-sm">
-              {studentProfile.class_profile.school_class.name}{" "}
-              {studentProfile.department.name &&
-                `- ${studentProfile.department.name}`}
+              {studentProfile.class_profile?.school_class?.name}{" "}
+              {studentProfile.department?.name &&
+                `- ${studentProfile.department?.name}`}
             </p>
           </div>
         </div>

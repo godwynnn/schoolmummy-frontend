@@ -1,20 +1,20 @@
 // TeacherLesson.jsx
 import { useEffect, useState } from "react";
 import { ENDPOINT } from "../../../../utils/env";
-import { submitRequest } from "../../../../utils/submitRequest";
 
 import AttachmentLightbox from "../../../../components/AttachmentLightbox";
 import CircularLoading from "../../../../components/CircularLoading";
+import MediaForm from "../../../../components/MediaForm";
 import { useModalContext } from "../../../../contexts/ModalContext";
 import groupModules from "../../../../utils/groupModules";
-import MediaForm from "../../components/MediaForm";
 import ModuleForm from "../../components/ModuleForm";
 import Sidebar from "../../components/Sidebar"; // same Sidebar used by StudentLesson
-import TeacherMainPanel from "../../components/TeacherMainPanel"; // below
 import TopicForm from "../../components/TopicForm";
+import TeacherMainPanel from "../../school/lesson/components/TeacherMainPanel"; // below
 
 export default function TeacherLesson({
   schoolProfile,
+  setLessons,
   classProfile,
   setSchoolProfile,
   lesson,
@@ -73,42 +73,8 @@ export default function TeacherLesson({
     setActiveTab("overview");
     setActiveTopic(null);
     setActiveModule(null);
-    fetchProfile();
   }, [lesson]);
 
-  const fetchProfile = () => {
-    submitRequest({
-      url: "/classroom/profile",
-      method: "GET",
-      params: { classroom_id: classroomId },
-      setIsLoading,
-      onSuccess: (res) => setProfile(res.profile),
-      onError: () => {},
-    });
-  };
-
-  /* Completion helpers - reuse existing endpoint */
-  const markCompleted = (moduleId) => {
-    submitRequest({
-      url: "/classroom/mark-module-completed",
-      method: "POST",
-      data: { classroom_id: classroomId, module_id: moduleId },
-      setIsLoading,
-      onSuccess: (res) => setProfile(res.profile),
-      onError: () => {},
-    });
-  };
-
-  const isModuleDone = (moduleId) =>
-    profile?.completed_modules?.some((m) => m.id === moduleId);
-
-  const moduleProgress = () => {
-    if (!profile || !topics.length) return 0;
-    const allModules = topics.flatMap((t) => t.modules || []);
-    if (!allModules.length) return 0;
-    const completed = allModules.filter((m) => isModuleDone(m.id)).length;
-    return Math.round((completed / allModules.length) * 100);
-  };
 
   // Sidebar handlers - same shape as StudentLesson
   function toggleTopicCollapse(topicId) {
@@ -230,6 +196,7 @@ export default function TeacherLesson({
             lesson = {lesson}
             lessons={lessons}
             setLesson = {setLesson}
+            setLessons = {setLessons}
             schoolProfile={schoolProfile}
             setSchoolProfile={setSchoolProfile}
             topics={topics}
@@ -266,7 +233,6 @@ export default function TeacherLesson({
               onManageFiles={openTopicMediaModal}
               showLightbox={showLightbox}
               markCompleted={markCompleted}
-              moduleProgress={moduleProgress}
               isModuleDone={isModuleDone}
               ENDPOINT={ENDPOINT}
             />

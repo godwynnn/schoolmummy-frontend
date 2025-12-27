@@ -1,11 +1,11 @@
-// TeacherMainPanel.jsx
+// StudentMainPanel.jsx
 import { Dropdown, DropdownItem } from "flowbite-react";
 import { Delete, File, FilePlus2, MoreVertical } from "lucide-react";
 import { useOutletContext } from "react-router-dom";
-import { useModalContext } from "../../../contexts/ModalContext";
+import MediaForm from "../../../../../components/MediaForm";
+import { useModalContext } from "../../../../../contexts/ModalContext";
+import ModuleForm from "../../../components/ModuleForm";
 import MainPanel from "./MainPanel"; // reuse student MainPanel for content rendering
-import MediaForm from "./MediaForm";
-import ModuleForm from "./ModuleForm";
 
 /**
  * Props:
@@ -15,7 +15,7 @@ import ModuleForm from "./ModuleForm";
  * - showLightbox(fileUrl)
  * - markCompleted, moduleProgress, isModuleDone, ENDPOINT
  */
-export default function TeacherMainPanel({
+export default function StudentMainPanel({
   lessonId,
   activeTab,
   activeTopic,

@@ -7,7 +7,7 @@ import {
 } from "@material-tailwind/react";
 import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { useLocation, useNavigate, useOutletContext } from "react-router-dom";
+import { useOutletContext } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { submitRequest } from "../../utils/submitRequest";
@@ -15,21 +15,18 @@ import AttendanceRecords from "./components/AttendanceRecords";
 import SchoolAttendanceSettings from "./components/SchoolAttendanceSettings";
 
 export default function ManageSchoolAttendance() {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState("");
+  const [activeTab, setActiveTab] = useState("records");
   const { school } = useOutletContext();
 
   // ✅ Shared states (lifted)
   const [records, setRecords] = useState([]);
   const [pagination, setPagination] = useState(null);
   const [dateRange, setDateRange] = useState({ start: "", end: "" });
-  const {isLoading, setIsLoading} = useLoadingContext();
+  const { isLoading, setIsLoading } = useLoadingContext();
 
   // ✅ Attendance fetcher
   const fetchRecords = useCallback(
     (page = 1) => {
-
       submitRequest({
         url: "/academy/school-attendances",
         method: "GET",
@@ -45,7 +42,8 @@ export default function ManageSchoolAttendance() {
           setPagination(res?.pagination || {});
         },
         onError: (res) => {
-          toast.error(res.error || "Failed to load records")},
+          toast.error(res.error || "Failed to load records");
+        },
       });
     },
     [dateRange]
@@ -80,33 +78,15 @@ export default function ManageSchoolAttendance() {
     {
       label: "Settings",
       value: "settings",
-      content: (
-        <SchoolAttendanceSettings
-          school={school}
-        />
-      ),
+      content: <SchoolAttendanceSettings school={school} />,
     },
   ];
 
   const handleTabClick = (value) => {
     if (value === activeTab) return;
     setActiveTab(value);
-    navigate(`?tab=${value}`, { replace: false });
   };
 
-  // ✅ Manage tab from query
-  useEffect(() => {
-    if (!tabs.length) return;
-    const query = new URLSearchParams(location.search);
-    const tabFromUrl = query.get("tab");
-    const validValues = tabs.map((d) => d.value);
-    const first = validValues[0];
-    const selected = validValues.includes(tabFromUrl) ? tabFromUrl : first;
-    setActiveTab(selected);
-    if (tabFromUrl !== selected) {
-      navigate(`?tab=${selected}`, { replace: true });
-    }
-  }, [location.search, navigate]);
 
   // ✅ Loading states
   if (school == null || school == null)

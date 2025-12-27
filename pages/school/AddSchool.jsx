@@ -13,9 +13,9 @@ import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 import AddEditSchoolForm from "./components/AddEditSchoolForm";
 
-function AddSchool() {
+function AddSchool({setSchools}) {
   const { user } = useUserContext();
-  const { schools, setSchools, getSchools } = useSchoolsContext();
+  const { schools } = useSchoolsContext();
   const navigate = useNavigate();
   const { setModalStatus } = useModalContext();
 
@@ -40,8 +40,7 @@ function AddSchool() {
 
         if (response["status"] == "success") {
           toast.success("School added")
-          // setSchools((_) => response.profiles);
-          getSchools()
+          setSchools(response.profiles);
           setModalStatus(false);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

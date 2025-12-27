@@ -18,6 +18,7 @@ import TakeMockTest from "../pages/students/mock/TakeMockTest";
 import Report from "../pages/students/Report";
 import Reports from "../pages/students/Reports";
 import StudentAssignmentDetails from "../pages/students/school/assignment/StudentAssignmentDetails";
+import Study from "../pages/students/school/lesson/Study";
 import School from "../pages/students/school/School";
 import SchoolInvitation from "../pages/students/school/schoolInvitation";
 import Schools from "../pages/students/school/Schools";
@@ -46,6 +47,7 @@ const StudentRoutes = (
           <Route path="assignment">
             <Route path=":asid" element={<StudentAssignmentDetails />} />
           </Route>
+          <Route path="study"  element={<Study />}/>
           <Route path="tests">
             <Route index element={<TestList />} />
             <Route path=":id">

@@ -50,7 +50,7 @@ export default function SchoolInvitation() {
         setSchools(response.profiles);
 
         if (response.is_accepted) {
-          navigate(`/school/${invitation.school.id}`);
+          navigate(`/student-area/schools/${invitation.school.id}`);
         } else {
           navigate(`/`);
         }

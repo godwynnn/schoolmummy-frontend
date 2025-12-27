@@ -11,7 +11,7 @@ import SchoolCard from "./components/SchoolCard";
 
 function Schools() {
   const { user } = useUserContext();
-  const { schools } = useSchoolsContext();
+  const { schools, setSchools } = useSchoolsContext();
   const { plan } = usePlanContext();
   const { setModalStatus } = useModalContext();
 
@@ -70,7 +70,7 @@ function Schools() {
                   onClick={() =>
                     setModalStatus(() => ({
                       isOpen: true,
-                      content: <AddSchool />,
+                      content: <AddSchool setSchools={setSchools} />,
                       title: `Add School`,
                     }))
                   }
