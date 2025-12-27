@@ -1,15 +1,21 @@
 // src/pages/cbt/CreateClassTest.jsx
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate, useOutletContext, useParams } from "react-router-dom";
+import toast from "react-hot-toast";
+import {
+  useLocation,
+  useNavigate,
+  useOutletContext,
+  useParams,
+} from "react-router-dom";
+import Button from "../../../../components/Button";
 import Input from "../../../../components/Input";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { submitRequest } from "../../../../utils/submitRequest";
-import toastMessage from "../../../../utils/toast";
 
 const CreateClassTest = () => {
   // const { schools } = useSchoolsContext();,
-    const { classroom } = useOutletContext();
+  const { classroom } = useOutletContext();
   const { setIsLoading } = useLoadingContext();
   const navigate = useNavigate();
   const location = useLocation();
@@ -22,44 +28,22 @@ const CreateClassTest = () => {
   const classId = params.clid;
 
   const [form, setForm] = useState({
-    // title: "",
-    // school: "",
-    // campus: "",
+    title: "",
     classroom: classroom.id,
-    // topics:"",
-    // generate_by_ai: "",
-    score:1,
+    description: "",
+    score: 1,
     duration: 60,
     no_of_options_per_questions: 4,
-    application_deadline: "",
     competition_date: "",
-
   });
-
-
 
   // ✅ Enable or disable submit button
   useEffect(() => {
-    console.log(form)
-     const {...rest } = form;   // 🚫 exclude academic_cycle
+    const { ...rest } = form; // 🚫 exclude academic_cycle
     const hasEmpty = Object.values(rest).some((val) => val === "");
     setBtnStatus(hasEmpty);
   }, [form]);
-
-  // ✅ Update campus list based on selected school
-  // useEffect(() => {
-  //   if (form.school) {
-  //     const campus =
-  //       schools.find((s) => s.id === form.school)?.campuses || [];
-  //     setCampusOptions(campus.map((c) => ({ title: c.name, value: c.id })));
-  //   } else {
-  //     setCampusOptions([]);
-  //   }
-  // }, [form.school, schools]);
-
-
-
-  // ✅ Submit handler
+  
   const submitAddTestForm = (e) => {
     e.preventDefault();
     setIsLoading(true);
@@ -77,38 +61,19 @@ const CreateClassTest = () => {
         if (response.status === "success") {
           const createdTest = response.test;
 
-
           // ✅ Success feedback
-          toastMessage("success", response.message || "test created sucessfully");
-          // setSnackBarContext({
-          //   isOpen: true,
-          //   message: `"${createdTest.title}" created successfully!`,
-          // });
+          toast.success("Test created sucessfully");
 
-          // ✅ Reset form
-          setForm({
-            score:0,
-            duration: 60,
-            no_of_options_per_questions: 4,
-            application_deadline: "",
-            competition_date: "",
-          });
-
-          // ✅ Trigger dashboard refresh if callback exists
-          if (onCreated) {
-            onCreated(createdTest);
-          }
-          // ✅ Navigate back to CBT home (dashboard)
-          navigate(`/teacher-workspace/classrooms/${classId}/manage/tests/${response.data.id}`, 
-            { state: { refresh: true } });
+          navigate(
+            `/teacher-workspace/classrooms/${classId}/manage/tests/${response.data.id}`,
+            { state: { refresh: true } }
+          );
         } else {
-          toastMessage("error", response.error || "Failed to create test.");
+          toast.error(response.error || "Failed to create test.");
         }
       },
-      onError: (error) => {
-        toastMessage("error", error.error || "Error creating test.");
-        setIsLoading(false);
-        setLoading(false);
+      onError: (res) => {
+        toast.error(res.error || "Error creating test.");
       },
     });
   };
@@ -127,17 +92,18 @@ const CreateClassTest = () => {
       </h2>
 
       <form onSubmit={submitAddTestForm} className="space-y-4">
-
         <Input
-          type="number"
-          min="2"
-          max="6"
-          label="Number of Options per Question"
-          name="no_of_options_per_questions"
-          value={form.no_of_options_per_questions}
-          onChange={(val) =>
-            setForm((p) => ({ ...p, no_of_options_per_questions: val }))
-          }
+          label="Title"
+          name="title"
+          value={form.title}
+          onChange={(val) => setForm((p) => ({ ...p, title: val }))}
+          required
+        />
+        <Input
+          label="Description"
+          name="description"
+          value={form.description}
+          onChange={(val) => setForm((p) => ({ ...p, description: val }))}
           required
         />
 
@@ -159,43 +125,27 @@ const CreateClassTest = () => {
           label="Score per Question"
           name="no_of_score_per_question"
           value={form.score}
-          onChange={(val) =>
-            setForm((p) => ({ ...p, score: val }))
-          }
+          onChange={(val) => setForm((p) => ({ ...p, score: val }))}
           required
         />
 
-
         <Input
           type="datetime-local"
-          label="Competition Date and Time"
+          label="Test Date and Time"
           name="competition_date"
           value={form.competition_date}
-          onChange={(val) =>
-            setForm((p) => ({ ...p, competition_date: val }))
-          }
-          required
-        />
-
-        <Input
-          type="datetime-local"
-          label="Application Deadline"
-          name="application_deadline"
-          value={form.application_deadline}
-          onChange={(val) =>
-            setForm((p) => ({ ...p, application_deadline: val }))
-          }
+          onChange={(val) => setForm((p) => ({ ...p, competition_date: val }))}
           required
         />
 
         <div className="flex justify-center pt-4">
-          <button
+          <Button
             type="submit"
+            text={"Create Test"}
+            isLoading={loading}
             disabled={btnDisabled || loading}
             className="px-5 py-2 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition-all disabled:opacity-60"
-          >
-            {loading ? "Creating..." : "Create Test"}
-          </button>
+          />
         </div>
       </form>
     </motion.div>
@@ -203,4 +153,3 @@ const CreateClassTest = () => {
 };
 
 export default CreateClassTest;
-

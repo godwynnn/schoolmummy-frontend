@@ -1,26 +1,64 @@
 // src/pages/cbt/CreatorTestDetails/TestSettings.jsx
-import { useEffect, useState } from "react";
+import { Pen } from "lucide-react";
+import { useState } from "react";
 import { toast } from "react-hot-toast";
-import CustomSelect from "../../../../components/CustomSelect";
+import Button from "../../../../components/Button";
 import Input from "../../../../components/Input";
+import { useLoadingContext } from "../../../../contexts/LoadingContext";
+import { submitRequest } from "../../../../utils/submitRequest";
 
-const TestSettings = ({ test, onUpdate, onDelete }) => {
-  const [form, setForm] = useState(test || {});
+const TestSettings = ({ test, setTest }) => {
+  const [form, setForm] = useState({
+    test_id: test.id,
+    title: test.title || "",
+    description: test.description || "",
+    no_of_options_per_questions: test.no_of_options_per_questions || 4,
+  });
   const [editing, setEditing] = useState(false);
-
-  useEffect(() => {
-    setForm(test || {});
-  }, [test]);
+  const { setIsLoading } = useLoadingContext();
 
   const handleChange = (name, value) => {
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const submitEditTestForm = (e) => {
     e.preventDefault();
-    onUpdate(form);
-    toast.success("✅ Test settings updated!");
-    setEditing(false);
+    submitRequest({
+      url: "/cbt/classroom/tests",
+      method: "PUT",
+      data: form,
+      setIsLoading,
+      onSuccess: (response) => {
+        if (response.status === "success") {
+          setTest(response.data)
+          toast.success("Test updated sucessfully");
+        } else {
+          toast.error(response.error || "Failed to create test.");
+        }
+      },
+      onError: (res) => {
+        toast.error(res.error || "Error creating test.");
+      },
+    });
+  };
+  const deleteTest = (e) => {
+    e.preventDefault();
+    submitRequest({
+      url: "/cbt/classroom/tests",
+      method: "DELETE",
+      data: form,
+      setIsLoading,
+      onSuccess: (response) => {
+        if (response.status === "success") {
+          toast.success("Test updated sucessfully");
+        } else {
+          toast.error(response.error || "Failed to create test.");
+        }
+      },
+      onError: (res) => {
+        toast.error(res.error || "Error creating test.");
+      },
+    });
   };
 
   const handleDelete = () => {
@@ -33,106 +71,54 @@ const TestSettings = ({ test, onUpdate, onDelete }) => {
   return (
     <div className="p-4 sm:p-6 bg-white rounded-2xl shadow-md max-w-3xl mx-auto w-full">
       <h2 className="text-lg sm:text-xl font-semibold text-gray-800 mb-4 text-center sm:text-left">
-        ⚙️ Test Settings
+        Test Settings
       </h2>
 
       {!editing ? (
         <>
           <div className="space-y-2 sm:space-y-3 text-sm sm:text-base text-gray-700">
-            <p><span className="font-medium">Title:</span> {form.title || "—"}</p>
-            <p><span className="font-medium">School:</span> {form.school.name || "—"}</p>
-            <p><span className="font-medium">Campus:</span> {form.campus.name || "—"}</p>
-            <p><span className="font-medium">Class:</span> {form.school_class.name || "—"}</p>
-            <p><span className="font-medium">Subject:</span> {form.subject.name || "—"}</p>
-            <p><span className="font-medium">Test Type:</span> {form.test_type.name || "—"}</p>
-            <p><span className="font-medium">Options per Question:</span> {form.no_of_options_per_questions || "—"}</p>
+            <p>
+              <span className="font-medium">Title:</span> {test.title || "—"}
+            </p>
+            <p>
+              <span className="font-medium">Description:</span>{" "}
+              {test.description || "—"}
+            </p>
+            <p>
+              <span className="font-medium">Options per Question:</span>{" "}
+              {test.no_of_options_per_questions || "—"}
+            </p>
           </div>
 
           <div className="flex flex-col sm:flex-row justify-end gap-3 mt-6">
-            <button
+            <Button
               onClick={() => setEditing(true)}
-              className="w-full sm:w-auto px-4 py-2 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition-all"
-            >
-              Edit Test
-            </button>
-            <button
-              onClick={handleDelete}
-              className="w-full sm:w-auto px-4 py-2 bg-red-500 text-white rounded-xl hover:bg-red-600 transition-all"
-            >
-              Delete Test
-            </button>
+              Icon={Pen}
+              text={"Edit Test"}
+            />
+
+            <Button color="red" onClick={deleteTest} text={"Delete Test"} />
           </div>
         </>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5 mt-2 sm:mt-3">
+        <form
+          onSubmit={submitEditTestForm}
+          className="space-y-4 sm:space-y-5 mt-2 sm:mt-3"
+        >
           <Input
             label="Title"
             name="title"
             value={form.title || ""}
             onChange={(val) => handleChange("title", val)}
-            placeholder="e.g. Basic 5"
+            placeholder="e.g. JavaScript First Test"
             required
           />
-
           <Input
-            label="School"
-            name="school"
-            value={form.school.name || ""}
-            onChange={(val) => handleChange("school", val)}
-            placeholder="Enter school name"
-            required
-          />
-
-          <Input
-            label="Campus"
-            name="campus"
-            value={form.campus.name || ""}
-            onChange={(val) => handleChange("campus", val)}
-            placeholder="e.g. Main Campus"
-            required
-          />
-
-          <Input
-            label="Class"
-            name="className"
-            value={form.className || ""}
-            onChange={(val) => handleChange("className", val)}
-            placeholder="e.g. Primary 5"
-            required
-          />
-
-          <Input
-            label="Subject"
-            name="subject"
-            value={form.subject.name || ""}
-            onChange={(val) => handleChange("subject", val)}
-            placeholder="e.g. Mathematics"
-            required
-          />
-
-          <CustomSelect
-            label="Test Type"
-            name="testType"
-            value={form.test_type.name || ""}
-            onChange={(val) => handleChange("testType", val)}
-            options={[
-              { title: "Class Test", value: "class" },
-              { title: "Mid Term Exam", value: "midterm" },
-              { title: "Final Exam", value: "final" },
-            ]}
-            required
-          />
-
-          <CustomSelect
-            label="Exam Type"
-            name="examType"
-            value={form.examType || ""}
-            onChange={(val) => handleChange("examType", val)}
-            options={[
-              { title: "Objective (MCQ)", value: "objective" },
-              { title: "Theory", value: "theory" },
-              { title: "Mixed", value: "mixed" },
-            ]}
+            label="Description"
+            name="description"
+            value={form.description || ""}
+            onChange={(val) => handleChange("description", val)}
+            placeholder="Describe this exam"
             required
           />
 
@@ -148,19 +134,14 @@ const TestSettings = ({ test, onUpdate, onDelete }) => {
           />
 
           <div className="flex flex-col sm:flex-row justify-end gap-3 pt-4">
-            <button
+            <Button
               type="button"
+              color="gray"
               onClick={() => setEditing(false)}
-              className="w-full sm:w-auto px-4 py-2 bg-gray-300 text-gray-700 rounded-xl hover:bg-gray-400 transition-all"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="w-full sm:w-auto px-4 py-2 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition-all"
-            >
-              Save Changes
-            </button>
+              text={"Cancel"}
+            />
+
+            <Button type="submit" text={"Save changes"} />
           </div>
         </form>
       )}

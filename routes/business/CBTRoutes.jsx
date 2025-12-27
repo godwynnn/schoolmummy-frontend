@@ -9,8 +9,8 @@ import TestForm from "../../pages/teacher/classroom/cbt/components/TestForm";
 import CreateClassTest from "../../pages/teacher/classroom/cbt/CreateClassTest";
 import CreateCompetitionTest from "../../pages/teacher/classroom/cbt/CreateCompetitionTest";
 import CreatorTestDetails from "../../pages/teacher/classroom/cbt/CreatorTestDetails";
+import ManageTests from "../../pages/teacher/classroom/cbt/ManageTests";
 import PreviewTest from "../../pages/teacher/classroom/cbt/PreviewTest";
-import ManageTests from "../../pages/teacher/classroom/cbt/teacher/ManageTests";
 
 // ✅ Inline wrapper so navigation works inside routes
 function TestFormWithNav() {

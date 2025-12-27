@@ -9,7 +9,7 @@ export default function AIQuestionForm({ test, setQuestions }) {
   const [isGenerating, setIsGenerating] = useState(false);
   const [aiForm, setAiForm] = useState({
     topics: [],
-    description: "",
+    description: test.description || "",
     numQuestions: 1,
   });
 
@@ -58,7 +58,7 @@ export default function AIQuestionForm({ test, setQuestions }) {
           if (response.status === "success") {
             // setMode("default");
             toast.success(`${aiForm.numQuestions} AI questions generated`);
-            setQuestions(response.data);
+            setQuestions((prev)=>[...prev, ...response.data]);
             setModalStatus(false);
           }
         },
