@@ -1,9 +1,11 @@
 import Button from "../../components/Button";
 import LargeOverviewCard from "../../components/LargeOverviewCard";
+import { useModalContext } from "../../contexts/ModalContext";
 import AddStudent from "./AddStudent";
 import InviteTeacher from "./InviteTeacher";
 
-export default function SchoolOverview({ school }) {
+export default function SchoolOverview({ school, getSchool }) {
+  const {setModalStatus} = useModalContext()
   return (
     <div>
       <div className="flex-1 grid border-gray-200 md:grid-cols-2 gap-5 p-2">
@@ -16,22 +18,16 @@ export default function SchoolOverview({ school }) {
               : false
           }
           Button={
-            !school?.student_school_profiles?.length ? (
+            !school?.student_school_profiles?.length && (
               <Button
                 onClick={() =>
                   setModalStatus(() => ({
                     isOpen: true,
-                    content: <AddStudent school={school} />,
+                    content: <AddStudent school={school} getSchool={getSchool} />,
                     title: "Add Student",
                   }))
                 }
                 text={"Add student"}
-              />
-            ) : (
-              <Button
-                size="sm"
-                to={`/business/schools/${school?.id}/students`}
-                text={"View students"}
               />
             )
           }
@@ -45,7 +41,7 @@ export default function SchoolOverview({ school }) {
               : false
           }
           Button={
-            !school?.teacher_school_profiles?.length ? (
+            !school?.teacher_school_profiles?.length && (
               <Button
                 onClick={() =>
                   setModalStatus(() => ({
@@ -56,12 +52,6 @@ export default function SchoolOverview({ school }) {
                 }
                 className=""
                 text={"Invite Teacher"}
-              />
-            ) : (
-              <Button
-                size="sm"
-                to={`/business/schools/${school?.id}/teachers`}
-                text={"View teachers"}
               />
             )
           }

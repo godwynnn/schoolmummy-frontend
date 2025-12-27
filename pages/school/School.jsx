@@ -66,7 +66,7 @@ function School() {
         label: "Overview",
         value: "overview",
         icon: ChartColumn,
-        content: <SchoolOverview school={school} />,
+        content: <SchoolOverview school={school} getSchool={getSchool}/>,
       },
       {
         label: "Students",

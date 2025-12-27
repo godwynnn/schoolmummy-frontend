@@ -16,7 +16,6 @@ import InviteStudent from "./components/InviteStudent";
 
 function AddStudent({ school, campus, getSchool }) {
   const {setModalStatus} = useModalContext()
-
   const [AddStudentForm, setAddStudentForm] = useState({
     first_name: "",
     last_name: "",
@@ -62,7 +61,7 @@ function AddStudent({ school, campus, getSchool }) {
     let emptyFields = 0;
     Object.entries(AddStudentForm).forEach((entry) => {
       const [key, value] = entry;
-      if (!value) {
+      if (!value && key ) {
         emptyFields++;
       }
     });

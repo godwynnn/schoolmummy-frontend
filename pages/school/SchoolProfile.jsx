@@ -3,6 +3,7 @@ import toast from "react-hot-toast";
 import { useNavigate, useOutletContext } from "react-router-dom";
 import Button from "../../components/Button";
 import InfoCard from "../../components/InfoCard";
+import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
@@ -15,6 +16,7 @@ import UploadSchoolLogo from "./UploadSchoolLogo";
 export default function SchoolProfile() {
   const { school, getSchool } = useOutletContext();
   const { setModalStatus } = useModalContext();
+  const { setSchools } = useSchoolsContext();
 
   const { setIsLoading, isLoading } = useLoadingContext();
 
@@ -31,6 +33,7 @@ export default function SchoolProfile() {
       onSuccess: (response) => {
         if (response["status"] == "success") {
           toast.success("School removed");
+          setSchools(response.profiles)
           navigate(`/business/schools`);
         } else if (response["status"] == "error") {
           toast.error(response["error"]);
