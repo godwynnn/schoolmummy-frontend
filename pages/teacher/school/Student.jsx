@@ -54,7 +54,7 @@ function Student() {
         url: "/teacher/school/class/student/reports",
         params: {
           school_id: studentProfile.school.id,
-          school_class_id: studentProfile.class_profile.school_class.id,
+          school_class_id: studentProfile.class_profile?.school_class?.id,
           student_id: studentProfile.user.id,
         },
         method: "GET",

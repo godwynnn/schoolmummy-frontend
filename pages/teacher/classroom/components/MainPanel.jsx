@@ -1,5 +1,4 @@
 // MainPanel.jsx
-import { Check } from "lucide-react";
 import { useEffect, useState } from "react";
 import MediaGrid from "../../../../components/MediaGrid";
 import { useUserContext } from "../../../../contexts/UserContext";
@@ -9,10 +8,7 @@ export default function MainPanel({
   activeTab,
   activeTopic,
   activeModule,
-  markCompleted,
   classroom,
-  moduleProgress,
-  isModuleDone,
   ENDPOINT,
 }) {
   const { user } = useUserContext();
@@ -76,7 +72,6 @@ export default function MainPanel({
   }
 
   if (activeTab === "module" && activeModule) {
-    const moduleCompleted = isModuleDone(activeModule.id); // ✅ call function
 
     return (
       <div className="max-w-3xl mx-auto">
@@ -120,20 +115,6 @@ export default function MainPanel({
           </section>
         )}
 
-        {classroom.user.id !== user.id && (
-          <button
-            onClick={() => markCompleted(activeModule.id)}
-            disabled={moduleCompleted} // ✅ disables if already completed
-            className={`w-full mt-4 rounded-lg py-3 font-semibold flex items-center justify-center gap-2
-            ${
-              moduleCompleted
-                ? "bg-gray-400 cursor-not-allowed text-gray-200"
-                : "bg-teal-600 hover:bg-teal-700 text-white"
-            }`}
-          >
-            <Check /> {moduleCompleted ? "Completed" : "Mark as complete"}
-          </button>
-        )}
       </div>
     );
   }

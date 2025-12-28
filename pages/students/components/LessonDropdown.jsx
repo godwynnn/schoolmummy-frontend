@@ -1,15 +1,14 @@
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
-import { Book, ChevronDown, PlusCircleIcon } from "lucide-react";
+import { Book, ChevronDown } from "lucide-react";
 import { useState } from "react";
-import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
 import { useModalContext } from "../../../contexts/ModalContext";
-import LessonForm from "./LessonForm";
 
 export default function LessonsDropdown({
   classroom,
   setClassroom,
   setLesson,
+  lessons,
   isAdmin,
 }) {
   const { setModalStatus } = useModalContext();
@@ -33,12 +32,12 @@ export default function LessonsDropdown({
                 <p className="text-xs font-semibold text-gray-600">Lessons</p>
                 <div className="mt-5">
                   <ul>
-                    {classroom.lessons != null ? (
-                      classroom.lessons.length ? (
-                        classroom.lessons.map((lesson) => (
+                    {lessons != null ? (
+                      lessons.length ? (
+                        lessons.map((lesson) => (
                           <li
                             onClick={() => {
-                              setLesson(lesson.id);
+                              setLesson(lesson);
                               setActiveLessonTitle(lesson.title);
                               close();
                             }}
@@ -59,28 +58,7 @@ export default function LessonsDropdown({
                       <CircularLoading />
                     )}
                   </ul>
-                  {
-                    isAdmin && 
-                  <div className="mt-5">
-                    <Button
-                      fullWidth
-                      onClick={() =>
-                        setModalStatus(() => ({
-                          isOpen: true,
-                          content: (
-                            <LessonForm
-                              classroom={classroom}
-                              setClassroom={setClassroom}
-                            />
-                          ),
-                          title: "Add Lesson",
-                        }))
-                      }
-                      text={"Add Lesson"}
-                      Icon={PlusCircleIcon}
-                    />
-                  </div>
-                  }
+                
                 </div>
               </div>
             </div>

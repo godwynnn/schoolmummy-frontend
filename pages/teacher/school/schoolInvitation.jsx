@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
-import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
 import NotFound from "../../../components/NotFound";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useUserContext } from "../../../contexts/UserContext";
-import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
+import { useSchoolsContext } from "../../../contexts/business/schools/schoolsContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
@@ -23,6 +22,7 @@ export default function SchoolInvitation() {
 
   // Fetch invitation details
   useEffect(() => {
+    if(!invitationId || invitation != null) return
     submitRequest({
       url: "/teacher/school/invite",
       method: "GET",
@@ -32,11 +32,10 @@ export default function SchoolInvitation() {
         setInvitation(response.invitation);
       },
       onError: (res) => {
-        toast.error(res?.error || "Failed to load invitation");
         setInvitation(false);
       },
     });
-  }, [invitationId, setIsLoading]);
+  }, [invitationId]);
 
   // Accept/reject invitation
   const submitSchoolInvitationAction = (action) => {

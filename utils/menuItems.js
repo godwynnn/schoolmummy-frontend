@@ -9,6 +9,7 @@ import {
   Home,
   LayoutDashboard,
   MessageCircle,
+  MessagesSquare,
   School2,
   User2,
   UserStar,
@@ -24,9 +25,11 @@ export const menuItems = (group) => {
       { title: "Teacher workspace", icon: UserStar, to: "/teacher-workspace/dashboard" },
       { title: "Business tools", icon: ChartBar, to: "/business-dashboard" },
       { title: "Attendance", icon: Footprints, to: "/attendance" },
+      { title: "Community", icon: MessagesSquare, to: "/community" },
       { title: "Games for kids", icon: Gamepad2, to: "/games" },
       { title: "Jobs", icon: Briefcase, to: "/job/market" },
       { title: "Feedback", icon: MessageCircle, to: "/feedback" },
+
     ];
   } 
   else if (group === "student") {
@@ -53,15 +56,9 @@ export const menuItems = (group) => {
     return [
       // { title: "Learn", icon: BrainCircuit, to: "/" },
       { title: "Home", tag: "business", icon: Home, to: "/business-dashboard" },
-      // { title: "Reports", icon: BarChart3, to: "/reports" },
       { title: "Classrooms", icon: Video, to: "/teacher-workspace/classrooms" },
-      // { title: "Community", icon: MessageSquare, to: "/community" },
-
-      // { title: "CBT", icon: ClipboardList, to: "/business/cbt" },
       { title: "Jobs", icon: Briefcase, to: "/business/job/market" },
-      // { title: "Business tools", icon: ChartBar, to: "/cbt" },
       { title: "Manage Schools", icon: Building2, to: "/business/schools" },
-      { title: "Attendance", icon: Footprints, to: "/business/attendance" },
       { title: "Feedback", icon: MessageCircle, to: "/business/feedback" },
     ];
   }

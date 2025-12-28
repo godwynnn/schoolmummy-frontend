@@ -18,13 +18,16 @@ import ModuleForm from "./ModuleForm";
 import TopicForm from "./TopicForm";
 
 export default function TopicItem({
-    lesson,
+  lesson,
+  setLesson,
   classroom,
   setClassroom,
+  activeModule,
   topic,
   topicProgress,
   onSelectTopic,
   groupModules,
+  onSelectModule,
   collapsedTopics,
   onToggleTopic,
   activeTopic,
@@ -35,7 +38,7 @@ export default function TopicItem({
   const { setConfirmStatus } = useConfirmContext();
   const topicOpen = !collapsedTopics[topic.id]; // default collapsed
   const isTopicActive = activeTopic?.id === topic.id;
-  const {setIsLoading} = useLoadingContext()
+  const { setIsLoading } = useLoadingContext();
   const { user } = useUserContext();
   const groups = groupModules(topic.modules || []);
   const progress =
@@ -141,6 +144,7 @@ export default function TopicItem({
                     content: (
                       <ModuleForm
                         classroom={classroom}
+                        setLesson={setLesson}
                         topic={topic}
                         setClassroom={setClassroom}
                       />
@@ -203,24 +207,6 @@ export default function TopicItem({
             </Dropdown>
           </div>
         </div>
-
-        {classroom.user.id != user.id && (
-          <div>
-            {progress > 0 && (
-              <div className="flex items-center">
-                <div className="w-full bg-gray-200 h-1 rounded-full mt-1">
-                  <div
-                    className="bg-teal-600 h-1 rounded-full"
-                    style={{ width: `${progress}%` }}
-                  ></div>
-                </div>
-                <span className="text-[6px] font-medium w-5 h-5 -ml-1 flex items-center justify-center rounded-full bg-teal-600 text-white">
-                  {progress}%
-                </span>
-              </div>
-            )}
-          </div>
-        )}
       </div>
 
       {/* Topic Groups */}
@@ -296,6 +282,8 @@ export default function TopicItem({
                                   <ModuleForm
                                     classroom={classroom}
                                     topic={topic}
+                                    module={mod}
+                                    setLesson={setLesson}
                                     setClassroom={setClassroom}
                                   />
                                 ),
@@ -315,15 +303,8 @@ export default function TopicItem({
                                 content: (
                                   <MediaForm
                                     object={mod}
-                                    model={"modules"}
-                                    setter={(res) =>
-                                      updateParentMedia(
-                                        setClassroom,
-                                        "module",
-                                        mod.id,
-                                        res.data
-                                      )
-                                    }
+                                    model={"module"}
+                                    // setter={(res) => setModule(res.data)}
                                   />
                                 ),
                                 title: "Manage Files",

@@ -2,16 +2,18 @@ import { PlusCircleIcon } from "@heroicons/react/20/solid";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import UpgradeWrapper from "../../components/UpgradeWrapper";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
+import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
+import { useModalContext } from "../../contexts/ModalContext";
 import { usePlanContext } from "../../contexts/PlanContext";
 import { useUserContext } from "../../contexts/UserContext";
+import AddSchool from "./AddSchool";
 import SchoolCard from "./components/SchoolCard";
 
 function Schools() {
   const { user } = useUserContext();
-  const { schools } = useSchoolsContext();
+  const { schools, setSchools } = useSchoolsContext();
   const { plan } = usePlanContext();
-
+  const { setModalStatus } = useModalContext();
 
   document.title = "Schools - SchoolMummy";
   return (
@@ -36,12 +38,21 @@ function Schools() {
                     { plan: "basic", limit: 1 },
                   ]}
                   element={
-                    <Button to={"/business/school/add-school"} text={"Add School"} />
+                    <Button
+                      onClick={() =>
+                        setModalStatus(() => ({
+                          isOpen: true,
+                          content: <AddSchool />,
+                          title: `Add School`,
+                        }))
+                      }
+                      text={"Add School"}
+                    />
                   }
                 />
               </div>
 
-              <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5 max-w-7xl mt-10">
+              <div className="grid sm:grid-cols-2 gap-5 mt-10">
                 {schools.map((school, index) => (
                   <SchoolCard school={school} key={school?.id} user={user} />
                 ))}
@@ -56,7 +67,13 @@ function Schools() {
 
               <p className="mt-10">
                 <Button
-                  to={"/business/school/add"}
+                  onClick={() =>
+                    setModalStatus(() => ({
+                      isOpen: true,
+                      content: <AddSchool setSchools={setSchools} />,
+                      title: `Add School`,
+                    }))
+                  }
                   text={"Add School"}
                   icon={<PlusCircleIcon width={22} />}
                 />

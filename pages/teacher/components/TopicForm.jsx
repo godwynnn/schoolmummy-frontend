@@ -43,7 +43,7 @@ export default function TopicForm({ classProfile, schoolProfile, setLesson, less
           toast.error(res.error || "Something went wrong");
           return;
         }
-        setLesson(res.data);
+        setLesson((prev)=>({...prev, topics:[...prev.topics,res.data]}));
         toast.success(`Topic ${topic ? "updated" : "created"} successfully`);
         setModalStatus({ isOpen: false });
       },

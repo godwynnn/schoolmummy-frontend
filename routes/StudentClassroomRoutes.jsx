@@ -2,7 +2,7 @@
 import { Route } from "react-router-dom";
 import RegisterCompetition from "../pages/business/cbt/components/RegisterCompetition";
 import PageNotFound from "../pages/PageNotFound";
-import Study from "../pages/students/classroom/lesson/student/Study";
+import Study from "../pages/students/classroom/lesson/Study";
 import AssignmentSubmissions from "../pages/teacher/classroom/assignment/teacher/AssignmentSubmissions";
 import StartTest from "../pages/teacher/classroom/cbt/components/StartTest";
 import TestList from "../pages/teacher/classroom/cbt/components/TestList";
@@ -12,7 +12,7 @@ import PreviewTest from "../pages/teacher/classroom/cbt/PreviewTest";
 import StudentAssignmentDetails from "../pages/students/classroom/assignment/StudentAssignmentDetails";
 import StudentAssignmentsList from "../pages/students/classroom/assignment/StudentAssignmentsList";
 import CompetitionList from "../pages/teacher/classroom/cbt/components/CompetitionList";
-import CompetitionQuestions from "../pages/teacher/classroom/cbt/components/CompetitionQuestions";
+import TestQuestions from "../pages/teacher/classroom/cbt/components/TestQuestions";
 
 export default (
   <Route>
@@ -22,7 +22,7 @@ export default (
       <Route index element={<TestList />} />
       <Route path=":id">
         <Route path="detail" element={<CreatorTestDetails />} />
-        <Route path="questions" element={<CompetitionQuestions />} />
+        <Route path="questions" element={<TestQuestions />} />
 
         <Route path="preview" element={<PreviewTest />} />
 

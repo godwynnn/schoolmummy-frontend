@@ -4,57 +4,58 @@ import { useNavigate, useOutletContext } from "react-router-dom";
 import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
 import InfoCard from "../../../components/InfoCard";
-import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { useModalContext } from "../../../contexts/ModalContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
+import AssignClass from "../AssignClass";
+import AssignSubject from "../AssignSubject";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
-function TeacherProfile({ teacherSchool }) {
+function TeacherProfile({ teacherSchoolProfile }) {
   const { setIsLoading } = useLoadingContext();
-  const {school} = useOutletContext()
+  const { school, getSchool } = useOutletContext();
   const [teacher, setTeacher] = useState(null);
   const [teacherSubjects, setTeacherSubjects] = useState(null);
-  const [teacherAdminCampuses, setTeacherAdminCampuses] = useState(null);
   const [teacherCampusProfiles, setSchoolCampusProfiles] = useState(null);
-  const { setSchools } = useSchoolsContext();
   const { setSnackBarContext } = useSnackBarContext();
   const { setConfirmStatus } = useConfirmContext();
+  const { setModalStatus } = useModalContext();
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (teacherSchool) {
-      setTeacher((current) => teacherSchool);
+    if (teacherSchoolProfile) {
+      setTeacher((current) => teacherSchoolProfile);
     }
-  }, [teacherSchool]);
+  }, [teacherSchoolProfile]);
 
   useEffect(() => {
     if (school) {
       if (school.teacher_campus_profiles.length > 0) {
         setSchoolCampusProfiles(
-          (current) => teacherSchool.teacher_campus_profiles
+          (current) => teacherSchoolProfile.teacher_campus_profiles
         );
       }
     }
   }, [school]);
 
   useEffect(() => {
-    if (teacherSchool) {
-      if (teacherSchool.subjects?.length > 0) {
-        setTeacherSubjects((current) => teacherSchool.subjects);
+    if (teacherSchoolProfile) {
+      if (teacherSchoolProfile.subjects?.length > 0) {
+        setTeacherSubjects((current) => teacherSchoolProfile.subjects);
       }
     }
-  }, [teacherSchool]);
+  }, [teacherSchoolProfile]);
 
-  useEffect(() => {
-    if (teacherCampusProfiles) {
-      setTeacherAdminCampuses((_) =>
-        teacherCampusProfiles.filter((campus) => campus.is_admin)
-      );
-    }
-  }, [teacherCampusProfiles]);
+  // useEffect(() => {
+  //   if (teacherCampusProfiles) {
+  //     setTeacherAdminCampuses((_) =>
+  //       teacherCampusProfiles.filter((campus) => campus.is_admin)
+  //     );
+  //   }
+  // }, [teacherCampusProfiles]);
 
   const removeTeacherFromSchool = () => {
     setIsLoading(() => true);
@@ -70,8 +71,8 @@ function TeacherProfile({ teacherSchool }) {
             isOpen: true,
             message: "Teacher removed",
           }));
-          setSchools((current) => response.profiles);
-          navigate(`/business/school/${school.id}`);
+          getSchool();
+          navigate(`/business/schools/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -104,7 +105,7 @@ function TeacherProfile({ teacherSchool }) {
               {teacher.user.first_name} {teacher.user.last_name}
             </p>
             {teacher?.professional_profile.username && (
-              <div className="text-center">
+              <div className="text-center mt-5">
                 <Button
                   text={"Professional Profile"}
                   to={`/p/${teacher?.professional_profile.username}`}
@@ -142,7 +143,7 @@ function TeacherProfile({ teacherSchool }) {
               {schools.length > 1 && (
                 <Button
                   icon={<ArrowForwardOutlined />}
-                  to={`/assign/business/school/${teacher.user.id}`}
+                  to={`/assign/business/schools/${teacher.user.id}`}
                   text={`${
                     school ? "Transfer to another School" : "Assign School"
                   }`}
@@ -171,7 +172,7 @@ function TeacherProfile({ teacherSchool }) {
               </div>
               <div className={"py-1 mt-5"}>
                 <Button
-                  to={`/business/school/assign/campus/${school?.id}/${teacher.user.id}`}
+                  to={`/business/schools/assign/campus/${school?.id}/${teacher.user.id}`}
                   text={`${
                     teacherCampusProfiles?.length > 0
                       ? "Change campus"
@@ -185,20 +186,33 @@ function TeacherProfile({ teacherSchool }) {
               <div className="">
                 <p className="font-semibold"> Classes:</p>{" "}
                 <p>
-                  {teacherSchool.teacher_class_profiles?.length
-                    ? teacherSchool.teacher_class_profiles
-                        .map(
-                          (class_profile, _) =>
-                            `${class_profile?.school_class.name}`
-                        )
-                        .join(", ")
+                  {teacherSchoolProfile.teacher_class_profiles?.length
+                    ? [
+                        ...new Set(
+                          teacherSchoolProfile.teacher_class_profiles.map(
+                            (class_profile) => class_profile?.school_class?.name
+                          )
+                        ),
+                      ].join(", ")
                     : "Not assigned"}
                 </p>
               </div>
 
               <div className={"py-1 mt-5"}>
                 <Button
-                  to={`/business/school/assign/class/${school.id}/${teacher.user.id}`}
+                  onClick={() =>
+                    setModalStatus(() => ({
+                      isOpen: true,
+                      content: (
+                        <AssignClass
+                          teacherSchoolProfile={teacherSchoolProfile}
+                          school={school}
+                          getSchool={getSchool}
+                        />
+                      ),
+                      title: "Assign Class",
+                    }))
+                  }
                   text={
                     teacherCampusProfiles?.length
                       ? "Change Classes"
@@ -213,14 +227,26 @@ function TeacherProfile({ teacherSchool }) {
                 <span className="font-semibold"> Subjects:</span>{" "}
                 <span>
                   {teacherSubjects?.length
-                    ? teacherSubjects.join(", ")
+                    ? [...new Set(teacherSubjects)].join(", ")
                     : "Not assigned"}
                 </span>
               </div>
-              {teacherSchool.teacher_class_profiles?.length ? (
+              {teacherSchoolProfile.teacher_class_profiles?.length ? (
                 <div className={"py-1 mt-5"}>
                   <Button
-                    to={`/business/school/assign/subject/${school.id}/${teacher.user.id}`}
+                    onClick={() =>
+                      setModalStatus(() => ({
+                        isOpen: true,
+                        content: (
+                          <AssignSubject
+                            teacherSchoolProfile={teacherSchoolProfile}
+                            school={school}
+                            getSchool={getSchool}
+                          />
+                        ),
+                        title: "Assign Subject",
+                      }))
+                    }
                     text={
                       teacherSubjects?.length
                         ? "Change Subjects"
@@ -273,7 +299,7 @@ function TeacherProfile({ teacherSchool }) {
               {teacherCampusProfiles?.length ? (
                 <div className={"py-1 mt-5"}>
                   <Button
-                    to={`/business/school/make-campus-school/${school.id}/${teacher.user.id}`}
+                    to={`/business/schools/make-campus-school/${school.id}/${teacher.user.id}`}
                     text={`${
                       teacherAdminCampuses?.length > 0
                         ? "Change Admin privilege"
@@ -290,44 +316,46 @@ function TeacherProfile({ teacherSchool }) {
                 </div>
               )}
             </div> */}
-            <div className="border-b border-neutral-200 bg-gray-100 p-3 rounded-lg">
-              <div className="">
-                <span className="font-semibold text-red-600">
-                  {" "}
-                  Remove Teacher From School
-                </span>
+            {teacherSchoolProfile.user.id != school.user.id && (
+              <div className="border-b border-neutral-200 bg-gray-100 p-3 rounded-lg">
+                <div className="">
+                  <span className="font-semibold text-red-600">
+                    {" "}
+                    Remove Teacher From School
+                  </span>
+                </div>
+                <div className="mt-5">
+                  <InfoCard
+                    status={"warning"}
+                    message={
+                      "Removing this Teacher will permanently remove his/her profile from your school and campuses. This action cannot be undone."
+                    }
+                  />
+                </div>
+                <div className="flex flex-wrap mt-5">
+                  <Button
+                    onClick={() =>
+                      setConfirmStatus(() => ({
+                        onAccept: removeTeacherFromSchool,
+                        isOpen: true,
+                        title: "Are you sure you want to remove this teacher?",
+                        message: (
+                          <p>
+                            This teacher will be removed from{" "}
+                            <strong>{school.name}</strong>
+                          </p>
+                        ),
+                        status: "danger",
+                      }))
+                    }
+                    icon={<XMarkIcon width={18} />}
+                    color="red"
+                    textColor={"hover:text-white text-red-500"}
+                    text={"Remove Teacher"}
+                  ></Button>
+                </div>
               </div>
-              <div className="mt-5">
-                <InfoCard
-                  status={"warning"}
-                  message={
-                    "Removing this Teacher will permanently remove his/her profile from your school and campuses. This action cannot be undone."
-                  }
-                />
-              </div>
-              <div className="flex flex-wrap mt-5">
-                <Button
-                  onClick={() =>
-                    setConfirmStatus(() => ({
-                      onAccept: removeTeacherFromSchool,
-                      isOpen: true,
-                      title: "Are you sure you want to remove this teacher?",
-                      message: (
-                        <p>
-                          This teacher will be removed from{" "}
-                          <strong>{school.name}</strong>
-                        </p>
-                      ),
-                      status: "danger",
-                    }))
-                  }
-                  icon={<XMarkIcon width={18} />}
-                  color="red"
-                  textColor={"hover:text-white text-red-500"}
-                  text={"Remove Teacher"}
-                ></Button>
-              </div>
-            </div>
+            )}
           </div>
         </div>
       ) : (

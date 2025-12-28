@@ -1,73 +1,26 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useOutletContext, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import CustomSelect from "../../components/CustomSelect";
 import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useModalContext } from "../../contexts/ModalContext";
 import { ENDPOINT } from "../../utils/env";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 
-function AssignClass() {
-  const { school, setSchool } = useOutletContext();
-  const [teacherSchoolProfile, setTeacherSchoolProfile] = useState(null);
+function AssignClass({ school, getSchool, teacherSchoolProfile }) {
   const params = useParams();
   const teacherId = params.tid;
-  const schoolId = params.sid;
+  const { setModalStatus } = useModalContext();
   const [teacherClasses, setTeacherClasses] = useState([]);
   const [teacherCampuses, setTeacherCampuses] = useState(null);
   const [assignClassForm, setAssignClassForm] = useState({
     // campus_id: "",
     class_ids: "",
-    teacher_id: teacherId,
-    school_id: schoolId,
+    teacher_id: teacherSchoolProfile.user.id,
+    school_id: school.id,
   });
-
-  document.title = "Assign Class - SchoolMummy";
-  // useEffect(() => {
-  //   if (teacherSchoolProfile && school) {
-  //     let campusesList = [];
-  //     teacherSchoolProfile.teacher_campus_profiles?.forEach((cp) => {
-  //       let campus = school.campuses.find((c) => c.id == cp.campus);
-  //       campusesList.push({
-  //         value: campus.id,
-  //         title: campus.name,
-  //       });
-  //     });
-
-  //     setTeacherCampuses(() => campusesList);
-  //   }
-  // }, [teacherSchoolProfile, school]);
-
-  useEffect(() => {
-    if (school) {
-      setAssignClassForm((current) => ({ ...current, school_id: school.id }));
-    }
-  }, [school]);
-
-  useEffect(() => {
-    if (school) {
-      setAssignClassForm((current) => ({ ...current, school_id: school.id }));
-      setTeacherSchoolProfile(
-        school.teacher_school_profiles.find((tsp) => tsp.user.id == teacherId)
-      );
-    }
-  }, [school]);
-
-  // useEffect(() => {
-  //   submitRequest({
-  //     url: "/academy/teacher-school-profile",
-  //     method: "GET",
-  //     params: { teacher_id: teacherId, school_id: schoolId },
-  //     setIsLoading,
-  //     onSuccess: (response) => {
-  //       setTeacherSchoolProfile(() => response.profile);
-  //     },
-  //     onError: (err) => {
-  //       toastMessage("error", err?.error || "Failed to get teacher profiles");
-  //     },
-  //   });
-  // }, []);
 
   useEffect(() => {
     if (teacherSchoolProfile) {
@@ -79,7 +32,6 @@ function AssignClass() {
     }
   }, [assignClassForm.campus_id]);
 
-
   const navigate = useNavigate();
 
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
@@ -89,7 +41,7 @@ function AssignClass() {
     let emptyFields = 0;
     Object.entries(assignClassForm).forEach((entry) => {
       const [key, value] = entry;
-      if (!value && key != 'campus_id') {
+      if (!value && key != "campus_id") {
         emptyFields++;
       }
     });
@@ -111,8 +63,8 @@ function AssignClass() {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Class assigned successfully");
-          // setSchool((current) => response.profile);
-          navigate(`/business/school/assign/subject/${schoolId}/${teacherId}`);
+          getSchool();
+          setModalStatus(false);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -123,120 +75,102 @@ function AssignClass() {
       });
   };
   return (
-    <section className=" md:p-5 p-3">
-      {/* <div className="">
-        <p className="text-xl font-semibold">Assign Class</p>
-      </div> */}
-      <div className="mt-5">
-        <div className="flex items-center flex-col">
-          <div
-            className="border-gray-300 border p-4 w-full rounded-2xl flex-col flex items-center flex-1"
-            style={{
-              maxWidth: "550px",
-            }}
+    <div className="mt-5">
+      <div className="mt-4 p-3 w-full">
+        {teacherSchoolProfile && school && teacherClasses ? (
+          <form
+            method="post"
+            id="application-form"
+            encType="multipart/form-data"
+            className="register"
+            onSubmit={submitAssignClassForm}
           >
-            <p className="text-center text-2xl font-semibold mt-5">
-              Assign Teacher to Class
-            </p>
-
-            <div className="mt-4 p-3 w-full">
-              {teacherSchoolProfile && school && teacherClasses ? (
-                <form
-                  method="post"
-                  id="application-form"
-                  encType="multipart/form-data"
-                  className="register"
-                  onSubmit={submitAssignClassForm}
-                >
-                  <div className="">
-                    <div className="w-full">
-                      {teacherSchoolProfile.avatar ? (
-                        <img
-                          className="md:w-24 md:h-24 h-20 w-20 mx-auto rounded-full"
-                          src={ENDPOINT + teacherSchoolProfile.avatar}
-                          alt={teacherSchoolProfile.user.first_name}
-                        />
-                      ) : (
-                        <div className="md:w-20 md:h-20 h-16 w-16 rounded-full mx-auto bg-green-200 items-center justify-center flex">
-                          <span className="text-4xl">
-                            {teacherSchoolProfile?.user?.first_name[0]}
-                          </span>
-                        </div>
-                      )}
-
-                      <h2 className="text-center sm:text-2xl font-semibold mt-3">
-                        {" "}
-                        {teacherSchoolProfile.user.first_name}{" "}
-                        {teacherSchoolProfile.user.last_name}
-                      </h2>
-                    </div>
-                    {school.campuses.length ? (
-                      <div className=" mt-4 ">
-                        <CustomSelect
-                          label={"Select Campus"}
-                          name={"campus"}
-                          id={"campus"}
-                          title={"Select Campus"}
-                          options={school.campuses.map((cp) => ({
-                            value: cp.id,
-                            title: cp.name,
-                          }))}
-                          // selected={teacherCampuses}
-                          value={assignClassForm.campus_id}
-                          onChange={(value) =>
-                            setAssignClassForm((current) => ({
-                              ...current,
-                              campus_id: value,
-                            }))
-                          }
-                        ></CustomSelect>
-                      </div>
-                    ) : (
-                      false
-                    )}
-
-                    <div className="mt-4 ">
-                      <CustomSelect
-                        multiple={1}
-                        label={"Classes (Select all that applies) *"}
-                        name={"classes"}
-                        // selected={campus.sections.split("|")}
-                        id={"classes"}
-                        title={"Select classes"}
-                        options={school.classes.map((cls) => ({
-                          title: cls.name,
-                          value: cls.id,
-                        }))}
-                        value={assignClassForm.class_ids}
-                        selected={teacherClasses}
-                        onChange={(value) =>
-                          setAssignClassForm((current) => ({
-                            ...current,
-                            class_ids: value,
-                          }))
-                        }
-                      ></CustomSelect>
-                    </div>
+            <div className="">
+              <div className="w-full">
+                {teacherSchoolProfile.user.avatar ? (
+                  <img
+                    className="md:w-24 md:h-24 h-20 w-20 mx-auto rounded-full"
+                    src={ENDPOINT + teacherSchoolProfile.user.avatar}
+                    alt={teacherSchoolProfile.user.first_name}
+                  />
+                ) : (
+                  <div className="md:w-20 md:h-20 h-16 w-16 rounded-full mx-auto bg-green-200 items-center justify-center flex">
+                    <span className="text-4xl">
+                      {teacherSchoolProfile?.user?.first_name[0]}
+                    </span>
                   </div>
+                )}
 
-                  <p className=" mt-10 text-center">
-                    <Button
-                      disabled={submitBtnDisabled}
-                      className=""
-                      name="register"
-                      value="Register"
-                      text={"Submit"}
-                    />
-                  </p>
-                </form>
+                <h2 className="text-center sm:text-2xl font-semibold mt-3">
+                  {" "}
+                  {teacherSchoolProfile.user.first_name}{" "}
+                  {teacherSchoolProfile.user.last_name}
+                </h2>
+              </div>
+              {school.campuses.length ? (
+                <div className=" mt-4 ">
+                  <CustomSelect
+                    label={"Select Campus"}
+                    name={"campus"}
+                    id={"campus"}
+                    title={"Select Campus"}
+                    options={school.campuses.map((cp) => ({
+                      value: cp.id,
+                      title: cp.name,
+                    }))}
+                    // selected={teacherCampuses}
+                    value={assignClassForm.campus_id}
+                    onChange={(value) =>
+                      setAssignClassForm((current) => ({
+                        ...current,
+                        campus_id: value,
+                      }))
+                    }
+                  ></CustomSelect>
+                </div>
               ) : (
-                <CircularLoading />
+                false
               )}
+
+              <div className="mt-4 ">
+                <CustomSelect
+                  multiple={1}
+                  label={"Classes (Select all that applies) *"}
+                  name={"classes"}
+                  // selected={campus.sections.split("|")}
+                  id={"classes"}
+                  title={"Select classes"}
+                  options={school.classes.map((cls) => ({
+                    title: cls.name,
+                    value: cls.id,
+                  }))}
+                  value={assignClassForm.class_ids}
+                  selected={teacherClasses}
+                  onChange={(value) =>
+                    setAssignClassForm((current) => ({
+                      ...current,
+                      class_ids: value,
+                    }))
+                  }
+                ></CustomSelect>
+              </div>
             </div>
-          </div>
-        </div>
+
+            <p className=" mt-10 text-center">
+              <Button
+                disabled={submitBtnDisabled}
+                className=""
+                name="register"
+                value="Register"
+                text={"Submit"}
+              />
+            </p>
+          </form>
+        ) : (
+          <CircularLoading />
+        )}
       </div>
-    </section>
+    </div>
   );
 }
 

@@ -8,14 +8,14 @@ import { useTeacherSchoolProfilesContext } from "../contexts/teacher/TeacherScho
 
 export default function TeacherSchoolHOC() {
   const { spid, cpid, campid } = useParams();
-  const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
+  const { teacherSchoolProfiles, getTeacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   const { classProfiles } = useTeacherClassProfilesContext();
 
   const [schoolProfile, setSchoolProfile] = useState(null);
   const [classProfile, setClassProfile] = useState(null);
 
   useEffect(() => {
-    if (!teacherSchoolProfiles?.length || !spid) return;
+    if (teacherSchoolProfiles == null || !spid) return;
     let profile = teacherSchoolProfiles.find(
       (p) => String(p.school.id) === String(spid)
     );
@@ -26,6 +26,10 @@ export default function TeacherSchoolHOC() {
       setSchoolProfile(false);
     }
   }, [teacherSchoolProfiles, spid]);
+
+  useEffect(()=>{
+getTeacherSchoolProfiles()
+  }, [])
 
   useEffect(() => {
     if (!classProfiles) return;

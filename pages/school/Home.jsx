@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import RequestCard from "../../components/RequestCard";
-import { useDashboardContext } from "../../contexts/business/school/DashboardContext";
+import { useDashboardContext } from "../../contexts/business/schools/DashboardContext";
 
 function Home() {
   const { dashboard } = useDashboardContext();
@@ -13,7 +13,7 @@ function Home() {
             For You
           </span>
           <Link
-            to={"/business/school/for-you"}
+            to={"/business/schools/for-you"}
             className="text-black hover:bg-gray-100 px-2 rounded-full text-sm p-1"
           >
             See all

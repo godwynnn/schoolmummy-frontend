@@ -96,8 +96,8 @@ function ReportTemplate({ report }) {
           <div className="mt-5">
             <p className="text-center font-semibold text-3xl">
               {report.academic_cycle?.name}{" "}
-              {report.academic_cycle?.session.start_year}/
-              {report.academic_cycle?.session.end_year}
+              {report.academic_cycle?.session?.start_year}/
+              {report.academic_cycle?.session?.end_year}
             </p>
           </div>
         </div>
@@ -226,18 +226,18 @@ function ReportTemplate({ report }) {
                   </div>
                 )}
               </div>
-                   <div className="p-[2px] flex justify-end mt-10">
-              <QRCode
-                data={`https://schoolmummy.com/verify-report/${report?.id}`}
-                size={100}
-                fgColor="#000000"
-                bgColor="#ffffff"
-              />
-            </div>
+              <div className="p-[2px] flex justify-end mt-10">
+                <QRCode
+                  data={`https://schoolmummy.com/verify-report/${report?.id}`}
+                  size={100}
+                  fgColor="#000000"
+                  bgColor="#ffffff"
+                />
+              </div>
             </div>
           </div>
 
-          <div className="flex  items-center justify-between mt-10">
+          {/* <div className="flex  items-center justify-between mt-10">
             <div className="flex flex-col items-center">
               <img
                 src={`/images/signature.png`}
@@ -253,7 +253,7 @@ function ReportTemplate({ report }) {
               </p>
             </div>
        
-          </div>
+          </div> */}
         </div>
       </div>
     </div>

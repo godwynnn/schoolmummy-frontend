@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useOutletContext, useParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { submitRequest } from "../../utils/submitRequest";
 import { AddEditStudentForm } from "./components/AddEditStudentForm";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
@@ -14,9 +13,8 @@ function EditStudent() {
   const [campus, setCampus] = useState(false);
   const [studentProfile, setStudentProfle] = useState(null);
   const studentId = params.stid;
-  const schoolId = params.scid;
-  const { schools, setSchools } = useSchoolsContext();
-  const [school, setSchool] = useState(false);
+  const { school, getSchool } = useOutletContext();
+
   useEffect(() => {
     if (school && studentId) {
       setStudentProfle((_) =>
@@ -26,14 +24,6 @@ function EditStudent() {
       );
     }
   }, [school, studentId]);
-
-  useEffect(() => {
-    if (schools) {
-      setSchool((_) =>
-        schools.find((profile) => profile?.id == schoolId)
-      );
-    }
-  }, [schools, studentId]);
 
   useEffect(() => {
     if (school && studentProfile) {
@@ -49,21 +39,19 @@ function EditStudent() {
   } = useModalContext();
 
   const [EditStudentForm, setEditStudentForm] = useState({});
-
-  console.log(studentProfile)
   useEffect(() => {
     if (studentProfile) {
       setEditStudentForm((_) => ({
         first_name: studentProfile.user?.first_name,
         last_name: studentProfile.user?.last_name,
-        school_class: studentProfile?.class_profiles?.find((cp)=>cp.is_current)?.school_class?.id,
+        school_class: studentProfile?.class_profile?.school_class?.id,
         // mode: studentProfile.student?.mode,
         gender: studentProfile.user?.gender,
-        campus: studentProfile.campus,
-        department: studentProfile.department,
+        campus: studentProfile.campus.id,
+        department: studentProfile.department.id,
         user: studentProfile.user?.id,
         student_id: studentId,
-        school_id: schoolId,
+        school_id: school.id,
       }));
     }
   }, [studentProfile]);
@@ -86,9 +74,9 @@ function EditStudent() {
       onSuccess: (response) => {
         if (response["status"] == "success") {
           toast.success("Profile edited");
-          setSchools((current) => response.profiles);
+          getSchool();
           navigate(
-            `/business/school/${studentProfile.school}/student/profile/${studentProfile.user.id}`
+            `/business/schools/${school.id}/student/profile/${studentProfile.user.id}`
           );
         } else if (response.error) {
           toast.error(response["error"]);
@@ -120,7 +108,7 @@ function EditStudent() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {studentProfile ? (
+              {studentProfile != null ? (
                 <AddEditStudentForm
                   school={school}
                   // campus={campus}

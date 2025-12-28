@@ -9,7 +9,6 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import CircularLoading from "../../../components/CircularLoading";
 import CampusTools from "./CampusTools";
-import ClassCard from "./ClassCard";
 import Students from "./Students";
 import Teachers from "./Teachers";
 
@@ -52,38 +51,6 @@ function AdminCampusUI({campus, school, teacherCampusProfile}) {
 
   useEffect(()=>{
           setData([
-        {
-          label: "Classes",
-          value: "classes",
-          content: (
-            <div className="grid md:grid-cols-3 gap-5 max-w-7xl mx-auto">
-              { 
-                teacherCampusProfile.teacher_class_profiles?.length ? (
-                        teacherCampusProfile.teacher_class_profiles?.map((cls) => (
-                          <ClassCard
-                            key={cls.id}
-                            school={school}
-                            campus={campus}
-                            cls={cls.class}
-                          />
-                        ))
-                      ) 
-              // school.classes.length ? (
-              //   school.classes.map((cls) => (
-              //     <ClassCard
-              //       key={cls.id}
-              //       school={school}
-              //       campus={campus}
-              //       cls={cls}
-              //     />
-              //   ))
-              // )
-               : (
-                <p>No class has been assigned to you. You can assign one to yourself</p>
-              )}
-            </div>
-          ),
-        },
         {
           label: "Students",
           value: "students",

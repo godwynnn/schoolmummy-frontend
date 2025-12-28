@@ -12,24 +12,29 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function TeacherItem({ teacher }) {
   const { school, getSchool } = useOutletContext();
-  console.log(teacher)
   const { user } = useUserContext();
   const { setConfirmStatus } = useConfirmContext();
   const navigate = useNavigate();
-  const {setIsLoading} = useLoadingContext()
+  const { setIsLoading } = useLoadingContext();
   const makeRevokeAdmin = (action) => {
     submitRequest({
       url: "/academy/teacher/make-revoke-admin",
       method: "POST",
       data: {
-        action:action,
+        action: action,
         teacher_id: teacher.user.id,
         school_id: school.id,
       },
       setIsLoading,
       onSuccess: (response) => {
         if (response["status"] == "success") {
-          toast.success(`${action == 'make'? 'Teacher made admin':'Admin previlege revoked'}`);
+          toast.success(
+            `${
+              action == "make"
+                ? "Teacher made admin"
+                : "Admin previlege revoked"
+            }`
+          );
           getSchool();
         } else if (response["status"] == "error") {
           toast.error(response["error"]);
@@ -41,9 +46,16 @@ function TeacherItem({ teacher }) {
     });
   };
   return (
-    <div className="w-full text-sm hover:bg-teal-50 block py-2 p-3 rounded-lg">
-
-        <div className="flex items-center">
+    <div className="w-full text-sm hover:bg-teal-50 pr-3 block rounded-lg">
+      <div className="flex items-center justify-between">
+        <div
+          className="flex items-center cursor-pointer flex-1  py-2 p-3"
+          onClick={() =>
+            navigate(
+              `/business/schools/${school.id}/teacher/profile/${teacher.user.id}`
+            )
+          }
+        >
           <div className="shrink-0">
             {teacher.avatar ? (
               <img
@@ -57,60 +69,68 @@ function TeacherItem({ teacher }) {
               </div>
             )}
           </div>
-          <div className="flex-1 min-w-0 ms-4 flex justify-between">
+          <div className="flex-1 min-w-0 ms-4 flex">
             <p className="text-sm font-medium text-gray-900 truncate ">
               {teacher.user.first_name} {teacher.user.last_name}{" "}
               {teacher.user.id == user.id && <CustomBadge text={"You"} />}
             </p>
-
-      <Dropdown
-        label={
-          <Button
-            outline
-            className="cursor-pointer border-0 hover:bg-gray-100 hover:text-black h-8 w-8 rounded-full p-0"
-          >
-            <MoreVertical size={15} className="text-gray-500" />
-          </Button>
-        }
-        arrowIcon={false}
-        inline
-        className="w-52 right-0"
-      >
-        <div className="border-b border-gray-200">
-          {/* <p className="text-gray-600 text-xs font-medium mb-1 p-2">Manage</p> */}
-          <DropdownItem
-            className="flex items-center gap-2"
-            onClick={() =>
-              navigate(`/business/school/teacher/profile/${school.id}/${teacher.user.id}`)
-            }
-          >
-            <User2 size={15} />
-            <span>Profile</span>
-          </DropdownItem>
-          {
-            teacher.user.id != school.user.id &&
-          <DropdownItem
-            className="flex items-center gap-2"
-            onClick={() =>
-              setConfirmStatus(() => ({
-                onAccept: ()=>makeRevokeAdmin(teacher.is_admin ? 'revoke' : 'make'),
-                isOpen: true,
-                title: "Are you sure you want to make this teacher an Admin?",
-                message: <p>This teacher will be able to manage this school profile</p>,
-                status: "success",
-              }))
-            }
-          >
-            <UserStar size={15} />
-            <span>{teacher.is_admin ? 'Remove as admin' : 'Make school admin'}</span>
-          </DropdownItem>
-          }
-
-        </div>
-      </Dropdown>
           </div>
         </div>
-     
+
+        <Dropdown
+          label={
+            <Button
+              outline
+              className="cursor-pointer border-0 hover:bg-gray-100 hover:text-black h-8 w-8 rounded-full p-0"
+            >
+              <MoreVertical size={15} className="text-gray-500" />
+            </Button>
+          }
+          arrowIcon={false}
+          inline
+          className="w-52 right-0"
+        >
+          <div className="border-b border-gray-200">
+            {/* <p className="text-gray-600 text-xs font-medium mb-1 p-2">Manage</p> */}
+            <DropdownItem
+              className="flex items-center gap-2"
+              onClick={() =>
+                navigate(
+                  `/business/schools/teacher/profile/${school.id}/${teacher.user.id}`
+                )
+              }
+            >
+              <User2 size={15} />
+              <span>Profile</span>
+            </DropdownItem>
+            {teacher.user.id != school.user.id && (
+              <DropdownItem
+                className="flex items-center gap-2"
+                onClick={() =>
+                  setConfirmStatus(() => ({
+                    onAccept: () =>
+                      makeRevokeAdmin(teacher.is_admin ? "revoke" : "make"),
+                    isOpen: true,
+                    title:
+                      "Are you sure you want to make this teacher an Admin?",
+                    message: (
+                      <p>
+                        This teacher will be able to manage this school profile
+                      </p>
+                    ),
+                    status: "success",
+                  }))
+                }
+              >
+                <UserStar size={15} />
+                <span>
+                  {teacher.is_admin ? "Remove as admin" : "Make school admin"}
+                </span>
+              </DropdownItem>
+            )}
+          </div>
+        </Dropdown>
+      </div>{" "}
     </div>
   );
 }

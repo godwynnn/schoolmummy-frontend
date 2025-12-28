@@ -1,20 +1,18 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useOutletContext, useParams } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../components/CircularLoading";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useUserContext } from "../../contexts/UserContext";
 import AdminCampusUI from "./components/AdminCampusUI";
 import CampusTools from "./components/CampusTools";
 import ClassCard from "./components/ClassCard";
 import Students from "./components/Students";
-import TeacherCampusUI from "./components/TeacherCampusUI";
 import Teachers from "./components/Teachers";
 
 function Campus() {
   const { ref } = useResizeObserver();
-  const { schools } = useSchoolsContext();
-  const [school, setSchool] = useState(null);
+  const { school, getSchool } = useOutletContext();
+
   const [campus, setCampus] = useState(null);
   const [teachers, setTeachers] = useState(null);
   const { user } = useUserContext();
@@ -24,11 +22,6 @@ function Campus() {
   const [teacherCampusProfile, setTeacherCampusProfile] = useState(null);
 
   // load school -> campus -> teachers
-  useEffect(() => {
-    if (schools) {
-      setSchool(() => schools.find((s) => s.id == schoolId) || null);
-    }
-  }, [schools, schoolId]);
 
   useEffect(() => {
     if (school) {
@@ -36,10 +29,13 @@ function Campus() {
     }
   }, [school, campusId]);
 
-    useEffect(() => {
+  useEffect(() => {
     if (school) {
       setTeacherCampusProfile(
-        () => school.teacher_campus_profiles.find((p) => p.user.id == user.id && p.campus == campusId) || ""
+        () =>
+          school.teacher_campus_profiles.find(
+            (p) => p.user.id == user.id && p.campus == campusId
+          ) || ""
       );
     }
   }, [school]);
@@ -60,15 +56,7 @@ function Campus() {
 
   const [data, setData] = useState(null);
   const [activeTab, setActiveTab] = useState(""); // empty until data ready
-  const [teacherSchool, setTeacherSchool] = useState(null);
   // build tab data when we have campus (keeps your styling/content)
-  useEffect(() => {
-    if (schools) {
-      setTeacherSchool(
-        () => schools.find((s) => s.id == schoolId) || ""
-      );
-    }
-  }, [schools, schoolId]);
 
   // useEffect(() => {
   //   submitRequest({
@@ -98,14 +86,16 @@ function Campus() {
           <div className="w-full flex flex-wrap flex-row gap-5">
             {teacherCampusProfile != null ? (
               teacherCampusProfile.teacher_class_profiles?.length ? (
-                teacherCampusProfile.teacher_class_profiles?.map((teacherClassProfile) => (
-                  <ClassCard
-                    key={teacherClassProfile.id}
-                    school={teacherSchool}
-                    teacherCampusProfile={teacherCampusProfile}
-                    teacherClassProfile={teacherClassProfile}
-                  />
-                ))
+                teacherCampusProfile.teacher_class_profiles?.map(
+                  (teacherClassProfile) => (
+                    <ClassCard
+                      key={teacherClassProfile.id}
+                      school={school}
+                      teacherCampusProfile={teacherCampusProfile}
+                      teacherClassProfile={teacherClassProfile}
+                    />
+                  )
+                )
               ) : (
                 <p>No class has been assigned to you. Check with an admin</p>
               )
@@ -140,7 +130,7 @@ function Campus() {
     }
 
     setData(baseTabs);
-  }, [campus, teachers, school, teacherCampusProfile, teacherSchool]);
+  }, [campus, teachers, school, teacherCampusProfile, school]);
 
   // Sync URL -> activeTab when the tab list (data) is ready OR location.search changes
 
@@ -152,18 +142,15 @@ function Campus() {
         <p className="text-gray-600">Campus</p>
         <p className="font-medium text-lg">
           <span className="font-semibold">{campus?.name}</span>
-          </p>
-        <p className="text-sm text-gray-600">
-          {school?.name}
-          </p>
+        </p>
+        <p className="text-sm text-gray-600">{school?.name}</p>
       </div>
-      {school.user.id == user.id || teacherCampusProfile?.is_admin ? (
-        <AdminCampusUI campus={campus} school={school} teacherCampusProfile={teacherCampusProfile} />
-      ) : teacherCampusProfile ? (
-        <TeacherCampusUI school={school} campus={campus} teacherCampusProfile={teacherCampusProfile} />
-      ) : (
-        <p className="p-2">You do not have access to this campus</p>
-      )}
+
+      <AdminCampusUI
+        campus={campus}
+        school={school}
+        teacherCampusProfile={teacherCampusProfile}
+      />
     </div>
   ) : (
     <CircularLoading />

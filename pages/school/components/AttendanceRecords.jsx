@@ -7,9 +7,8 @@ import DateRangePicker from "./DateRangePicker";
 import PaginationControls from "./PaginationControls";
 
 export default function AttendanceRecords({
-  campusId,
   campus,
-  schoolId,
+  school,
   records,
   pagination,
   dateRange,
@@ -27,7 +26,7 @@ export default function AttendanceRecords({
               <AttendancePDF
                 records={records}
                 campus={campus}
-                schoolId={schoolId}
+                school={school}
               />
             }
             fileName={`attendance_${campus?.name || "campus"}_${dateRange.start || ''}_${dateRange.start || ''}.pdf`}

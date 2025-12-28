@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import toast from "react-hot-toast";
 import Button from "../../../components/Button";
 import CustomSelect from "../../../components/CustomSelect";
@@ -7,8 +7,13 @@ import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
 import { submitRequest } from "../../../utils/submitRequest";
 
-export default function ModuleForm({ topic, module, setClassroom }) {
-  const fileInputRef = useRef(null);
+export default function ModuleForm({
+  topic,
+  module,
+  setLesson,
+  setLessons,
+  lesson,
+}) {
   const { setModalStatus } = useModalContext();
   const { isLoading, setIsLoading } = useLoadingContext();
 
@@ -25,6 +30,7 @@ export default function ModuleForm({ topic, module, setClassroom }) {
     index: module?.index || 0,
     module: module?.id,
     topic: topic?.id,
+    lesson_id: topic.lesson,
     // ...module,
   });
 
@@ -49,41 +55,16 @@ export default function ModuleForm({ topic, module, setClassroom }) {
     e.preventDefault();
 
     submitRequest({
-      url: "/classroom/modules",
+      url: "/teacher/school/modules",
       method: module ? "PUT" : "POST",
       data: form,
       setIsLoading,
       onSuccess: (response) => {
         if (response.status === "success") {
-          setClassroom((prev) => {
-            const updatedTopics = prev.lesson.topics.map((t) => {
-              if (t.id !== topic.id) return t;
-
-              // If module exists → update it
-              if (module) {
-                return {
-                  ...t,
-                  modules: t.modules.map((m) =>
-                    m.id === module.id ? response.module : m
-                  ),
-                };
-              }
-
-              // If no module passed → create new module
-              return {
-                ...t,
-                modules: [...t.modules, response.module],
-              };
-            });
-
-            return {
-              ...prev,
-              lesson: {
-                ...prev.lesson,
-                topics: updatedTopics,
-              },
-            };
-          });
+          setLessons((prev) => [
+            ...prev.filter((ls) => ls.id != form.lesson_id),
+            response.data,
+          ]);
 
           toast.success(
             `Module ${module ? "updated" : "created"} successfully`
@@ -97,8 +78,6 @@ export default function ModuleForm({ topic, module, setClassroom }) {
         toast.error(response.error || "An error occurred."),
     });
   };
-
-  console.log(form);
   const isFormInvalid =
     !form.title || !form.description || !form.content_type || isLoading;
 

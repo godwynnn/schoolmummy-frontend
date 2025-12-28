@@ -1,12 +1,11 @@
-import { useEffect, useState } from 'react';
-import toast from 'react-hot-toast';
-import Button from '../../../components/Button';
-import Input from '../../../components/Input';
-import { useLoadingContext } from '../../../contexts/LoadingContext';
-import { PUT } from '../../../utils/request';
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+import Button from "../../../components/Button";
+import Input from "../../../components/Input";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { submitRequest } from "../../../utils/submitRequest";
 
-
-function ResultMetrics({report}) {
+function ResultMetrics({ report, setReport }) {
   const [editReportForm, setEditReportForm] = useState({
     days_present: report?.days_present,
     days_absent: report?.days_absent,
@@ -14,7 +13,7 @@ function ResultMetrics({report}) {
     student_id: report?.user.id,
     report_id: report?.id,
     comment: report?.comment,
-    school_id:report?.school.id,
+    school_id: report?.school.id,
   });
 
   const [btnDisabled, setBtnDisabled] = useState(false);
@@ -41,101 +40,102 @@ function ResultMetrics({report}) {
         term_days: report.term_days,
         student_id: report?.user.id,
         comment: report?.comment,
-        report_id:report?.id,
-        school_id:report?.school.id,
-
+        report_id: report?.id,
+        school_id: report?.school.id,
       }));
     }
   }, [report]);
-      const submitEditReportForm = () => {
-        setIsLoading(() => true);
-        PUT({
-          url: "/academy/report",
-          body: editReportForm,
-        })
-          .then((response) => {
-            setIsLoading(() => false);
-            if (response["status"] == "success") {
-             toast.success("Saved successfully");
-            } else if (response['status'] == "error") {
-             toast.error(response["error"]);
-            }
-          })
-          .catch((error) => {
-           toast.error(error);
-            setIsLoading(() => false);
-          });
-      };
-    
+
+  const submitEditReportForm = () => {
+    submitRequest({
+      url: "/academy/student/reports",
+      data: editReportForm,
+      method: "PUT",
+      setIsLoading,
+      onSuccess: (res) => {
+        if (res["status"] == "success") {
+          setReport(res.report)
+          toast.success("Saved successfully");
+        } else if (res["status"] == "error") {
+          toast.error(res["error"]);
+        }
+      },
+      onError: (res) => {
+        toast.error(res.error);
+      },
+    });
+  };
+
   return (
-           <div className="bg-gray-50 p-5 rounded-lg md:w-xl">
-          <div className="">
-            <p className="font-semibold">Attendance</p>
-            <div className="mt-2">
-              <Input
-                label={"Days Present"}
-                value={editReportForm.days_present}
-                onChange={(value) => {
-                  setEditReportForm((current) => ({
-                    ...current,
-                    days_present: value,
-                  }));
-                }}
-              ></Input>
-            </div>
-            <div className="mt-2">
-              <Input
-                label={"Days Absent"}
-                value={editReportForm.days_absent}
-                onChange={(value) => {
-                  setEditReportForm((current) => ({
-                    ...current,
-                    days_absent: value,
-                  }));
-                }}
-              ></Input>
-            </div>
-            <div className="mt-2">
-              <Input
-                label={"Total"}
-                value={editReportForm.term_days}
-                onChange={(value) => {
-                  setEditReportForm((current) => ({
-                    ...current,
-                    term_days: value,
-                  }));
-                }}
-              ></Input>
-            </div>
-          </div>
-          <div>
-            <div className="mt-5">
-              <p className="font-semibold">Others</p>
-              <div className="mt-2">
-                <Input
-                  max_char={150}
-                  type={"textarea"}
-                  label={"Comment"}
-                  value={editReportForm.comment}
-                  onChange={(value) => {
-                    setEditReportForm((current) => ({
-                      ...current,
-                      comment: value,
-                    }));
-                  }}
-                ></Input>
-              </div>
-            </div>
-          </div>
-          <div className="mt-10">
-            <Button
-              text={"Save"}
-              disabled={btnDisabled}
-              onClick={submitEditReportForm}
-            />
+    <div className="bg-gray-50 p-5 rounded-lg md:w-xl">
+      <div className="">
+        <p className="font-semibold">Attendance</p>
+        <div className="mt-2">
+          <Input
+            label={"Days Present"}
+            value={editReportForm.days_present}
+            onChange={(value) => {
+              setEditReportForm((current) => ({
+                ...current,
+                days_present: value,
+              }));
+            }}
+          ></Input>
+        </div>
+        <div className="mt-2">
+          <Input
+            label={"Days Absent"}
+            value={editReportForm.days_absent}
+            onChange={(value) => {
+              setEditReportForm((current) => ({
+                ...current,
+                days_absent: value,
+              }));
+            }}
+          ></Input>
+        </div>
+        <div className="mt-2">
+          <Input
+            label={"Total"}
+            value={editReportForm.term_days}
+            onChange={(value) => {
+              setEditReportForm((current) => ({
+                ...current,
+                term_days: value,
+              }));
+            }}
+          ></Input>
+        </div>
+      </div>
+      <div>
+        <div className="mt-5">
+          <p className="font-semibold">Others</p>
+          <div className="mt-2">
+            <Input
+              max_char={150}
+              type={"textarea"}
+              label={"Comment"}
+              value={editReportForm.comment}
+              onChange={(value) => {
+                setEditReportForm((current) => ({
+                  ...current,
+                  comment: value,
+                }));
+              }}
+            ></Input>
           </div>
         </div>
-  )
+      </div>
+      <div className="mt-10">
+        <Button
+          type="button"
+          text={"Save"}
+          disabled={btnDisabled}
+          onClick={submitEditReportForm}
+        />
+      </div>
+    </div>
+  );
 }
 
-export default ResultMetrics
+export default ResultMetrics;

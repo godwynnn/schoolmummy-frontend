@@ -19,7 +19,7 @@ function StudentReports({ reports, studentProfile }) {
       <div className="mt-10">
         {filteredReports?.length
           ? filteredReports.map((report, _) => (
-              <ReportItem key={report.id} report={report} studentProfile={studentProfile} schoolId={studentProfile.school} />
+              <ReportItem key={report.id} report={report} studentProfile={studentProfile} />
             ))
           : ""}
       </div>

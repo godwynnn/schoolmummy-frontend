@@ -1,17 +1,16 @@
 import { Route, useNavigate } from "react-router-dom";
 import PageNotFound from "../../pages/PageNotFound";
 import CompetitionList from "../../pages/teacher/classroom/cbt/components/CompetitionList";
-import CompetitionQuestions from "../../pages/teacher/classroom/cbt/components/CompetitionQuestions";
 import OrganizationManagement from "../../pages/teacher/classroom/cbt/components/OrganizationManagement";
 import RegisterCompetition from "../../pages/teacher/classroom/cbt/components/RegisterCompetition";
 import StartTest from "../../pages/teacher/classroom/cbt/components/StartTest";
 import TestForm from "../../pages/teacher/classroom/cbt/components/TestForm";
+import TestQuestions from "../../pages/teacher/classroom/cbt/components/TestQuestions";
 import CreateClassTest from "../../pages/teacher/classroom/cbt/CreateClassTest";
 import CreateCompetitionTest from "../../pages/teacher/classroom/cbt/CreateCompetitionTest";
-import CreateTestPage from "../../pages/teacher/classroom/cbt/CreateTestPage";
 import CreatorTestDetails from "../../pages/teacher/classroom/cbt/CreatorTestDetails";
+import ManageTests from "../../pages/teacher/classroom/cbt/ManageTests";
 import PreviewTest from "../../pages/teacher/classroom/cbt/PreviewTest";
-import ManageTests from "../../pages/teacher/classroom/cbt/teacher/ManageTests";
 
 // ✅ Inline wrapper so navigation works inside routes
 function TestFormWithNav() {
@@ -26,30 +25,33 @@ function TestFormWithNav() {
 
 export default (
   <Route>
-    <Route path="tests" element={<ManageTests />} />
-    <Route path="test">
-      <Route path=":id" element={<CreatorTestDetails />} />
-      {/* Preview Created test */}
-      <Route path="preview/:id" element={<PreviewTest />} />
+    <Route path="tests">
+      <Route index element={<ManageTests />} />
 
-      {/* ✅ New Create Pages */}
-      <Route path="create" element={<CreateTestPage />} />
-      <Route path="create-class-test" element={<CreateClassTest />} />
-      <Route path="create/competition" element={<CreateCompetitionTest />} />
+      <Route path="create" element={<CreateClassTest />} />
+      <Route path=":id">
+        <Route index element={<CreatorTestDetails />} />
+        {/* Preview Created test */}
+        <Route path="preview" element={<PreviewTest />} />
 
-      {/* ✅ Organization and Management */}
-      <Route path="organizations" element={<OrganizationManagement />} />
+        {/* ✅ New Create Pages */}
+        {/* <Route path="create" element={<CreateTestPage />} /> */}
+        <Route path="create/competition" element={<CreateCompetitionTest />} />
 
-      {/* ✅ Test and Competition Entry */}
-      <Route path="start/:id" element={<StartTest />} />
-      <Route path="register/:id" element={<RegisterCompetition />} />
+        {/* ✅ Organization and Management */}
+        <Route path="organizations" element={<OrganizationManagement />} />
 
-      {/* ✅ Competitions */}
-      <Route path="competitions" element={<CompetitionList />} />
-      <Route
-        path="competition/:id/questions"
-        element={<CompetitionQuestions />}
-      />
+        {/* ✅ Test and Competition Entry */}
+        <Route path="start" element={<StartTest />} />
+        <Route path="register" element={<RegisterCompetition />} />
+
+        {/* ✅ Competitions */}
+        <Route path="competitions" element={<CompetitionList />} />
+        <Route
+          path="competition/questions"
+          element={<TestQuestions />}
+        />
+      </Route>
     </Route>
 
     {/* ✅ 404 Fallback */}

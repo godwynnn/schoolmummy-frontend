@@ -8,7 +8,7 @@ import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
-function AddTestTypesForm({ school, setSchools }) {
+function AddTestTypesForm({ school, getSchool }) {
   const [newTestTypeForm, setNewTestTypeForm] = useState({
     name: "",
     code: "",
@@ -36,7 +36,7 @@ function AddTestTypesForm({ school, setSchools }) {
             isOpen: true,
             message: "Test type added",
           }));
-          setSchools((_) => response.profiles);
+          getSchool();
           setModalStatus(() => ({
             isOpen: false,
             content: "",

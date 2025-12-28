@@ -25,13 +25,13 @@ export function AddEditStudentForm({
     },
   ];
 
-  console.log(form)
+  const not_required_fields = ['department', 'campus', 'campus_id']
 
   useEffect(() => {
     let emptyFields = 0;
     Object.entries(form).forEach((entry) => {
       const [key, value] = entry;
-      if (value === "") {
+      if (value === "" && !not_required_fields.includes(key)) {
         emptyFields++;
       }
     });

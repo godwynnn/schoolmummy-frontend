@@ -1,12 +1,7 @@
 // TeacherMainPanel.jsx
-import { Dropdown, DropdownItem } from "flowbite-react";
-import { Delete, File, FilePlus2, MoreVertical } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useModalContext } from "../../../../contexts/ModalContext";
-import updateParentMedia from "../utils/updateParentMedia";
 import MainPanel from "./MainPanel"; // reuse student MainPanel for content rendering
-import MediaForm from "./MediaForm";
-import ModuleForm from "./ModuleForm";
 
 /**
  * Props:
@@ -26,16 +21,14 @@ export default function TeacherMainPanel({
   onEditModule,
   onManageFiles,
   showLightbox,
-  markCompleted,
-  moduleProgress,
   classroom,
   setClassroom,
-  isModuleDone,
   ENDPOINT,
 }) {
   // For topic view -> show actions in a top bar
   const { setModalStatus } = useModalContext();
   const [lesson, setLesson] = useState();
+
 
   useEffect(() => {
     if (classroom) setLesson(classroom.lessons.find((l) => l.id == lessonId));
@@ -49,10 +42,9 @@ export default function TeacherMainPanel({
             lessonId={lessonId}
             activeTab={activeTab}
             activeTopic={activeTopic}
+            classroom={classroom}
+            setClassroom= {setClassroom}
             activeModule={activeModule}
-            markCompleted={markCompleted}
-            moduleProgress={moduleProgress}
-            isModuleDone={isModuleDone}
             ENDPOINT={ENDPOINT}
           />
         </div>
@@ -64,7 +56,7 @@ export default function TeacherMainPanel({
   if (activeTab === "module" && activeModule) {
     return (
       <div>
-        <div className="flex  items-center p-2 justify-between bg-gray-50 border-b border-gray-200">
+        {/* <div className="flex  items-center p-2 justify-between bg-gray-50 border-b border-gray-200">
           <div className="font-medium text-gray-600">{activeModule?.title}</div>
 
           <div className="flex items-center gap-2">
@@ -145,17 +137,15 @@ export default function TeacherMainPanel({
               </DropdownItem>
             </Dropdown>
           </div>
-        </div>
+        </div> */}
 
         <div className="p-2">
           <MainPanel
             lessonId={lessonId}
             activeTab={activeTab}
+            classroom={classroom}
             activeTopic={activeTopic}
             activeModule={activeModule}
-            markCompleted={markCompleted}
-            moduleProgress={moduleProgress}
-            isModuleDone={isModuleDone}
             ENDPOINT={ENDPOINT}
           />
         </div>
@@ -171,9 +161,6 @@ export default function TeacherMainPanel({
         activeTab={activeTab}
         activeTopic={activeTopic}
         activeModule={activeModule}
-        markCompleted={markCompleted}
-        moduleProgress={moduleProgress}
-        isModuleDone={isModuleDone}
         ENDPOINT={ENDPOINT}
         classroom={classroom}
       />

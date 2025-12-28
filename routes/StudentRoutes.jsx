@@ -18,13 +18,15 @@ import TakeMockTest from "../pages/students/mock/TakeMockTest";
 import Report from "../pages/students/Report";
 import Reports from "../pages/students/Reports";
 import StudentAssignmentDetails from "../pages/students/school/assignment/StudentAssignmentDetails";
+import Study from "../pages/students/school/lesson/Study";
 import School from "../pages/students/school/School";
 import SchoolInvitation from "../pages/students/school/schoolInvitation";
 import Schools from "../pages/students/school/Schools";
+import Test from "../pages/students/school/test/Test";
 import TestList from "../pages/students/school/test/TestList";
 import SelectSchool from "../pages/students/SelectSchool";
 import StudentProfile from "../pages/students/StudentProfile";
-import CompetitionQuestions from "../pages/students/cbt/components/CompetitionQuestions";
+import PreviewTest from "../pages/teacher/classroom/cbt/PreviewTest";
 import StudentClassroomRoutes from "./StudentClassroomRoutes";
 import StartTest from "../pages/students/school/test/StartTest";
 
@@ -46,14 +48,15 @@ const StudentRoutes = (
           <Route path="assignment">
             <Route path=":asid" element={<StudentAssignmentDetails />} />
           </Route>
+          <Route path="study"  element={<Study />}/>
           <Route path="tests">
             <Route index element={<TestList />} />
-            <Route path=":id">
-              <Route path="questions" element={<CompetitionQuestions />} />
+            <Route path=":tid">
+              <Route index element={<Test />} />
 
               {/* <Route path="preview" element={<PreviewTest />} /> */}
 
-              <Route path="start" element={<StartTest />} />
+              {/* <Route path="start" element={<StartTest />} /> */}
             </Route>
           </Route>
         </Route>

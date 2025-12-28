@@ -6,7 +6,6 @@ import { useNavigate } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
@@ -15,16 +14,15 @@ import toastMessage from "../../utils/toast";
 import { AddEditStudentForm } from "./components/AddEditStudentForm";
 import InviteStudent from "./components/InviteStudent";
 
-function AddStudent({ school, campus }) {
-  const { setSchools } = useSchoolsContext();
+function AddStudent({ school, campus, getSchool }) {
   const {setModalStatus} = useModalContext()
-
   const [AddStudentForm, setAddStudentForm] = useState({
     first_name: "",
     last_name: "",
     // current_class: "",
     // mode: "",
     school: school.id,
+    department:'',
     gender: "",
     avatar: "",
     campus_id: campus?.id,
@@ -63,7 +61,7 @@ function AddStudent({ school, campus }) {
     let emptyFields = 0;
     Object.entries(AddStudentForm).forEach((entry) => {
       const [key, value] = entry;
-      if (!value) {
+      if (!value && key ) {
         emptyFields++;
       }
     });
@@ -85,9 +83,9 @@ function AddStudent({ school, campus }) {
         if (response["status"] == "success") {
           toast.success("Student added");
           setModalStatus({})
-          setSchools((current) => response.profiles);
+          getSchool()
           // navigate(
-          //   `/business/school/${school?.id}/student/profile/${response.student_school_profile.id}`
+          //   `/business/schools/${school?.id}/student/profile/${response.student_school_profile.id}`
           // );
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

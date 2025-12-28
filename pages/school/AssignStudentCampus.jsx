@@ -103,7 +103,7 @@ export default function AssignStudentCampus() {
           toast.success("Campus assigned successfully");
           // setSchool((current) => response.profile);
           navigate(
-            `/business/school/${schoolId}/student/profile/${studentSchoolProfile.user.id}`
+            `/business/schools/${schoolId}/student/profile/${studentSchoolProfile.user.id}`
           );
         } else if (response["status"] == "error") {
           toast.error(response["error"]);

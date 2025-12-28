@@ -19,7 +19,7 @@ import toastMessage from "../../utils/toast";
 import ResultMetrics from "./components/ResultMetrics";
 
 function StudentReport() {
-  const { stid: studentId, rid: reportId, scid: schoolId } = useParams();
+  const { stid: studentId, rid: reportId, sid: schoolId } = useParams();
 
   const [student, setStudent] = useState(null);
   const [report, setReport] = useState(null);
@@ -44,13 +44,14 @@ function StudentReport() {
     GET({
       url: "/academy/student-profile",
       params: {
-        student_profile_id: studentId,
+        student_id: studentId,
         school_id: schoolId,
       },
     }).then((response) => {
-      if (response.student_profile) {
-        setStudent(response.student_profile);
+      if (response.profile) {
+        setStudent(response.profile);
       } else if (response.error) {
+        setStudent(false)
         toastMessage("error", response.error);
       }
     });
@@ -71,11 +72,13 @@ function StudentReport() {
         const found = response.reports?.find(
           (r) => String(r.id) === String(reportId)
         );
-        setReport(found || null);
+        setReport(found || false);
       },
-      onError: () => setReport(null),
+      onError: () => setReport(false),
     });
-  }, [student, reportId, studentId, schoolId]);
+  }, [student]);
+
+  console.log(student)
 
   /* --------------------------- Tab URL sync --------------------------- */
   const handleTabChange = (value) => {
@@ -167,7 +170,7 @@ function StudentReport() {
       label: "Metrics",
       value: "metrics",
       content: report ? (
-        <ResultMetrics report={report} />
+        <ResultMetrics report={report} setReport={setReport} />
       ) : (
         <CircularLoading />
       ),
@@ -187,8 +190,8 @@ function StudentReport() {
           <span className="font-semibold">
             {student.user.first_name} {student.user.last_name}
           </span>{" "}
-          – {report.school_class.name} – {report.academic_cycle.name}{" "}
-          {report.academic_cycle.session.name}
+          – {report.school_class.name} – {report.academic_cycle?.name}{" "}
+          {report.academic_cycle?.session?.name}
         </p>
       </div>
 

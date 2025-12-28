@@ -8,13 +8,15 @@ import TeacherItem from "./TeacherItem";
 function Teachers({ teachers, campus, school }) {
   const { setModalStatus } = useModalContext();
   const [filteredTeachers, setFilteredTeachers] = useState(teachers);
+  const [filteredTeachersData, setFilteredTeachersData] = useState(
+    teachers.map((teacher, _) => teacher.user)
+  );
 
-  const [filteredTeachersData, setFilteredTeachersData] = useState(teachers.map((teacher, _) => (teacher.user)));
-
+  console.log(teachers);
   useEffect(() => {
     filteredTeachersData &&
       setFilteredTeachers(
-        school.teacher_school_profiles.filter((tsp) =>
+        teachers.filter((tsp) =>
           filteredTeachersData.map((ftd) => ftd.id).includes(tsp.user.id)
         )
       );
@@ -23,9 +25,8 @@ function Teachers({ teachers, campus, school }) {
   return (
     <div className="w-full">
       {teachers?.length > 0 ? (
-        <div className="w-full md:w-xl  bg-white ">
-          <div className="flex flex-col md:gap-1 gap-1 md:w-md mt-10">
-            <div className="mb-4">
+        <div className="w-full bg-white ">
+          <div className="flex justify-end">
               <Button
                 onClick={() =>
                   setModalStatus(() => ({
@@ -38,15 +39,16 @@ function Teachers({ teachers, campus, school }) {
                 // Icon={UserPlusIcon}
                 text={"Invite Teacher"}
               />
-            </div>
+          </div>
+          <div className="flex items-center justify-center mt-5">
             <SearchInput
-              data={teachers.map((teacher, _) => (
-                teacher.user)
-              )}
+              data={teachers.map((teacher, _) => teacher.user)}
               setter={setFilteredTeachersData}
               attributes={["first_name", "last_name"]}
               placeholder={"Enter Teacher name to search"}
             />
+            </div>
+            <div>
             <div className="mt-10">
               {filteredTeachers.map((teacher, _) => (
                 <TeacherItem

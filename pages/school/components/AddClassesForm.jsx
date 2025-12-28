@@ -8,7 +8,7 @@ import { useModalContext } from "../../../contexts/ModalContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
-function AddClassForm({ school, setSchools }) {
+function AddClassForm({ school, getSchool }) {
   const [btnDisabled, setBtnStatus] = useState(true);
   const { classes, getClasses } = UseClassesContext();
   const { isLoading } = useLoadingContext();
@@ -36,7 +36,7 @@ function AddClassForm({ school, setSchools }) {
         if (response["status"] == "success") {
           toast.success(`${school?.academic_class_name || "Class"} added`);
 
-          setSchools((_) => response.profiles);
+          getSchool();
           setModalStatus(() => ({
             isOpen: false,
             content: "",

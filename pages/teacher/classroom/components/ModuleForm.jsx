@@ -55,7 +55,7 @@ export default function ModuleForm({ topic, module,setLesson, setClassroom }) {
       setIsLoading,
       onSuccess: (response) => {
         if (response.status === "success") {
-          setLesson((prev) => res.lesson);
+          setLesson((prev) => response.data);
           toast.success(
             `Module ${module ? "updated" : "created"} successfully`
           );
@@ -69,7 +69,6 @@ export default function ModuleForm({ topic, module,setLesson, setClassroom }) {
     });
   };
 
-  console.log(form);
   const isFormInvalid =
     !form.title || !form.description || !form.content_type || isLoading;
 

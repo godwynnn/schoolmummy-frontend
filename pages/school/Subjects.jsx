@@ -1,31 +1,16 @@
 // src/pages/Subjects.jsx
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useOutletContext } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { submitRequest } from "../../utils/submitRequest";
 import AddSubjectsForm from "./components/AddSubjectsForm";
 import SubjectItem from "./components/SubjectItem";
 
 export const Subjects = () => {
-  const { schools, setSchools } = useSchoolsContext();
-  const [school, setSchool] = useState(null);
-  const params = useParams();
-  const schoolId = params.sid;
+  const { school, getSchool } = useOutletContext();
+
   const { setModalStatus } = useModalContext();
-
-  document.title = "Subjects - SchoolMummy";
-
-  useEffect(() => {
-    if (schools) {
-      setSchool(
-        (_) =>
-          schools.find((profile) => profile.id == schoolId)
-      );
-    }
-  }, [schoolId, schools]);
 
   const handleRename = async (cls) => {
     const newName = prompt("Enter new subject name:", cls.name);
@@ -58,14 +43,11 @@ export const Subjects = () => {
   };
 
   return (
-    <div className="p-6">
+    <div className="">
       {/* Header */}
 
       <div>
         <span className="text-gray-500">School Subjects</span>
-      </div>
-      <div className="container pb-3">
-        <p className="text-xl font-semibold ">{school?.name}</p>
       </div>
 
       {school != null ? (
@@ -80,7 +62,7 @@ export const Subjects = () => {
                   content: (
                     <AddSubjectsForm
                       school={school}
-                      setSchools={setSchools}
+                      getSchool={getSchool}
                     />
                   ),
                   title: "Add Subject",
@@ -95,7 +77,7 @@ export const Subjects = () => {
           <div className="grid gap-4">
             {school.subjects.length > 0 ? (
               school.subjects.map((sbj) => (
-             <SubjectItem school={school} school_subject={sbj} />
+             <SubjectItem school={school} getSchool={getSchool} school_subject={sbj} />
               ))
             ) : (
               <p className="text-gray-500">No subjects available. Add one!</p>

@@ -1,16 +1,15 @@
 import { DeleteOutline } from "@mui/icons-material";
 import { IconButton } from "@mui/material";
+import toast from "react-hot-toast";
 import CustomBadge from "../../../components/CustomBadge";
-import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
-export default function AcademicCycleItem({ school, cycle }) {
+export default function AcademicCycleItem({ school, getSchool, cycle }) {
   const { setSnackBarContext } = useSnackBarContext();
   const { setIsLoading } = useLoadingContext();
-  const { setSchools } = useSchoolsContext();
 
   const submitRemoveCycle = () => {
     submitRequest({
@@ -20,11 +19,8 @@ export default function AcademicCycleItem({ school, cycle }) {
       setIsLoading,
       onSuccess: (response) => {
         if (response.status == "success") {
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: "Cycle removed",
-          }));
-          setSchools(response.profiles);
+         toast.success("Cycle removed");
+          getSchool();
         }
       },
       onError: (err) => {

@@ -1,4 +1,4 @@
-import { BookOpen, Calendar, Clock } from "lucide-react";
+import { Calendar, Clock } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate, useOutletContext } from "react-router-dom";
 import { submitRequest } from "../../../../utils/submitRequest";
@@ -9,7 +9,7 @@ import { formatDateTime } from "../../../../utils/DateTimeFormat";
 
 const TestList = ({}) => {
   const navigate = useNavigate();
-  const [tests, setTests] = useState([]);
+  const [tests, setTests] = useState(null);
   const { studentSchoolProfile, school } = useOutletContext();
 
   useEffect(() => {
@@ -17,7 +17,7 @@ const TestList = ({}) => {
       url: "/cbt/school/class/tests",
       method: "GET",
       params: {
-        school_class_id: studentSchoolProfile.class_profile.school_class.id,
+        school_class_id: studentSchoolProfile.class_profile?.school_class?.id,
         school_id: studentSchoolProfile.class_profile.school.id,
       },
       onSuccess: (response) => {
@@ -46,11 +46,11 @@ const TestList = ({}) => {
               <div key={test?.id} className="rounded-xl flex flex-col gap-4 border border-gray-200 p-4">
 
                 <div onClick={() => {
-                  !test.completed ? navigate(`${test?.id}/start`) : "";
+                  !test.completed ? navigate(`${test?.id}`) : "";
                 }}>
                   <div className="flex items-center mb-3">
-                    <BookOpen className="w-8 h-8 text-teal-500 mr-3" />
-                    <h3 className="text-lg font-semibold text-teal-700">
+                   
+                    <h3 className="text-lg font-medium text-gray-600">
                       {test.subject?.name || "Untitled"}
                     </h3>
                   </div>
@@ -72,10 +72,10 @@ const TestList = ({}) => {
                 </div>
 
                 <Button
-                  to={`${test?.id}/start`}
+                  to={`${test?.id}`}
                   
                   disabled={test.completed}
-                  text={test.completed ? "completed" : "Start Test →"}
+                  text={test.completed ? "completed" : "Start Test"}
                 />
 
               </div>

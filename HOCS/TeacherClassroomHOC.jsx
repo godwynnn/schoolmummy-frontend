@@ -3,7 +3,7 @@ import toast from "react-hot-toast";
 import { Outlet, useParams } from "react-router-dom";
 import CircularLoading from "../components/CircularLoading";
 import NotFound from "../components/NotFound";
-import { useClassroomContext } from "../contexts/business/school/ClassroomsContext";
+import { useClassroomContext } from "../contexts/business/schools/ClassroomsContext";
 import { useLoadingContext } from "../contexts/LoadingContext";
 import { useUserContext } from "../contexts/UserContext";
 import { submitRequest } from "../utils/submitRequest";
@@ -15,8 +15,6 @@ export default function TeacherClassroomHOC() {
   const { setIsLoading } = useLoadingContext();
   const [classroom, setClassroom] = useState(null);
   const [isAdmin, setIsAdmin] = useState(null);
-
-  console.log('Here')
 
   useEffect(() => {
     if (!classrooms || !clid) return;
@@ -59,6 +57,7 @@ export default function TeacherClassroomHOC() {
     <Outlet
       context={{
         classroom,
+        setClassroom,
       }}
     />
   );

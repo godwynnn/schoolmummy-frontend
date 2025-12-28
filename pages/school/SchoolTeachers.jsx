@@ -1,5 +1,6 @@
+import { UserPlus2Icon } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useOutletContext, useParams } from "react-router-dom";
+import { useOutletContext } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import SearchInput from "../../components/SearchInput";
@@ -9,11 +10,7 @@ import TeacherItem from "./components/TeacherItem";
 
 export default function SchoolTeachers() {
   const { setModalStatus } = useModalContext();
-  const { school, setSchool } = useOutletContext();
-
-  const params = useParams();
-  const schoolId = params.sid;
-
+  const { school, getSchool } = useOutletContext();
   const [filteredTeachers, setFilteredTeachers] = useState([]);
   const [filteredTeachersData, setFilteredTeachersData] = useState([]);
 
@@ -31,12 +28,9 @@ export default function SchoolTeachers() {
   }, [filteredTeachersData]);
 
   return school != null ? (
-    <div className="w-full p-3">
+    <div>
       <div>
         <span className="text-gray-500">School Teachers</span>
-      </div>
-      <div className="container pb-3">
-        <p className="text-xl font-semibold ">{school?.name}</p>
       </div>
       {school?.teacher_school_profiles?.length > 0 ? (
         <div className="w-full  bg-white ">
@@ -51,7 +45,7 @@ export default function SchoolTeachers() {
                   }))
                 }
                 className=""
-                // Icon={UserPlusIcon}
+                Icon={UserPlus2Icon}
                 text={"Invite Teacher"}
               />
             </div>

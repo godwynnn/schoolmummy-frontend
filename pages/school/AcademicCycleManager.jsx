@@ -1,31 +1,16 @@
 // src/pages/Cycles.jsx
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useOutletContext } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
 import { submitRequest } from "../../utils/submitRequest";
 import AcademicCycleItem from "./components/AcademicCycleItem";
 import { AddCycleForm } from "./components/AddCycleForm";
 
 export const AcademicCycleManager = () => {
-  const { schools, setSchools } = useSchoolsContext();
-  const [school, setSchool] = useState(null);
-  const params = useParams();
-  const schoolId = params.sid;
+  const { school, getSchool } = useOutletContext();
+
   const { setModalStatus } = useModalContext();
-
-  document.title = "Academic Cycle - SchoolMummy";
-
-  useEffect(() => {
-    if (schools) {
-      setSchool(
-        (_) =>
-          schools.find((profile) => profile.id == schoolId)
-      );
-    }
-  }, [schoolId, schools]);
 
   const handleRename = async (cls) => {
     const newName = prompt("Enter new cycle name:", cls.name);
@@ -58,14 +43,11 @@ export const AcademicCycleManager = () => {
   };
 
   return (
-    <div className="p-6">
+    <div className="">
       {/* Header */}
 
       <div>
         <span className="text-gray-500">School Cycles</span>
-      </div>
-      <div className="container pb-3">
-        <p className="text-xl font-semibold ">{school?.name}</p>
       </div>
 
       {school != null ? (
@@ -80,7 +62,7 @@ export const AcademicCycleManager = () => {
                   content: (
                     <AddCycleForm
                       school={school}
-                      setSchools={setSchools}
+                      getSchool={getSchool}
                     />
                   ),
                   title: `Add ${school.academic_cycle || 'Academic Cycle'} `,
@@ -95,7 +77,7 @@ export const AcademicCycleManager = () => {
           <div className="grid gap-4">
             {school.academic_cycles?.length > 0 ? (
               school.academic_cycles?.map((cycle) => (
-             <AcademicCycleItem school={school} cycle={cycle} />
+             <AcademicCycleItem school={school} cycle={cycle} getSchool={getSchool} />
               ))
             ) : (
               <p className="text-gray-500 text-sm">No {school.academic_cycle_type || 'academic cycles'} added. Add one!</p>

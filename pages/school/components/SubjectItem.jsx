@@ -1,15 +1,12 @@
 import { RemoveOutlined } from "@mui/icons-material";
 import { IconButton } from "@mui/material";
-import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
+import toast from "react-hot-toast";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
-export function SubjectItem({ school, school_subject }) {
-  const { setSnackBarContext } = useSnackBarContext();
+export function SubjectItem({ school, school_subject, getSchool }) {
   const { setIsLoading } = useLoadingContext();
-  const { setSchools } = useSchoolsContext();
 
   const submitRemoveSubject = () => {
     submitRequest({
@@ -19,11 +16,8 @@ export function SubjectItem({ school, school_subject }) {
       setIsLoading,
       onSuccess: (response) => {
         if (response.status == "success") {
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: "Subject removed",
-          }));
-          setSchools(response.profiles);
+         toast.success("Subject removed")
+          getSchool();
         }
       },
       onError: (err) => {

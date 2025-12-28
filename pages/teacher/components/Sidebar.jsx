@@ -9,6 +9,7 @@ import {
   X,
 } from "lucide-react";
 import toast from "react-hot-toast";
+import MediaForm from "../../../components/MediaForm";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
@@ -16,11 +17,11 @@ import { useUserContext } from "../../../contexts/UserContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import LessonsDropdown from "./LessonDropdown";
 import LessonForm from "./LessonForm";
-import MediaForm from "./MediaForm";
 import TopicForm from "./TopicForm";
 import TopicItem from "./TopicItem";
 
 export default function Sidebar({
+  setLessons,
   topicProgress,
   topics,
   setLessonId,
@@ -50,26 +51,19 @@ export default function Sidebar({
   const { user } = useUserContext();
   const { setIsLoading } = useLoadingContext();
 
-  // useEffect(() => {
-  //   if (classProfile.school_class)
-  //     setLesson(
-  //       classProfile.school_class?.lessons.find((l) => l.id == lessonId) ||
-  //         classProfile.school_class?.lessons?.[0]
-  //     );
-  // }, [classProfile.school_class, lessonId]);
-
   const submitDeleteLesson = () => {
     submitRequest({
       url: "/teacher/school/lessons",
       method: "DELETE",
       data: {
         school_class_id: classProfile.school_class.id,
+        school_id: classProfile.school.id,
         lesson_id: lesson.id,
       },
       setIsLoading,
       onSuccess: (response) => {
         if (response.status == "success") {
-          setSchoolProfile(response.profile);
+          setLessons((prev) => prev.filter((ls) => ls.id != lesson.id));
           toast.success("Lesson deleted");
         }
       },
@@ -103,6 +97,7 @@ export default function Sidebar({
             schoolProfile={schoolProfile}
             setSchoolProfile={setSchoolProfile}
             setLessonId={setLessonId}
+            setLessons={setLessons}
             lessons={lessons}
           />
 
@@ -125,6 +120,7 @@ export default function Sidebar({
                       <LessonForm
                         classProfile={classProfile}
                         lesson={lesson}
+                        setLessons={setLessons}
                         setLesson={setLesson}
                         schoolProfile={schoolProfile}
                       />
@@ -147,7 +143,6 @@ export default function Sidebar({
                         lesson={lesson}
                         classProfile={classProfile}
                         schoolProfile={schoolProfile}
-                        // topic={activeTopic}
                         setLesson={setLesson}
                       />
                     ),
@@ -219,15 +214,18 @@ export default function Sidebar({
           </div>
 
           {/* Topics */}
-          <div className="h-screen pb-72 overflow-y-auto p-2">
+          <div className="overflow-y-auto p-2  h-[calc(100vh-14.5rem)]">
             {topics.length ? (
               topics.map((topic) => (
                 <TopicItem
                   lesson={lesson}
-                  setLesson = {setLesson}
+                  setLesson={setLesson}
+                  setLessons = {setLessons}
                   schoolProfile={schoolProfile}
                   setSchoolProfile={setSchoolProfile}
                   classProfile={classProfile}
+                  activeModule={activeModule}
+                  onSelectModule={onSelectModule}
                   topic={topic}
                   groupModules={groupModules}
                   topicProgress={topicProgress}

@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import Button from "../../../components/Button";
-import MediaGrid from "../../../components/MediaGrid";
-import MultiFileUploader from "../../../components/MultipleFileUploader";
-import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { useModalContext } from "../../../contexts/ModalContext";
-import { ENDPOINT } from "../../../utils/env";
-import { submitRequest } from "../../../utils/submitRequest";
+import { useLoadingContext } from "../contexts/LoadingContext";
+import { useModalContext } from "../contexts/ModalContext";
+import { ENDPOINT } from "../utils/env";
+import { submitRequest } from "../utils/submitRequest";
+import Button from "./Button";
+import MediaGrid from "./MediaGrid";
+import MultiFileUploader from "./MultipleFileUploader";
 
 export default function MediaForm({
   object,

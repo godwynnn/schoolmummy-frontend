@@ -1,55 +1,43 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import toast from "react-hot-toast";
 import Button from "../../components/Button";
 import InputFileUpload from "../../components/InputFileUpload";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useSchoolsContext } from "../../contexts/business/school/schoolsContext";
-import { PUT } from "../../utils/request";
-import toastMessage from "../../utils/toast";
+import { useModalContext } from "../../contexts/ModalContext";
+import { submitRequest } from "../../utils/submitRequest";
 
-export default function UploadSchoolLogo() {
-  document.title = "Upload Logo - SchoolMummy";
-  const { setSchools } = useSchoolsContext();
-  const navigate = useNavigate();
-  const param = useParams();
-  const schoolId = param.sid;
-  
+export default function UploadSchoolLogo({ school, getSchool }) {
+  const { setModalStatus } = useModalContext();
+
   const [uploadSchoolLogoForm, setUploadSchoolLogoForm] = useState({
     logo: "",
+    school_id: school.id,
   });
-  
-  const { isLoading, setIsLoading } = useLoadingContext();
 
+  const { isLoading, setIsLoading } = useLoadingContext();
 
   const submitUploadSchoolLogoForm = async (e) => {
     e.preventDefault();
-    setIsLoading(true);
-    const uploadSchoolLogoFormData = new FormData();
-    uploadSchoolLogoFormData.append("logo", uploadSchoolLogoForm.logo);
-    uploadSchoolLogoFormData.append("school_id", schoolId);
-    PUT({
-      url: "/academy/schools",
-      body: uploadSchoolLogoFormData,
-      headersObj: {
-        Accept: "application/json",
-        "content-type": "multipart/form-data",
-      },
-    })
-      .then((response) => {
-        setIsLoading(() => false);
 
+    submitRequest({
+      url: "/academy/schools",
+      data: uploadSchoolLogoForm,
+      method: "PUT",
+      asJson: false,
+      setIsLoading,
+      onSuccess: (response) => {
         if (response["status"] == "success") {
-          toastMessage("success", "Logo uploaded successfully");
-          setSchools((current) => response.profiles);
-          navigate(`/business/school/${schoolId}`);
+          toast.success("Logo uploaded successfully");
+          setModalStatus(false);
+          getSchool();
         } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
+          toast.error(response["error"]);
         }
-      })
-      .catch((error) => {
-        toastMessage("error", error);
-        setIsLoading(() => false);
-      });
+      },
+      onError: (res) => {
+        toast.error(res.error);
+      },
+    });
   };
   const [btnDisabled, setBtnStatus] = useState(true);
 
@@ -66,64 +54,48 @@ export default function UploadSchoolLogo() {
     else setBtnStatus(() => false);
   }, [uploadSchoolLogoForm]);
   return (
-    <section className="md:p-3 p-2">
-      {/* <div className="">
-        <span className="text-2xl font-semibold">Upload School Logo</span>
-      </div> */}
-
-      <div className="mt-10">
-        <div className="border-gray-300 border p-4 rounded-2xl">
-          <div className="mt-2 rounded-5">
-            <p className="mt-1 text-center">
-              Add your School's Logo to standout.
-            </p>
-          </div>
-
-          <div className="mt-4 p-3">
-            <form
-              method="post"
-              id="application-form"
-              encType="multipart/form-data"
-              className="register"
-              onSubmit={submitUploadSchoolLogoForm}
-            >
-              <div className="">
-                <div className="flex flex-col items-center justify-center mt-10">
-                  <div className="mt-4 ">
-                    <InputFileUpload
-                      placeholder="Select Picture"
-                      accept={".jpg,.png"}
-                      onChange={(file) =>
-                        setUploadSchoolLogoForm((current) => ({
-                          ...current,
-                          logo: file,
-                        }))
-                      }
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <p className=" mt-10 items-center flex flex-col gap-2">
-                <Button
-                  disabled={btnDisabled || isLoading}
-                  className=""
-                  name="register"
-                  value="Register"
-                  text={"Upload Logo"}
-                />
-
-                <Button
-                  onClick={() => navigate(`/business/school/${schoolId}`)}
-                  variant={"ghost"}
-                  text={"Skip"}
-                  type={"button"}
-                />
-              </p>
-            </form>
+    <div className="mt-4 p-3">
+      <form
+        method="post"
+        id="application-form"
+        encType="multipart/form-data"
+        className="register"
+        onSubmit={submitUploadSchoolLogoForm}
+      >
+        <div className="">
+          <div className="flex flex-col items-center justify-center mt-10">
+            <div className="mt-4 ">
+              <InputFileUpload
+                placeholder="Select Picture"
+                accept={".jpg,.png"}
+                onChange={(file) =>
+                  setUploadSchoolLogoForm((current) => ({
+                    ...current,
+                    logo: file,
+                  }))
+                }
+              />
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+
+        <p className=" mt-10 items-center flex flex-col gap-2">
+          <Button
+            disabled={btnDisabled || isLoading}
+            className=""
+            name="register"
+            value="Register"
+            text={"Upload Logo"}
+          />
+
+          <Button
+            onClick={() => setModalStatus(false)}
+            variant={"ghost"}
+            text={"Skip"}
+            type={"button"}
+          />
+        </p>
+      </form>
+    </div>
   );
 }

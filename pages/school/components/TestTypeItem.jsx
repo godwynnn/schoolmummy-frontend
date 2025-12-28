@@ -1,6 +1,6 @@
 import { IconButton } from "@mui/material";
-import { MinusCircle } from "lucide-react";
-import { useSchoolsContext } from "../../../contexts/business/school/schoolsContext";
+import { Trash } from "lucide-react";
+import { useSchoolsContext } from "../../../contexts/business/schools/schoolsContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
@@ -41,7 +41,7 @@ export default function TestTypeItem({ school, test }) {
     >
       <span className="text-lg font-medium">{test.name}</span>
       <IconButton aria-label="delete" color="error" onClick={submitRemoveTest}>
-        <MinusCircle />
+        <Trash size={20} />
       </IconButton>
     </div>
   );
