@@ -11,7 +11,12 @@ import { useModalContext } from "../../../../../contexts/ModalContext";
 import { submitRequest } from "../../../../../utils/submitRequest";
 import toastMessage from "../../../../../utils/toast";
 
-export default function AddEditTestForm({ test, setTest, classProfile }) {
+export default function AddEditTestForm({
+  test,
+  setTest,
+  setTests,
+  classProfile,
+}) {
   const { setIsLoading } = useLoadingContext();
   const [selectedAcademicCycle, setSelectedAcademicCycle] = useState("");
   const navigate = useNavigate();
@@ -28,7 +33,7 @@ export default function AddEditTestForm({ test, setTest, classProfile }) {
     instruction: test?.instruction || "",
     // campus: "",
     school_class: test?.school_class.id || classProfile.school_class.id,
-    subject: test.subject.id || "",
+    subject: test?.subject.id || "",
     // topics:"",
     // generate_by_ai: "",
     score: test?.score || 1,
@@ -50,10 +55,6 @@ export default function AddEditTestForm({ test, setTest, classProfile }) {
   // ✅ Submit handler
   const submitAddTestForm = (e) => {
     e.preventDefault();
-    setIsLoading(true);
-    setLoading(true);
-    console.log(form);
-
     submitRequest({
       url: "/cbt/school/class/tests",
       method: test ? "PUT" : "POST",
@@ -61,9 +62,12 @@ export default function AddEditTestForm({ test, setTest, classProfile }) {
       setIsLoading,
       onSuccess: (response) => {
         if (response.status === "success") {
-            console.log(response.data)
-          toast.success(`test ${test? 'edited' : 'created'} sucessfully`);
-          setTest(response.data);
+          if (test) {
+            setTest(response.data);
+          } else {
+            setTests?.((prev) => [...prev, response.data]);
+          }
+          toast.success(`test ${test ? "edited" : "created"} sucessfully`);
           setModalStatus(false);
         } else {
           toastMessage("error", response.error || "Failed to create test?.");
@@ -84,7 +88,7 @@ export default function AddEditTestForm({ test, setTest, classProfile }) {
       transition={{ duration: 0.4 }}
       className="p-6 bg-white shadow-lg rounded-2xl max-w-3xl mx-auto mt-6"
     >
-           <form onSubmit={submitAddTestForm} className="space-y-4">
+      <form onSubmit={submitAddTestForm} className="space-y-4">
         {/* <Input
           label="Topics"
           name="topic(s)"
