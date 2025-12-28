@@ -8,15 +8,15 @@ import toastMessage from "../../utils/toast";
 import TeacherProfile from "./components/TeacherProfile";
 
 function Teacher() {
-  const { school, setSchool } = useOutletContext();
+  const { school, getSchool } = useOutletContext();
 
-  const [teacherSchool, setTeacherSchool] = useState(null);
+  const [teacherSchoolProfile, setTeacherSchool] = useState(null);
   const params = useParams();
   const teacherId = params.id;
   const schoolId = params.sid;
-  document.title = `${teacherSchool?.user.first_name} ${teacherSchool?.user.first_name} - SchoolMummy`;
   const { setIsLoading } = useLoadingContext();
-
+  
+  document.title = `${teacherSchoolProfile?.user.first_name} ${teacherSchoolProfile?.user.first_name} - SchoolMummy`;
     useEffect(() => {
       submitRequest({
         url: "/academy/teacher-school-profile",
@@ -40,10 +40,10 @@ function Teacher() {
       <div className="">
         <p className="text-2xl font-semibold">Teacher</p>
       </div>
-      {teacherSchool && school ? (
+      {teacherSchoolProfile && school ? (
         <div className="">
           <TeacherProfile
-            teacherSchool={teacherSchool}
+            teacherSchoolProfile={teacherSchoolProfile}
             school={school}
           />
         </div>

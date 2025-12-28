@@ -1,15 +1,14 @@
 import { Checkbox } from "@mui/material";
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import Button from "../../../components/Button";
 import CustomSelect from "../../../components/CustomSelect";
 import Input from "../../../components/Input";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
-import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
-import toastMessage from "../../../utils/toast";
 
-export function AddCycleForm({ school, setSchools }) {
+export function AddCycleForm({ school, getSchool }) {
   const [showNewCycleForm, setShowNewCycleForm] = useState(false);
   const [newCycleForm, setNewCycleForm] = useState({
     // name: "",
@@ -24,7 +23,6 @@ export function AddCycleForm({ school, setSchools }) {
   const [btn2Disabled, setBtn2Status] = useState(true);
   const { setModalStatus } = useModalContext();
   const { setIsLoading } = useLoadingContext();
-  const { setSnackBarContext } = useSnackBarContext();
     const indexes = [
     {
       title: "First",
@@ -62,23 +60,15 @@ export function AddCycleForm({ school, setSchools }) {
       onSuccess: (response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: "Cycle added",
-          }));
-          setSchools((_) => response.profiles);
-          setModalStatus(() => ({
-            isOpen: false,
-            content: "",
-            title: "",
-          }));
+         toast.success("Cycle added");
+          getSchool();
+          setModalStatus(false);
         } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
+          toast.error(response["error"]);
         }
       },
-      onError: (error) => {
-        toastMessage("error", error.error);
-        setIsLoading(() => false);
+      onError: (res) => {
+        toast.error(res.error);
       },
     });
   };

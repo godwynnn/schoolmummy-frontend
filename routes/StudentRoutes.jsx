@@ -22,11 +22,10 @@ import Study from "../pages/students/school/lesson/Study";
 import School from "../pages/students/school/School";
 import SchoolInvitation from "../pages/students/school/schoolInvitation";
 import Schools from "../pages/students/school/Schools";
+import Test from "../pages/students/school/test/Test";
 import TestList from "../pages/students/school/test/TestList";
 import SelectSchool from "../pages/students/SelectSchool";
 import StudentProfile from "../pages/students/StudentProfile";
-import StartTest from "../pages/teacher/classroom/cbt/components/StartTest";
-import TestQuestions from "../pages/teacher/classroom/cbt/components/TestQuestions";
 import PreviewTest from "../pages/teacher/classroom/cbt/PreviewTest";
 import StudentClassroomRoutes from "./StudentClassroomRoutes";
 
@@ -50,12 +49,12 @@ const StudentRoutes = (
           <Route path="study"  element={<Study />}/>
           <Route path="tests">
             <Route index element={<TestList />} />
-            <Route path=":id">
-              <Route path="questions" element={<TestQuestions />} />
+            <Route path=":tid">
+              <Route index element={<Test />} />
 
               <Route path="preview" element={<PreviewTest />} />
 
-              <Route path="start" element={<StartTest />} />
+              {/* <Route path="start" element={<StartTest />} /> */}
             </Route>
           </Route>
         </Route>

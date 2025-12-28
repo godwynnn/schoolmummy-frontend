@@ -1,12 +1,7 @@
 // TeacherMainPanel.jsx
-import { Dropdown, DropdownItem } from "flowbite-react";
-import { Delete, File, FilePlus2, MoreVertical } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useModalContext } from "../../../../contexts/ModalContext";
-import updateParentMedia from "../utils/updateParentMedia";
 import MainPanel from "./MainPanel"; // reuse student MainPanel for content rendering
-import MediaForm from "./MediaForm";
-import ModuleForm from "./ModuleForm";
 
 /**
  * Props:
@@ -61,7 +56,7 @@ export default function TeacherMainPanel({
   if (activeTab === "module" && activeModule) {
     return (
       <div>
-        <div className="flex  items-center p-2 justify-between bg-gray-50 border-b border-gray-200">
+        {/* <div className="flex  items-center p-2 justify-between bg-gray-50 border-b border-gray-200">
           <div className="font-medium text-gray-600">{activeModule?.title}</div>
 
           <div className="flex items-center gap-2">
@@ -142,7 +137,7 @@ export default function TeacherMainPanel({
               </DropdownItem>
             </Dropdown>
           </div>
-        </div>
+        </div> */}
 
         <div className="p-2">
           <MainPanel

@@ -114,7 +114,7 @@ export default function QuestionBank({ test }) {
   };
 
   return (
-    <div className="relative">
+    <div className="relative p-2">
       <div className="flex justify-between">
         <div>
           <p>{questions ? questions.length: 0} questions</p>

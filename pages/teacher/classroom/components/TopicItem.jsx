@@ -18,8 +18,8 @@ import ModuleForm from "./ModuleForm";
 import TopicForm from "./TopicForm";
 
 export default function TopicItem({
-    lesson,
-    setLesson,
+  lesson,
+  setLesson,
   classroom,
   setClassroom,
   activeModule,
@@ -38,7 +38,7 @@ export default function TopicItem({
   const { setConfirmStatus } = useConfirmContext();
   const topicOpen = !collapsedTopics[topic.id]; // default collapsed
   const isTopicActive = activeTopic?.id === topic.id;
-  const {setIsLoading} = useLoadingContext()
+  const { setIsLoading } = useLoadingContext();
   const { user } = useUserContext();
   const groups = groupModules(topic.modules || []);
   const progress =
@@ -304,14 +304,7 @@ export default function TopicItem({
                                   <MediaForm
                                     object={mod}
                                     model={"module"}
-                                    // setter={(res) =>
-                                    //   updateParentMedia(
-                                    //     setClassroom,
-                                    //     "module",
-                                    //     mod.id,
-                                    //     res.data
-                                    //   )
-                                    // }
+                                    // setter={(res) => setModule(res.data)}
                                   />
                                 ),
                                 title: "Manage Files",

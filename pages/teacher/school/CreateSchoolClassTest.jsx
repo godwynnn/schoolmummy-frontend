@@ -2,40 +2,32 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { useLocation, useNavigate, useOutletContext, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useOutletContext } from "react-router-dom";
 import Button from "../../../components/Button";
 import CustomSelect from "../../../components/CustomSelect";
 import Input from "../../../components/Input";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
 
 const CreateSchoolClassTest = () => {
-  // const { schools } = useSchoolsContext();
-  // const[schools,setSchools]=useState(null)
+
   const { setIsLoading } = useLoadingContext();
   const [selectedAcademicCycle, setSelectedAcademicCycle] = useState("");
-  const { setSnackBarContext } = useSnackBarContext();
   const navigate = useNavigate();
   const location = useLocation();
-  const params = useParams();
   const { schoolProfile, classProfile } = useOutletContext();
  
-  const onCreated = location.state?.onCreated; // ✅ get callback from CbtHome
-
   const [loading, setLoading] = useState(false);
-  const [campusOptions, setCampusOptions] = useState([]);
   const [btnDisabled, setBtnStatus] = useState(true);
-  const [classroom, setClassroom] = useState(null);
-  const classId = params.cpid;
-  const SchoolId=params.spid
 
  
   const [form, setForm] = useState({
     // title: "",
     school: classProfile.school.id,
+    description:'',
+    instruction:'',
     // campus: "",
     school_class: classProfile.school_class.id,
     subject: "",
@@ -48,8 +40,6 @@ const CreateSchoolClassTest = () => {
     no_of_options_per_questions: 4,
     competition_date: "",
   });
-
- console.log(form)
 
   // console.log(classProfile)
   // ✅ Enable or disable submit button
@@ -157,6 +147,24 @@ const CreateSchoolClassTest = () => {
           required
         />
 
+        <Input
+          label="Description"
+          name="description"
+          value={form.description}
+          onChange={(val) =>
+            setForm((p) => ({ ...p, description: val }))
+          }
+        />
+        
+        <Input
+          label="Instruction"
+          name="instruction"
+          value={form.instruction}
+          onChange={(val) =>
+            setForm((p) => ({ ...p, instruction: val }))
+          }
+        />
+        
         <Input
           type="number"
           min="2"

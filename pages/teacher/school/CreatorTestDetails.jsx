@@ -7,7 +7,7 @@ import CircularLoading from "../../../components/CircularLoading";
 import { submitRequest } from "../../../utils/submitRequest";
 import ParticipantsList from "../classroom/cbt/components/ParticipantsList";
 import QuestionBank from "../classroom/cbt/components/QuestionBank";
-import TestSettings from "../classroom/cbt/TestSettings";
+import TestSettings from "./test/components/TestSettings";
 
 const tabs = [
   { id: 0, title: "Question Bank" },
@@ -157,6 +157,7 @@ const CreatorTestDetails = () => {
                 >
                   <TestSettings
                     test={test}
+                    setTest={setTest}
                     onUpdate={handleUpdateTest}
                     onDelete={handleDeleteTest}
                   />
