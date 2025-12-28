@@ -1,11 +1,13 @@
-import { PlusCircle } from "lucide-react";
+import { Pen } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate, useOutletContext, useParams } from "react-router-dom";
 import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { useModalContext } from "../../../contexts/ModalContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import TestCard from "../../students/cbt/components/TestCard";
+import AddEditTestForm from "./test/components/AddEditTestForm";
 
 export default function ManageSchoolClassTests() {
   const { classProfile } = useOutletContext();
@@ -13,6 +15,7 @@ export default function ManageSchoolClassTests() {
   const params = useParams();
   const { setIsLoading } = useLoadingContext();
   const [tests, setTests] = useState(null);
+  const { setModalStatus } = useModalContext();
 
   useEffect(() => {
     submitRequest({
@@ -42,10 +45,16 @@ export default function ManageSchoolClassTests() {
       {/* Create Test Button */}
       <div className="flex items-center justify-end mb-10">
         <Button
-          onClick={() => navigate(`create`)}
-          text={"Create test"}
-          Icon={PlusCircle}
-        />
+            onClick={() =>
+              setModalStatus(() => ({
+                isOpen: true,
+                content: <AddEditTestForm setTests={setTests} classProfile={classProfile} />,
+                title: "Assign Class",
+              }))
+            }
+            Icon={Pen}
+            text={"Create Test"}
+          />
       </div>
 
       <div>
