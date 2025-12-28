@@ -13,8 +13,8 @@ import { TestAction } from "../../../../src/reducer/reducer";
 import { fetchCompetitionQuestions } from "../../../../src/services/questionService";
 import { submitRequest } from "../../../../utils/submitRequest";
 
-const CompetitionQuestions = () => {
-  const { id,clid } = useParams();
+const CompetitionQuestions = ({ id, clid }) => {
+  // const { id,clid } = useParams();
   const navigate = useNavigate();
 
   const [loading, setLoading] = useState(true);
@@ -82,9 +82,29 @@ const CompetitionQuestions = () => {
     const loadData = async () => {
       try {
         setLoading(true);
-        const qData = await fetchCompetitionQuestions(id)
-        setQuestions(qData.data.questions?.length ? qData.data.questions : [])
-        setCompetition(qData.data)
+
+        const res = await submitRequest({
+          url: `/cbt/test/${id}`,
+          method: 'GET',
+
+
+        })
+        console.log(res)
+
+        if (res.status === 'success') {
+          setQuestions(res.data.questions?.length ? res.data.questions : [])
+          setCompetition(res.data)
+          const duration = res.submit_data?.countdown || 5;
+          setTimeLeft(duration);
+
+          setInitialTime(duration / 60);
+          dispatch(TestAction.setAnswers({ ...TestData, answers: res.submit_data?.response }))
+          setLoading(false);
+        } else {
+          toast.error(res.error)
+        }
+
+
 
         // const [qData,details] = await Promise.all([
         //   // fetchCompetitionDetails(Number(id)),
@@ -108,12 +128,7 @@ const CompetitionQuestions = () => {
         // ]);
 
         // 🕐 Default timer: use backend duration (minutes) or fallback to 5 mins
-        const duration = qData.submit_data?.countdown || 5;
-        setTimeLeft(duration);
 
-        setInitialTime(duration / 60);
-        dispatch(TestAction.setAnswers({ ...TestData, answers: qData.submit_data?.response }))
-        setLoading(false);
       } catch (err) {
         console.error(err);
         toast.error("Failed to load competition data");
@@ -128,7 +143,7 @@ const CompetitionQuestions = () => {
 
 
 
-  
+
   // 🕒 Countdown timer
   useEffect(() => {
     if (started && timeLeft > 0) {
@@ -138,9 +153,9 @@ const CompetitionQuestions = () => {
         setTimeLeft((t) => t - 1);
       }, 1000);
     } else if (started && timeLeft === 0) {
-     
+
       handleSubmit()
-      
+
     }
     updateTest(); // auto-submit
     return () => clearInterval(timerRef.current);
@@ -196,7 +211,7 @@ const CompetitionQuestions = () => {
   const formatTime = (sec) => {
     // console.log(sec)
     if (sec) {
-      const h =Math.floor(sec / 3600).toString().padStart(2, "0");
+      const h = Math.floor(sec / 3600).toString().padStart(2, "0");
       const m = Math.floor((sec % 3600) / 60).toString().padStart(2, "0");
       const s = (sec % 60).toString().padStart(2, "0");
       return `${h}:${m}:${s}`;
@@ -415,7 +430,7 @@ const CompetitionQuestions = () => {
               <p className="text-gray-700 text-lg mb-4">
                 Your Score:{" "}
                 <span className="font-semibold text-teal-700">
-                  {totalScore} / {parseInt(questions.length*competition.score)}
+                  {totalScore} / {parseInt(questions.length * competition.score)}
                 </span>
               </p>
 

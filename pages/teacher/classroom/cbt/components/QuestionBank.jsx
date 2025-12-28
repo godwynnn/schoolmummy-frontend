@@ -16,8 +16,8 @@ import AIQuestionForm from "./AIQuestionForm";
 import ManualQuestionForm from "./ManualQuestionForm";
 let ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
-export default function QuestionBank({ test }) {
-  // console.log(test.id)
+export default function QuestionBank({ testId }) {
+  console.log(testId)
   const [questions, setQuestions] = useState([]);
   const [editingId, setEditingId] = useState(null);
   const [editQuestion, setEditQuestion] = useState(null);
@@ -49,7 +49,7 @@ export default function QuestionBank({ test }) {
       });
     };
     load();
-  }, [test.id]);
+  }, [testId]);
 
   // --- Auto sync ---
   // useEffect(() => {
@@ -126,7 +126,7 @@ export default function QuestionBank({ test }) {
             onClick={() =>
               setModalStatus(() => ({
                 isOpen: true,
-                content: <AIQuestionForm test={test} setQuestions={setQuestions} />,
+                content: <AIQuestionForm test={testId} setQuestions={setQuestions} />,
                 title: `AI Question Generation`,
               }))
             }
@@ -142,7 +142,7 @@ export default function QuestionBank({ test }) {
                 isOpen: true,
                 content: (
                   <ManualQuestionForm
-                    test={test}
+                    test={testId}
                     newQuestion={newQuestion}
                     setNewQuestion={setNewQuestion}
                     setQuestions={setQuestions}
