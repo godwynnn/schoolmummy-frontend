@@ -50,29 +50,27 @@ export default function TestQuestions () {
     });
   }, [classroom, tid]);
 
-  useEffect(() => {
-    if(test){
 
-      submitRequest({
-        url: "/cbt/test/questions",
-        params: { test_id: test.id },
-        method: "GET",
-        onSuccess: (response) => {
-          setQuestions(response.data);
-        },
-        onError: () => {
-          setQuestions([]);
-        },
-      });
-    }
-  }, [test]);
+
 
   // useEffect(() => {
-  //   if (questions) {
-  //     updateTest()
-  //     // console.log("User updated:", TestData);
+  //   if(test){
+
+  //     submitRequest({
+  //       url: "/cbt/test/questions",
+  //       params: { test_id: test.id },
+  //       method: "GET",
+  //       onSuccess: (response) => {
+  //         setQuestions(response.data);
+  //       },
+  //       onError: () => {
+  //         setQuestions([]);
+  //       },
+  //     });
   //   }
-  // }, [questions, TestData]);
+  // }, [test]);
+
+
 
   const submitTest = () => {
     // Logic to submit the test responses
@@ -92,7 +90,7 @@ export default function TestQuestions () {
     });
   };
 
-  // console.log(timeLeft)
+  console.log(timeLeft)
   const updateTest = () => {
     // Logic to submit the test responses
     submitRequest({
@@ -118,29 +116,9 @@ export default function TestQuestions () {
         setLoading(true);
         const qData = await fetchCompetitionQuestions(tid);
         setCompetition(qData.data);
+        setQuestions(qData.data.questions)
 
-        // const [qData,details] = await Promise.all([
-        //   // fetchCompetitionDetails(Number(id)),
-        //   fetchCompetitionQuestions(id),
-        // ]);
-
-        // setCompetition(details);
-
-        // setQuestions(qData?.length ? qData : [
-        //   {
-        //     id: 999,
-        //     question: "What is 2 + 2?",
-        //     options: [
-        //       { title: "3", is_correct: false },
-        //       { title: "4", is_correct: true },
-        //       { title: "5", is_correct: false },
-        //       { title: "22", is_correct: false },
-        //     ],
-        //     correctAnswer: "4",
-        //   },
-        // ]);
-
-        // 🕐 Default timer: use backend duration (minutes) or fallback to 5 mins
+        
         const duration = qData.submit_data?.countdown || 5;
         setTimeLeft(duration);
 
@@ -167,10 +145,11 @@ export default function TestQuestions () {
       timerRef.current = setInterval(() => {
         setTimeLeft((t) => t - 1);
       }, 1000);
+      updateTest(); // auto-submit
     } else if (started && timeLeft === 0) {
       handleSubmit();
     }
-    updateTest(); // auto-submit
+    
     return () => clearInterval(timerRef.current);
   }, [started, timeLeft]);
 
@@ -231,6 +210,7 @@ export default function TestQuestions () {
       return `${h}:${m}:${s}`;
     }
   };
+
 
   if (loading || !competition) {
     return (
