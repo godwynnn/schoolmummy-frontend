@@ -1,14 +1,15 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Clock, Loader2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Clock } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useOutletContext, useParams } from "react-router-dom";
+import Button from "../../../../components/Button";
+import CircularLoading from "../../../../components/CircularLoading";
 import { TestAction } from "../../../../src/reducer/reducer";
-import { fetchCompetitionQuestions } from "../../../../src/services/questionService";
 import { submitRequest } from "../../../../utils/submitRequest";
 
-export default function TestQuestions () {
+export default function TestQuestions() {
   const { tid, clid } = useParams();
   const navigate = useNavigate();
   const [test, setTest] = useState(null);
@@ -25,37 +26,30 @@ export default function TestQuestions () {
   const timerRef = useRef(null);
   const dispatch = useDispatch();
   const TestData = useSelector((state) => state.testreducer);
-  const { classroom } = useOutletContext();
-
-
+  const { studentSchoolProfile } = useOutletContext();
 
   useEffect(() => {
-    if (!classroom) return;
-
     submitRequest({
-      url: "/cbt/classroom/tests",
+      url: "/cbt/student/school/tests",
       method: "GET",
       params: {
-        classroom_id: classroom.id,
+        test_id: tid,
+        school_class_id: studentSchoolProfile.class_profile.school_class.id,
+        school_id: studentSchoolProfile.school.id,
       },
       onSuccess: (response) => {
-        if (response?.data) {
-          const found = response.data.find((ts) => ts.id == tid);
-          setTest(found || false);
-        }
+        setTest(response.data);
+        // setCompetition(response.data);
+        // setQuestions(response.data.questions);
       },
       onError: () => {
         setTest(false);
       },
     });
-  }, [classroom, tid]);
-
-
-
+  }, []);
 
   // useEffect(() => {
-  //   if(test){
-
+  //   if (test) {
   //     submitRequest({
   //       url: "/cbt/test/questions",
   //       params: { test_id: test.id },
@@ -70,10 +64,9 @@ export default function TestQuestions () {
   //   }
   // }, [test]);
 
-
-
   const submitTest = () => {
     // Logic to submit the test responses
+    console.log("Score is",totalScore)
     submitRequest({
       url: `/cbt/test/${tid}`,
       data: {
@@ -90,7 +83,6 @@ export default function TestQuestions () {
     });
   };
 
-  console.log(timeLeft)
   const updateTest = () => {
     // Logic to submit the test responses
     submitRequest({
@@ -111,32 +103,29 @@ export default function TestQuestions () {
 
   // 🧩 Load competition details + questions
   useEffect(() => {
-    const loadData = async () => {
-      try {
-        setLoading(true);
-        const qData = await fetchCompetitionQuestions(tid);
-        setCompetition(qData.data);
-        setQuestions(qData.data.questions)
+    if (!tid) return;
+    submitRequest({
+      url: `/cbt/test/${tid}`,
+      method: "GET",
+      onSuccess: (res) => {
+        setCompetition(res.data);
+        setQuestions(res.data.questions);
 
-        
-        const duration = qData.submit_data?.countdown || 5;
+        const duration = res.submit_data?.countdown || 5;
         setTimeLeft(duration);
 
         setInitialTime(duration / 60);
         dispatch(
           TestAction.setAnswers({
             ...TestData,
-            answers: qData.submit_data?.response,
+            answers: res.submit_data?.response,
           })
         );
-        setLoading(false);
-      } catch (err) {
-        console.error(err);
-        toast.error("Failed to load competition data");
-      }
-    };
-
-    loadData();
+      },
+      onError: (res) => {
+        toast.error( res.error || "Failed to load competition data");
+      },
+    });
   }, [tid]);
 
   // 🕒 Countdown timer
@@ -149,7 +138,7 @@ export default function TestQuestions () {
     } else if (started && timeLeft === 0) {
       handleSubmit();
     }
-    
+
     return () => clearInterval(timerRef.current);
   }, [started, timeLeft]);
 
@@ -211,14 +200,8 @@ export default function TestQuestions () {
     }
   };
 
-
-  if (loading || !competition) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-screen text-teal-600">
-        <Loader2 className="animate-spin w-10 h-10 mb-3" />
-        <p>Loading competition...</p>
-      </div>
-    );
+  if (test == null) {
+    return <CircularLoading />;
   }
 
   if (!questions?.length) {
@@ -227,8 +210,6 @@ export default function TestQuestions () {
         <p className="text-2xl font-semibold text-gray-700 mb-3">
           No questions available yet
         </p>
-     
-      
       </div>
     );
   }
@@ -410,7 +391,7 @@ export default function TestQuestions () {
               transition={{ duration: 0.3 }}
             >
               <h2 className="text-xl font-bold text-teal-700 mb-3">
-                Test Completed 🎉
+                Test Completed
               </h2>
               <p className="text-gray-600 mb-2">
                 Time Used: <strong>{formatTime(timeLeft)}</strong>
@@ -423,16 +404,16 @@ export default function TestQuestions () {
                 </span>
               </p>
 
-              <button
-                onClick={() => navigate(`/student-area/classrooms/${clid}/tests`)}
-                className="mt-5 px-6 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition"
-              >
-                Back to Dashboard
-              </button>
+              <Button
+                onClick={() =>
+                  navigate(`/student-area/schools/${studentSchoolProfile.school.id}/tests`)
+                }
+                text={"Back to test"}
+              />
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
     </div>
   );
-};
+}

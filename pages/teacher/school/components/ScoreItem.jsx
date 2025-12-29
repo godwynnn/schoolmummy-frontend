@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { useModalContext } from "../../../../contexts/ModalContext";
 import EditScore from "./EditScore";
 
@@ -6,20 +5,23 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function ScoreItem({ score, setScores, schoolProfile }) {
   const { setModalStatus } = useModalContext();
-  const [scoreArray, setScoreArry] = useState([]);
+  // const [scoreArray, setScoreArry] = useState([]);
 
-  useEffect(() => {
-    let scores = [];
-    Object.entries(score.scores).forEach((entry) => {
-      const [key, value] = entry;
-      scores.push({ code: key, score: value });
-    });
-    setScoreArry(scores);
-  }, [score]);
+  // useEffect(() => {
+  //   let scores = [];
+  //   Object.entries(score.scores).forEach((entry) => {
+  //     const [key, value] = entry;
+  //     scores.push({ code: key, score: value });
+  //   });
+  //   setScoreArry(scores);
+  // }, [score]);
+
+  // console.log(schoolProfile.school.test_types)
 
   return (
     <tr
-      className="bg-white border-b group w-full  border-gray-200 hover:bg-gray-200 hover:border-2 hover:border-blue-400 cursor-pointer" title="Click to edit"
+      className="bg-white border-b group w-full  border-gray-200 hover:bg-gray-200 hover:border-2 hover:border-blue-400 cursor-pointer"
+      title="Click to edit"
       onClick={() =>
         setModalStatus(() => ({
           isOpen: true,
@@ -66,44 +68,16 @@ function ScoreItem({ score, setScores, schoolProfile }) {
           </div>
         </div>
       </th>
-      {scoreArray.map((score) => (
-        <td className="p-1 md:px-2 md:py-2 text-xs md:text-sm">
-          {score.score}
-        </td>
-      ))}
+      {schoolProfile?.school?.test_types
+        ?.sort((a, b) => a.code.localeCompare(b.code))
+        .map((tt) => (
+          <td className="p-1 md:px-2 md:py-2 text-xs md:text-sm">
+            {score?.scores[tt?.code]}
+          </td>
+        ))}
 
       <td className="p-1 md:px-2 py-2">{score.total}</td>
       <td className="p-1 md:px-2 py-2">{score.grade}</td>
-      {/* <td className="p-1 md:px-2 py-2">
-        <div className="hidden md:flex flex-row gap-2 items-center">
-          <button
-            onClick={() =>
-              setModalStatus(() => ({
-                isOpen: true,
-                content: <EditScore score={score} setScores={setScores} schoolProfile={schoolProfile} />,
-                title: `Edit ${schoolProfile.school.subjects.find((sb)=>sb.id == score.subject.id)?.name} Score`,
-              }))
-            }
-            className="font-medium text-blue-600  cursor-pointer"
-          >
-            Edit
-          </button>
-          <button
-            onClick={() =>
-              setConfirmStatus(() => ({
-                onAccept: submitDeleteScoreForm,
-                isOpen: true,
-                title: "Are you sure you want to delete this score?",
-                message: <p>This score will be deleted</p>,
-                status: "danger",
-              }))
-            }
-            className="font-medium text-red-600  cursor-pointer"
-          >
-            Delete
-          </button>
-        </div>
-      </td> */}
     </tr>
   );
 }
