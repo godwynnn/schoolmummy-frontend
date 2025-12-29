@@ -1,6 +1,5 @@
 import {
   BarChart3,
-  Briefcase,
   Building2,
   ChartBar,
   Computer,
@@ -27,7 +26,7 @@ export const menuItems = (group) => {
       { title: "Attendance", icon: Footprints, to: "/attendance" },
       { title: "Community", icon: MessagesSquare, to: "/community" },
       { title: "Games for kids", icon: Gamepad2, to: "/games" },
-      { title: "Jobs", icon: Briefcase, to: "/job/market" },
+      // { title: "Jobs", icon: Briefcase, to: "/job/market" },
       { title: "Feedback", icon: MessageCircle, to: "/feedback" },
 
     ];
@@ -57,7 +56,7 @@ export const menuItems = (group) => {
       // { title: "Learn", icon: BrainCircuit, to: "/" },
       { title: "Home", tag: "business", icon: Home, to: "/business-dashboard" },
       { title: "Classrooms", icon: Video, to: "/teacher-workspace/classrooms" },
-      { title: "Jobs", icon: Briefcase, to: "/business/job/market" },
+      // { title: "Jobs", icon: Briefcase, to: "/business/job/market" },
       { title: "Manage Schools", icon: Building2, to: "/business/schools" },
       { title: "Feedback", icon: MessageCircle, to: "/business/feedback" },
     ];

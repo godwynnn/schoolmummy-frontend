@@ -64,11 +64,11 @@ function LayoutContainer({
             </div>
 
             {/* RIGHT SIDEBAR */}
-            <div className="hidden xl:block w-64 relative">
+            {/* <div className="hidden xl:block w-64 relative">
               <div className="border-l border-gray-200 h-screen sticky top-16 overflow-y-auto">
                 {rightSidebarComponent}
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

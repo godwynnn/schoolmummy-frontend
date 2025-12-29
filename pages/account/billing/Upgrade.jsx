@@ -96,7 +96,7 @@ function Upgrade() {
           Choose Plan
         </p>
       </div>
-      <div className="text-left md:hidden">
+      {/* <div className="text-left md:hidden">
         <p className="text-xs p-2 rounded-xl border border-blue-500 mt-5 ">
           By subscribing, you agree to our{" "}
           <a href="" className="font-semibold underline" target="_blank">
@@ -106,7 +106,7 @@ function Upgrade() {
           hours prior to renewal to avoid additional charges. Manage your
           subscription through the platform you subscribed on.
         </p>
-      </div>
+      </div> */}
       <div className="flex flex-col items-center mt-10 lg:pb-52">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-4">
           {plans.map((planProp) => (
@@ -132,7 +132,7 @@ function Upgrade() {
       </div>
 
       <div
-        className="border-t border-t-neutral-300 h-52 fixed w-full bg-white bottom-0 md:flex-row hidden md:flex gap-5 p-4 justify-center"
+        className="border-t border-t-neutral-300 h-40 fixed w-full bg-white bottom-0 md:flex-row hidden md:flex gap-5 p-4 justify-center"
         style={{ width: width }}
       >
         <div>
@@ -147,7 +147,7 @@ function Upgrade() {
             className={"w-full"}
             onClick={submitUserPlan}
           />
-          <div className="w-lg text-left">
+          {/* <div className="w-lg text-left">
             <p className="text-xs p-2 rounded-xl border border-blue-500 mt-5">
               By subscribing, you agree to our{" "}
               <a href="" className="font-semibold" target="_blank">
@@ -157,7 +157,7 @@ function Upgrade() {
               24 hours prior to renewal to avoid additional charges. Manage your
               subscription through the platform you subscribed on.
             </p>
-          </div>
+          </div> */}
         </div>
       </div>
     </section>
