@@ -14,9 +14,9 @@ export default function TestCard({ test, url }) {
           {test?.subject?.name||test?.title||'Untitled'}
         </h3>
       </div>
-      {/* <p className="text-gray-600"><strong>Subject:</strong> {test.subject}</p> */}
+      <p className="text-gray-600"><strong>Subject:</strong> {test.subject.name}</p>
       <p className="text-gray-600">
-        <strong>Term:</strong> {test?.academic_cycle?.name}
+        <strong>Term:</strong> {test?.academic_cycle?.name} {test?.academic_cycle?.session.name}
       </p>
       <p className="text-gray-600">
         <strong>created:</strong> {formatDateTime(test?.created_at)}

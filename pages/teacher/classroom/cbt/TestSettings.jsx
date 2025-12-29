@@ -6,9 +6,9 @@ import Button from "../../../../components/Button";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../contexts/ModalContext";
 import { submitRequest } from "../../../../utils/submitRequest";
-import AddEditTestForm from "../../school/test/components/AddEditTestForm";
+import AddEditTestForm from "./components/AddEditTestForm";
 
-const TestSettings = ({ test, setTest}) => {
+const TestSettings = ({ test, setTest, classroom}) => {
   const { setIsLoading } = useLoadingContext();
   const { setModalStatus } = useModalContext();
   const { schoolProfile, classProfile } = useOutletContext();
@@ -65,15 +65,15 @@ const TestSettings = ({ test, setTest}) => {
             onClick={() =>
               setModalStatus(() => ({
                 isOpen: true,
-                content: <AddEditTestForm test={test} testTest={setTest} classProfile={classProfile} />,
-                title: "Assign Class",
+                content: <AddEditTestForm test={test} testTest={setTest} classroom={classroom} />,
+                title: "Edit Test",
               }))
             }
             Icon={Pen}
-            text={"Edit Test"}
+            text={"Edit test"}
           />
 
-          <Button color="red" onClick={deleteTest} text={"Delete Test"} />
+          <Button color="red" onClick={deleteTest} text={"Delete test"} />
         </div>
       </>
     </div>

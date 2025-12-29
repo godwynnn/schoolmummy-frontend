@@ -1,30 +1,35 @@
-import { PlusCircle } from "lucide-react";
+import { Pen } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useNavigate, useOutletContext } from "react-router-dom";
+import { useOutletContext } from "react-router-dom";
 import Button from "../../../../components/Button";
+import CircularLoading from "../../../../components/CircularLoading";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
-import { useUserContext } from "../../../../contexts/UserContext";
+import { useModalContext } from "../../../../contexts/ModalContext";
 import { submitRequest } from "../../../../utils/submitRequest";
+import AddEditTestForm from "./components/AddEditTestForm";
 import TestCard from "./components/TestCard";
 
 export default function ManageTests() {
   const { classroom } = useOutletContext();
-  const { user } = useUserContext();
-  const navigate = useNavigate();
   const { setIsLoading } = useLoadingContext();
-  const [tests, setTests] = useState([]);
+  const [tests, setTests] = useState(null);
+    const { setModalStatus } = useModalContext();
+
   useEffect(() => {
     // Fetch tests from API (mocked here)
     submitRequest({
       url: "/cbt/classroom/tests",
+      setIsLoading,
       method: "GET",
       params: { classroom_id: classroom.id },
       onSuccess: (response) => {
         setTests(response.data);
       },
+      onError:()=>{
+        setTests([])
+      }
     });
   }, []);
-
 
   return (
     <div className="p-2">
@@ -36,18 +41,31 @@ export default function ManageTests() {
       {/* Create Test Button */}
       <div className="flex items-center justify-end mb-10">
         <Button
-          onClick={() => navigate(`create`)}
+          onClick={() =>
+            setModalStatus(() => ({
+              isOpen: true,
+              content: (
+                <AddEditTestForm classroom={classroom} setTests={setTests} />
+              ),
+              title: "Create Test",
+            }))
+          }
+          Icon={Pen}
           text={"Create test"}
-          Icon={PlusCircle}
         />
       </div>
 
       <div>
+        {
+          tests != null ? tests.length ?
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {tests.map((test, i) => (
-            <TestCard test={test} key={i} classroom={classroom}/>
+            <TestCard test={test} key={i} classroom={classroom} />
           ))}
-        </div>
+        </div> : <p>No tests created.</p>
+        :
+        <CircularLoading />
+        }
       </div>
     </div>
   );

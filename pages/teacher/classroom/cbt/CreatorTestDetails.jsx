@@ -58,7 +58,7 @@ const CreatorTestDetails = () => {
         setTest(false);
       },
     });
-  }, [classroom, id]);
+  }, []);
 
   /* -------------------- Fetch Submissions -------------------- */
   useEffect(() => {
@@ -125,6 +125,7 @@ const CreatorTestDetails = () => {
         value: "settings",
         content: (
           <TestSettings
+          classroom={classroom}
             test={test}
             setTest={setTest}
           />

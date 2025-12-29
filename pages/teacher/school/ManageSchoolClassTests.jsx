@@ -1,6 +1,6 @@
 import { Pen } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useNavigate, useOutletContext, useParams } from "react-router-dom";
+import { useOutletContext } from "react-router-dom";
 import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
@@ -12,8 +12,6 @@ import AddEditTestForm from "./test/components/AddEditTestForm";
 
 export default function ManageSchoolClassTests() {
   const { classProfile } = useOutletContext();
-  const navigate = useNavigate();
-  const params = useParams();
   const { setIsLoading } = useLoadingContext();
   const [tests, setTests] = useState(null);
   const { setModalStatus } = useModalContext();
@@ -21,6 +19,7 @@ export default function ManageSchoolClassTests() {
   useEffect(() => {
     submitRequest({
       url: "/cbt/school/class/tests",
+      setIsLoading,
       method: "GET",
       params: {
         school_class_id: classProfile.school_class.id,
@@ -58,11 +57,11 @@ export default function ManageSchoolClassTests() {
                       classProfile={classProfile}
                     />
                   ),
-                  title: "Assign Class",
+                  title: "Create Test",
                 }))
               }
               Icon={Pen}
-              text={"Create Test"}
+              text={"Create test"}
             />
           </div>
 
