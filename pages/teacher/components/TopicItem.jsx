@@ -27,6 +27,7 @@ export default function TopicItem({
   activeModule,
   onSelectModule,
   topicProgress,
+  setSchoolProfile,
   onSelectTopic,
   groupModules,
   collapsedTopics,
@@ -285,6 +286,9 @@ export default function TopicItem({
                                 content: (
                                   <ModuleForm
                                     schoolProfile={schoolProfile}
+                                    setLessons={setLessons}
+                                    setLesson={setLesson}
+                                    module={mod}
                                     topic={topic}
                                     setSchoolProfile={setSchoolProfile}
                                   />

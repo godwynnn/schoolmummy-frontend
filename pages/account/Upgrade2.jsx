@@ -34,7 +34,7 @@ function Upgrade() {
       ],
     },
     {
-      name: "Premium",
+      name: "Standard",
       price: "11,000",
       features: [
         [

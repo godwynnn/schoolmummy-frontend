@@ -14,7 +14,7 @@ function Plan({ name, price, features }) {
   const { user } = useUserContext();
   const paymentData = {
     amount: 5000,
-    purpose: "Premium Subscription",
+    purpose: "Standard Subscription",
     user: user?.user,
   };
 

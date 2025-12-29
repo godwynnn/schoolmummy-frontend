@@ -22,14 +22,6 @@ export default function TeacherMainPanel({
   lesson,
   setLesson,
   activeModule,
-  onEditTopic,
-  onAddModule,
-  onEditModule,
-  onManageFiles,
-  showLightbox,
-  markCompleted,
-  moduleProgress,
-  isModuleDone,
   ENDPOINT,
 }) {
   // For topic view -> show actions in a top bar
@@ -51,9 +43,6 @@ export default function TeacherMainPanel({
             activeTab={activeTab}
             activeTopic={activeTopic}
             activeModule={activeModule}
-            markCompleted={markCompleted}
-            moduleProgress={moduleProgress}
-            isModuleDone={isModuleDone}
             ENDPOINT={ENDPOINT}
           />
         </div>
@@ -150,9 +139,6 @@ export default function TeacherMainPanel({
             activeTab={activeTab}
             activeTopic={activeTopic}
             activeModule={activeModule}
-            markCompleted={markCompleted}
-            moduleProgress={moduleProgress}
-            isModuleDone={isModuleDone}
             ENDPOINT={ENDPOINT}
           />
         </div>
@@ -170,9 +156,6 @@ export default function TeacherMainPanel({
         activeTab={activeTab}
         activeTopic={activeTopic}
         activeModule={activeModule}
-        markCompleted={markCompleted}
-        moduleProgress={moduleProgress}
-        isModuleDone={isModuleDone}
         ENDPOINT={ENDPOINT}
         schoolProfile={schoolProfile}
       />

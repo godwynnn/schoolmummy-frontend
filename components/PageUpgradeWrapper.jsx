@@ -20,7 +20,7 @@ function PageUpgradeWrapper({ element, limits, used, plan, text }) {
   return (
     <div className="">
       {planObj != null ? (
-        planObj?.plan.toLowerCase() == "premium" || planObj.limit == -1 ? (
+        planObj?.plan.toLowerCase() == "standard" || planObj.limit == -1 ? (
           element
         ) : used < planObj.limit ? (
           element

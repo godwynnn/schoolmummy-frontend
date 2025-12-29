@@ -79,7 +79,7 @@ function AddSchool({setSchools}) {
       limits={[
         { plan: "free", limit: 1 },
         { plan: "basic", limit: 1 },
-        { plan: "premium", limit: -1 },
+        { plan: "standard", limit: -1 },
       ]}
       used={schools?.filter((profile) => profile.user.id == user.id)?.length}
     />

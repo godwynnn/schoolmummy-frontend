@@ -22,28 +22,26 @@ function Upgrade() {
       price: "6,000",
       features: [
         [
-          "Upload reports",
-          "Add 1 School",
-          "Add Unlimited Campuses",
-          "Report Checking",
+          "Reporting system",
+          "1 School only",
+          "Unlimited Campuses",
           "Unlimited No. of Students",
           "E-Classroom",
           'Student/Teacher ID cards'
-          
         ],
         // ["Attendance Marking", "Accept Admission", ],
       ],
     },
     {
-      name: "Premium",
+      name: "Standard",
       price: "9,000",
       features: [
         [
           "Everthing in Basic plan",
-          "Add Unlimited No. of Schools",
+          "Unlimited No. of Schools",
+          "Online Learning Modules",
           "Attendance Marking",
-          "Access to Job Market"
-          // "Accept Admission",
+          "Computer Based Test",
         ],
         [],
       ],

@@ -34,8 +34,7 @@ export default function ManageTests() {
       </div>
 
       {/* Create Test Button */}
-      <div className="flex items-center justify-between mb-10">
-        <h1 className="text-3xl font-bold text-gray-800">CBT</h1>
+      <div className="flex items-center justify-end mb-10">
         <Button
           onClick={() => navigate(`create`)}
           text={"Create test"}

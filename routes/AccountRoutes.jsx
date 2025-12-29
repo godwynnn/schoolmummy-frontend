@@ -12,6 +12,7 @@ const AccountRoutes = (
     path="/account"
     element={<Authenticator element={<AccountLayoutWrapper />} />}
   >
+    <Route path="upgrade" element={<Upgrade />} />
     <Route path="choose-plan" element={<Upgrade />} />
     <Route path="profile" element={<Profile />} />
     <Route path="billing" element={<Billing />} />

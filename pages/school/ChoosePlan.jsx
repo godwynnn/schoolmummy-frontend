@@ -1,4 +1,3 @@
-import React from "react";
 import Plan from "../../components/Plan";
 
 function Upgrade() {
@@ -6,7 +5,7 @@ function Upgrade() {
     ["Upload reports", "Add 1 Campus", "Student Cesult Checking","Enroll 100 Students"],
     ["Report Checking with PIN", "Accept Admission", "Attendance Marking"],
   ];
-  const premiumPlanFeatures = [
+  const standardPlanFeatures = [
     [
       "Upload reports",
       "Add Unlimited Campuses",
@@ -27,9 +26,9 @@ function Upgrade() {
 
       <Plan name={"Free"} price={"0"} features={freePlanFeatures}></Plan>
       <Plan
-        name={"Premium"}
+        name={"Standard"}
         price={"10,000"}
-        features={premiumPlanFeatures}
+        features={standardPlanFeatures}
       ></Plan>
     </div>
     </section>

@@ -13,7 +13,7 @@ export default function My() {
         plans={[
           { name: "free", limit: 1 },
           { name: "basic", limit: 1 },
-          { name: "premium", limit: -1 },
+          { name: "standard", limit: -1 },
         ]}
         used={1}
         element={<MyJobs />}

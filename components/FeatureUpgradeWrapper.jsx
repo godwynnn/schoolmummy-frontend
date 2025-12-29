@@ -1,13 +1,12 @@
-import React from "react";
-import { usePlanContext } from "../contexts/PlanContext";
 import DiamondIcon from "@mui/icons-material/Diamond";
 import { Link } from "react-router-dom";
+import { usePlanContext } from "../contexts/PlanContext";
 function FeatureUpgradeWrapper({ element, limits, text }) {
   const { plan } = usePlanContext();
 
   return (
     <div>
-      {plan?.name == "premium" ? (
+      {plan?.name == "standard" ? (
         element
       ) : limits?.filter((limit, _) => limit.plan.toLowerCase() == plan?.name.toLowerCase())[0]
           ?.is_enabled ? (
@@ -15,7 +14,7 @@ function FeatureUpgradeWrapper({ element, limits, text }) {
       ) : (
         <>
           <div className="w-full">
-            {/* <p className="font-semibold text-xl">Upgrade to Premium</p> */}
+            {/* <p className="font-semibold text-xl">Upgrade to Standard</p> */}
             <Link to={"/account/choose-plan"} className={"cursor-pointer"}>
               <div className="relative mt-5">
                 <div className="">

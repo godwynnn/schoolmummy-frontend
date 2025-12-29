@@ -10,7 +10,6 @@ export default function MainPanel({
   activeTab,
   activeTopic,
   activeModule,
-  isModuleDone,
   ENDPOINT,
 }) {
   const { user } = useUserContext();
@@ -70,7 +69,6 @@ export default function MainPanel({
   }
 
   if (activeTab === "module" && activeModule) {
-    const moduleCompleted = isModuleDone(activeModule.id); // ✅ call function
 
     return (
       <div className="max-w-3xl mx-auto">

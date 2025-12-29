@@ -27,7 +27,7 @@ export default function SMSDashboard() {
         <span className="text-2xl font-semibold">Dashboard</span>
       </div> */}
       <div className="">
-        {plan?.name.toLowerCase() != "premium" && (
+        {plan?.name.toLowerCase() != "standard" && (
       <div className="w-max">
             <UpgradeButton  />
           </div>

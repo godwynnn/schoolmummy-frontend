@@ -62,8 +62,6 @@ export default function TeacherLesson({
 
   // initial load: keep topics in sync with incoming lesson
   useEffect(() => {
-    console.log(lesson?.topics)
-    console.log(lesson)
     setTopics(lesson?.topics || []);
     // reset collapse map when topics change (keep them collapsed by default)
     setCollapsedTopics(
@@ -232,8 +230,6 @@ export default function TeacherLesson({
               onEditModule={openEditModuleModal}
               onManageFiles={openTopicMediaModal}
               showLightbox={showLightbox}
-              markCompleted={markCompleted}
-              isModuleDone={isModuleDone}
               ENDPOINT={ENDPOINT}
             />
           </main>

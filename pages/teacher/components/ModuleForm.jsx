@@ -61,10 +61,7 @@ export default function ModuleForm({
       setIsLoading,
       onSuccess: (response) => {
         if (response.status === "success") {
-          setLessons((prev) => [
-            ...prev.filter((ls) => ls.id != form.lesson_id),
-            response.data,
-          ]);
+          setLesson(response.data)
 
           toast.success(
             `Module ${module ? "updated" : "created"} successfully`

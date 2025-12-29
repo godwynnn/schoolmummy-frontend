@@ -1,8 +1,4 @@
-import { Link } from "react-router-dom";
 import { useUserContext } from "../../contexts/UserContext";
-import { UseTeacherPlanContext } from "../../contexts/teacher/TeacherPlanContext";
-import { logout } from "../../utils/auth";
-import Ping from "../Ping";
 import MobileSideBar from "../MobileSideBar";
 import UserAccountMenu from "../UserAccountMenu";
 
@@ -28,7 +24,7 @@ export default function Header({ menuItems, userAccountMenuItems }) {
                 </Link>
               </div>
             ) : (
-              plan.name.toLowerCase() == "premium" && (
+              plan.name.toLowerCase() == "standard" && (
                 <div className="p-1 rounded-full bg-gray-200 relative">
                   {plan.is_expired ? (
                     <>
@@ -37,12 +33,12 @@ export default function Header({ menuItems, userAccountMenuItems }) {
                         className="text-black px-3 rounded-full p-1 bg-amber-200 hover:bg-amber-300 "
                         to={"/profile/billing"}
                       >
-                        Premium
+                        Standard
                       </Link>
                     </>
                   ) : (
                     <span className="text-black px-3 rounded-full p-1 bg-amber-400">
-                      Premium
+                      Standard
                     </span>
                   )}
                 </div>

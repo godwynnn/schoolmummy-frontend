@@ -356,7 +356,7 @@ function CreateJob() {
       plans={[
         { name: "free", limit: 0 },
         { name: "basic", limit: 0 },
-        { name: "premium", limit: -1 },
+        { name: "standard", limit: -1 },
       ]}
     />
   );
