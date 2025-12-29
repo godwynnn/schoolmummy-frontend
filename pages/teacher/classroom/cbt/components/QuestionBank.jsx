@@ -49,11 +49,12 @@ export default function QuestionBank({ test }) {
     });
   }, []);
 
+  console.log(test)
   useLayoutEffect(() => {
     const load = async () => {
       setNewQuestion({
         ...newQuestion,
-        options: Array(data.data.no_of_options_per_questions).fill(""),
+        options: Array(test.no_of_options_per_questions).fill(""),
       });
     };
     load();

@@ -117,7 +117,18 @@ export default function AddEditTestForm({
         onChange={(val) => setForm((p) => ({ ...p, score: val }))}
         required
       />
-
+        <Input
+          type="number"
+          min="2"
+          max="6"
+          label="Number of Options per Question"
+          name="no_of_options_per_questions"
+          value={form.no_of_options_per_questions}
+          onChange={(val) =>
+            setForm((p) => ({ ...p, no_of_options_per_questions: val }))
+          }
+          required
+        />
       <Input
         type="datetime-local"
         label="Test Date and Time"
