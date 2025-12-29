@@ -154,7 +154,7 @@ export default function QuestionBank({ test }) {
                 isOpen: true,
                 content: (
                   <ManualQuestionForm
-                    test={testId}
+                    test={test}
                     newQuestion={newQuestion}
                     setNewQuestion={setNewQuestion}
                     setQuestions={setQuestions}

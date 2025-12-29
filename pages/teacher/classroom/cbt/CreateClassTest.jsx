@@ -45,7 +45,7 @@ const CreateClassTest = () => {
     const hasEmpty = Object.values(rest).some((val) => val === "");
     setBtnStatus(hasEmpty);
   }, [form]);
-  
+
   const submitAddTestForm = (e) => {
     e.preventDefault();
     setIsLoading(true);
@@ -71,10 +71,14 @@ const CreateClassTest = () => {
             { state: { refresh: true } }
           );
         } else {
+          setIsLoading(false);
+          setLoading(false)
           toast.error(response.error || "Failed to create test.");
         }
       },
       onError: (res) => {
+        setIsLoading(false);
+        setLoading(false)
         toast.error(res.error || "Error creating test.");
       },
     });
@@ -95,23 +99,23 @@ const CreateClassTest = () => {
 
       <form onSubmit={submitAddTestForm} className="space-y-4">
 
-        <CustomSelect
-                  label="Subject"
-                  name="subject"
-                  value={form.subject}
-                  onChange={(val) => setForm((p) => ({ ...p, subject: val }))}
-                  options={
-                    
-                      classroom?.school?.subjects.map((sub) => ({ title: sub.name, value: sub.id })) || []
-                  }
-                  // options={
-                  //   schools
-                  //     ?.find((s) => s.id === form.school)
-                  //     ?.subjects.map((sub) => ({ title: sub.name, value: sub.id })) || []
-                  // }
-                  placeholder="Select subject"
-                  required
-                />
+        {/* <CustomSelect
+          label="Subject"
+          name="subject"
+          value={form.subject}
+          onChange={(val) => setForm((p) => ({ ...p, subject: val }))}
+          options={
+
+            classroom?.school?.subjects.map((sub) => ({ title: sub.name, value: sub.id })) || []
+          }
+          // options={
+          //   schools
+          //     ?.find((s) => s.id === form.school)
+          //     ?.subjects.map((sub) => ({ title: sub.name, value: sub.id })) || []
+          // }
+          placeholder="Select subject"
+          required
+        /> */}
 
 
         {/* <CustomSelect

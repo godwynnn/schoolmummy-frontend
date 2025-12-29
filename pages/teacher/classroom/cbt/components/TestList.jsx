@@ -89,7 +89,7 @@ const TestList = ({ }) => {
                     <div className="flex items-center mb-3">
                       <BookOpen className="w-8 h-8 text-teal-500 mr-3" />
                       <h3 className="text-lg font-semibold text-teal-700">
-                        {val.test.subject?.name || "Untitled"}
+                        {val.test.subject?.name||val?.test?.title || "Untitled"}
                       </h3>
                     </div>
 

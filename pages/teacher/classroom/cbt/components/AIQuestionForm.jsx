@@ -50,7 +50,7 @@ export default function AIQuestionForm({ test, setQuestions }) {
       // }));
 
       submitRequest({
-        url: `/cbt/question/ai/${test}`,
+        url: `/cbt/question/ai/${test.id}`,
         method: "POST",
         data: aiForm,
         setIsLoading: setIsGenerating,
