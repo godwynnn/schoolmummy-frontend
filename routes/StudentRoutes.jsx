@@ -28,6 +28,8 @@ import SelectSchool from "../pages/students/SelectSchool";
 import StudentProfile from "../pages/students/StudentProfile";
 import PreviewTest from "../pages/teacher/classroom/cbt/PreviewTest";
 import StudentClassroomRoutes from "./StudentClassroomRoutes";
+import StartTest from "../pages/students/school/test/StartTest";
+
 
 const StudentRoutes = (
   <>
@@ -52,7 +54,7 @@ const StudentRoutes = (
             <Route path=":tid">
               <Route index element={<Test />} />
 
-              <Route path="preview" element={<PreviewTest />} />
+              {/* <Route path="preview" element={<PreviewTest />} /> */}
 
               {/* <Route path="start" element={<StartTest />} /> */}
             </Route>

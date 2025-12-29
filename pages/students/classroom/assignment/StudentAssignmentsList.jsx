@@ -4,6 +4,9 @@ import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import CircularLoading from "../../../../components/CircularLoading";
 import CustomBadge from "../../../../components/CustomBadge";
+import { GET } from "../../../../utils/request";
+import toastMessage from "../../../../utils/toast";
+import { useOutletContext } from "react-router-dom";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../contexts/ModalContext";
 import { submitRequest } from "../../../../utils/submitRequest";
@@ -13,6 +16,8 @@ export default function StudentAssignmentsList({ classroom }) {
   const { isLoading, setIsLoading } = useLoadingContext();
   const { setModalStatus } = useModalContext();
   const navigate = useNavigate();
+  const {schoolProfile}=useOutletContext()
+  console.log(schoolProfile)
 
   useEffect(() => {
     submitRequest({

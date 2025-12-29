@@ -12,6 +12,8 @@ import Button from "../../../../components/Button";
 import Input from "../../../../components/Input";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { submitRequest } from "../../../../utils/submitRequest";
+import toastMessage from "../../../../utils/toast";
+import CustomSelect from "../../../../components/CustomSelect";
 
 const CreateClassTest = () => {
   // const { schools } = useSchoolsContext();,
@@ -43,7 +45,7 @@ const CreateClassTest = () => {
     const hasEmpty = Object.values(rest).some((val) => val === "");
     setBtnStatus(hasEmpty);
   }, [form]);
-  
+
   const submitAddTestForm = (e) => {
     e.preventDefault();
     setIsLoading(true);
@@ -69,10 +71,14 @@ const CreateClassTest = () => {
             { state: { refresh: true } }
           );
         } else {
+          setIsLoading(false);
+          setLoading(false)
           toast.error(response.error || "Failed to create test.");
         }
       },
       onError: (res) => {
+        setIsLoading(false);
+        setLoading(false)
         toast.error(res.error || "Error creating test.");
       },
     });
@@ -92,6 +98,74 @@ const CreateClassTest = () => {
       </h2>
 
       <form onSubmit={submitAddTestForm} className="space-y-4">
+
+        {/* <CustomSelect
+          label="Subject"
+          name="subject"
+          value={form.subject}
+          onChange={(val) => setForm((p) => ({ ...p, subject: val }))}
+          options={
+
+            classroom?.school?.subjects.map((sub) => ({ title: sub.name, value: sub.id })) || []
+          }
+          // options={
+          //   schools
+          //     ?.find((s) => s.id === form.school)
+          //     ?.subjects.map((sub) => ({ title: sub.name, value: sub.id })) || []
+          // }
+          placeholder="Select subject"
+          required
+        /> */}
+
+
+        {/* <CustomSelect
+          label="School"
+          name="school"
+          options={
+            schools?.map((s) => ({ title: s.name, value: s.id })) || []
+          }
+          value={classroom?.school?.name}
+          onChange={(val) =>
+            setForm((p) => ({ ...p, school: val }))
+          }
+          placeholder="Select school"
+          required
+          
+        /> */}
+
+        {/* <CustomSelect
+          label="Campus"
+          name="campus"
+          value={form.campus}
+          options={campusOptions}
+          onChange={(val) => setForm((p) => ({ ...p, campus: val }))}
+          placeholder="Select campus"
+          required
+        /> */}
+
+        {/* <CustomSelect
+          label="Class"
+          name="class"
+          // options={
+          //   schools
+          //     ?.find((s) => s.id === form.school)
+          //     ?.classes.map((cls) => ({ title: cls.name, value: cls.id })) || []
+          // }
+          value={classroom?.name}
+          onChange={(val) => setForm((p) => ({ ...p, class: val }))}
+          placeholder="Select class"
+          required
+        /> */}
+
+        {/* <Input
+          label="Topics"
+          name="topic(s)"
+          value={form.topics}
+          onChange={(val) => setForm((p) => ({ ...p, topics: val }))}
+          placeholder="e.g. Respiratory organ"
+          // required
+        /> */}
+
         <Input
           label="Title"
           name="title"
