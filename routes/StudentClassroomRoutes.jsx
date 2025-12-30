@@ -5,14 +5,16 @@ import PageNotFound from "../pages/PageNotFound";
 import Study from "../pages/students/classroom/lesson/Study";
 import AssignmentSubmissions from "../pages/teacher/classroom/assignment/teacher/AssignmentSubmissions";
 import StartTest from "../pages/teacher/classroom/cbt/components/StartTest";
-import TestList from "../pages/teacher/classroom/cbt/components/TestList";
+import TestList from "../pages/students/cbt/components/TestList";
 import CreatorTestDetails from "../pages/teacher/classroom/cbt/CreatorTestDetails";
 import PreviewTest from "../pages/teacher/classroom/cbt/PreviewTest";
 // import { createTest } from "../src/services/cbtService";
 import StudentAssignmentDetails from "../pages/students/classroom/assignment/StudentAssignmentDetails";
 import StudentAssignmentsList from "../pages/students/classroom/assignment/StudentAssignmentsList";
-import CompetitionList from "../pages/teacher/classroom/cbt/components/CompetitionList";
-import TestQuestions from "../pages/teacher/classroom/cbt/components/TestQuestions";
+import CompetitionList from "../pages/students/cbt/components/CompetitionList";
+import TestQuestions from "../pages/students/cbt/components/TestQuestions";
+import Test from "../pages/students/classroom/Test";
+
 
 export default (
   <Route>
@@ -21,6 +23,7 @@ export default (
     <Route path="tests">
       <Route index element={<TestList />} />
       <Route path=":id">
+        <Route index element={<Test />} />
         <Route path="detail" element={<CreatorTestDetails />} />
         <Route path="questions" element={<TestQuestions />} />
 

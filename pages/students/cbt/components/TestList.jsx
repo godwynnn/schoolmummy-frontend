@@ -1,9 +1,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { BookOpen, Calendar, ClipboardList, Clock, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { submitRequest } from "../../../../utils/submitRequest";
-import { useParams } from "react-router-dom";
 
 import { formatDateTime } from "../../../../utils/DateTimeFormat";
 
@@ -23,7 +22,6 @@ const TestList = ({ }) => {
 
       onSuccess: (response) => {
         if (response?.status === 'success') {
-          console.log(response?.data)
           setTests(response?.data)
           setLoading(false)
 
@@ -42,18 +40,11 @@ const TestList = ({ }) => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
         <div>
-          <h1 className="text-3xl font-bold text-teal-700">My Tests</h1>
+          {/* <h1 className="text-3xl font-bold text-teal-700">My Tests</h1> */}
           <p className="text-gray-600 text-sm sm:text-base">
             View all your available and upcoming tests
           </p>
         </div>
-
-        <button
-          onClick={() => navigate("/")}
-          className="mt-4 sm:mt-0 px-5 py-2 bg-teal-600 text-white rounded-xl shadow hover:bg-teal-700 transition-all"
-        >
-          ← Back to Dashboard
-        </button>
       </div>
 
       {/* Loading Spinner */}
@@ -85,7 +76,7 @@ const TestList = ({ }) => {
                   transition={{ delay: i * 0.1 }}
                   onClick={() => {
                     !val?.completed?
-                    navigate(`/classroom/${clid}/competition/${val?.test?.id}/questions`)
+                    navigate(`${val?.test?.id}/questions`)
                     :
                     ''
                   
@@ -98,7 +89,7 @@ const TestList = ({ }) => {
                     <div className="flex items-center mb-3">
                       <BookOpen className="w-8 h-8 text-teal-500 mr-3" />
                       <h3 className="text-lg font-semibold text-teal-700">
-                        {val.test.subject?.name || "Untitled"}
+                        {val.test.subject?.name||val?.test?.title || "Untitled"}
                       </h3>
                     </div>
 
@@ -121,7 +112,7 @@ const TestList = ({ }) => {
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
-                      navigate(`/classroom/${clid}/competition/${val?.test?.id}/questions`);
+                      navigate(`${val?.test?.id}/questions`);
                     }}
                     className={`mt-4 px-4 py-2 bg-gradient-to-r ${val?.completed ? "bg-gray-400" : "from-teal-500 to-teal-600"} text-white 
                              rounded-xl text-sm font-semibold shadow hover:from-teal-600 
