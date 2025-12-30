@@ -1,419 +1,126 @@
-import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Clock } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useOutletContext, useParams } from "react-router-dom";
-import Button from "../../../../components/Button";
 import CircularLoading from "../../../../components/CircularLoading";
 import { TestAction } from "../../../../src/reducer/reducer";
 import { submitRequest } from "../../../../utils/submitRequest";
 
-export default function TestQuestions() {
+import TestDetails from "./components/TestDetails";
+import TestInterface from "./components/TestInterface";
+import TestResultSummary from "./components/TestResultSummary";
+
+export default function Test() {
   const { tid, clid } = useParams();
-  const navigate = useNavigate();
-  const [test, setTest] = useState(null);
-
-  const [loading, setLoading] = useState(true);
-  const [questions, setQuestions] = useState(null);
-  const [competition, setCompetition] = useState(null);
-  const [started, setStarted] = useState(false);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [answers, setAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-  const [timeLeft, setTimeLeft] = useState(null);
-  const [initialTime, setInitialTime] = useState(null);
-  const timerRef = useRef(null);
   const dispatch = useDispatch();
-  const TestData = useSelector((state) => state.testreducer);
+  const navigate = useNavigate();
   const { studentSchoolProfile } = useOutletContext();
+  const TestData = useSelector((state) => state.testreducer);
 
-  useEffect(() => {
-    submitRequest({
-      url: "/cbt/student/school/tests",
-      method: "GET",
-      params: {
-        test_id: tid,
-        school_class_id: studentSchoolProfile.class_profile.school_class.id,
-        school_id: studentSchoolProfile.school.id,
-      },
-      onSuccess: (response) => {
-        setTest(response.data);
-        // setCompetition(response.data);
-        // setQuestions(response.data.questions);
-      },
-      onError: () => {
-        setTest(false);
-      },
-    });
-  }, []);
+  const [submission, setSubmission] = useState(null);
+  const [test, setTest] = useState(null);
+  const [score, setScore] = useState(0);
+  const [questions, setQuestions] = useState([]);
+  const [started, setStarted] = useState(false);
+  const [initialTime, setInitialTime] = useState(null);
+  const [submitted, setSubmitted] = useState(false);
 
-  // useEffect(() => {
-  //   if (test) {
-  //     submitRequest({
-  //       url: "/cbt/test/questions",
-  //       params: { test_id: test.id },
-  //       method: "GET",
-  //       onSuccess: (response) => {
-  //         setQuestions(response.data);
-  //       },
-  //       onError: () => {
-  //         setQuestions([]);
-  //       },
-  //     });
-  //   }
-  // }, [test]);
-
-  const submitTest = () => {
-    // Logic to submit the test responses
-    console.log("Score is",totalScore)
-    submitRequest({
-      url: `/cbt/test/${tid}`,
-      data: {
-        response: TestData.answers,
-        countdown: timeLeft,
-        auto_save: false,
-        score: totalScore,
-      },
-      method: "PUT",
-      onSuccess: (response) => {
-        toast.success("Test submitted successfully!");
-        navigate(`/student-area/classroom/${clid}/tests`);
-      },
-    });
-  };
-
-  const updateTest = () => {
-    // Logic to submit the test responses
-    submitRequest({
-      url: `/cbt/test/${tid}`,
-      data: {
-        response: TestData.answers,
-        countdown: timeLeft,
-        auto_save: true,
-      },
-      method: "PUT",
-      onSuccess: (response) => {
-        // console.log(response)
-        toast.success("✅ Test submitted successfully!");
-        // navigate("/cbt");
-      },
-    });
-  };
-
-  // 🧩 Load competition details + questions
+  /* ---------------- FETCH TEST ---------------- */
   useEffect(() => {
     if (!tid) return;
+
     submitRequest({
       url: `/cbt/test/${tid}`,
       method: "GET",
       onSuccess: (res) => {
-        setCompetition(res.data);
-        setQuestions(res.data.questions);
+        const fetchedTest = res.data || null;
+        setTest(fetchedTest);
+        setQuestions(fetchedTest?.questions || []);
+        setSubmission(res.submit_data || null);
+        setScore(res.submit_data?.score)
 
-        const duration = res.submit_data?.countdown || 5;
-        setTimeLeft(duration);
+        const duration =
+          res.submit_data?.countdown || fetchedTest?.duration * 60;
+        setInitialTime(Math.round((duration / 60) * 10) / 10);
 
-        setInitialTime(duration / 60);
         dispatch(
           TestAction.setAnswers({
             ...TestData,
-            answers: res.submit_data?.response,
+            answers: res.submit_data?.response || {},
           })
         );
       },
-      onError: (res) => {
-        toast.error( res.error || "Failed to load competition data");
-      },
+      onError: () => toast.error("Failed to load test"),
     });
   }, [tid]);
 
-  // 🕒 Countdown timer
-  useEffect(() => {
-    if (started && timeLeft > 0) {
-      timerRef.current = setInterval(() => {
-        setTimeLeft((t) => t - 1);
-      }, 1000);
-      updateTest(); // auto-submit
-    } else if (started && timeLeft === 0) {
-      handleSubmit();
-    }
+  /* ---------------- FLAGS ---------------- */
+  const hasTakenTest =
+    submission?.is_auto_submitted || submission?.is_user_submitted;
+  const isLoading = test === null;
+  const hasNoQuestions = Array.isArray(questions) && questions.length === 0;
 
-    return () => clearInterval(timerRef.current);
-  }, [started, timeLeft]);
+  /* ---------------- RENDER FLOW ---------------- */
+  if (isLoading) return <CircularLoading />;
 
-  const startTest = () => {
-    if (!questions.length) {
-      toast.error("No questions to start the test.");
-      return;
-    }
-    setStarted(true);
-  };
-
-  const handleSelect = (optionTitle) => {
-    setAnswers((prev) => ({
-      ...prev,
-      [questions[currentIndex].id]: optionTitle,
-    }));
-  };
-
-  const goNext = () => {
-    if (currentIndex < questions.length - 1) setCurrentIndex((i) => i + 1);
-  };
-
-  const goPrevious = () => {
-    if (currentIndex > 0) setCurrentIndex((i) => i - 1);
-  };
-
-  const handleJump = (index) => setCurrentIndex(index);
-
-  const handleSubmit = () => {
-    clearInterval(timerRef.current);
-    setShowResults(true);
-    submitTest();
-  };
-
-  const totalScore = Object.entries(TestData.answers).reduce(
-    (score, [qid, ans]) => {
-      if (questions) {
-        // console.log(score, qid, ans)
-
-        const q = questions.find((q) => q?.id == qid);
-
-        return score + (q?.answer == ans ? competition.score : 0);
-      }
-    },
-    0
-  );
-
-  const formatTime = (sec) => {
-    // console.log(sec)
-    if (sec) {
-      const h = Math.floor(sec / 3600)
-        .toString()
-        .padStart(2, "0");
-      const m = Math.floor((sec % 3600) / 60)
-        .toString()
-        .padStart(2, "0");
-      const s = (sec % 60).toString().padStart(2, "0");
-      return `${h}:${m}:${s}`;
-    }
-  };
-
-  if (test == null) {
-    return <CircularLoading />;
+  if (!test) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[70vh] px-6 text-center">
+        <h2 className="text-xl font-bold text-gray-700 mb-2">Test not found</h2>
+        <p className="text-gray-500">The requested test could not be loaded.</p>
+      </div>
+    );
   }
 
-  if (!questions?.length) {
+  if (hasNoQuestions) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50 text-center p-6">
-        <p className="text-2xl font-semibold text-gray-700 mb-3">
-          No questions available yet
+      <div className="flex flex-col items-center justify-center min-h-[70vh] px-6 text-center">
+        <h2 className="text-xl font-bold text-gray-700 mb-2">
+          No questions available
+        </h2>
+        <p className="text-gray-500">
+          This test has no questions yet. Please contact your teacher or try
+          again later.
         </p>
       </div>
     );
   }
 
-  if (!started) {
+  if (hasTakenTest || submitted) {
     return (
-      <motion.div
-        className="flex flex-col items-center justify-center min-h-screen bg-gray-50 text-center p-6"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-      >
-        <h1 className="text-2xl font-bold text-teal-700 mb-3">
-          {competition.title}
-        </h1>
-        <div className="bg-white shadow-lg p-6 rounded-2xl max-w-md w-full text-gray-700">
-          <p className="mb-3 text-sm">
-            You are about to begin the test. The competition will last{" "}
-            <strong>{formatTime(timeLeft) || 5} minutes</strong>.
-          </p>
-          <ul className="text-left text-sm mb-4 list-disc list-inside">
-            <li>Once started, the countdown will begin automatically.</li>
-            <li>Navigate using Next, Previous, or question number buttons.</li>
-            <li>Click Submit when finished or when time runs out.</li>
-          </ul>
-          <button
-            onClick={startTest}
-            className="mt-3 px-6 py-3 bg-teal-600 text-white font-semibold rounded-xl hover:bg-teal-700 transition"
-          >
-            Start Test
-          </button>
-        </div>
-      </motion.div>
+      <TestResultSummary
+        submission={submission}
+        score={score}
+        test={test}
+        questions={questions}
+        initialTime={initialTime}
+      />
     );
   }
 
-  const q = questions[currentIndex];
-  const selected = TestData.answers[q.id];
-  // console.log(q)
-  // console.log(competition)
+  if (!started) {
+    return (
+      <TestDetails
+        submission={submission}
+        test={test}
+        questions={questions}
+        studentSchoolProfile={studentSchoolProfile}
+        initialTime={initialTime}
+        onStart={() => setStarted(true)}
+      />
+    );
+  }
 
   return (
-    <div className="p-4 sm:p-6 bg-gray-50 min-h-screen">
-      {/* Header with timer */}
-      <div className="flex justify-between items-center mb-4">
-        <h1 className="text-lg font-semibold text-teal-700">
-          Question {currentIndex + 1} / {questions.length}
-        </h1>
-        <div
-          className={`flex items-center gap-2 font-semibold ${
-            timeLeft < 60 ? "text-red-600" : "text-teal-700"
-          }`}
-        >
-          <Clock className="w-4 h-4" />
-          {formatTime(timeLeft)}
-        </div>
-      </div>
-
-      {/* Progress Bar */}
-      <div className="w-full bg-gray-200 rounded-full h-2 mb-6">
-        <div
-          className="bg-teal-600 h-2 rounded-full transition-all"
-          style={{
-            width: `${((currentIndex + 1) / questions.length) * 100}%`,
-          }}
-        ></div>
-      </div>
-
-      {/* Question */}
-      <motion.div
-        key={q.id}
-        initial={{ opacity: 0, x: 30 }}
-        animate={{ opacity: 1, x: 0 }}
-        exit={{ opacity: 0, x: -30 }}
-        transition={{ duration: 0.3 }}
-        className="bg-white shadow-md p-6 rounded-2xl"
-      >
-        <p className="text-gray-800 font-medium mb-4">{q.title}</p>
-
-        {/* Options */}
-        <div className="space-y-3">
-          {q.options.map((opt, i) => (
-            <button
-              key={i}
-              onClick={() => {
-                dispatch(
-                  TestAction.setAnswers({
-                    ...TestData,
-                    answers: { ...(TestData.answers || {}), [q.id]: opt },
-                  })
-                );
-                // setAnswers((prev) => ({
-                //   ...prev,
-                //   // selected: opt,
-                //   [q.id]: opt
-
-                // }));
-                //  updateTest()
-              }}
-              className={`w-full text-left px-4 py-2 rounded-xl border transition ${
-                selected == opt
-                  ? "bg-teal-600 text-white border-teal-700"
-                  : "bg-gray-100 hover:bg-gray-200 border-gray-300 text-gray-700"
-              }`}
-            >
-              {opt}
-            </button>
-          ))}
-        </div>
-      </motion.div>
-
-      {/* Question Number Boxes */}
-      <div className="grid grid-cols-8 sm:grid-cols-10 gap-2 mt-6 justify-center">
-        {questions.map((_, i) => {
-          const answered = answers[questions[i].id];
-          const isActive = currentIndex === i;
-          return (
-            <button
-              key={i}
-              onClick={() => handleJump(i)}
-              className={`w-8 h-8 rounded-md font-medium text-sm transition ${
-                isActive
-                  ? "bg-teal-700 text-white"
-                  : answered
-                  ? "bg-green-500 text-white hover:bg-green-600"
-                  : "bg-gray-300 text-gray-700 hover:bg-gray-400"
-              }`}
-            >
-              {i + 1}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Navigation Buttons */}
-      <div className="flex justify-between mt-6">
-        <button
-          onClick={goPrevious}
-          disabled={currentIndex === 0}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition ${
-            currentIndex === 0
-              ? "bg-gray-200 text-gray-400 cursor-not-allowed"
-              : "bg-teal-600 text-white hover:bg-teal-700"
-          }`}
-        >
-          <ChevronLeft className="w-4 h-4" /> Previous
-        </button>
-
-        {currentIndex === questions.length - 1 ? (
-          <button
-            onClick={handleSubmit}
-            className="px-6 py-2 bg-teal-700 text-white font-semibold rounded-lg hover:bg-teal-800 transition"
-          >
-            Submit Test
-          </button>
-        ) : (
-          <button
-            onClick={goNext}
-            className="flex items-center gap-2 px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition"
-          >
-            Next <ChevronRight className="w-4 h-4" />
-          </button>
-        )}
-      </div>
-
-      {/* Results Modal */}
-      <AnimatePresence>
-        {showResults && (
-          <motion.div
-            className="fixed inset-0 bg-black/40 backdrop-blur-sm flex justify-center items-center z-50 p-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <motion.div
-              className="bg-white rounded-2xl p-6 w-full max-w-md shadow-xl text-center"
-              initial={{ y: 30, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 30, opacity: 0 }}
-              transition={{ duration: 0.3 }}
-            >
-              <h2 className="text-xl font-bold text-teal-700 mb-3">
-                Test Completed
-              </h2>
-              <p className="text-gray-600 mb-2">
-                Time Used: <strong>{formatTime(timeLeft)}</strong>
-              </p>
-              <p className="text-gray-700 text-lg mb-4">
-                Your Score:{" "}
-                <span className="font-semibold text-teal-700">
-                  {totalScore} /{" "}
-                  {parseInt(questions.length * competition.score)}
-                </span>
-              </p>
-
-              <Button
-                onClick={() =>
-                  navigate(`/student-area/schools/${studentSchoolProfile.school.id}/tests`)
-                }
-                text={"Back to test"}
-              />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+    <TestInterface
+      submitted={submitted}
+      setSubmitted={setSubmitted}
+      setScore = {setScore}
+      submission={submission}
+      testId={tid}
+      test={test}
+      questions={questions}
+      initialTime={initialTime}
+    />
   );
 }
