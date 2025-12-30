@@ -18,23 +18,53 @@ function Upgrade() {
 
   const plans = [
     {
-      name: "Basic",
-      price: "6,000",
+      name: "StudentLite",
+      price: "3,000",
       features: [
         [
+          "AI-Generated Practice Questions",
+          "AI Homework Assistance",
+          "AI Answer Explanations",
+          "Smart Study Recommendations",
+          "Computer Based Tests (Limited)",
+          "Learning Progress Tracking",
+          "Daily AI Usage Limits",
+        ],
+      ],
+    },
+    {
+      name: "StudentPro",
+      price: "5,000",
+      features: [
+        [
+          "Everything in StudentLite",
+          "Higher AI Usage Limits",
+          "Advanced AI Performance Analytics",
+          "Detailed Progress & Insights",
+          "Unlimited Computer Based Tests",
+          "AI-Powered Revision Summaries",
+          "Priority AI Responses",
+        ],
+      ],
+    },
+    {
+      name: "Basic",
+      price: "7,000",
+      features: [
+        [
+          "Everything in StudentPro",
           "Reporting system",
           "1 School only",
           "Unlimited Campuses",
           "Unlimited No. of Students",
           "E-Classroom",
-          'Student/Teacher ID cards'
+          "Student/Teacher ID cards",
         ],
-        // ["Attendance Marking", "Accept Admission", ],
       ],
     },
     {
       name: "Standard",
-      price: "9,000",
+      price: "11,000",
       features: [
         [
           "Everthing in Basic plan",
@@ -48,7 +78,7 @@ function Upgrade() {
     },
   ];
 
-  const [selected, setSelected] = useState(plans[1]);
+  const [selected, setSelected] = useState(plans[3]);
 
   useEffect(() => {
     if (planQueryName) {

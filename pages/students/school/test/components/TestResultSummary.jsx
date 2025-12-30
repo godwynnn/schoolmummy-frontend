@@ -2,7 +2,6 @@ export default function TestResultSummary({
   test,
   questions = [],
   score='',
-  initialTime,
 }) {
   const totalScore = score || 0;
   const maxScore = (questions.length || 0) * (test?.score || 0);

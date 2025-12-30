@@ -4,7 +4,6 @@ import Button from "../../../../../components/Button";
 export default function TestDetails({
   test,
   questions,
-  studentSchoolProfile,
   initialTime,
   onStart,
 }) {
