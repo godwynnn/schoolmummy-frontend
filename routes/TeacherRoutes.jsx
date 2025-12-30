@@ -14,7 +14,6 @@ import SelectSchool from "../pages/students/SelectSchool";
 import StudentProfile from "../pages/students/StudentProfile";
 import Dashboard from "../pages/teacher/Dashboard";
 import Report from "../pages/teacher/Report";
-import Reports from "../pages/teacher/Reports";
 import EditAssignment from "../pages/teacher/school/assignment/components/EditAssignment";
 import StudentSubmissions from "../pages/teacher/school/assignment/StudentSubmissions";
 import SubmissionDetails from "../pages/teacher/school/assignment/SubmissionDetails";
@@ -37,11 +36,10 @@ export default (
       element={<Authenticator element={<TeacherLayoutWrapper />} />}
     >
       {TeacherClassroomRoutes}
-      <Route path="reports" element={<Reports />} />
       <Route path="mock" element={<Mock />} />
       <Route path="school/:spid" element={<TeacherSchoolHOC />}>
         <Route path="class/:cpid">
-          <Route path="student/report/:id" element={<Report />} />
+          <Route path="student/:stid/report/:id" element={<Report />} />
           <Route path="student/profile/:stid" element={<Student />} />
           <Route index element={<TeacherSchool />} />
           <Route path="manage">

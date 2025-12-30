@@ -51,7 +51,7 @@ function StudentReport() {
       if (response.profile) {
         setStudent(response.profile);
       } else if (response.error) {
-        setStudent(false)
+        setStudent(false);
         toastMessage("error", response.error);
       }
     });
@@ -69,16 +69,14 @@ function StudentReport() {
         school_id: schoolId,
       },
       onSuccess: (response) => {
-        const found = response.reports?.find(
-          (r) => String(r.id) === String(reportId)
+        setReport(
+          response.reports?.find((r) => String(r.id) === String(reportId)) ||
+            false
         );
-        setReport(found || false);
       },
       onError: () => setReport(false),
     });
   }, [student]);
-
-  console.log(student)
 
   /* --------------------------- Tab URL sync --------------------------- */
   const handleTabChange = (value) => {

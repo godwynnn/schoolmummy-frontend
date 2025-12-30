@@ -5,19 +5,6 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function ScoreItem({ score, setScores, schoolProfile }) {
   const { setModalStatus } = useModalContext();
-  // const [scoreArray, setScoreArry] = useState([]);
-
-  // useEffect(() => {
-  //   let scores = [];
-  //   Object.entries(score.scores).forEach((entry) => {
-  //     const [key, value] = entry;
-  //     scores.push({ code: key, score: value });
-  //   });
-  //   setScoreArry(scores);
-  // }, [score]);
-
-  // console.log(schoolProfile.school.test_types)
-
   return (
     <tr
       className="bg-white border-b group w-full  border-gray-200 hover:bg-gray-200 hover:border-2 hover:border-blue-400 cursor-pointer"

@@ -62,7 +62,7 @@ function ReportTemplate({ report }) {
           <div>
             {report?.user?.avatar ? (
               <img
-                className="mx-auto w-32"
+                className="mx-auto w-32 rounded-md"
                 src={passPortBase64}
                 alt={report?.user?.first_name[0]}
               />
@@ -78,7 +78,7 @@ function ReportTemplate({ report }) {
         </div>
         <div className="flex-2">
           <img
-            src="/images/report-background.jpg"
+            src="/images/wave3.png"
             alt=""
             className=" rounded-2xl absolute top-0 right-0 left-0 bottom-0 opacity-5  w-full h-full"
           />
@@ -140,7 +140,7 @@ function ReportTemplate({ report }) {
                         .map((ts) => (
                           <th
                             scope="col"
-                            className="px-6 py-3 uppercase"
+                            className="uppercase p-1 border"
                             title={ts.name}
                           >
                             {ts.code}
@@ -152,7 +152,7 @@ function ReportTemplate({ report }) {
                   </thead>
                   <tbody className="">
                     {report?.scores?.map((score, index) => (
-                      <ReportScore score={score} />
+                      <ReportScore  report={report}  score={score} />
                     ))}
                   </tbody>
                 </table>
@@ -176,44 +176,29 @@ function ReportTemplate({ report }) {
                       </th>
                     </tr>
                   </thead>
-                  <tbody class="divide-y divide-gray-200">
-                    <tr class="">
-                      <td class="px-4 py-2 text-gray-800 font-medium">A1</td>
-                      <td class="px-4 py-2 text-gray-700">75 – 100</td>
-                    </tr>
-                    <tr class="">
-                      <td class="px-4 py-2 text-gray-800 font-medium">B2</td>
-                      <td class="px-4 py-2 text-gray-700">70 – 74</td>
-                    </tr>
-                    <tr class="">
-                      <td class="px-4 py-2 text-gray-800 font-medium">B3</td>
-                      <td class="px-4 py-2 text-gray-700">65 – 69</td>
-                    </tr>
-                    <tr class="">
-                      <td class="px-4 py-2 text-gray-800 font-medium">C4</td>
-                      <td class="px-4 py-2 text-gray-700">60 – 64</td>
-                    </tr>
-                    <tr class="">
-                      <td class="px-4 py-2 text-gray-800 font-medium">C5</td>
-                      <td class="px-4 py-2 text-gray-700">55 – 59</td>
-                    </tr>
-                    <tr class="">
-                      <td class="px-4 py-2 text-gray-800 font-medium">C6</td>
-                      <td class="px-4 py-2 text-gray-700">50 – 54</td>
-                    </tr>
-                    <tr class="">
-                      <td class="px-4 py-2 text-gray-800 font-medium">D7</td>
-                      <td class="px-4 py-2 text-gray-700">45 – 49</td>
-                    </tr>
-                    <tr class="">
-                      <td class="px-4 py-2 text-gray-800 font-medium">E8</td>
-                      <td class="px-4 py-2 text-gray-700">40 – 44</td>
-                    </tr>
-                    <tr class="">
-                      <td class="px-4 py-2 text-gray-800 font-medium">F9</td>
-                      <td class="px-4 py-2 text-gray-700">0 – 39</td>
-                    </tr>
-                  </tbody>
+<tbody class="divide-y divide-gray-200">
+  <tr>
+    <td class="px-4 py-2 text-gray-800 font-medium">A</td>
+    <td class="px-4 py-2 text-gray-700">70 – 100</td>
+  </tr>
+  <tr>
+    <td class="px-4 py-2 text-gray-800 font-medium">B</td>
+    <td class="px-4 py-2 text-gray-700">60 – 69</td>
+  </tr>
+  <tr>
+    <td class="px-4 py-2 text-gray-800 font-medium">C</td>
+    <td class="px-4 py-2 text-gray-700">50 – 59</td>
+  </tr>
+  <tr>
+    <td class="px-4 py-2 text-gray-800 font-medium">D</td>
+    <td class="px-4 py-2 text-gray-700">45 – 49</td>
+  </tr>
+  <tr>
+    <td class="px-4 py-2 text-gray-800 font-medium">F</td>
+    <td class="px-4 py-2 text-gray-700">0 – 44</td>
+  </tr>
+</tbody>
+
                 </table>
               </div>
               <div>
