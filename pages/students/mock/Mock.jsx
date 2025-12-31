@@ -52,6 +52,7 @@ export default function Mock() {
                     { plan: "studentlite", limit: 5 },
                     { plan: "studentpro", limit: 10 },
                     { plan: "basic", limit: 10 },
+                    { plan: "standard", limit: 10 },
                   ]}
                   element={
                     <div className="flex justify-end">
