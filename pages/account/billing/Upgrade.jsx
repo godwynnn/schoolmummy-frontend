@@ -16,6 +16,7 @@ function Upgrade() {
   const params = new URLSearchParams(window.location.search);
   const planQueryName = params.get("name");
 
+  document.title = "Choose Plan - SchoolMummy"
   const plans = [
     {
       name: "StudentLite",
@@ -54,6 +55,7 @@ function Upgrade() {
         [
           "Everything in StudentPro",
           "Reporting system",
+          "Attendance Marking",
           "1 School only",
           "Unlimited Campuses",
           "Unlimited No. of Students",
@@ -70,10 +72,8 @@ function Upgrade() {
           "Everthing in Basic plan",
           "Unlimited No. of Schools",
           "Online Learning Modules",
-          "Attendance Marking",
           "Computer Based Test",
         ],
-        [],
       ],
     },
   ];

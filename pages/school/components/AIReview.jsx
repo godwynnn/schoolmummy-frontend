@@ -21,8 +21,6 @@ export default function AIReview({ studentProfile, reports }) {
     }))
   );
   const [fetchingReview, setFetchingReview]= useState(false)
-
-console.log(scores)
   const getAIReview = () => {
     if (!scores.length) return;
 

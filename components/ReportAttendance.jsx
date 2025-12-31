@@ -1,4 +1,3 @@
-import React from "react";
 
 function ReportAttendance({ report }) {
   return (
@@ -13,7 +12,7 @@ function ReportAttendance({ report }) {
           <tr>
             {" "}
             <th className="p-1 border">TOTAL</th>
-            <th className="p-1 border">PRSENT</th>
+            <th className="p-1 border">PRESENT</th>
             <th className="p-1 border">ABSENT</th>
           </tr>
         </thead>

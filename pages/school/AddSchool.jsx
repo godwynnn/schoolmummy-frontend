@@ -1,13 +1,11 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
-import { useNavigate } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
 import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
 import { usePlanContext } from "../../contexts/PlanContext";
-import { useSnackBarContext } from "../../contexts/SnackBarContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
@@ -16,7 +14,6 @@ import AddEditSchoolForm from "./components/AddEditSchoolForm";
 function AddSchool({setSchools}) {
   const { user } = useUserContext();
   const { schools } = useSchoolsContext();
-  const navigate = useNavigate();
   const { setModalStatus } = useModalContext();
 
   const [addSchoolForm, setAddSchoolForm] = useState({
@@ -24,7 +21,6 @@ function AddSchool({setSchools}) {
   });
 
   const { setIsLoading } = useLoadingContext();
-  const { setSnackBarContext } = useSnackBarContext();
 
   const submitAddSchoolForm = async (e) => {
     e.preventDefault();

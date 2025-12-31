@@ -94,7 +94,7 @@ function ReportTemplate({ report }) {
             <p className="text-xs">{report.school?.location}</p>
           </div>
           <div className="mt-5">
-            <p className="text-center font-semibold text-3xl">
+            <p className="text-center font-semibold text-3xl capitalize">
               {report.academic_cycle?.name}{" "}
               {report.academic_cycle?.session?.start_year}/
               {report.academic_cycle?.session?.end_year}
@@ -123,7 +123,7 @@ function ReportTemplate({ report }) {
 
             <div className="w-[50%]">
               <p className="font-semibold">Term:</p>
-              <p className="font-18">{report.academic_cycle?.name}</p>
+              <p className="font-18 capitalize">{report.academic_cycle?.name}</p>
             </div>
           </div>
 
