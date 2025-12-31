@@ -28,6 +28,7 @@ export default function Campuses() {
                 limits={[
                   { plan: "free", limit: 1 },
                   { plan: "basic", limit: -1 },
+                  { plan: "standard", limit: -1 },
                 ]}
                 element={
                   <Button

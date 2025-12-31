@@ -54,6 +54,7 @@ function Classrooms() {
                     limits={[
                       { plan: "free", limit: 1 },
                       { plan: "basic", limit: 10 },
+                      { plan: "standard", limit: -1 },
                     ]}
                     element={
                       <div className="flex flex-row justify-end">

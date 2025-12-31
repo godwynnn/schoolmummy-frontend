@@ -1,14 +1,14 @@
 import UpgradeButton from "./UpgradeButton";
 
 function UpgradeWrapper({ defaultPlan, element, used, limits, text }) {
-  return limits?.filter(
+  return limits?.find(
     (limit, _) => limit.plan.toLowerCase() == defaultPlan?.name?.toLowerCase()
-  )[0]?.limit == -1 ? (
+  )?.limit == -1 ? (
     element
   ) : used <
-    limits?.filter(
+    limits?.find(
       (limit, _) => limit.plan.toLowerCase() == defaultPlan?.name?.toLowerCase()
-    )[0]?.limit ? (
+    )?.limit ? (
     element
   ) : (
     <>

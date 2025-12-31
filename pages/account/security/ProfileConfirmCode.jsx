@@ -1,11 +1,11 @@
-import React, { useState } from "react";
-import Input from "../../../components/Input";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import Button from "../../../components/Button";
-import toastMessage from "../../../utils/toast";
+import Input from "../../../components/Input";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { POST } from "../../../utils/request";
 import { useUserContext } from "../../../contexts/UserContext";
+import { POST } from "../../../utils/request";
+import toastMessage from "../../../utils/toast";
 
 function ProfileConfirmCode() {
   const { setIsLoading } = useLoadingContext();
@@ -51,6 +51,7 @@ function ProfileConfirmCode() {
           </div>
           <div>
             <Input
+            value={confirmCodeForm.code}
               onChange={(value) => {
                 setConfirmCodeForm((current) => ({
                   ...current,

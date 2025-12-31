@@ -35,6 +35,7 @@ console.log(filteredStudents)
                 limits={[
                   { plan: "free", limit: 100 },
                   { plan: "basic", limit: -1 },
+                  { plan: "standard", limit: -1 },
                 ]}
                 element={
                   <Button

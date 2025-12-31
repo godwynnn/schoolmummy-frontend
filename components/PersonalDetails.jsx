@@ -51,8 +51,7 @@ function PersonalDetails() {
           {user?.phone_number}
         </div>
         <div>
-
-        <Button to={`/account/profile/edit`} text={"Edit Profile"} />
+          <Button to={`/account/profile/edit`} text={"Edit Profile"} />
         </div>
       </div>
       <SecurityProfile user={user} />
@@ -78,10 +77,7 @@ function PersonalDetails() {
               }))
             }
             icon={<TrashIcon width={15} />}
-            className={
-              "hover:bg-red-500 bg-transparent text-red-500 border-2 border-red-500"
-            }
-            textColor={"hover:text-white text-red-500"}
+            color="red"
             text={"Delete My Account"}
           ></Button>
         </div>
