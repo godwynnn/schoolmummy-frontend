@@ -1,87 +1,111 @@
 import { Autocomplete, Box, Chip, TextField } from "@mui/material";
+import { useEffect, useMemo, useState } from "react";
 
 export default function CustomSelect({
   options = [],
   multiple = false,
-  value,        // controlled value from parent
-  selected,     // default value
+  value,
+  selected,
   onChange,
   label = "Select",
   placeholder = "Choose...",
   searchable = true,
   creatable = false,
 }) {
+  const [inputValue, setInputValue] = useState("");
 
-  // Normalize defaults
-  const defaultSelected = multiple
-    ? (Array.isArray(selected) ? selected : [])
-    : selected || null;
-
-  // Resolve displayed value (controlled > default)
+  /* ---------------- RESOLVE FINAL VALUE ---------------- */
   const resolvedValue =
     value !== undefined && value !== null && value !== ""
       ? value
-      : defaultSelected;
+      : selected ?? (multiple ? [] : "");
 
-  // Convert resolvedValue to actual option objects
-  const selectedOptions = multiple
-    ? (Array.isArray(resolvedValue) ? resolvedValue : []).map((v) => {
-        const found = options.find((opt) => opt.value === v);
-        return found || { value: v, title: v }; // support creatable
-      })
-    : (() => {
-        if (!resolvedValue) return null;
-        const found = options.find((opt) => opt.value === resolvedValue);
-        return found || { value: resolvedValue, title: resolvedValue };
-      })();
+  /* ---------------- MAP PRIMITIVES → OPTION OBJECTS ---------------- */
+  const selectedOptions = useMemo(() => {
+    if (multiple) {
+      return Array.isArray(resolvedValue)
+        ? resolvedValue
+            .map((v) => {
+              const found = options.find((o) => o.value === v);
+              if (found) return found;
+              if (creatable) return { value: v, title: v };
+              return null;
+            })
+            .filter(Boolean)
+        : [];
+    }
+
+    if (!resolvedValue) return null;
+
+    const found = options.find((o) => o.value === resolvedValue);
+    if (found) return found;
+
+    return creatable ? { value: resolvedValue, title: resolvedValue } : null;
+  }, [resolvedValue, options, multiple, creatable]);
+
+  /* ---------------- SYNC INPUT TEXT FROM VALUE ---------------- */
+  useEffect(() => {
+    if (multiple) {
+      setInputValue("");
+      return;
+    }
+
+    if (!selectedOptions) {
+      setInputValue("");
+      return;
+    }
+
+    setInputValue(selectedOptions.title || selectedOptions.value);
+  }, [selectedOptions, multiple]);
 
   return (
     <Autocomplete
       multiple={multiple}
       disableCloseOnSelect={multiple}
       disablePortal
-      freeSolo={creatable}
       size="small"
       options={options}
+      freeSolo={creatable}
       value={selectedOptions}
-      
+      inputValue={inputValue}
 
-      /**
-       * --------------------------------------------
-       * 1️⃣ Fires when selecting an option or Chip
-       * --------------------------------------------
-       */
+      /* ---------------- SELECTION ---------------- */
       onChange={(event, newValue) => {
         if (multiple) {
           const final = newValue.map((v) =>
-            typeof v === "string" ? v : v?.value
+            typeof v === "string" ? v : v.value
           );
           onChange(final);
+          return;
+        }
+
+        if (typeof newValue === "string") {
+          if (creatable) onChange(newValue);
         } else {
-          if (typeof newValue === "string") onChange(newValue);
-          else onChange(newValue ? newValue.value : "");
+          onChange(newValue ? newValue.value : "");
         }
       }}
 
-      /**
-       * --------------------------------------------
-       * 2️⃣ Fires on each keystroke (THIS IS THE FIX)
-       * --------------------------------------------
-       * - Ensures controlled input updates parent
-       * - Only triggers during typing
-       */
+      /* ---------------- TYPING ---------------- */
       onInputChange={(event, newInputValue, reason) => {
-        if (reason === "input") {
-          if (!multiple) {
-            onChange(newInputValue); // update parent immediately
-          }
+        if (reason !== "input") return;
+
+        setInputValue(newInputValue);
+
+        if (creatable && !multiple) {
+          onChange(newInputValue);
         }
       }}
 
       getOptionLabel={(option) =>
-        typeof option === "string" ? option : option.title || option.value
+        typeof option === "string"
+          ? option
+          : option.title || option.value
       }
-      isOptionEqualToValue={(opt, val) => opt.value === val?.value}
+
+      isOptionEqualToValue={(opt, val) =>
+        opt?.value === val?.value
+      }
 
       renderOption={(props, option) => (
         <Box component="li" {...props}>
@@ -93,7 +117,7 @@ export default function CustomSelect({
         tagValue.map((option, index) => (
           <Chip
             {...getTagProps({ index })}
-            key={option.value || option.title}
+            key={option.value}
             label={option.title || option.value}
           />
         ))

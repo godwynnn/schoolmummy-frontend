@@ -1,7 +1,7 @@
-import React from "react";
 import Invoices from "../../../components/Invoices";
 
 function Billing() {
+  document.title = "Billing - SchoolMummy"
   return (
     <section className="">
       <div className="container">
