@@ -75,10 +75,10 @@ const TestList = ({ }) => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.1 }}
                   onClick={() => {
-                    !val?.completed?
+                    // !val?.completed?
                     navigate(`${val?.test?.id}`)
-                    :
-                    ''
+                    // :
+                    // ''
                   
                   }}
                   className="cursor-pointer bg-white rounded-2xl shadow-md border border-teal-100 
@@ -117,7 +117,7 @@ const TestList = ({ }) => {
                     className={`mt-4 px-4 py-2 bg-gradient-to-r ${val?.completed ? "bg-gray-400" : "from-teal-500 to-teal-600"} text-white 
                              rounded-xl text-sm font-semibold shadow hover:from-teal-600 
                              hover:to-teal-700 transition-all`}
-                    disabled={val?.completed}
+                    // disabled={val?.completed}
                   >
                     {val?.completed ?
                       'completed'
