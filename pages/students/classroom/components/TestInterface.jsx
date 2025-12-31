@@ -58,7 +58,7 @@ export default function TestInterface({
 
     autosaveRef.current = setInterval(() => {
       submitRequest({
-        url: `/cbt/test/${testId}`,
+        url: `/cbt/test/${testId}/start`,
         method: "PUT",
         data: {
           response: answers,
@@ -104,7 +104,7 @@ export default function TestInterface({
     }, 0);
 
     submitRequest({
-      url: `/cbt/test/${testId}`,
+      url: `/cbt/test/${testId}/start`,
       method: "PUT",
       data: {
         response: answers,

@@ -40,7 +40,7 @@ const TestList = ({ }) => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
         <div>
-          {/* <h1 className="text-3xl font-bold text-teal-700">My Tests</h1> */}
+          <h1 className="text-3xl font-bold text-teal-700">My Tests</h1>
           <p className="text-gray-600 text-sm sm:text-base">
             View all your available and upcoming tests
           </p>

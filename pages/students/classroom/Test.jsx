@@ -34,6 +34,7 @@ export default function Test() {
       method: "GET",
       onSuccess: (res) => {
         const fetchedTest = res.data || null;
+        console.log(fetchedTest)
         setTest(fetchedTest);
         setQuestions(fetchedTest?.questions || []);
         setSubmission(res.submit_data || null);
@@ -111,13 +112,14 @@ export default function Test() {
     );
   }
 
+  console.log(questions)
   return (
     <TestInterface
       submitted={submitted}
       setSubmitted={setSubmitted}
       setScore = {setScore}
       submission={submission}
-      testid={id}
+      testId={id}
       test={test}
       questions={questions}
       initialTime={initialTime}

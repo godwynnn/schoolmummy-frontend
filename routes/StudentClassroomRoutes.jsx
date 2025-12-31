@@ -5,7 +5,7 @@ import PageNotFound from "../pages/PageNotFound";
 import Study from "../pages/students/classroom/lesson/Study";
 import AssignmentSubmissions from "../pages/teacher/classroom/assignment/teacher/AssignmentSubmissions";
 import StartTest from "../pages/teacher/classroom/cbt/components/StartTest";
-import TestList from "../pages/students/cbt/components/TestList";
+import TestList from "../pages/students/classroom/TestList";
 import CreatorTestDetails from "../pages/teacher/classroom/cbt/CreatorTestDetails";
 import PreviewTest from "../pages/teacher/classroom/cbt/PreviewTest";
 // import { createTest } from "../src/services/cbtService";
