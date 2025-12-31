@@ -40,7 +40,7 @@ export async function fetchCompetitionQuestions(competitionId) {
   const all = loadLocal(COMPETITION_KEY);
 
   const res=await submitRequest({
-    url:`/cbt/test/${competitionId}`,
+    url:`/cbt/test/${competitionId}/start`,
     method:'GET',
 
 

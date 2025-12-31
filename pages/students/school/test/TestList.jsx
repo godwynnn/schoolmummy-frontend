@@ -46,7 +46,9 @@ const TestList = ({}) => {
               <div key={test?.id} className="rounded-xl flex flex-col gap-4 border border-gray-200 p-4">
 
                 <div onClick={() => {
-                  !test.completed ? navigate(`${test?.id}`) : "";
+                  !test.completed ? 
+                  navigate(`${test?.id}`) 
+                  : "";
                 }}>
                   <div className="flex items-center mb-3">
                    

@@ -30,7 +30,7 @@ export default function Test() {
     if (!tid) return;
 
     submitRequest({
-      url: `/cbt/test/${tid}`,
+      url: `/cbt/test/${tid}/start`,
       method: "GET",
       onSuccess: (res) => {
         const fetchedTest = res.data || null;
