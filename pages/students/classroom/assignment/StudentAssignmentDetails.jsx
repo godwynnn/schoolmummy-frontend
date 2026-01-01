@@ -72,8 +72,6 @@ export default function StudentAssignmentDetails() {
     loadAssignment();
   }, [assignmentId]);
 
-  console.log(assignment);
-
   const loadAssignment = async () => {
     submitRequest({
       url: `/student/classroom/assignment`,

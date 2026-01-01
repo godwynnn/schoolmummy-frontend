@@ -8,7 +8,7 @@ import CircularLoading from "../../../../components/CircularLoading";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../contexts/ModalContext";
 import { submitRequest } from "../../../../utils/submitRequest";
-import CreateAssignment from "./components/CreateAssignment";
+import AssignmentForm from "./components/AssignmentForm";
 
 export default function TeacherAssignmentsList() {
   const { schoolProfile, classProfile } = useOutletContext();
@@ -28,7 +28,7 @@ export default function TeacherAssignmentsList() {
       },
       setIsLoading,
       onSuccess: (response) => {
-        setAssignments(() => response.assignments);
+        setAssignments(() => response.data);
       },
       onError: (err) => {
         toast.error(err?.error || "Failed to load assignments");
@@ -48,7 +48,7 @@ export default function TeacherAssignmentsList() {
             onClick={() =>
               setModalStatus(() => ({
                 isOpen: true,
-                content: <CreateAssignment setAssignments={setAssignments} />,
+                content: <AssignmentForm classProfile={classProfile} setAssignments={setAssignments} />,
                 title: "Create Assignment",
               }))
             }
@@ -66,7 +66,7 @@ export default function TeacherAssignmentsList() {
                   className="flex flex-col justify-between h-full cursor-pointer hover:shadow-lg transition"
                   onClick={() =>
                     navigate(
-                      `/teacher-workspace/school/${schoolProfile.school.id}/class/${classProfile.school_class.id}/manage/assignments/${a.id}`
+                      `/teacher-workspace/schools/${schoolProfile.school.id}/class/${classProfile.id}/manage/assignments/${a.id}`
                     )
                   }
                 >

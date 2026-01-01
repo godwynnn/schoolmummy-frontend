@@ -37,7 +37,7 @@ export default (
     >
       {TeacherClassroomRoutes}
       <Route path="mock" element={<Mock />} />
-      <Route path="school/:spid" element={<TeacherSchoolHOC />}>
+      <Route path="schools/:spid" element={<TeacherSchoolHOC />}>
         <Route path="class/:cpid">
           <Route path="student/:stid/report/:id" element={<Report />} />
           <Route path="student/profile/:stid" element={<Student />} />

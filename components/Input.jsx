@@ -25,16 +25,23 @@ export default function Input({
   autoComplete,
   max_char,
   accept,
-  aiAssist = false,
+  aiAssist = true,
 }) {
-  const [originalType] = useState(type || "");
-  const [currentType, setCurrentType] = useState(type || "");
-  const [text, setText] = useState("");
-  const [defaultValue, setDefaultValue] = useState(value || "");
-  const [filePreview, setFilePreview] = useState(null);
-  const [touched, setTouched] = useState(false);
+  /* ---------------- Derived Flags ---------------- */
+  const isTextInput = type === "textarea";
 
-  // AI Assistance States
+  /* ---------------- State ---------------- */
+  const [currentType, setCurrentType] = useState(type || "text");
+  const [touched, setTouched] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+
+  // Character & text
+  const [text, setText] = useState(value || "");
+
+  // File
+  const [filePreview, setFilePreview] = useState(null);
+
+  // AI
   const [showAIBox, setShowAIBox] = useState(false);
   const [prompt, setPrompt] = useState("");
   const [aiResponse, setAIResponse] = useState("");
@@ -42,34 +49,38 @@ export default function Input({
 
   const aiBoxRef = useRef(null);
 
-  /* ---------- Sync value ---------- */
-  useEffect(() => setDefaultValue(value), [value]);
+  /* ---------------- Sync value ---------------- */
+  useEffect(() => setText(value || ""), [value]);
 
-  /* ---------- Cleanup preview ---------- */
+  /* ---------------- Cleanup file preview ---------------- */
   useEffect(() => {
     return () => {
       if (filePreview?.url) URL.revokeObjectURL(filePreview.url);
     };
   }, [filePreview]);
 
-  /* ---------- Character Limit ---------- */
-  const handleChange = (event) => {
-    const inputValue = event.target.value;
-    if (max_char) setText(inputValue.slice(0, max_char));
+  /* ---------------- Validation ---------------- */
+  const showError = required && touched && !value;
+
+  /* ---------------- Character Limit ---------------- */
+  const handleTextChange = (e) => {
+    console.log(e.target.value)
+    const val = e.target.value;
+    if (max_char) {
+      setText(val.slice(0, max_char));
+      onChange(val.slice(0, max_char));
+    } else {
+      onChange(val);
+    }
   };
-  const charCount = text.length;
-  const isLimitReached = max_char && charCount >= max_char;
 
-  /* ---------- Label Shrink ---------- */
-  const shrinkTypes = ["date", "time", "file", "datetime-local"];
-  const InputLabelProps = shrinkTypes.includes(type)
-    ? { shrink: true }
-    : undefined;
-
-  /* ---------- File Handling ---------- */
+  /* ---------------- File Handling ---------------- */
   const handleFileChange = (file) => {
-    if (filePreview?.url) URL.revokeObjectURL(filePreview.url);
-    if (!file) return onChange(null) && setFilePreview(null);
+    if (!file) {
+      setFilePreview(null);
+      onChange(null);
+      return;
+    }
 
     if (file.type.startsWith("image/")) {
       setFilePreview({
@@ -80,6 +91,7 @@ export default function Input({
     } else {
       setFilePreview({ type: "file", name: file.name });
     }
+
     onChange(file);
   };
 
@@ -89,16 +101,12 @@ export default function Input({
     onChange(null);
   };
 
-  /* ---------- Validation ---------- */
-  const showError = required && touched && !value;
-
-  /* ---------- Fake AI Function ---------- */
+  /* ---------------- AI ---------------- */
   const submitAIPrompt = () => {
     submitRequest({
       url: "/ai/assist",
       method: "POST",
-      // data: {'prompt':`This is a ${name} field ${prompt}`},
-      data: {'prompt':`${prompt}`},
+      data: { prompt },
       setIsLoading: setLoadingAI,
       onSuccess: (res) => {
         if (res.status !== "success") {
@@ -107,33 +115,38 @@ export default function Input({
         }
         setAIResponse(res.data.text);
       },
-
       onError: (err) => {
         toast.error(err?.error || "An error occurred");
       },
     });
   };
 
-  /* ---------- Close AI box on click outside ---------- */
+  /* ---------------- Close AI on outside click ---------------- */
   useEffect(() => {
     if (!showAIBox) return;
 
-    function handleClickOutside(event) {
-      if (aiBoxRef.current && !aiBoxRef.current.contains(event.target)) {
+    const handler = (e) => {
+      if (aiBoxRef.current && !aiBoxRef.current.contains(e.target)) {
         setShowAIBox(false);
       }
-    }
+    };
 
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
   }, [showAIBox]);
 
-  /* ---------- Render ---------- */
+  /* ---------------- Input Label Shrink ---------------- */
+  const shrinkTypes = ["date", "time", "file", "datetime-local"];
+  const InputLabelProps = shrinkTypes.includes(type)
+    ? { shrink: true }
+    : undefined;
+
+  /* ---------------- Render ---------------- */
   return (
     <div className="relative space-y-2">
       <div className="relative group">
-        {/* NORMAL INPUT */}
-        {type === "textarea" ? (
+        {/* ---------------- Textarea ---------------- */}
+        {type === "textarea" && (
           <TextField
             fullWidth
             multiline
@@ -141,112 +154,128 @@ export default function Input({
             label={label}
             value={value || ""}
             disabled={disabled}
-            onChange={(e) => {
-              onChange(e.target.value);
-              handleChange(e);
+            onChange={handleTextChange}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => {
+              setIsFocused(false);
+              setTouched(true);
             }}
-            onBlur={() => setTouched(true)}
-            id={id}
-            name={name}
-            required={required}
-            autoComplete={autoComplete}
             error={showError}
             helperText={showError ? `${label} is required` : ""}
-            InputLabelProps={InputLabelProps}
           />
-        ) : type === "file" ? (
+        )}
+
+        {/* ---------------- File ---------------- */}
+        {type === "file" && (
           <>
             <TextField
               type="file"
-              label={label}
               fullWidth
-              disabled={disabled}
+              label={label}
               inputProps={{ accept }}
-              onBlur={() => setTouched(true)}
+              disabled={disabled}
               onChange={(e) => handleFileChange(e.target.files[0])}
+              onBlur={() => setTouched(true)}
               error={showError}
               helperText={showError ? `${label} is required` : ""}
-              InputLabelProps={InputLabelProps}
               InputProps={{
                 endAdornment: filePreview && (
                   <InputAdornment position="end">
-                    <IconButton size="small" color="error" onClick={clearFile}>
+                    <IconButton size="small" onClick={clearFile}>
                       <Clear fontSize="small" />
                     </IconButton>
                   </InputAdornment>
                 ),
               }}
             />
+
             {filePreview && (
-              <div className="mt-2 flex items-center gap-2">
+              <div className="mt-2">
                 {filePreview.type === "image" ? (
                   <img
                     src={filePreview.url}
                     alt="preview"
-                    className="h-24 w-24 object-cover rounded-lg border border-gray-300"
+                    className="h-24 w-24 rounded border object-cover"
                   />
                 ) : (
-                  <p className="text-sm text-gray-700">{filePreview.name}</p>
+                  <p className="text-sm">{filePreview.name}</p>
                 )}
               </div>
             )}
           </>
-        ) : (
+        )}
+
+        {/* ---------------- Other Inputs (text, number, date, password, etc.) ---------------- */}
+        {type !== "textarea" && type !== "file" && (
           <TextField
-            onChange={(e) => onChange(e.target.value)}
-            onBlur={() => setTouched(true)}
-            name={name}
-            required={required}
-            id={id}
+            fullWidth
+            size="small"
+            label={label}
             value={value || ""}
             disabled={disabled}
-            type={currentType || "text"}
-            label={label}
+            type={currentType || type || "text"}
             placeholder={placeholder}
-            variant="outlined"
-            size="small"
-            fullWidth
+            onChange={handleTextChange}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => {
+              setIsFocused(false);
+              setTouched(true);
+            }}
             error={showError}
             helperText={showError ? `${label} is required` : ""}
             InputLabelProps={InputLabelProps}
             InputProps={{
-              endAdornment: (
-                <div className="flex items-center gap-1">
-                  {originalType === "password" && (
-                    <InputAdornment position="end">
-                      <IconButton
-                        size="small"
-                        onClick={() =>
-                          setCurrentType(
-                            currentType === "password" ? "text" : "password"
-                          )
-                        }
-                      >
-                        {currentType === "password" ? (
-                          <Visibility fontSize="small" />
-                        ) : (
-                          <VisibilityOff fontSize="small" />
-                        )}
-                      </IconButton>
-                    </InputAdornment>
-                  )}
-                </div>
-              ),
+              endAdornment:
+                type === "password" ? (
+                  <InputAdornment position="end">
+                    <IconButton
+                      size="small"
+                      onClick={() =>
+                        setCurrentType(
+                          currentType === "password" ? "text" : "password"
+                        )
+                      }
+                    >
+                      {currentType === "password" ? (
+                        <Visibility fontSize="small" />
+                      ) : (
+                        <VisibilityOff fontSize="small" />
+                      )}
+                    </IconButton>
+                  </InputAdornment>
+                ) : null,
             }}
           />
+        )}
+
+        {/* ---------------- AI Button (hover OR focus) ---------------- */}
+        {aiAssist && isTextInput && !showAIBox && (
+          <button
+            type="button"
+            onClick={() => setShowAIBox(true)}
+            className={`
+              absolute right-1 top-1 h-6 w-6 rounded-full cursor-pointer
+              flex items-center justify-center
+              bg-indigo-500 hover:bg-indigo-600
+              transition-opacity
+              ${isFocused ? "opacity-100" : "opacity-0 group-hover:animate-pulse"}
+            `}
+          >
+            <Sparkles size={12} className="text-white" />
+          </button>
         )}
 
         {/* AI BOX */}
         {aiAssist && showAIBox && (
           <div
             ref={aiBoxRef}
-            className="absolute left-0 right-0 -top-5 z-[9999] h-60 overflow-y-auto p-4"
+            className="absolute left-0 right-0 -top-5 z-[9999] max-h-60 overflow-y-auto flex justify-center"
           >
-            <div className="p-3 border border-gray-300 bg-white rounded-xl shadow-xl group relative">
+            <div className="border border-gray-300 rounded-xl group relative h-full overflow-y-auto max-h-60 p-6 pt-10  w-[95%] bg-white">
               {/* Close Button */}
               <button
                 onClick={() => setShowAIBox(false)}
-                className="absolute cursor-pointer -top-2 h-5 w-5 rounded-full z-1 bg-black items-center justify-center right-0 text-gray-200 hidden group-hover:flex hover:text-gray-300"
+                className="absolute cursor-pointer top-2  right-3 h-5 w-5 rounded-full z-1 bg-black items-center justify-center text-gray-200 hidden group-hover:flex hover:text-gray-300"
               >
                 <X size={12} />
               </button>
@@ -263,7 +292,7 @@ export default function Input({
                 <button
                   disabled={loadingAI || !prompt.trim()}
                   onClick={submitAIPrompt}
-                  className="px-3 py-2 bg-indigo-600 text-white rounded-lg text-xs disabled:opacity-40"
+                  className="px-3 py-2 bg-indigo-600 text-white cursor-pointer rounded-lg text-xs disabled:opacity-40"
                 >
                   {loadingAI ? (
                     <CircularProgress size={15} color="inherit" />
@@ -282,7 +311,7 @@ export default function Input({
                   <div className="flex gap-2 mt-3">
                     <button
                       onClick={() => {
-                        onChange(aiResponse);
+                        onChange(aiResponse.slice(0,max_char));
                         setShowAIBox(false);
                         setPrompt("");
                         setAIResponse("");
@@ -303,29 +332,16 @@ export default function Input({
             </div>
           </div>
         )}
-
-        {/* AI TRIGGER */}
-        {aiAssist && !showAIBox && (
-          <button
-            type="button"
-            className=" animate-pulse cursor-pointer h-6 w-6 flex items-center justify-center bg-indigo-400 hover:bg-indigo-600 absolute right-1 top-1 rounded-full opacity-0 transition-opacity group-hover:opacity-100"
-            onClick={() => setShowAIBox(true)}
-          >
-            <Sparkles size={12} className=" text-white" />
-          </button>
-        )}
       </div>
 
-      {/* Character Counter */}
+      {/* ---------------- Character Counter ---------------- */}
       {max_char && text.length > 0 && (
-        <div className="absolute bottom-1 right-3">
-          <p
-            className={`text-[7px] text-right text-white ${
-              isLimitReached ? "bg-red-500" : "bg-teal-500"
-            } px-1 rounded-full`}
-          >
-            {charCount}/{max_char}
-          </p>
+        <div
+          className={`absolute bottom-1 right-3 text-[7px] px-1 rounded ${
+            text.length > max_char ? "bg-red-500" : "bg-teal-600"
+          } text-white`}
+        >
+          {text.length}/{max_char}
         </div>
       )}
     </div>

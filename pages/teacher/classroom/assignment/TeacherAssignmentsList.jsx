@@ -7,7 +7,7 @@ import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../contexts/ModalContext";
 import { submitRequest } from "../../../../utils/submitRequest";
 import AssignmentCard from "./components/AssignmentCard";
-import CreateAssignment from "./teacher/CreateAssignment";
+import CreateAssignment from "./CreateAssignment";
 
 export default function TeacherAssignmentsList({ classroom }) {
   const [assignments, setAssignments] = useState(null);

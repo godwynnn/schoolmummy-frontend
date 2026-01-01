@@ -3,13 +3,12 @@ import { useParams } from "react-router-dom";
 import CircularLoading from "../../../../../components/CircularLoading";
 import { useTeacherProfilesContext } from "../../../../../contexts/teacher/TeacherProfiles";
 import { submitRequest } from "../../../../../utils/submitRequest";
-import AssignmentForm from "../../components/AssignmentForm";
+import AssignmentForm from "./AssignmentForm";
 
-function EditAssignment() {
+function EditAssignment({assignment, setAssignment}) {
   const { teacherProfiles } = useTeacherProfilesContext();
   const params = useParams();
   const [profile, setProfile] = useState(null);
-  const [assignment, setAssignment] = useState(null);
   const [loading, setLoading] = useState(true);
   const [teacherSubjects, setTeacherSubjects] = useState(null);
   const schoolId = params.sid;

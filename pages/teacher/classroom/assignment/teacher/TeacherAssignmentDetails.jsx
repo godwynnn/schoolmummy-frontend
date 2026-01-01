@@ -1,43 +1,45 @@
 import {
   DeleteOutline,
   EditOutlined,
-  MoreVertOutlined
+  MoreVertOutlined,
 } from "@mui/icons-material";
 import {
   Button,
   Dropdown,
   DropdownItem,
-  Modal,
-  ModalBody,
-  ModalFooter,
-  ModalHeader,
   Tabs
 } from "flowbite-react";
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useOutletContext, useParams } from "react-router-dom";
 import CircularLoading from "../../../../../components/CircularLoading";
 import { submitRequest } from "../../../../../utils/submitRequest";
 import toastMessage from "../../../../../utils/toast";
 
 import AttachmentLightbox from "../../../../../components/AttachmentLightbox";
+import { useConfirmContext } from "../../../../../contexts/ConfirmDialogContext";
+import { useModalContext } from "../../../../../contexts/ModalContext";
 import { ENDPOINT } from "../../../../../utils/env";
 import AssignmentAttachmentCard from "../../components/AssignmentAttachmentCard";
 import AssignmentDescriptionCard from "../../components/AssignmentDescriptionCard";
 import AssignmentDetailsCard from "../../components/AssignmentDetailsCard";
 import StudentSubmissionCard from "../../components/StudentSubmissionCard";
+import AssignmentForm from "../components/AssignmentForm";
 
 export default function TeacherAssignmentDetails() {
   const params = useParams();
   const assignmentId = params.asid;
   const classroomId = params.clid;
-
+  const {classroom} = useOutletContext()
   const [assignment, setAssignment] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const {setModalStatus} = useModalContext()
+  
+  const { setConfirmStatus } = useConfirmContext();
   const [deleting, setDeleting] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  document.title = `${ assignment ? assignment.subject.name  : ''} Assignment - SchoolMummy`
-console.log(assignment)
+  document.title = `${
+    assignment ? assignment.subject.name : ""
+  } Assignment - SchoolMummy`;
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -48,7 +50,7 @@ console.log(assignment)
           method: "GET",
           params: {
             assignment_id: assignmentId,
-            classroom_id:classroomId,
+            classroom_id: classroomId,
           },
         });
         if (res.status === "success") {
@@ -58,7 +60,10 @@ console.log(assignment)
           toastMessage("error", res.error || "Failed to load assignment");
         }
       } catch (err) {
-        toastMessage("error", err.message || "An error occured. Try again later");
+        toastMessage(
+          "error",
+          err.message || "An error occured. Try again later"
+        );
       } finally {
         setLoading(false);
       }
@@ -82,7 +87,7 @@ console.log(assignment)
       if (res.status === "success") {
         toastMessage("success", "Assignment deleted successfully");
         navigate(
-          `/classroom/assignments/${assignment.school.id}/${assignment.campus.id}/${assignment.school_class.id}`,
+          `/teacher-workspace/classrooms/${classroom.id}`,
           { replace: true }
         );
       } else {
@@ -146,18 +151,28 @@ console.log(assignment)
             >
               <DropdownItem
                 className="flex items-center gap-2"
-                onClick={() =>
-                  navigate(
-                    `/classroom/assignment/edit/${assignment.school?.id}/${assignment.campus?.id}/${assignment.class?.id}/${assignment.id}`
-                  )
-                }
+                 onClick={() =>
+                setModalStatus(() => ({
+                  isOpen: true,
+                  content: <AssignmentForm classroom={classroom} setAssignment={setAssignment} assignment = {assignment} />,
+                  title: "Edit Assignment",
+                }))
+              }
               >
                 <EditOutlined sx={{ fontSize: 20 }} />
                 <span>Edit</span>
               </DropdownItem>
               <DropdownItem
                 className="flex items-center gap-2"
-                onClick={() => setShowDeleteModal(true)}
+                onClick={() =>
+                  setConfirmStatus(() => ({
+                    onAccept: handleDelete,
+                    isOpen: true,
+                    title: "Are you sure you want to delete this assignment?",
+                    message: <p>This assignment will be removed</p>,
+                    status: "danger",
+                  }))
+                }
               >
                 <DeleteOutline sx={{ fontSize: 20, color: "red" }} />
                 <span>Delete</span>
@@ -219,36 +234,6 @@ console.log(assignment)
           </Tabs.Item>
         </Tabs>
       </div>
-
-      {/* Delete Confirmation Modal */}
-      <Modal show={showDeleteModal} onClose={() => setShowDeleteModal(false)}>
-        <ModalHeader>Delete Assignment</ModalHeader>
-        <ModalBody>
-          <p className="text-sm text-gray-600">
-            Are you sure you want to delete <b>{assignment.title}</b>? This
-            action cannot be undone.
-          </p>
-        </ModalBody>
-        <ModalFooter>
-          <Button
-            pill
-            color="failure"
-            onClick={handleDelete}
-            disabled={deleting}
-            className={deleting ? "opacity-50 cursor-not-allowed" : ""}
-          >
-            {deleting ? "Deleting..." : "Yes, Delete"}
-          </Button>
-          <Button
-            pill
-            color="gray"
-            onClick={() => setShowDeleteModal(false)}
-            disabled={deleting}
-          >
-            Cancel
-          </Button>
-        </ModalFooter>
-      </Modal>
 
       {/* Lightbox for attachment */}
 

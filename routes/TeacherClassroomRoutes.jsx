@@ -1,9 +1,8 @@
 // routes/MainRoutes.jsx
 import { Route } from "react-router-dom";
 import TeacherClassroomHOC from "../HOCS/TeacherClassroomHOC";
+import CreateAssignment from "../pages/teacher/classroom/assignment/CreateAssignment";
 import AssignmentSubmissions from "../pages/teacher/classroom/assignment/teacher/AssignmentSubmissions";
-import CreateAssignment from "../pages/teacher/classroom/assignment/teacher/CreateAssignment";
-import EditAssignment from "../pages/teacher/classroom/assignment/teacher/EditAssignment";
 import SubmissionDetails from "../pages/teacher/classroom/assignment/teacher/SubmissionDetails";
 import TeacherAssignmentDetails from "../pages/teacher/classroom/assignment/teacher/TeacherAssignmentDetails";
 import Classroom from "../pages/teacher/classroom/Classroom";
@@ -27,7 +26,7 @@ export default (
             <Route path="topic/create/:clid" element={<CreateTopic />} />
             <Route path=":asid" element={<TeacherAssignmentDetails />}>
               <Route index element={<TeacherAssignmentDetails />} />
-              <Route path="edit" element={<EditAssignment />} />
+              {/* <Route path="edit" element={<EditAssignment />} /> */}
               <Route
                 path="submissions/:subid/grade"
                 element={<SubmissionDetails />}
