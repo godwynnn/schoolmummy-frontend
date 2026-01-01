@@ -64,7 +64,6 @@ export default function Input({
 
   /* ---------------- Character Limit ---------------- */
   const handleTextChange = (e) => {
-    console.log(e.target.value)
     const val = e.target.value;
     if (max_char) {
       setText(val.slice(0, max_char));

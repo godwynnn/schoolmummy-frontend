@@ -15,7 +15,6 @@ export default function LessonForm({
 }) {
   const { setModalStatus } = useModalContext();
   const { isLoading, setIsLoading } = useLoadingContext();
-  console.log(lesson)
 
   /* ---------------------------------------
    * FORM STATE

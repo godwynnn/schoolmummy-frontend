@@ -12,8 +12,6 @@ import Button from "../../../../components/Button";
 import Input from "../../../../components/Input";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { submitRequest } from "../../../../utils/submitRequest";
-import toastMessage from "../../../../utils/toast";
-import CustomSelect from "../../../../components/CustomSelect";
 
 const CreateClassTest = () => {
   // const { schools } = useSchoolsContext();,
@@ -83,8 +81,6 @@ const CreateClassTest = () => {
       },
     });
   };
-
-  // console.log(classroom)
 
   return (
     <motion.div

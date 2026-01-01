@@ -71,7 +71,6 @@ export default function AssignmentDetails() {
     loadAssignment();
   }, [assignmentId]);
 
-  console.log(assignment);
 
   const loadAssignment = async () => {
     const res = await submitRequest({

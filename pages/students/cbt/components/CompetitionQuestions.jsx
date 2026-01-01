@@ -8,9 +8,8 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { TestAction } from "../../../../src/reducer/reducer";
-import { fetchCompetitionQuestions } from "../../../../src/services/questionService";
 import { submitRequest } from "../../../../utils/submitRequest";
 
 const CompetitionQuestions = ({ id, clid }) => {
@@ -89,8 +88,6 @@ const CompetitionQuestions = ({ id, clid }) => {
 
 
         })
-        console.log(res)
-
         if (res.status === 'success') {
           setQuestions(res.data.questions?.length ? res.data.questions : [])
           setCompetition(res.data)

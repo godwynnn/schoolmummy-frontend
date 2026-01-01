@@ -63,7 +63,6 @@ const CreateCompetitionTest = () => {
     setLoading(true);
     setTimeout(() => {
       toast.success("🏆 Competition Test Created Successfully!");
-      console.log("Competition Test Data:", form);
       setLoading(false);
 
       setForm({

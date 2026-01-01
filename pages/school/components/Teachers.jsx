@@ -11,8 +11,6 @@ function Teachers({ teachers, campus, school }) {
   const [filteredTeachersData, setFilteredTeachersData] = useState(
     teachers.map((teacher, _) => teacher.user)
   );
-
-  console.log(teachers);
   useEffect(() => {
     filteredTeachersData &&
       setFilteredTeachers(

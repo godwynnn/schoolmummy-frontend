@@ -4,7 +4,6 @@ const TokenContext = createContext();
 export const useTokenContext = () => useContext(TokenContext);
 export const TokenContextProvider = ({ children }) => {
   const [token, setToken] = useState(null);
-  console.log(token)
   // useEffect(() => {
   //   GET({ url: "/auth/token" }).then((response) => {
   //     if (response.status == "success") {

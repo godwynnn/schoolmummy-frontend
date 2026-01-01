@@ -34,7 +34,6 @@ export default function Test() {
       method: "GET",
       onSuccess: (res) => {
         const fetchedTest = res.data || null;
-        console.log(fetchedTest)
         setTest(fetchedTest);
         setQuestions(fetchedTest?.questions || []);
         setSubmission(res.submit_data || null);

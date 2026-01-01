@@ -47,7 +47,6 @@ export default function StudentSchool() {
 
 
   const [tabsData, setTabData] = useState(null);
-  // console.log(containerWidth)
   useEffect(() => {
     if (studentSchoolProfile && containerWidth) {
       setTabData([

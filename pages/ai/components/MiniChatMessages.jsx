@@ -1,16 +1,12 @@
 import { motion } from "framer-motion";
-import { Dot } from "lucide-react";
-import Markdown from "react-markdown";
-import { RefreshCw } from "lucide-react";
-import { useDispatch } from "react-redux";
+import { Dot, RefreshCw } from "lucide-react";
 import { useContext } from "react";
+import Markdown from "react-markdown";
+import { useDispatch } from "react-redux";
 import { AIChatContext } from "../../../contexts/ai/AIChatContext";
 import { ChatAction } from "../../../src/reducer/reducer";
 
 export function MiniChatMessages({ messages, chatData,RoomId }) {
-
-
-  console.log(RoomId)
   const dispatch = useDispatch();
     const {
       // FetchRoomName,

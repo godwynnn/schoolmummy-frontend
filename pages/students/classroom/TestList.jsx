@@ -16,7 +16,6 @@ const TestList = ({}) => {
   const { clid } = useParams();
   // console.log(clid)
 
-  console.log(tests)
   useEffect(() => {
     submitRequest({
       url: `/cbt/classroom/tests/${clid}`,

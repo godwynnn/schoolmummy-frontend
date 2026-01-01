@@ -1,7 +1,6 @@
 import CircularLoading from "../../../../../components/CircularLoading";
 
 export default function TestSubmissions({ submissions }) {
-  console.log(submissions)
   return submissions != null ? (
     submissions.length ? (
       <div className="relative overflow-x-auto shadow-md sm:rounded-lg mt-10 pb-2">

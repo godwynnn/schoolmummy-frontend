@@ -1,15 +1,11 @@
 // src/pages/cbt/CreatorTestDetails/CreatorTestDetails.jsx
-import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useParams, useNavigate } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
-import QuestionBank from "../cbt/components/QuestionBank";
+import { useNavigate, useParams } from "react-router-dom";
 import ParticipantsList from "../cbt/components/ParticipantsList";
+import QuestionBank from "../cbt/components/QuestionBank";
 import TestSettings from "../cbt/TestSettings";
-import {
-  updateQuestion,
-  deleteQuestion,
-} from "../../../src/services/questionService";
 
 const tabs = [
   { id: 0, title: "Question Bank" },
@@ -19,7 +15,6 @@ const tabs = [
 
 const CreatorTestDetails = () => {
   const { id } = useParams();
-  console.log(id)
   const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = useState(0);

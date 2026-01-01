@@ -10,6 +10,7 @@ import ReportTemplate from "../../components/ReportTemplate";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { submitRequest } from "../../utils/submitRequest";
+import { downloadElementAsPDF } from "../../utils/downloadElementAsPDF";
 
 function Report() {
   const { classProfile } = useOutletContext();
@@ -19,6 +20,8 @@ function Report() {
   const reportId = params.id;
   const studentId = params.stid;
   const [studentProfile, setStudentProfile] = useState(null);
+  const [isProcessing, setIsProcessing] = useState(false)
+
 
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
   const { setIsLoading } = useLoadingContext();
@@ -78,20 +81,24 @@ function Report() {
   const reportRef = useRef(null);
 
   const downloadPDF = async () => {
-    const element = reportRef.current;
-    if (!element) {
-      alert("No element found");
+    if (reportRef.current) {
+      try {
+        setIsProcessing(true);
+        await downloadElementAsPDF(
+          reportRef.current,
+          `report-${
+            report.user?.first_name + "-" + report?.user?.last_name
+          }.pdf`
+        );
+        setIsProcessing(false);
+      } catch (err) {
+        setIsProcessing(false);
+        console.error(err);
+        alert("Failed to generate PDF");
+      }
     }
-    const reportCanvas = await html2canvas(element);
-    const reportData = reportCanvas.toDataURL("image/png");
-    const reportPdf = new jsPDF({
-      orientation: "portrait",
-      unit: "px",
-      format: "A4",
-    });
-    reportPdf.addImage(reportData, "png", 0, 0, 450, 630);
-    reportPdf.save("report.pdf");
   };
+
 
   return (
     <div className="md:p-3 p-2">
@@ -102,11 +109,13 @@ function Report() {
         {report != null ? (
           <>
             <div className="flex justify-end">
-              <Button
-                onClick={() => downloadPDF()}
-                text={"Download"}
-                icon={<Download />}
-              ></Button>
+               <Button
+              onClick={downloadPDF}
+              disabled={isProcessing}
+              isLoading={isProcessing}
+              text={"Download"}
+              icon={<Download />}
+            />
             </div>
             <div
               className="relative w-[900px] h-[1260px] mt-10"

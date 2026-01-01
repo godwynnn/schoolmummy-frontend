@@ -51,8 +51,6 @@ function AddSchool({setSchools}) {
 
   document.title = "Add School - SchoolMummy";
 
-  console.log(schools)
-
   const { plan } = usePlanContext();
   return schools != null ? (
     <PageUpgradeWrapper

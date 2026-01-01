@@ -53,8 +53,6 @@ export default function AssignStudentCampus() {
     }
   }, [school]);
 
-  console.log(campusesList, studentSchoolProfile)
-
   // useEffect(() => {
   //   submitRequest({
   //     url: "/academy/student-school-profile",

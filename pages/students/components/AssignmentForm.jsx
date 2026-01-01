@@ -35,7 +35,6 @@ export default function AssignmentForm({
     due_date: normalizeDateTime(initialValues?.due_date),
   });
 
-  console.log(form);
 
   const [previewUrl, setPreviewUrl] = useState(null);
   const [previewFileName, setPreviewFileName] = useState(null);

@@ -46,7 +46,6 @@ export default function TeacherSchool() {
       method: "GET",
       onSuccess: (res) => {
         if (res.status == "success") {
-          console.log(res.profiles)
           setStudentProfiles(() => res.profiles);
         }
       },

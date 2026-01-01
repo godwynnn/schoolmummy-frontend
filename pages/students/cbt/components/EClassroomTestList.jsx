@@ -26,7 +26,6 @@ export const EClassroomTestList = ({ classroom }) => {
 
       onSuccess: (response) => {
         if (response?.status === "success") {
-          console.log(response?.data);
           setTests(response.data);
           setLoading(false);
         }

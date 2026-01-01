@@ -61,7 +61,6 @@ function Login() {
         }
       },
       onError: (response) => {
-        console.log(response);
         toast.error(response.error || "An error occured. Try again later");
       },
     });

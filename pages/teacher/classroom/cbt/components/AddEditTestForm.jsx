@@ -31,8 +31,6 @@ export default function AddEditTestForm({
     competition_date:   new Date(test.competition_date) || "",
   });
 
-  console.log(test.competition_date)
-
   // ✅ Enable or disable submit button
   useEffect(() => {
     const { ...rest } = form; // 🚫 exclude academic_cycle

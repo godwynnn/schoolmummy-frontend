@@ -9,7 +9,6 @@ import {
 } from "recharts";
 
 export default function SubjectPerformanceBarChart({ data, pdfMode = false }) {
-  console.log(data);
 
   // Set fixed dimensions for PDF mode
   const chartWidth = pdfMode ? 600 : "100%";

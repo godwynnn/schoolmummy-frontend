@@ -6,7 +6,6 @@ import UpgradeWrapper from "../UpgradeWrapper";
 
 function StudentsList({ students, campus, school }) {
   const [filteredStudents, setFilteredStudents] = useState(students.map((student, _) =>({...student.user,...student,})));
-console.log(filteredStudents)
   return (
     <div className="w-full">
 
