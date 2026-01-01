@@ -26,9 +26,7 @@ import Test from "../pages/students/school/test/Test";
 import TestList from "../pages/students/school/test/TestList";
 import SelectSchool from "../pages/students/SelectSchool";
 import StudentProfile from "../pages/students/StudentProfile";
-import PreviewTest from "../pages/teacher/classroom/cbt/PreviewTest";
 import StudentClassroomRoutes from "./StudentClassroomRoutes";
-import StartTest from "../pages/students/school/test/StartTest";
 
 
 const StudentRoutes = (

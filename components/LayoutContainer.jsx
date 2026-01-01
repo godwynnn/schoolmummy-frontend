@@ -23,7 +23,7 @@ function LayoutContainer({
 
   return (
     <div>
-      <Spinner loading={isLoading} width={headerWidth} className={"z-[1000]"} />
+      <Spinner loading={isLoading} className={"z-[1000]"} />
 
       <div className="w-full flex flex-row">
         {/* LEFT SIDEBAR */}

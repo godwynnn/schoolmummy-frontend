@@ -10,7 +10,7 @@ import { useUserContext } from "../../contexts/UserContext";
 import { submitRequest } from "../../utils/submitRequest";
 
 function Login() {
-  const { setIsLoading } = useLoadingContext();
+  const { setIsLoading, isLoading } = useLoadingContext();
   const { user, setUser } = useUserContext();
   const { token, setToken } = useTokenContext();
   const { setAnonymousUser } = useAnonymousUserContext();
@@ -126,7 +126,7 @@ function Login() {
               />
             </div>
             <div>
-              <Button type={"submit"} text={"Sign In"} />
+              <Button  isLoading={isLoading} disabled={isLoading} type={"submit"} text={"Sign In"} />
             </div>
           </div>
         </form>

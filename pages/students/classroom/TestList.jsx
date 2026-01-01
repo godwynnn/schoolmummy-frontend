@@ -1,136 +1,63 @@
-import { AnimatePresence, motion } from "framer-motion";
-import { BookOpen, Calendar, ClipboardList, Clock, Loader2 } from "lucide-react";
+import {
+  ClipboardList
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { submitRequest } from "../../../utils/submitRequest";
 
-import { formatDateTime } from "../../../utils/DateTimeFormat";
+import CircularLoading from "../../../components/CircularLoading";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
+import TestCard from "./test/components/TestCard";
 
-const TestList = ({ }) => {
-  const [loading, setLoading] = useState(true);
+const TestList = ({}) => {
+  const {isLoading, setIsLoading} = useLoadingContext();
   const navigate = useNavigate();
-  const [tests, setTests] = useState([])
-  const { clid } = useParams()
+  const [tests, setTests] = useState(null);
+  const { clid } = useParams();
   // console.log(clid)
 
-
+  console.log(tests)
   useEffect(() => {
-    setLoading(true);
     submitRequest({
       url: `/cbt/classroom/tests/${clid}`,
-      method: 'GET',
-
+      method: "GET",
+      setIsLoading,
       onSuccess: (response) => {
-        if (response?.status === 'success') {
-          setTests(response?.data)
-          setLoading(false)
-
+        if (response?.status === "success") {
+          setTests(response?.data);
         }
-      }
-    })
-  }, [])
+      },
+      onError: () => {
+        setTests([]);
+      },
+    });
+  }, []);
 
-
-
-
+  document.title = "Classroom Tests - SchoolMummy";
 
   return (
-
-    <div className="p-4 sm:p-6 bg-gray-50 min-h-screen">
+    <div className="p-2">
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
         <div>
-          <h1 className="text-3xl font-bold text-teal-700">My Tests</h1>
-          <p className="text-gray-600 text-sm sm:text-base">
-            View all your available and upcoming tests
-          </p>
+          <p className="text-gray-600 text-sm">Classroom Tests</p>
         </div>
       </div>
 
       {/* Loading Spinner */}
-      {loading ? (
-        <div className="flex justify-center items-center h-64">
-          <Loader2 className="w-10 h-10 text-teal-600 animate-spin" />
-        </div>
-      ) : tests.length === 0 ? (
-        <div className="text-center text-gray-500 py-20">
-          <ClipboardList className="w-12 h-12 mx-auto text-gray-400 mb-3" />
-          <p>No tests available yet.</p>
-        </div>
+      {tests != null ? (
+        tests.length ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {tests.map((test, i) => <TestCard  key={i} test={test} />)}
+          </div>
+        ) : (
+          <div className="text-center text-gray-500 py-20">
+            <ClipboardList className="w-12 h-12 mx-auto text-gray-400 mb-3" />
+            <p>No tests available yet.</p>
+          </div>
+        )
       ) : (
-        <AnimatePresence>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-          >
-
-            {(tests.map((val, i) => {
-
-              return (
-                <motion.div
-                  key={val?.test?.id}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1 }}
-                  onClick={() => {
-                    // !val?.completed?
-                    navigate(`${val?.test?.id}`)
-                    // :
-                    // ''
-                  
-                  }}
-                  className="cursor-pointer bg-white rounded-2xl shadow-md border border-teal-100 
-                           hover:shadow-lg hover:bg-teal-50 transition-all duration-300 p-5 
-                           flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center mb-3">
-                      <BookOpen className="w-8 h-8 text-teal-500 mr-3" />
-                      <h3 className="text-lg font-semibold text-teal-700">
-                        {val.test.subject?.name||val?.test?.title || "Untitled"}
-                      </h3>
-                    </div>
-
-                    <p className="text-gray-600 text-sm mb-4 line-clamp-3">
-                      {val?.test.description || "No description"}
-                    </p>
-
-                    <div className="flex items-center justify-between text-gray-500 text-sm">
-                      <span className="flex items-center">
-                        <Calendar className="w-4 h-4 mr-1" />
-                        {formatDateTime(`${val?.test.created_at}`)}
-                      </span>
-                      <span className="flex items-center">
-                        <Clock className="w-4 h-4 mr-1" />
-                        {val?.test.duration}
-                      </span>
-                    </div>
-                  </div>
-
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      navigate(`${val?.test?.id}`);
-                    }}
-                    className={`mt-4 px-4 py-2 bg-gradient-to-r ${val?.completed ? "bg-gray-400" : "from-teal-500 to-teal-600"} text-white 
-                             rounded-xl text-sm font-semibold shadow hover:from-teal-600 
-                             hover:to-teal-700 transition-all`}
-                    // disabled={val?.completed}
-                  >
-                    {val?.completed ?
-                      'completed'
-                      :
-                      'Start Test →'
-                    }
-
-                  </button>
-                </motion.div>
-              )
-            }))}
-          </motion.div>
-        </AnimatePresence>
+        <CircularLoading />
       )}
     </div>
   );

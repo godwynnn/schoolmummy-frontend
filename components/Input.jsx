@@ -105,7 +105,6 @@ export default function Input({
           toast.error(res.error || "Something went wrong");
           return;
         }
-        console.log(res.data)
         setAIResponse(res.data.text);
       },
 
@@ -241,7 +240,7 @@ export default function Input({
         {aiAssist && showAIBox && (
           <div
             ref={aiBoxRef}
-            className="absolute left-0 right-0 -top-5 z-[9999] p-1"
+            className="absolute left-0 right-0 -top-5 z-[9999] h-60 overflow-y-auto p-4"
           >
             <div className="p-3 border border-gray-300 bg-white rounded-xl shadow-xl group relative">
               {/* Close Button */}
@@ -288,13 +287,13 @@ export default function Input({
                         setPrompt("");
                         setAIResponse("");
                       }}
-                      className="px-3 py-1 bg-green-600 text-white text-xs rounded-lg"
+                      className="px-3 py-1 bg-green-600 text-white text-xs rounded-lg cursor-pointer"
                     >
                       Accept
                     </button>
                     <button
                       onClick={() => setAIResponse("")}
-                      className="px-3 py-1 border border-green-600 text-green-600 rounded-lg text-xs"
+                      className="px-3 py-1 border border-green-600 text-green-600 cursor-pointer rounded-lg text-xs"
                     >
                       Reject
                     </button>

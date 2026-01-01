@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Button from "../../components/Button";
 import Input from "../../components/Input";
@@ -15,7 +15,20 @@ function ConfirmCode() {
     code: "",
     email: state.email,
   });
-  const { setIsLoading } = useLoadingContext();
+  const { setIsLoading, isLoading } = useLoadingContext();
+  // Countdown state
+  const [timer, setTimer] = useState(0);
+
+  useEffect(() => {
+    let countdown;
+    if (timer > 0) {
+      countdown = setInterval(() => {
+        setTimer((prev) => prev - 1);
+      }, 1000);
+    }
+    return () => clearInterval(countdown);
+  }, [timer]);
+
 
   const submitCode = (e) => {
     setIsLoading(() => true);
@@ -97,15 +110,22 @@ function ConfirmCode() {
             </div>
           </form>
         </div>
-        <div className="mt-5 text-sm">
+         <div className="mt-5 text-sm">
           <p>
-            Didn't receive code?{" "}
-            <button
-              className="text-blue-500 cursor-pointer"
-              onClick={resendCode}
-            >
-              Resend
-            </button>
+            Didn’t receive code?{" "}
+            {timer > 0 ? (
+              <span className="text-gray-500">
+                Resend in {timer}s
+              </span>
+            ) : (
+              <button
+                className="text-blue-500 cursor-pointer hover:underline"
+                onClick={resendCode}
+                disabled={isLoading}
+              >
+                Resend
+              </button>
+            )}
           </p>
         </div>
       </div>

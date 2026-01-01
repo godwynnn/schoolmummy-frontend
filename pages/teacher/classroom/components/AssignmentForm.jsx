@@ -1,8 +1,8 @@
-import { Button } from "flowbite-react";
 import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
-import { useNavigate } from "react-router-dom";
+import Button from "../../../../components/Button";
 import Input from "../../../../components/Input";
+import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../contexts/ModalContext";
 import { ENDPOINT } from "../../../../utils/env";
 import { submitRequest } from "../../../../utils/submitRequest";
@@ -14,9 +14,9 @@ export default function AssignmentForm({
   setAssignments,
   teacherSubjects = null,
 }) {
-  const navigate = useNavigate();
   const fileInputRef = useRef(null);
   const { setModalStatus } = useModalContext();
+  const { isLoading, setIsLoading } = useLoadingContext();
 
   const normalizeDateTime = (datetime) => {
     if (!datetime) return "";
@@ -92,14 +92,13 @@ export default function AssignmentForm({
   // Submit
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
 
     submitRequest({
       url: "/classroom/assignments",
       method: isEdit ? "PUT" : "POST",
       data: form,
       asJson: false,
-      setIsLoading: setIsSubmitting,
+      setIsLoading,
       onSuccess: (response) => {
         if (response.status === "success") {
           setAssignments((prev) => [
@@ -155,6 +154,7 @@ export default function AssignmentForm({
         label="Description"
         type="textarea"
         value={form.description}
+        aiAssist
         required
         onChange={(val) => handleChange("description", val)}
         max_char={500}
@@ -239,17 +239,10 @@ export default function AssignmentForm({
 
       <div className="flex justify-center">
         <Button
-          size="sm"
-          pill
-          type="submit"
-          color="teal"
-          disabled={isFormInvalid}
-          className={`mt-4 ${
-            isFormInvalid ? "opacity-50 cursor-not-allowed" : "cursor-pointer"
-          }`}
-        >
-          {isEdit ? "Update Assignment" : "+ Create Assignment"}
-        </Button>
+          disabled={isLoading || isFormInvalid}
+          isLoading={isLoading}
+          text= {isEdit ? "Update Assignment" : "+ Create Assignment"}
+       />
       </div>
     </form>
   );

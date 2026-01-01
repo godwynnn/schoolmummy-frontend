@@ -6,9 +6,9 @@ import CircularLoading from "../../../components/CircularLoading";
 import { TestAction } from "../../../src/reducer/reducer";
 import { submitRequest } from "../../../utils/submitRequest";
 
+import TestResultSummary from "../school/test/components/TestResultSummary";
 import TestDetails from "./components/TestDetails";
 import TestInterface from "./components/TestInterface";
-import TestResultSummary from "../school/test/components/TestResultSummary";
 
 export default function Test() {
   const { id, clid } = useParams();
@@ -112,7 +112,6 @@ export default function Test() {
     );
   }
 
-  console.log(questions)
   return (
     <TestInterface
       submitted={submitted}

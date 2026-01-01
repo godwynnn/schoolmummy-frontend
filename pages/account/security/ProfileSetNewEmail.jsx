@@ -25,7 +25,6 @@ function ProfileSetNewEmail() {
       setIsLoading,
       onSuccess: (response) => {
         if (response.status == "success") {
-          // localStorage.setItem("user", JSON.stringify(response.user));
           toast.success("Email address changed successfully");
           navigate('/account/profile');
         } else if (response.error) {

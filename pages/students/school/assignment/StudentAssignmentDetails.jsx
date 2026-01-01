@@ -176,16 +176,17 @@ export default function StudentAssignmentDetails() {
             <div className="mt-2">
               {isImageFile(assignment.attachment) ? (
                 <img
-                  src={`${ENDPOINT}${assignment.attachment}`}
+                  src={`${assignment.attachment}`}
                   alt="Assignment Attachment"
                   className="w-40 h-40 border rounded-md object-contain cursor-pointer"
                   onClick={() =>
-                    setLightboxUrl(`${ENDPOINT}${assignment.attachment}`)
+                    setLightboxUrl(`${assignment.attachment}`)
                   }
                 />
               ) : (
                 <a
-                  href={`${ENDPOINT}${assignment.attachment}`}
+                  href={`${assignment.attachment}`}
+                  download
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-blue-600 underline"

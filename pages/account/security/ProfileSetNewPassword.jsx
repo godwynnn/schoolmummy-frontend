@@ -8,22 +8,22 @@ import { useUserContext } from "../../../contexts/UserContext";
 import { submitRequest } from "../../../utils/submitRequest";
 
 function ProfileSetNewPassword() {
-  const { user, setUser } = useUserContext();
+  const { user } = useUserContext();
   const navigate = useNavigate();
   const { setIsLoading } = useLoadingContext();
   const { state } = useLocation();
   const [newPasswordForm, setNewPasswordForm] = useState({
     code: state.code,
     password: "",
-    email: state.email,
+    email: user.email,
   });
   const submitNewPassword = (e) => {
     e.preventDefault();
-    setIsLoading(true);
-
     submitRequest({
       url: "/auth/set-password",
+      method: "POST",
       data: newPasswordForm,
+      setIsLoading,
       onSuccess: (response) => {
         if (response.status == "success") {
           toast.success("Password changed successfully");

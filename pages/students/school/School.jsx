@@ -15,8 +15,8 @@ import NotFound from "../../../components/NotFound";
 import { useUserContext } from "../../../contexts/UserContext";
 
 import ChatContainer from "../../school/components/ChatContainer";
-import StudentAssignmentsList from "../classroom/assignment/StudentAssignmentsList2";
 import StudentClassDropdown from "../components/StudentClassDropdown";
+import StudentAssignmentsList from "./assignment/components/StudentAssignmentsList";
 
 export default function StudentSchool() {
     const { studentSchoolProfile, school } = useOutletContext();
