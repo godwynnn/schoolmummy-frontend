@@ -4,17 +4,26 @@ import { useEffect, useState } from "react";
 import { useGeolocated } from "react-geolocated";
 import toast from "react-hot-toast";
 import useResizeObserver from "use-resize-observer";
+
 import CircularLoading from "../../components/CircularLoading";
 import CustomSelect from "../../components/CustomSelect";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useTeacherSchoolProfilesContext } from "../../contexts/teacher/TeacherSchoolProfilesContext";
-import { submitRequest } from "../../utils/submitRequest";
 import AttendanceItem from "./components/AttendanceItem";
 
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useTeacherClassProfilesContext } from "../../contexts/teacher/TeacherClassProfilesContext";
+import { useTeacherSchoolProfilesContext } from "../../contexts/teacher/TeacherSchoolProfilesContext";
+
+import { submitRequest } from "../../utils/submitRequest";
+
 export default function MarkAttendance() {
+  document.title = "Attendance - SchoolMummy";
+
   const { isLoading, setIsLoading } = useLoadingContext();
   const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
+  const { classProfiles } = useTeacherClassProfilesContext();
+
   const { width: UIWidth, ref: UIRef } = useResizeObserver();
+
   const [attendanceTargets, setAttendanceTargets] = useState(null);
   const [selectedTarget, setSelectedTarget] = useState(null);
   const [attendances, setAttendances] = useState([]);
@@ -24,64 +33,73 @@ export default function MarkAttendance() {
 
   const [form, setForm] = useState({
     target_id: "",
-    target_type: "", // "campus" | "school"
+    target_type: "",
   });
 
-  document.title = "Attendance - SchoolMummy";
-
+  /* ---------------------------------------------
+   GEOLOCATION
+  ----------------------------------------------*/
   const { coords, isGeolocationEnabled, getPosition } = useGeolocated({
     positionOptions: { enableHighAccuracy: true },
     watchPosition: true,
     suppressLocationOnMount: true,
   });
 
+  useEffect(() => {
+    if (isGeolocationEnabled) getPosition();
+  }, [isGeolocationEnabled]);
+
   /* ---------------------------------------------
    BUILD ATTENDANCE TARGETS
   ----------------------------------------------*/
   useEffect(() => {
-    if (teacherSchoolProfiles == null) return;
-    if (!teacherSchoolProfiles?.length) setAttendanceTargets(false);
+    if (!teacherSchoolProfiles || !classProfiles) return;
 
-    const targets = teacherSchoolProfiles.flatMap((profile) => {
-      const campusProfiles = Array.isArray(profile.campus_profiles)
-        ? profile.campus_profiles
-        : [];
+    if (!teacherSchoolProfiles.length) {
+      setAttendanceTargets(false);
+      return;
+    }
 
-      // ─────────────────────────────────────────
-      // Teacher belongs to specific campuses
-      // ─────────────────────────────────────────
-      if (campusProfiles.length > 0) {
-        return campusProfiles.map((cp) => ({
-          id: cp.campus.id,
-          name: cp.campus.name,
-          type: "campus",
-          latitude: cp.campus.latitude,
-          longitude: cp.campus.longitude,
-        }));
-      }
+    const campusMap = new Map();
 
-      // ─────────────────────────────────────────
-      // School has no campuses → school attendance
-      // ─────────────────────────────────────────
-      return [
-        {
-          id: profile.school.id,
-          name: profile.school.name,
-          type: "school",
-          latitude: profile.school.latitude,
-          longitude: profile.school.longitude,
-        },
-      ];
+    // Extract campuses from classProfiles (deduplicated)
+    classProfiles.forEach((cp) => {
+      const campus = cp?.campus;
+      const school = cp?.school;
+
+      if (!campus || campusMap.has(campus.id)) return;
+
+      campusMap.set(campus.id, {
+        id: campus.id,
+        name: `${campus.name + " - " + cp.school.name}`,
+        type: "campus",
+        plan: school?.plan,
+        unpaid_invoices: school.unpaid_invoices,
+        latitude: campus.latitude,
+        longitude: campus.longitude,
+      });
     });
 
-    setAttendanceTargets(targets);
-  }, [teacherSchoolProfiles]);
+    // Always include schools
+    const schoolTargets = teacherSchoolProfiles.map((profile) => ({
+      id: profile.school.id,
+      name: profile.school.name,
+      type: "school",
+      plan: profile.school.plan,
+      unpaid_invoices: profile.school.unpaid_invoices,
+
+      latitude: profile.school.latitude,
+      longitude: profile.school.longitude,
+    }));
+
+    setAttendanceTargets([...schoolTargets, ...Array.from(campusMap.values())]);
+  }, [teacherSchoolProfiles, classProfiles]);
 
   /* ---------------------------------------------
    HANDLE TARGET CHANGE
   ----------------------------------------------*/
   useEffect(() => {
-    if (!form.target_id) return;
+    if (!form.target_id || !attendanceTargets) return;
 
     const target = attendanceTargets.find((t) => t.id === form.target_id);
 
@@ -90,8 +108,18 @@ export default function MarkAttendance() {
     setFilteredAttendances([]);
     setTodayAttendance(null);
 
-    if (!(target?.latitude && target?.longitude)) {
+    if (target && !(target.latitude && target.longitude)) {
       toast.error("Attendance location not configured. Contact admin");
+    }
+
+    if (
+      target &&
+      (!["basic", "standard", "premium"].includes(
+        target?.plan?.name?.toLowerCase()
+      ) ||
+        target.unpaid_invoices)
+    ) {
+      toast.error("Subscription not sufficient. Contact admin");
     }
   }, [form.target_id, attendanceTargets]);
 
@@ -101,13 +129,6 @@ export default function MarkAttendance() {
   useEffect(() => {
     setBtnDisabled(!(coords?.latitude && coords?.longitude && form.target_id));
   }, [coords, form.target_id]);
-
-  /* ---------------------------------------------
-   GET LOCATION
-  ----------------------------------------------*/
-  useEffect(() => {
-    if (isGeolocationEnabled) getPosition();
-  }, [isGeolocationEnabled]);
 
   /* ---------------------------------------------
    FETCH ATTENDANCES
@@ -135,7 +156,7 @@ export default function MarkAttendance() {
    FILTER ATTENDANCES
   ----------------------------------------------*/
   useEffect(() => {
-    if (!selectedTarget || !attendances.length) return;
+    if (!selectedTarget) return;
 
     setFilteredAttendances(
       attendances.filter((a) =>
@@ -150,7 +171,10 @@ export default function MarkAttendance() {
    TODAY ATTENDANCE
   ----------------------------------------------*/
   useEffect(() => {
-    if (!filteredAttendances.length) return;
+    if (!filteredAttendances.length) {
+      setTodayAttendance(null);
+      return;
+    }
 
     const today = filteredAttendances.find(
       (a) =>
@@ -211,9 +235,11 @@ export default function MarkAttendance() {
   /* ---------------------------------------------
    RENDER
   ----------------------------------------------*/
-  if (attendanceTargets == null) return <CircularLoading />;
-  else if (!attendanceTargets.length)
-    return <p className="p-2">You have not been added to any school yet </p>;
+  if (attendanceTargets === null) return <CircularLoading />;
+
+  if (!attendanceTargets.length) {
+    return <p className="p-2">You have not been added to any school yet</p>;
+  }
 
   return (
     <section className="relative md:p-5 p-3" ref={UIRef}>
@@ -264,21 +290,29 @@ export default function MarkAttendance() {
             </table>
           </div>
 
-          {selectedTarget.latitude && selectedTarget.longitude && (
-            <div style={{ width: UIWidth }} className="fixed bottom-5 flex justify-end">
+          {selectedTarget.latitude &&
+            selectedTarget.longitude &&
+            (["basic", "standard", "premium"].includes(
+              selectedTarget?.plan?.name?.toLowerCase()
+            ) ||
+              !selectedTarget.unpaid_invoices) && (
+              <div
+                style={{ width: UIWidth }}
+                className="fixed bottom-5 flex justify-end"
+              >
                 <button
                   disabled={
                     btnDisabled || todayAttendance?.is_clocked_out || isLoading
                   }
                   onClick={submitMarkAttendance}
-                  className={`flex items-center justify-center cursor-pointer rounded-full h-12 w-12 shadow-lg ${
+                  className={`flex items-center justify-center rounded-full h-12 w-12 shadow-lg ${
                     btnDisabled || todayAttendance?.is_clocked_out
                       ? "bg-gray-400 cursor-not-allowed"
                       : "bg-black hover:bg-gray-800"
                   }`}
                 >
                   {isLoading ? (
-                    <span className="animate-spin text-white">⏳</span>
+                    <CircularLoading />
                   ) : todayAttendance ? (
                     !todayAttendance?.is_clocked_out ? (
                       <DirectionsWalk
@@ -293,8 +327,8 @@ export default function MarkAttendance() {
                     <DirectionsWalk fontSize="large" htmlColor="#fff" />
                   )}
                 </button>
-            </div>
-          )}
+              </div>
+            )}
         </>
       )}
     </section>

@@ -150,21 +150,9 @@ function SetCampusLocation() {
           <div className="border-gray-300 border p-10 rounded-2xl md:w-lg text-center">
             <p className="text-2xl font-semibold mt-5">Set Campus Location</p>
 
-            {!isMobile ? (
+            {isMobile ? (
               <>
-                {/* <p className="mt-10 font-semibold">Obtained Location</p>
-                <p className="mt-5">
-                  Longitude:{" "}
-                  <span className="px-2 p-1 bg-blue-50 rounded-lg">
-                    {setCampusLocationForm.longitude}
-                  </span>
-                </p>
-                <p>
-                  Latitude:{" "}
-                  <span className="px-2 p-1 bg-blue-50 rounded-lg">
-                    {setCampusLocationForm.latitude}
-                  </span>
-                </p> */}
+              
                 {setCampusLocationForm.address && (
                   <p className="text-sm text-gray-700 mt-10">
                     Address:{" "}
