@@ -1,39 +1,20 @@
 import { Pen } from "lucide-react";
-import { useEffect, useState } from "react";
 import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
 import UpgradeWrapper from "../../../components/UpgradeWrapper";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
 import { usePlanContext } from "../../../contexts/PlanContext";
-import { submitRequest } from "../../../utils/submitRequest";
+import { useStudentMockTestsContext } from "../../../contexts/student/StudentMockTestsContext";
 import MockForm from "./components/MockForm";
 import TestCard from "./components/TestCard";
 
 export default function Mock() {
-  const [tests, setTests] = useState(null);
-  const [quota, setQuota] = useState(null);
+  const { tests, getTests, quota, setTests } = useStudentMockTestsContext();
   const { plan } = usePlanContext();
- const { setModalStatus } = useModalContext();
+  const { setModalStatus } = useModalContext();
   const { setIsLoading } = useLoadingContext();
   document.title = "Mock Tests - SchoolMummy";
-
-  // --- Load questions ---
-  useEffect(() => {
-    submitRequest({
-      url: "/cbt/mock-test",
-      method: "GET",
-      setIsLoading,
-      onSuccess: (res) => {
-        setTests(res.data);
-        setQuota(res.quota);
-      },
-      onError: () => {
-        setTests([]);
-        setQuota(false);
-      },
-    });
-  }, []);
 
   return (
     <div className="p-2">
@@ -62,8 +43,6 @@ export default function Mock() {
                             isOpen: true,
                             content: (
                               <MockForm
-                                setQuota={setQuota}
-                                setTests={setTests}
                               />
                             ),
                             title: "Create Mock Test",

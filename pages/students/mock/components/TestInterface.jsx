@@ -1,5 +1,4 @@
-import { Dropdown } from "flowbite-react";
-import { BrainCircuit, ChevronLeft, ChevronRight, Clock, Info } from "lucide-react";
+import { BrainCircuit, ChevronLeft, ChevronRight, Clock } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import Button from "../../../../components/Button";
@@ -31,6 +30,7 @@ export default function TestInterface({
 
   /* ---------------- TIMER ---------------- */
   useEffect(() => {
+    if (test.is_submitted) return;
     if (submittedRef.current) return;
 
     timerRef.current = setInterval(() => {
@@ -48,6 +48,8 @@ export default function TestInterface({
 
   /* ---------------- AUTO SUBMIT ON TIMEOUT ---------------- */
   useEffect(() => {
+    if (test.is_submitted) return;
+
     if (timeLeft !== 0) return;
     if (submittedRef.current) return;
 
@@ -78,6 +80,7 @@ export default function TestInterface({
   /* ---------------- SUBMIT ---------------- */
   const handleSubmit = (isAutoSubmit = false) => {
     if (submittedRef.current) return;
+    if (test.is_submitted) return;
 
     submittedRef.current = true;
     clearInterval(timerRef.current);
@@ -129,51 +132,46 @@ export default function TestInterface({
         <h2 className="font-semibold">
           Question {currentIndex + 1} / {questions.length}
         </h2>
-
-        <div
-          className={`flex items-center gap-1 font-semibold ${
-            timeLeft < 60 ? "text-red-600" : ""
-          }`}
-        >
-          <Clock className="w-4 h-4" />
-          {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, "0")}
-        </div>
+        {!test.is_submitted && (
+          <div
+            className={`flex items-center gap-1 font-semibold ${
+              timeLeft < 60 ? "text-red-600" : ""
+            }`}
+          >
+            <Clock className="w-4 h-4" />
+            {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, "0")}
+          </div>
+        )}
       </div>
 
       {/* Question */}
       <div className="bg-white p-6 rounded-xl shadow mb-4 relative">
-        {(q.explanation && test.is_submitted) && (
-          <div className=" absolute right-3 top-1">
-            <Dropdown
-              placement="bottom-start"
-              className="rounded-xl"
-              label={
-                <p className="hover:bg-gray-200 cursor-pointer h-8 flex items-center justify-center p-0 w-8 rounded-full">
-                  <Info size={20} className="text-gray-800 cursor-pointer" />
-                </p>
-              }
-              arrowIcon={false}
-              inline
-            >
-              <div className="p-2 w-[250px] md:w-[450px] max-h-60 overflow-y-auto">
-                <p className="font-medium text-indigo-800 rounded-xl bg-indigo-50 px-3 flex w-max items-center justify-center gap-1">
-                   <BrainCircuit size={20} /> AI Insight</p>
-               <p className="text-sm mt-3">{q.explanation}</p> 
-              </div>
-            </Dropdown>
+        <p className="mb-4 font-medium">{q.question}</p>
+        {q.explanation && test.is_submitted && (
+          <div className="p-2 max-h-60 overflow-y-auto bg-gray-200 rounded-xl mb-4">
+            <p className="font-medium text-indigo-800 rounded-xl bg-indigo-50 px-3 flex w-max items-center justify-center gap-1">
+              <BrainCircuit size={20} /> AI Insight
+            </p>
+            {/* <p className="text-sm mt-3 font-medium">{q.question}</p> */}
+            <p className="text-sm mt-3">{q.explanation}</p>
           </div>
         )}
-        <p className="mb-4 font-medium">{q.question}</p>
 
         <div className="space-y-3">
           {q.options.map((opt, i) => (
             <button
               key={i}
-              onClick={() => selectAnswer(currentIndex, opt)}
-              className={`w-full text-left px-4 py-2 rounded-lg border transition cursor-pointer ${
+              onClick={() =>
+                !test.is_submitted && selectAnswer(currentIndex, opt)
+              }
+              className={`w-full text-left px-4 py-2 rounded-lg border transition  ${
+                test.is_submitted
+                  ? opt == q.answer && "bg-green-600 text-white"
+                  : "cursor-pointer hover:bg-gray-200"
+              } ${
                 selected === opt
-                  ? "bg-teal-600 text-white border-teal-700"
-                  : "bg-gray-100 border-gray-300 hover:bg-gray-200"
+                  ? "bg-teal-600 text-white border-teal-700 hover:bg-teal-600"
+                  : "bg-gray-100 border-gray-300 "
               }`}
             >
               {opt}
@@ -216,7 +214,11 @@ export default function TestInterface({
         />
 
         {currentIndex === questions.length - 1 ? (
-          <Button onClick={() => handleSubmit(false)} text="Submit" />
+          test.is_submitted ? (
+            <Button onClick={() => setSubmitted(true)} text="Close" />
+          ) : (
+            <Button onClick={() => handleSubmit(false)} text="Submit" />
+          )
         ) : (
           <Button
             onClick={() => setCurrentIndex((i) => i + 1)}

@@ -19,6 +19,7 @@ import { NavContextProvider } from "../contexts/NavContext.jsx";
 import { PlanContextProvider } from "../contexts/PlanContext.jsx";
 import { SessionsContextProvider } from "../contexts/SessionsContext.jsx";
 import { SnackBarContextProvider } from "../contexts/SnackBarContext.jsx";
+import { StudentMockTestsContextProvider } from "../contexts/student/StudentMockTestsContext.jsx";
 import { StudentSchoolsContextProvider } from "../contexts/student/StudentSchoolsContext.jsx";
 import { SubjectsContextProvider } from "../contexts/SubjectsContext.jsx";
 import { TestTypesContextProvider } from "../contexts/TestTypesContext.jsx";
@@ -33,45 +34,50 @@ createRoot(document.getElementById("root")).render(
     <Provider store={store}>
       <Persist>
         <UserContextProvider>
-          <PlanContextProvider >
-        <TokenContextProvider>
-          <TestTypesContextProvider>
-            <SchoolsContextProvider>
-              <StudentSchoolsContextProvider>
-
-              <DashboardContextProvider>
-                <InvoicesContextProvider>
-                  <SubjectsContextProvider>
-                    <ClassesContextProvider>
-                      <SessionsContextProvider>
-                        <ConfirmContextProvider>
-                          <SnackBarContextProvider>
-                            <ModalContextProvider>
-                              <LoadingContextProvider>
-                                <NavContextProvider>
-                                  <AIChatContextProvider>
-                                    <ClassroomContextProvider>
-                                      <MTThemeProvider value={customMTTheme}>
-                                        <ThemeProvider theme={customTheme}>
-                                          <App />
-                                        </ThemeProvider>
-                                      </MTThemeProvider>
-                                    </ClassroomContextProvider>
-                                  </AIChatContextProvider>
-                                </NavContextProvider>
-                              </LoadingContextProvider>
-                            </ModalContextProvider>
-                          </SnackBarContextProvider>
-                        </ConfirmContextProvider>
-                      </SessionsContextProvider>
-                    </ClassesContextProvider>
-                  </SubjectsContextProvider>
-                </InvoicesContextProvider>
-              </DashboardContextProvider>
-              </StudentSchoolsContextProvider>
-            </SchoolsContextProvider>
-          </TestTypesContextProvider>
-          </TokenContextProvider>
+          <PlanContextProvider>
+            <TokenContextProvider>
+              <TestTypesContextProvider>
+                <SchoolsContextProvider>
+                  <StudentSchoolsContextProvider>
+                    <StudentMockTestsContextProvider>
+                      <DashboardContextProvider>
+                        <InvoicesContextProvider>
+                          <SubjectsContextProvider>
+                            <ClassesContextProvider>
+                              <SessionsContextProvider>
+                                <ConfirmContextProvider>
+                                  <SnackBarContextProvider>
+                                    <ModalContextProvider>
+                                      <LoadingContextProvider>
+                                        <NavContextProvider>
+                                          <AIChatContextProvider>
+                                            <ClassroomContextProvider>
+                                              <MTThemeProvider
+                                                value={customMTTheme}
+                                              >
+                                                <ThemeProvider
+                                                  theme={customTheme}
+                                                >
+                                                  <App />
+                                                </ThemeProvider>
+                                              </MTThemeProvider>
+                                            </ClassroomContextProvider>
+                                          </AIChatContextProvider>
+                                        </NavContextProvider>
+                                      </LoadingContextProvider>
+                                    </ModalContextProvider>
+                                  </SnackBarContextProvider>
+                                </ConfirmContextProvider>
+                              </SessionsContextProvider>
+                            </ClassesContextProvider>
+                          </SubjectsContextProvider>
+                        </InvoicesContextProvider>
+                      </DashboardContextProvider>
+                    </StudentMockTestsContextProvider>
+                  </StudentSchoolsContextProvider>
+                </SchoolsContextProvider>
+              </TestTypesContextProvider>
+            </TokenContextProvider>
           </PlanContextProvider>
         </UserContextProvider>
       </Persist>

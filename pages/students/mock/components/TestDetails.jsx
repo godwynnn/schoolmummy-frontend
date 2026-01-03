@@ -2,7 +2,13 @@ import { Calculator, CircleQuestionMark, Clock } from "lucide-react";
 import Button from "../../../../components/Button";
 import TestResultSummary from "./TestResultSummary";
 
-export default function TestDetails({ test, score, questions, initialTime, onStart }) {
+export default function TestDetails({
+  test,
+  score,
+  questions,
+  initialTime,
+  onStart,
+}) {
   return (
     <>
       {/* <div className="px-5 pt-6">
@@ -10,7 +16,7 @@ export default function TestDetails({ test, score, questions, initialTime, onSta
       </div> */}
       <TestResultSummary
         test={test}
-        score = {score}
+        score={score}
         questions={questions}
         initialTime={initialTime}
       />
@@ -21,17 +27,14 @@ export default function TestDetails({ test, score, questions, initialTime, onSta
           value={questions.length}
           Icon={CircleQuestionMark}
         />
-        <Stat
-          label="Marks"
-          value={questions.length}
-          Icon={Calculator}
-        />
+        <Stat label="Marks" value={questions.length} Icon={Calculator} />
       </div>
 
-     
-
       <div className="flex items-center justify-center">
-        <Button onClick={onStart} text={"Start Test Now"} />
+        <Button
+          onClick={onStart}
+          text={`${test.is_submitted ? "View answers" :"Start Test Now" }`}
+        />
       </div>
     </>
   );

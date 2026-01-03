@@ -4,13 +4,16 @@ import { useNavigate } from "react-router-dom";
 import Button from "../../../../components/Button";
 import CustomSelect from "../../../../components/CustomSelect";
 import Input from "../../../../components/Input";
+import PageUpgradeWrapper from "../../../../components/PageUpgradeWrapper";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../contexts/ModalContext";
 import { usePlanContext } from "../../../../contexts/PlanContext";
+import { useStudentMockTestsContext } from "../../../../contexts/student/StudentMockTestsContext";
 import { submitRequest } from "../../../../utils/submitRequest";
 
-export default function MockForm({ setTests, setQuota }) {
+export default function MockForm() {
   const { setModalStatus } = useModalContext();
+  const { tests, getTests, quota, setTests } = useStudentMockTestsContext();
   const [aiForm, setAiForm] = useState({
     description: "",
     numQuestions: "",
@@ -58,8 +61,7 @@ export default function MockForm({ setTests, setQuota }) {
       setIsLoading,
       onSuccess: (response) => {
         if (response.status == "success") {
-          setTests?.((prev) => [...prev, response.data]);
-          setQuota?.(response.quota);
+          getTests();
           setModalStatus(false);
           navigate(`/student-area/mock/${response.data.id}`);
         }
@@ -73,41 +75,55 @@ export default function MockForm({ setTests, setQuota }) {
   };
 
   return (
-    <div className="space-y-4">
-      <div>
-        <CustomSelect
-          label={"Number of questions"}
-          options={NOQOptions}
-          value={aiForm.numQuestions}
-          onChange={(v) =>
-            setAiForm((f) => ({
-              ...f,
-              numQuestions: v,
-            }))
-          }
-          className="w-full mt-1 border border-purple-200 rounded-lg px-3 py-2"
-        />
-      </div>
+    <PageUpgradeWrapper
+      plan={plan}
+      used={quota.today}
+      text={"Upgrade now to create more tests"}
+      limits={[
+        { plan: "free", limit: 1 },
+        { plan: "studentlite", limit: 5 },
+        { plan: "studentpro", limit: 10 },
+        { plan: "basic", limit: 10 },
+        { plan: "standard", limit: 10 },
+      ]}
+      element={
+        <div className="space-y-4">
+          <div>
+            <CustomSelect
+              label={"Number of questions"}
+              options={NOQOptions}
+              value={aiForm.numQuestions}
+              onChange={(v) =>
+                setAiForm((f) => ({
+                  ...f,
+                  numQuestions: v,
+                }))
+              }
+              className="w-full mt-1 border border-purple-200 rounded-lg px-3 py-2"
+            />
+          </div>
 
-      <div>
-        <Input
-          label={"Describe the exam"}
-          name={"Description"}
-          value={aiForm.description}
-          onChange={(v) => setAiForm((f) => ({ ...f, description: v }))}
-          type={"textarea"}
-          aiAssist
-        />
-      </div>
+          <div>
+            <Input
+              label={"Describe the exam"}
+              name={"Description"}
+              value={aiForm.description}
+              onChange={(v) => setAiForm((f) => ({ ...f, description: v }))}
+              type={"textarea"}
+              aiAssist
+            />
+          </div>
 
-      <div className="flex items-center">
-        <Button
-          onClick={handleGenerateAI}
-          disabled={btnDisabled || isLoading}
-          isLoading={isLoading}
-          text={"Generate"}
-        />
-      </div>
-    </div>
+          <div className="flex items-center">
+            <Button
+              onClick={handleGenerateAI}
+              disabled={btnDisabled || isLoading}
+              isLoading={isLoading}
+              text={"Generate"}
+            />
+          </div>
+        </div>
+      }
+    />
   );
 }
