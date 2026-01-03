@@ -31,7 +31,7 @@ export const StudentSchoolsContextProvider = ({ children }) => {
   }, [user]);
 
   return (
-    <StudentSchoolsContext.Provider value={{ studentSchoolProfiles}}>
+    <StudentSchoolsContext.Provider value={{ studentSchoolProfiles, getStudentSchools}}>
       {children}
     </StudentSchoolsContext.Provider>
   );

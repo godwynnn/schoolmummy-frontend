@@ -32,7 +32,6 @@ function AddScore({
     academic_cycle: academic_cycle,
   });
 
-  console.log(addScoreForm)
   const [btnDisabled, setBtnDisabled] = useState(false);
   const { setIsLoading } = useLoadingContext();
   useEffect(() => {

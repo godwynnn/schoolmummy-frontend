@@ -1,39 +1,72 @@
-import React, { useState } from "react";
-import Input from "../../../components/Input";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+import { useLocation, useNavigate } from "react-router-dom";
 import Button from "../../../components/Button";
-import toastMessage from "../../../utils/toast";
+import Input from "../../../components/Input";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { POST } from "../../../utils/request";
 import { useUserContext } from "../../../contexts/UserContext";
+import { submitRequest } from "../../../utils/submitRequest";
 
 function ProfileConfirmCode() {
-  const { setIsLoading } = useLoadingContext();
-  const { user, setUser } = useUserContext();
+  const { setIsLoading, isLoading } = useLoadingContext();
+  const { user } = useUserContext();
   const navigate = useNavigate();
   const { state } = useLocation();
   const [confirmCodeForm, setConfirmCodeForm] = useState({
     code: "",
-    email: state.email,
+    email: user.email,
   });
 
+  // Countdown state
+  const [timer, setTimer] = useState(0);
+
+  useEffect(() => {
+    let countdown;
+    if (timer > 0) {
+      countdown = setInterval(() => {
+        setTimer((prev) => prev - 1);
+      }, 1000);
+    }
+    return () => clearInterval(countdown);
+  }, [timer]);
   const submitCode = (e) => {
     e.preventDefault();
-    setIsLoading(true);
-
-    POST({ url: "/auth/confirm-code", body: confirmCodeForm })
-      .then((response) => {
+    submitRequest({
+      url: "/auth/confirm-code",
+      data: confirmCodeForm,
+      setIsLoading,
+      onSuccess: (response) => {
         if (response.status == "success") {
-          toastMessage("success", "Code verified successfully");
+          toast.success("Code verified successfully");
           navigate(state.url, { state: confirmCodeForm, replace: true });
         } else if (response.error) {
-          toastMessage("error", response.error);
+          toast.error(response.error);
         }
-        setIsLoading(false);
-      })
-      .catch(() => {
-        setIsLoading(false);
-      });
+      },
+      onError: (response) => {
+        toast.error(response.error);
+      },
+    });
+  };
+
+  const resendCode = () => {
+    submitRequest({
+      url: "/auth/code/request",
+      data: confirmCodeForm,
+      method: "POST",
+      setIsLoading,
+      onSuccess: (response) => {
+        if (response.status === "success") {
+          toast.success("Code resent successfully");
+          setTimer(60); // start 1-minute countdown
+        } else if (response.error) {
+          toast.error(response.error);
+        }
+      },
+      onError: (response) => {
+        toast.error(response.error);
+      },
+    });
   };
 
   return (
@@ -51,6 +84,7 @@ function ProfileConfirmCode() {
           </div>
           <div>
             <Input
+              value={confirmCodeForm.code}
               onChange={(value) => {
                 setConfirmCodeForm((current) => ({
                   ...current,
@@ -66,9 +100,25 @@ function ProfileConfirmCode() {
           </div>
 
           <div className="text-center">
-            <Button text={"Confirm code"} textColor={"text-white"} />
+            <Button isLoading={isLoading} disabled={isLoading} text={"Confirm code"} textColor={"text-white"} />
           </div>
         </form>
+        <div className="mt-5 text-sm">
+          <p>
+            Didn’t receive code?{" "}
+            {timer > 0 ? (
+              <span className="text-gray-500">Resend in {timer}s</span>
+            ) : (
+              <button
+                className="text-blue-500 cursor-pointer hover:underline"
+                onClick={resendCode}
+                disabled={isLoading}
+              >
+                Resend
+              </button>
+            )}
+          </p>
+        </div>
       </div>
     </>
   );

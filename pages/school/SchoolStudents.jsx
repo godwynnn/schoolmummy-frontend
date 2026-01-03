@@ -34,7 +34,7 @@ export default function SchoolStudents() {
   return school != null ? (
     <div className="">
       <div className="flex items-center justify-between">
-        <p className="text-gray-500 text-xs">Student Manager</p>
+        <p className="text-gray-500 text-sm">Student Manager</p>
         <div className="flex items-center gap-2">
           <Dropdown
             label={

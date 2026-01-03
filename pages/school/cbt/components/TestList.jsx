@@ -1,9 +1,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { BookOpen, Calendar, ClipboardList, Clock, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { submitRequest } from "../../../../utils/submitRequest";
-import { useParams } from "react-router-dom";
 
 import { formatDateTime } from "../../../../utils/DateTimeFormat";
 
@@ -12,7 +11,6 @@ const TestList = ({ }) => {
   const navigate = useNavigate();
   const [tests, setTests] = useState([])
   const { clid } = useParams()
-  // console.log(clid)
 
 
   useEffect(() => {
@@ -23,7 +21,6 @@ const TestList = ({ }) => {
 
       onSuccess: (response) => {
         if (response?.status === 'success') {
-          console.log(response?.data)
           setTests(response?.data)
           setLoading(false)
 

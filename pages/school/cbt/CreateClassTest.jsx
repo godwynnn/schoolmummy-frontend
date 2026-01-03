@@ -49,7 +49,6 @@ const CreateClassTest = () => {
 
   // ✅ Enable or disable submit button
   useEffect(() => {
-    console.log(form)
      const { academic_cycle,test_type, ...rest } = form;   // 🚫 exclude academic_cycle
     const hasEmpty = Object.values(rest).some((val) => val === "");
     setBtnStatus(hasEmpty);
@@ -134,8 +133,6 @@ const CreateClassTest = () => {
           if (onCreated) {
             onCreated(createdTest);
           }
-          console.log(response)
-
           // ✅ Navigate back to CBT home (dashboard)
           navigate(`/teacher-workspace/classrooms/${classId}/manage/test/${response.data.id}`, 
             { state: { refresh: true } });

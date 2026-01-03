@@ -6,8 +6,8 @@ import useResizeObserver from "use-resize-observer";
 import { AIChatContext } from "../../contexts/ai/AIChatContext";
 import { ChatAction } from "../../src/reducer/reducer";
 import { submitRequest } from "../../utils/submitRequest";
-import HistorySideBar from "./components/HistorySideBar";
 import toastMessage from "../../utils/toast";
+import HistorySideBar from "./components/HistorySideBar";
 
 let WS_ENDPOINT = import.meta.env.VITE_APP_WS_ENDPOINT;
 
@@ -46,7 +46,6 @@ export default function AIChat() {
       onSuccess: (res) => {
         
         if (res.status === "success" && res?.id) {
-          console.log(res)
           // setRoomName(() => res?.room_name);
           SendChatData(newMessage, res?.id);
           //  setNewChat(false)

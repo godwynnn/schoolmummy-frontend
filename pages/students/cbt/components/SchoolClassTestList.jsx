@@ -26,7 +26,6 @@ export const SchoolClassTestList = ({ school, campus, cls }) => {
 
       onSuccess: (response) => {
         if (response?.status === "success") {
-          console.log(response?.data);
           setTests(response.data);
           setLoading(false);
         }

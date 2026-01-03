@@ -1,22 +1,21 @@
-import { Button } from "flowbite-react";
 import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
-import { useNavigate } from "react-router-dom";
-import Input from "../../../../components/Input";
-import { useModalContext } from "../../../../contexts/ModalContext";
-import { ENDPOINT } from "../../../../utils/env";
-import { submitRequest } from "../../../../utils/submitRequest";
+import Button from "../../../../../components/Button";
+import Input from "../../../../../components/Input";
+import { useLoadingContext } from "../../../../../contexts/LoadingContext";
+import { useModalContext } from "../../../../../contexts/ModalContext";
+import { ENDPOINT } from "../../../../../utils/env";
+import { submitRequest } from "../../../../../utils/submitRequest";
 
 export default function AssignmentForm({
-  initialValues = {},
-  isEdit = false,
+  assignment,
+  setAssignment,
   classroom,
   setAssignments,
-  teacherSubjects = null,
 }) {
-  const navigate = useNavigate();
   const fileInputRef = useRef(null);
   const { setModalStatus } = useModalContext();
+  const { isLoading, setIsLoading } = useLoadingContext();
 
   const normalizeDateTime = (datetime) => {
     if (!datetime) return "";
@@ -24,18 +23,16 @@ export default function AssignmentForm({
   };
 
   const [form, setForm] = useState({
-    title: "",
-    description: "",
+    title: assignment.title || "",
+    description: assignment.description || "",
+    assignment_id:assignment.id,
     classroom: classroom?.id,
-    week: "",
-    subject: null,
+    week: assignment.week || "",
+    classroom_id:classroom.id,
     remove_attachment: false,
-    ...initialValues,
     attachment: null, // will only hold a new uploaded file
-    due_date: normalizeDateTime(initialValues?.due_date),
+    due_date: normalizeDateTime(assignment?.due_date),
   });
-
-  console.log(form);
 
   const [previewUrl, setPreviewUrl] = useState(null);
   const [previewFileName, setPreviewFileName] = useState(null);
@@ -43,14 +40,14 @@ export default function AssignmentForm({
 
   // Setup preview on mount (for existing attachment)
   useEffect(() => {
-    if (initialValues?.attachment) {
-      const url = initialValues.attachment.startsWith("http")
-        ? initialValues.attachment
-        : `${ENDPOINT}${initialValues.attachment}`;
+    if (assignment?.attachment) {
+      const url = assignment.attachment.startsWith("http")
+        ? assignment.attachment
+        : `${ENDPOINT}${assignment.attachment}`;
       setPreviewUrl(url);
-      setPreviewFileName(initialValues.attachment.split("/").pop());
+      setPreviewFileName(assignment.attachment.split("/").pop());
     }
-  }, [initialValues]);
+  }, [assignment]);
 
   // Handle file select
   const handleFileChange = (e) => {
@@ -92,25 +89,26 @@ export default function AssignmentForm({
   // Submit
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
 
     submitRequest({
       url: "/classroom/assignments",
-      method: isEdit ? "PUT" : "POST",
+      method: assignment ? "PUT" : "POST",
       data: form,
       asJson: false,
-      setIsLoading: setIsSubmitting,
+      setIsLoading,
       onSuccess: (response) => {
         if (response.status === "success") {
-          setAssignments((prev) => [
-            ...prev.filter((asg) => asg.id != response.assignment.id),
-            response.assignment,
-          ]);
+          assignment
+            ? setAssignment?.(response.data)
+            : setAssignments?.((prev) => [
+                ...prev.filter((asg) => asg.id != response.data.id),
+                response.data,
+              ]);
           setModalStatus(() => ({
             isOpen: false,
           }));
           toast.success(
-            `Assignment ${isEdit ? "updated" : "created"} successfully`
+            `Assignment ${assignment ? "updated" : "created"} successfully`
           );
         } else {
           toast.error(response.error || "An error occured. Try again later");
@@ -139,7 +137,7 @@ export default function AssignmentForm({
         title="Select subject"
         options={teacherSubjects}
         selected={teacherSubjects?.options.find(
-          (subject) => subject.value == initialValues.subject
+          (subject) => subject.value == assignment.subject
         )}
         setOptions={() => {}}
         value={form.subject}
@@ -155,9 +153,10 @@ export default function AssignmentForm({
         label="Description"
         type="textarea"
         value={form.description}
+        aiAssist
         required
         onChange={(val) => handleChange("description", val)}
-        max_char={500}
+        max_char={1000}
       />
       <Input
         label="Due Date & Time"
@@ -239,17 +238,10 @@ export default function AssignmentForm({
 
       <div className="flex justify-center">
         <Button
-          size="sm"
-          pill
-          type="submit"
-          color="teal"
-          disabled={isFormInvalid}
-          className={`mt-4 ${
-            isFormInvalid ? "opacity-50 cursor-not-allowed" : "cursor-pointer"
-          }`}
-        >
-          {isEdit ? "Update Assignment" : "+ Create Assignment"}
-        </Button>
+          disabled={isLoading || isFormInvalid}
+          isLoading={isLoading}
+          text={assignment ? "Update Assignment" : "+ Create Assignment"}
+        />
       </div>
     </form>
   );

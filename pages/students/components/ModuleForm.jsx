@@ -98,7 +98,6 @@ export default function ModuleForm({ topic, module, setClassroom }) {
     });
   };
 
-  console.log(form);
   const isFormInvalid =
     !form.title || !form.description || !form.content_type || isLoading;
 

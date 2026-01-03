@@ -50,7 +50,6 @@ const CreateClassTest = () => {
 
   // ✅ Enable or disable submit button
   useEffect(() => {
-    console.log(form)
     const hasEmpty = Object.values(form).some((val) => val === "");
     setBtnStatus(hasEmpty);
   }, [form]);
@@ -133,7 +132,6 @@ const CreateClassTest = () => {
           if (onCreated) {
             onCreated(createdTest);
           }
-          console.log(response)
 
           // ✅ Navigate back to CBT home (dashboard)
           navigate(`../test/${response.data.id}`, { state: { refresh: true } });
@@ -148,8 +146,6 @@ const CreateClassTest = () => {
       },
     });
   };
-
-  console.log(classroom)
 
   return (
     <motion.div

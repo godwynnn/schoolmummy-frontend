@@ -5,7 +5,7 @@ import QRCode from "./QRCode";
 import ReportAttendance from "./ReportAttendance";
 import ReportScore from "./ReportScore";
 
-function ReportTemplate({ report }) {
+function ReportTemplate({ report, verify }) {
   const [base64, setBase64] = useState("");
   const [passPortBase64, setPassportBase64] = useState("");
   const [error, setError] = useState("");
@@ -123,7 +123,9 @@ function ReportTemplate({ report }) {
 
             <div className="w-[50%]">
               <p className="font-semibold">Term:</p>
-              <p className="font-18 capitalize">{report.academic_cycle?.name}</p>
+              <p className="font-18 capitalize">
+                {report.academic_cycle?.name}
+              </p>
             </div>
           </div>
 
@@ -152,7 +154,7 @@ function ReportTemplate({ report }) {
                   </thead>
                   <tbody className="">
                     {report?.scores?.map((score, index) => (
-                      <ReportScore  report={report}  score={score} />
+                      <ReportScore report={report} score={score} />
                     ))}
                   </tbody>
                 </table>
@@ -176,29 +178,28 @@ function ReportTemplate({ report }) {
                       </th>
                     </tr>
                   </thead>
-<tbody class="divide-y divide-gray-200">
-  <tr>
-    <td class="px-4 py-2 text-gray-800 font-medium">A</td>
-    <td class="px-4 py-2 text-gray-700">70 – 100</td>
-  </tr>
-  <tr>
-    <td class="px-4 py-2 text-gray-800 font-medium">B</td>
-    <td class="px-4 py-2 text-gray-700">60 – 69</td>
-  </tr>
-  <tr>
-    <td class="px-4 py-2 text-gray-800 font-medium">C</td>
-    <td class="px-4 py-2 text-gray-700">50 – 59</td>
-  </tr>
-  <tr>
-    <td class="px-4 py-2 text-gray-800 font-medium">D</td>
-    <td class="px-4 py-2 text-gray-700">45 – 49</td>
-  </tr>
-  <tr>
-    <td class="px-4 py-2 text-gray-800 font-medium">F</td>
-    <td class="px-4 py-2 text-gray-700">0 – 44</td>
-  </tr>
-</tbody>
-
+                  <tbody class="divide-y divide-gray-200">
+                    <tr>
+                      <td class="px-4 py-2 text-gray-800 font-medium">A</td>
+                      <td class="px-4 py-2 text-gray-700">70 – 100</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-2 text-gray-800 font-medium">B</td>
+                      <td class="px-4 py-2 text-gray-700">60 – 69</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-2 text-gray-800 font-medium">C</td>
+                      <td class="px-4 py-2 text-gray-700">50 – 59</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-2 text-gray-800 font-medium">D</td>
+                      <td class="px-4 py-2 text-gray-700">45 – 49</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-2 text-gray-800 font-medium">F</td>
+                      <td class="px-4 py-2 text-gray-700">0 – 44</td>
+                    </tr>
+                  </tbody>
                 </table>
               </div>
               <div>
@@ -211,14 +212,7 @@ function ReportTemplate({ report }) {
                   </div>
                 )}
               </div>
-              <div className="p-[2px] flex justify-end mt-10">
-                <QRCode
-                  data={`https://schoolmummy.com/verify-report/${report?.id}`}
-                  size={100}
-                  fgColor="#000000"
-                  bgColor="#ffffff"
-                />
-              </div>
+              
             </div>
           </div>
 
@@ -241,6 +235,17 @@ function ReportTemplate({ report }) {
           </div> */}
         </div>
       </div>
+          {!verify && (
+                <div className="flex absolute bottom-5 right-2 items-center flex-col">
+                  <QRCode
+                    data={`https://schoolmummy.com/verify-report/${report?.id}`}
+                    size={120}
+                    fgColor="#000000"
+                    bgColor="#ffffff"
+                  />
+                  <p className="text-xs">Scan to verify</p>
+                </div>
+              )}
     </div>
   );
 }

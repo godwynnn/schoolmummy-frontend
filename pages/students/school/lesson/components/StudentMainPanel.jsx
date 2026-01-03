@@ -1,10 +1,6 @@
 // StudentMainPanel.jsx
-import { Dropdown, DropdownItem } from "flowbite-react";
-import { Delete, File, FilePlus2, MoreVertical } from "lucide-react";
 import { useOutletContext } from "react-router-dom";
-import MediaForm from "../../../../../components/MediaForm";
 import { useModalContext } from "../../../../../contexts/ModalContext";
-import ModuleForm from "../../../components/ModuleForm";
 import MainPanel from "./MainPanel"; // reuse student MainPanel for content rendering
 
 /**
@@ -65,82 +61,9 @@ export default function StudentMainPanel({
   if (activeTab === "module" && activeModule) {
     return (
       <div>
-        <div className="flex  items-center p-2 justify-between bg-gray-50 border-b border-gray-200">
+        {/* <div className="flex  items-center p-2 justify-between bg-gray-50 border-b border-gray-200">
           <div className="font-medium text-gray-600">{activeModule?.title}</div>
-
-          <div className="flex items-center gap-2">
-            <Dropdown
-              label={
-                <span className="cursor-pointer border-0 hover:bg-gray-100 hover:text-black h-8 w-8 rounded-full p-0 flex items-center justify-center">
-                  <MoreVertical size={20} className="text-gray-500" />
-                </span>
-              }
-              arrowIcon={false}
-              inline
-            >
-              <DropdownItem
-                className="flex items-center gap-2"
-                onClick={() =>
-                  setModalStatus(() => ({
-                    isOpen: true,
-                    content: (
-                      <ModuleForm
-                        schoolProfile={schoolProfile}
-                        topic={activeTopic}
-                        module={activeModule}
-                        setSchoolProfile={setSchoolProfile}
-                      />
-                    ),
-                    title: "Edit Module",
-                  }))
-                }
-              >
-                <FilePlus2 size={15} />
-                <span>Edit</span>
-              </DropdownItem>
-              <DropdownItem
-                className="flex items-center gap-2"
-                onClick={() =>
-                  setModalStatus(() => ({
-                    isOpen: true,
-                    content: (
-                      <MediaForm
-                        object={activeModule}
-                        model={"module"}
-                        setter={(res) => res.data}
-                      />
-                    ),
-                    title: "Manage Files",
-                  }))
-                }
-              >
-                <File size={15} />
-                <span>Manage files</span>
-              </DropdownItem>
-              <DropdownItem
-                className="flex items-center gap-2 text-red-600"
-                onClick={() =>
-                  setConfirmStatus(() => ({
-                    onAccept: submitDeleteClassroom,
-                    isOpen: true,
-                    title:
-                      "Are you sure you want to delete this schoolProfile?",
-                    message: (
-                      <p>
-                        This topic will be permanently deleted. This action
-                        cannot be undone.
-                      </p>
-                    ),
-                    status: "danger",
-                  }))
-                }
-              >
-                <Delete size={15} />
-                <span>Delete</span>
-              </DropdownItem>
-            </Dropdown>
-          </div>
-        </div>
+        </div> */}
 
         <div className="p-2">
           <MainPanel

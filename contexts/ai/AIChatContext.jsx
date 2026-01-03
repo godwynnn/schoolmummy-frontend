@@ -33,7 +33,6 @@ export default function AIChatContextProvider({ children }) {
 
 
   useEffect(() => {
-    console.log(encryptText(user?.id, ENCRYPT_SECRET_KEY))
   }, [])
 
 
@@ -89,12 +88,9 @@ const connectWS = (roomName = null) => {
     reconnectTimer = null;
   }
 
-  console.log("Connecting WS…");
-
   ws.current = new w3cwebsocket(`${WS_ENDPOINT}${user?.id}/`);
 
   ws.current.onopen = () => {
-    console.log("WS connected");
     setConnectStatus(true);
     setAttempting(false);
 
@@ -143,7 +139,7 @@ const connectWS = (roomName = null) => {
     setAttempting(false);
 
     // auto reconnect
-    console.log(`Reconnecting in ${reconnectDelay / 1000}s…`);
+    // console.log(`Reconnecting in ${reconnectDelay / 1000}s…`);
 
     reconnectTimer = setTimeout(() => {
       // exponential backoff

@@ -31,14 +31,13 @@ function StudentProfile({ studentProfile }) {
         if (response["status"] == "success") {
           getSchool()
           toast.success("Student removed");
-          navigate(`/business/schools/${studentProfile.school.id}/students`);
+          navigate(`/business/schools/${studentProfile.school.id}?tab=students`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
       },
       onError: (response) => {
         toastMessage("error", response.error);
-        setIsLoading(() => false);
       },
     });
   };

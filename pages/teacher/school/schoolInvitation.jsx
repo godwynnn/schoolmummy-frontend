@@ -54,7 +54,7 @@ export default function SchoolInvitation() {
         setSchools(response.profiles);
 
         if (response.is_accepted) {
-          navigate(`/teacher-workspace/school/${invitation.school.id}`);
+          navigate(`/teacher-workspace/schools/${invitation.school.id}`);
         } else {
           navigate(`/`);
         }

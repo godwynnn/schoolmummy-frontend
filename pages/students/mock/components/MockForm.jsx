@@ -58,8 +58,8 @@ export default function MockForm({ setTests, setQuota }) {
       setIsLoading,
       onSuccess: (response) => {
         if (response.status == "success") {
-          setTests((prev) => [...prev, response.data]);
-          setQuota(response.quota);
+          setTests?.((prev) => [...prev, response.data]);
+          setQuota?.(response.quota);
           setModalStatus(false);
           navigate(`/student-area/mock/${response.data.id}`);
         }

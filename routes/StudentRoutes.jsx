@@ -26,10 +26,7 @@ import Test from "../pages/students/school/test/Test";
 import TestList from "../pages/students/school/test/TestList";
 import SelectSchool from "../pages/students/SelectSchool";
 import StudentProfile from "../pages/students/StudentProfile";
-import PreviewTest from "../pages/teacher/classroom/cbt/PreviewTest";
 import StudentClassroomRoutes from "./StudentClassroomRoutes";
-import StartTest from "../pages/students/school/test/StartTest";
-
 
 const StudentRoutes = (
   <>
@@ -41,14 +38,18 @@ const StudentRoutes = (
       <Route path="mock" element={<Mock />} />
       <Route path="mock/:mid" element={<TakeMockTest />} />
       <Route path="report/:id" element={<Report />} />
-      <Route path="schools" element={<Schools />} />
+      <Route path="schools">
+        <Route index element={<Schools />} />
+        <Route path="invite/:iid" element={<SchoolInvitation />} />
+      </Route>
+
       <Route path="schools" element={<StudentSchoolHOC />}>
         <Route path=":sid">
           <Route index element={<School />} />
           <Route path="assignment">
             <Route path=":asid" element={<StudentAssignmentDetails />} />
           </Route>
-          <Route path="study"  element={<Study />}/>
+          <Route path="study" element={<Study />} />
           <Route path="tests">
             <Route index element={<TestList />} />
             <Route path=":tid">
@@ -74,7 +75,6 @@ const StudentRoutes = (
       <Route path="admission" element={<Admission />} />
       <Route path="apply/:id" element={<Apply />} />
       <Route path="select-school" element={<SelectSchool />} />
-      <Route path="school/invite/:iid" element={<SchoolInvitation />} />
       <Route path="feedback" element={<FeedbackForm />} />
 
       <Route path="profile" element={<StudentProfile />} />

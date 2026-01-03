@@ -49,7 +49,6 @@ export default function QuestionBank({ test }) {
     });
   }, []);
 
-  console.log(test)
   useLayoutEffect(() => {
     const load = async () => {
       setNewQuestion({

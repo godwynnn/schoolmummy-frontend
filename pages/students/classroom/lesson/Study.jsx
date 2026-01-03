@@ -20,12 +20,11 @@ export default function Study() {
     lessons && setLesson(lessons?.[0]);
   }, [lessons]);
 
-  console.log(classroom)
-
   const getLessons = async (id) => {
     submitRequest({
       url: "/student/classroom/lessons",
       method: "GET",
+      setIsLoading,
       params: {
         lesson_id: id ? id : "",
         classroom_id: classroom.id,

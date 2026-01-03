@@ -1,10 +1,10 @@
 import { useState } from "react";
+import toast from "react-hot-toast";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Button from "../../components/Button";
 import Input from "../../components/Input";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { POST } from "../../utils/request";
-import toastMessage from "../../utils/toast";
+import { submitRequest } from "../../utils/submitRequest";
 
 function SetNewPassword() {
   document.title = "Set New Password - SchoolMummy";
@@ -19,21 +19,24 @@ function SetNewPassword() {
   const { setIsLoading } = useLoadingContext();
   const submitNewPassword = (e) => {
     e.preventDefault();
-    setIsLoading(true);
-
-    POST({ url: "/auth/set-password", body: newPasswordForm })
-      .then((response) => {
-        if (response.status == "success") {
-          toastMessage("success", "Password changed successfully");
-          navigate("/");
+    submitRequest({
+      url: "/auth/change-password",
+      data: newPasswordForm,
+      setIsLoading,
+      onSuccess: (response) => {
+         if (response.status == "success") {
+          toast.success("Password changed successfully");
+          navigate("/account/profile");
         } else if (response.error) {
-          toastMessage("error", response.error);
+          toast.error(response.error);
         }
-        setIsLoading(false);
-      })
-      .catch(() => {
-        setIsLoading(false);
-      });
+      },
+      onError:(response)=>{
+          toast.error(response.error);
+
+      }
+    })
+      
   };
 
   return (

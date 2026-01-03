@@ -30,7 +30,6 @@ function MakeCampusAdmin() {
     school_id: schoolId,
   });
 
-  console.log(teacherSchool?.teacher_campus_profiles)
   useEffect(() => {
     if (teacherSchool) {
       setMakeCampusAdminForm((current) => ({

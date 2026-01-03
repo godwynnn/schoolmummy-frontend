@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
+import NotFound from "../../components/NotFound";
 import ReportTemplate from "../../components/ReportTemplate";
 import { GET } from "../../utils/request";
 import { submitRequest } from "../../utils/submitRequest";
@@ -21,7 +22,7 @@ import ResultMetrics from "./components/ResultMetrics";
 function StudentReport() {
   const { stid: studentId, rid: reportId, sid: schoolId } = useParams();
 
-  const [student, setStudent] = useState(null);
+  const [studentProfile, setStudentProfile] = useState(null);
   const [report, setReport] = useState(null);
   const [isExporting, setIsExporting] = useState(false);
 
@@ -32,14 +33,14 @@ function StudentReport() {
 
   /* ----------------------------- Page title ----------------------------- */
   useEffect(() => {
-    if (student) {
-      document.title = `${student.user.first_name} ${student.user.last_name} Report - SchoolMummy`;
+    if (studentProfile) {
+      document.title = `${studentProfile.user.first_name} ${studentProfile.user.last_name} Report - SchoolMummy`;
     }
-  }, [student]);
+  }, [studentProfile]);
 
-  /* -------------------------- Fetch student profile -------------------------- */
+  /* -------------------------- Fetch studentProfile profile -------------------------- */
   useEffect(() => {
-    if (!studentId) return;
+    if (!studentId || !schoolId) return;
 
     GET({
       url: "/academy/student-profile",
@@ -49,17 +50,12 @@ function StudentReport() {
       },
     }).then((response) => {
       if (response.profile) {
-        setStudent(response.profile);
+        setStudentProfile(response.profile);
       } else if (response.error) {
-        setStudent(false);
+        setStudentProfile(false);
         toastMessage("error", response.error);
       }
     });
-  }, [studentId, schoolId]);
-
-  /* ----------------------------- Fetch report ----------------------------- */
-  useEffect(() => {
-    if (!student) return;
 
     submitRequest({
       url: "/academy/student/reports",
@@ -76,7 +72,7 @@ function StudentReport() {
       },
       onError: () => setReport(false),
     });
-  }, [student]);
+  }, [studentId, schoolId]);
 
   /* --------------------------- Tab URL sync --------------------------- */
   const handleTabChange = (value) => {
@@ -125,7 +121,7 @@ function StudentReport() {
       }
 
       pdf.save(
-        `${student.user.first_name}-${student.user.last_name}-${report.school_class.name}-${report.academic_cycle.name}-report.pdf`
+        `${studentProfile.user.first_name}-${studentProfile.user.last_name}-${report.school_class.name}-${report.academic_cycle.name}-report.pdf`
       );
     } finally {
       element.classList.remove("pdf-mode");
@@ -154,7 +150,7 @@ function StudentReport() {
             className="bg-white w-full max-w-[900px] mx-auto"
           >
             {report.scores?.length ? (
-              <ReportTemplate report={report} student={student} />
+              <ReportTemplate report={report} studentProfile={studentProfile} />
             ) : (
               <p>No report found</p>
             )}
@@ -176,17 +172,16 @@ function StudentReport() {
   ];
 
   /* ----------------------------- Render ----------------------------- */
-  if (!student || !report) {
-    return <CircularLoading />;
-  }
 
+  if (studentProfile == null || report == null) return <CircularLoading />;
+  if (!studentProfile || !report) return <NotFound />;
   return (
     <div>
       <div className="p-2">
         <span className="text-2xl font-semibold">Student Report</span>
         <p className="md:text-sm">
           <span className="font-semibold">
-            {student.user.first_name} {student.user.last_name}
+            {studentProfile.user.first_name} {studentProfile.user.last_name}
           </span>{" "}
           – {report.school_class.name} – {report.academic_cycle?.name}{" "}
           {report.academic_cycle?.session?.name}

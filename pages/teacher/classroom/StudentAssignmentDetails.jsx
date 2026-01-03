@@ -71,7 +71,6 @@ export default function AssignmentDetails() {
     loadAssignment();
   }, [assignmentId]);
 
-  console.log(assignment);
 
   const loadAssignment = async () => {
     const res = await submitRequest({
@@ -176,17 +175,18 @@ export default function AssignmentDetails() {
           <div className="mt-2">
             {isImageFile(assignment.attachment) ? (
               <img
-                src={`${ENDPOINT}${assignment.attachment}`}
+                src={`${assignment.attachment}`}
                 alt="Assignment Attachment"
                 className="w-40 h-40 border rounded-md object-contain cursor-pointer"
                 onClick={() =>
-                  setLightboxUrl(`${ENDPOINT}${assignment.attachment}`)
+                  setLightboxUrl(`${assignment.attachment}`)
                 }
               />
             ) : (
               <a
                 href={`${ENDPOINT}${assignment.attachment}`}
                 target="_blank"
+                download
                 rel="noopener noreferrer"
                 className="text-blue-600 underline"
               >

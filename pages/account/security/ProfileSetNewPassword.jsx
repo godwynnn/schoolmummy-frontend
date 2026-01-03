@@ -1,39 +1,41 @@
-import React, { useState } from "react";
-import Input from "../../../components/Input";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import toastMessage from "../../../utils/toast";
+import { useState } from "react";
+import toast from "react-hot-toast";
+import { useLocation, useNavigate } from "react-router-dom";
 import Button from "../../../components/Button";
-import { useUserContext } from "../../../contexts/UserContext";
+import Input from "../../../components/Input";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { POST } from "../../../utils/request";
+import { useUserContext } from "../../../contexts/UserContext";
+import { submitRequest } from "../../../utils/submitRequest";
 
 function ProfileSetNewPassword() {
-  const { user, setUser } = useUserContext();
+  const { user } = useUserContext();
   const navigate = useNavigate();
   const { setIsLoading } = useLoadingContext();
   const { state } = useLocation();
-  const [confirmCodeForm, setNewPasswordForm] = useState({
+  const [newPasswordForm, setNewPasswordForm] = useState({
     code: state.code,
     password: "",
-    email: state.email,
+    email: user.email,
   });
   const submitNewPassword = (e) => {
     e.preventDefault();
-    setIsLoading(true);
-
-    POST({ url: "/auth/set-password", body: confirmCodeForm })
-      .then((response) => {
+    submitRequest({
+      url: "/auth/set-password",
+      method: "POST",
+      data: newPasswordForm,
+      setIsLoading,
+      onSuccess: (response) => {
         if (response.status == "success") {
-          toastMessage("success", "Password changed successfully");
-          navigate(-1);
+          toast.success("Password changed successfully");
+          navigate("/account/profile");
         } else if (response.error) {
-          toastMessage("error", response.error);
+          toast.error("error", response.error);
         }
-        setIsLoading(false);
-      })
-      .catch(() => {
-        setIsLoading(false);
-      });
+      },
+      onError: (response) => {
+        toast.error("error", response.error);
+      },
+    });
   };
 
   return (
@@ -52,6 +54,7 @@ function ProfileSetNewPassword() {
                   password: value,
                 }));
               }}
+              value={newPasswordForm.password}
               label={"New Password"}
               id={"password"}
               type={"password"}

@@ -67,11 +67,7 @@ function VerifyEmail() {
               });
               localStorage.setItem("user", JSON.stringify(response.user));
 
-              setSnackBarContext(() => ({
-                isOpen: true,
-                message: "Logged in",
-              }));
-
+             toast.success("Logged in")
               navigate("/");
             } else if (response.error) {
               toastMessage("error", response.error);

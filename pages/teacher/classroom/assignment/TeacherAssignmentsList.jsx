@@ -1,18 +1,18 @@
-import { Button, Card } from "flowbite-react";
+import { PlusCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { useNavigate } from "react-router-dom";
+import Button from "../../../../components/Button";
 import CircularLoading from "../../../../components/CircularLoading";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../contexts/ModalContext";
 import { submitRequest } from "../../../../utils/submitRequest";
-import CreateAssignment from "./teacher/CreateAssignment";
+import AssignmentCard from "./components/AssignmentCard";
+import CreateAssignment from "./CreateAssignment";
 
 export default function TeacherAssignmentsList({ classroom }) {
   const [assignments, setAssignments] = useState(null);
   const { isLoading, setIsLoading } = useLoadingContext();
   const { setModalStatus } = useModalContext();
-  const navigate = useNavigate()
 
   useEffect(() => {
     submitRequest({
@@ -39,10 +39,6 @@ export default function TeacherAssignmentsList({ classroom }) {
         <>
           <div className="flex flex-col md:flex-row justify-end items-start md:items-center gap-4 mb-6">
             <Button
-              size="sm"
-              pill
-              color="teal"
-              className="cursor-pointer"
               onClick={() =>
                 setModalStatus(() => ({
                   isOpen: true,
@@ -50,40 +46,16 @@ export default function TeacherAssignmentsList({ classroom }) {
                   title: "Create Assignment",
                 }))
               }
-            >
-              + Create Assignment
-            </Button>
+              Icon={PlusCircle}
+              text={"Create assignment"}
+            />
           </div>
 
           {assignments != null ? (
             assignments?.length ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
                 {assignments.map((a) => (
-                  <Card
-                    key={a.id}
-                    className="flex flex-col justify-between h-full cursor-pointer hover:shadow-lg transition"
-                    onClick={() => navigate(`/teacher-workspace/classrooms/${classroom.id}/assignment/${a.id}`)}
-                  >
-                    <div>
-                      <h3 className="font-medium">{a.title}</h3>
-                      {a.week && (
-                        <p className="text-sm text-gray-500 mt-1">
-                          Week {a.week}
-                        </p>
-                      )}
-                      <p className="text-sm text-gray-500">
-                        Due:{" "}
-                        {new Date(a.due_date).toLocaleString(undefined, {
-                          year: "numeric",
-                          month: "short",
-                          day: "numeric",
-                          hour: "2-digit",
-                          minute: "2-digit",
-                          hour12: true,
-                        })}
-                      </p>
-                    </div>
-                  </Card>
+                <AssignmentCard assignment={a} />
                 ))}
               </div>
             ) : (

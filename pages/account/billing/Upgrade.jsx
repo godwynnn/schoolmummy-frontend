@@ -42,7 +42,7 @@ function Upgrade() {
           "Higher AI Usage Limits",
           "Advanced AI Performance Analytics",
           "Detailed Progress & Insights",
-          "Unlimited Computer Based Tests",
+          "Computer Based Tests (More usage)",
           "AI-Powered Revision Summaries",
           "Priority AI Responses",
         ],

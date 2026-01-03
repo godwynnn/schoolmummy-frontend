@@ -45,7 +45,6 @@ export default function LessonForm({ schoolProfile, classProfile, setLesson,setL
           toast.error(res.error || "Something went wrong");
           return;
         }
-        console.log(res.lesson)
         setLessons((prev)=>[...prev,res.lesson]);
 
         toast.success(`Lesson ${lesson ? "updated" : "created"} successfully`);

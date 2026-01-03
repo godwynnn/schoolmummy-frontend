@@ -1,18 +1,9 @@
 import {
   DeleteOutline,
   EditOutlined,
-  MoreVertOutlined
+  MoreVertOutlined,
 } from "@mui/icons-material";
-import {
-  Button,
-  Dropdown,
-  DropdownItem,
-  Modal,
-  ModalBody,
-  ModalFooter,
-  ModalHeader,
-  Tabs
-} from "flowbite-react";
+import { Button, Dropdown, DropdownItem, Tabs } from "flowbite-react";
 import { useEffect, useState } from "react";
 import { useNavigate, useOutletContext, useParams } from "react-router-dom";
 import CircularLoading from "../../../../components/CircularLoading";
@@ -20,26 +11,29 @@ import { submitRequest } from "../../../../utils/submitRequest";
 import toastMessage from "../../../../utils/toast";
 
 import AttachmentLightbox from "../../../../components/AttachmentLightbox";
+import { useConfirmContext } from "../../../../contexts/ConfirmDialogContext";
+import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../contexts/ModalContext";
 import { ENDPOINT } from "../../../../utils/env";
 import AssignmentAttachmentCard from "../../components/AssignmentAttachmentCard";
 import AssignmentDescriptionCard from "../../components/AssignmentDescriptionCard";
 import AssignmentDetailsCard from "../../components/AssignmentDetailsCard";
 import StudentSubmissionCard from "../../components/StudentSubmissionCard";
-import EditAssignment from "./components/EditAssignment";
+import AssignmentForm from "./components/AssignmentForm";
 
 export default function TeacherAssignmentDetails() {
   const params = useParams();
   const assignmentId = params.asid;
   const classroomId = params.clid;
-  const { schoolProfile, classProfile} = useOutletContext();
-
+  const { schoolProfile, classProfile } = useOutletContext();
+  const { setIsLoading } = useLoadingContext();
+  const { setConfirmStatus } = useConfirmContext();
   const [assignment, setAssignment] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
-  const [deleting, setDeleting] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  document.title = `${ assignment ? assignment.subject.name  : ''} Assignment - SchoolMummy`
+  document.title = `${
+    assignment ? assignment.subject.name : ""
+  } Assignment - SchoolMummy`;
   const navigate = useNavigate();
   const { setModalStatus } = useModalContext();
 
@@ -51,7 +45,7 @@ export default function TeacherAssignmentDetails() {
           method: "GET",
           params: {
             assignment_id: assignmentId,
-            classroom_id:classroomId,
+            classroom_id: classroomId,
           },
         });
         if (res.status === "success") {
@@ -61,7 +55,10 @@ export default function TeacherAssignmentDetails() {
           toastMessage("error", res.error || "Failed to load assignment");
         }
       } catch (err) {
-        toastMessage("error", err.message || "An error occured. Try again later");
+        toastMessage(
+          "error",
+          err.message || "An error occured. Try again later"
+        );
       } finally {
         setLoading(false);
       }
@@ -72,31 +69,31 @@ export default function TeacherAssignmentDetails() {
 
   // Delete handler
   const handleDelete = async () => {
-    setDeleting(true);
-    try {
-      const res = await submitRequest({
-        url: `/classroom/assignment`,
-        method: "DELETE",
-        data: {
-          assignment_id: assignmentId,
-        },
-      });
-
-      if (res.status === "success") {
-        toastMessage("success", "Assignment deleted successfully");
-        navigate(
-          `/classroom/assignments/${assignment.school.id}/${assignment.campus.id}/${assignment.school_class.id}`,
-          { replace: true }
+    submitRequest({
+      url: `/classroom/assignment`,
+      method: "DELETE",
+      data: {
+        assignment_id: assignmentId,
+      },
+      setIsLoading,
+      onSuccess: (res) => {
+        if (res.status === "success") {
+          toastMessage("success", "Assignment deleted successfully");
+          navigate(
+            `/teacher-workspace/schools/${classProfile.school.id}/class/${classProfile.id}`,
+            { replace: true }
+          );
+        } else {
+          toastMessage("error", res.error || "Failed to delete assignment");
+        }
+      },
+      onError: (res) => {
+        toastMessage(
+          "error",
+          err.message || "An error occured. Try again later"
         );
-      } else {
-        toastMessage("error", res.error || "Failed to delete assignment");
-      }
-    } catch (err) {
-      toastMessage("error", err.message || "An error occured. Try again later");
-    } finally {
-      setDeleting(false);
-      setShowDeleteModal(false);
-    }
+      },
+    });
   };
 
   // Handle ESC key for lightbox close
@@ -149,20 +146,34 @@ export default function TeacherAssignmentDetails() {
             >
               <DropdownItem
                 className="flex items-center gap-2"
-                 onClick={() =>
-                             setModalStatus(() => ({
-                               isOpen: true,
-                               content: <EditAssignment assignment={assignment} classProfile={classProfile} setAssignment={setAssignment} />,
-                               title: "Create Assignment",
-                             }))
-                           }
+                onClick={() =>
+                  setModalStatus(() => ({
+                    isOpen: true,
+                    content: (
+                      <AssignmentForm
+                        assignment={assignment}
+                        classProfile={classProfile}
+                        setAssignment={setAssignment}
+                      />
+                    ),
+                    title: "Create Assignment",
+                  }))
+                }
               >
                 <EditOutlined sx={{ fontSize: 20 }} />
                 <span>Edit</span>
               </DropdownItem>
               <DropdownItem
                 className="flex items-center gap-2"
-                onClick={() => setShowDeleteModal(true)}
+                onClick={() =>
+                  setConfirmStatus(() => ({
+                    onAccept: handleDelete,
+                    isOpen: true,
+                    title: "Are you sure you want to delete this assignment?",
+                    message: <p>This assignment will be removed</p>,
+                    status: "danger",
+                  }))
+                }
               >
                 <DeleteOutline sx={{ fontSize: 20, color: "red" }} />
                 <span>Delete</span>
@@ -215,7 +226,11 @@ export default function TeacherAssignmentDetails() {
                     return acc;
                   }, {})
                 ).map((user, i) => (
-                  <StudentSubmissionCard schoolProfile={schoolProfile} key={i} user={user} />
+                  <StudentSubmissionCard
+                    schoolProfile={schoolProfile}
+                    key={i}
+                    user={user}
+                  />
                 ))}
               </div>
             ) : (
@@ -224,36 +239,6 @@ export default function TeacherAssignmentDetails() {
           </Tabs.Item>
         </Tabs>
       </div>
-
-      {/* Delete Confirmation Modal */}
-      <Modal show={showDeleteModal} onClose={() => setShowDeleteModal(false)}>
-        <ModalHeader>Delete Assignment</ModalHeader>
-        <ModalBody>
-          <p className="text-sm text-gray-600">
-            Are you sure you want to delete <b>{assignment.title}</b>? This
-            action cannot be undone.
-          </p>
-        </ModalBody>
-        <ModalFooter>
-          <Button
-            pill
-            color="failure"
-            onClick={handleDelete}
-            disabled={deleting}
-            className={deleting ? "opacity-50 cursor-not-allowed" : ""}
-          >
-            {deleting ? "Deleting..." : "Yes, Delete"}
-          </Button>
-          <Button
-            pill
-            color="gray"
-            onClick={() => setShowDeleteModal(false)}
-            disabled={deleting}
-          >
-            Cancel
-          </Button>
-        </ModalFooter>
-      </Modal>
 
       {/* Lightbox for attachment */}
 

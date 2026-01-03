@@ -21,7 +21,7 @@ import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
 import { useUserContext } from "../../../contexts/UserContext";
 import StudentClassDropdown from "../components/StudentClassDropdown";
-import StudentAssignmentsList from "./assignment/StudentAssignmentsList";
+import StudentAssignmentsList from "./assignment/components/StudentAssignmentsList";
 import Participants from "./components/Participants";
 
 export default function Classroom() {

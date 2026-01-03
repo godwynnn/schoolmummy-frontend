@@ -6,7 +6,6 @@ import UpgradeWrapper from "../UpgradeWrapper";
 
 function StudentsList({ students, campus, school }) {
   const [filteredStudents, setFilteredStudents] = useState(students.map((student, _) =>({...student.user,...student,})));
-console.log(filteredStudents)
   return (
     <div className="w-full">
 
@@ -35,6 +34,7 @@ console.log(filteredStudents)
                 limits={[
                   { plan: "free", limit: 100 },
                   { plan: "basic", limit: -1 },
+                  { plan: "standard", limit: -1 },
                 ]}
                 element={
                   <Button

@@ -81,7 +81,6 @@ export default function MainPanel({
 
   if (activeTab === "module" && activeModule) {
     const moduleCompleted = isModuleDone(activeModule.id); // ✅ call function
-    console.log(activeModule, 'HEre too')
     return (
       <div className="max-w-3xl mx-auto">
         <p className="text-2xl font-medium mb-4">{activeModule.title}</p>

@@ -2,7 +2,6 @@ import { useNavigate } from "react-router-dom";
 import { formatDateTime } from "../../../../utils/DateTimeFormat";
 export default function TestCard({ test, url }) {
   const navigate = useNavigate();
-  console.log(test)
   return (
     <div
       onClick={() => navigate(url)}

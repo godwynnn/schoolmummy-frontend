@@ -1,10 +1,10 @@
 import { Card } from "flowbite-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import CircularLoading from "../../../../components/CircularLoading";
-import CustomBadge from "../../../../components/CustomBadge";
-import { GET } from "../../../../utils/request";
-import toastMessage from "../../../../utils/toast";
+import CircularLoading from "../../../../../components/CircularLoading";
+import CustomBadge from "../../../../../components/CustomBadge";
+import { GET } from "../../../../../utils/request";
+import toastMessage from "../../../../../utils/toast";
 
 export default function StudentAssignmentsList({ profile }) {
   const [assignments, setAssignments] = useState(null);

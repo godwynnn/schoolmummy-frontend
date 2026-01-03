@@ -93,7 +93,6 @@ export default function QuestionBank({ testId = 1 }) {
     // console.log(newQuestion)
     // if (!newQuestion.text.trim()) return;
     const saved = await createQuestion(testId, newQuestion);
-    console.log(saved)
     // const cleaned = { ...saved, options: [] };
     // setQuestions((prev) => [...prev, cleaned]);
     setMode("default");
@@ -166,10 +165,8 @@ export default function QuestionBank({ testId = 1 }) {
   };
 
   const handleUpdate = async () => {
-    console.log(editQuestion.id)
     // if (!editQuestion.text.trim()) return;
     const updated = await updateQuestion(editQuestion.id, editQuestion);
-    console.log(updated)
     setQuestions((prev) =>
       prev.map((q) => (q.id === editQuestion.id ? { ...updated.data} : q))
     );

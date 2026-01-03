@@ -96,18 +96,16 @@ export default function TestQuestions({ testId, questions, scorePerQuestion }) {
       </div>
 
       {/* Question */}
-      <div className="bg-white p-6 rounded-xl shadow">
+      <div className="bg-white p-6 rounded-xl shadow relative">
+        {" "}
         <p className="mb-4 font-medium">{q.title}</p>
-
         <div className="space-y-3">
           {q.options.map((opt, i) => (
             <button
               key={i}
               onClick={() => selectAnswer(q.id, opt)}
               className={`w-full text-left px-4 py-2 rounded-lg border ${
-                selected === opt
-                  ? "bg-teal-600 text-white"
-                  : "bg-gray-100"
+                selected === opt ? "bg-teal-600 text-white" : "bg-gray-100"
               }`}
             >
               {opt}

@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useOutletContext, useParams, useSearchParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
+import NotFound from "../../components/NotFound";
 import { submitRequest } from "../../utils/submitRequest";
 import AIReview from "./components/AIReview";
 import StudentProfile from "./components/StudentProfile";
@@ -114,7 +115,8 @@ function Student() {
     ]);
   }, [studentProfile, reports]);
 
-  if (!studentProfile) return <CircularLoading />
+  if (studentProfile == null) return <CircularLoading />
+  if (!studentProfile) return <NotFound />
   return (
     <Tabs value={activeTab} onChange={(val) => setActiveTab(val)}>
       <TabsHeader

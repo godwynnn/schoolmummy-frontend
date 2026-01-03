@@ -10,7 +10,8 @@ import {
   X
 } from "lucide-react";
 import { useEffect, useLayoutEffect, useState } from "react";
-import { Form, useLocation, useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import Input from "../../../../components/Input";
 import {
   createQuestion,
   deleteQuestion,
@@ -19,7 +20,6 @@ import {
   updateQuestion
 } from "../../../../src/services/questionService";
 import { submitRequest } from "../../../../utils/submitRequest";
-import Input from "../../../../components/Input";
 
 export default function QuestionBank({ testId }) {
   // console.log(testId)
@@ -94,7 +94,6 @@ export default function QuestionBank({ testId }) {
     // console.log(newQuestion)
     // if (!newQuestion.text.trim()) return;
     const res = await createQuestion(testId, newQuestion);
-    console.log(res)
     // const cleaned = { ...saved, options: [] };
     setQuestions((prev) => [...prev, res.data]);
     setMode("default");
@@ -170,7 +169,6 @@ export default function QuestionBank({ testId }) {
     // console.log(editQuestion.id)
     // if (!editQuestion.text.trim()) return;
     const updated = await updateQuestion(editQuestion.id, editQuestion);
-    console.log(updated)
     setQuestions((prev) =>
       prev.map((q) => (q.id === editQuestion.id ? { ...updated.data} : q))
     );

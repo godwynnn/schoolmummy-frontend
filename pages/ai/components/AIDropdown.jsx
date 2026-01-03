@@ -8,8 +8,8 @@ import useResizeObserver from "use-resize-observer";
 import { AIChatContext } from "../../../contexts/ai/AIChatContext";
 import { ChatAction } from "../../../src/reducer/reducer";
 import { submitRequest } from "../../../utils/submitRequest";
-import { MiniChatMessages } from "./MiniChatMessages";
 import toastMessage from "../../../utils/toast";
+import { MiniChatMessages } from "./MiniChatMessages";
 
 export default function AIDropdown() {
   const [newMessage, setNewMessage] = useState("");
@@ -54,9 +54,7 @@ export default function AIDropdown() {
       method: "POST",
       data: { title: newMessage },
       onSuccess: (res) => {
-        console.log(res)
         if (res.status === "success" && res?.id) {
-          console.log(res)
           // setRoomName(() => res?.room_name);
           SendChatData(newMessage, res?.id);
           //  setNewChat(false)

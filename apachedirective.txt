@@ -1,11 +1,7 @@
-ServerName lyronenergy.com
-DocumentRoot /var/www/clients/client3/web12/web/dist
+DocumentRoot /var/www/clients/client1/web18/web/dist
 
-<Directory /var/www/clients/client3/web12/web/dist>
+<Directory /var/www/clients/client1/web18/web/dist>
     Options Indexes FollowSymLinks
     AllowOverride All
     Require all granted
 </Directory>
-
-ErrorLog ${APACHE_LOG_DIR}/error.log
-CustomLog ${APACHE_LOG_DIR}/access.log combined

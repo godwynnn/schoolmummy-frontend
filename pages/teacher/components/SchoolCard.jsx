@@ -7,7 +7,7 @@ function SchoolCard({ classProfile }) {
   return (
     <div className="">
       <Link className="block cursor-pointer bg-white rounded-2xl p-5 border-gray-100 border-1 hover:bg-teal-50 transition relative" 
-      to={`/teacher-workspace/school/${classProfile.school.id}/class/${classProfile.id}`}>
+      to={`/teacher-workspace/schools/${classProfile.school.id}/class/${classProfile.id}`}>
         <div className=" flex flex-row flex-wrap items-center gap-2">
           <div className="rounded-full w-10 h-10 border-gray-200 border">
             {classProfile.school.logo ? (
