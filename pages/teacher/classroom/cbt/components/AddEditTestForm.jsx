@@ -22,13 +22,13 @@ export default function AddEditTestForm({
   const [btnDisabled, setBtnStatus] = useState(true);
 
   const [form, setForm] = useState({
-    title:test?.title || "",
+    title: test?.title || "",
     classroom: classroom.id,
     description: test?.description || "",
     score: test?.score || 1,
     duration: test?.duration || 60,
-    no_of_options_per_questions:test?.no_of_options_per_questions || 4,
-    competition_date:   new Date(test.competition_date) || "",
+    no_of_options_per_questions: test?.no_of_options_per_questions || 4,
+    competition_date: new Date(test?.competition_date) || "",
   });
 
   // ✅ Enable or disable submit button
@@ -87,6 +87,7 @@ export default function AddEditTestForm({
         required
       />
       <Input
+        type={"textarea"}
         label="Description"
         name="description"
         value={form.description}
@@ -115,18 +116,18 @@ export default function AddEditTestForm({
         onChange={(val) => setForm((p) => ({ ...p, score: val }))}
         required
       />
-        <Input
-          type="number"
-          min="2"
-          max="6"
-          label="Number of Options per Question"
-          name="no_of_options_per_questions"
-          value={form.no_of_options_per_questions}
-          onChange={(val) =>
-            setForm((p) => ({ ...p, no_of_options_per_questions: val }))
-          }
-          required
-        />
+      <Input
+        type="number"
+        min="2"
+        max="6"
+        label="Number of Options per Question"
+        name="no_of_options_per_questions"
+        value={form.no_of_options_per_questions}
+        onChange={(val) =>
+          setForm((p) => ({ ...p, no_of_options_per_questions: val }))
+        }
+        required
+      />
       <Input
         type="datetime-local"
         label="Test Date and Time"
