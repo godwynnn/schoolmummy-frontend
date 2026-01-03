@@ -139,14 +139,14 @@ export default function TestInterface({
 
       {/* Question */}
       <div className="bg-white p-6 rounded-xl shadow mb-4 relative">
-        {q.explanation && (
+        {(q.explanation && q.is_submitted) && (
           <div className=" absolute right-3 top-1">
             <Dropdown
               placement="bottom-start"
               className="rounded-xl"
               label={
-                <p className="hover:bg-gray-200 cursor-pointer h-10 flex items-center justify-center p-0 w-10 rounded-full">
-                  <Info className="text-gray-800 cursor-pointer" />
+                <p className="hover:bg-gray-200 cursor-pointer h-8 flex items-center justify-center p-0 w-8 rounded-full">
+                  <Info size={20} className="text-gray-800 cursor-pointer" />
                 </p>
               }
               arrowIcon={false}
@@ -167,7 +167,7 @@ export default function TestInterface({
             <button
               key={i}
               onClick={() => selectAnswer(currentIndex, opt)}
-              className={`w-full text-left px-4 py-2 rounded-lg border transition ${
+              className={`w-full text-left px-4 py-2 rounded-lg border transition cursor-pointer ${
                 selected === opt
                   ? "bg-teal-600 text-white border-teal-700"
                   : "bg-gray-100 border-gray-300 hover:bg-gray-200"
