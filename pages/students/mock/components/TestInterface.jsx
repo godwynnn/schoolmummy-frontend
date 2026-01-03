@@ -91,7 +91,7 @@ export default function TestInterface({
         score,
         auto_submitted: isAutoSubmit,
       },
-      onSuccess: () => {
+      onSuccess: (res) => {
         setSubmitted(true);
         setTest(res.data);
         setScore(score);
