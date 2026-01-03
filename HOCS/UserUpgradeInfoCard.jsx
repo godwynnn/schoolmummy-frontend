@@ -1,5 +1,7 @@
 import { Lock } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
+import { useModalContext } from "../contexts/ModalContext";
 
 const PLAN_ORDER = [
   "free",
@@ -17,7 +19,8 @@ export default function UserUpgradeInfoCard({
 }) {
   const requiredIndex = PLAN_ORDER.indexOf(requiredPlan?.toLowerCase());
   const activeIndex = PLAN_ORDER.indexOf(activePlan?.toLowerCase());
-
+  const {setModalStatus} = useModalContext()
+  const navigate = useNavigate()
   // Invalid plan names → fail safe (render element)
   if (requiredIndex === -1 || activeIndex === -1) {
     return element;
