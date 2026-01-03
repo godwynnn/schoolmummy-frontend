@@ -33,6 +33,7 @@ function AddSchool({setSchools}) {
       setIsLoading,
       onSuccess: (response) => {
         setIsLoading(() => false);
+        console.log(response)
 
         if (response["status"] == "success") {
           toast.success("School added")
