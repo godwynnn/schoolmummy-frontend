@@ -1,5 +1,6 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
 import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
@@ -15,7 +16,7 @@ function AddSchool({setSchools}) {
   const { user } = useUserContext();
   const { schools } = useSchoolsContext();
   const { setModalStatus } = useModalContext();
-
+  const navigate = useNavigate()
   const [addSchoolForm, setAddSchoolForm] = useState({
     name: "",
   });
@@ -33,12 +34,11 @@ function AddSchool({setSchools}) {
       setIsLoading,
       onSuccess: (response) => {
         setIsLoading(() => false);
-        console.log(response)
-
         if (response["status"] == "success") {
           toast.success("School added")
           setSchools(response.profiles);
           setModalStatus(false);
+          navigate(`/business/schools/${response.school.id}`)
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
