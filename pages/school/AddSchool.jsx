@@ -33,6 +33,7 @@ function AddSchool({setSchools}) {
       setIsLoading,
       onSuccess: (response) => {
         setIsLoading(() => false);
+        console.log(response)
 
         if (response["status"] == "success") {
           toast.success("School added")
@@ -74,6 +75,8 @@ function AddSchool({setSchools}) {
       plan={plan}
       limits={[
         { plan: "free", limit: 1 },
+        { plan: "studentlite", limit: 1 },
+        { plan: "studentpro", limit: 1 },
         { plan: "basic", limit: 1 },
         { plan: "standard", limit: -1 },
       ]}

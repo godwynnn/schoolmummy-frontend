@@ -11,7 +11,7 @@ import CircularLoading from "./CircularLoading";
 import TwoIcons from "./TwoIcons";
 
 export default function BusinessToolsDropdown() {
-  const { schools } = useSchoolsContext();
+  const { schools,setSchools } = useSchoolsContext();
   const { classrooms, getClassrooms } = useClassroomContext();
   const { setModalStatus } = useModalContext();
   const menus = [
@@ -43,7 +43,7 @@ export default function BusinessToolsDropdown() {
       onClick: () =>
         setModalStatus(() => ({
           isOpen: true,
-          content: <AddSchool />,
+          content: <AddSchool  setSchools={setSchools}/>,
           title: `Add School`,
         })),
     },
