@@ -40,7 +40,6 @@ export default function ManageTests() {
         <p className="text-gray-600">Test Manager</p>
       </div>
 
-      <>
         <div className="flex items-center justify-end mb-10">
           <Button
             onClick={() =>
@@ -72,7 +71,6 @@ export default function ManageTests() {
             <CircularLoading />
           )}
         </div>
-      </>
     </div>
   );
 }

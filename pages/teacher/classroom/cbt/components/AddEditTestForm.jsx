@@ -5,6 +5,7 @@ import Button from "../../../../../components/Button";
 import Input from "../../../../../components/Input";
 import { useLoadingContext } from "../../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../../contexts/ModalContext";
+import { usePlanContext } from "../../../../../contexts/PlanContext";
 import { submitRequest } from "../../../../../utils/submitRequest";
 
 export default function AddEditTestForm({
@@ -15,7 +16,7 @@ export default function AddEditTestForm({
 }) {
   // const { schools } = useSchoolsContext();,
   const { setIsLoading } = useLoadingContext();
-
+  const {plan} = usePlanContext()
   const { setModalStatus } = useModalContext();
 
   const [loading, setLoading] = useState(false);
@@ -90,6 +91,7 @@ export default function AddEditTestForm({
         type={"textarea"}
         label="Description"
         name="description"
+        aiAssist={!(plan.name.toLowerCase() == 'free')}
         value={form.description}
         onChange={(val) => setForm((p) => ({ ...p, description: val }))}
         required
