@@ -12,6 +12,8 @@ export default function TestInterface({
   submitted,
   setSubmitted,
   setScore,
+  setTest,
+  test,
 }) {
   /* ---------------- STATE ---------------- */
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -91,6 +93,7 @@ export default function TestInterface({
       },
       onSuccess: () => {
         setSubmitted(true);
+        setTest(res.data);
         setScore(score);
         toast.success(
           isAutoSubmit
@@ -139,7 +142,7 @@ export default function TestInterface({
 
       {/* Question */}
       <div className="bg-white p-6 rounded-xl shadow mb-4 relative">
-        {(q.explanation && q.is_submitted) && (
+        {(q.explanation && test.is_submitted) && (
           <div className=" absolute right-3 top-1">
             <Dropdown
               placement="bottom-start"

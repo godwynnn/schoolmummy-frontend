@@ -95,6 +95,7 @@ export default function Mock() {
       setSubmitted={setSubmitted}
       setScore = {setScore}
       testId={mid}
+      setTest={setTest}
       test={test}
       questions={questions}
       initialTime={initialTime}
