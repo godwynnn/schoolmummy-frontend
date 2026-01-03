@@ -42,7 +42,7 @@ export default function ManageTests() {
       </div>
 
       <UserUpgradeInfoCard
-        requiredPlan="standard"
+        requiredPlan="basic"
         activePlan={plan?.name}
         element={
           <>

@@ -39,7 +39,7 @@ function CreateClassroom() {
 
   return (
     <UserUpgradeInfoCard
-      requiredPlan="basic"
+      requiredPlan="free"
       activePlan={plan?.name}
       element={
         <section className="p-5 flex justify-center">
