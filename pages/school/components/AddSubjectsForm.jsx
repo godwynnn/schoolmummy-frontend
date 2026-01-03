@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
 import CustomSelect from "../../../components/CustomSelect";
@@ -8,7 +9,6 @@ import { useModalContext } from "../../../contexts/ModalContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { useSubjectsContext } from "../../../contexts/SubjectsContext";
 import { submitRequest } from "../../../utils/submitRequest";
-import toastMessage from "../../../utils/toast";
 
 function AddSubjectsForm({ school, getSchool }) {
   const [showNewSubjectForm, setShowNewSubjectForm] = useState(false);
@@ -38,10 +38,7 @@ function AddSubjectsForm({ school, getSchool }) {
       onSuccess: (response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: "Subjects added",
-          }));
+        toast.success("Subjects added");
           getSchool()
           setModalStatus(() => ({
             isOpen: false,
@@ -49,11 +46,11 @@ function AddSubjectsForm({ school, getSchool }) {
             title: "",
           }));
         } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
+          toast.error(response["error"]);
         }
       },
       onError: (error) => {
-        toastMessage("error", error.error);
+        toast.error(error.error);
         setIsLoading(() => false);
       },
     });
@@ -69,22 +66,19 @@ function AddSubjectsForm({ school, getSchool }) {
       onSuccess: (response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: "Subject added",
-          }));
-          setSchools((_) => response.profiles);
+         toast.success("Subject added");
+          getSchool();
           setModalStatus(() => ({
             isOpen: false,
             content: "",
             title: "",
           }));
         } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
+          toast.error("error", response["error"]);
         }
       },
       onError: (error) => {
-        toastMessage("error", error.error);
+        toast.error(error.error);
         setIsLoading(() => false);
       },
     });
@@ -197,7 +191,7 @@ function AddSubjectsForm({ school, getSchool }) {
               value={subjectsForm}
               options={subjects?.map((s) => ({
                 value: s.id,
-                title: s.name,
+                title: `${s.name} (${s.code})` ,
               }))}
               onChange={(value) => {
                 setSubjectsForm((current) => value);

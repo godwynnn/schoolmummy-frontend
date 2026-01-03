@@ -181,7 +181,7 @@ function School() {
   document.title = `${school?.name || ""} - SchoolMummy`;
 
   return (
-    <div className="h-screen flex flex-col  overflow-hidden" ref={ref}>
+    <div className="flex flex-col  overflow-hidden" ref={ref}>
       <div className="fixed" style={{width:width}} >
 
       {/* ============================ HEADER ============================ */}

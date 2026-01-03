@@ -59,7 +59,7 @@ function LayoutContainer({
           {/* BODY WITH OUTLET + SIDEBAR */}
           <div className={`${className} flex flex-row flex-1 relative`}>
             {/* OUTLET LEFT SIDE */}
-            <div className="flex-1 min-w-0 pb-15">
+            <div className="flex-1 min-w-0">
               <Outlet />
             </div>
 
