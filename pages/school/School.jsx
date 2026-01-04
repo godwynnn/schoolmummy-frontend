@@ -211,27 +211,27 @@ function School() {
         onChange={handleTabChange}
         animate= {false}
         orientation="vertical"
-        className="flex flex-1 overflow-hidden "
+        className="flex flex-1 overflow-hidden"
       >
         {/* ============================ SIDEBAR ============================ */}
 
-        <div className=" md:w-28 overflow-x-hidden ">
+        <div className=" md:w-28 overflow-x-hidden">
           <TabsHeader
             ref={sidebarRef}
             indicatorProps={{ className: "hidden" }}
             className={`
-            bg-white border-r border-gray-200 w-28
+            bg-white border-r border-gray-200 gap-1 w-28 rounded-none
            z-30 overflow-y-auto
             h-[calc(100vh-7.5rem)]
             transform transition-transform duration-300 ease-in-out fixed
             ${
               isMenuOpen
-                ? "translate-x-0"
+                ? "translate-x-0 top-16 h-[calc(100vh-4rem)] pb-40"
                 : "-translate-x-full md:translate-x-0"
             }
           `}
           >
-            <div className="h-full flex flex-col gap-1 p-2">
+            
               {tools.map(({ label, value, icon: Icon }) => (
                 <Tab
                   key={value}
@@ -268,7 +268,7 @@ function School() {
                   </div>
                 </Tab>
               ))}
-            </div>
+           
           </TabsHeader>
         </div>
 

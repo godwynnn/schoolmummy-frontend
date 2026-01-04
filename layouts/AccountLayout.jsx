@@ -33,6 +33,7 @@ function AccountLayout() {
       <LayoutContainer
         className={"p-5"}
         menuItems={menuItems}
+        menuHeader={'Account'}
         Header={Header}
         userAccountMenuItems={userAccountMenuItems}
       />

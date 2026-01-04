@@ -2,6 +2,7 @@ import withMT from "@material-tailwind/react/utils/withMT";
 import flowbite from "flowbite/plugin";
 
 export default withMT({
+  darkMode: 'class',
   content: [
     "./components/**/*.{js,jsx,ts,tsx}",
     "./pages/**/*.{js,jsx,ts,tsx}",
@@ -33,5 +34,7 @@ export default withMT({
       },
     },
   },
-  plugins: [require("@tailwindcss/line-clamp", flowbite)],
-});
+plugins: [
+  require("@tailwindcss/line-clamp"),
+  flowbite,
+]});

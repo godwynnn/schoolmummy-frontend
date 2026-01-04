@@ -8,22 +8,11 @@ import "react-toastify/dist/ReactToastify.css";
 import Header from "../components/Header";
 import LayoutContainer from "../components/LayoutContainer";
 import { UseInvoicesContext } from "../contexts/InvoicesContext";
-import { usePlanContext } from "../contexts/PlanContext";
-import { useUserContext } from "../contexts/UserContext";
 import { menuItems } from "../utils/menuItems";
 import toastMessage from "../utils/toast";
 
 export default function StudentLayout({ rightSidebarComponent }) {
-  const { user } = useUserContext();
-  const { plan, setPlan } = usePlanContext();
   const navigate = useNavigate();
-
-  // useEffect(() => {
-  //   if (user.is_student) {
-  //     navigate("/");
-  //     toastMessage("error", "You cannot access the requested page");
-  //   }
-  // }, [user]);
 
   const { invoices } = UseInvoicesContext();
   const [unpaidExpiredInvoices, setUnpaidExpiredInvoices] = useState(null);
@@ -60,7 +49,7 @@ export default function StudentLayout({ rightSidebarComponent }) {
       <LayoutContainer
         menuItems={menuItems('student')}
         rightSidebarComponent = {rightSidebarComponent}
-        menuHeader={'Student Area'}
+        menuHeader={'Student Tools'}
         Header={Header}
         userAccountMenuItems={userAccountMenuItems}
       />

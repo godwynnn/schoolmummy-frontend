@@ -4,8 +4,6 @@ import UpgradeCard from "./UpgradeCard";
 
 function PageUpgradeWrapper({ element, limits, used, plan, text }) {
   const [planObj, setPlanObj] = useState(null);
-  // const {plan} = usePlanContext()
-
   useEffect(() => {
     if (plan) {
       setPlanObj(

@@ -57,7 +57,7 @@ function EditAboutMe({ professionalProfile, setProfessionalProfile }) {
             About Me
           </label>
           <Input
-            max_char={999}
+            max_char={500}
             type={"textarea"}
             value={editAboutMeForm?.about}
             onChange={(value) =>

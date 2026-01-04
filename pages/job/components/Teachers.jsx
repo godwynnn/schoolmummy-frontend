@@ -19,7 +19,7 @@ function Teachers({ teachers }) {
     );
 
   return (
-    <div className="md:w-full w-full items-center flex flex-col">
+    <div className="max-w-xl w-full items-center flex flex-col">
       <div className="md:w-md w-full p-5">
         <SearchInput
           data={searchableData}

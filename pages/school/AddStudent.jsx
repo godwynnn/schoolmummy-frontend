@@ -8,7 +8,6 @@ import CircularLoading from "../../components/CircularLoading";
 import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSnackBarContext } from "../../contexts/SnackBarContext";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 import { AddEditStudentForm } from "./components/AddEditStudentForm";
@@ -55,8 +54,6 @@ function AddStudent({ school, campus, getSchool }) {
 
   const { setIsLoading } = useLoadingContext();
 
-  const { setSnackBarContext } = useSnackBarContext();
-
   useEffect(() => {
     let emptyFields = 0;
     Object.entries(AddStudentForm).forEach((entry) => {
@@ -99,7 +96,8 @@ function AddStudent({ school, campus, getSchool }) {
   };
 
   document.title = `Add Student - SchoolMummy`;
-  return campus || school ? (
+
+  return school ? (
     <PageUpgradeWrapper
       element={
         <div className="flex flex-col">
@@ -143,13 +141,15 @@ function AddStudent({ school, campus, getSchool }) {
       limits={[
         { plan: "free", limit: 50 },
         { plan: "basic", limit: -1 },
+        { plan: "studentlite", limit: -1 },
+        { plan: "studentpro", limit: -1 },
         { plan: "standard", limit: -1 },
       ]}
       used={school.student_school_profiles?.length}
     />
-  ) : (
-    <CircularLoading />
-  );
+  )
+  :
+  <CircularLoading />
 }
 
 export default AddStudent;

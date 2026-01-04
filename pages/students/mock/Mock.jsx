@@ -17,9 +17,10 @@ export default function Mock() {
   document.title = "Mock Tests - SchoolMummy";
 
   return (
-    <div className="p-2">
-      <p className="text-sm text-gray-600">Mock Tests</p>
-      <div className="mt-10">
+    <div className="">
+      <div className="">
+        <p className="text-sm font-semibold">Mock Tests</p>
+      </div>      <div className="mt-10">
         {tests != null && quota != null ? (
           <>
             {quota && (
@@ -27,7 +28,8 @@ export default function Mock() {
                 <UpgradeWrapper
                   defaultPlan={plan}
                   used={quota.today}
-                  text={"Upgrade now to create more tests"}
+                  max = {quota.today >= 10}
+                  text={"Your daily quota is exhausted. Will reset tomorrow."}
                   limits={[
                     { plan: "free", limit: 1 },
                     { plan: "studentlite", limit: 5 },

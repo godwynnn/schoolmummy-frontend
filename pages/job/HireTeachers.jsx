@@ -1,15 +1,14 @@
 import { useEffect, useState } from "react";
 import CircularLoading from "../../components/CircularLoading";
-import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
 import { usePlanContext } from "../../contexts/PlanContext";
 import { GET } from "../../utils/request";
 import Teachers from "./components/Teachers";
 
 export default function HireTeachers() {
   const [teachers, setTeachers] = useState(null);
-    const { plan, setPlan } = usePlanContext();
+  const { plan, setPlan } = usePlanContext();
 
-document.title = 'Hire - SchoolMummy'
+  document.title = "Hire - SchoolMummy";
   useEffect(() => {
     GET({ url: "/job/teachers" })
       .then((response) => {
@@ -25,8 +24,6 @@ document.title = 'Hire - SchoolMummy'
   }, []);
 
   return (
-     <PageUpgradeWrapper
-      element={
     <div>
       {teachers != null ? (
         <Teachers teachers={teachers} />
@@ -34,15 +31,5 @@ document.title = 'Hire - SchoolMummy'
         <CircularLoading />
       )}
     </div>
-      }
-       text={"Upgrade now to hire Teachers"}
-       plan={plan}
-      plans={[
-        { name: "free", limit: 0 },
-        { name: "basic", limit: 0 },
-        { name: "standard", limit: -1 },
-      ]}
-      />
-
   );
 }

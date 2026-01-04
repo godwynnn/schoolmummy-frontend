@@ -16,9 +16,9 @@ function Dashboard() {
   // },[])
   document.title = "Dashboard - SchoolMummy";
   return (
-    <div className="md:p-5 p-3">
+    <div className="">
       <div className="">
-        <span className="text-2xl font-semibold">Dashboard</span>
+        <p className="text-sm font-semibold">Overview</p>
       </div>
 
       <div className="border p-5 mt-10 border-neutral-200 rounded-xl ">

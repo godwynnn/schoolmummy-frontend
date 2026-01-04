@@ -11,8 +11,8 @@ function Classrooms() {
   document.title = 'Classrooms - SchoolMummy'
   return (
     <section className="p-2">
-      <div className="container pb-3 ">
-        <span className="text-gray-600 font-semibold">Classrooms</span>
+      <div className="">
+        <p className="text-sm font-semibold">Classrooms</p>
       </div>
       <div className="mt-10">
         <div className="mt-10 w-full">

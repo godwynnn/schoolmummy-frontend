@@ -1,24 +1,20 @@
-import React, { useEffect, useState } from "react";
+import { Briefcase, Calendar, Currency, Home, User2 } from 'lucide-react';
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { GET, POST } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import CircularLoading from "../../components/CircularLoading";
-import formatCurrency from "../../utils/formatCurrency";
-import {
-  DateRangeOutlined,
-  HomeOutlined,
-  MoneyRounded,
-  PersonOutline,
-  WorkOutline,
-} from "@mui/icons-material";
 import Button from "../../components/Button";
-import { useUserContext } from "../../contexts/UserContext";
+import CircularLoading from "../../components/CircularLoading";
 import Input from "../../components/Input";
 import { useLoadingContext } from "../../contexts/LoadingContext";
+import { usePlanContext } from '../../contexts/PlanContext';
+import { useUserContext } from "../../contexts/UserContext";
+import formatCurrency from "../../utils/formatCurrency";
+import { GET, POST } from "../../utils/request";
+import toastMessage from "../../utils/toast";
 
 function Apply() {
   const [job, setJob] = useState(null);
   const { user } = useUserContext();
+  const {plan} = usePlanContext()
   const navigate = useNavigate();
   const param = useParams();
   const [applicationForm, setApplicationForm] = useState({
@@ -103,7 +99,7 @@ function Apply() {
                 <div className="flex flex-row flex-wrap gap-2 leading-none">
                   {job.subjects.slice(0, 3).map((subject) => (
                     <span className="text-xs leading-none text-white rounded-md bg-teal-400 p-1 leading-none flex items-center">
-                      {subject}
+                      {subject.name}
                     </span>
                   ))}
 
@@ -121,27 +117,21 @@ function Apply() {
             </div>
 
             <div className="flex flex-col md:flex-row flex-wrap gap-2 mt-2 capitalize text-xs">
-              <p className="text-gray-500  leading-none flex flex-row items-center">
-                <PersonOutline fontSize={"small"} className="text-gray-600" />{" "}
-                {job.gender}
+              <p className="text-gray-500  leading-none flex flex-row items-center gap-1">
+                <User2 size={15} className="text-gray-600" /> {job.gender}
               </p>
-              <p className="text-gray-500  leading-none flex flex-row items-center">
-                <HomeOutlined fontSize={"small"} className="text-gray-600" />{" "}
-                {job.mode}
+              <p className="text-gray-500  leading-none flex flex-row items-center gap-1">
+                <Home size={15} className="text-gray-600" /> {job.mode}
               </p>
-              <p className="text-gray-500  leading-none flex flex-row items-center">
-                <WorkOutline fontSize={"small"} className="text-gray-600" />{" "}
-                {job.type}
+              <p className="text-gray-500  leading-none flex flex-row items-center gap-1">
+                <Briefcase size={15} className="text-gray-600" /> {job.type}
               </p>
-              <p className="text-gray-500  leading-none flex flex-row items-center">
-                <MoneyRounded fontSize={"small"} className="text-gray-600" />{" "}
+              <p className="text-gray-500  leading-none flex flex-row items-center gap-1">
+                <Currency size={15} className="text-gray-600" />{" "}
                 {formatCurrency(job.salary, "NGN")}
               </p>
-              <p className="text-gray-500  leading-none flex flex-row items-center">
-                <DateRangeOutlined
-                  fontSize={"small"}
-                  className="text-gray-600"
-                />{" "}
+              <p className="text-gray-500  leading-none flex flex-row items-center gap-1">
+                <Calendar size={15} className="text-gray-600" />{" "}
                 {new Date(job.date_time_added).toLocaleDateString()}
               </p>
             </div>
@@ -158,7 +148,8 @@ function Apply() {
                       <Input
                         label={"Cover Letter"}
                         placeholder={"Tell employer more about you"}
-                        max_char={500}
+                        max_char={1000}
+                        aiAssist={plan?.name != 'free'}
                         type={"textarea"}
                         value={applicationForm?.cover_letter}
                         onChange={(value) =>

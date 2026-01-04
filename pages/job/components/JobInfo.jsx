@@ -8,12 +8,12 @@ function JobInfo({ job }) {
       <div className="">
         <div className="flex-1 flex-row flex-wrap flex gap-1">
           <div className="flex-1 flex-col flex gap-1">
-            <p className="font-medium  text-gray-900 leading-none">
+            <p className="font-medium  text-gray-900 text-xl">
               {job.title}
             </p>
             {job.school && job.campus && (
               <p className="leading-none">
-                {job.campus.name}, {job.school.name}
+               {job.school.name}
               </p>
             )}
             <p className=" text-gray-600 text-xs flex items-center gap-1">

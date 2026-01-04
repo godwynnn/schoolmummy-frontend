@@ -29,7 +29,7 @@ const JobRoutes = (
     />
     <Route path="apply/:id" element={<Authenticator element={<Apply />} />} />
     <Route path="market" element={<List />} />
-    <Route path="hire" element={<HireTeachers />} />
+    <Route path="teachers" element={<HireTeachers />} />
     <Route path="my" element={<Authenticator element={<My />} />} />
     <Route path="me" element={<Authenticator element={<Me />} />} />
     <Route path="comingsoon" element={<ComingSoon />} />

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import InlineItem from "../../../components/InlineItem";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
@@ -36,9 +37,8 @@ function ApplicationCard({ application, job }) {
 
               <div className="flex flex-row flex-wrap gap-1 leading-none items-center">
                 {job?.subjects?.slice(0, 3).map((subject) => (
-                  <span className="text-[10px] text-white rounded-md bg-teal-400 p-1 leading-none flex items-center">
-                    {subject}
-                  </span>
+                 <InlineItem item={subject.name} key={subject.id}/>
+                    
                 ))}
 
                 {job.subjects.length ? (

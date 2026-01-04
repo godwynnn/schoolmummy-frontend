@@ -42,6 +42,7 @@ function App() {
         localStorage.setItem("csrfToken", response.csrftoken);
       }
     };
+    document.documentElement.classList.remove("dark");
 
     // call once on mount
     fetchCSRF();

@@ -1,5 +1,5 @@
-import { Button, Dropdown } from "flowbite-react";
-import { Calculator, Plus, PlusCircle, School2, Users2 } from "lucide-react";
+import { Dropdown } from "flowbite-react";
+import { Calculator, Plus, School2, Users2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useClassroomContext } from "../contexts/business/schools/ClassroomsContext";
 import { useSchoolsContext } from "../contexts/business/schools/SchoolsContext";
@@ -69,9 +69,9 @@ export default function BusinessToolsDropdown() {
       placement="bottom-start"
       className="rounded-xl"
       label={
-        <Button className="hover:bg-gray-200 cursor-pointer h-10 flex items-center justify-center p-0 w-10 rounded-full">
-          <PlusCircle className="text-gray-800 cursor-pointer" />
-        </Button>
+        <span className="hover:bg-gray-300 cursor-pointer h-9 bg-gray-200 flex items-center justify-center p-0 w-9 rounded-full">
+          <Plus size={20} className="text-gray-800 cursor-pointer" />
+        </span>
       }
       arrowIcon={false}
       inline
@@ -85,7 +85,7 @@ export default function BusinessToolsDropdown() {
                 {schools != null ? (
                   schools.length ? (
                     schools.slice(0, 2).map((school) => (
-                      <li>
+                      <li key={school.id}>
                         <Link
                           onClick={close}
                           to={`/business/schools/${school.id}`}
@@ -129,7 +129,7 @@ export default function BusinessToolsDropdown() {
                   classrooms.length ? (
                     <>
                       {classrooms.slice(0, 2).map((classroom) => (
-                        <li>
+                        <li key={classroom.id}>
                           <Link
                             onClick={close}
                             to={`/teacher-workspace/classrooms/${classroom.id}`}
@@ -168,6 +168,7 @@ export default function BusinessToolsDropdown() {
           <ul>
             {menus.map((menu) => (
               <li
+               key={menu.title}
                 onClick={() => {
                   close();
                   menu.onClick?.();

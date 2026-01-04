@@ -14,6 +14,7 @@ function ProfessionalProfile() {
   const [showMoreAbout, setShowMoreAbout] = useState(false);
   const params = useParams();
   const username = params.username;
+  document.title = `${professionalProfile?.user?.first_name} ${professionalProfile?.user?.last_name} - SchoolMummy`;
 
   useEffect(() => {
     GET({
@@ -23,7 +24,6 @@ function ProfessionalProfile() {
       .then((response) => {
         if (response.status == "success") {
           setProfessionalProfile(() => response.profile);
-          document.title = `${professionalProfile?.user?.first_name} ${professionalProfile?.user?.last_name} - SchoolMummy`;
         } else if (response.error) {
           setProfessionalProfile(() => false);
           document.title = `Not found - SchoolMummy`;

@@ -49,6 +49,7 @@ function LayoutContainer({
               }}
             >
               <Header
+                menuTitle={menuHeader}
                 menuItems={menuItems}
                 userAccountMenuItems={userAccountMenuItems}
                 hideSideBar={hideSideBar}

@@ -12,7 +12,7 @@ function TeacherCard({ teacher }) {
         <div className="flex flex-col flex-1 w-full">
           <Link
             className="hover:bg-gray-100 md:p-3 p-2 flex flex-row gap-2 flex-wrap items-start"
-            to={`/${teacher.user.username}`}
+            to={`/p/${teacher.user.username}`}
           >
             <div className="md:w-12 md:h-12 w-10 h-10">
               {teacher.user.avatar ? (
@@ -54,12 +54,18 @@ function TeacherCard({ teacher }) {
               </div>
             </div>
           </Link>
-          <div className="md:p-5 p-2">
+          <div className="md:p-5 md:pt-2 p-2">
+            <span
+              className={"text-sm text-gray-800 line-clamp-2"}
+            >
+              {teacher.about}
+            </span>
+
             {teacher.intro_video ? (
               <AutoPlayVideo
                 src={`${ENDPOINT + teacher.intro_video}`}
-                width="640"
-                height="360"
+                width="320"
+                height="180"
                 controls
               />
             ) : (

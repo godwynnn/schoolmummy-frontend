@@ -2,8 +2,8 @@ import { Route } from "react-router-dom";
 import StudentClassroomHOC from "../HOCS/StudentClassroomHOC";
 import StudentSchoolHOC from "../HOCS/StudentSchoolHOC";
 import Authenticator from "../layouts/Authenticator";
+import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import ClassRoomLayout from "../layouts/StudentClassroomLayout";
-import { StudentLayoutWrapper } from "../layouts/StudentLayoutWrapper";
 import ComingSoon from "../pages/ComingSoon";
 import FeedbackForm from "../pages/FeedbackForm";
 import PageNotFound from "../pages/PageNotFound";
@@ -25,6 +25,7 @@ import Schools from "../pages/students/school/Schools";
 import Test from "../pages/students/school/test/Test";
 import TestList from "../pages/students/school/test/TestList";
 import SelectSchool from "../pages/students/SelectSchool";
+import StudentMain from "../pages/students/StudentMain";
 import StudentProfile from "../pages/students/StudentProfile";
 import StudentClassroomRoutes from "./StudentClassroomRoutes";
 
@@ -32,7 +33,7 @@ const StudentRoutes = (
   <>
     <Route
       path="/student-area"
-      element={<Authenticator element={<StudentLayoutWrapper />} />}
+      element={<Authenticator element={<MainLayoutWrapper />} />}
     >
       <Route path="reports" element={<Reports />} />
       <Route path="mock" element={<Mock />} />
@@ -70,7 +71,7 @@ const StudentRoutes = (
         </Route>
       </Route>
 
-      <Route index element={<Dashboard />} />
+      <Route index element={<StudentMain />} />
       <Route path="dashboard" element={<Dashboard />} />
       <Route path="admission" element={<Admission />} />
       <Route path="apply/:id" element={<Apply />} />

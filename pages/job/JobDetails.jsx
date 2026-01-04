@@ -13,6 +13,7 @@ function JobDetails() {
   const param = useParams();
   const [jobApplication, setJobApplication] = useState(null);
   const [jobApplications, setJobApplications] = useState(null);
+  console.log(job)
 
   useEffect(() => {
     GET({ url: "/job/detail", params: { job_id: param.id } })

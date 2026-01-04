@@ -1,27 +1,27 @@
-import { DateRangeOutlined, HomeOutlined, MoneyRounded, PersonOutline, WorkOutline } from '@mui/icons-material';
+import { Briefcase, Calendar, Currency, Home, User2 } from 'lucide-react';
 import formatCurrency from "../../../utils/formatCurrency";
 function JobParameters({job}) {
   return (
     <div>
       <div className="flex flex-col md:flex-row flex-wrap gap-2 mt-2 capitalize text-xs">
-        <p className="text-gray-500  leading-none flex flex-row items-center">
-          <PersonOutline fontSize={"small"} className="text-gray-600" />{" "}
+        <p className="text-gray-500  leading-none flex flex-row items-center gap-1">
+          <User2 size={15} className="text-gray-600" />{" "}
           {job.gender}
         </p>
-        <p className="text-gray-500  leading-none flex flex-row items-center">
-          <HomeOutlined fontSize={"small"} className="text-gray-600" />{" "}
+        <p className="text-gray-500  leading-none flex flex-row items-center gap-1">
+          <Home size={15} className="text-gray-600" />{" "}
           {job.mode}
         </p>
-        <p className="text-gray-500  leading-none flex flex-row items-center">
-          <WorkOutline fontSize={"small"} className="text-gray-600" />{" "}
+        <p className="text-gray-500  leading-none flex flex-row items-center gap-1">
+          <Briefcase size={15} className="text-gray-600" />{" "}
           {job.type}
         </p>
-        <p className="text-gray-500  leading-none flex flex-row items-center">
-          <MoneyRounded fontSize={"small"} className="text-gray-600" />{" "}
+        <p className="text-gray-500  leading-none flex flex-row items-center gap-1">
+          <Currency size={15} className="text-gray-600" />{" "}
           {formatCurrency(job.salary, "NGN")}
         </p>
-        <p className="text-gray-500  leading-none flex flex-row items-center">
-          <DateRangeOutlined fontSize={"small"} className="text-gray-600" />{" "}
+        <p className="text-gray-500  leading-none flex flex-row items-center gap-1">
+          <Calendar size={15} className="text-gray-600" />{" "}
           {new Date(job.date_time_added).toLocaleDateString()}
         </p>
       </div>

@@ -3,6 +3,7 @@ import { Login, Logout } from "@mui/icons-material";
 import { Link, useNavigate } from "react-router-dom";
 
 import { PencilIcon } from "@heroicons/react/24/outline";
+import { CreditCard, Settings, UserStar } from "lucide-react";
 import { useModalContext } from "../contexts/ModalContext";
 import { useUserContext } from "../contexts/UserContext";
 import { ENDPOINT } from "../utils/env";
@@ -29,6 +30,12 @@ function UserAccountMenu({ menuItems }) {
       });
   };
 
+  const userMenuItems = [
+    { title: "Professional Profile", icon: UserStar, to: "/profile/professional" },
+    { title: "Account", icon: Settings, to: "/account/profile" },
+    { title: "Billing", icon: CreditCard, to: "/account/billing" },
+  ];
+
   return (
     <div className="flex justify-end flex-1 flex-row overflow-hidden z-50">
       {user != null ? (
@@ -44,21 +51,26 @@ function UserAccountMenu({ menuItems }) {
                   />
                 ) : (
                   <div className="md:w-10 md:h-10 h-10 w-10 rounded-full bg-blue-50 border-3 border-gray-100 items-center justify-center flex">
-                    <span className="text-2xl">{user?.first_name?user?.first_name[0]:'SM'}</span>
+                    <span className="text-2xl">
+                      {user?.first_name ? user?.first_name[0] : "SM"}
+                    </span>
                   </div>
                 )}
               </div>
             </PopoverButton>
             <PopoverPanel
               transition
-              className="overflow-y-auto overflow-hidden absolute z-10 w-[300px] shadow-xl bg-white flex-col mt-2 rounded-3xl flex right-5 transition data-closed:translate-y-1 data-closed:opacity-0 data-enter:duration-200 data-enter:ease-out data-leave:duration-150 data-leave:ease-in"
+              className="overflow-y-auto overflow-hidden absolute z-10 w-[300px] shadow-xl border-gray-300 border-4 bg-gray-50 flex-col mt-2 
+              rounded-4xl flex 
+              right-5 transition data-closed:translate-y-1 data-closed:opacity-0 data-enter:duration-200 data-enter:ease-out 
+              data-leave:duration-150 data-leave:ease-in"
             >
               {({ close }) => (
                 <div className="">
                   <div className="p-2">
                     <Link
                       onClick={close}
-                      className="p-2 block hover:bg-gray-100 rounded-2xl"
+                      className="p-2 block hover:bg-gray-200 rounded-3xl"
                       to={"/profile/professional"}
                     >
                       <div className="flex flex-row items-center gap-3">
@@ -77,19 +89,21 @@ function UserAccountMenu({ menuItems }) {
                             </div>
                           )}
                           <button
-                            onClick={() =>
+                            onClick={(e) =>
+                            {
+                              e.preventDefault()
                               setModalStatus(() => ({
                                 isOpen: true,
                                 content: (
                                   <UploadProfilePicture
-                                  // teacherProfiles={teacherProfiles}
-                                  // setTeacherProfiles={setTeacherProfiles}
                                   />
                                 ),
                                 title: "Upload Introduction Video",
                               }))
                             }
-                            className="h-5 w-5 rounded-full bg-white absolute bottom-0 hover:bg-gray-200 -right-1 flex items-center justify-center border border-neutral-300"
+                              
+                            }
+                            className="h-5 cursor-pointer w-5 rounded-full bg-white absolute bottom-0 hover:bg-gray-200 -right-1 flex items-center justify-center border border-neutral-300"
                           >
                             <PencilIcon width={11} className="" />
                           </button>
@@ -105,24 +119,13 @@ function UserAccountMenu({ menuItems }) {
                               @{user?.username}
                             </p>
                           )}
-                          {/* {
-                            <div className="text-xs">
-                              <span className="text-blue-500">
-                                {user?.is_student
-                                  ? "Student"
-                                  : user?.is_teacher
-                                  ? "Teacher"
-                                  : "Admin"}
-                              </span>
-                            </div>
-                          } */}
                         </div>
                       </div>
                     </Link>
                   </div>
                   <div className="">
                     <ul>
-                      {menuItems.map((item, index) => (
+                      {userMenuItems.map((item, index) => (
                         <li key={index}>
                           <Link
                             onClick={close}

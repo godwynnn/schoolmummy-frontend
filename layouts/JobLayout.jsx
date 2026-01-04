@@ -1,4 +1,4 @@
-import { Briefcase, BriefcaseBusiness, Clipboard, List, User } from "lucide-react";
+import { Briefcase, Clipboard, List, User, Users2 } from "lucide-react";
 import "react-toastify/dist/ReactToastify.css";
 import Header from "../components/Header";
 import LayoutContainer from "../components/LayoutContainer";
@@ -11,7 +11,7 @@ function JobLayout({ title }) {
     { title: "Market", icon: List, to: "/job/market" },
     { title: "Applications", icon:Clipboard , to: "/job/me" },
     { title: "My Jobs", icon: Briefcase, to: "/job/my" },
-    { title: "Hire", icon: BriefcaseBusiness , to: "/job/hire" },
+    { title: "Teachers", icon: Users2 , to: "/job/teachers" },
   ];
 
   const userAccountMenuItems = [

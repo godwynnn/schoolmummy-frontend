@@ -33,7 +33,7 @@ export default function UserUpgradeInfoCard({
 
   // Access denied → show upgrade info card
   return (
-    <div className="relative z-10 w-full flex flex-col overflow-hidden rounded-xl bg-white dark:bg-[#1C2B2B] animate-fade-in-up">
+    <div className="relative z-10 w-full flex flex-col overflow-hidden rounded-xl bg-white animate-fade-in-up">
       <div className="flex flex-col items-center px-6 pt-6 pb-8 text-center">
         {/* Icon */}
         <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 mb-5">
@@ -41,12 +41,12 @@ export default function UserUpgradeInfoCard({
         </div>
 
         {/* Title */}
-        <h2 className="text-[#111818] dark:text-white tracking-tight text-[24px] font-extrabold leading-tight mb-3">
+        <h2 className="text-[#111818] tracking-tight text-[24px] font-extrabold leading-tight mb-3">
           Upgrade Required
         </h2>
 
         {/* Description */}
-        <p className="text-[#111818] dark:text-gray-300 text-[15px] font-medium leading-relaxed opacity-80">
+        <p className="text-[#111818] text-[15px] font-medium leading-relaxed opacity-80">
           You are currently on the{" "}
           <span className="font-bold capitalize">{activePlan}</span> plan. To
           access this feature, you need the{" "}
@@ -54,7 +54,7 @@ export default function UserUpgradeInfoCard({
           higher.
         </p>
 
-        <p className="font-medium text-[15px] text-[#111818] dark:text-gray-300">
+        <p className="font-medium text-[15px] text-[#111818] ">
           Please consider upgrading your plan to gain access.
         </p>
         <div className="mt-5">

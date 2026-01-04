@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { Link, useParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
+import InlineItem from "../../components/InlineItem";
 import PDFURLViewer from "../../components/PDFURLViewer";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
@@ -99,7 +100,7 @@ function JobApplicationDetails() {
             <div className="flex flex-row justify-between">
               <Link
                 className="hover:bg-gray-100 block flex flex-row gap-2  md:p-3 p-2 flex-wrap items-start flex-1"
-                to={`/${application.user.username}`}
+                to={`/p/${application.user.username}`}
               >
             <div className="md:w-8 md:h-8 w-10 h-10">
               {application.user.avatar ? (
@@ -126,9 +127,7 @@ function JobApplicationDetails() {
 
               <div className="flex flex-row flex-wrap gap-1 leading-none items-center">
                 {job?.subjects?.slice(0, 3).map((subject) => (
-                  <span className="text-[10px] text-white rounded-md bg-teal-400 p-1 leading-none flex items-center">
-                    {subject}
-                  </span>
+                  <InlineItem item={subject.name} key={subject.id} />
                 ))}
 
                 {job.subjects.length ? (

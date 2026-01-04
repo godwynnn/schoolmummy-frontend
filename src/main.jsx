@@ -53,7 +53,10 @@ createRoot(document.getElementById("root")).render(
                                           <AIChatContextProvider>
                                             <ClassroomContextProvider>
                                               <MTThemeProvider
-                                                value={customMTTheme}
+                                                value={{
+                                                  theme: customMTTheme,
+                                                  mode: "light", // ← this is what disables dark mode
+                                                }}
                                               >
                                                 <ThemeProvider
                                                   theme={customTheme}

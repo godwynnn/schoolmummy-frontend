@@ -96,7 +96,7 @@ function TeacherItem({ teacher }) {
               className="flex items-center gap-2"
               onClick={() =>
                 navigate(
-                  `/business/schools/teacher/profile/${school.id}/${teacher.user.id}`
+                  `/business/schools/${school.id}/teacher/profile/${teacher.user.id}`
                 )
               }
             >

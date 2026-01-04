@@ -29,7 +29,7 @@ function MyJobs() {
     <div>
       <div className="md:p-3 p-2">
         <p className="text-sm text-gray-600">My Jobs</p>
-      </div>
+
       {jobs != null ? (
         jobs?.length > 0 ? (
           <div>
@@ -60,6 +60,7 @@ function MyJobs() {
       ) : (
         <CircularLoading />
       )}
+      </div>
     </div>
   );
 }

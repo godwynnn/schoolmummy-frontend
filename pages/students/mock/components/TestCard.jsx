@@ -10,7 +10,7 @@ export default function TestCard({ test }) {
       <div className="flex items-center space-x-3 mb-3">
         {/* <test.icon className="w-8 h-8 text-teal-500" /> */}
         <h3 className="text-lg font-semibold text-teal-700">
-         Test ID: #{test.id}
+         Test ID: #{test.id.slice(0,10)}
         </h3>
       </div>
       {/* <p className="text-gray-600"><strong>Subject:</strong> {test.subject.name}</p>
