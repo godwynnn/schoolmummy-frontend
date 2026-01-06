@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import { useModalContext } from "../contexts/ModalContext";
 import { useClassroomContext } from "../contexts/sms/schools/ClassroomsContext";
 import { useSchoolsContext } from "../contexts/sms/schools/SchoolsContext";
-import AddSchool from "../pages/school/AddSchool";
+import AddSchool from "../pages/sms/AddSchool";
 import MockForm from "../pages/students/mock/components/MockForm";
 import CreateClassroom from "../pages/teacher/classroom/CreateClassroom";
 import CircularLoading from "./CircularLoading";

@@ -1,9 +1,9 @@
 import {
-  Tab,
-  TabPanel,
-  Tabs,
-  TabsBody,
-  TabsHeader,
+    Tab,
+    TabPanel,
+    Tabs,
+    TabsBody,
+    TabsHeader,
 } from "@material-tailwind/react";
 import { File, MessageCircle, Users2 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -13,7 +13,7 @@ import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../../components/CircularLoading";
 import { useUserContext } from "../../../contexts/UserContext";
 import { submitRequest } from "../../../utils/submitRequest";
-import ChatContainer from "../../school/components/ChatContainer";
+import ChatContainer from "../../sms/components/ChatContainer";
 import Participants from "../components/Participants";
 import TeacherClassDropdown from "../components/TeacherClassDropdown";
 import TeacherAssignmentsList from "../school/assignment/TeacherAssignmentsList";

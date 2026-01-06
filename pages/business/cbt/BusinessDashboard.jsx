@@ -3,7 +3,7 @@ import CircularLoading from "../../../components/CircularLoading";
 import { useClassroomContext } from "../../../contexts/sms/schools/ClassroomsContext";
 import { useSchoolsContext } from "../../../contexts/sms/schools/SchoolsContext";
 import { useUserContext } from "../../../contexts/UserContext";
-import SchoolCard from "../../school/components/SchoolCard";
+import SchoolCard from "../../sms/components/SchoolCard";
 import ClassroomCard from "../../teacher/classroom/components/ClassRoomCard";
 
 export default function BusinessDashboard() {
