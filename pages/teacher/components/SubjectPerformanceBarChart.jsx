@@ -16,7 +16,7 @@ export default function SubjectPerformanceBarChart({ data, pdfMode = false }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="text-[22px] font-bold text-[#181112] dark:text-white">
+      <h2 className="text-[22px] font-bold text-[#181112] :text-white">
         Subject Performance
       </h2>
       <div

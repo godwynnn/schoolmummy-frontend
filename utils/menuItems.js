@@ -27,7 +27,7 @@ export const menuItems = (group) => {
       { title: "Attendance", icon: Footprints, to: "/attendance" },
       { title: "Community", icon: MessagesSquare, to: "/community" },
       { title: "Games for kids", icon: Gamepad2, to: "/games" },
-      { title: "Jobs", icon: Briefcase, to: "/job/market" },
+      { title: "Jobs", icon: Briefcase, to: "/job" },
       { title: "Feedback", icon: MessageCircle, to: "/feedback" },
 
     ];

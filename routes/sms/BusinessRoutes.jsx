@@ -22,7 +22,6 @@ import AssignSchool from "../../pages/school/AssignSchool";
 import AssignStudentCampus from "../../pages/school/AssignStudentCampus";
 import AssignStudentClass from "../../pages/school/AssignStudentClass";
 import AssignSubject from "../../pages/school/AssignSubject";
-import BusinessMain from "../../pages/school/BusinessMain";
 import Campus from "../../pages/school/campus";
 import Campuses from "../../pages/school/Campuses";
 import CampusIdCards from "../../pages/school/CampusIdCards";
@@ -52,6 +51,7 @@ import { SessionsManager } from "../../pages/school/SessionsManager";
 import SetCampusLocation from "../../pages/school/SetCampusLocation";
 import SetSchoolLocation from "../../pages/school/SetSchoolLocation";
 import SetUpSchool from "../../pages/school/SetupSchool";
+import SMSMain from "../../pages/school/SMSMain";
 import Student from "../../pages/school/Student";
 import StudentReport from "../../pages/school/StudentReport";
 import { Subjects } from "../../pages/school/Subjects";
@@ -66,7 +66,7 @@ export default (
       path="/"
       element={<Authenticator element={<MainLayoutWrapper />} />}
     >
-      <Route path="/sms" element={<BusinessMain />} />
+      <Route path="/sms" element={<SMSMain />} />
       <Route path="sms">
         <Route path="schools">
           <Route index element={<Schools />} />

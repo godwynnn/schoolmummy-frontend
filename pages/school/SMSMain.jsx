@@ -5,12 +5,7 @@ import {
   TabsBody,
   TabsHeader,
 } from "@material-tailwind/react";
-import {
-  ChartColumn,
-  ChevronRight,
-  School2,
-  X
-} from "lucide-react";
+import { ChartColumn, ChevronRight, School2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
@@ -19,7 +14,7 @@ import { useUserContext } from "../../contexts/UserContext";
 import Dashboard from "./Dashboard";
 import Schools from "./Schools";
 
-export default function BusinessMain() {
+export default function SMSMain() {
   const { classrooms } = useClassroomContext();
   const { user } = useUserContext();
   const { ref, width } = useResizeObserver();
@@ -49,7 +44,6 @@ export default function BusinessMain() {
         icon: School2,
         content: <Schools />,
       },
-     
     ],
     []
   );
@@ -92,11 +86,13 @@ export default function BusinessMain() {
           <div className="flex items-center gap-2">
             <span
               onClick={() => setIsMenuOpen(true)}
-              className="hover:bg-gray-300 cursor-pointer lg:hidden h-9 bg-gray-200 flex items-center justify-center p-0 w-9 rounded-full"
+              className="hover:bg-teal-200 cursor-pointer lg:hidden h-9 bg-teal-100 flex items-center justify-center p-0 w-9 rounded-full"
             >
-              <ChevronRight size={20} strokeWidth={2} />
+              <ChevronRight size={20} strokeWidth={3} color="teal" />
             </span>
-            <p className="font-medium text-gray-600 truncate">School Management</p>
+            <p className="font-medium text-gray-600 truncate">
+              School Management
+            </p>
           </div>
         </div>
 
@@ -132,9 +128,9 @@ export default function BusinessMain() {
               <div className="flex items-center justify-center md:hidden mb-5">
                 <span
                   onClick={() => setIsMenuOpen(false)}
-                  className="hover:bg-gray-300 cursor-pointer lg:hidden h-9 bg-gray-200 flex items-center justify-center p-0 w-9 rounded-full"
+                  className="hover:bg-teal-200 cursor-pointer lg:hidden h-9 bg-teal-100 flex items-center justify-center p-0 w-9 rounded-full"
                 >
-                  <X size={20} strokeWidth={2} />
+                  <X size={20} strokeWidth={3} color="teal" />
                 </span>
               </div>
               {tools.map(({ label, value, icon: Icon }) => (

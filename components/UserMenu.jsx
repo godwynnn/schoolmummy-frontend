@@ -1,5 +1,5 @@
-import { Popover, PopoverButton, Transition } from "@headlessui/react";
-import { CreditCard, LogOut, User2, UserStar } from "lucide-react";
+import { Popover, PopoverButton, PopoverPanel, Transition } from "@headlessui/react";
+import { CreditCard, LogOut, Stars, User2, UserStar } from "lucide-react";
 import { Fragment } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -39,12 +39,13 @@ export default function UserMenu() {
   };
 
   const userMenuItems = [
+      { title: "Upgrade plan", icon: Stars, to: "/account/choose-plan" },
     {
       title: "Professional Profile",
       icon: UserStar,
       to: "/profile/professional",
     },
-    { title: "Account", icon: User2, to: "/account/profile" },
+    { title: "Account", icon: User2, to: "/account" },
     { title: "Billing", icon: CreditCard, to: "/account/billing" },
   ];
 
@@ -103,19 +104,19 @@ export default function UserMenu() {
                     leaveFrom="opacity-100 translate-y-0"
                     leaveTo="opacity-0 translate-y-1"
                   >
-                    <Popover.Panel
+                    <PopoverPanel
                       className="
                         absolute bottom-full left-0 mb-2
                         z-50 w-[230px] p-2
                       "
                     >
-                      <div className="rounded-2xl border border-gray-300 bg-white shadow-xl overflow-hidden">
+                      <div className="rounded-2xl border border-gray-300 bg-white shadow-xl overflow-hidden p-1">
                         <ul>
                           {userMenuItems.map((item, index) => (
                             <li key={index}>
                               <Link
                                 to={item.to}
-                                className="flex items-center gap-4 px-5 py-2 border-b text-sm text-gray-900 border-gray-200 hover:bg-gray-100"
+                                className="flex items-center gap-4 px-3 py-2 rounded-xl text-sm text-gray-900 border-gray-200 hover:bg-gray-100"
                               >
                                 <item.icon
                                   size={16}
@@ -129,7 +130,8 @@ export default function UserMenu() {
                           <li>
                             <button
                               onClick={logOutUser}
-                              className="w-full text-left text-sm flex items-center gap-4 px-5 py-2 border-t border-gray-200 hover:bg-gray-100  text-gray-900"
+                              className="w-full text-left text-sm rounded-xl cursor-pointer flex items-center gap-4 px-3 py-2 border-gray-200 hover:bg-gray-100
+                                text-gray-900"
                             >
                               <LogOut size={16} className="text-gray-600" />
                               Log out
@@ -137,13 +139,13 @@ export default function UserMenu() {
                           </li>
                         </ul>
 
-                        <div className="mt-5 flex justify-center gap-1 text-xs p-2 bg-blue-50 rounded-3xl">
+                        {/* <div className="mt-5 flex justify-center gap-1 text-xs p-2 bg-blue-50 rounded-3xl">
                           <Link to="/privacy">Privacy Policy</Link>
                           <span>|</span>
                           <Link to="/terms">Terms of Service</Link>
-                        </div>
+                        </div> */}
                       </div>
-                    </Popover.Panel>
+                    </PopoverPanel>
                   </Transition>
                 </>
               )}

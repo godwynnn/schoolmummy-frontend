@@ -10,7 +10,7 @@ export default function Dashboard() {
   // useEffect(()=>{
   //   getSchools()
   // },[])
-  document.title = "Business Dashboard - SchoolMummy";
+  document.title = "SMS Dashboard - SchoolMummy";
   return (
     <div className="">
         <div className="">

@@ -41,12 +41,12 @@ export default function TestDetails({
 
 function Stat({ label, value, Icon }) {
   return (
-    <div class="flex flex-col gap-2 rounded-xl bg-background-light dark:bg-gray-900 border border-gray-100 dark:border-gray-800 p-3 items-center text-center shadow-sm">
+    <div class="flex flex-col gap-2 rounded-xl bg-background-light :bg-gray-900 border border-gray-100 :border-gray-800 p-3 items-center text-center shadow-sm">
       <div class="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-1">
         {<Icon color={'teal'} />}
       </div>
       <div class="flex flex-col">
-        <h2 class="text-text-main dark:text-white text-base font-bold leading-tight">
+        <h2 class="text-text-main :text-white text-base font-bold leading-tight">
           {value}
         </h2>
         <span class="text-xs text-text-secondary font-medium">{label}</span>

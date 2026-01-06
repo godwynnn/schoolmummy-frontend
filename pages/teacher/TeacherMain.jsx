@@ -97,12 +97,12 @@ export default function TeacherMain() {
         {/* ============================ HEADER ============================ */}
         <div className="h-14 shrink-0 border-b border-gray-200 bg-white flex items-center justify-between px-3">
           <div className="flex items-center gap-2">
-            <span
-              onClick={() => setIsMenuOpen(true)}
-              className="hover:bg-gray-300 cursor-pointer lg:hidden h-9 bg-gray-200 flex items-center justify-center p-0 w-9 rounded-full"
-            >
-              <ChevronRight size={20} strokeWidth={2} />
-            </span>
+           <span
+                         onClick={() => setIsMenuOpen(true)}
+                         className="hover:bg-teal-200 cursor-pointer lg:hidden h-9 bg-teal-100 flex items-center justify-center p-0 w-9 rounded-full"
+                       >
+                         <ChevronRight size={20} strokeWidth={3} color="teal"/>
+                       </span>
             <p className="font-medium text-gray-600 truncate">Teacher Workspace</p>
           </div>
         </div>
@@ -137,12 +137,12 @@ export default function TeacherMain() {
     }  `}
             >
               <div className="flex items-center justify-center md:hidden mb-5">
-                <span
-                  onClick={() => setIsMenuOpen(false)}
-                  className="hover:bg-gray-300 cursor-pointer lg:hidden h-9 bg-gray-200 flex items-center justify-center p-0 w-9 rounded-full"
-                >
-                  <X size={20} strokeWidth={2} />
-                </span>
+              <span
+              onClick={() => setIsMenuOpen(false)}
+              className="hover:bg-teal-200 cursor-pointer lg:hidden h-9 bg-teal-100 flex items-center justify-center p-0 w-9 rounded-full"
+            >
+              <X size={20} strokeWidth={3} color="teal"/>
+            </span>
               </div>
               {tools.map(({ label, value, icon: Icon }) => (
                 <Tab

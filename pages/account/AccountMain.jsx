@@ -1,0 +1,201 @@
+import {
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
+} from "@material-tailwind/react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  CreditCard,
+  DiamondPlus,
+  UserCog2
+} from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import useResizeObserver from "use-resize-observer";
+import { useClassroomContext } from "../../contexts/sms/schools/ClassroomsContext";
+import { useUserContext } from "../../contexts/UserContext";
+import Billing from "./billing/Billing";
+import Upgrade from "./billing/Upgrade";
+import Profile from "./profile/Profile";
+
+export default function AccountMain() {
+  const { classrooms } = useClassroomContext();
+  const { user } = useUserContext();
+  const { ref, width } = useResizeObserver();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const sidebarRef = useRef(null);
+
+  const queryParams = new URLSearchParams(location.search);
+  const tabFromUrl = queryParams.get("tab");
+
+  const [activeTab, setActiveTab] = useState(tabFromUrl || "overview");
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  /* ----------------------------- Tabs Config ----------------------------- */
+  const tools = useMemo(
+    () => [
+      {
+        label: "Profile",
+        value: "profile",
+        icon: UserCog2,
+        content: <Profile />,
+      },
+      {
+        label: "Billing",
+        value: "billing",
+        icon: CreditCard,
+        content: <Billing />,
+      },
+      {
+        label: "Upgrade",
+        value: "upgrade",
+        icon: DiamondPlus,
+        content: <Upgrade />,
+      },
+     
+    ],
+    []
+  );
+
+  /* ----------------------------- URL Sync ----------------------------- */
+  useEffect(() => {
+    if (tabFromUrl) {
+      setActiveTab(tabFromUrl);
+    } else {
+      setActiveTab("overview");
+    }
+  }, [tabFromUrl]);
+
+  const handleTabChange = (value) => {
+    setActiveTab(value);
+    navigate(`?tab=${value}`, { replace: false });
+  };
+
+  /* -------------------- Close menu on outside click -------------------- */
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const handleOutside = (e) => {
+      if (sidebarRef.current && !sidebarRef.current.contains(e.target)) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, [isMenuOpen]);
+
+  document.title = `Teacher Workspace - SchoolMummy`;
+
+  return (
+    <div className="flex flex-col  overflow-hidden" ref={ref}>
+      <div className="fixed" style={{ width: width }}>
+        {/* ============================ HEADER ============================ */}
+        <div className="h-12 shrink-0 border-b border-gray-200 bg-white flex items-center justify-between px-3">
+          <div className="flex items-center gap-2">
+            <span
+              onClick={() => setIsMenuOpen(true)}
+              className="hover:bg-teal-200 cursor-pointer lg:hidden h-9 bg-teal-100 flex items-center justify-center p-0 w-9 rounded-full"
+            >
+              <ChevronRight size={20} strokeWidth={3} color="teal"/>
+            </span>
+            <p className="font-medium text-gray-600 truncate">Account</p>
+          </div>
+        </div>
+
+        {/* ============================ BACKDROP ============================ */}
+        {isMenuOpen && (
+          <div
+            className="fixed inset-0 bg-black/30 z-20 md:hidden"
+            onClick={() => setIsMenuOpen(false)}
+          />
+        )}
+
+        {/* ============================ BODY ============================ */}
+        <Tabs
+          value={activeTab}
+          onChange={handleTabChange}
+          animate={false}
+          orientation="vertical"
+          className="flex flex-1 overflow-hidden"
+        >
+          {/* ============================ SIDEBAR ============================ */}
+
+          <div className=" md:w-22 overflow-x-hidden">
+            <TabsHeader
+              ref={sidebarRef}
+              indicatorProps={{ className: "hidden" }}
+              className={`bg-white border-r border-gray-200 gap-1 w-22 rounded-none
+    z-30 overflow-y-auto  h-[calc(100vh-4rem)]
+    md:h-[calc(100vh-7.5rem)]
+    transform transition-transform duration-300 top-16 md:top-auto ease-in-out fixed  ${
+      isMenuOpen ? "translate-x-0 " : "-translate-x-full md:translate-x-0"
+    }  `}
+            >
+              <div className="flex items-center justify-center md:hidden mb-5">
+                <span
+                  onClick={() => setIsMenuOpen(false)}
+                  className="hover:bg-teal-200 cursor-pointer lg:hidden h-9 bg-teal-100 flex items-center justify-center p-0 w-9 rounded-full"
+                >
+                  <ChevronLeft size={20} strokeWidth={3} color="teal"/>
+                </span>
+              </div>
+              {tools.map(({ label, value, icon: Icon }) => (
+                <Tab
+                  key={value}
+                  value={value}
+                  onClick={() => {
+                    handleTabChange(value);
+                    setIsMenuOpen(false);
+                  }}
+                  className="p-0 group relative h-auto"
+                >
+                  <div
+                    className={`
+                    flex flex-col items-center justify-center p-2
+                     w-18 rounded-lg cursor-pointer
+                    ${
+                      activeTab === value
+                        ? "bg-gray-200 text-teal-600"
+                        : "text-gray-500 hover:bg-gray-200"
+                    }
+                  `}
+                  >
+                    <Icon
+                      size={15}
+                      className={`${
+                        activeTab === value
+                          ? "text-teal-600"
+                          : "group-hover:text-teal-600"
+                      }`}
+                    />
+                    <span className="text-[10px] mt-0.5">{label}</span>
+                  </div>
+                </Tab>
+              ))}
+            </TabsHeader>
+          </div>
+
+          {/* ============================ CONTENT ============================ */}
+
+          <TabsBody className="flex-1 overflow-y-auto" animate={false}>
+            {tools.map(({ value, content }) => (
+              <TabPanel
+                key={value}
+                value={value}
+                className="overflow-y-auto p-2  h-[calc(100vh-7.5rem)]"
+              >
+                {content}
+              </TabPanel>
+            ))}
+          </TabsBody>
+        </Tabs>
+      </div>
+    </div>
+  );
+}

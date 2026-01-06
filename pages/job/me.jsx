@@ -16,7 +16,7 @@ export default function Me() {
         applications.length > 0 ? (
           <Applications applications={applications} jobs={jobs} />
         ) : (
-          "No jobs here"
+          "No applications here."
         )
       ) : (
         <CircularLoading />

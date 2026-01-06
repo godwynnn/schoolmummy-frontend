@@ -67,7 +67,7 @@ export default function MarkAttendance() {
       const campus = cp?.campus;
       const school = cp?.school;
 
-      if (!campus || campusMap.has(campus.id)) return;
+      if (!campus.id || campusMap.has(campus.id)) return;
 
       campusMap.set(campus.id, {
         id: campus.id,

@@ -9,6 +9,7 @@ import {
   Building2,
   CalendarDays,
   ChartColumn,
+  ChevronRight,
   FileQuestion,
   Footprints,
   GitBranch,
@@ -19,15 +20,10 @@ import {
   School2,
   Settings,
   Users,
-  UserStar
+  UserStar,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  useLocation,
-  useNavigate,
-  useOutletContext
-} from "react-router-dom";
-
+import { useLocation, useNavigate, useOutletContext } from "react-router-dom";
 
 import useResizeObserver from "use-resize-observer";
 import { AcademicCycleManager } from "./AcademicCycleManager";
@@ -47,7 +43,7 @@ import { TestTypes } from "./TestTypes";
 
 function School() {
   const { school, getSchool } = useOutletContext();
-  const {ref, width} = useResizeObserver()
+  const { ref, width } = useResizeObserver();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -55,10 +51,10 @@ function School() {
 
   const queryParams = new URLSearchParams(location.search);
   const tabFromUrl = queryParams.get("tab");
-  
-  const [activeTab, setActiveTab] = useState(tabFromUrl || 'overview');
+
+  const [activeTab, setActiveTab] = useState(tabFromUrl || "overview");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  
+
   /* ----------------------------- Tabs Config ----------------------------- */
   const tools = useMemo(
     () => [
@@ -66,7 +62,7 @@ function School() {
         label: "Overview",
         value: "overview",
         icon: ChartColumn,
-        content: <SchoolOverview school={school} getSchool={getSchool}/>,
+        content: <SchoolOverview school={school} getSchool={getSchool} />,
       },
       {
         label: "Students",
@@ -182,44 +178,43 @@ function School() {
 
   return (
     <div className="flex flex-col  overflow-hidden" ref={ref}>
-      <div className="fixed" style={{width:width}} >
-
-      {/* ============================ HEADER ============================ */}
-      <div className="h-14 shrink-0 border-b border-gray-200 bg-white flex items-center justify-between px-3">
-        <div className="flex items-center gap-2">
-          <button
-            className="md:hidden p-2 rounded-lg hover:bg-gray-100"
-            onClick={() => setIsMenuOpen(true)}
-          >
-            <Settings size={18} />
-          </button>
-          <p className="font-medium text-sm truncate">{school?.name}</p>
+      <div className="fixed" style={{ width: width }}>
+        {/* ============================ HEADER ============================ */}
+        <div className="h-14 shrink-0 border-b border-gray-200 bg-white flex items-center justify-between px-3">
+          <div className="flex items-center gap-2">
+            <span
+              onClick={() => setIsMenuOpen(true)}
+              className="hover:bg-teal-200 cursor-pointer lg:hidden h-9 bg-teal-100 flex items-center justify-center p-0 w-9 rounded-full"
+            >
+              <ChevronRight size={20} strokeWidth={3} color="teal" />
+            </span>
+            <p className="font-medium text-sm truncate">{school?.name}</p>
+          </div>
         </div>
-      </div>
 
-      {/* ============================ BACKDROP ============================ */}
-      {isMenuOpen && (
-        <div
-          className="fixed inset-0 bg-black/30 z-20 md:hidden"
-          onClick={() => setIsMenuOpen(false)}
-        />
-      )}
+        {/* ============================ BACKDROP ============================ */}
+        {isMenuOpen && (
+          <div
+            className="fixed inset-0 bg-black/30 z-20 md:hidden"
+            onClick={() => setIsMenuOpen(false)}
+          />
+        )}
 
-      {/* ============================ BODY ============================ */}
-      <Tabs
-        value={activeTab}
-        onChange={handleTabChange}
-        animate= {false}
-        orientation="vertical"
-        className="flex flex-1 overflow-hidden"
-      >
-        {/* ============================ SIDEBAR ============================ */}
+        {/* ============================ BODY ============================ */}
+        <Tabs
+          value={activeTab}
+          onChange={handleTabChange}
+          animate={false}
+          orientation="vertical"
+          className="flex flex-1 overflow-hidden"
+        >
+          {/* ============================ SIDEBAR ============================ */}
 
-        <div className=" md:w-28 overflow-x-hidden">
-          <TabsHeader
-            ref={sidebarRef}
-            indicatorProps={{ className: "hidden" }}
-            className={`
+          <div className=" md:w-28 overflow-x-hidden">
+            <TabsHeader
+              ref={sidebarRef}
+              indicatorProps={{ className: "hidden" }}
+              className={`
             bg-white border-r border-gray-200 gap-1 w-28 rounded-none
            z-30 overflow-y-auto
             h-[calc(100vh-7.5rem)]
@@ -230,8 +225,7 @@ function School() {
                 : "-translate-x-full md:translate-x-0"
             }
           `}
-          >
-            
+            >
               {tools.map(({ label, value, icon: Icon }) => (
                 <Tab
                   key={value}
@@ -261,27 +255,27 @@ function School() {
                           : "group-hover:text-teal-600"
                       }`}
                     />
-                    <span className="text-[10px] mt-0.5">
-                      {label}
-                    </span>
-
+                    <span className="text-[10px] mt-0.5">{label}</span>
                   </div>
                 </Tab>
               ))}
-           
-          </TabsHeader>
-        </div>
+            </TabsHeader>
+          </div>
 
-        {/* ============================ CONTENT ============================ */}
-       
-        <TabsBody className="flex-1 overflow-y-auto" animate={false}>
-          {tools.map(({ value, content }) => (
-            <TabPanel key={value} value={value} className="overflow-y-auto p-2  h-[calc(100vh-7.5rem)]">
-              {content}
-            </TabPanel>
-          ))}
-        </TabsBody>
-      </Tabs>
+          {/* ============================ CONTENT ============================ */}
+
+          <TabsBody className="flex-1 overflow-y-auto" animate={false}>
+            {tools.map(({ value, content }) => (
+              <TabPanel
+                key={value}
+                value={value}
+                className="overflow-y-auto p-2  h-[calc(100vh-7.5rem)]"
+              >
+                {content}
+              </TabPanel>
+            ))}
+          </TabsBody>
+        </Tabs>
       </div>
     </div>
   );

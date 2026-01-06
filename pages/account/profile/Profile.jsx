@@ -6,10 +6,11 @@ function Profile() {
   const { user } = useUserContext();
 
   return (
-    <div className="relative container">
-      <div className="">
-        <span className="text-2xl font-semibold">My Profile</span>
-      </div>
+    <div className="">
+        <div className="">
+          <p className="text-sm font-semibold">My personal profile</p>
+        </div>
+
 
       {user ? (
         <div className="mt-5">
