@@ -1,5 +1,5 @@
 import { Popover, PopoverButton, Transition } from "@headlessui/react";
-import { CreditCard, LogOut, Settings, UserStar } from "lucide-react";
+import { CreditCard, LogOut, User2, UserStar } from "lucide-react";
 import { Fragment } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -44,7 +44,7 @@ export default function UserMenu() {
       icon: UserStar,
       to: "/profile/professional",
     },
-    { title: "Account", icon: Settings, to: "/account/profile" },
+    { title: "Account", icon: User2, to: "/account/profile" },
     { title: "Billing", icon: CreditCard, to: "/account/billing" },
   ];
 
@@ -119,7 +119,7 @@ export default function UserMenu() {
                               >
                                 <item.icon
                                   size={16}
-                                  className="text-gray-500"
+                                  className="text-gray-600"
                                 />
                                 {item.title}
                               </Link>
@@ -129,10 +129,10 @@ export default function UserMenu() {
                           <li>
                             <button
                               onClick={logOutUser}
-                              className="w-full text-left text-sm flex items-center gap-4 px-5 py-2 border-t border-gray-200 hover:bg-gray-100 text-red-700"
+                              className="w-full text-left text-sm flex items-center gap-4 px-5 py-2 border-t border-gray-200 hover:bg-gray-100  text-gray-900"
                             >
-                              <LogOut size={16} />
-                              Logout
+                              <LogOut size={16} className="text-gray-600" />
+                              Log out
                             </button>
                           </li>
                         </ul>
