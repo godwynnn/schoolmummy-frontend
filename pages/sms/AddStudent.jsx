@@ -28,26 +28,6 @@ function AddStudent({ school, campus, getSchool }) {
     campus: campus?.id,
   });
 
-  // useEffect(() => {
-  //   if (schools) {
-  //     setSchool((_) =>
-  //       schools.find((profile) => profile?.id == schoolId)
-  //     );
-  //   }
-  // }, [school, schools]);
-
-  // useEffect(() => {
-  //   if (school) {
-  //     setCampus(
-  //       (_) => school.campuses?.filter((campus) => campus.id == campusId)[0]
-  //     );
-  //     setAddStudentForm((current) => ({
-  //       ...current,
-  //       campus: campus?.id,
-  //     }));
-  //   }
-  // }, [school, schools, campus, campusId]);
-
   const navigate = useNavigate();
 
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
@@ -114,16 +94,7 @@ function AddStudent({ school, campus, getSchool }) {
               </PopoverPanel>
             </Popover>
           </div>
-          <div
-            className=" w-full rounded-2xl flex-col flex items-center flex-1"
-            // style={{
-            //   maxWidth: "550px",
-            // }}
-          >
-            {/* <p className="text-center text-2xl font-semibold mt-5">
-              Add Student
-            </p> */}
-
+          <div className=" w-full rounded-2xl flex-col flex items-center flex-1">
             <div className="w-full">
               <AddEditStudentForm
                 school={school}
@@ -147,9 +118,9 @@ function AddStudent({ school, campus, getSchool }) {
       ]}
       used={school.student_school_profiles?.length}
     />
-  )
-  :
-  <CircularLoading />
+  ) : (
+    <CircularLoading />
+  );
 }
 
 export default AddStudent;
