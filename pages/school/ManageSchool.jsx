@@ -15,7 +15,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import ClickableCard from "../../components/ClickableCard";
-import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
+import { useSchoolsContext } from "../../contexts/sms/schools/schoolsContext";
 
 export default function ManageSchool() {
   const { schools } = useSchoolsContext();
@@ -35,77 +35,77 @@ export default function ManageSchool() {
       title: "Teachers",
       color: "border-green-200",
       icon: Users,
-      url: `/business/schools/${schoolId}/teachers`,
+      url: `/sms/schools/${schoolId}/teachers`,
       desc: "Teachers manager - add and remove classes",
     },
     {
       title: `${school?.academic_class_name || 'Classes'}`,
       color: "border-green-200",
       icon: School,
-      url: `/business/schools/${schoolId}/manage/${school?.academic_class_name}`,
+      url: `/sms/schools/${schoolId}/manage/${school?.academic_class_name}`,
       desc: `${school?.academic_class_name || 'Class'} manager - add and remove ${school?.academic_class_name || 'classes'} `,
     },
     {
       title: 'Faculties',
       color: "border-green-200",
       icon: GraduationCap,
-      url: `/business/schools/${schoolId}/manage/faculties`,
+      url: `/sms/schools/${schoolId}/manage/faculties`,
       desc: "Faculties manager - add and remove faculties",
     },
     {
       title: 'Departments',
       color: "border-green-200",
       icon: GitBranch,
-      url: `/business/schools/${schoolId}/manage/departments`,
+      url: `/sms/schools/${schoolId}/manage/departments`,
       desc: "Departments manager - add and remove departments",
     },
     {
       title: "Subjects",
       color: "border-purple-200",
       icon: NotebookText,
-      url: `/business/schools/${schoolId}/subjects`,
+      url: `/sms/schools/${schoolId}/subjects`,
       desc: "Subjects manager - add and remove subjects",
     },
     {
       title: "Sessions",
       color: "border-purple-200",
       icon: CalendarDays,
-      url: `/business/schools/${schoolId}/sessions`,
+      url: `/sms/schools/${schoolId}/sessions`,
       desc: "Sessions manager - add and remove session",
     },
     {
       title: "Academic Cycle",
       color: "border-purple-200",
       icon: History,
-      url: `/business/schools/${schoolId}/academic-cycles`,
+      url: `/sms/schools/${schoolId}/academic-cycles`,
       desc: "Academic cycles manager - add and remove terms/semesters",
     },
     {
       title: "Campuses",
       color: "border-purple-200",
       icon: Building2,
-      url: `/business/schools/${schoolId}/campuses`,
+      url: `/sms/schools/${schoolId}/campuses`,
       desc: "Campuses manager - add and remove campuses, etc",
     },
     {
       title: "Test Types",
       color: "border-purple-200",
       icon: FileQuestion,
-      url: `/business/schools/${schoolId}/tests`,
+      url: `/sms/schools/${schoolId}/tests`,
       desc: "Tests manager - add and remove test types like tests, exams etc",
     },
     {
       title: "ID Cards",
       color: "border-purple-200",
       icon: IdCard,
-      url: `/business/schools/${schoolId}/manage/cards`,
+      url: `/sms/schools/${schoolId}/manage/cards`,
       desc:"ID manager - View and download teacher and student ID cards"
     },
     {
       title: "Profile",
       color: "border-gray-200",
       icon: Settings,
-      url: `/business/schools/${schoolId}/profile`,
+      url: `/sms/schools/${schoolId}/profile`,
       desc: "Change school profile and other settings",
     },
   ];

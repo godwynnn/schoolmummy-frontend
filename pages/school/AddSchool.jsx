@@ -3,10 +3,10 @@ import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import PageUpgradeWrapper from "../../components/PageUpgradeWrapper";
-import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
 import { usePlanContext } from "../../contexts/PlanContext";
+import { useSchoolsContext } from "../../contexts/sms/schools/schoolsContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
@@ -38,7 +38,7 @@ function AddSchool({setSchools}) {
           toast.success("School added")
           setSchools(response.profiles);
           setModalStatus(false);
-          navigate(`/business/schools/${response.school.id}`)
+          navigate(`/sms/schools/${response.school.id}`)
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

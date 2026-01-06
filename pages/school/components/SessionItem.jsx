@@ -1,8 +1,8 @@
 import { DeleteOutline } from "@mui/icons-material";
 import { IconButton } from "@mui/material";
 import CustomBadge from "../../../components/CustomBadge";
-import { useSchoolsContext } from "../../../contexts/business/schools/schoolsContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { useSchoolsContext } from "../../../contexts/sms/schools/schoolsContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";

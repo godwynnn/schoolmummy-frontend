@@ -82,7 +82,7 @@ function AddStudent({ school, campus, getSchool }) {
           setModalStatus({});
           getSchool();
           // navigate(
-          //   `/business/schools/${school?.id}/student/profile/${response.student_school_profile.id}`
+          //   `/sms/schools/${school?.id}/student/profile/${response.student_school_profile.id}`
           // );
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

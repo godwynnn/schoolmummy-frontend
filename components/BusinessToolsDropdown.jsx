@@ -1,9 +1,9 @@
 import { Dropdown } from "flowbite-react";
 import { Calculator, Plus, School2, Users2 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useClassroomContext } from "../contexts/business/schools/ClassroomsContext";
-import { useSchoolsContext } from "../contexts/business/schools/SchoolsContext";
 import { useModalContext } from "../contexts/ModalContext";
+import { useClassroomContext } from "../contexts/sms/schools/ClassroomsContext";
+import { useSchoolsContext } from "../contexts/sms/schools/SchoolsContext";
 import AddSchool from "../pages/school/AddSchool";
 import MockForm from "../pages/students/mock/components/MockForm";
 import CreateClassroom from "../pages/teacher/classroom/CreateClassroom";
@@ -70,7 +70,7 @@ export default function BusinessToolsDropdown() {
       className="rounded-xl"
       label={
         <span className="hover:bg-gray-300 cursor-pointer h-9 bg-gray-200 flex items-center justify-center p-0 w-9 rounded-full">
-          <Plus size={20} className="text-gray-800 cursor-pointer" />
+          <Plus size={20} className="cursor-pointer" strokeWidth={3} />
         </span>
       }
       arrowIcon={false}
@@ -88,7 +88,7 @@ export default function BusinessToolsDropdown() {
                       <li key={school.id}>
                         <Link
                           onClick={close}
-                          to={`/business/schools/${school.id}`}
+                          to={`/sms/schools/${school.id}`}
                           className="flex-row hover:bg-gray-100 p-2 gap-3 flex items-center rounded-xl"
                         >
                           <span className="">
@@ -110,7 +110,7 @@ export default function BusinessToolsDropdown() {
               <div className="flex justify-end">
                 <Link
                   className="text-xs hover:underline hover:text-teal-600"
-                  to={"/business/schools"}
+                  to={"/sms/schools"}
                 >
                   See all
                 </Link>

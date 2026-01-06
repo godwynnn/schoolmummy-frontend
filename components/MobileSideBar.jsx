@@ -1,6 +1,6 @@
-import { Bars3Icon } from "@heroicons/react/24/outline";
 import Box from "@mui/material/Box";
 import SwipeableDrawer from "@mui/material/SwipeableDrawer";
+import { Menu } from "lucide-react";
 import * as React from "react";
 import SideNav from "./Sidenav";
 
@@ -26,7 +26,7 @@ export default function MobileSideBar({ menuItems }) {
 
   const list = (anchor) => (
     <Box
-      sx={{ width: anchor === "top" || anchor === "bottom" ? "auto" : 250 }}
+      sx={{ width: anchor === "top" || anchor === "bottom" ? "auto" : 300 }}
       role="presentation"
       onClick={toggleDrawer(anchor, false)}
       onKeyDown={toggleDrawer(anchor, false)}
@@ -36,20 +36,22 @@ export default function MobileSideBar({ menuItems }) {
   );
 
   return (
-    <div className="">
+    <div className="lg:hidden ">
       <React.Fragment key={"left"}>
-        <Bars3Icon
-          onClick={toggleDrawer("left", true)}
-          className="cursor-pointer lg:hidden"
-          color="black"
-          width={25}
-        />
+        <span   onClick={toggleDrawer("left", true)} className="hover:bg-gray-300 cursor-pointer h-9 bg-gray-200 flex items-center justify-center p-0 w-9 rounded-full">
+          <Menu
+          
+            color="black"
+            size={20}
+            strokeWidth={3}
+          />
+        </span>
         <SwipeableDrawer
           anchor={"left"}
           open={state["left"]}
           onClose={toggleDrawer("left", false)}
           onOpen={toggleDrawer("left", true)}
-          className="md:hidden"
+          className="md:hidden w-72"
         >
           {list("left")}
         </SwipeableDrawer>

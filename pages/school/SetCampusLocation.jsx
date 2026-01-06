@@ -5,7 +5,7 @@ import Button from "../../components/Button";
 import InfoCard from "../../components/InfoCard";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
+import { useSchoolsContext } from "../../contexts/sms/schools/schoolsContext";
 import { GEOAPIFY_KEY } from "../../utils/env";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
@@ -134,7 +134,7 @@ function SetCampusLocation() {
         setIsLoading(false);
         toastMessage("success", "Campus Location updated successfully");
         setSchools(() => response.profiles);
-        navigate(`/business/schools/${schoolId}/manage/campus/${campusId}`);
+        navigate(`/sms/schools/${schoolId}/manage/campus/${campusId}`);
       },
       onError: (error) => {
         setIsLoading(false);

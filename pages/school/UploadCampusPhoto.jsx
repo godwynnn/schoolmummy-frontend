@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Button from "../../components/Button";
 import InputFileUpload from "../../components/InputFileUpload";
-import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useSchoolsContext } from "../../contexts/sms/schools/schoolsContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
@@ -35,7 +35,7 @@ function UploadCampusPhoto() {
       onSuccess: (response) => {
         toastMessage("success", "Photo uploaded successfully");
         setSchools(() => response.profiles);
-        navigate(`/business/schools/campus/${state.school_id}/${state.campus_id}`);
+        navigate(`/sms/schools/campus/${state.school_id}/${state.campus_id}`);
       },
       onError: (response) => {
         toastMessage("error", response?.error || "Upload failed");

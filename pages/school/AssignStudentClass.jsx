@@ -88,7 +88,7 @@ export default function AssignStudentClass() {
         if (response["status"] == "success") {
           toast.success("Class assigned successfully");
           // setSchool((current) => response.profile);
-         navigate(`/business/schools/${schoolId}/student/profile/${studentSchoolProfile.user.id}`)
+         navigate(`/sms/schools/${schoolId}/student/profile/${studentSchoolProfile.user.id}`)
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

@@ -1,57 +1,49 @@
-import {
-    BuildingOfficeIcon,
-} from "@heroicons/react/24/outline";
 import CircularLoading from "../../components/CircularLoading";
-import OverviewCard from "../../components/OverviewCard";
-import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
+import { useSchoolsContext } from "../../contexts/sms/schools/SchoolsContext";
+import { useUserContext } from "../../contexts/UserContext";
+import SchoolCard from "./components/SchoolCard";
 
-function Dashboard() {
+export default function Dashboard() {
   const { schools } = useSchoolsContext();
+  const {user} = useUserContext()
 
   // useEffect(()=>{
   //   getSchools()
   // },[])
-document.title = 'Dashboard - SchoolMummy'
+  document.title = "Business Dashboard - SchoolMummy";
   return (
-    <div className="md:p-5 p-3">
-      <div className="">
-        <span className="text-2xl font-semibold">
-          Dashboard
-        </span>
-      </div>
-      <div className="mt-10">
-
-      {schools != null ? schools && (
-            <div className="flex flex-wrap flex-row gap-5 w-full">
-          <OverviewCard
-            title={"Schools"}
-            Icon={BuildingOfficeIcon}
-            number={schools.length}
-          />
+    <div className="">
+        <div className="">
+          <p className="text-sm font-semibold">Overview</p>
         </div>
-      ) : (
-        <CircularLoading />
-      )}
+
+      <div className="border p-2 mt-10 border-neutral-200 rounded-xl ">
+        <div className=" flex justify-between">
+          <span className="rounded-lg p-1  px-3 font-medium text-xs">
+            Your Schools
+          </span>
+         
+        </div>
+        
+        <div className="mt-10 w-full">
+          {schools != null ? schools.length ? (
+            <div className="grid md:grid-cols-2 gap-2">
+              <>
+                {schools.slice(0,2)?.map((school, index) => (
+                  <SchoolCard key={school.id} school={school} />
+                ))}
+              </>
+            </div>
+          ): 
+            <div className="text-sm">
+              <p>You have not created nor joined any school yet</p>
+            </div>
+          : (
+            <CircularLoading />
+          )}
+        </div>
       </div>
-            {/* <div className="border p-5 mt-10 border-neutral-200 rounded-xl ">
-              <div className=" flex justify-between">
-                <span className="text-lg rounded-full p-1 bg-blue-50 px-3 font-semibold">
-                  For You
-                </span>
-                <Link to={"/for-you"} className="text-black hover:bg-gray-100 px-2 rounded-full text-sm p-1">
-                  See all
-                </Link>
-              </div>
-              <div className="mt-10 flex flex-col items-center">
-                <div className="flex flex-col gap-2 w-full items-center">
-                  {teacherProfiles?.invitations?.slice(0,4).map((invitation, _) => (
-                    <InvitationCard invitation={invitation} />
-                  ))}
-                </div>
-              </div>
-            </div> */}
+
     </div>
   );
 }
-
-export default Dashboard;

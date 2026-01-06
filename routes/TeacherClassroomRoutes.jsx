@@ -10,7 +10,7 @@ import Classrooms from "../pages/teacher/classroom/Classrooms";
 import CreateClassroom from "../pages/teacher/classroom/CreateClassroom";
 import CreateTopic from "../pages/teacher/classroom/CreateTopic";
 import ManageLessons from "../pages/teacher/classroom/lesson/ManageLessons";
-import CBTRoutes from "./business/CBTRoutes";
+import CBTRoutes from "./sms/CBTRoutes";
 
 export default (
   <Route>

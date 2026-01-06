@@ -5,7 +5,7 @@ import CircularLoading from "../../../components/CircularLoading";
 import NotFound from "../../../components/NotFound";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useUserContext } from "../../../contexts/UserContext";
-import { useSchoolsContext } from "../../../contexts/business/schools/schoolsContext";
+import { useSchoolsContext } from "../../../contexts/sms/schools/schoolsContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 

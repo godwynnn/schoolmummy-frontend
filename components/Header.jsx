@@ -1,6 +1,5 @@
 import BusinessToolsDropdown from "./BusinessToolsDropdown";
 import MobileSideBar from "./MobileSideBar";
-import UserAccountMenu from "./UserAccountMenu";
 export default function Header({
   menuItems,
   userAccountMenuItems,
@@ -17,6 +16,7 @@ export default function Header({
           {!hideSideBar && (
             <MobileSideBar menuTitle={menuTitle} menuItems={menuItems} />
           )}
+         
           <div className=" rounded-full text-xs p-1 text-gray-200 px-2 bg-black">
             BETA
           </div>
@@ -33,7 +33,7 @@ export default function Header({
           </div> */}
           <BusinessToolsDropdown />
 
-          <UserAccountMenu menuItems={userAccountMenuItems} />
+          {/* <UserAccountMenu menuItems={userAccountMenuItems} /> */}
         </div>
       </div>
     </div>

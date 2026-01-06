@@ -1,7 +1,7 @@
 import "react-toastify/dist/ReactToastify.css";
-import { CampusesContextProvider } from "../contexts/business/schools/CampusesContext";
-import { ClassesContextProvider } from "../contexts/business/schools/ClassesContext";
-import { SchoolsContextProvider } from "../contexts/business/schools/schoolsContext";
+import { CampusesContextProvider } from "../contexts/sms/schools/CampusesContext";
+import { ClassesContextProvider } from "../contexts/sms/schools/ClassesContext";
+import { SchoolsContextProvider } from "../contexts/sms/schools/schoolsContext";
 import AdminJobLayout from "./AdminJobLayout";
 
 function AdminLayoutWrapper() {

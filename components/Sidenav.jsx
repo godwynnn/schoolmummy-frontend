@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
 import SideMenu from "./SideMenu";
+import UserMenu from "./UserMenu";
 
 function SideNav({ menuItems, menuHeader, otherComponents }) {
   return (
     <>
-      <div className="w-full md:border-r px-2 md:border-r-neutral-100 h-screen justify-items-center flex flex-col">
+      <div className="w-full md:border-r px-2 pb-20 md:pb-0 md:border-r-neutral-100 h-screen justify-items-center flex flex-col relative">
         <div className="pt-4 px-1">
           <Link
             to={"/"}
@@ -19,7 +20,9 @@ function SideNav({ menuItems, menuHeader, otherComponents }) {
           <SideMenu menuItems={menuItems} />
         </div>
         {otherComponents && <div className="mt-5">{otherComponents}</div>}
-      </div>
+          
+        <UserMenu />
+             </div>
     </>
   );
 }

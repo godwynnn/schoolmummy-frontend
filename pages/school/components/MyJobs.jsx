@@ -27,7 +27,7 @@ function MyJobs() {
     <div>
       <div className="md:p-5 p-3">
         <Button
-          to={"/job/business/schools/create"}
+          to={"/job/sms/schools/create"}
           text={"Create Job"}
           icon={<AddOutlined fontSize="small" />}
         />

@@ -1,21 +1,20 @@
-import React from "react";
 import { Route, useNavigate } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
 import CBTWrapper from "../layouts/CBTWrapper";
-import CbtHome from "../pages/business/cbt/CBTHome";
 import PageNotFound from "../pages/PageNotFound";
-import TestForm from "../pages/business/cbt/components/TestForm";
-import TestList from "../pages/business/cbt/components/TestList";
-import StartTest from "../pages/business/cbt/components/StartTest";
-import RegisterCompetition from "../pages/business/cbt/components/RegisterCompetition";
-import OrganizationManagement from "../pages/business/cbt/components/OrganizationManagement";
-import CreatorTestDetails from "../pages/business/cbt/CreatorTestDetails";
-import CompetitionQuestions from "../pages/business/cbt/components/CompetitionQuestions";
-import CompetitionsList from "../pages/business/cbt/components/CompetitionList";
-import CreateTestPage from "../pages/business/cbt/CreateTestPage";
-import CreateClassTest from "../pages/business/cbt/CreateClassTest";
-import CreateCompetitionTest from "../pages/business/cbt/CreateCompetitionTest";
-import PreviewTest from "../pages/business/cbt/PreviewTest";
+import CbtHome from "../pages/sms/cbt/CBTHome";
+import CompetitionsList from "../pages/sms/cbt/components/CompetitionList";
+import CompetitionQuestions from "../pages/sms/cbt/components/CompetitionQuestions";
+import OrganizationManagement from "../pages/sms/cbt/components/OrganizationManagement";
+import RegisterCompetition from "../pages/sms/cbt/components/RegisterCompetition";
+import StartTest from "../pages/sms/cbt/components/StartTest";
+import TestForm from "../pages/sms/cbt/components/TestForm";
+import TestList from "../pages/sms/cbt/components/TestList";
+import CreateClassTest from "../pages/sms/cbt/CreateClassTest";
+import CreateCompetitionTest from "../pages/sms/cbt/CreateCompetitionTest";
+import CreateTestPage from "../pages/sms/cbt/CreateTestPage";
+import CreatorTestDetails from "../pages/sms/cbt/CreatorTestDetails";
+import PreviewTest from "../pages/sms/cbt/PreviewTest";
 
 
 // ✅ Inline wrapper so navigation works inside routes

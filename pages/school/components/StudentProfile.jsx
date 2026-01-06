@@ -31,7 +31,7 @@ function StudentProfile({ studentProfile }) {
         if (response["status"] == "success") {
           getSchool()
           toast.success("Student removed");
-          navigate(`/business/schools/${studentProfile.school.id}?tab=students`);
+          navigate(`/sms/schools/${studentProfile.school.id}?tab=students`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -90,7 +90,7 @@ function StudentProfile({ studentProfile }) {
           {studentProfile.is_admin_created && (
             <div>
               <Button
-                to={`/business/schools/${studentProfile.school.id}/student/profile/edit/${studentProfile.user.id}`}
+                to={`/sms/schools/${studentProfile.school.id}/student/profile/edit/${studentProfile.user.id}`}
                 text={"Edit Student Profile"}
               />
             </div>
@@ -110,7 +110,7 @@ function StudentProfile({ studentProfile }) {
               </div>
               <div>
                 <Button
-                  to={`/business/schools/${studentProfile.school.id}/student/${studentProfile.user.id}/assign-campus`}
+                  to={`/sms/schools/${studentProfile.school.id}/student/${studentProfile.user.id}/assign-campus`}
                   text={"Assign campus"}
                 />
               </div>
@@ -122,7 +122,7 @@ function StudentProfile({ studentProfile }) {
               </div>
               <div>
                 <Button
-                  to={`/business/schools/${studentProfile.school.id}/student/${studentProfile.user.id}/assign-class`}
+                  to={`/sms/schools/${studentProfile.school.id}/student/${studentProfile.user.id}/assign-class`}
                   text={"Assign class"}
                 />
               </div>

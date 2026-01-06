@@ -12,7 +12,7 @@ function Reports() {
   }, [reports]);
   return (
     <>
-      <div className="p-2">
+      <div className="">
         <div className="">
           <p className="text-sm font-semibold">My Reports</p>
         </div>

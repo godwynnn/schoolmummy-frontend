@@ -1,12 +1,11 @@
 // routes/MainRoutes.jsx
 import { Route } from "react-router-dom";
 import Authenticator from "../../layouts/Authenticator";
-import { BusinessLayoutWrapper } from "../../layouts/BusinessLayoutWrapper";
 import TeacherClassRoomLayout from "../../layouts/ClassroomLayout";
 import MarkAttendance from "../../pages/attendance/MarkAttendance";
 
 import AdminSchoolHOC from "../../HOCS/AdminSchoolHOC";
-import BusinessDashboard from "../../pages/business/cbt/BusinessDashboard";
+import { MainLayoutWrapper } from "../../layouts/MainLayoutWrapper";
 import ComingSoon from "../../pages/ComingSoon";
 import CompetitionComingSoon from "../../pages/competition/ComingSoon";
 import FeedbackForm from "../../pages/FeedbackForm";
@@ -23,6 +22,7 @@ import AssignSchool from "../../pages/school/AssignSchool";
 import AssignStudentCampus from "../../pages/school/AssignStudentCampus";
 import AssignStudentClass from "../../pages/school/AssignStudentClass";
 import AssignSubject from "../../pages/school/AssignSubject";
+import BusinessMain from "../../pages/school/BusinessMain";
 import Campus from "../../pages/school/campus";
 import Campuses from "../../pages/school/Campuses";
 import CampusIdCards from "../../pages/school/CampusIdCards";
@@ -64,10 +64,10 @@ export default (
   <>
     <Route
       path="/"
-      element={<Authenticator element={<BusinessLayoutWrapper />} />}
+      element={<Authenticator element={<MainLayoutWrapper />} />}
     >
-      <Route path="/business-dashboard" element={<BusinessDashboard />} />
-      <Route path="business">
+      <Route path="/sms" element={<BusinessMain />} />
+      <Route path="sms">
         <Route path="schools">
           <Route index element={<Schools />} />
           <Route path="add" element={<AddSchool />} />
@@ -144,7 +144,7 @@ export default (
                 <Route path="edit/:id" element={<EditSchool />} />
                 <Route path=":sid/manage/cards/" element={<SchoolIdCards />} />
                 <Route
-                  path="assign/business/schools/:tid"
+                  path="assign/sms/schools/:tid"
                   element={<AssignSchool />}
                 />
                 <Route path="invite-teacher" element={<InviteTeacher />} />

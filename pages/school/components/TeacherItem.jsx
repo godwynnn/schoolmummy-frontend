@@ -52,7 +52,7 @@ function TeacherItem({ teacher }) {
           className="flex items-center cursor-pointer flex-1  py-2 p-3"
           onClick={() =>
             navigate(
-              `/business/schools/${school.id}/teacher/profile/${teacher.user.id}`
+              `/sms/schools/${school.id}/teacher/profile/${teacher.user.id}`
             )
           }
         >
@@ -96,7 +96,7 @@ function TeacherItem({ teacher }) {
               className="flex items-center gap-2"
               onClick={() =>
                 navigate(
-                  `/business/schools/${school.id}/teacher/profile/${teacher.user.id}`
+                  `/sms/schools/${school.id}/teacher/profile/${teacher.user.id}`
                 )
               }
             >

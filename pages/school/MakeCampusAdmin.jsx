@@ -3,9 +3,9 @@ import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import CustomSelect from "../../components/CustomSelect";
-import { UseCampusesContext } from "../../contexts/business/schools/CampusesContext";
-import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
+import { UseCampusesContext } from "../../contexts/sms/schools/CampusesContext";
+import { useSchoolsContext } from "../../contexts/sms/schools/schoolsContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { ENDPOINT } from "../../utils/env";
 import { POST } from "../../utils/request";
@@ -111,7 +111,7 @@ function MakeCampusAdmin() {
           toastMessage("success", "Admin Privilege changed successfully");
           setSchools((current) => response.profiles);
           navigate(
-            `/business/schools/teacher/profile/${schoolId}/${teacherId}`
+            `/sms/schools/teacher/profile/${schoolId}/${teacherId}`
           );
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

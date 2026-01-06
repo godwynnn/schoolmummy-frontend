@@ -76,7 +76,7 @@ function EditStudent() {
           toast.success("Profile edited");
           getSchool();
           navigate(
-            `/business/schools/${school.id}/student/profile/${studentProfile.user.id}`
+            `/sms/schools/${school.id}/student/profile/${studentProfile.user.id}`
           );
         } else if (response.error) {
           toast.error(response["error"]);

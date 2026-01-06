@@ -21,7 +21,7 @@ function Campuses({ school }) {
             element={
               <Button
                 text={"Add campus"}
-                to={`/business/schools/add-campus/${school?.id}`}
+                to={`/sms/schools/add-campus/${school?.id}`}
               />
             }
           />
@@ -41,7 +41,7 @@ function Campuses({ school }) {
         <div>No campus added</div>
         <Button
           text={"Add campus"}
-          to={`/business/schools/add-campus/${school.id}`}
+          to={`/sms/schools/add-campus/${school.id}`}
           className={"mt-5"}
         />
       </div>

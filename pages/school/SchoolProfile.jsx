@@ -3,10 +3,10 @@ import toast from "react-hot-toast";
 import { useNavigate, useOutletContext } from "react-router-dom";
 import Button from "../../components/Button";
 import InfoCard from "../../components/InfoCard";
-import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
+import { useSchoolsContext } from "../../contexts/sms/schools/schoolsContext";
 import { ENDPOINT } from "../../utils/env";
 import { submitRequest } from "../../utils/submitRequest";
 import EditSchool from "./EditSchool";
@@ -34,7 +34,7 @@ export default function SchoolProfile() {
         if (response["status"] == "success") {
           toast.success("School removed");
           setSchools(response.profiles)
-          navigate(`/business/schools`);
+          navigate(`/sms/schools`);
         } else if (response["status"] == "error") {
           toast.error(response["error"]);
         }

@@ -3,8 +3,8 @@ import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useDashboardContext } from "../../contexts/business/schools/DashboardContext";
-import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
+import { useDashboardContext } from "../../contexts/sms/schools/DashboardContext";
+import { useSchoolsContext } from "../../contexts/sms/schools/schoolsContext";
 import { GET, POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 

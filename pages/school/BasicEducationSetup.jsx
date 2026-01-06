@@ -200,7 +200,7 @@ function BasicEducationSetup() {
         if (response["status"] == "success") {
          toast.success("Settings saved")
           getSchool();
-          navigate(`/business/schools/${school.id}`);
+          navigate(`/sms/schools/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }

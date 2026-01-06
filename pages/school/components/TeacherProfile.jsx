@@ -72,7 +72,7 @@ function TeacherProfile({ teacherSchoolProfile }) {
             message: "Teacher removed",
           }));
           getSchool();
-          navigate(`/business/schools/${school.id}`);
+          navigate(`/sms/schools/${school.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -143,7 +143,7 @@ function TeacherProfile({ teacherSchoolProfile }) {
               {schools.length > 1 && (
                 <Button
                   icon={<ArrowForwardOutlined />}
-                  to={`/assign/business/schools/${teacher.user.id}`}
+                  to={`/assign/sms/schools/${teacher.user.id}`}
                   text={`${
                     school ? "Transfer to another School" : "Assign School"
                   }`}
@@ -172,7 +172,7 @@ function TeacherProfile({ teacherSchoolProfile }) {
               </div>
               <div className={"py-1 mt-5"}>
                 <Button
-                  to={`/business/schools/assign/campus/${school?.id}/${teacher.user.id}`}
+                  to={`/sms/schools/assign/campus/${school?.id}/${teacher.user.id}`}
                   text={`${
                     teacherCampusProfiles?.length > 0
                       ? "Change campus"
@@ -299,7 +299,7 @@ function TeacherProfile({ teacherSchoolProfile }) {
               {teacherCampusProfiles?.length ? (
                 <div className={"py-1 mt-5"}>
                   <Button
-                    to={`/business/schools/make-campus-school/${school.id}/${teacher.user.id}`}
+                    to={`/sms/schools/make-campus-school/${school.id}/${teacher.user.id}`}
                     text={`${
                       teacherAdminCampuses?.length > 0
                         ? "Change Admin privilege"

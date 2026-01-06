@@ -119,7 +119,7 @@ function AssignCampus() {
           toastMessage("success", "Campus assigned successfully");
           setSchool((current) => response.profile);
           navigate(
-            `/business/schools/assign/class/${schoolId}/${teacherSchoolProfile.user.id}`
+            `/sms/schools/assign/class/${schoolId}/${teacherSchoolProfile.user.id}`
           );
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

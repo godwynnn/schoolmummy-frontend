@@ -7,7 +7,7 @@ function ReportItem({ report, studentProfile }) {
       report_id=""
     >
       <Link
-        to={`/business/schools/${studentProfile.school.id}/student/${studentProfile.user.id}/report/${report.id}`}
+        to={`/sms/schools/${studentProfile.school.id}/student/${studentProfile.user.id}/report/${report.id}`}
         className="block
              py-1 px-3"
       >

@@ -1,5 +1,5 @@
 import RequestCard from "../../components/RequestCard";
-import { useDashboardContext } from "../../contexts/business/schools/DashboardContext";
+import { useDashboardContext } from "../../contexts/sms/schools/DashboardContext";
 
 function ForYou() {
   const { dashboard } = useDashboardContext();

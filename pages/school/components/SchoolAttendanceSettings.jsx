@@ -19,7 +19,7 @@ export default function SchoolAttendanceSettings({ school }) {
       </p>
       <div className="mt-3">
         <Button
-          to={`/business/schools/${school.id}/set-location`}
+          to={`/sms/schools/${school.id}/set-location`}
           text="Update Location"
         />
       </div>

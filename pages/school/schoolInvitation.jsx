@@ -4,7 +4,7 @@ import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useUserContext } from "../../contexts/UserContext";
-import { useSchoolsContext } from "../../contexts/business/schools/schoolsContext";
+import { useSchoolsContext } from "../../contexts/sms/schools/schoolsContext";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 
@@ -52,7 +52,7 @@ export default function SchoolInvitation() {
         setSchools(response.profiles);
 
         if (response.is_accepted) {
-          navigate(`/business/schools/${invitation.school.id}`);
+          navigate(`/sms/schools/${invitation.school.id}`);
         } else {
           navigate(`/dashboard`);
         }
