@@ -90,7 +90,7 @@ function VerifyEmail() {
       .then((response) => {
         if (response.status === "success") {
           toastMessage("success", "Code resent successfully");
-          setTimer(60); // start 1-minute countdown
+          setTimer(30); // start 1-minute countdown
         } else if (response.error) {
           toastMessage("error", response.error);
         }

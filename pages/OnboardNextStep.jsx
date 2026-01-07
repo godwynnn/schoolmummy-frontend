@@ -1,5 +1,4 @@
 import { ArrowRight, ClipboardList, School, User, Users } from "lucide-react";
-import { toast } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import CircularLoading from "../components/CircularLoading";
 import { useModalContext } from "../contexts/ModalContext";
@@ -29,7 +28,7 @@ export default function OnboardNextStep() {
 
       },
       onError: () => {
-        toast.error("Unable to update onboarding status");
+        // toast.error("Unable to update onboarding status");
       },
     });
   };
@@ -41,10 +40,10 @@ export default function OnboardNextStep() {
       <div className="px-6 py-10">
         {/* Header */}
         <div className="mb-10">
-          <h1 className="text-4xl font-extrabold text-gray-900 dark:text-white mb-3">
+          <h1 className="text-4xl font-extrabold text-gray-900  mb-3">
             Welcome, {user?.first_name}!, What would you like to do first?
           </h1>
-          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl">
+          <p className="text-lg text-gray-600  max-w-2xl">
             Choose the action that best matches why you signed up. You can
             complete the others anytime from your dashboard.
           </p>
@@ -113,7 +112,9 @@ export default function OnboardNextStep() {
         {/* Skip */}
         <div className="mt-10 flex justify-center">
           <button
-            onClick={() => handleAction("skipped", "/dashboard")}
+            onClick={() =>{ handleAction("skipped")
+                navigate('/')
+            }}
             className="text-sm font-medium text-gray-500 hover:text-teal-600 transition-colors"
           >
             Skip for now
@@ -139,8 +140,8 @@ function ActionCard({ icon, title, description, onClick, primary = false }) {
         cursor-pointer rounded-2xl border p-6 transition-all bg-white
         ${
           primary
-            ? "border-teal-500 bg-teal-50 dark:bg-teal-950/30 shadow-lg"
-            : "border-gray-200 dark:border-gray-800 hover:border-teal-400"
+            ? "border-teal-500 bg-teal-50  shadow-lg"
+            : "border-gray-200 hover:border-teal-400"
         }
         hover:shadow-md
       `}
@@ -151,18 +152,18 @@ function ActionCard({ icon, title, description, onClick, primary = false }) {
           ${
             primary
               ? "bg-teal-600 text-white"
-              : "bg-teal-100 text-teal-700 dark:bg-teal-900/40"
+              : "bg-teal-100 text-teal-700 "
           }
         `}
       >
         {icon}
       </div>
 
-      <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
+      <h3 className="text-lg font-bold text-gray-900  mb-2">
         {title}
       </h3>
 
-      <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
+      <p className="text-sm text-gray-600  mb-6">
         {description}
       </p>
 

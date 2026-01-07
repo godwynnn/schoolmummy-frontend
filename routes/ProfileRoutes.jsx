@@ -16,10 +16,10 @@ import ComingSoon from "../pages/ComingSoon";
 import PageNotFound from "../pages/PageNotFound";
 
 const ProfileRoutes = (
-  <Route path="/" element={<Authenticator />}>
+  <Route path="/" element={<Authenticator element={<MainLayoutWrapper />}/>}>
     {/* <Route path="welcome" element={<OnboardNextStep />} /> */}
 
-    <Route path="/" element={<MainLayoutWrapper />}>
+   
       <Route path="p/:username" element={<ProfessionalProfile />} />
       <Route path="/profile">
         <Route index element={<Profile />} />
@@ -34,7 +34,6 @@ const ProfileRoutes = (
         <Route path="email/set" element={<ProfileSetNewEmail />} />
         <Route path="comingsoon" element={<ComingSoon />} />
         <Route path="*" element={<PageNotFound />} />
-      </Route>
     </Route>
   </Route>
 );

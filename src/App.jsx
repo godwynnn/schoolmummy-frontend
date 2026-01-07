@@ -8,6 +8,7 @@ import ModalDialog from "../components/ModalDialog";
 import { useUserContext } from "../contexts/UserContext";
 import GeneralLayout from "../layouts/GeneralLayout";
 import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
+import Onboarding from "../layouts/Onboarding";
 import ComingSoon from "../pages/ComingSoon";
 import OnboardNextStep from "../pages/OnboardNextStep";
 import PageNotFound from "../pages/PageNotFound";
@@ -59,7 +60,7 @@ function App() {
       <div className="">
         <BrowserRouter>
           <Routes>
-            <Route path="/">
+            <Route path="/" element={<Onboarding />}>
               <Route path="comingsoon" element={<ComingSoon />} />
               <Route path="/" element={<GeneralLayout />}>
                 <Route path="privacy" element={<Privacy />} />
@@ -69,23 +70,23 @@ function App() {
               <Route path="/" element={<MainLayoutWrapper />}>
                 <Route path="*" element={<PageNotFound />} />
               </Route>
+              {AccountRoutes}
+              {BusinessRoutes}
+              {StudentClassroomRoutes}
+              {AdminJobRoutes}
+              {JobRoutes}
+              {CommunityRoutes}
+              {TeacherJobRoutes}
+              {DashboardRoutes}
+              {ProfileRoutes}
+              {GameRoutes}
+              {AuthRoutes}
+              {BaseRoutes}
+              {/* {AIRoutes} */}
+              {PaymentRoutes}
+              {StudentRoutes}
+              {TeacherRoutes}
             </Route>
-            {AccountRoutes}
-            {BusinessRoutes}
-            {StudentClassroomRoutes}
-            {AdminJobRoutes}
-            {JobRoutes}
-            {CommunityRoutes}
-            {TeacherJobRoutes}
-            {DashboardRoutes}
-            {ProfileRoutes}
-            {GameRoutes}
-            {AuthRoutes}
-            {BaseRoutes}
-            {/* {AIRoutes} */}
-            {PaymentRoutes}
-            {StudentRoutes}
-            {TeacherRoutes}
           </Routes>
 
           <ConfirmDialog />
