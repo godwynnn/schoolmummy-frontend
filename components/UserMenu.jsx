@@ -1,5 +1,5 @@
 import { Popover, PopoverButton, PopoverPanel, Transition } from "@headlessui/react";
-import { CreditCard, LogOut, Stars, User2, UserStar } from "lucide-react";
+import { LogOut, Stars, User2, UserStar } from "lucide-react";
 import { Fragment } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -46,7 +46,7 @@ export default function UserMenu() {
       to: "/profile/professional",
     },
     { title: "Account", icon: User2, to: "/account" },
-    { title: "Billing", icon: CreditCard, to: "/account/billing" },
+    // { title: "Billing", icon: CreditCard, to: "/account/billing" },
   ];
 
   if (user === null) return null;

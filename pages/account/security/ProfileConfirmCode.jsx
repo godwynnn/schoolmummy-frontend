@@ -58,7 +58,7 @@ function ProfileConfirmCode() {
       onSuccess: (response) => {
         if (response.status === "success") {
           toast.success("Code resent successfully");
-          setTimer(60); // start 1-minute countdown
+          setTimer(30); // start 1-minute countdown
         } else if (response.error) {
           toast.error(response.error);
         }

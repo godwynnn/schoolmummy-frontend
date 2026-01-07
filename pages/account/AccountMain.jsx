@@ -1,24 +1,17 @@
 import {
-    Tab,
-    TabPanel,
-    Tabs,
-    TabsBody,
-    TabsHeader,
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
-import {
-    ChevronLeft,
-    ChevronRight,
-    CreditCard,
-    DiamondPlus,
-    UserCog2
-} from "lucide-react";
+import { ChevronLeft, CreditCard, ListPlus, UserCog2 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import { useClassroomContext } from "../../contexts/sms/schools/ClassroomsContext";
 import { useUserContext } from "../../contexts/UserContext";
 import Billing from "./billing/Billing";
-import Upgrade from "./billing/Upgrade";
 import Profile from "./profile/Profile";
 
 export default function AccountMain() {
@@ -33,7 +26,7 @@ export default function AccountMain() {
   const queryParams = new URLSearchParams(location.search);
   const tabFromUrl = queryParams.get("tab");
 
-  const [activeTab, setActiveTab] = useState(tabFromUrl || "overview");
+  const [activeTab, setActiveTab] = useState(tabFromUrl || "profile");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   /* ----------------------------- Tabs Config ----------------------------- */
@@ -51,13 +44,6 @@ export default function AccountMain() {
         icon: CreditCard,
         content: <Billing />,
       },
-      {
-        label: "Upgrade",
-        value: "upgrade",
-        icon: DiamondPlus,
-        content: <Upgrade />,
-      },
-     
     ],
     []
   );
@@ -100,9 +86,9 @@ export default function AccountMain() {
           <div className="flex items-center gap-2">
             <span
               onClick={() => setIsMenuOpen(true)}
-              className="hover:bg-teal-200 cursor-pointer lg:hidden h-9 bg-teal-100 flex items-center justify-center p-0 w-9 rounded-full"
+              className="hover:bg-gray-200 cursor-pointer lg:hidden h-9 bg-gray-100 flex items-center justify-center p-0 w-9 rounded-full"
             >
-              <ChevronRight size={20} strokeWidth={3} />
+              <ListPlus size={20} strokeWidth={3} />
             </span>
             <p className="font-medium text-gray-600 truncate">Account</p>
           </div>
@@ -140,7 +126,7 @@ export default function AccountMain() {
               <div className="flex items-center justify-center md:hidden mb-5">
                 <span
                   onClick={() => setIsMenuOpen(false)}
-                  className="hover:bg-teal-200 cursor-pointer lg:hidden h-9 bg-teal-100 flex items-center justify-center p-0 w-9 rounded-full"
+                  className="hover:bg-gray-200 cursor-pointer lg:hidden h-9 bg-gray-100 flex items-center justify-center p-0 w-9 rounded-full"
                 >
                   <ChevronLeft size={20} strokeWidth={3} />
                 </span>

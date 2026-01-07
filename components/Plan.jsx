@@ -5,16 +5,17 @@ import {
   CircleOutlined,
 } from "@mui/icons-material";
 
-function Plan({children, planProp, selected, setSelected }) {
-
-
+function Plan({ children, currentPlan, planProp, selected, setSelected }) {
   return (
     <div
       className={`${
-        selected?.name ==planProp.name ? "lg:border-2 lg:border-blue-500" : ""
-      } p-7 bg-gray-50 rounded-3xl hover:cursor-pointer relative`}
+        currentPlan.name.toLowerCase() == planProp?.name.toLowerCase() ?
+        "opacity-50 hover:cursor-not-allowed" : 'hover:cursor-pointer '
+      } ${
+        selected?.name == planProp.name ? "lg:border-2 lg:border-blue-500" : ""
+      } p-7 bg-gray-50 rounded-3xl relative`}
       onClick={() => {
-        setSelected(() => planProp);
+       currentPlan.name.toLowerCase() == planProp?.name.toLowerCase() ? false: setSelected(() => planProp);
       }}
     >
       <div className="flex justify-between items-center">
@@ -60,7 +61,6 @@ function Plan({children, planProp, selected, setSelected }) {
             ))
           : false}
       </ul>
-     
     </div>
   );
 }

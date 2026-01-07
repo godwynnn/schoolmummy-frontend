@@ -1,5 +1,6 @@
 import { Route } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
+import GeneralLayout from "../layouts/GeneralLayout";
 import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import AccountMain from "../pages/account/AccountMain";
 import Billing from "../pages/account/billing/Billing";
@@ -15,25 +16,29 @@ import ComingSoon from "../pages/ComingSoon";
 import PageNotFound from "../pages/PageNotFound";
 
 const AccountRoutes = (
-  <Route
-    path="/account"
-    element={<Authenticator element={<MainLayoutWrapper />} />}
-  >
-      <Route index element={<AccountMain />} />
-    <Route path="upgrade" element={<Upgrade />} />
-    <Route path="choose-plan" element={<Upgrade />} />
-    <Route path="billing" element={<Billing />} />
-    <Route path="profile">
-      <Route path="comingsoon" element={<ComingSoon />} />
-      <Route path="edit" element={<EditProfile />} />
-      <Route path="password/change" element={<ChangePassword />} />
-      <Route path="upload-avatar" element={<UploadProfilePicture />} />
-      <Route path="email/change" element={<ChangeEmail />} />
-      <Route path="confirm-code" element={<ProfileConfirmCode />} />
-      <Route path="password/set" element={<ProfileSetNewPassword />} />
-      <Route path="email/set" element={<ProfileSetNewEmail />} />
+  <Route path="/account">
+    <Route
+     
+      element={<Authenticator element={<GeneralLayout />} />}
+    >
+      <Route path="choose-plan" element={<Upgrade />} />
     </Route>
-    <Route path="*" element={<PageNotFound />} />
+    <Route element={<Authenticator element={<MainLayoutWrapper />} />}>
+      <Route index element={<AccountMain />} />
+      <Route path="upgrade" element={<Upgrade />} />
+      <Route path="billing" element={<Billing />} />
+      <Route path="profile">
+        <Route path="comingsoon" element={<ComingSoon />} />
+        <Route path="edit" element={<EditProfile />} />
+        <Route path="password/change" element={<ChangePassword />} />
+        <Route path="upload-avatar" element={<UploadProfilePicture />} />
+        <Route path="email/change" element={<ChangeEmail />} />
+        <Route path="confirm-code" element={<ProfileConfirmCode />} />
+        <Route path="password/set" element={<ProfileSetNewPassword />} />
+        <Route path="email/set" element={<ProfileSetNewEmail />} />
+      </Route>
+      <Route path="*" element={<PageNotFound />} />
+    </Route>
   </Route>
 );
 
