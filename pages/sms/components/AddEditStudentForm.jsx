@@ -251,7 +251,7 @@ useEffect(() => {
     </div>
   )}
 
-  <div className="flex gap-3 mb-4">
+  <div className="flex flex-col md:flex-row gap-3 mb-4">
     {/* Open Camera Button */}
     <Button
       disabled={cameraOpen}

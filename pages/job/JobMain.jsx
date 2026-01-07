@@ -7,9 +7,9 @@ import {
 } from "@material-tailwind/react";
 import {
   ChevronLeft,
-  ChevronRight,
   FileClock,
   FilePlus2,
+  ListPlus,
   ListTodoIcon
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -100,9 +100,9 @@ export default function JobMain() {
           <div className="flex items-center gap-2">
             <span
               onClick={() => setIsMenuOpen(true)}
-              className="hover:bg-teal-200 cursor-pointer lg:hidden h-9 bg-teal-100 flex items-center justify-center p-0 w-9 rounded-full"
+              className="hover:bg-gray-200 cursor-pointer lg:hidden h-9 bg-gray-100 flex items-center justify-center p-0 w-9 rounded-full"
             >
-              <ChevronRight size={20} strokeWidth={3} color="teal"/>
+              <ListPlus size={20} strokeWidth={3} />
             </span>
             <p className="font-medium text-gray-600 truncate">Account</p>
           </div>
@@ -140,9 +140,9 @@ export default function JobMain() {
               <div className="flex items-center justify-center md:hidden mb-5">
                 <span
                   onClick={() => setIsMenuOpen(false)}
-                  className="hover:bg-teal-200 cursor-pointer lg:hidden h-9 bg-teal-100 flex items-center justify-center p-0 w-9 rounded-full"
+                  className="hover:bg-gray-200 cursor-pointer lg:hidden h-9 bg-gray-100 flex items-center justify-center p-0 w-9 rounded-full"
                 >
-                  <ChevronLeft size={20} strokeWidth={3} color="teal"/>
+                  <ChevronLeft size={20} strokeWidth={3} />
                 </span>
               </div>
               {tools.map(({ label, value, icon: Icon }) => (

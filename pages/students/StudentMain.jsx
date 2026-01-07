@@ -8,11 +8,11 @@ import {
 import {
   Calculator,
   ChartColumn,
-  ChevronRight,
+  ChevronLeft,
   FileBarChart2,
+  ListPlus,
   School2,
-  Users2,
-  X
+  Users2
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -116,9 +116,9 @@ export default function StudentMain() {
           <div className="flex items-center gap-2">
 <span
               onClick={() => setIsMenuOpen(true)}
-              className="hover:bg-teal-200 cursor-pointer lg:hidden h-9 bg-teal-100 flex items-center justify-center p-0 w-9 rounded-full"
+              className="hover:bg-gray-200 cursor-pointer lg:hidden h-9 bg-gray-200 flex items-center justify-center p-0 w-9 rounded-full"
             >
-              <ChevronRight size={20} strokeWidth={3} color="teal"/>
+              <ListPlus size={20} strokeWidth={3} />
             </span>
             <p className="font-medium text-gray-600 truncate">Student Area</p>
           </div>
@@ -156,9 +156,9 @@ export default function StudentMain() {
               <div className="flex items-center justify-center md:hidden mb-5">
                <span
               onClick={() => setIsMenuOpen(false)}
-              className="hover:bg-teal-200 cursor-pointer lg:hidden h-9 bg-teal-100 flex items-center justify-center p-0 w-9 rounded-full"
+              className="hover:bg-gray-200 cursor-pointer lg:hidden h-9 bg-gray-100 flex items-center justify-center p-0 w-9 rounded-full"
             >
-              <X size={20} strokeWidth={3} color="teal"/>
+              <ChevronLeft size={20} strokeWidth={3} />
             </span>
               </div>
               {tools.map(({ label, value, icon: Icon }) => (

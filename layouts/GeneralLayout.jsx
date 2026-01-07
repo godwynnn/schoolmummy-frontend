@@ -1,18 +1,21 @@
-import React, { useEffect } from "react";
-import { Outlet, useNavigate } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 
 function GeneralLayout() {
   return (
-    <div className="h-full bg-white p-10">
-          <img
-            alt="SchoolMummy"
-            src="/images/logo-full-h.png"
-            className="mx-auto h-10 w-auto"
-          />
-          <div className="mt-10">
+    <div className="min-h-screen bg-white">
+      <div className="bg-white items-center flex p-2">
+        <img
+          alt="SchoolMummy"
+          src="/images/logo-full-h.png"
+          className="h-8 w-auto"
+        />
+      </div>
+      <div className="bg-gray-200 flex flex-col items-center p-4">
+        <div className="md:max-w-3xl">
 
-          <Outlet></Outlet>
-          </div>
+        <Outlet></Outlet>
+        </div>
+      </div>
     </div>
   );
 }

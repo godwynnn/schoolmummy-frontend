@@ -277,7 +277,7 @@ export default function AssignmentDetails() {
                 size="sm"
                 pill
                 type="submit"
-                color="teal"
+                
                 disabled={loading || !form.text.trim()}
                 className={`mt-4 ${
                   loading ? "opacity-50 cursor-not-allowed" : "cursor-pointer"

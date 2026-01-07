@@ -1,16 +1,16 @@
 import {
-  Tab,
-  TabPanel,
-  Tabs,
-  TabsBody,
-  TabsHeader,
+    Tab,
+    TabPanel,
+    Tabs,
+    TabsBody,
+    TabsHeader,
 } from "@material-tailwind/react";
 import {
-  ChevronLeft,
-  ChevronRight,
-  CreditCard,
-  DiamondPlus,
-  UserCog2
+    ChevronLeft,
+    ChevronRight,
+    CreditCard,
+    DiamondPlus,
+    UserCog2
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -102,7 +102,7 @@ export default function AccountMain() {
               onClick={() => setIsMenuOpen(true)}
               className="hover:bg-teal-200 cursor-pointer lg:hidden h-9 bg-teal-100 flex items-center justify-center p-0 w-9 rounded-full"
             >
-              <ChevronRight size={20} strokeWidth={3} color="teal"/>
+              <ChevronRight size={20} strokeWidth={3} />
             </span>
             <p className="font-medium text-gray-600 truncate">Account</p>
           </div>
@@ -142,7 +142,7 @@ export default function AccountMain() {
                   onClick={() => setIsMenuOpen(false)}
                   className="hover:bg-teal-200 cursor-pointer lg:hidden h-9 bg-teal-100 flex items-center justify-center p-0 w-9 rounded-full"
                 >
-                  <ChevronLeft size={20} strokeWidth={3} color="teal"/>
+                  <ChevronLeft size={20} strokeWidth={3} />
                 </span>
               </div>
               {tools.map(({ label, value, icon: Icon }) => (

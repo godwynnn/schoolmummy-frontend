@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Button from "../../components/Button";
+import CircularLoading from "../../components/CircularLoading";
 import Input from "../../components/Input";
 import { useAnonymousUserContext } from "../../contexts/AnonymousUserContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
@@ -14,7 +15,7 @@ function Login() {
   const { user, setUser } = useUserContext();
   const { token, setToken } = useTokenContext();
   const { setAnonymousUser } = useAnonymousUserContext();
-    const { search } = useLocation();
+  const { search } = useLocation();
   const URLObject = new URLSearchParams(search);
   const next = URLObject.get("next");
   document.title = "Login - SchoolMummy";
@@ -23,7 +24,7 @@ function Login() {
       navigate(next || "/");
     }
   }, [user]);
-  
+
   const [loginForm, setLoginForm] = useState({
     password: "",
     email: "",
@@ -66,70 +67,78 @@ function Login() {
     });
   };
 
-  return (
-    <>
-      <h2 className="mt-10 text-center text-4xl font-semibold tracking-tight text-gray-900">
-        Sign in
-      </h2>
+  console.log(user);
 
-      <div className="mt-10 mx-auto w-full md:max-w-sm">
-        <form onSubmit={submitLogin} method="POST" className="space-y-3">
-          <div>
-            <Input
-              label={"Email/ID"}
-              id={"email"}
-              type={"text"}
-              name={"email"}
-              required={"1"}
-              value={loginForm.email}
-              onChange={(value) => {
-                setLoginForm((current) => ({
-                  ...current,
-                  email: value,
-                }));
-              }}
-            ></Input>
-          </div>
-          <div>
-            <Input
-              label={"Password"}
-              id={"password"}
-              type={"password"}
-              name={"password"}
-              required={"1"}
-              value={loginForm.password}
-              onChange={(value) => {
-                setLoginForm((current) => ({
-                  ...current,
-                  password: value,
-                }));
-              }}
-            ></Input>
-          </div>
+  return user != null ? (
+    !user ? (
+      <>
+        <h2 className="mt-10 text-center text-4xl font-semibold tracking-tight text-gray-900">
+          Sign in
+        </h2>
 
-          <div className="">
-            <Link
-              to={"/auth/forgot-password"}
-              className="text-teal-900 font-semibold text-sm hover:text-blue-950"
-            >
-              Forgot password
-            </Link>
-          </div>
-          <div className="flex justify-between flex-wrap">
+        <div className="mt-10 mx-auto w-full md:max-w-sm">
+          <form onSubmit={submitLogin} method="POST" className="space-y-3">
             <div>
-              <Button
-                type={"button"}
-                onClick={() => navigate("/auth/signup")}
-                variant="ghost"
-                text={"Create account"}
-              />
+              <Input
+                label={"Email/ID"}
+                id={"email"}
+                type={"text"}
+                name={"email"}
+                required={"1"}
+                value={loginForm.email}
+                onChange={(value) => {
+                  setLoginForm((current) => ({
+                    ...current,
+                    email: value,
+                  }));
+                }}
+              ></Input>
             </div>
             <div>
-              <Button  isLoading={isLoading} disabled={isLoading} type={"submit"} text={"Sign In"} />
+              <Input
+                label={"Password"}
+                id={"password"}
+                type={"password"}
+                name={"password"}
+                required={"1"}
+                value={loginForm.password}
+                onChange={(value) => {
+                  setLoginForm((current) => ({
+                    ...current,
+                    password: value,
+                  }));
+                }}
+              ></Input>
             </div>
-          </div>
-        </form>
-        {/* 
+
+            <div className="">
+              <Link
+                to={"/auth/forgot-password"}
+                className="text-teal-900 font-semibold text-sm hover:text-blue-950"
+              >
+                Forgot password
+              </Link>
+            </div>
+            <div className="flex justify-between flex-wrap">
+              <div>
+                <Button
+                  type={"button"}
+                  onClick={() => navigate("/auth/signup")}
+                  variant="ghost"
+                  text={"Create account"}
+                />
+              </div>
+              <div>
+                <Button
+                  isLoading={isLoading}
+                  disabled={isLoading}
+                  type={"submit"}
+                  text={"Sign In"}
+                />
+              </div>
+            </div>
+          </form>
+          {/* 
         <p className="mt-10 text-center text-sm/6 text-gray-500">
           Don't have an account?{" "}
           <Link
@@ -139,8 +148,13 @@ function Login() {
             Sign Up
           </Link>
         </p> */}
-      </div>
-    </>
+        </div>
+      </>
+    )
+    :
+    <CircularLoading />
+  ) : (
+    <CircularLoading />
   );
 }
 

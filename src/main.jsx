@@ -33,22 +33,22 @@ createRoot(document.getElementById("root")).render(
   <StrictMode>
     <Provider store={store}>
       <Persist>
-        <UserContextProvider>
-          <PlanContextProvider>
-            <TokenContextProvider>
-              <TestTypesContextProvider>
-                <SchoolsContextProvider>
-                  <StudentSchoolsContextProvider>
-                    <StudentMockTestsContextProvider>
-                      <DashboardContextProvider>
-                        <InvoicesContextProvider>
-                          <SubjectsContextProvider>
-                            <ClassesContextProvider>
-                              <SessionsContextProvider>
-                                <ConfirmContextProvider>
-                                  <SnackBarContextProvider>
-                                    <ModalContextProvider>
-                                      <LoadingContextProvider>
+        <LoadingContextProvider>
+          <UserContextProvider>
+            <PlanContextProvider>
+              <TokenContextProvider>
+                <TestTypesContextProvider>
+                  <SchoolsContextProvider>
+                    <StudentSchoolsContextProvider>
+                      <StudentMockTestsContextProvider>
+                        <DashboardContextProvider>
+                          <InvoicesContextProvider>
+                            <SubjectsContextProvider>
+                              <ClassesContextProvider>
+                                <SessionsContextProvider>
+                                  <ConfirmContextProvider>
+                                    <SnackBarContextProvider>
+                                      <ModalContextProvider>
                                         <NavContextProvider>
                                           <AIChatContextProvider>
                                             <ClassroomContextProvider>
@@ -67,22 +67,22 @@ createRoot(document.getElementById("root")).render(
                                             </ClassroomContextProvider>
                                           </AIChatContextProvider>
                                         </NavContextProvider>
-                                      </LoadingContextProvider>
-                                    </ModalContextProvider>
-                                  </SnackBarContextProvider>
-                                </ConfirmContextProvider>
-                              </SessionsContextProvider>
-                            </ClassesContextProvider>
-                          </SubjectsContextProvider>
-                        </InvoicesContextProvider>
-                      </DashboardContextProvider>
-                    </StudentMockTestsContextProvider>
-                  </StudentSchoolsContextProvider>
-                </SchoolsContextProvider>
-              </TestTypesContextProvider>
-            </TokenContextProvider>
-          </PlanContextProvider>
-        </UserContextProvider>
+                                      </ModalContextProvider>
+                                    </SnackBarContextProvider>
+                                  </ConfirmContextProvider>
+                                </SessionsContextProvider>
+                              </ClassesContextProvider>
+                            </SubjectsContextProvider>
+                          </InvoicesContextProvider>
+                        </DashboardContextProvider>
+                      </StudentMockTestsContextProvider>
+                    </StudentSchoolsContextProvider>
+                  </SchoolsContextProvider>
+                </TestTypesContextProvider>
+              </TokenContextProvider>
+            </PlanContextProvider>
+          </UserContextProvider>
+        </LoadingContextProvider>
       </Persist>
     </Provider>
   </StrictMode>

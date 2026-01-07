@@ -1,36 +1,57 @@
 import { useEffect } from "react";
-import { Outlet, useNavigate } from "react-router-dom";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useLoadingContext } from "../contexts/LoadingContext";
 import { useNavContext } from "../contexts/NavContext";
 import { useUserContext } from "../contexts/UserContext";
 import SplashScreen from "../pages/SplashScreen";
 
-function Onboarding() {
+function Onboarding({element}) {
   const navigate = useNavigate();
+  const location = useLocation();
+
   const { user } = useUserContext();
-  const { setIsLoading } = useLoadingContext();
+  const { setIsLoading, isLoading } = useLoadingContext();
   const { navProp, setNavProp } = useNavContext();
 
   useEffect(() => {
-    setIsLoading(() => true);
-    if (user == null) {
-      // return <SplashScreen />;
-    } else if (!user) {
-      setIsLoading(() => false);
-      navigate("auth/login");
-    } else {
-      setIsLoading(() => false);
-      if (!user.is_active) navigate("/verify_email");
-      else {
-        if (navProp?.next) {
-          navigate(navProp.next);
-          setNavProp(() => null);
-        }
-      }
+    // Still resolving auth state
+    if (user === null) {
+      setIsLoading(true);
+      return;
     }
+
+    // Not authenticated
+    if (!user) {
+      setIsLoading(false);
+      navigate("/auth/login");
+      return;
+    }
+
+    // Has NOT completed onboarding
+    if (!user.has_taken_onboard_next_step) {
+      setIsLoading(false);
+      navigate("/welcome");
+      return;
+    }
+
+    // Handle deferred navigation
+    if (navProp?.next) {
+      navigate(navProp.next);
+      setNavProp(null);
+      setIsLoading(false);
+      return;
+    }
+
+    setIsLoading(false);
   }, [user]);
 
-  return user != null ? <Outlet></Outlet> : <SplashScreen />;
+  /* ---------- RENDER ---------- */
+
+  if (isLoading || user === null) {
+    return <SplashScreen />;
+  }
+
+  return element || <Outlet />;
 }
 
 export default Onboarding;

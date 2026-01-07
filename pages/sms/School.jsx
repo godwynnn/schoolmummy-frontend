@@ -9,7 +9,7 @@ import {
   Building2,
   CalendarDays,
   ChartColumn,
-  ChevronRight,
+  ChevronLeft,
   FileQuestion,
   Footprints,
   GitBranch,
@@ -184,9 +184,9 @@ function School() {
           <div className="flex items-center gap-2">
             <span
               onClick={() => setIsMenuOpen(true)}
-              className="hover:bg-teal-200 cursor-pointer lg:hidden h-9 bg-teal-100 flex items-center justify-center p-0 w-9 rounded-full"
+              className="hover:bg-gray-200 cursor-pointer lg:hidden h-9 bg-gray-100 flex items-center justify-center p-0 w-9 rounded-full"
             >
-              <ChevronRight size={20} strokeWidth={3} color="teal" />
+              <Settings size={20} strokeWidth={3} />
             </span>
             <p className="font-medium text-sm truncate">{school?.name}</p>
           </div>
@@ -216,16 +216,24 @@ function School() {
               indicatorProps={{ className: "hidden" }}
               className={`
             bg-white border-r border-gray-200 gap-1 w-28 rounded-none
-           z-30 overflow-y-auto
-            h-[calc(100vh-7.5rem)]
-            transform transition-transform duration-300 ease-in-out fixed
+           z-30 overflow-y-auto h-[calc(100vh-4rem)]
+            md:h-[calc(100vh-7.5rem)]
+            transform transition-transform top-16 md:top-auto md:pb-0 pb-40  duration-300 ease-in-out fixed
             ${
               isMenuOpen
-                ? "translate-x-0 top-16 h-[calc(100vh-4rem)] pb-40"
+                ? "translate-x-0"
                 : "-translate-x-full md:translate-x-0"
             }
           `}
-            >
+            >              <div className="flex items-center justify-center md:hidden mb-5">
+
+              <span
+                onClick={() => setIsMenuOpen(false)}
+                className="hover:bg-gray-200 cursor-pointer lg:hidden h-9 bg-gray-100 flex items-center justify-center p-0 w-9 rounded-full"
+              >
+                <ChevronLeft size={20} strokeWidth={3} />
+              </span>
+              </div>
               {tools.map(({ label, value, icon: Icon }) => (
                 <Tab
                   key={value}

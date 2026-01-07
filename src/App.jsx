@@ -8,8 +8,8 @@ import ModalDialog from "../components/ModalDialog";
 import { useUserContext } from "../contexts/UserContext";
 import GeneralLayout from "../layouts/GeneralLayout";
 import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
-import Onboarding from "../layouts/Onboarding";
 import ComingSoon from "../pages/ComingSoon";
+import OnboardNextStep from "../pages/OnboardNextStep";
 import PageNotFound from "../pages/PageNotFound";
 import Privacy from "../pages/Privacy";
 import Terms from "../pages/Terms";
@@ -59,11 +59,12 @@ function App() {
       <div className="">
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<Onboarding />}>
+            <Route path="/">
               <Route path="comingsoon" element={<ComingSoon />} />
               <Route path="/" element={<GeneralLayout />}>
                 <Route path="privacy" element={<Privacy />} />
                 <Route path="terms" element={<Terms />} />
+                <Route path="welcome" element={<OnboardNextStep />} />
               </Route>
               <Route path="/" element={<MainLayoutWrapper />}>
                 <Route path="*" element={<PageNotFound />} />
