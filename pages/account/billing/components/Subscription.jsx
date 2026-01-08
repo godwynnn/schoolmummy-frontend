@@ -21,9 +21,6 @@ export default function Subscription() {
   const daysLeftToCancel = Math.max(MIN_DAYS_BEFORE_CANCEL - daysSinceStart, 0);
 
   const canUnsubscribe = daysSinceStart >= MIN_DAYS_BEFORE_CANCEL;
-
-  console.log(plan);
-
   const unSubscribe = () => {
     submitRequest({
       url: "/account/plan",
@@ -49,7 +46,7 @@ export default function Subscription() {
     style: "currency",
     currency: "NGN",
     minimumFractionDigits: 0,
-  }).format(plan.price);
+  }).format(plan.price || 0);
 
   const renewalDate = new Date(plan.date_time_added).toLocaleDateString(
     "en-GB",
@@ -102,7 +99,7 @@ export default function Subscription() {
                   </span>
                 </div>
 
-                {plan.name != "free" && (
+                {plan.name.toLowerCase() != "free" && (
                   <p className="mt-2 text-sm text-slate-500">
                     Renews automatically on the{" "}
                     <span className="font-medium text-[#111817] ">

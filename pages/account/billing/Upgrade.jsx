@@ -1,22 +1,24 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import Button from "../../../components/Button";
+import CircularLoading from "../../../components/CircularLoading";
 import Plan from "../../../components/Plan";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { usePlanContext } from "../../../contexts/PlanContext";
-import { POST } from "../../../utils/request";
-import toastMessage from "../../../utils/toast";
+import { submitRequest } from "../../../utils/submitRequest";
 
 function Upgrade() {
   document.title = "Choose Plan - SchoolMummy";
+
   const navigate = useNavigate();
   const { setIsLoading } = useLoadingContext();
   const { setPlan, plan } = usePlanContext();
+
   const params = new URLSearchParams(window.location.search);
   const planQueryName = params.get("name");
 
-  document.title = "Choose Plan - SchoolMummy"
   const plans = [
     {
       name: "StudentLite",
@@ -69,7 +71,7 @@ function Upgrade() {
       price: "11,000",
       features: [
         [
-          "Everthing in Basic plan",
+          "Everything in Basic plan",
           "Unlimited No. of Schools",
           "Online Learning Modules",
           "Computer Based Test",
@@ -80,115 +82,171 @@ function Upgrade() {
 
   const [selected, setSelected] = useState(plans[3]);
 
+  /* --------------------------------------------
+     30-DAY PLAN CHANGE RESTRICTION LOGIC
+  --------------------------------------------- */
+
+  const MIN_DAYS_BEFORE_CHANGE = 30;
+
+  let canChangePlan = true;
+  let daysLeftToChange = 0;
+
+  if (plan?.date_time_added) {
+    const startDate = new Date(plan.date_time_added);
+    const today = new Date();
+
+    const daysSinceStart = Math.floor(
+      (today - startDate) / (1000 * 60 * 60 * 24)
+    );
+
+    canChangePlan = daysSinceStart >= MIN_DAYS_BEFORE_CHANGE;
+    daysLeftToChange = Math.max(MIN_DAYS_BEFORE_CHANGE - daysSinceStart, 0);
+  }
+
+  /* --------------------------------------------
+     Handle plan query selection
+  --------------------------------------------- */
+
   useEffect(() => {
-    if (planQueryName) {
-      if (planQueryName.toLowerCase() == "free") {
-        navigate("/");
-      } else {
-        setSelected(
-          () =>
-            plans.find(
-              (plan) => plan.name.toLowerCase() == planQueryName.toLowerCase()
-            ) || plans[1]
-        );
-      }
+    if (!planQueryName) return;
+
+    if (planQueryName.toLowerCase() === "free") {
+      navigate("/");
+      return;
     }
+
+    setSelected(
+      plans.find((p) => p.name.toLowerCase() === planQueryName.toLowerCase()) ||
+        plans[1]
+    );
   }, [planQueryName]);
 
-  const submitUserPlan = (plan) => {
-    setIsLoading(() => true);
+  /* --------------------------------------------
+     Submit plan
+  --------------------------------------------- */
 
-    POST({ url: "/account/plan", body: { name: plan || selected.name } })
-      .then((response) => {
-        if (response.status == "success") {
-          toastMessage("success", "Plan set successfully");
+  const submitUserPlan = (planName) => {
+    if (!canChangePlan) {
+      toast.error(
+        `You can change your plan in ${daysLeftToChange} day${
+          daysLeftToChange !== 1 ? "s" : ""
+        }.`
+      );
+      return;
+    }
+    submitRequest({
+      url: "/account/plan",
+      data: { name: planName || selected.name },
+      method: "POST",
+      setIsLoading,
+      onSuccess: (response) => {
+        if (response.status === "success") {
+          toast.success("Plan set successfully");
           if (response.plan) {
-            setPlan(() => response.plan);
-            // localStorage.setItem("plan", JSON.stringify(response.plan));
+            setPlan(response.plan);
             navigate("/account?tab=billing");
           }
-          setIsLoading(() => false);
         } else if (response.error) {
-          setIsLoading(() => false);
-          toastMessage("error", response.error);
+          toast.error(response.error);
         }
-      })
-      .catch((error) => {
-        toastMessage("error", error);
-        setIsLoading(() => false);
-      });
+      },
+      onError: (res) => {
+        toast.error(res.error || "An error occured");
+      },
+    });
   };
-  const { ref, width, height } = useResizeObserver();
-  return (
-    <section className="relative" ref={ref}>
+
+  const { ref } = useResizeObserver();
+
+  return plan != null ? (
+    <section className="relative min-h-screen" ref={ref}>
       <div className="mt-10">
-        <p className="md:text-4xl text-xl font-semibold text-center">
+        <p className="text-xl md:text-4xl font-semibold text-center">
           Choose Plan
         </p>
       </div>
-      <div className="text-left bg-gray-100 md:hidden">
-        <p className="text-xs p-2 rounded-xl border border-blue-500 mt-5 ">
-          By subscribing, you agree to our{" "}
-          <a href="" className="font-semibold underline" target="_blank">
-            Purchaser Terms of Service.{" "}
-          </a>
-          Subscriptions auto-renew until canceled. Cancel anytime, at least 24
-          hours prior to renewal to avoid additional charges.
-        </p>
-      </div>
-      <div className="flex flex-col items-center mt-10 lg:pb-52 w-full justify-center">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full gap-4">
-          {plans.map((planProp) => (
-            <Plan
-            currentPlan = {plan}
-              selected={selected}
-              setSelected={setSelected}
-              planProp={planProp}
-              key={planProp.name}
-            >
-              {!(plan?.name.toLowerCase() == planProp.name.toLowerCase()) && (
-                <Button
-                  text={"Subscribe Now"}
-                  // to={"/pay/make-payment"}
-                  className={"w-full mt-2 md:hidden"}
-                  onClick={() => {
-                    submitUserPlan(planProp.name);
-                  }}
-                />
-              )}
-            </Plan>
-          ))}
-        </div>
-      </div>
 
-      <div
-        className="border-t border-t-neutral-300 h-40 left-0 fixed w-full bg-white bottom-0 md:flex-row hidden md:flex gap-5 p-4 justify-center"
-      >
-        <div>
-          <p className="font-semibold text-xl">{selected.name}</p>
-          <p className="font-semibold text-4xl mt-3">NGN {selected.price}</p>
-          <p>Billed monthly</p>
+      {/* Restriction Warning */}
+      {!canChangePlan ? (
+        <div className="mx-auto mt-6 max-w-3xl rounded-xl border border-yellow-300 bg-yellow-50 p-4 text-sm text-yellow-800">
+          You cannot change your subscription yet. Plan changes are available
+          after <strong>30 days</strong> from your last subscription.
+          <br />
+          <span className="font-semibold">
+            {daysLeftToChange} day{daysLeftToChange !== 1 && "s"} remaining.
+          </span>
         </div>
-        <div className="text-center">
-          <Button
-            text={"Subscribe Now"}
-            // to={"/pay/make-payment"}
-            className={"w-full"}
-            onClick={submitUserPlan}
-          />
-          <div className="w-lg text-left">
-            <p className="text-xs p-2 rounded-xl border border-blue-500 mt-5">
-              By subscribing, you agree to our{" "}
-              <a href="" className="font-semibold" target="_blank">
-                Purchaser Terms of Service.{" "}
-              </a>
-              Subscriptions auto-renew until canceled. Cancel anytime, at least
-              24 hours prior to renewal to avoid additional charges.
-            </p>
+      ) : (
+        <>
+          <div className="flex flex-col items-center mt-10 lg:pb-52 w-full justify-center">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full gap-4">
+              {plans.map((planProp) => {
+                const isCurrentPlan =
+                  plan?.name?.toLowerCase() === planProp.name.toLowerCase();
+
+                return (
+                  <Plan
+                    key={planProp.name}
+                    currentPlan={plan}
+                    selected={selected}
+                    setSelected={setSelected}
+                    planProp={planProp}
+                  >
+                    {!isCurrentPlan && (
+                      <Button
+                        text={
+                          canChangePlan ? "Subscribe Now" : "Plan change locked"
+                        }
+                        className="w-full mt-2 md:hidden"
+                        disabled={!canChangePlan}
+                        onClick={() => submitUserPlan(planProp.name)}
+                      />
+                    )}
+                  </Plan>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </div>
+
+          {/* Desktop Sticky Footer */}
+          <div className="border-t border-t-neutral-300 h-40 fixed bottom-0 left-0 w-full bg-white hidden md:flex gap-5 p-4 justify-center">
+            <div>
+              <p className="font-semibold text-xl">{selected.name}</p>
+              <p className="font-semibold text-4xl mt-3">
+                NGN {selected.price}
+              </p>
+              <p>Billed monthly</p>
+            </div>
+
+            <div className="text-center">
+              <Button
+                text={
+                  canChangePlan
+                    ? "Subscribe Now"
+                    : `Available in ${daysLeftToChange} day${
+                        daysLeftToChange !== 1 ? "s" : ""
+                      }`
+                }
+                className="w-full"
+                disabled={!canChangePlan}
+                onClick={submitUserPlan}
+              />
+
+              <div className="w-lg text-left">
+                <p className="text-xs p-2 rounded-xl border border-blue-500 mt-5">
+                  By subscribing, you agree to our{" "}
+                  <a className="font-semibold" target="_blank" rel="noreferrer">
+                    Purchaser Terms of Service.
+                  </a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </>
+      )}
     </section>
+  ) : (
+    <CircularLoading />
   );
 }
 

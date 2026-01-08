@@ -67,8 +67,6 @@ function Login() {
     });
   };
 
-  console.log(user);
-
   return user != null ? (
     !user ? (
       <>
