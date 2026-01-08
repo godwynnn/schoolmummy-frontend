@@ -109,7 +109,7 @@ function Login() {
   const GoogleLogin = useGoogleLogin({
     onSuccess: async (tokenResponse) => {
       const response = await handleSocialLogin(tokenResponse)
-      console.log(response)
+      // console.log(response)
       if (response.status === 'success') {
         setUser(() => response.user);
         setToken(() => response.tokens);
