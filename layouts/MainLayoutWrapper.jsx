@@ -1,13 +1,14 @@
 import "react-toastify/dist/ReactToastify.css";
-import { CampusesContextProvider } from "../contexts/business/schools/CampusesContext";
-import { DashboardContextProvider } from "../contexts/business/schools/DashboardContext";
-import { SchoolsContextProvider } from "../contexts/business/schools/schoolsContext";
-import { TeachersContextProvider } from "../contexts/business/schools/TeacherSchoolProfilesContext";
 import { ClassesContextProvider } from "../contexts/ClassesContext";
 import { StatusesContextProvider } from "../contexts/community/StatusesContext";
 import { InvoicesContextProvider } from "../contexts/InvoicesContext";
+import { ApplicationsContextProvider } from "../contexts/job/ApplicationsContext";
 import { PlanContextProvider } from "../contexts/PlanContext";
 import { SessionsContextProvider } from "../contexts/SessionsContext";
+import { CampusesContextProvider } from "../contexts/sms/schools/CampusesContext";
+import { DashboardContextProvider } from "../contexts/sms/schools/DashboardContext";
+import { SchoolsContextProvider } from "../contexts/sms/schools/schoolsContext";
+import { TeachersContextProvider } from "../contexts/sms/schools/TeacherSchoolProfilesContext";
 import { ClassroomContextProvider } from "../contexts/student/ClassroomsContext";
 import { ReportsContextProvider } from "../contexts/student/ReportContext";
 import { SubjectsContextProvider } from "../contexts/SubjectsContext";
@@ -23,37 +24,39 @@ export function MainLayoutWrapper({ rightSidebarComponents }) {
       <SchoolsContextProvider>
         <ReportsContextProvider>
           <ClassroomContextProvider>
-            <TeachersContextProvider>
-              <TeacherSchoolProfilesContextProvider>
-                <TeacherClassProfilesContextProvider>
-                  <TeacherProfilesContextProvider>
-                    <SessionsContextProvider>
-                      <ClassesContextProvider>
-                        <TermsContextProvider>
-                          <SubjectsContextProvider>
-                            <CampusesContextProvider>
-                              <StatusesContextProvider>
-                                <DashboardContextProvider>
-                                  <InvoicesContextProvider>
-                                    <PlanContextProvider>
-                                      <MainLayout
-                                        rightSidebarComponent={
-                                          rightSidebarComponents
-                                        }
-                                      />
-                                    </PlanContextProvider>
-                                  </InvoicesContextProvider>
-                                </DashboardContextProvider>
-                              </StatusesContextProvider>
-                            </CampusesContextProvider>
-                          </SubjectsContextProvider>
-                        </TermsContextProvider>
-                      </ClassesContextProvider>
-                    </SessionsContextProvider>
-                  </TeacherProfilesContextProvider>
-                </TeacherClassProfilesContextProvider>
-              </TeacherSchoolProfilesContextProvider>
-            </TeachersContextProvider>
+            <ApplicationsContextProvider>
+              <TeachersContextProvider>
+                <TeacherSchoolProfilesContextProvider>
+                  <TeacherClassProfilesContextProvider>
+                    <TeacherProfilesContextProvider>
+                      <SessionsContextProvider>
+                        <ClassesContextProvider>
+                          <TermsContextProvider>
+                            <SubjectsContextProvider>
+                              <CampusesContextProvider>
+                                <StatusesContextProvider>
+                                  <DashboardContextProvider>
+                                    <InvoicesContextProvider>
+                                      <PlanContextProvider>
+                                        <MainLayout
+                                          rightSidebarComponent={
+                                            rightSidebarComponents
+                                          }
+                                        />
+                                      </PlanContextProvider>
+                                    </InvoicesContextProvider>
+                                  </DashboardContextProvider>
+                                </StatusesContextProvider>
+                              </CampusesContextProvider>
+                            </SubjectsContextProvider>
+                          </TermsContextProvider>
+                        </ClassesContextProvider>
+                      </SessionsContextProvider>
+                    </TeacherProfilesContextProvider>
+                  </TeacherClassProfilesContextProvider>
+                </TeacherSchoolProfilesContextProvider>
+              </TeachersContextProvider>
+            </ApplicationsContextProvider>
           </ClassroomContextProvider>
         </ReportsContextProvider>
       </SchoolsContextProvider>

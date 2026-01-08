@@ -71,7 +71,7 @@ function UserAccountMenu({ menuItems }) {
                     <Link
                       onClick={close}
                       className="p-2 block hover:bg-gray-200 rounded-3xl"
-                      to={"/profile/professional"}
+                      to={"/account/profile"}
                     >
                       <div className="flex flex-row items-center gap-3">
                         <div className="relative">

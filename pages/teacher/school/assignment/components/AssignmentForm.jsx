@@ -44,11 +44,11 @@ export default function AssignmentForm({
   // Setup preview on mount (for existing attachment)
   useEffect(() => {
     if (assignment?.attachment) {
-      const url = assignment.attachment.startsWith("http")
-        ? assignment.attachment
-        : `${ENDPOINT}${assignment.attachment}`;
+      const url = assignment?.attachment.startsWith("http")
+        ? assignment?.attachment
+        : `${ENDPOINT}${assignment?.attachment}`;
       setPreviewUrl(url);
-      setPreviewFileName(assignment.attachment.split("/").pop());
+      setPreviewFileName(assignment?.attachment.split("/").pop());
     }
   }, [assignment]);
 
@@ -138,7 +138,7 @@ export default function AssignmentForm({
         title="Select subject"
         options={teacherSubjects}
         selected={teacherSubjects?.options.find(
-          (subject) => subject.value == assignment.subject
+          (subject) => subject.value == assignment?.subject
         )}
         setOptions={() => {}}
         value={form.subject}
@@ -241,7 +241,7 @@ export default function AssignmentForm({
           className={`mt-4 ${
             isFormInvalid ? "opacity-50 cursor-not-allowed" : "cursor-pointer"
           }`}
-          text={assignment ? "Update Assignment" : "Create Assignment"}
+          text={assignment ? "Update Assignment" : "Submit"}
           Icon={CirclePlus}
         ></Button>
       </div>

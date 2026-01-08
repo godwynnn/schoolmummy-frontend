@@ -1,6 +1,5 @@
 // routes/MainRoutes.jsx
 import { Route } from "react-router-dom";
-import RegisterCompetition from "../pages/business/cbt/components/RegisterCompetition";
 import PageNotFound from "../pages/PageNotFound";
 import Study from "../pages/students/classroom/lesson/Study";
 import TestList from "../pages/students/classroom/TestList";
@@ -36,7 +35,6 @@ export default (
         <Route path="submissions/:stid" element={<AssignmentSubmissions />} />
       </Route>
     </Route>
-    <Route path="register/:id" element={<RegisterCompetition />} />
 
     {/* ✅ Competitions */}
     <Route path="competitions" element={<CompetitionList />} />

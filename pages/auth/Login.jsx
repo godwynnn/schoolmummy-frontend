@@ -77,55 +77,61 @@ function Login() {
 
 
 
-  useGoogleOneTapLogin({
-    onSuccess: credentialResponse => {
-      console.log(credentialResponse);
-    },
-    onError: () => {
-      console.log('Login Failed');
-    },
-  });
+  // useGoogleOneTapLogin({
+  //   onSuccess: async credentialResponse => {
+  //     console.log(credentialResponse);
+  //     const response = await handleSocialLogin(credentialResponse)
+  //     console.log(response)
+  //   },
+  //   onError: () => {
+  //     toast.error('Login Failed', {
+  //       theme: "light",
+
+  //     })
+  //     console.log('Login Failed');
+  //   },
+  // });
 
 
-const handleSocialLogin=async (res)=>{
-  const data=await submitRequest({
-    url:"/auth/verify/social/google-oauth2",
-    method:'POST',
-    data:{'access_token':res.access_token},
-    
-  
-  })
+  const handleSocialLogin = async (res) => {
+    const data = await submitRequest({
+      url: "/auth/verify/social/google-oauth2",
+      method: 'POST',
+      data: { 'access_token': res.access_token },
 
-  return data
-}
+
+    })
+
+    return data
+  }
 
 
   const GoogleLogin = useGoogleLogin({
-    onSuccess:  async(tokenResponse) => {
-      const response =  await handleSocialLogin(tokenResponse)
+    onSuccess: async (tokenResponse) => {
+      const response = await handleSocialLogin(tokenResponse)
       console.log(response)
       if (response.status === 'success') {
         setUser(() => response.user);
-            setToken(() => response.tokens);
-            submitRequest({
-              url: "/auth/set-csrf",
-              method: "GET",
-              setIsLoading,
-              onSuccess: (response) => {
-                if (response.csrftoken)
-                  localStorage.setItem("csrfToken", response.csrftoken);
-              },
-            });
-            toast.success("Logged in");
-            navigate("/");
-       
+        setToken(() => response.tokens);
+        submitRequest({
+          url: "/auth/set-csrf",
+          method: "GET",
+          setIsLoading,
+          onSuccess: (response) => {
+            if (response.csrftoken)
+              localStorage.setItem("csrfToken", response.csrftoken);
+          },
+        });
+        toast.success("Logged in");
+        navigate("/");
+
 
       } else {
-        toast.warn(res.message, {
+        toast.error('Login Failed', {
           theme: "light",
 
         })
-        console.log('faled')
+        console.log('failed')
       }
     },
   });

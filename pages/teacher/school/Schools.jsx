@@ -12,10 +12,10 @@ function Schools() {
   document.title = "My Schools - SchoolMummy";
 
   return (
-    <div className="md:p-2">
-      <div>
-        <span className="text-gray-600">Schools</span>
-      </div>
+      <div className="">
+        <div className="">
+          <p className="text-sm font-semibold">Schools</p>
+        </div>
 
       <div className="mt-10 w-full">
         {teacherSchoolProfiles == null || classProfiles == null ? (

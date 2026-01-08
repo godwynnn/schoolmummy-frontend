@@ -1,8 +1,8 @@
 import { Route } from "react-router-dom";
 import TeacherSchoolHOC from "../HOCS/TeacherSchoolHOC";
 import Authenticator from "../layouts/Authenticator";
+import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import ClassRoomLayout from "../layouts/StudentClassroomLayout";
-import { TeacherLayoutWrapper } from "../layouts/TeacherLayoutWrapper";
 import ComingSoon from "../pages/ComingSoon";
 import FeedbackForm from "../pages/FeedbackForm";
 import PageNotFound from "../pages/PageNotFound";
@@ -27,13 +27,14 @@ import SchoolInvitation from "../pages/teacher/school/schoolInvitation";
 import Schools from "../pages/teacher/school/Schools";
 import Student from "../pages/teacher/school/Student";
 import TeacherSchool from "../pages/teacher/school/TeacherSchool";
+import TeacherMain from "../pages/teacher/TeacherMain";
 import TeacherClassroomRoutes from "./TeacherClassroomRoutes";
 
 export default (
   <>
     <Route
       path="/teacher-workspace"
-      element={<Authenticator element={<TeacherLayoutWrapper />} />}
+      element={<Authenticator element={<MainLayoutWrapper />} />}
     >
       {TeacherClassroomRoutes}
       <Route path="mock" element={<Mock />} />
@@ -81,7 +82,7 @@ export default (
         </Route>
       </Route>
 
-      <Route index element={<Dashboard />} />
+      <Route index element={<TeacherMain />} />
       <Route path="dashboard" element={<Dashboard />} />
       <Route path="admission" element={<Admission />} />
       <Route path="apply/:id" element={<Apply />} />

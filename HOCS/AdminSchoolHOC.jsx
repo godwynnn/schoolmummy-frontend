@@ -9,56 +9,77 @@ import { submitRequest } from "../utils/submitRequest";
 
 export default function AdminSchoolHOC() {
   const { sid } = useParams();
-
   const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   const { user } = useUserContext();
 
   const [school, setSchool] = useState(null);
   const [isAdmin, setIsAdmin] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    if (!user || !school || !teacherSchoolProfiles) return;
-
-    setIsAdmin(
-      String(school.user?.id) === String(user.id) ||
-        teacherSchoolProfiles?.some(
-          (profile) =>
-            String(profile.school?.id) === String(sid) &&
-            profile.is_admin === true
-        )
-    );
-  }, [teacherSchoolProfiles, school, user]);
-
+  // Fetch school data
   const getSchool = () => {
     submitRequest({
       url: "/academy/school-profile",
-      params: {
-        school_id: sid,
-      },
+      params: { school_id: sid },
       method: "GET",
       onSuccess: (res) => {
-        if (res.status == "success") {
+        if (res.status === "success") {
           setSchool(res.profile);
         } else {
           setSchool(false);
         }
       },
-      onError: (res) => {
-        setSchool(false);
-      },
+      onError: () => setSchool(false),
     });
   };
+
+  // Fetch school only once when sid changes
   useEffect(() => {
-    if (!sid) return;
-    getSchool();
-  }, [sid]);
+    if (sid && school === null) {
+      getSchool();
+    }
+  }, [sid, school]);
 
-  if (school === null || isAdmin === null) return <CircularLoading />;
+  // Compute admin status once school and profiles are loaded
+  useEffect(() => {
+    if (!user || !school || !teacherSchoolProfiles) return;
 
-  if (school === false) return <NotFound />;
-  if (isAdmin === false) return <NotFound />;
+    const admin =
+      String(school.user?.id) === String(user.id) ||
+      teacherSchoolProfiles.some(
+        (profile) =>
+          String(profile.school?.id) === String(sid) && profile.is_admin
+      );
 
-  return !school.unpaid_invoices ? (
+    // Only update state if changed to avoid re-renders
+    setIsAdmin((prev) => (prev !== admin ? admin : prev));
+  }, [teacherSchoolProfiles, school, user, sid]);
+
+  // Manage loading state
+  useEffect(() => {
+    if (school !== null && isAdmin !== null) {
+      setLoading(false);
+    }
+  }, [school, isAdmin]);
+
+  /* ---------- RENDER ---------- */
+  if (loading) return <CircularLoading />;
+
+  if (school === false || isAdmin === false) return <NotFound />;
+
+  if (school.unpaid_invoices) {
+    return (
+      <div className="p-2">
+        <InfoCard
+          status="warning"
+          message="Hello there! It seems this school's subscription has expired. Kindly check the invoice section and make payment to continue usage."
+        />
+      </div>
+    );
+  }
+
+  // Safe to render child routes
+  return (
     <Outlet
       context={{
         school,
@@ -66,12 +87,5 @@ export default function AdminSchoolHOC() {
         getSchool,
       }}
     />
-  ) : (
-    <div className="p-2">
-      <InfoCard
-        status="warning"
-        message="Hello there! It seems this school's subscription has expired. Kindly check the invoice section and make payment to continue usage."
-      />
-    </div>
   );
 }

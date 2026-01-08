@@ -132,7 +132,7 @@ function TeacherProfile({ teacherCampusProfile, school }) {
                 <Button
                 <Button
                   icon={<ArrowForwardOutlined />}
-                  to={`/assign/business/schools/${teacher.user.id}`}
+                  to={`/assign/sms/schools/${teacher.user.id}`}
                   text={`${
                     school ? "Transfer to another School" : "Assign School"
                   }`}

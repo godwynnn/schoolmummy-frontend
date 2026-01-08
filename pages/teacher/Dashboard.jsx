@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
-import { useClassroomContext } from "../../contexts/business/schools/ClassroomsContext";
+import { useClassroomContext } from "../../contexts/sms/schools/ClassroomsContext";
 import { useTeacherClassProfilesContext } from "../../contexts/teacher/TeacherClassProfilesContext";
 import { useUserContext } from "../../contexts/UserContext";
 import ClassroomCard from "./classroom/components/ClassRoomCard";
@@ -16,10 +16,10 @@ function Dashboard() {
   // },[])
   document.title = "Dashboard - SchoolMummy";
   return (
-    <div className="md:p-5 p-3">
       <div className="">
-        <span className="text-2xl font-semibold">Dashboard</span>
-      </div>
+        <div className="">
+          <p className="text-sm font-semibold">Overview</p>
+        </div>
 
       <div className="border p-5 mt-10 border-neutral-200 rounded-xl ">
         <div className=" flex justify-between">

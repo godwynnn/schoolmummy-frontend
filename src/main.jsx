@@ -7,8 +7,6 @@ import { Provider } from "react-redux";
 import { customMTTheme } from "../components/CustomMTTheme.js";
 import { customTheme } from "../components/CustomMUITheme";
 import AIChatContextProvider from "../contexts/ai/AIChatContext.jsx";
-import { ClassroomContextProvider } from "../contexts/business/schools/ClassroomsContext.jsx";
-import { SchoolsContextProvider } from "../contexts/business/schools/schoolsContext.jsx";
 import { ClassesContextProvider } from "../contexts/ClassesContext.jsx";
 import { ConfirmContextProvider } from "../contexts/ConfirmDialogContext.jsx";
 import { DashboardContextProvider } from "../contexts/DashboardContext.jsx";
@@ -18,6 +16,8 @@ import { ModalContextProvider } from "../contexts/ModalContext.jsx";
 import { NavContextProvider } from "../contexts/NavContext.jsx";
 import { PlanContextProvider } from "../contexts/PlanContext.jsx";
 import { SessionsContextProvider } from "../contexts/SessionsContext.jsx";
+import { ClassroomContextProvider } from "../contexts/sms/schools/ClassroomsContext.jsx";
+import { SchoolsContextProvider } from "../contexts/sms/schools/schoolsContext.jsx";
 import { SnackBarContextProvider } from "../contexts/SnackBarContext.jsx";
 import { StudentMockTestsContextProvider } from "../contexts/student/StudentMockTestsContext.jsx";
 import { StudentSchoolsContextProvider } from "../contexts/student/StudentSchoolsContext.jsx";
@@ -29,29 +29,29 @@ import App from "./App.jsx";
 import Persist from "./persist.jsx";
 import { store } from "./store/store.js";
 import { GoogleOAuthProvider } from '@react-oauth/google';
-const GOOGLE_KEY=import.meta.env.VITE_APP_GOOGLE_KEY 
+const GOOGLE_KEY = import.meta.env.VITE_APP_GOOGLE_KEY
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <GoogleOAuthProvider clientId={GOOGLE_KEY}>
       <Provider store={store}>
         <Persist>
-          <UserContextProvider>
-            <PlanContextProvider>
-              <TokenContextProvider>
-                <TestTypesContextProvider>
-                  <SchoolsContextProvider>
-                    <StudentSchoolsContextProvider>
-                      <StudentMockTestsContextProvider>
-                        <DashboardContextProvider>
-                          <InvoicesContextProvider>
-                            <SubjectsContextProvider>
-                              <ClassesContextProvider>
-                                <SessionsContextProvider>
-                                  <ConfirmContextProvider>
-                                    <SnackBarContextProvider>
-                                      <ModalContextProvider>
-                                        <LoadingContextProvider>
+          <LoadingContextProvider>
+            <UserContextProvider>
+              <PlanContextProvider>
+                <TokenContextProvider>
+                  <TestTypesContextProvider>
+                    <SchoolsContextProvider>
+                      <StudentSchoolsContextProvider>
+                        <StudentMockTestsContextProvider>
+                          <DashboardContextProvider>
+                            <InvoicesContextProvider>
+                              <SubjectsContextProvider>
+                                <ClassesContextProvider>
+                                  <SessionsContextProvider>
+                                    <ConfirmContextProvider>
+                                      <SnackBarContextProvider>
+                                        <ModalContextProvider>
                                           <NavContextProvider>
                                             <AIChatContextProvider>
                                               <ClassroomContextProvider>
@@ -70,22 +70,22 @@ createRoot(document.getElementById("root")).render(
                                               </ClassroomContextProvider>
                                             </AIChatContextProvider>
                                           </NavContextProvider>
-                                        </LoadingContextProvider>
-                                      </ModalContextProvider>
-                                    </SnackBarContextProvider>
-                                  </ConfirmContextProvider>
-                                </SessionsContextProvider>
-                              </ClassesContextProvider>
-                            </SubjectsContextProvider>
-                          </InvoicesContextProvider>
-                        </DashboardContextProvider>
-                      </StudentMockTestsContextProvider>
-                    </StudentSchoolsContextProvider>
-                  </SchoolsContextProvider>
-                </TestTypesContextProvider>
-              </TokenContextProvider>
-            </PlanContextProvider>
-          </UserContextProvider>
+                                        </ModalContextProvider>
+                                      </SnackBarContextProvider>
+                                    </ConfirmContextProvider>
+                                  </SessionsContextProvider>
+                                </ClassesContextProvider>
+                              </SubjectsContextProvider>
+                            </InvoicesContextProvider>
+                          </DashboardContextProvider>
+                        </StudentMockTestsContextProvider>
+                      </StudentSchoolsContextProvider>
+                    </SchoolsContextProvider>
+                  </TestTypesContextProvider>
+                </TokenContextProvider>
+              </PlanContextProvider>
+            </UserContextProvider>
+          </LoadingContextProvider>
         </Persist>
       </Provider>
     </GoogleOAuthProvider>

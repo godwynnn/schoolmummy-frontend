@@ -5,7 +5,7 @@ import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import MarkAttendance from "../pages/attendance/MarkAttendance";
 import Dashboard from "../pages/dashboard/Dashboard";
 import FeedbackForm from "../pages/FeedbackForm";
-import ForYou from "../pages/school/ForYou";
+import ForYou from "../pages/sms/ForYou";
 
 export const DashboardRoutes = (
   <>

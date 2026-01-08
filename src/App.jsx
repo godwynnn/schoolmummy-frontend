@@ -10,6 +10,7 @@ import GeneralLayout from "../layouts/GeneralLayout";
 import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import Onboarding from "../layouts/Onboarding";
 import ComingSoon from "../pages/ComingSoon";
+import OnboardNextStep from "../pages/OnboardNextStep";
 import PageNotFound from "../pages/PageNotFound";
 import Privacy from "../pages/Privacy";
 import Terms from "../pages/Terms";
@@ -17,13 +18,13 @@ import AccountRoutes from "../routes/AccountRoutes";
 import AdminJobRoutes from "../routes/AdminJobRoute";
 import AuthRoutes from "../routes/AuthRoutes";
 import { BaseRoutes } from "../routes/BaseRoutes";
-import BusinessRoutes from "../routes/business/BusinessRoutes";
 import CommunityRoutes from "../routes/CommunityRoutes";
 import { DashboardRoutes } from "../routes/DashboardRoutes";
 import GameRoutes from "../routes/GameRoutes";
 import JobRoutes from "../routes/JobRoutes";
 import PaymentRoutes from "../routes/PaymentRoutes";
 import ProfileRoutes from "../routes/ProfileRoutes";
+import BusinessRoutes from "../routes/sms/BusinessRoutes";
 import StudentClassroomRoutes from "../routes/StudentClassroomRoutes";
 import StudentRoutes from "../routes/StudentRoutes";
 import TeacherJobRoutes from "../routes/TeacherJobRoutes";
@@ -64,27 +65,28 @@ function App() {
               <Route path="/" element={<GeneralLayout />}>
                 <Route path="privacy" element={<Privacy />} />
                 <Route path="terms" element={<Terms />} />
+                <Route path="welcome" element={<OnboardNextStep />} />
               </Route>
               <Route path="/" element={<MainLayoutWrapper />}>
                 <Route path="*" element={<PageNotFound />} />
               </Route>
+              {AccountRoutes}
+              {BusinessRoutes}
+              {StudentClassroomRoutes}
+              {AdminJobRoutes}
+              {JobRoutes}
+              {CommunityRoutes}
+              {TeacherJobRoutes}
+              {DashboardRoutes}
+              {ProfileRoutes}
+              {GameRoutes}
+              {AuthRoutes}
+              {BaseRoutes}
+              {/* {AIRoutes} */}
+              {PaymentRoutes}
+              {StudentRoutes}
+              {TeacherRoutes}
             </Route>
-            {AccountRoutes}
-            {BusinessRoutes}
-            {StudentClassroomRoutes}
-            {AdminJobRoutes}
-            {JobRoutes}
-            {CommunityRoutes}
-            {TeacherJobRoutes}
-            {DashboardRoutes}
-            {ProfileRoutes}
-            {GameRoutes}
-            {AuthRoutes}
-            {BaseRoutes}
-            {/* {AIRoutes} */}
-            {PaymentRoutes}
-            {StudentRoutes}
-            {TeacherRoutes}
           </Routes>
 
           <ConfirmDialog />

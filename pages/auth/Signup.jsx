@@ -182,6 +182,7 @@ function Signup() {
         </div>
         <div className="text-center">
           <Button
+          isLoading={isLoading}
             disabled={btnDisabled || isLoading}
             text={"Sign up"}
             type="submit"

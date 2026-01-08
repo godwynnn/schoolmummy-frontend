@@ -7,7 +7,7 @@ function UpgradeCard({ text, element }) {
   const { setModalStatus } = useModalContext();
   const navigate = useNavigate();
   return (
-    <div className="relative z-10 w-full flex flex-col overflow-hidden rounded-xl bg-white dark:bg-[#1C2B2B] animate-fade-in-up">
+    <div className="relative z-10 w-full flex flex-col overflow-hidden rounded-xl bg-white :bg-[#1C2B2B] animate-fade-in-up">
       <div className="flex flex-col items-center px-6 pt-6 pb-8 text-center">
         {/* Icon */}
         <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 mb-5">
@@ -15,10 +15,10 @@ function UpgradeCard({ text, element }) {
         </div>
 
         {/* Title */}
-        <h2 className="text-[#111818] dark:text-white tracking-tight text-[24px] font-extrabold leading-tight mb-3">
+        <h2 className="text-[#111818] :text-white tracking-tight text-[24px] font-extrabold leading-tight mb-3">
           Upgrade Required
         </h2>
-        <p className="text-[#111818] dark:text-gray-300 text-[15px] font-medium leading-relaxed opacity-80">
+        <p className="text-[#111818] :text-gray-300 text-[15px] font-medium leading-relaxed opacity-80">
         Hello there!, it seems you've exhausted your limit on your current plan.
       </p>
       {/* <div className="h-max relative cursor-not-allowed opacity-30 mt-5">

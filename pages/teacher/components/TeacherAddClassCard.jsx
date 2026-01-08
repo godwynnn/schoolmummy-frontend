@@ -1,8 +1,8 @@
 import { Plus, Users } from "lucide-react";
 import toast from "react-hot-toast";
-import { useSchoolsContext } from "../../../contexts/business/schools/schoolsContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
+import { useSchoolsContext } from "../../../contexts/sms/schools/schoolsContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";

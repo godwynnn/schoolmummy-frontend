@@ -1,3 +1,4 @@
+import { PlusCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import Button from "../../../components/Button";
@@ -34,13 +35,14 @@ function Classrooms() {
   }, []);
 
   return (
-    <section className="p-2">
-      <div className="container pb-3 ">
-        <span className="text-gray-600 font-semibold">Classrooms</span>
-      </div>
+      <section className="">
+        <div className="">
+          <p className="text-sm font-semibold">Classrooms</p>
+        </div>
       <div className="flex flex-row justify-end">
         <Button
-          text={"Create classroom"}
+          text={"Create"}
+          Icon={PlusCircle}
           onClick={() =>
             setModalStatus(() => ({
               isOpen: true,

@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import CircularLoading from "../../../components/CircularLoading";
-import { useClassroomContext } from "../../../contexts/business/schools/ClassroomsContext";
-import { useSchoolsContext } from "../../../contexts/business/schools/SchoolsContext";
+import { useClassroomContext } from "../../../contexts/sms/schools/ClassroomsContext";
+import { useSchoolsContext } from "../../../contexts/sms/schools/SchoolsContext";
 import { useUserContext } from "../../../contexts/UserContext";
-import SchoolCard from "../../school/components/SchoolCard";
+import SchoolCard from "../../sms/components/SchoolCard";
 import ClassroomCard from "../../teacher/classroom/components/ClassRoomCard";
 
 export default function BusinessDashboard() {
@@ -58,7 +58,7 @@ export default function BusinessDashboard() {
             Your Schools
           </span>
           <Link
-            to={"/business/schools"}
+            to={"/sms/schools"}
             className="text-black hover:bg-gray-100 px-2 flex items-center justify-center rounded-full text-xs p-1"
           >
             See all

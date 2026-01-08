@@ -20,8 +20,12 @@ function Onboarding() {
       navigate("auth/login");
     } else {
       setIsLoading(() => false);
-      if (!user.is_active) navigate("/verify_email");
-      else {
+      
+      if (!user.has_taken_onboard_next_step) {
+        setIsLoading(false);
+        navigate("/welcome");
+        return;
+      } else {
         if (navProp?.next) {
           navigate(navProp.next);
           setNavProp(() => null);

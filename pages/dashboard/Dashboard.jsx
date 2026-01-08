@@ -1,5 +1,5 @@
 import CircularLoading from "../../components/CircularLoading";
-import { useClassroomContext } from "../../contexts/business/schools/ClassroomsContext";
+import { useClassroomContext } from "../../contexts/sms/schools/ClassroomsContext";
 import { useStudentSchoolsContext } from "../../contexts/student/StudentSchoolsContext";
 import { useTeacherClassProfilesContext } from "../../contexts/teacher/TeacherClassProfilesContext";
 import { useUserContext } from "../../contexts/UserContext";

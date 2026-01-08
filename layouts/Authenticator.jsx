@@ -1,9 +1,9 @@
-import React, { useEffect } from "react";
-import { useUserContext } from "../contexts/UserContext";
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { useLoadingContext } from "../contexts/LoadingContext";
-import SplashScreen from "../pages/SplashScreen";
 import Spinner from "../components/Spinner";
+import { useLoadingContext } from "../contexts/LoadingContext";
+import { useUserContext } from "../contexts/UserContext";
+import SplashScreen from "../pages/SplashScreen";
 
 function Authenticator({ element }) {
   const { setIsLoading } = useLoadingContext();
@@ -16,6 +16,7 @@ function Authenticator({ element }) {
     if (user == null) setIsLoading(() => true);
     else if (!user) {
       setIsLoading(() => false);
+      if (!user.is_active) navigate("/auth/verify-email");
       if (path.includes('/auth/login'))  navigate('/auth/login');
       else navigate(`/auth/login?next=${path}`);
     } else {

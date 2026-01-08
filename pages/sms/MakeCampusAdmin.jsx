@@ -1,0 +1,213 @@
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import Button from "../../components/Button";
+import CircularLoading from "../../components/CircularLoading";
+import CustomSelect from "../../components/CustomSelect";
+import { useLoadingContext } from "../../contexts/LoadingContext";
+import { UseCampusesContext } from "../../contexts/sms/schools/CampusesContext";
+import { useSchoolsContext } from "../../contexts/sms/schools/schoolsContext";
+import { useUserContext } from "../../contexts/UserContext";
+import { ENDPOINT } from "../../utils/env";
+import { POST } from "../../utils/request";
+import { submitRequest } from "../../utils/submitRequest";
+import toastMessage from "../../utils/toast";
+
+function MakeCampusAdmin() {
+  const { user, setUser } = useUserContext();
+  const { campuses } = UseCampusesContext();
+  const { schools, setSchools } = useSchoolsContext();
+  const [school, setSchool] = useState(null);
+  const [campus, setCampus] = useState(false);
+  const [teacherSchool, setTeacherSchool] = useState(null);
+  const params = useParams();
+  const teacherId = params.tid;
+  const schoolId = params.sid;
+  const [campusesList, setCampusesList] = useState("");
+  const [teacherAdminCampuses, setTeacherAdminCampuses] = useState("");
+  const [makeCampusAdminForm, setMakeCampusAdminForm] = useState({
+    campus_ids: "",
+    teacher_id: teacherId,
+    school_id: schoolId,
+  });
+
+  useEffect(() => {
+    if (teacherSchool) {
+      setMakeCampusAdminForm((current) => ({
+        ...current,
+        campus_ids: teacherSchool?.teacher_campus_profiles
+          ?.filter((profile) => profile.is_admin)
+          .map((campus) => campus.campus),
+      }));
+    }
+  }, [teacherSchool]);
+
+  useEffect(() => {
+    if (schools) {
+      setSchool(() =>
+        schools.find((profile, _) => profile.id == schoolId)
+      );
+    }
+  }, [schools]);
+
+
+  useEffect(() => {
+    if (teacherSchool && school) {
+      setCampusesList(() =>
+        teacherSchool?.teacher_campus_profiles.map((tcp) => {
+          let campus = school.campuses?.find((c) => c.id == tcp.campus);
+          return {
+            value: campus.id,
+            title: campus.name,
+          };
+        })
+      );
+    }
+  }, [teacherSchool, school]);
+
+  useEffect(() => {
+    submitRequest({
+      url: "/academy/teacher-school-profile",
+      method: "GET",
+      params: { teacher_id: teacherId, school_id: schoolId },
+      setIsLoading,
+      onSuccess: (response) => {
+        setTeacherSchool(() => response.profile);
+      },
+      onError: (err) => {
+        toastMessage("error", err?.error || "Failed to get teacher profiles");
+      },
+    });
+  }, []);
+  const navigate = useNavigate();
+
+  const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
+  const { isLoading, setIsLoading } = useLoadingContext();
+
+  useEffect(() => {
+    let emptyFields = 0;
+    Object.entries(makeCampusAdminForm).forEach((entry) => {
+      const [key, value] = entry;
+      if (!value) {
+        emptyFields++;
+      }
+    });
+
+    if (emptyFields) setSubmitBtnStatus(() => true);
+    else setSubmitBtnStatus(() => false);
+  }, [makeCampusAdminForm]);
+
+  const submitMakeCampusAdminForm = async (e) => {
+    setIsLoading(() => true);
+
+    e.preventDefault();
+
+    POST({
+      url: "/academy/make-campus-admin",
+      body: makeCampusAdminForm,
+    })
+      .then((response) => {
+        setIsLoading(() => false);
+        if (response["status"] == "success") {
+          toastMessage("success", "Admin Privilege changed successfully");
+          setSchools((current) => response.profiles);
+          navigate(
+            `/sms/schools/teacher/profile/${schoolId}/${teacherId}`
+          );
+        } else if (response["status"] == "error") {
+          toastMessage("error", response["error"]);
+        }
+      })
+      .catch((error) => {
+        toastMessage("error", error);
+        setIsLoading(() => false);
+      });
+  };
+  return (
+    <section className="md:p-5 p-3">
+      <div className="mt-5">
+        <div className="flex items-center flex-col">
+          <div
+            className="border-gray-300 border p-4 w-full rounded-2xl flex-col flex items-center flex-1"
+            style={{
+              maxWidth: "550px",
+            }}
+          >
+            <p className="text-center text-2xl font-semibold mt-5">
+              Set Teacher Administrator Privilege
+            </p>
+
+            <div className="mt-4 p-3 w-full">
+              {teacherSchool && campusesList ? (
+                <form
+                  method="post"
+                  id="application-form"
+                  encType="multipart/form-data"
+                  className="register"
+                  onSubmit={submitMakeCampusAdminForm}
+                >
+                  <div className="">
+                    <div className="w-full">
+                      {teacherSchool.avatar ? (
+                        <img
+                          className="md:w-24 md:h-24 h-20 w-20 mx-auto rounded-full"
+                          src={ENDPOINT + teacherSchool.avatar}
+                          alt={teacherSchool.user.first_name}
+                        />
+                      ) : (
+                        <div className="md:w-20 md:h-20 h-16 w-16 rounded-full mx-auto bg-green-200 items-center justify-center flex">
+                          <span className="text-4xl">
+                            {teacherSchool?.user?.first_name[0]}
+                          </span>
+                        </div>
+                      )}
+
+                      <h2 className="text-center sm:text-2xl font-semibold mt-3">
+                        {" "}
+                        {teacherSchool.user.first_name}{" "}
+                        {teacherSchool.user.last_name}
+                      </h2>
+                    </div>
+
+                    <div className=" mt-4 ">
+                      <CustomSelect
+                        label={"Select Campus"}
+                        name={"campus"}
+                        disableOnSingle={false}
+                        multiple={true}
+                        id={"campus"}
+                        title={"Select Campus"}
+                        options={campusesList}
+                        value={makeCampusAdminForm.campus_ids}
+                        selected={teacherAdminCampuses}
+                        onChange={(value) =>
+                          setMakeCampusAdminForm((current) => ({
+                            ...current,
+                            campus_ids: value,
+                          }))
+                        }
+                      ></CustomSelect>
+                    </div>
+                  </div>
+
+                  <p className=" mt-10 text-center">
+                    <Button
+                      disabled={submitBtnDisabled}
+                      className=""
+                      name="register"
+                      value="Register"
+                      text={"Submit"}
+                    />
+                  </p>
+                </form>
+              ) : (
+                <CircularLoading />
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default MakeCampusAdmin;

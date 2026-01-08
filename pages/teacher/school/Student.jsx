@@ -1,9 +1,9 @@
 import {
-  Tab,
-  TabPanel,
-  Tabs,
-  TabsBody,
-  TabsHeader,
+    Tab,
+    TabPanel,
+    Tabs,
+    TabsBody,
+    TabsHeader,
 } from "@material-tailwind/react";
 import { useEffect, useState } from "react";
 import { useOutletContext, useParams, useSearchParams } from "react-router-dom";
@@ -11,7 +11,7 @@ import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../../components/CircularLoading";
 import NotFound from "../../../components/NotFound";
 import { submitRequest } from "../../../utils/submitRequest";
-import AIReview from "../../school/components/AIReview";
+import AIReview from "../../sms/components/AIReview";
 import StudentProfile from "./components/StudentProfile";
 import StudentReports from "./components/StudentReports";
 

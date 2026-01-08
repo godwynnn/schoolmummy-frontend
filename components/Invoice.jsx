@@ -13,8 +13,8 @@ function Invoice({ invoice }) {
       {/* <div className="flex items-center">
         <Avatar square={true}>A</Avatar>
       </div> */}
-      <div className="flex grow shrink-0 basis-0 flex-col ">
-        <span className="grow shrink-0 basis-0 text-body-bold font-body-bold text-default-font">
+      <div className="flex flex-col flex-1 ">
+        <span className="">
           {invoice?.purpose} {" "}
           {new Date(invoice.expiry_date).getTime() < new Date().getTime() &&
             invoice.payment?.is_paid == false && (
@@ -27,7 +27,7 @@ function Invoice({ invoice }) {
               </Badge>
             )}
         </span>
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center flex-1 justify-between gap-4">
           <div className="flex items-center gap-1 text-gray-500 text-sm ">
             <span className="">Due</span>
             <span className="text-caption font-caption text-subtext-color">

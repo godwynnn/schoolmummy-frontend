@@ -2,7 +2,6 @@ import {
   BarChart3,
   Briefcase,
   Building2,
-  ChartBar,
   Computer,
   Footprints,
   Gamepad2,
@@ -22,12 +21,12 @@ export const menuItems = (group) => {
       // { title: "Learn", icon: BrainCircuit, to: "/" },
       { title: "Home", icon: Home, to: "/" },
       { title: "Student area", icon: User2, to: "/student-area" },
-      { title: "Teacher workspace", icon: UserStar, to: "/teacher-workspace/dashboard" },
-      { title: "Business tools", icon: ChartBar, to: "/business-dashboard" },
+      { title: "Teacher workspace", icon: UserStar, to: "/teacher-workspace" },
+      { title: "Manage Schools", icon: School2, to: "/sms" },
       { title: "Attendance", icon: Footprints, to: "/attendance" },
       { title: "Community", icon: MessagesSquare, to: "/community" },
       { title: "Games for kids", icon: Gamepad2, to: "/games" },
-      { title: "Jobs", icon: Briefcase, to: "/job/market" },
+      { title: "Jobs", icon: Briefcase, to: "/job" },
       { title: "Feedback", icon: MessageCircle, to: "/feedback" },
 
     ];
@@ -55,11 +54,11 @@ export const menuItems = (group) => {
   else if (group === "business") {
     return [
       // { title: "Learn", icon: BrainCircuit, to: "/" },
-      { title: "Home", tag: "business", icon: Home, to: "/business-dashboard" },
+      { title: "Home", tag: "business", icon: Home, to: "/business" },
       { title: "Classrooms", icon: Video, to: "/teacher-workspace/classrooms" },
-      // { title: "Jobs", icon: Briefcase, to: "/business/job/market" },
-      { title: "Manage Schools", icon: Building2, to: "/business/schools" },
-      { title: "Feedback", icon: MessageCircle, to: "/business/feedback" },
+      // { title: "Jobs", icon: Briefcase, to: "/sms/job/market" },
+      { title: "Manage Schools", icon: Building2, to: "/sms/schools" },
+      { title: "Feedback", icon: MessageCircle, to: "/sms/feedback" },
     ];
   }
 };

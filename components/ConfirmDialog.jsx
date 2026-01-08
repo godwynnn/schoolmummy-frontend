@@ -32,25 +32,25 @@ export default function ConfirmDialog() {
     >
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 bg-black/30 backdrop-blur-sm z-1000" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-xl bg-white p-6 shadow-lg dark:bg-gray-800 z-1000">
+        <Dialog.Content className="fixed top-1/2 left-1/2 w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-xl bg-white p-6 shadow-lg :bg-gray-800 z-1000">
           <div className="flex items-center justify-between border-b pb-3 mb-3">
             <Dialog.Title
               className={`text-lg font-semibold ${
                 confirmStatus.status === "danger"
                   ? "text-red-600"
-                  : "text-gray-900 dark:text-white"
+                  : "text-gray-900 :text-white"
               }`}
             >
               {confirmStatus.title}
             </Dialog.Title>
             <Dialog.Close asChild>
-              <button className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+              <button className="text-gray-400 hover:text-gray-600 :hover:text-gray-200">
                 <X size={20} />
               </button>
             </Dialog.Close>
           </div>
 
-          <Dialog.Description className="text-gray-500 dark:text-gray-400 mb-4">
+          <Dialog.Description className="text-gray-500 :text-gray-400 mb-4">
             {confirmStatus.message}
           </Dialog.Description>
 

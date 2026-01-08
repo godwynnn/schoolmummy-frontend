@@ -91,7 +91,7 @@ export default function AIReview({ studentProfile, reports }) {
     <div className="layout-content-container flex flex-col w-full flex-1 relative">
       {summary ? (
         <>
-          <div className="relative p-4 max-w-2xl dark:bg-background-dark/80 border border-black/5 dark:border-white/10">
+          <div className="relative p-4 max-w-2xl :bg-background-dark/80 border border-black/5 :border-white/10">
             <div className="flex justify-end gap-2">
               {scores.length >= 3 && (
                 <Button disabled={fetchingReview} onClick={getAIReview} text={"Refresh review"} />
@@ -109,8 +109,8 @@ export default function AIReview({ studentProfile, reports }) {
 
             <div className="p-4 max-w-2xl" ref={reviewRef}>
               <div className="rounded-xl bg-white overflow-hidden">
-                <div className="p-6 border-b border-black/5 dark:border-white/10">
-                  <p className="text-xl font-bold text-[#181112] dark:text-white">
+                <div className="p-6 border-b border-black/5 :border-white/10">
+                  <p className="text-xl font-bold text-[#181112] :text-white">
                     AI-Generated Performance Summary
                   </p>
                 </div>
@@ -119,7 +119,7 @@ export default function AIReview({ studentProfile, reports }) {
                   <div>
                     <div className="p-6">
                       {summary.comment && (
-                        <p className="text-base leading-relaxed text-[#181112] dark:text-gray-300">
+                        <p className="text-base leading-relaxed text-[#181112] :text-gray-300">
                           {summary.comment}
                         </p>
                       )}
@@ -138,22 +138,22 @@ export default function AIReview({ studentProfile, reports }) {
 
                     {summary.metrics?.derived?.length > 0 && (
                       <div className="p-6 mt-5">
-                        <h2 className="text-[22px] font-bold text-[#181112] dark:text-white">
+                        <h2 className="text-[22px] font-bold text-[#181112] :text-white">
                           Key Insights
                         </h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
                           {summary.metrics.derived.map((item) => (
                             <div
                               key={item.title}
-                              className="p-4 rounded-lg bg-background-light dark:bg-white/5 border border-black/5 dark:border-white/10"
+                              className="p-4 rounded-lg bg-background-light :bg-white/5 border border-black/5 :border-white/10"
                             >
-                              <p className="text-sm font-medium text-[#886368] dark:text-gray-400">
+                              <p className="text-sm font-medium text-[#886368] :text-gray-400">
                                 {item.title}
                               </p>
                               <p className="text-primary text-lg font-bold mt-1">
                                 {item.insight.value}
                               </p>
-                              <p className="text-sm text-[#181112] dark:text-gray-300">
+                              <p className="text-sm text-[#181112] :text-gray-300">
                                 {item.insight.label}
                               </p>
                             </div>

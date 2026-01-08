@@ -1,22 +1,22 @@
 import { Route } from "react-router-dom";
 import Authenticator from "../layouts/Authenticator";
-import JobLayoutWrapper from "../layouts/JobLayoutWrapper";
+import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import ComingSoon from "../pages/ComingSoon";
 import PageNotFound from "../pages/PageNotFound";
 import Apply from "../pages/job/Apply";
 import CreateJob from "../pages/job/CreateJob";
 import HireTeachers from "../pages/job/HireTeachers";
-import Job from "../pages/job/Job";
 import JobApplicationDetails from "../pages/job/JobApplicationDetails";
 import JobApplicationView from "../pages/job/JobApplicationView";
 import JobDetails from "../pages/job/JobDetails";
+import JobMain from "../pages/job/JobMain";
 import List from "../pages/job/List";
 import My from "../pages/job/My";
 import Me from "../pages/job/me";
 
 const JobRoutes = (
-  <Route path="/job" element={<JobLayoutWrapper />}>
-    <Route index element={<Job />} />
+  <Route path="/job" element={<MainLayoutWrapper />}>
+    <Route index element={<JobMain />} />
     <Route path="create" element={<CreateJob />} />
     <Route path="detail/:id" element={<JobDetails />} />
     <Route

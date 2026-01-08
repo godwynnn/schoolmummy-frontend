@@ -23,11 +23,11 @@ export default function AssignmentForm({
   };
 
   const [form, setForm] = useState({
-    title: assignment.title || "",
-    description: assignment.description || "",
-    assignment_id:assignment.id,
+    title: assignment?.title || "",
+    description: assignment?.description || "",
+    assignment_id:assignment?.id,
     classroom: classroom?.id,
-    week: assignment.week || "",
+    week: assignment?.week || "",
     classroom_id:classroom.id,
     remove_attachment: false,
     attachment: null, // will only hold a new uploaded file
@@ -41,11 +41,11 @@ export default function AssignmentForm({
   // Setup preview on mount (for existing attachment)
   useEffect(() => {
     if (assignment?.attachment) {
-      const url = assignment.attachment.startsWith("http")
-        ? assignment.attachment
-        : `${ENDPOINT}${assignment.attachment}`;
+      const url = assignment?.attachment.startsWith("http")
+        ? assignment?.attachment
+        : `${ENDPOINT}${assignment?.attachment}`;
       setPreviewUrl(url);
-      setPreviewFileName(assignment.attachment.split("/").pop());
+      setPreviewFileName(assignment?.attachment.split("/").pop());
     }
   }, [assignment]);
 
@@ -137,7 +137,7 @@ export default function AssignmentForm({
         title="Select subject"
         options={teacherSubjects}
         selected={teacherSubjects?.options.find(
-          (subject) => subject.value == assignment.subject
+          (subject) => subject.value == assignment?.subject
         )}
         setOptions={() => {}}
         value={form.subject}
@@ -240,7 +240,7 @@ export default function AssignmentForm({
         <Button
           disabled={isLoading || isFormInvalid}
           isLoading={isLoading}
-          text={assignment ? "Update Assignment" : "+ Create Assignment"}
+          text={assignment ? "Update Assignment" : "Submit"}
         />
       </div>
     </form>

@@ -10,7 +10,7 @@ function Classrooms() {
   const { user } = useUserContext();
   document.title = 'Classrooms - SchoolMummy'
   return (
-    <section className="p-2">
+    <section className="">
       <div className="">
         <p className="text-sm font-semibold">Classrooms</p>
       </div>

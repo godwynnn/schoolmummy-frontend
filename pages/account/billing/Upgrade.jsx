@@ -105,7 +105,7 @@ function Upgrade() {
           if (response.plan) {
             setPlan(() => response.plan);
             // localStorage.setItem("plan", JSON.stringify(response.plan));
-            navigate("/");
+            navigate("/account?tab=billing");
           }
           setIsLoading(() => false);
         } else if (response.error) {
@@ -126,21 +126,21 @@ function Upgrade() {
           Choose Plan
         </p>
       </div>
-      {/* <div className="text-left md:hidden">
+      <div className="text-left bg-gray-100 md:hidden">
         <p className="text-xs p-2 rounded-xl border border-blue-500 mt-5 ">
           By subscribing, you agree to our{" "}
           <a href="" className="font-semibold underline" target="_blank">
             Purchaser Terms of Service.{" "}
           </a>
           Subscriptions auto-renew until canceled. Cancel anytime, at least 24
-          hours prior to renewal to avoid additional charges. Manage your
-          subscription through the platform you subscribed on.
+          hours prior to renewal to avoid additional charges.
         </p>
-      </div> */}
-      <div className="flex flex-col items-center mt-10 lg:pb-52">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-4">
+      </div>
+      <div className="flex flex-col items-center mt-10 lg:pb-52 w-full justify-center">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full gap-4">
           {plans.map((planProp) => (
             <Plan
+            currentPlan = {plan}
               selected={selected}
               setSelected={setSelected}
               planProp={planProp}
@@ -150,7 +150,7 @@ function Upgrade() {
                 <Button
                   text={"Subscribe Now"}
                   // to={"/pay/make-payment"}
-                  className={"w-full mt-2 lg:hidden"}
+                  className={"w-full mt-2 md:hidden"}
                   onClick={() => {
                     submitUserPlan(planProp.name);
                   }}
@@ -162,8 +162,7 @@ function Upgrade() {
       </div>
 
       <div
-        className="border-t border-t-neutral-300 h-40 fixed w-full bg-white bottom-0 md:flex-row hidden md:flex gap-5 p-4 justify-center"
-        style={{ width: width }}
+        className="border-t border-t-neutral-300 h-40 left-0 fixed w-full bg-white bottom-0 md:flex-row hidden md:flex gap-5 p-4 justify-center"
       >
         <div>
           <p className="font-semibold text-xl">{selected.name}</p>
@@ -177,17 +176,16 @@ function Upgrade() {
             className={"w-full"}
             onClick={submitUserPlan}
           />
-          {/* <div className="w-lg text-left">
+          <div className="w-lg text-left">
             <p className="text-xs p-2 rounded-xl border border-blue-500 mt-5">
               By subscribing, you agree to our{" "}
               <a href="" className="font-semibold" target="_blank">
                 Purchaser Terms of Service.{" "}
               </a>
               Subscriptions auto-renew until canceled. Cancel anytime, at least
-              24 hours prior to renewal to avoid additional charges. Manage your
-              subscription through the platform you subscribed on.
+              24 hours prior to renewal to avoid additional charges.
             </p>
-          </div> */}
+          </div>
         </div>
       </div>
     </section>
