@@ -33,7 +33,7 @@ export const UserContextProvider = ({ children }) => {
   }, []);
 
   return (
-    <UserContext.Provider value={{ user, setUser, getUser }}>
+    <UserContext.Provider value={{ user, setUser, getUser, }}>
       {children}
     </UserContext.Provider>
   );

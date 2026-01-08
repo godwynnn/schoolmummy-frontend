@@ -28,62 +28,66 @@ import { UserContextProvider } from "../contexts/UserContext.jsx";
 import App from "./App.jsx";
 import Persist from "./persist.jsx";
 import { store } from "./store/store.js";
+import { GoogleOAuthProvider } from '@react-oauth/google';
+const GOOGLE_KEY = import.meta.env.VITE_APP_GOOGLE_KEY
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <Provider store={store}>
-      <Persist>
-        <LoadingContextProvider>
-          <UserContextProvider>
-            <PlanContextProvider>
-              <TokenContextProvider>
-                <TestTypesContextProvider>
-                  <SchoolsContextProvider>
-                    <StudentSchoolsContextProvider>
-                      <StudentMockTestsContextProvider>
-                        <DashboardContextProvider>
-                          <InvoicesContextProvider>
-                            <SubjectsContextProvider>
-                              <ClassesContextProvider>
-                                <SessionsContextProvider>
-                                  <ConfirmContextProvider>
-                                    <SnackBarContextProvider>
-                                      <ModalContextProvider>
-                                        <NavContextProvider>
-                                          <AIChatContextProvider>
-                                            <ClassroomContextProvider>
-                                              <MTThemeProvider
-                                                value={{
-                                                  theme: customMTTheme,
-                                                  mode: "light", // ← this is what disables dark mode
-                                                }}
-                                              >
-                                                <ThemeProvider
-                                                  theme={customTheme}
+    <GoogleOAuthProvider clientId={GOOGLE_KEY}>
+      <Provider store={store}>
+        <Persist>
+          <LoadingContextProvider>
+            <UserContextProvider>
+              <PlanContextProvider>
+                <TokenContextProvider>
+                  <TestTypesContextProvider>
+                    <SchoolsContextProvider>
+                      <StudentSchoolsContextProvider>
+                        <StudentMockTestsContextProvider>
+                          <DashboardContextProvider>
+                            <InvoicesContextProvider>
+                              <SubjectsContextProvider>
+                                <ClassesContextProvider>
+                                  <SessionsContextProvider>
+                                    <ConfirmContextProvider>
+                                      <SnackBarContextProvider>
+                                        <ModalContextProvider>
+                                          <NavContextProvider>
+                                            <AIChatContextProvider>
+                                              <ClassroomContextProvider>
+                                                <MTThemeProvider
+                                                  value={{
+                                                    theme: customMTTheme,
+                                                    mode: "light", // ← this is what disables dark mode
+                                                  }}
                                                 >
-                                                  <App />
-                                                </ThemeProvider>
-                                              </MTThemeProvider>
-                                            </ClassroomContextProvider>
-                                          </AIChatContextProvider>
-                                        </NavContextProvider>
-                                      </ModalContextProvider>
-                                    </SnackBarContextProvider>
-                                  </ConfirmContextProvider>
-                                </SessionsContextProvider>
-                              </ClassesContextProvider>
-                            </SubjectsContextProvider>
-                          </InvoicesContextProvider>
-                        </DashboardContextProvider>
-                      </StudentMockTestsContextProvider>
-                    </StudentSchoolsContextProvider>
-                  </SchoolsContextProvider>
-                </TestTypesContextProvider>
-              </TokenContextProvider>
-            </PlanContextProvider>
-          </UserContextProvider>
-        </LoadingContextProvider>
-      </Persist>
-    </Provider>
+                                                  <ThemeProvider
+                                                    theme={customTheme}
+                                                  >
+                                                    <App />
+                                                  </ThemeProvider>
+                                                </MTThemeProvider>
+                                              </ClassroomContextProvider>
+                                            </AIChatContextProvider>
+                                          </NavContextProvider>
+                                        </ModalContextProvider>
+                                      </SnackBarContextProvider>
+                                    </ConfirmContextProvider>
+                                  </SessionsContextProvider>
+                                </ClassesContextProvider>
+                              </SubjectsContextProvider>
+                            </InvoicesContextProvider>
+                          </DashboardContextProvider>
+                        </StudentMockTestsContextProvider>
+                      </StudentSchoolsContextProvider>
+                    </SchoolsContextProvider>
+                  </TestTypesContextProvider>
+                </TokenContextProvider>
+              </PlanContextProvider>
+            </UserContextProvider>
+          </LoadingContextProvider>
+        </Persist>
+      </Provider>
+    </GoogleOAuthProvider>
   </StrictMode>
 );
