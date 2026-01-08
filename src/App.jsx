@@ -5,6 +5,7 @@ import { ToastContainer } from "react-toastify";
 import ConfirmDialog from "../components/ConfirmDialog";
 import CustomSnackBar from "../components/CustomSnackBar";
 import ModalDialog from "../components/ModalDialog";
+import PageLoader from "../components/PageLoader";
 import { useUserContext } from "../contexts/UserContext";
 import GeneralLayout from "../layouts/GeneralLayout";
 import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
@@ -37,6 +38,7 @@ function App() {
 
   useEffect(() => {
     // function to fetch csrf
+    if(!user) return
     const fetchCSRF = async () => {
       const response = await GET({ url: "/auth/set-csrf" });
       if (response.csrftoken) {
@@ -53,7 +55,7 @@ function App() {
 
     // cleanup on unmount
     return () => clearInterval(interval);
-  }, []);
+  }, [user]);
 
   return (
     <div className="">
@@ -94,6 +96,7 @@ function App() {
           <Toaster position="top-center" />
           <ModalDialog />
           <CustomSnackBar />
+          <PageLoader />
         </BrowserRouter>
       </div>
     </div>

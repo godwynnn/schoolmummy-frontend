@@ -1,5 +1,4 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import toast from "react-hot-toast";
 import { submitRequest } from "../utils/submitRequest";
 import { useLoadingContext } from "./LoadingContext";
 
@@ -22,7 +21,6 @@ export const UserContextProvider = ({ children }) => {
         }
       },
       onError:(res)=>{
-        toast.error(res.error || "Couldn't determind user")
         setUser(false)
       }
     });
