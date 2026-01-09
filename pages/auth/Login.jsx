@@ -9,7 +9,9 @@ import { useLoadingContext } from "../../contexts/LoadingContext";
 import { usePageLoadingContext } from "../../contexts/PageLoadingContext";
 import { useTokenContext } from "../../contexts/TokenContext";
 import { useUserContext } from "../../contexts/UserContext";
+import { useGoogleOneTapLogin } from "@react-oauth/google";
 import { submitRequest } from "../../utils/submitRequest";
+import { GoogleLogin } from '@react-oauth/google';
 
 function Login() {
   const { setIsLoading, isLoading } = useLoadingContext();
@@ -33,6 +35,7 @@ function Login() {
     email: "",
   });
   const navigate = useNavigate();
+
   const submitLogin = async (e) => {
     e.preventDefault();
     submitRequest({
@@ -72,27 +75,39 @@ function Login() {
 
   // GOOGLE SOCIAL AUTHENTICATION
 
-  // useGoogleOneTapLogin({
-  //   onSuccess: async credentialResponse => {
-  //     console.log(credentialResponse);
-  //     const response = await handleSocialLogin(credentialResponse)
-  //     console.log(response)
-  //   },
-  //   onError: () => {
-  //     toast.error('Login Failed', {
-  //       theme: "light",
+//   <GoogleLogin 
+//   useOneTap
+//   onSuccess={tokenResponse => {
+//     console.log(tokenResponse);
+//   }}
+//   onError={() => {
+//     console.log('Login Failed');
+//   }}
+  
+// />;
 
-  //     })
-  //     console.log('Login Failed');
-  //   },
-  // });
+  useGoogleOneTapLogin({
+    onSuccess: async credentialResponse => {
+      console.log(credentialResponse);
+      // console.log(credentialResponse)
+      const response = await handleSocialLogin({id_token: credentialResponse.credential})
+      console.log(response)
+    },
+    onError: () => {
+      toast.error('Login Failed', {
+        theme: "light",
+
+      })
+      console.log('Login Failed');
+    },
+  });
 
   const handleSocialLogin = async (res) => {
     submitRequest({
       setIsLoading: setPageLoading,
       url: "/auth/verify/social/google-oauth2",
       method: "POST",
-      data: { access_token: res.access_token },
+      data:  res,
       onSuccess: (response) => {
         if (response.status === "success") {
           setUser(() => response.user);
@@ -120,12 +135,12 @@ function Login() {
     });
   };
 
-  const GoogleLogin = useGoogleLogin({
+  const HandleGoogleLogin = useGoogleLogin({
     onError: () => {
       toast.error("Google signin failed");
     },
     onSuccess: async (tokenResponse) => {
-      handleSocialLogin(tokenResponse);
+      handleSocialLogin({access_token: tokenResponse.access_token});
     },
   });
 
@@ -194,7 +209,7 @@ function Login() {
           <div>
             <button
               type="button"
-              onClick={() => GoogleLogin()}
+              onClick={() => HandleGoogleLogin()}
               className="w-full py-2 cursor-pointer px-4 inline-flex justify-center items-center gap-x-2 text-sm font-medium rounded-lg border border-gray-200 bg-white text-gray-800 shadow-2xs hover:bg-gray-50 focus:outline-hidden focus:bg-gray-50 disabled:opacity-50 disabled:pointer-events-none"
             >
               <svg
