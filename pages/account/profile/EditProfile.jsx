@@ -1,20 +1,22 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import Button from "../../../components/Button";
 import Input from "../../../components/Input";
-import { Link, useNavigate } from "react-router-dom";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { useModalContext } from "../../../contexts/ModalContext";
+import { useUserContext } from "../../../contexts/UserContext";
 import { PUT } from "../../../utils/request";
 import toastMessage from "../../../utils/toast";
-import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { useUserContext } from "../../../contexts/UserContext";
-import Button from "../../../components/Button";
 
 function EditProfile() {
   const { isLoading, setIsLoading } = useLoadingContext();
   const { user, setUser } = useUserContext();
+  const {setModalStatus} = useModalContext()
+
   const [editProfileForm, setEditProfileForm] = useState({
     first_name: user.first_name,
     last_name: user.last_name,
+    phone_number: user.phone_number,
   });
-  const navigate = useNavigate();
   const submitEditProfileForm = async (e) => {
     setIsLoading(true);
     e.preventDefault();
@@ -24,7 +26,7 @@ function EditProfile() {
           toastMessage("success", "Profile edited successfully");
           setUser(() => response.user);
           localStorage.setItem("user", JSON.stringify(response.user));
-          navigate(-1);
+          setModalStatus(false)
         } else if (response.error) {
           toastMessage("error", response.error);
         }
@@ -36,11 +38,7 @@ function EditProfile() {
   };
   return (
     <>
-      <h2 className="mt-10 text-center text-2xl/9 font-semibold tracking-tight text-gray-900">
-        Edit Profile
-      </h2>
-
-      <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+     <div className="mt-10">
         <form
           onSubmit={submitEditProfileForm}
           method="POST"
@@ -80,8 +78,24 @@ function EditProfile() {
               }}
             ></Input>
           </div>
-
           <div>
+            <Input
+              label={"Phone number"}
+              id={"phone_number"}
+              type={"text"}
+              placeholder="Enter your phone number"
+              name={"phone_number"}
+              value={editProfileForm.phone_number}
+              onChange={(value) => {
+                setEditProfileForm((current) => ({
+                  ...current,
+                  phone_number: value,
+                }));
+              }}
+            ></Input>
+          </div>
+
+          <div className="flex items-center justify-center">
             <Button
               type={"submit"}
               className={"w-full"}

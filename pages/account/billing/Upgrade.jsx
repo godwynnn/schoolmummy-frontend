@@ -35,27 +35,27 @@ function Upgrade() {
         ],
       ],
     },
+    // {
+    //   name: "StudentPro",
+    //   price: "5,000",
+    //   features: [
+    //     [
+    //       "Everything in StudentLite",
+    //       "Higher AI Usage Limits",
+    //       "Advanced AI Performance Analytics",
+    //       "Detailed Progress & Insights",
+    //       "Computer Based Tests (More usage)",
+    //       "AI-Powered Revision Summaries",
+    //       "Priority AI Responses",
+    //     ],
+    //   ],
+    // },
     {
-      name: "StudentPro",
-      price: "5,000",
-      features: [
-        [
-          "Everything in StudentLite",
-          "Higher AI Usage Limits",
-          "Advanced AI Performance Analytics",
-          "Detailed Progress & Insights",
-          "Computer Based Tests (More usage)",
-          "AI-Powered Revision Summaries",
-          "Priority AI Responses",
-        ],
-      ],
-    },
-    {
-      name: "Basic",
+      name: "BusinessGo",
       price: "7,000",
       features: [
         [
-          "Everything in StudentPro",
+          "Everything in StudentLite",
           "Reporting system",
           "Attendance Marking",
           "1 School only",
@@ -67,11 +67,11 @@ function Upgrade() {
       ],
     },
     {
-      name: "Standard",
+      name: "BusinessPlus",
       price: "11,000",
       features: [
         [
-          "Everything in Basic plan",
+          "Everything in BusinessGo",
           "Unlimited No. of Schools",
           "Online Learning Modules",
           "Computer Based Test",
@@ -136,7 +136,7 @@ function Upgrade() {
     }
     submitRequest({
       url: "/account/plan",
-      data: { name: planName || selected.name },
+      data: { name: planName || selected?.name },
       method: "POST",
       setIsLoading,
       onSuccess: (response) => {
@@ -211,9 +211,9 @@ function Upgrade() {
           {/* Desktop Sticky Footer */}
           <div className="border-t border-t-neutral-300 h-40 fixed bottom-0 left-0 w-full bg-white hidden md:flex gap-5 p-4 justify-center">
             <div>
-              <p className="font-semibold text-xl">{selected.name}</p>
+              <p className="font-semibold text-xl">{selected?.name}</p>
               <p className="font-semibold text-4xl mt-3">
-                NGN {selected.price}
+                NGN {selected?.price}
               </p>
               <p>Billed monthly</p>
             </div>

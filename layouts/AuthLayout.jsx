@@ -1,10 +1,10 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
-import Spinner from "../components/Spinner";
-import { useLoadingContext } from "../contexts/LoadingContext";
 import useResizeObserver from "use-resize-observer";
-import { useNavContext } from "../contexts/NavContext";
+import Spinner from "../components/Spinner";
 import { AnonymousUserContextProvider } from "../contexts/AnonymousUserContext";
+import { useLoadingContext } from "../contexts/LoadingContext";
+import { useNavContext } from "../contexts/NavContext";
 
 function AuthLayout() {
   const { isLoading } = useLoadingContext();
@@ -24,7 +24,7 @@ function AuthLayout() {
           <div className="mb-15">
             <img
               alt="SchoolMummy"
-              src="/images/logo-full-h.png"
+              src="/images/logo.png"
               className="mx-auto h-10 w-auto"
             />
           </div>

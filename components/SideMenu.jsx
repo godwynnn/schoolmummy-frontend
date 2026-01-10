@@ -72,7 +72,7 @@ function SideMenu({ menuItems }) {
           <li key={index}>
             <Link
               to={item.to}
-              className={`flex flex-row items-center gap-2 rounded-lg p-1 px-4 relative transition-all duration-200 ${
+              className={`flex flex-row items-center gap-2 rounded-lg p-0 px-4 relative transition-all duration-200 ${
                 isActive ? "bg-teal-50 font-semibold" : "hover:bg-teal-50"
               }`}
             >

@@ -8,11 +8,11 @@ import {
 import {
   Calculator,
   ChartColumn,
+  ChevronDown,
   ChevronLeft,
   FileBarChart2,
-  ListPlus,
   School2,
-  Users2
+  Users2,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -112,13 +112,13 @@ export default function StudentMain() {
     <div className="flex flex-col  overflow-hidden" ref={ref}>
       <div className="fixed" style={{ width: width }}>
         {/* ============================ HEADER ============================ */}
-        <div className="h-14 shrink-0 border-b border-gray-200 bg-white flex items-center justify-between px-3">
+        <div className="h-8 shrink-0 border-b border-gray-200 bg-white flex items-center justify-between px-3">
           <div className="flex items-center gap-2">
-<span
+            <span
               onClick={() => setIsMenuOpen(true)}
-              className="hover:bg-gray-200 cursor-pointer lg:hidden h-9 bg-gray-200 flex items-center justify-center p-0 w-9 rounded-full"
+              className="hover:bg-gray-200 cursor-pointer lg:hidden h-7 bg-gray-200 flex items-center justify-center p-0 w-7 rounded-full"
             >
-              <ListPlus size={20} strokeWidth={3} />
+              <ChevronDown size={20} strokeWidth={3} />
             </span>
             <p className="font-medium text-gray-600 truncate">Student Area</p>
           </div>
@@ -148,18 +148,18 @@ export default function StudentMain() {
               indicatorProps={{ className: "hidden" }}
               className={`bg-white border-r border-gray-200 gap-1 w-22 rounded-none
     z-30 overflow-y-auto  h-[calc(100vh-4rem)]
-    md:h-[calc(100vh-7.5rem)]
+    md:h-[calc(100vh-6rem)]
     transform transition-transform duration-300 top-16 md:top-auto ease-in-out fixed  ${
       isMenuOpen ? "translate-x-0 " : "-translate-x-full md:translate-x-0"
     }  `}
             >
               <div className="flex items-center justify-center md:hidden mb-5">
-               <span
-              onClick={() => setIsMenuOpen(false)}
-              className="hover:bg-gray-200 cursor-pointer lg:hidden h-9 bg-gray-100 flex items-center justify-center p-0 w-9 rounded-full"
-            >
-              <ChevronLeft size={20} strokeWidth={3} />
-            </span>
+                <span
+                  onClick={() => setIsMenuOpen(false)}
+                  className="hover:bg-gray-200 cursor-pointer lg:hidden h-7 bg-gray-100 flex items-center justify-center p-0 w-7 rounded-full"
+                >
+                  <ChevronLeft size={20} strokeWidth={3} />
+                </span>
               </div>
               {tools.map(({ label, value, icon: Icon }) => (
                 <Tab
@@ -204,7 +204,7 @@ export default function StudentMain() {
               <TabPanel
                 key={value}
                 value={value}
-                className="overflow-y-auto p-2  h-[calc(100vh-7.5rem)]"
+                className="overflow-y-auto p-2  h-[calc(100vh-6rem)]"
               >
                 {content}
               </TabPanel>

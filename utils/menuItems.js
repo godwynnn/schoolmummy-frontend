@@ -27,6 +27,7 @@ export const menuItems = (group) => {
       { title: "Community", icon: MessagesSquare, to: "/community" },
       { title: "Games for kids", icon: Gamepad2, to: "/games" },
       { title: "Jobs", icon: Briefcase, to: "/job" },
+      // { title: "Partner's hub", icon: Handshake, to: "/partner" },
       { title: "Feedback", icon: MessageCircle, to: "/feedback" },
 
     ];

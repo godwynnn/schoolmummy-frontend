@@ -7,10 +7,6 @@ function Profile() {
 
   return (
     <div className="">
-        <div className="">
-          <p className="text-sm font-semibold">My personal profile</p>
-        </div>
-
 
       {user ? (
         <div className="mt-5">

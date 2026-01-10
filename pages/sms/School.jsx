@@ -180,11 +180,11 @@ function School() {
     <div className="flex flex-col  overflow-hidden" ref={ref}>
       <div className="fixed" style={{ width: width }}>
         {/* ============================ HEADER ============================ */}
-        <div className="h-14 shrink-0 border-b border-gray-200 bg-white flex items-center justify-between px-3">
+        <div className="h-8 shrink-0 border-b border-gray-200 bg-white flex items-center justify-between px-3">
           <div className="flex items-center gap-2">
             <span
               onClick={() => setIsMenuOpen(true)}
-              className="hover:bg-gray-200 cursor-pointer lg:hidden h-9 bg-gray-100 flex items-center justify-center p-0 w-9 rounded-full"
+              className="hover:bg-gray-200 cursor-pointer lg:hidden h-7 bg-gray-100 flex items-center justify-center p-0 w-7 rounded-full"
             >
               <Settings size={20} strokeWidth={3} />
             </span>
@@ -217,7 +217,7 @@ function School() {
               className={`
             bg-white border-r border-gray-200 gap-1 w-28 rounded-none
            z-30 overflow-y-auto h-[calc(100vh-4rem)]
-            md:h-[calc(100vh-7.5rem)]
+            md:h-[calc(100vh-6rem)]
             transform transition-transform top-16 md:top-auto md:pb-0 pb-40  duration-300 ease-in-out fixed
             ${
               isMenuOpen
@@ -229,7 +229,7 @@ function School() {
 
               <span
                 onClick={() => setIsMenuOpen(false)}
-                className="hover:bg-gray-200 cursor-pointer lg:hidden h-9 bg-gray-100 flex items-center justify-center p-0 w-9 rounded-full"
+                className="hover:bg-gray-200 cursor-pointer lg:hidden h-7 bg-gray-100 flex items-center justify-center p-0 w-7 rounded-full"
               >
                 <ChevronLeft size={20} strokeWidth={3} />
               </span>
@@ -277,7 +277,7 @@ function School() {
               <TabPanel
                 key={value}
                 value={value}
-                className="overflow-y-auto p-2  h-[calc(100vh-7.5rem)]"
+                className="overflow-y-auto p-2  h-[calc(100vh-6rem)]"
               >
                 {content}
               </TabPanel>

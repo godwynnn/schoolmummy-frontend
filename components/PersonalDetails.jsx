@@ -6,6 +6,7 @@ import { useUserContext } from "../contexts/UserContext";
 import { DELETE } from "../utils/request";
 import toastMessage from "../utils/toast";
 import Button from "./Button";
+import PersonalInfo from "./PersonalInfo";
 import SecurityProfile from "./SecurityProfile";
 
 function PersonalDetails() {
@@ -36,31 +37,14 @@ function PersonalDetails() {
   };
   return (
     <section className="text-sm">
-      <div className="p-3 flex flex-col gap-3 capitalize">
-        <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
-          <p className="font-semibold">Personal Information</p>
-        </div>
-        <div className="flex flex-wrap gap-5">
-          <p className="font-semibold">First Name:</p> <p>{user?.first_name}</p>
-        </div>
-        <div className="flex flex-wrap gap-5">
-          <p className="font-semibold">Last Name:</p> <p>{user?.last_name}</p>
-        </div>
-        <div className="flex flex-wrap gap-5">
-          <p className="font-semibold">Phone Number:</p>
-          {user?.phone_number}
-        </div>
-        <div>
-          <Button to={`/account/profile/edit`} text={"Edit Profile"} />
-        </div>
-      </div>
+      <PersonalInfo user={user} />
       <SecurityProfile user={user} />
-      <div className="p-3 flex flex-col gap-3 capitalize mt-5">
+      <div className="flex flex-col gap-3 capitalize mt-5">
         <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
-          <p className="font-semibold">Account</p>
+          <p className="font-semibold">Account Deletion</p>
         </div>
 
-        <div className="flex flex-wrap mt-10">
+        <div className="flex flex-wrap p-3">
           <Button
             onClick={() =>
               setConfirmStatus(() => ({
@@ -68,10 +52,22 @@ function PersonalDetails() {
                 isOpen: true,
                 title: "Are you sure you want to delete your account?",
                 message: (
-                  <p>
-                    Your account will be <strong>deleted</strong> from our
-                    system. This action cannot be undone.
-                  </p>
+                  <div>
+                    <p>
+                      Your account will be <strong>permanently deleted</strong>{" "}
+                      from our system. This action{" "}
+                      <strong>cannot be undone</strong>.
+                    </p>
+                    <p className="mt-2 text-sm text-red-600">
+                      All your data, including personal information, posts, and
+                      settings, will be <strong>lost permanently</strong>. Make
+                      sure you have downloaded anything important before
+                      proceeding.
+                    </p>
+                    <p className="mt-2 text-sm text-red-600">
+                      This action is irreversible and final.
+                    </p>
+                  </div>
                 ),
                 status: "danger",
               }))
@@ -79,7 +75,7 @@ function PersonalDetails() {
             icon={<TrashIcon width={15} />}
             color="red"
             text={"Delete My Account"}
-          ></Button>
+          />
         </div>
       </div>
     </section>

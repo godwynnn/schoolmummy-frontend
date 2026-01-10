@@ -132,7 +132,7 @@ export default function Classroom() {
   }, [classroom, chatUIWidth]);
 
   return (
-    <section className="h-screen overflow-hidden" ref={chatContianerUI}>
+    <section className="" ref={chatContianerUI}>
       <div className="flex flex-col relative ">
         <div
           className="fixed h-9 flex items-center z-10 "

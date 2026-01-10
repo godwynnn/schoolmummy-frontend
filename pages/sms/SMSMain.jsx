@@ -82,7 +82,7 @@ export default function SMSMain() {
     <div className="flex flex-col  overflow-hidden" ref={ref}>
       <div className="fixed" style={{ width: width }}>
         {/* ============================ HEADER ============================ */}
-        <div className="h-14 shrink-0 border-b border-gray-200 bg-white flex items-center justify-between px-3">
+        <div className="h-8 shrink-0 border-b border-gray-200 bg-white flex items-center justify-between px-3">
           <div className="flex items-center gap-2">
             <span
               onClick={() => setIsMenuOpen(true)}
@@ -120,7 +120,7 @@ export default function SMSMain() {
               indicatorProps={{ className: "hidden" }}
               className={`bg-white border-r border-gray-200 gap-1 w-22 rounded-none
     z-30 overflow-y-auto  h-[calc(100vh-4rem)]
-    md:h-[calc(100vh-7.5rem)]
+    md:h-[calc(100vh-6rem)]
     transform transition-transform duration-300 top-16 md:top-auto ease-in-out fixed  ${
       isMenuOpen ? "translate-x-0 " : "-translate-x-full md:translate-x-0"
     }  `}
@@ -176,7 +176,7 @@ export default function SMSMain() {
               <TabPanel
                 key={value}
                 value={value}
-                className="overflow-y-auto p-2  h-[calc(100vh-7.5rem)]"
+                className="overflow-y-auto p-2  h-[calc(100vh-6rem)]"
               >
                 {content}
               </TabPanel>

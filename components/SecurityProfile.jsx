@@ -4,12 +4,13 @@ function SecurityProfile({user}) {
   return (
     <div className="w-full">
 
-    <div className="p-3 flex flex-col gap-3 capitalize mt-5">
+    <div className="flex flex-col gap-3 capitalize mt-5">
           <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
             <p className="font-semibold">
               security
             </p>
           </div>
+<div className="p-3">
 
       <div className="">
         <p className="flex flex-col gap-2">
@@ -35,6 +36,7 @@ function SecurityProfile({user}) {
           />
         </div>
       </div>
+</div>
     </div>
     </div>
   );

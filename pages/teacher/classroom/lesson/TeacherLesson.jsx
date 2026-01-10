@@ -206,7 +206,7 @@ export default function TeacherLesson({
             groupModules={groupModules}
           />
 
-          <main className="flex-1 overflow-y-auto h-[calc(100vh-7.5rem)] w-full">
+          <main className="flex-1 overflow-y-auto h-[calc(100vh-6rem)] w-full">
             <TeacherMainPanel
               classroom={classroom}
               setClassroom={setClassroom}
