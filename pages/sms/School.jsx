@@ -9,6 +9,7 @@ import {
   Building2,
   CalendarDays,
   ChartColumn,
+  ChevronDown,
   ChevronLeft,
   FileQuestion,
   Footprints,
@@ -186,7 +187,7 @@ function School() {
               onClick={() => setIsMenuOpen(true)}
               className="hover:bg-gray-200 cursor-pointer lg:hidden h-7 bg-gray-100 flex items-center justify-center p-0 w-7 rounded-full"
             >
-              <Settings size={20} strokeWidth={3} />
+              <ChevronDown size={20} strokeWidth={3} />
             </span>
             <p className="font-medium text-sm truncate">{school?.name}</p>
           </div>
@@ -218,7 +219,7 @@ function School() {
             bg-white border-r border-gray-200 gap-1 w-28 rounded-none
            z-30 overflow-y-auto h-[calc(100vh-4rem)]
             md:h-[calc(100vh-6rem)]
-            transform transition-transform top-16 md:top-auto md:pb-0 pb-40  duration-300 ease-in-out fixed
+            transform transition-transform top-16 md:top-auto md:pb-0 pb-10  duration-300 ease-in-out fixed
             ${
               isMenuOpen
                 ? "translate-x-0"

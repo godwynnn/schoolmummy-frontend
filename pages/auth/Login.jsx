@@ -85,19 +85,16 @@ function Login() {
   
 // />;
 
+
   useGoogleOneTapLogin({
     onSuccess: async credentialResponse => {
-      console.log(credentialResponse);
-      // console.log(credentialResponse)
       const response = await handleSocialLogin({id_token: credentialResponse.credential})
-      console.log(response)
     },
     onError: () => {
       toast.error('Login Failed', {
         theme: "light",
 
       })
-      console.log('Login Failed');
     },
   });
 
@@ -129,6 +126,9 @@ function Login() {
           });
         }
       },
+      onError:(res)=>{
+        toast.error(res.error || "Login failed")
+      }
     });
   };
 
