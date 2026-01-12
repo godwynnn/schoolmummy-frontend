@@ -11,7 +11,7 @@ function SideNav({ menuItems, menuHeader, otherComponents }) {
             to={"/"}
             className="rounded-lg flex items-center justify-center h-10 w-10 hover:bg-gray-100 cursor-pointer"
           >
-            <img src="/images/favicon.png" className="w-8 md:w-8" alt="" />
+            <img src="/images/logo.png" className="w-8 md:w-8" alt="" />
           </Link>
         </div>
 

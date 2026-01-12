@@ -26,11 +26,11 @@ function Upgrade() {
       features: [
         [
           "AI-Generated Practice Questions",
-          "AI Homework Assistance",
           "AI Answer Explanations",
+          "AI Performance summary",
           "Smart Study Recommendations",
-          "Computer Based Tests (Limited)",
-          "Learning Progress Tracking",
+          // "Computer Based Tests (Limited)",
+          // "Learning Progress Tracking",
           "Daily AI Usage Limits",
         ],
       ],
@@ -56,9 +56,9 @@ function Upgrade() {
       features: [
         [
           "Everything in StudentLite",
-          "Reporting system",
+          "Student Result",
           "Attendance Marking",
-          "1 School only",
+          "1 School",
           "Unlimited Campuses",
           "Unlimited No. of Students",
           "E-Classroom",
@@ -179,7 +179,8 @@ function Upgrade() {
       ) : (
         <>
           <div className="flex flex-col items-center mt-10 lg:pb-52 w-full justify-center">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full gap-4">
+            {/* <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full gap-4"> */}
+            <div className="md:flex-row flex-col flex w-full justify-center gap-4">
               {plans.map((planProp) => {
                 const isCurrentPlan =
                   plan?.name?.toLowerCase() === planProp.name.toLowerCase();
