@@ -1,5 +1,5 @@
 import {
-  BuildingOfficeIcon,
+    BuildingOfficeIcon,
 } from "@heroicons/react/24/outline";
 import { PersonOutline, School } from "@mui/icons-material";
 import Button from "../../components/Button";
@@ -27,7 +27,7 @@ export default function SMSDashboard() {
         <span className="text-2xl font-semibold">Dashboard</span>
       </div> */}
       <div className="">
-        {plan?.name.toLowerCase() != "standard" && (
+        {plan?.name.toLowerCase() != "businessplus" && (
       <div className="w-max">
             <UpgradeButton  />
           </div>

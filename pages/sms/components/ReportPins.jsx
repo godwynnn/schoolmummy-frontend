@@ -202,8 +202,8 @@ document.title = `Report PINS - SchoolMummy`
         plan={school?.plan}
         plans={[
           { name: "free", limit: 0 },
-          { name: "basic", limit: -1 },
-          { name: "standard", limit: -1 },
+          { name: "businessgo", limit: -1 },
+          { name: "businessplus", limit: -1 },
         ]}
         // used={1}
       />

@@ -26,7 +26,7 @@ function Upgrade() {
 
       <Plan name={"Free"} price={"0"} features={freePlanFeatures}></Plan>
       <Plan
-        name={"Standard"}
+        name={"businessplus"}
         price={"10,000"}
         features={standardPlanFeatures}
       ></Plan>

@@ -14,7 +14,7 @@ const Classes = () => {
     <div className="">
 
       <div>
-        <span className="text-gray-500">School Classes</span>
+        <span className="font-semibold text-xl">School Classes</span>
       </div>
 
       {school != null ? (

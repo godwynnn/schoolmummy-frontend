@@ -47,7 +47,7 @@ export const Subjects = () => {
       {/* Header */}
 
       <div>
-        <span className="text-gray-500">School Subjects</span>
+        <span className="font-semibold text-xl ">School Subjects</span>
       </div>
 
       {school != null ? (

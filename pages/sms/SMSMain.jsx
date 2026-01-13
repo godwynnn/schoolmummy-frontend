@@ -1,11 +1,11 @@
 import {
-  Tab,
-  TabPanel,
-  Tabs,
-  TabsBody,
-  TabsHeader,
+    Tab,
+    TabPanel,
+    Tabs,
+    TabsBody,
+    TabsHeader,
 } from "@material-tailwind/react";
-import { ChartColumn, ChevronDown, ChevronLeft, School2 } from "lucide-react";
+import { ChartColumn, ChevronDown, School2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
@@ -114,23 +114,29 @@ export default function SMSMain() {
         >
           {/* ============================ SIDEBAR ============================ */}
 
-          <div className=" md:w-22 overflow-x-hidden">
+          <div className="md:w-55 overflow-x-hidden">
             <TabsHeader
               ref={sidebarRef}
               indicatorProps={{ className: "hidden" }}
-              className={`bg-white border-r border-gray-200 gap-1 w-22 rounded-none
-    z-30 overflow-y-auto  h-[calc(100vh-4rem)]
-    md:h-[calc(100vh-6rem)]
-    transform transition-transform duration-300 top-16 md:top-auto ease-in-out fixed  ${
-      isMenuOpen ? "translate-x-0 " : "-translate-x-full md:translate-x-0"
-    }  `}
+              className={`
+            bg-white border-r border-gray-200 gap-1 w-55 rounded-none
+           z-30 overflow-y-auto h-[calc(100vh-4rem)]
+            md:h-[calc(100vh-6rem)] overflow-x-hidden
+            transform transition-transform top-16 md:top-auto px-0 md:pb-5 pb-15  duration-300 ease-in-out fixed
+            ${
+              isMenuOpen
+                ? "translate-x-0"
+                : "-translate-x-full md:translate-x-0"
+            }
+          `}
             >
-              <div className="flex items-center justify-center md:hidden mb-5">
+              {" "}
+              <div className="flex items-center justify-end md:hidden mb-5">
                 <span
                   onClick={() => setIsMenuOpen(false)}
                   className="hover:bg-gray-200 cursor-pointer lg:hidden h-7 bg-gray-100 flex items-center justify-center p-0 w-7 rounded-full"
                 >
-                  <ChevronLeft size={20} strokeWidth={3}  />
+                  <X size={20} strokeWidth={3} />
                 </span>
               </div>
               {tools.map(({ label, value, icon: Icon }) => (
@@ -141,28 +147,28 @@ export default function SMSMain() {
                     handleTabChange(value);
                     setIsMenuOpen(false);
                   }}
-                  className="p-0 group relative h-auto"
+                  className="p-0 group relative flex flex-1 justify-start h-10 max-h-8"
                 >
                   <div
                     className={`
-                    flex flex-col items-center justify-center p-2
-                     w-18 rounded-lg cursor-pointer
+                    flex flex-1 gap-4 items-center p-2 px-4 border-l-4 w-55
+                      cursor-pointer
                     ${
                       activeTab === value
-                        ? "bg-gray-200 text-teal-600"
-                        : "text-gray-500 hover:bg-gray-200"
+                        ? "bg-gray-200 text-teal-600 border-l-teal-600"
+                        : "text-gray-500 hover:bg-gray-200 border-transparent"
                     }
                   `}
                   >
                     <Icon
-                      size={15}
+                      size={18}
                       className={`${
                         activeTab === value
                           ? "text-teal-600"
                           : "group-hover:text-teal-600"
                       }`}
                     />
-                    <span className="text-[10px] mt-0.5">{label}</span>
+                    <span className="text-sm mt-0.5 capitalize">{label}</span>
                   </div>
                 </Tab>
               ))}
@@ -171,7 +177,7 @@ export default function SMSMain() {
 
           {/* ============================ CONTENT ============================ */}
 
-          <TabsBody className="flex-1 overflow-y-auto" animate={false}>
+          <TabsBody className="flex-1 overflow-y-auto p-2" animate={false}>
             {tools.map(({ value, content }) => (
               <TabPanel
                 key={value}

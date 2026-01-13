@@ -14,7 +14,7 @@ export const TestTypes = () => {
     <div className="">
 
       <div>
-        <span className="text-gray-500">School Test Types</span>
+        <span className="font-semibold text-xl">School Test Types</span>
       </div>
 
       {school != null ? (

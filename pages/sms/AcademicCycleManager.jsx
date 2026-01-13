@@ -47,7 +47,7 @@ export const AcademicCycleManager = () => {
       {/* Header */}
 
       <div>
-        <span className="text-gray-500">School Cycles</span>
+        <span className="font-semibold text-xl ">School Cycles</span>
       </div>
 
       {school != null ? (

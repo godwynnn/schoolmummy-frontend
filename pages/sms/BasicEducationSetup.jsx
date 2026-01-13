@@ -51,7 +51,7 @@ function BasicEducationSetup() {
 
   const categories = [
     {
-      value: "basic",
+      value: "businessgo",
       title: "Basic Education (Nursery - Secondary)",
     },
     {

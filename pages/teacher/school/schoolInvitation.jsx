@@ -1,3 +1,4 @@
+import { Check, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../../components/Button";
@@ -69,34 +70,36 @@ export default function SchoolInvitation() {
   };
 
   return (
-    <div className="md:p-5 p-3">
+    <div className="p-2">
       <div>
-        <span className="text-2xl font-semibold">Invitation</span>
+        <span className="font-semibold">Invitation</span>
       </div>
 
-      <div className="mt-10 text-center">
-        <h1 className="mt-4 text-3xl font-semibold tracking-tight text-gray-900 sm:text-5xl">
+      <div className="mt-10 bg-gray-100 p-4 md:max-w-3xl rounded-lg">
+        <h1 className="mt-4 text-2xl font-bold tracking-tight text-gray-900">
           School Invitation
         </h1>
 
         {invitation != null ? (
           invitation ? (
             <>
-              <p className="mt-6 text-lg sm:text-xl/8">
-                Hi {user.first_name}, you have been invited to join{" "}
-                <strong>{invitation.school?.name}</strong>
+              <p className="mt-2">
+                Hi <strong>{user.first_name}</strong>, you have been invited to join{" "}
+                <strong className="text-teal-600">{invitation.school?.name}</strong>
               </p>
 
               {!invitation.is_accepted && !invitation.is_rejected ? (
-                <div className="mt-10 flex items-center justify-center gap-x-6">
+                <div className="mt-10 flex gap-x-6">
                   <Button
                     text="Accept"
+                    Icon={Check}
                     onClick={() => submitSchoolInvitationAction("accept")}
                   />
                   <Button
                     text="Reject"
+                    variant="outline"
+                    Icon={X}
                     onClick={() => submitSchoolInvitationAction("reject")}
-                    className="hover:text-white"
                   />
                 </div>
               ) : invitation.is_rejected ? (

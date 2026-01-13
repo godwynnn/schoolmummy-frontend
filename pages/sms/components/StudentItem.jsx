@@ -1,15 +1,21 @@
 import { Link } from "react-router-dom";
+import { useUserContext } from "../../../contexts/UserContext";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
-function StudentItem({ studentProfile }) {
-  // console.log(studentProfile)
+function StudentItem({ studentProfile, school }) {
+  console.log(school);
+  const { user } = useUserContext();
   return (
-
     <div className="w-full">
       <Link
         className="text-sm hover:bg-teal-50 block py-2 p-3 rounded-lg"
-        to={`/sms/schools/${studentProfile.school.id}/student/profile/${studentProfile.user.id}`}
+        to={`${
+          user.id == school.user.id ||
+          school.school_admins.some((sca) => sca.user.id == user.id)
+            ? `/sms/schools/${studentProfile.school.id}/student/profile/${studentProfile.user.id}`
+            : `/sms/schools/${studentProfile.school.id}/manage/campus/${studentProfile.campus.id}/student/profile/${studentProfile.user.id}`
+        }`}
       >
         <div className="flex items-center">
           <div className="shrink-0">

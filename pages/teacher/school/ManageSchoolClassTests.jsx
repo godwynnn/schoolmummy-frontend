@@ -37,7 +37,7 @@ export default function ManageSchoolClassTests() {
 
   return (
     <UpgradeInfoCard
-      requiredPlan="standard"
+      requiredPlan="businessplus"
       activePlan={classProfile.school.plan?.name}
       element={
         <div className="p-2">

@@ -82,9 +82,9 @@ export default function MockForm() {
       limits={[
         { plan: "free", limit: 1 },
         { plan: "studentlite", limit: 5 },
-        { plan: "studentpro", limit: 10 },
-        { plan: "basic", limit: 10 },
-        { plan: "standard", limit: 10 },
+        { plan: "family", limit: 10 },
+        { plan: "businessgo", limit: 10 },
+        { plan: "businessplus", limit: 10 },
       ]}
       element={
         <div className="space-y-4">

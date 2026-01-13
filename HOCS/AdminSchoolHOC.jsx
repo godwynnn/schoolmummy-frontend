@@ -8,7 +8,7 @@ import { useUserContext } from "../contexts/UserContext";
 import { submitRequest } from "../utils/submitRequest";
 
 export default function AdminSchoolHOC() {
-  const { sid } = useParams();
+  const { sid,cid } = useParams();
   const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   const { user } = useUserContext();
 
@@ -46,9 +46,11 @@ export default function AdminSchoolHOC() {
 
     const admin =
       String(school.user?.id) === String(user.id) ||
-      teacherSchoolProfiles.some(
-        (profile) =>
-          String(profile.school?.id) === String(sid) && profile.is_admin
+      school.school_admins.some(
+        (profile) => profile.is_admin
+      )||
+      school.campus_admins.some(
+        (profile) => profile.is_admin && cid == profile.campus.id
       );
 
     // Only update state if changed to avoid re-renders

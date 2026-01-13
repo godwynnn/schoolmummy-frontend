@@ -53,7 +53,7 @@ export default function ManageLessons() {
 
   return classroom != null ? (
     <UserUpgradeInfoCard
-      requiredPlan="basic"
+      requiredPlan="businessgo"
       activePlan={plan?.name}
       element={
         <section className="" ref={ref}>

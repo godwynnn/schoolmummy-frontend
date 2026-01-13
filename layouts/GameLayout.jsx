@@ -1,17 +1,17 @@
 import {
-  CreditCard,
-  GamepadOutlined,
-  PersonOutline,
-  Settings,
+    CreditCard,
+    GamepadOutlined,
+    PersonOutline,
+    Settings,
 } from "@mui/icons-material";
+import GameHeader from "../components/games/GameHeader";
+import GameLayoutContainer from "../components/games/GameLayoutContainer";
 import GameContextProvider from "../contexts/game/GameContex";
 import ThemeContextProvider from "../contexts/game/ThemeContext";
-import GameLayoutContainer from "../components/games/GameLayoutContainer";
-import GameHeader from "../components/games/GameHeader";
 
 function GameLayout() {
   const menuItems = [
-    { title: "Basic", icon: GamepadOutlined, to: "/games" },
+    { title: "businessgo", icon: GamepadOutlined, to: "/games" },
     { title: "Settings", icon: Settings, to: "/games/settings" },
   ];
 

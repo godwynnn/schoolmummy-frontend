@@ -47,7 +47,7 @@ export const SessionsManager = () => {
       {/* Header */}
 
       <div>
-        <span className="text-gray-500">School Sessions</span>
+        <span className="font-semibold text-xl ">School Sessions</span>
       </div>
       {school != null ? (
         <>

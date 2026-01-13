@@ -6,7 +6,7 @@ function FeatureUpgradeWrapper({ element, limits, text }) {
 
   return (
     <div>
-      {plan?.name == "standard" ? (
+      {plan?.name == "businessplus" ? (
         element
       ) : limits?.filter((limit, _) => limit.plan.toLowerCase() == plan?.name.toLowerCase())[0]
           ?.is_enabled ? (
@@ -14,7 +14,7 @@ function FeatureUpgradeWrapper({ element, limits, text }) {
       ) : (
         <>
           <div className="w-full">
-            {/* <p className="font-semibold text-xl">Upgrade to Standard</p> */}
+            {/* <p className="font-semibold text-xl">Upgrade to BusinessPlus</p> */}
             <Link to={"/account/choose-plan"} className={"cursor-pointer"}>
               <div className="relative mt-5">
                 <div className="">

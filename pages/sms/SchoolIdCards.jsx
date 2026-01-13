@@ -51,7 +51,7 @@ export default function SchoolIdCards() {
   return (
     <section className="">
       <div className="">
-        <span className="text-gray-600 text-sm">Campus ID Cards</span>
+        <span className="font-semibold text-xl">Campus ID Cards</span>
       </div>
 
       <Tabs value={activeTab}>

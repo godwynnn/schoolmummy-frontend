@@ -30,7 +30,7 @@ export default function SchoolTeachers() {
   return school != null ? (
     <div>
       <div>
-        <p className="text-gray-500 text-sm">School Teachers</p>
+        <p className="font-semibold text-xl ">School Teachers</p>
       </div>
       {school?.teacher_school_profiles?.length > 0 ? (
         <div className="w-full  bg-white ">

@@ -15,7 +15,7 @@ export default function ManageFaculties () {
     <div className="">
 
       <div>
-        <span className="text-gray-500">School Faculties</span>
+        <span className="font-semibold text-xl">School Faculties</span>
       </div>
       {school != null ? (
         <>

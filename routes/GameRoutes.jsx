@@ -1,21 +1,19 @@
-import React from "react";
 import { Route } from "react-router-dom";
-import Authenticator from "../layouts/Authenticator";
-import ComingSoon from "../pages/ComingSoon";
-import SplashScreen from "../pages/SplashScreen";
-import PageNotFound from "../pages/PageNotFound";
-import Games from "../pages/games/Games";
-import Basic from "../pages/games/Basic";
-import Adventure from "../pages/games/basic/Adventure";
-import DragAndDrop from "../pages/games/basic/DragAndDrop";
 import MatchTheSum from "../components/games/MatchTheSum";
 import SortTheNumbers from "../components/games/SortTheNumbers";
 import AdditionGame from "../components/games/basic/AdditionGame";
-import SubtractionGame from "../components/games/basic/SubtractionGame";
-import MultiplicationGame from "../components/games/basic/MultiplicationGame";
 import DivisionGame from "../components/games/basic/DivisionGame";
-import GameSettings from "../pages/games/GameSettings";
+import MultiplicationGame from "../components/games/basic/MultiplicationGame";
+import SubtractionGame from "../components/games/basic/SubtractionGame";
+import Authenticator from "../layouts/Authenticator";
 import GameLayout from "../layouts/GameLayout";
+import ComingSoon from "../pages/ComingSoon";
+import PageNotFound from "../pages/PageNotFound";
+import Basic from "../pages/games/Basic";
+import GameSettings from "../pages/games/GameSettings";
+import Games from "../pages/games/Games";
+import Adventure from "../pages/games/basic/Adventure";
+import DragAndDrop from "../pages/games/basic/DragAndDrop";
 
 const GameRoutes = (
   <Route
@@ -23,7 +21,7 @@ const GameRoutes = (
     element={<Authenticator element={<GameLayout />} />}
   >
     <Route index element={<Games />} />
-    <Route path="basic" element={<Basic />} />
+    <Route path="businessgo" element={<Basic />} />
     <Route path="basic/adventure" element={<Adventure />} />
     <Route path="basic/drag-and-drop" element={<DragAndDrop />} />
     <Route path="basic/match-the-sum" element={<MatchTheSum />} />

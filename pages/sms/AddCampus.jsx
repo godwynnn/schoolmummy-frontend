@@ -91,8 +91,10 @@ function AddCampus({ school, getSchool }) {
       plan={plan}
       limits={[
         { plan: "free", limit: 1 },
-        { plan: "basic", limit: -1 },
-        { plan: "standard", limit: -1 },
+        { plan: "studentlite", limit: 1 },
+        { plan: "family", limit: 1 },
+        { plan: "businessgo", limit: 1 },
+        { plan: "businessplus", limit: -1 },
       ]}
       used={school.campuses.length}
     />

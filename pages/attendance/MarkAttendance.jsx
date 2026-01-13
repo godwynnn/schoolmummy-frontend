@@ -114,7 +114,7 @@ export default function MarkAttendance() {
 
     if (
       target &&
-      (!["basic", "standard", "premium"].includes(
+      (!["businessgo", "businessplus", "premium"].includes(
         target?.plan?.name?.toLowerCase()
       ) ||
         target.unpaid_invoices)
@@ -292,7 +292,7 @@ export default function MarkAttendance() {
 
           {selectedTarget.latitude &&
             selectedTarget.longitude &&
-            (["basic", "standard", "premium"].includes(
+            (["businessgo", "businessplus", "premium"].includes(
               selectedTarget?.plan?.name?.toLowerCase()
             ) ||
               !selectedTarget.unpaid_invoices) && (

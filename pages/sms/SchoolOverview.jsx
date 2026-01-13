@@ -8,7 +8,10 @@ export default function SchoolOverview({ school, getSchool }) {
   const {setModalStatus} = useModalContext()
   return (
     <div>
-      <div className="flex-1 grid border-gray-200 md:grid-cols-2 gap-5 p-2">
+              <div>
+          <p className="font-semibold text-xl ">School Overview</p>
+        </div>
+      <div className="flex-1 grid border-gray-200 md:grid-cols-2 gap-5 p-2 mt-5">
         <LargeOverviewCard
           title={"Students"}
           number={school?.student_school_profiles?.length}

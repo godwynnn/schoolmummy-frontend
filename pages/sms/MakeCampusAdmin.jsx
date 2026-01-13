@@ -1,83 +1,48 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import CustomSelect from "../../components/CustomSelect";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { UseCampusesContext } from "../../contexts/sms/schools/CampusesContext";
-import { useSchoolsContext } from "../../contexts/sms/schools/schoolsContext";
-import { useUserContext } from "../../contexts/UserContext";
+import { useModalContext } from "../../contexts/ModalContext";
 import { ENDPOINT } from "../../utils/env";
 import { POST } from "../../utils/request";
-import { submitRequest } from "../../utils/submitRequest";
-import toastMessage from "../../utils/toast";
 
-function MakeCampusAdmin() {
-  const { user, setUser } = useUserContext();
-  const { campuses } = UseCampusesContext();
-  const { schools, setSchools } = useSchoolsContext();
-  const [school, setSchool] = useState(null);
-  const [campus, setCampus] = useState(false);
-  const [teacherSchool, setTeacherSchool] = useState(null);
-  const params = useParams();
-  const teacherId = params.tid;
-  const schoolId = params.sid;
+function MakeCampusAdmin({
+  school,
+  teacherSchoolProfile,
+  getTeacherSchoolProfile,
+  teacherAdminCampuses,
+}) {
+  const { setModalStatus } = useModalContext();
   const [campusesList, setCampusesList] = useState("");
-  const [teacherAdminCampuses, setTeacherAdminCampuses] = useState("");
   const [makeCampusAdminForm, setMakeCampusAdminForm] = useState({
     campus_ids: "",
-    teacher_id: teacherId,
-    school_id: schoolId,
+    teacher_id: teacherSchoolProfile.user.id,
+    school_id: school.id,
   });
 
+  console.log(teacherAdminCampuses)
   useEffect(() => {
-    if (teacherSchool) {
+    if (teacherSchoolProfile) {
       setMakeCampusAdminForm((current) => ({
         ...current,
-        campus_ids: teacherSchool?.teacher_campus_profiles
-          ?.filter((profile) => profile.is_admin)
-          .map((campus) => campus.campus),
-      }));
-    }
-  }, [teacherSchool]);
+        campus_ids: teacherAdminCampuses.map((tac)=>tac.campus.id)
+    }))}
+  }, [teacherSchoolProfile]);
 
   useEffect(() => {
-    if (schools) {
-      setSchool(() =>
-        schools.find((profile, _) => profile.id == schoolId)
-      );
-    }
-  }, [schools]);
-
-
-  useEffect(() => {
-    if (teacherSchool && school) {
+    if (teacherSchoolProfile && school) {
       setCampusesList(() =>
-        teacherSchool?.teacher_campus_profiles.map((tcp) => {
-          let campus = school.campuses?.find((c) => c.id == tcp.campus);
-          return {
-            value: campus.id,
-            title: campus.name,
-          };
-        })
+        teacherSchoolProfile?.teacher_campus_profiles.map((tcp) => ({
+          value: tcp.campus.id,
+          title: tcp.campus.name,
+        }))
       );
     }
-  }, [teacherSchool, school]);
+  }, [teacherSchoolProfile, school]);
 
-  useEffect(() => {
-    submitRequest({
-      url: "/academy/teacher-school-profile",
-      method: "GET",
-      params: { teacher_id: teacherId, school_id: schoolId },
-      setIsLoading,
-      onSuccess: (response) => {
-        setTeacherSchool(() => response.profile);
-      },
-      onError: (err) => {
-        toastMessage("error", err?.error || "Failed to get teacher profiles");
-      },
-    });
-  }, []);
   const navigate = useNavigate();
 
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
@@ -108,17 +73,15 @@ function MakeCampusAdmin() {
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-          toastMessage("success", "Admin Privilege changed successfully");
-          setSchools((current) => response.profiles);
-          navigate(
-            `/sms/schools/teacher/profile/${schoolId}/${teacherId}`
-          );
+          toast.success("Admin Privilege changed successfully");
+          getTeacherSchoolProfile();
+          setModalStatus(false);
         } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
+          toast.error(response["error"]);
         }
       })
-      .catch((error) => {
-        toastMessage("error", error);
+      .catch((res) => {
+        toast.error(res.error || "An error occured");
         setIsLoading(() => false);
       });
   };
@@ -137,7 +100,7 @@ function MakeCampusAdmin() {
             </p>
 
             <div className="mt-4 p-3 w-full">
-              {teacherSchool && campusesList ? (
+              {teacherSchoolProfile && campusesList ? (
                 <form
                   method="post"
                   id="application-form"
@@ -147,24 +110,24 @@ function MakeCampusAdmin() {
                 >
                   <div className="">
                     <div className="w-full">
-                      {teacherSchool.avatar ? (
+                      {teacherSchoolProfile.avatar ? (
                         <img
                           className="md:w-24 md:h-24 h-20 w-20 mx-auto rounded-full"
-                          src={ENDPOINT + teacherSchool.avatar}
-                          alt={teacherSchool.user.first_name}
+                          src={ENDPOINT + teacherSchoolProfile.avatar}
+                          alt={teacherSchoolProfile.user.first_name}
                         />
                       ) : (
                         <div className="md:w-20 md:h-20 h-16 w-16 rounded-full mx-auto bg-green-200 items-center justify-center flex">
                           <span className="text-4xl">
-                            {teacherSchool?.user?.first_name[0]}
+                            {teacherSchoolProfile?.user?.first_name[0]}
                           </span>
                         </div>
                       )}
 
                       <h2 className="text-center sm:text-2xl font-semibold mt-3">
                         {" "}
-                        {teacherSchool.user.first_name}{" "}
-                        {teacherSchool.user.last_name}
+                        {teacherSchoolProfile.user.first_name}{" "}
+                        {teacherSchoolProfile.user.last_name}
                       </h2>
                     </div>
 
@@ -178,7 +141,7 @@ function MakeCampusAdmin() {
                         title={"Select Campus"}
                         options={campusesList}
                         value={makeCampusAdminForm.campus_ids}
-                        selected={teacherAdminCampuses}
+                        selected={teacherAdminCampuses.map((tac)=>tac.campus.id)}
                         onChange={(value) =>
                           setMakeCampusAdminForm((current) => ({
                             ...current,

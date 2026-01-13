@@ -30,11 +30,12 @@ export default function SchoolStudents() {
       );
   }, [filteredStudentsData]);
 
-
   return school != null ? (
     <div className="">
       <div className="flex items-center justify-between">
-        <p className="text-gray-500 text-sm">Student Manager</p>
+        <div>
+          <p className="font-semibold text-xl">Student Manager</p>
+        </div>{" "}
         <div className="flex items-center gap-2">
           <Dropdown
             label={
@@ -79,6 +80,7 @@ export default function SchoolStudents() {
               <div className="mt-10">
                 {filteredStudents?.map((studentProfile, _) => (
                   <StudentItem
+                  school={school}
                     studentProfile={studentProfile}
                     key={studentProfile.id}
                   />
@@ -87,24 +89,24 @@ export default function SchoolStudents() {
             </div>
           </div>
         ) : (
-          <>
-            <div className="mt-5 p-10 rounded-2xl border border-gray-200 text-center w-full">
-              <p>No students found</p>
+          <div className="mt-10 p-10 rounded-2xl border border-gray-200 text-center w-full">
+            <p>No students found</p>
 
-              <div className="mt-5">
-                <Button
-                  text={"Add Student"}
-                  onClick={() =>
-                    setModalStatus(() => ({
-                      isOpen: true,
-                      content: <AddStudent getSchool={getSchool} school={school} />,
-                      title: "Add Student",
-                    }))
-                  }
-                />
-              </div>
+            <div className="mt-5">
+              <Button
+                text={"Add Student"}
+                onClick={() =>
+                  setModalStatus(() => ({
+                    isOpen: true,
+                    content: (
+                      <AddStudent getSchool={getSchool} school={school} />
+                    ),
+                    title: "Add Student",
+                  }))
+                }
+              />
             </div>
-          </>
+          </div>
         )}
       </div>
     </div>

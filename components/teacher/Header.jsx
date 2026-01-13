@@ -11,43 +11,6 @@ export default function Header({ menuItems, userAccountMenuItems }) {
 
       <MobileSideBar menuItems={menuItems} ></MobileSideBar>
       <div className="flex flex-1 items-center ">
-        {/* <div className="text-xs  flex items-center flex-1">
-          {plan ? (
-            plan.name.toLowerCase() == "free" ? (
-              <div className="p-1 rounded-full bg-gray-200 flex flex-row gap-1 items-center">
-                <span className="text-black px-3 rounded-full p-2 ">Free</span>
-                <Link
-                  className="text-black bg-amber-200 p-2 hover:bg-amber-300 px-5 font-bold rounded-full "
-                  to={"/upgrade"}
-                >
-                  Upgrade
-                </Link>
-              </div>
-            ) : (
-              plan.name.toLowerCase() == "standard" && (
-                <div className="p-1 rounded-full bg-gray-200 relative">
-                  {plan.is_expired ? (
-                    <>
-                      <Ping></Ping>
-                      <Link
-                        className="text-black px-3 rounded-full p-1 bg-amber-200 hover:bg-amber-300 "
-                        to={"/profile/billing"}
-                      >
-                        Standard
-                      </Link>
-                    </>
-                  ) : (
-                    <span className="text-black px-3 rounded-full p-1 bg-amber-400">
-                      Standard
-                    </span>
-                  )}
-                </div>
-              )
-            )
-          ) : (
-            false
-          )}
-        </div> */}
        <UserAccountMenu menuItems={userAccountMenuItems} />
       </div>
     </div>

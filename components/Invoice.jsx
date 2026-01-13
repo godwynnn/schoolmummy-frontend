@@ -19,7 +19,7 @@ function Invoice({ invoice }) {
           {new Date(invoice.expiry_date).getTime() < new Date().getTime() &&
             invoice.payment?.is_paid == false && (
               <Badge
-                variant="standard"
+                variant="businessplus"
                 className="bg-red-100 rounded-full text-red-800 px-2 text-xs py-1"
                 color="primary"
               >
@@ -40,7 +40,7 @@ function Invoice({ invoice }) {
             </span>
             {invoice?.payment?.is_paid ? (
               <Badge
-                variant="standard"
+                variant="businessplus"
                 className="bg-green-100 rounded-md text-green-800 px-3 text-sm py-1"
                 color="primary"
               >

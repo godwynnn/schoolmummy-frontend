@@ -36,7 +36,7 @@ function Upgrade() {
       ],
     },
     // {
-    //   name: "StudentPro",
+    //   name: "Family",
     //   price: "5,000",
     //   features: [
     //     [
@@ -57,9 +57,9 @@ function Upgrade() {
         [
           "Everything in StudentLite",
           "Student Result",
-          "Attendance Marking",
           "1 School",
-          "Unlimited Campuses",
+          "1 Campus",
+          "Attendance Marking",
           "Unlimited No. of Students",
           "E-Classroom",
           "Student/Teacher ID cards",
@@ -72,7 +72,8 @@ function Upgrade() {
       features: [
         [
           "Everything in BusinessGo",
-          "Unlimited No. of Schools",
+          "2 Schools",
+          "Unlimited Campuses",
           "Online Learning Modules",
           "Computer Based Test",
         ],
@@ -80,7 +81,7 @@ function Upgrade() {
     },
   ];
 
-  const [selected, setSelected] = useState(plans[3]);
+  const [selected, setSelected] = useState(plans[2]);
 
   /* --------------------------------------------
      30-DAY PLAN CHANGE RESTRICTION LOGIC

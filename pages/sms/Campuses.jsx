@@ -15,7 +15,7 @@ export default function Campuses() {
   return school != null ? (
     <div className="">
       <div>
-        <span className="text-gray-500">Campus Manager</span>
+        <span className="font-semibold text-xl">Campus Manager</span>
       </div>
       {school.campuses?.length > 0 ? (
         <>
@@ -27,8 +27,10 @@ export default function Campuses() {
                 text={"Upgrade now to add more campuses"}
                 limits={[
                   { plan: "free", limit: 1 },
-                  { plan: "basic", limit: -1 },
-                  { plan: "standard", limit: -1 },
+                  { plan: "studentlite", limit: 1 },
+                  { plan: "family", limit: 1 },
+                  { plan: "businessgo", limit: 1 },
+                  { plan: "businessplus", limit: -1 },
                 ]}
                 element={
                   <Button

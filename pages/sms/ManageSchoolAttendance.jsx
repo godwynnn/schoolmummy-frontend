@@ -106,7 +106,7 @@ export default function ManageSchoolAttendance() {
   return (
     <section className="">
       <div className="">
-        <span className="text-gray-600 text-sm">Manage school attendance</span>
+        <span className="font-semibold text-xl ">School Attendance</span>
       </div>
 
       <Tabs key={activeTab} value={activeTab}>
