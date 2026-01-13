@@ -8,6 +8,7 @@ import ChildReport from './components/ChildReport'
 import ChildrenCard from './components/ChildrenCard'
 import { Link } from 'react-router-dom'
 import { UserPlus } from 'lucide-react'
+import AddChild from './components/AddChild'
 
 export default function ParentDashboard() {
 
@@ -35,7 +36,13 @@ export default function ParentDashboard() {
             <p className="text-slate-500 text-sm">Monitor progress and manage educational goals for your Kids.</p>
           </div> 
 
-          <button className="bg-teal-700  lg:w-[20%] text-white  justify-center py-2.5 rounded-lg font-semibold text-sm flex items-center gap-2 hover:bg-primary-hover transition-colors shadow-sm shadow-teal-100">
+          <button
+          onClick={() => setModalStatus(() => ({
+                                    isOpen: true,
+                                    content: <AddChild setChildren={setChildren} setModalStatus={setModalStatus}/>,
+                                    title: `Add Child`,
+                                }))}
+          className="bg-teal-700  lg:w-[20%] text-white  justify-center py-2.5 rounded-lg font-semibold text-sm flex items-center gap-2 hover:bg-primary-hover transition-colors shadow-sm shadow-teal-100">
             <span className="material-symbols-outlined text-sm "><UserPlus /></span>
             Add Kid
           </button>

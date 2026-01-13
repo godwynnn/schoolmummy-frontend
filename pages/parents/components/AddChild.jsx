@@ -1,0 +1,75 @@
+import React from 'react'
+import Input from '../../../components/Input'
+import Button from '../../../components/Button'
+import { useState, useEffect, useRef } from 'react'
+import { submitRequest } from '../../../utils/submitRequest'
+
+function AddChild({setChildren,setModalStatus}) {
+
+    const [Form, setForm] = useState({
+        first_name: "",
+        last_name: "",
+
+    });
+
+    const sendChildData=(e)=>{
+        e.preventDefault()
+        submitRequest({
+            url:'/parent/create-child',
+            method:'POST',
+            data:Form,
+            onSuccess:(res)=>{
+                setChildren((prev)=>[...prev,res?.data])
+                setModalStatus(()=>({
+                    isOpen: false,
+                }))
+            }
+        })
+
+    }
+
+
+    return (
+        <div
+
+            className="p-6 bg-white shadow-lg rounded-2xl max-w-3xl mx-auto mt-6"
+        >
+
+
+            <form onSubmit={sendChildData} className="space-y-4">
+
+
+                <Input
+                    label="First Name"
+                    name="first_name"
+                    placeholder={'Enter First Name'}
+                    value={Form.first_name}
+                    onChange={(val) => setForm((p) => ({ ...p, first_name: val }))}
+                    required
+                />
+
+                <Input
+                    label="Last Name"
+                    name="last_name"
+                    placeholder={'Enter Last Name'}
+                    value={Form.last_name}
+                    onChange={(val) => setForm((p) => ({ ...p, last_name: val }))}
+                    required
+                />
+
+
+                <div className="flex justify-center pt-4">
+                    <Button
+                        type="submit"
+                        text={"Submit"}
+                        // isLoading={loading}
+                        // disabled={btnDisabled || loading}
+                        className="px-5 py-2 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition-all disabled:opacity-60"
+                    />
+                </div>
+            </form>
+        </div>
+    )
+}
+
+export default AddChild
