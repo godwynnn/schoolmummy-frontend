@@ -1,17 +1,19 @@
+import { X } from "lucide-react";
 import { Link } from "react-router-dom";
 import SideMenu from "./SideMenu";
 import UserMenu from "./UserMenu";
 
-function SideNav({ menuItems, menuHeader, otherComponents }) {
+function SideNav({ menuItems, toggleDrawer, menuHeader, otherComponents }) {
   return (
     <>
       <div className="w-full md:border-r px-2 pb-20 md:pb-0 md:border-r-neutral-100 h-screen justify-items-center flex flex-col relative">
-        <div className="pt-4 px-1">
+        <div className="pt-4 px-4 flex items-center gap-4">
+          <X className="text-gray-500" />
           <Link
             to={"/"}
-            className="rounded-lg flex items-center justify-center h-10 w-10 hover:bg-gray-100 cursor-pointer"
+            className="rounded-lg flex items-center justify-center  cursor-pointer"
           >
-            <img src="/images/logo.png" className="w-8 md:w-8" alt="" />
+            <img src="/images/wordmark.png" className="w-38 md:w-38" alt="" />
           </Link>
         </div>
 

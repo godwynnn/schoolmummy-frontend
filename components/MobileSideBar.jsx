@@ -31,27 +31,28 @@ export default function MobileSideBar({ menuItems }) {
       onClick={toggleDrawer(anchor, false)}
       onKeyDown={toggleDrawer(anchor, false)}
     >
-      <SideNav menuItems={menuItems}></SideNav>
+      <SideNav
+        toggleDrawer={()=>toggleDrawer("left", false)}
+        menuItems={menuItems}
+      ></SideNav>
     </Box>
   );
 
   return (
-    <div className="lg:hidden ">
+    <div className="">
       <React.Fragment key={"left"}>
-        <span   onClick={toggleDrawer("left", true)} className="hover:bg-gray-300 cursor-pointer h-9 bg-gray-200 flex items-center justify-center p-0 w-9 rounded-full">
-          <Menu
-          
-            color="black"
-            size={20}
-            strokeWidth={3}
-          />
+        <span
+          onClick={toggleDrawer("left", true)}
+          className="hover:bg-gray-300 cursor-pointer h-9 bg-gray-200 flex items-center justify-center p-0 w-9 rounded-full"
+        >
+          <Menu color="black" size={20} strokeWidth={3} />
         </span>
         <SwipeableDrawer
           anchor={"left"}
           open={state["left"]}
           onClose={toggleDrawer("left", false)}
           onOpen={toggleDrawer("left", true)}
-          className="md:hidden w-72"
+          className="w-72"
         >
           {list("left")}
         </SwipeableDrawer>

@@ -9,10 +9,10 @@ import {
   Calculator,
   ChartColumn,
   ChevronDown,
+  ChevronUp,
   FileBarChart2,
   School2,
-  Users2,
-  X
+  Users2
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -114,12 +114,22 @@ export default function StudentMain() {
         {/* ============================ HEADER ============================ */}
         <div className="h-8 shrink-0 border-b border-gray-200 bg-white flex items-center justify-between px-3">
           <div className="flex items-center gap-2">
+            {
+              isMenuOpen ?
+            <span
+              onClick={() => setIsMenuOpen(false)}
+              className="hover:bg-gray-200 cursor-pointer md:hidden h-7 bg-gray-200 flex items-center justify-center p-0 w-7 rounded-full"
+            >
+              <ChevronUp size={20} strokeWidth={3} />
+            </span>
+            :
             <span
               onClick={() => setIsMenuOpen(true)}
-              className="hover:bg-gray-200 cursor-pointer lg:hidden h-7 bg-gray-200 flex items-center justify-center p-0 w-7 rounded-full"
+              className="hover:bg-gray-200 cursor-pointer md:hidden h-7 bg-gray-200 flex items-center justify-center p-0 w-7 rounded-full"
             >
               <ChevronDown size={20} strokeWidth={3} />
             </span>
+            }
             <p className="font-medium text-gray-600 truncate">Student Area</p>
           </div>
         </div>
@@ -127,7 +137,7 @@ export default function StudentMain() {
         {/* ============================ BACKDROP ============================ */}
         {isMenuOpen && (
           <div
-            className="fixed inset-0 bg-black/30 z-20 md:hidden"
+            className="fixed inset-0 bg-black/30 top-24 z-20 md:hidden"
             onClick={() => setIsMenuOpen(false)}
           />
         )}
@@ -150,7 +160,7 @@ export default function StudentMain() {
             bg-white border-r border-gray-200 gap-1 w-55 rounded-none
            z-30 overflow-y-auto h-[calc(100vh-4rem)]
             md:h-[calc(100vh-6rem)] overflow-x-hidden
-            transform transition-transform top-16 md:top-auto px-0 md:pb-5 pb-15  duration-300 ease-in-out fixed
+            transform transition-transform top-24 md:top-auto px-0 md:pb-5 pb-15  duration-300 ease-in-out fixed
             ${
               isMenuOpen
                 ? "translate-x-0"
@@ -158,15 +168,6 @@ export default function StudentMain() {
             }
           `}
             >
-              {" "}
-              <div className="flex items-center justify-end md:hidden mb-5">
-                <span
-                  onClick={() => setIsMenuOpen(false)}
-                  className="hover:bg-gray-200 cursor-pointer lg:hidden h-7 bg-gray-100 flex items-center justify-center p-0 w-7 rounded-full"
-                >
-                  <X size={20} strokeWidth={3} />
-                </span>
-              </div>
               {tools.map(({ label, value, icon: Icon }) => (
                 <Tab
                   key={value}

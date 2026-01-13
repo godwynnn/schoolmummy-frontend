@@ -1,17 +1,17 @@
 import {
-  Tab,
-  TabPanel,
-  Tabs,
-  TabsBody,
-  TabsHeader,
+    Tab,
+    TabPanel,
+    Tabs,
+    TabsBody,
+    TabsHeader,
 } from "@material-tailwind/react";
 import {
-  ArrowRightSquareIcon,
-  ChartColumn,
-  ChevronDown,
-  ChevronLeft,
-  PlusSquareIcon,
-  UserPlus2
+    ArrowRightSquareIcon,
+    ChartColumn,
+    ChevronDown,
+    ChevronLeft,
+    PlusSquareIcon,
+    UserPlus2
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -103,7 +103,7 @@ export default function PartnerMain() {
           <div className="flex items-center gap-2">
            <span
                          onClick={() => setIsMenuOpen(true)}
-                         className="hover:bg-gray-200 cursor-pointer lg:hidden h-7 bg-gray-100 flex items-center justify-center p-0 w-7 rounded-full"
+                         className="hover:bg-gray-200 cursor-pointer md:hidden h-7 bg-gray-100 flex items-center justify-center p-0 w-7 rounded-full"
                        >
                          <ChevronDown size={20} strokeWidth={3} />
                        </span>
@@ -143,7 +143,7 @@ export default function PartnerMain() {
               <div className="flex items-center justify-center md:hidden mb-5">
               <span
               onClick={() => setIsMenuOpen(false)}
-              className="hover:bg-gray-200 cursor-pointer lg:hidden h-7 bg-gray-100 flex items-center justify-center p-0 w-7 rounded-full"
+              className="hover:bg-gray-200 cursor-pointer md:hidden h-7 bg-gray-100 flex items-center justify-center p-0 w-7 rounded-full"
             >
               <ChevronLeft size={20} strokeWidth={3} />
             </span>
