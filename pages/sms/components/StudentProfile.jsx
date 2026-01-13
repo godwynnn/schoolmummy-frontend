@@ -5,15 +5,20 @@ import Button from "../../../components/Button";
 import InfoCard from "../../../components/InfoCard";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { useModalContext } from "../../../contexts/ModalContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
+import AssignStudentCampus from "../AssignStudentCampus";
+import AssignStudentClass from "../AssignStudentClass";
+import EditStudent from "../EditStudent";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function StudentProfile({ studentProfile }) {
   const { setIsLoading } = useLoadingContext();
   const { setConfirmStatus } = useConfirmContext();
-  const { getSchool } = useOutletContext();
+  const { getSchool, school } = useOutletContext();
+  const { setModalStatus } = useModalContext();
   const navigate = useNavigate();
 
   const removeStudentFromSchool = () => {
@@ -29,7 +34,7 @@ function StudentProfile({ studentProfile }) {
       setIsLoading,
       onSuccess: (response) => {
         if (response["status"] == "success") {
-          getSchool()
+          getSchool();
           toast.success("Student removed");
           navigate(`/sms/schools/${studentProfile.school.id}?tab=students`);
         } else if (response["status"] == "error") {
@@ -41,7 +46,6 @@ function StudentProfile({ studentProfile }) {
       },
     });
   };
-
 
   return (
     <>
@@ -90,7 +94,19 @@ function StudentProfile({ studentProfile }) {
           {studentProfile.is_admin_created && (
             <div>
               <Button
-                to={`/sms/schools/${studentProfile.school.id}/student/profile/edit/${studentProfile.user.id}`}
+                onClick={() =>
+                  setModalStatus(() => ({
+                    isOpen: true,
+                    content: (
+                      <EditStudent
+                        studentProfile={studentProfile}
+                        school={school}
+                        getSchool={getSchool}
+                      />
+                    ),
+                    title: "Edit Student Profile",
+                  }))
+                }
                 text={"Edit Student Profile"}
               />
             </div>
@@ -110,7 +126,19 @@ function StudentProfile({ studentProfile }) {
               </div>
               <div>
                 <Button
-                  to={`/sms/schools/${studentProfile.school.id}/student/${studentProfile.user.id}/assign-campus`}
+                  onClick={() =>
+                  setModalStatus(() => ({
+                    isOpen: true,
+                    content: (
+                      <AssignStudentCampus
+                        studentSchoolProfile={studentProfile}
+                        school={school}
+                        getSchool={getSchool}
+                      />
+                    ),
+                    title: "Edit Student Profile",
+                  }))
+                }
                   text={"Assign campus"}
                 />
               </div>
@@ -122,7 +150,19 @@ function StudentProfile({ studentProfile }) {
               </div>
               <div>
                 <Button
-                  to={`/sms/schools/${studentProfile.school.id}/student/${studentProfile.user.id}/assign-class`}
+                  onClick={() =>
+                  setModalStatus(() => ({
+                    isOpen: true,
+                    content: (
+                      <AssignStudentClass
+                        studentSchoolProfile={studentProfile}
+                        school={school}
+                        getSchool={getSchool}
+                      />
+                    ),
+                    title: "Edit Student Profile",
+                  }))
+                }
                   text={"Assign class"}
                 />
               </div>

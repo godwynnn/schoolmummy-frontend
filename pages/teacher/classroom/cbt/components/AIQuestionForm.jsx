@@ -78,7 +78,7 @@ export default function AIQuestionForm({ test, setQuestions }) {
   };
   return (
     <UserUpgradeInfoCard
-      requiredPlan="basic"
+      requiredPlan="businessgo"
       activePlan={plan?.name}
       element={
         <div>

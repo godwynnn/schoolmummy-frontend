@@ -1,23 +1,31 @@
 import { XMarkIcon } from "@heroicons/react/20/solid";
 import { useEffect, useState } from "react";
-import { useNavigate, useOutletContext } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
 import InfoCard from "../../../components/InfoCard";
+import InlineItem from "../../../components/InlineItem";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
+import AssignCampus from "../AssignCampus";
 import AssignClass from "../AssignClass";
 import AssignSubject from "../AssignSubject";
+import MakeCampusAdmin from "../MakeCampusAdmin";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
-function TeacherProfile({ teacherSchoolProfile }) {
+function TeacherProfile({
+  teacherSchoolProfile,
+  school,
+  getTeacherSchoolProfile,
+  getSchool,
+}) {
+  const [teacherAdminCampuses, setTeacherAdminCampuses] = useState("");
+
   const { setIsLoading } = useLoadingContext();
-  const { school, getSchool } = useOutletContext();
-  const [teacher, setTeacher] = useState(null);
   const [teacherSubjects, setTeacherSubjects] = useState(null);
   const [teacherCampusProfiles, setSchoolCampusProfiles] = useState(null);
   const { setSnackBarContext } = useSnackBarContext();
@@ -27,19 +35,11 @@ function TeacherProfile({ teacherSchoolProfile }) {
 
   useEffect(() => {
     if (teacherSchoolProfile) {
-      setTeacher((current) => teacherSchoolProfile);
+      setSchoolCampusProfiles(
+        (current) => teacherSchoolProfile.teacher_campus_profiles
+      );
     }
   }, [teacherSchoolProfile]);
-
-  useEffect(() => {
-    if (school) {
-      if (school.teacher_campus_profiles.length > 0) {
-        setSchoolCampusProfiles(
-          (current) => teacherSchoolProfile.teacher_campus_profiles
-        );
-      }
-    }
-  }, [school]);
 
   useEffect(() => {
     if (teacherSchoolProfile) {
@@ -49,19 +49,19 @@ function TeacherProfile({ teacherSchoolProfile }) {
     }
   }, [teacherSchoolProfile]);
 
-  // useEffect(() => {
-  //   if (teacherCampusProfiles) {
-  //     setTeacherAdminCampuses((_) =>
-  //       teacherCampusProfiles.filter((campus) => campus.is_admin)
-  //     );
-  //   }
-  // }, [teacherCampusProfiles]);
+  useEffect(() => {
+    if (teacherCampusProfiles) {
+      setTeacherAdminCampuses((_) =>
+        teacherCampusProfiles.filter((campus) => campus.is_admin)
+      );
+    }
+  }, [teacherCampusProfiles]);
 
   const removeTeacherFromSchool = () => {
     setIsLoading(() => true);
     submitRequest({
       url: "/academy/remove-teacher",
-      data: { teacher_id: teacher.user.id, school_id: school.id },
+      data: { teacher_id: teacherSchoolProfile.user.id, school_id: school.id },
       method: "DELETE",
       setIsLoading,
       onSuccess: (response) => {
@@ -85,30 +85,33 @@ function TeacherProfile({ teacherSchoolProfile }) {
   };
   return (
     <>
-      {teacher && school ? (
+      {teacherSchoolProfile && school ? (
         <div className="w-full text-xs">
           <div>
-            {teacher.user.avatar ? (
+            {teacherSchoolProfile.user.avatar ? (
               <img
                 className="md:w-20 md:h-20 h-16 w-16 mx-auto rounded-full"
-                src={ENDPOINT + teacher.user.avatar}
-                alt={teacher.user.first_name}
+                src={ENDPOINT + teacherSchoolProfile.user.avatar}
+                alt={teacherSchoolProfile.user.first_name}
               />
             ) : (
               <div className="md:w-16 md:h-16 h-16 w-16 rounded-full mx-auto bg-green-200 items-center justify-center flex">
-                <span className="text-4xl">{teacher?.user?.first_name[0]}</span>
+                <span className="text-4xl">
+                  {teacherSchoolProfile.user?.first_name[0]}
+                </span>
               </div>
             )}
 
             <p className="text-center text-lg md:text-2xl font-semibold mt-3">
               {" "}
-              {teacher.user.first_name} {teacher.user.last_name}
+              {teacherSchoolProfile.user.first_name}{" "}
+              {teacherSchoolProfile.user.last_name}
             </p>
-            {teacher?.professional_profile.username && (
+            {teacherSchoolProfile.professional_profile.username && (
               <div className="text-center mt-5">
                 <Button
                   text={"Professional Profile"}
-                  to={`/p/${teacher?.professional_profile.username}`}
+                  to={`/p/${teacherSchoolProfile.professional_profile.username}`}
                 />
               </div>
             )}
@@ -120,13 +123,13 @@ function TeacherProfile({ teacherSchoolProfile }) {
             <div className="p-2">
               <div className="flex flex-wrap gap-5">
                 <p className="font-semibold">Gender:</p>{" "}
-                <p>{teacher?.user.gender}</p>
+                <p>{teacherSchoolProfile.user.gender}</p>
               </div>
               {/* <div className="flex flex-wrap gap-5">
                 <p className="font-semibold">Email address:</p>{" "}
-                <p className=" normal-case">{teacher?.email}</p>
+                <p className=" normal-case">{teacherSchoolProfile.email}</p>
               </div> */}
-              {/* <Button to={`/teacher/profile/edit/${teacher.teacher}`} text={"Edit Teacher Profile"} /> */}
+              {/* <Button to={`/teacher/profile/edit/${teacherSchoolProfile.teacher}`} text={"Edit Teacher Profile"} /> */}
             </div>
           </div>
 
@@ -143,7 +146,7 @@ function TeacherProfile({ teacherSchoolProfile }) {
               {schools.length > 1 && (
                 <Button
                   icon={<ArrowForwardOutlined />}
-                  to={`/assign/sms/schools/${teacher.user.id}`}
+                  to={`/assign/sms/schools/${teacherSchoolProfile.user.id}`}
                   text={`${
                     school ? "Transfer to another School" : "Assign School"
                   }`}
@@ -151,7 +154,7 @@ function TeacherProfile({ teacherSchoolProfile }) {
                 />
               )}
             </div> */}
-            {/* <div className=" bg-gray-100 p-3 rounded-lg">
+            <div className=" bg-gray-100 p-3 rounded-lg">
               <div className="flex flex-wrap gap-5">
                 <span className="font-semibold">
                   {" "}
@@ -160,19 +163,27 @@ function TeacherProfile({ teacherSchoolProfile }) {
                 <span>
                   {teacherCampusProfiles?.length > 0
                     ? teacherCampusProfiles
-                        .map(
-                          (cp) =>
-                            school.campuses.find(
-                              (campus) => campus.id == cp.campus
-                            ).name
-                        )
+                        .map((campus) => campus.campus.name)
                         .join(", ")
                     : "Not assigned"}
                 </span>
               </div>
               <div className={"py-1 mt-5"}>
                 <Button
-                  to={`/sms/schools/assign/campus/${school?.id}/${teacher.user.id}`}
+                  onClick={() =>
+                    setModalStatus(() => ({
+                      isOpen: true,
+                      content: (
+                        <AssignCampus
+                          getTeacherSchoolProfile={getTeacherSchoolProfile}
+                          teacherSchoolProfile={teacherSchoolProfile}
+                          school={school}
+                          getSchool={getSchool}
+                        />
+                      ),
+                      title: "Assign Campus",
+                    }))
+                  }
                   text={`${
                     teacherCampusProfiles?.length > 0
                       ? "Change campus"
@@ -181,7 +192,7 @@ function TeacherProfile({ teacherSchoolProfile }) {
                   className={"py-1 mt-5"}
                 />
               </div>
-            </div> */}
+            </div>
             <div className="border-b border-neutral-200 bg-gray-100 p-3 rounded-lg">
               <div className="">
                 <p className="font-semibold"> Classes:</p>{" "}
@@ -269,7 +280,7 @@ function TeacherProfile({ teacherSchoolProfile }) {
             <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
               <p className="font-semibold md:text-lg">Access and Privileges</p>
             </div>
-            {/* <div className="border-b border-neutral-200 bg-gray-100 p-3 rounded-lg">
+            <div className="border-b border-neutral-200 bg-gray-100 p-3 rounded-lg">
               <div className="flex flex-wrap gap-5">
                 <span className="font-semibold"> Administrator</span>
               </div>
@@ -282,14 +293,7 @@ function TeacherProfile({ teacherSchoolProfile }) {
 
                   <div className="flex flex-row flex-wrap gap-1 leading-none">
                     {teacherAdminCampuses.map((acp, _) => (
-                      <InlineItem
-                        item={
-                          school.campuses.find(
-                            (campus) => campus.id == acp.campus
-                          ).name
-                        }
-                        key={acp.id}
-                      />
+                      <InlineItem item={acp.campus.name} key={acp.id} />
                     ))}
                   </div>
                 </>
@@ -299,11 +303,24 @@ function TeacherProfile({ teacherSchoolProfile }) {
               {teacherCampusProfiles?.length ? (
                 <div className={"py-1 mt-5"}>
                   <Button
-                    to={`/sms/schools/make-campus-school/${school.id}/${teacher.user.id}`}
+                    onClick={() =>
+                      setModalStatus(() => ({
+                        isOpen: true,
+                        content: (
+                          <MakeCampusAdmin
+                            getTeacherSchoolProfile={getTeacherSchoolProfile}
+                            teacherSchoolProfile={teacherSchoolProfile}
+                            teacherAdminCampuses={teacherAdminCampuses}
+                            school={school}
+                          />
+                        ),
+                        title: "Assign Campus",
+                      }))
+                    }
                     text={`${
                       teacherAdminCampuses?.length > 0
-                        ? "Change Admin privilege"
-                        : "Add Admin privilege"
+                        ? "Change privilege"
+                        : "Add privilege"
                     }`}
                   />
                 </div>
@@ -315,7 +332,7 @@ function TeacherProfile({ teacherSchoolProfile }) {
                   />
                 </div>
               )}
-            </div> */}
+            </div>
             {teacherSchoolProfile.user.id != school.user.id && (
               <div className="border-b border-neutral-200 bg-gray-100 p-3 rounded-lg">
                 <div className="">
@@ -338,7 +355,8 @@ function TeacherProfile({ teacherSchoolProfile }) {
                       setConfirmStatus(() => ({
                         onAccept: removeTeacherFromSchool,
                         isOpen: true,
-                        title: "Are you sure you want to remove this teacher?",
+                        title:
+                          "Are you sure you want to remove this teacherSchoolProfile",
                         message: (
                           <p>
                             This teacher will be removed from{" "}

@@ -5,114 +5,204 @@ import {
   TabsBody,
   TabsHeader,
 } from "@material-tailwind/react";
-import { useEffect, useState } from "react";
+import { ChevronDown, ChevronUp, Settings, Users2 } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import CircularLoading from "../../../components/CircularLoading";
+import useResizeObserver from "use-resize-observer";
 import CampusTools from "./CampusTools";
 import Students from "./Students";
 import Teachers from "./Teachers";
 
-
-
-function AdminCampusUI({campus, school, teacherCampusProfile}) {
-  const [data, setData] = useState(null);
-  const [activeTab, setActiveTab] = useState(""); // empty until data ready
-  const location = useLocation();
+function AdminCampusUI({ campus, school, teacherCampusProfile }) {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { ref, width } = useResizeObserver();
 
-    useEffect(() => {
-    if (!data || data.length === 0) return;
+  const sidebarRef = useRef(null);
 
-    const query = new URLSearchParams(location.search);
-    const tabFromUrl = query.get("tab");
+  const queryParams = new URLSearchParams(location.search);
+  const tabFromUrl = queryParams.get("tab");
 
-    const validValues = data.map((d) => d.value);
-    if (tabFromUrl && validValues.includes(tabFromUrl)) {
-      // valid tab in URL -> use it
+  const [activeTab, setActiveTab] = useState(tabFromUrl || "overview");
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  // Click handler: set state immediately and push URL (so back/forward & immediate UI update)
+
+  /* ----------------------------- URL Sync ----------------------------- */
+  useEffect(() => {
+    if (tabFromUrl) {
       setActiveTab(tabFromUrl);
     } else {
-      // missing or invalid -> fallback to first tab and replace URL so users have a canonical link
-      const first = validValues[0];
-      setActiveTab(first);
-      // only replace if URL is different (avoid unnecessary history noise)
-      if (tabFromUrl !== first) {
-        navigate(`?tab=${first}`, { replace: true });
-      }
+      setActiveTab("students");
     }
-    // run whenever either data or location.search changes
-  }, [data, location.search, navigate]);
+  }, [tabFromUrl]);
 
-  // Click handler: set state immediately and push URL (so back/forward & immediate UI update)
-  const handleTabClick = (value) => {
-    if (value === activeTab) return;
+  const handleTabChange = (value) => {
     setActiveTab(value);
     navigate(`?tab=${value}`, { replace: false });
   };
 
-  useEffect(()=>{
-          setData([
-        {
-          label: "Students",
-          value: "students",
-          content: <Students  school={school} campus={campus} students={campus?.students} />,
-        },
-        {
-          label: "Teachers",
-          value: "teachers",
-          content: (
-            <Teachers campus={campus} school={school} teachers={campus?.teachers} />
-          ),
-        },
-        {
-          label: "Manage",
-          value: "manage",
-          content: <CampusTools campus={campus} school={school} />,
-        },
-      ]);
-  }, [campus, school])
+  /* -------------------- Close menu on outside click -------------------- */
+  useEffect(() => {
+    if (!isMenuOpen) return;
 
+    const handleOutside = (e) => {
+      if (sidebarRef.current && !sidebarRef.current.contains(e.target)) {
+        setIsMenuOpen(false);
+      }
+    };
 
-  return data && activeTab ? (
-    <>
-      <Tabs key={activeTab} value={activeTab}>
-        <TabsHeader
-          className="rounded-none bg-transparent p-0 flex flex-row flex-wrap gap-3"
-          indicatorProps={{
-            className:
-              "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
-          }}
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, [isMenuOpen]);
+
+  const tools = useMemo(
+    () => [
+      {
+        label: "Students",
+        value: "students",
+        icon: Users2,
+        content: (
+          <Students
+            school={school}
+            campus={campus}
+            students={campus?.students}
+          />
+        ),
+      },
+      {
+        label: "Teachers",
+        value: "teachers",
+        icon: Users2,
+        content: (
+          <Teachers
+            campus={campus}
+            school={school}
+            teachers={campus?.teachers}
+          />
+        ),
+      },
+      {
+        label: "Manage",
+        value: "manage",
+        icon: Settings,
+        content: <CampusTools campus={campus} school={school} />,
+      },
+    ],
+    [campus, school]
+  );
+
+  return (
+    <div className="flex flex-col  overflow-hidden" ref={ref}>
+      <div className="fixed" style={{ width: width }}>
+        {/* ============================ HEADER ============================ */}
+        <div className="h-9 shrink-0 border-b border-gray-200 bg-white flex items-center justify-between px-3">
+          <div className="flex items-center gap-2">
+            {
+              isMenuOpen ?
+            <span
+              onClick={() => setIsMenuOpen(false)}
+              className="hover:bg-gray-200 cursor-pointer md:hidden h-7 bg-gray-200 flex items-center justify-center p-0 w-7 rounded-full"
+            >
+              <ChevronUp size={20} strokeWidth={3} />
+            </span>
+            :
+            <span
+              onClick={() => setIsMenuOpen(true)}
+              className="hover:bg-gray-200 cursor-pointer md:hidden h-7 bg-gray-200 flex items-center justify-center p-0 w-7 rounded-full"
+            >
+              <ChevronDown size={20} strokeWidth={3} />
+            </span>
+            }
+            <p className="font-medium text-gray-600 truncate">{school?.name} / {campus?.name}</p>
+          </div>
+        </div>
+
+        {/* ============================ BACKDROP ============================ */}
+        {isMenuOpen && (
+          <div
+            className="fixed inset-0 bg-black/30 top-25 z-20 md:hidden"
+            onClick={() => setIsMenuOpen(false)}
+          />
+        )}
+
+        {/* ============================ BODY ============================ */}
+        <Tabs
+          value={activeTab}
+          onChange={handleTabChange}
+          animate={false}
+          orientation="vertical"
+          className="flex flex-1 overflow-hidden"
         >
-          {data.map(
-            ({ label, value, hide }) =>
-              !hide && (
+          {/* ============================ SIDEBAR ============================ */}
+
+          <div className="md:w-55 overflow-x-hidden">
+            <TabsHeader
+              ref={sidebarRef}
+              indicatorProps={{ className: "hidden" }}
+              className={`
+            bg-white border-r border-gray-200 gap-1 w-55 rounded-none
+           z-30 overflow-y-auto h-[calc(100vh-4rem)]
+            md:h-[calc(100vh-6rem)] overflow-x-hidden
+            transform transition-transform top-25 md:top-auto px-0 md:pb-5 pb-15  duration-300 ease-in-out fixed
+            ${
+              isMenuOpen
+                ? "translate-x-0"
+                : "-translate-x-full md:translate-x-0"
+            }
+          `}
+            >
+              {tools.map(({ label, value, icon: Icon }) => (
                 <Tab
                   key={value}
                   value={value}
-                  onClick={() => handleTabClick(value)}
-                  className={`${
-                    activeTab === value ? "text-teal-700" : ""
-                  } w-max text-sm p-2`}
+                  onClick={() => {
+                    handleTabChange(value);
+                    setIsMenuOpen(false);
+                  }}
+                  className="p-0 group relative flex flex-1 justify-start h-10 max-h-8"
                 >
-                  {label}
+                  <div
+                    className={`
+                    flex flex-1 gap-4 items-center p-2 px-4 border-l-4 w-55
+                      cursor-pointer
+                    ${
+                      activeTab === value
+                        ? "bg-gray-200 text-teal-600 border-l-teal-600"
+                        : "text-gray-500 hover:bg-gray-200 border-transparent"
+                    }
+                  `}
+                  >
+                    <Icon
+                      size={18}
+                      className={`${
+                        activeTab === value
+                          ? "text-teal-600"
+                          : "group-hover:text-teal-600"
+                      }`}
+                    />
+                    <span className="text-sm mt-0.5 capitalize">{label}</span>
+                  </div>
                 </Tab>
-              )
-          )}
-        </TabsHeader>
+              ))}
+            </TabsHeader>
+          </div>
 
-        <TabsBody className="p-2">
-          {data.map(
-            ({ value, content, hide }) =>
-              !hide && (
-                <TabPanel key={value} value={value} className="px-0">
-                  {content}
-                </TabPanel>
-              )
-          )}
-        </TabsBody>
-      </Tabs>
-    </>
-  ) : (
-    <CircularLoading />
+          {/* ============================ CONTENT ============================ */}
+
+          <TabsBody className="flex-1 overflow-y-auto p-2" animate={false}>
+            {tools.map(({ value, content }) => (
+              <TabPanel
+                key={value}
+                value={value}
+                className="overflow-y-auto p-2  h-[calc(100vh-6rem)]"
+              >
+                {content}
+              </TabPanel>
+            ))}
+          </TabsBody>
+        </Tabs>
+      </div>
+    </div>
   );
 }
 

@@ -51,7 +51,7 @@ export default function SetupSchool({ school, getSchool }) {
 
   const categories = [
     {
-      value: "basic",
+      value: "businessgo",
       title: "Basic Education (Nursery - Secondary)",
     },
     {

@@ -6,9 +6,9 @@ import { useModalContext } from "../contexts/ModalContext";
 const PLAN_ORDER = [
   "free",
   "studentlite",
-  "studentpro",
-  "basic",
-  "standard",
+  "family",
+  "businessgo",
+  "businessplus",
   "premium",
 ];
 

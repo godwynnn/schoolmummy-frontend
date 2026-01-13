@@ -14,7 +14,7 @@ export default function ManageDepartments () {
     <div className="">
 
       <div>
-        <span className="text-gray-500">School Departments</span>
+        <span className="font-semibold text-xl ">School Departments</span>
       </div>
 
       {school != null ? (

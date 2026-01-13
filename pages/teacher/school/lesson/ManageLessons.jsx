@@ -51,7 +51,7 @@ export default function ManageLessons() {
 
   return (
     <UpgradeInfoCard
-      requiredPlan="standard"
+      requiredPlan="businessplus"
       activePlan={classProfile.school.plan?.name}
       element={
         <section className="" ref={ref}>

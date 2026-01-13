@@ -111,10 +111,10 @@ function AddStudent({ school, campus, getSchool }) {
       plan={school.plan}
       limits={[
         { plan: "free", limit: 50 },
-        { plan: "basic", limit: -1 },
+        { plan: "businessgo", limit: -1 },
         { plan: "studentlite", limit: -1 },
-        { plan: "studentpro", limit: -1 },
-        { plan: "standard", limit: -1 },
+        { plan: "family", limit: -1 },
+        { plan: "businessplus", limit: -1 },
       ]}
       used={school.student_school_profiles?.length}
     />

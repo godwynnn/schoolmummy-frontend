@@ -1,27 +1,23 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { useNavigate, useOutletContext, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import CustomSelect from "../../components/CustomSelect";
 import { useLoadingContext } from "../../contexts/LoadingContext";
+import { useModalContext } from "../../contexts/ModalContext";
 import { ENDPOINT } from "../../utils/env";
 import { POST } from "../../utils/request";
 
-export default function AssignStudentCampus() {
-  const {school, setSchool} = useOutletContext()
-  const [studentSchoolProfile, setStudentSchoolProfile] = useState(null);
-  const params = useParams();
-  const studentId = params.stid;
-  const schoolId = params.sid;
+export default function AssignStudentCampus({studentSchoolProfile, school, getSchool}) {
   const [campusesList, setCampusesList] = useState("");
   const [assignCampusForm, setAssignCampusForm] = useState({
     campus_id: "",
-    student_id: studentId,
-    school_id: schoolId,
+    student_id: studentSchoolProfile.user.id,
+    school_id: school.id,
   });
+  const {setModalStatus} = useModalContext()
 
-  document.title = "Assign Campus - SchoolMummy";
   useEffect(() => {
     if (studentSchoolProfile) {
       setAssignCampusForm((current) => ({
@@ -31,21 +27,13 @@ export default function AssignStudentCampus() {
     }
   }, [studentSchoolProfile]);
 
-  // useEffect(() => {
-  //   if (studentSchoolProfile) {
-  //     setAssignCampusForm((current) => ({ ...current, student_id: studentSchoolProfile.studentSchoolProfile }));
-  //   }
-  // }, [studentSchoolProfile]);
 
   useEffect(() => {
     if (school) {
-      setStudentSchoolProfile(
-        school.student_school_profiles.find((sp) => sp.user.id == studentId)
-      );
 
       let campusesList = [];
       school.campuses
-        .filter((campus, _) => campus.school == schoolId)
+        .filter((campus, _) => campus.school == school.id)
         .map((campus, _) =>
           campusesList.push({ value: campus.id, title: campus.name })
         );
@@ -53,20 +41,6 @@ export default function AssignStudentCampus() {
     }
   }, [school]);
 
-  // useEffect(() => {
-  //   submitRequest({
-  //     url: "/academy/student-school-profile",
-  //     method: "GET",
-  //     params: { student_id: studentId,school_id:schoolId },
-  //     setIsLoading,
-  //     onSuccess: (response) => {
-  //       setStudentSchoolProfile(() => response.profile);
-  //     },
-  //     onError: (err) => {
-  //       toastMessage("error", err?.error || "Failed to get student profiles");
-  //     },
-  //   });
-  // }, []);
 
   const navigate = useNavigate();
 
@@ -99,10 +73,8 @@ export default function AssignStudentCampus() {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toast.success("Campus assigned successfully");
-          // setSchool((current) => response.profile);
-          navigate(
-            `/sms/schools/${schoolId}/student/profile/${studentSchoolProfile.user.id}`
-          );
+          getSchool()
+         setModalStatus(false)
         } else if (response["status"] == "error") {
           toast.error(response["error"]);
         }
@@ -113,23 +85,9 @@ export default function AssignStudentCampus() {
       });
   };
   return (
-    <section className=" md:p-5 p-3">
-      {/* <div className="">
-        <p className="text-xl font-semibold">Assign Campus</p>
-      </div> */}
-      <div className="mt-5">
-        <div className="flex items-center flex-col">
-          <div
-            className="border-gray-300 border p-4 w-full rounded-2xl flex-col flex items-center flex-1"
-            style={{
-              maxWidth: "550px",
-            }}
-          >
-            <p className="text-center text-2xl font-semibold mt-5">
-              Assign Student to Campus
-            </p>
 
-            <div className="mt-4 p-3 w-full">
+
+            <div className="w-full">
               {studentSchoolProfile && campusesList ? (
                 <form
                   method="post"
@@ -194,9 +152,6 @@ export default function AssignStudentCampus() {
                 <CircularLoading />
               )}
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
+        
   );
 }

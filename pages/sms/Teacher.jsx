@@ -10,28 +10,34 @@ import TeacherProfile from "./components/TeacherProfile";
 function Teacher() {
   const { school, getSchool } = useOutletContext();
 
-  const [teacherSchoolProfile, setTeacherSchool] = useState(null);
+  const [teacherSchoolProfile, setTeacherSchoolProfile] = useState(null);
   const params = useParams();
   const teacherId = params.id;
   const schoolId = params.sid;
   const { setIsLoading } = useLoadingContext();
-  
+
   document.title = `${teacherSchoolProfile?.user.first_name} ${teacherSchoolProfile?.user.first_name} - SchoolMummy`;
-    useEffect(() => {
-      submitRequest({
-        url: "/academy/teacher-school-profile",
-        method: "GET",
-        params: { teacher_id: teacherId,school_id:schoolId },
-        setIsLoading,
-        onSuccess: (response) => {
-          setTeacherSchool(() => response.profile);
-        },
-        onError: (err) => {
-          toastMessage("error", err?.error || "Failed to get teacher profiles");
-        },
-      });
-    }, []);
- 
+
+
+  const getTeacherSchoolProfile = () => {
+    submitRequest({
+      url: "/academy/teacher-school-profile",
+      method: "GET",
+      params: { teacher_id: teacherId, school_id: schoolId },
+      setIsLoading,
+      onSuccess: (response) => {
+        setTeacherSchoolProfile(() => response.profile);
+      },
+      onError: (err) => {
+        toastMessage("error", err?.error || "Failed to get teacher profiles");
+      },
+    });
+  };
+
+
+  useEffect(() => {
+    getTeacherSchoolProfile();
+  }, []);
 
   const { ref, width, height } = useResizeObserver();
   const [activeTab, setActiveTab] = useState(0);
@@ -43,7 +49,9 @@ function Teacher() {
       {teacherSchoolProfile && school ? (
         <div className="">
           <TeacherProfile
+            getSchool={getSchool}
             teacherSchoolProfile={teacherSchoolProfile}
+            getTeacherSchoolProfile={getTeacherSchoolProfile}
             school={school}
           />
         </div>

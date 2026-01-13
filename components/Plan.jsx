@@ -8,7 +8,7 @@ import {
 function Plan({ children, currentPlan, planProp, selected, setSelected }) {
   return (
     <div
-      className={`${
+      className={` max-w-sm ${
         currentPlan.name.toLowerCase() == planProp?.name.toLowerCase() ?
         "opacity-50 hover:cursor-not-allowed" : 'hover:cursor-pointer '
       } ${

@@ -1,4 +1,4 @@
-import { Camera } from "lucide-react";
+import { Camera, Check, RefreshCcw, RotateCcw, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import Button from "../../../components/Button";
 import CustomSelect from "../../../components/CustomSelect";
@@ -10,53 +10,57 @@ export function AddEditStudentForm({
   setForm,
   form,
   school,
-  campus,
-  student,
 }) {
+  /* ---------------------------------------------
+   * State
+   * --------------------------------------------- */
   const [btnDisabled, setBtnDisabled] = useState(true);
   const [cameraOpen, setCameraOpen] = useState(false);
   const [stream, setStream] = useState(null);
+  const [facingMode, setFacingMode] = useState("environment"); // back camera
+  const [capturedBlob, setCapturedBlob] = useState(null);
+  const [capturedUrl, setCapturedUrl] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
 
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
 
+  /* ---------------------------------------------
+   * Constants
+   * --------------------------------------------- */
   const genders = [
     { value: "male", title: "Male" },
     { value: "female", title: "Female" },
   ];
 
   const notRequiredFields = ["department", "campus", "campus_id"];
-  const [capturedBlob, setCapturedBlob] = useState(null);
-  const [capturedUrl, setCapturedUrl] = useState(null);
+
   /* ---------------------------------------------
    * Form validation
    * --------------------------------------------- */
   useEffect(() => {
-    let empty = 0;
-    Object.entries(form).forEach(([key, value]) => {
-      if (value === "" && !notRequiredFields.includes(key)) empty++;
-    });
-    setBtnDisabled(Boolean(empty));
+    const hasEmpty = Object.entries(form).some(
+      ([key, value]) => value === "" && !notRequiredFields.includes(key)
+    );
+    setBtnDisabled(hasEmpty);
   }, [form]);
 
   /* ---------------------------------------------
-   * Attach stream AFTER video mounts
+   * Camera helpers
    * --------------------------------------------- */
-  useEffect(() => {
-    if (cameraOpen && stream && videoRef.current) {
-      videoRef.current.srcObject = stream;
-      videoRef.current.play().catch(() => {});
+  const stopStream = () => {
+    if (stream) {
+      stream.getTracks().forEach((t) => t.stop());
+      setStream(null);
     }
-  }, [cameraOpen, stream]);
+  };
 
-  /* ---------------------------------------------
-   * Camera controls
-   * --------------------------------------------- */
-  const openCamera = async () => {
+  const openCamera = async (mode = facingMode) => {
     try {
+      stopStream();
+
       const mediaStream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: "user" },
+        video: { facingMode: { ideal: mode } },
         audio: false,
       });
 
@@ -67,21 +71,32 @@ export function AddEditStudentForm({
     }
   };
 
-const closeCamera = () => {
-  if (stream) {
-    stream.getTracks().forEach((track) => track.stop());
-    setStream(null);
-  }
+  const closeCamera = () => {
+    stopStream();
+    setCapturedBlob(null);
+    setCapturedUrl(null);
+    setCameraOpen(false);
+  };
 
-  if (videoRef.current) {
-    videoRef.current.srcObject = null;
-  }
+  const switchCamera = async () => {
+    const next = facingMode === "environment" ? "user" : "environment";
+    setFacingMode(next);
+    await openCamera(next);
+  };
 
-  // Only clear capturedUrl inside camera, not the permanent preview
-  setCapturedUrl(null);
-  setCameraOpen(false);
-};
+  /* ---------------------------------------------
+   * Attach stream to video
+   * --------------------------------------------- */
+  useEffect(() => {
+    if (cameraOpen && stream && videoRef.current) {
+      videoRef.current.srcObject = stream;
+      videoRef.current.play().catch(() => {});
+    }
+  }, [cameraOpen, stream]);
 
+  /* ---------------------------------------------
+   * Capture logic
+   * --------------------------------------------- */
   const capturePhoto = () => {
     const video = videoRef.current;
     const canvas = canvasRef.current;
@@ -95,63 +110,49 @@ const closeCamera = () => {
 
     canvas.toBlob((blob) => {
       if (!blob) return;
-
       setCapturedBlob(blob);
       setCapturedUrl(URL.createObjectURL(blob));
     }, "image/jpeg");
   };
 
-const acceptPhoto = () => {
-  if (!capturedBlob) return;
+  const acceptPhoto = () => {
+    if (!capturedBlob) return;
 
-  const file = new File([capturedBlob], "profile-photo.jpg", {
-    type: "image/jpeg",
-  });
-  setForm((c) => ({ ...c, avatar: file }));
+    const file = new File([capturedBlob], "profile-photo.jpg", {
+      type: "image/jpeg",
+    });
 
-  // Create a new URL specifically for small preview
-  const permanentPreviewUrl = URL.createObjectURL(capturedBlob);
-  setPreviewUrl(permanentPreviewUrl);
+    setForm((c) => ({ ...c, avatar: file }));
 
-  // Stop and close camera
-  closeCamera();
+    const url = URL.createObjectURL(capturedBlob);
+    setPreviewUrl(url);
 
-  // Clear captured preview inside camera (temporary)
-  setCapturedBlob(null);
-  setCapturedUrl(null);
-};
+    closeCamera();
+  };
 
+  const retakePhoto = () => {
+    if (capturedUrl) URL.revokeObjectURL(capturedUrl);
+    setCapturedBlob(null);
+    setCapturedUrl(null);
+    openCamera();
+  };
 
-const retakePhoto = () => {
-  // Release preview
-  if (capturedUrl) URL.revokeObjectURL(capturedUrl);
-  setCapturedBlob(null);
-  setCapturedUrl(null);
+  /* ---------------------------------------------
+   * Cleanup
+   * --------------------------------------------- */
+  useEffect(() => {
+    return () => stopStream();
+  }, []);
 
-  // Reopen camera stream
-  openCamera();
-};
-
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
 
   /* ---------------------------------------------
    * Render
    * --------------------------------------------- */
-
-  useEffect(() => {
-  return () => {
-    if (stream) {
-      stream.getTracks().forEach((track) => track.stop());
-    }
-  };
-}, [stream]);
-
-
-useEffect(() => {
-  return () => {
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-  };
-}, [previewUrl]);
-
   return (
     <form
       method="post"
@@ -159,206 +160,153 @@ useEffect(() => {
       className="register"
       onSubmit={onSubmit}
     >
-      <div>
-        <div className="mt-4">
-          <Input
-            label="First Name"
-            value={form.first_name}
-            required
-            onChange={(v) => setForm((c) => ({ ...c, first_name: v }))}
-          />
-        </div>
+      <div className="mt-4">
+        <Input
+          label="First Name"
+          value={form.first_name}
+          required
+          onChange={(v) => setForm((c) => ({ ...c, first_name: v }))}
+        />
+      </div>
 
-        <div className="mt-4">
-          <Input
-            label="Last Name"
-            value={form.last_name}
-            required
-            onChange={(v) => setForm((c) => ({ ...c, last_name: v }))}
-          />
-        </div>
+      <div className="mt-4">
+        <Input
+          label="Last Name"
+          value={form.last_name}
+          required
+          onChange={(v) => setForm((c) => ({ ...c, last_name: v }))}
+        />
+      </div>
 
-        {school.campuses?.length > 0 && (
-          <div className="mt-4">
-            <CustomSelect
-              label="Campus"
-              required
-              value={form.campus}
-              options={school.campuses.map((c) => ({
-                title: c.name,
-                value: c.id,
-              }))}
-              onChange={(v) => setForm((c) => ({ ...c, campus: v }))}
-            />
-          </div>
-        )}
-
-        {school.classes?.length > 0 && (
-          <div className="mt-4">
-            <CustomSelect
-              label="Class"
-              required
-              value={form.school_class}
-              options={school.classes.map((c) => ({
-                title: c.name,
-                value: c.id,
-              }))}
-              onChange={(v) => setForm((c) => ({ ...c, school_class: v }))}
-            />
-          </div>
-        )}
-
+      {school.campuses?.length > 0 && (
         <div className="mt-4">
           <CustomSelect
-            label="Gender"
-            required
-            value={form.gender}
-            options={genders}
-            onChange={(v) => setForm((c) => ({ ...c, gender: v }))}
+            label="Campus"
+            value={form.campus}
+            options={school.campuses.map((c) => ({
+              title: c.name,
+              value: c.id,
+            }))}
+            onChange={(v) => setForm((c) => ({ ...c, campus: v }))}
           />
         </div>
+      )}
 
-        {school.departments?.length > 0 && (
-          <div className="mt-4">
-            <CustomSelect
-              label="Department"
-              required
-              value={form.department}
-              options={school.departments.map((d) => ({
-                title: d.name,
-                value: d.id,
-              }))}
-              onChange={(v) => setForm((c) => ({ ...c, department: v }))}
+      <div className="mt-4">
+        <CustomSelect
+          label="Gender"
+          value={form.gender}
+          options={genders}
+          onChange={(v) => setForm((c) => ({ ...c, gender: v }))}
+        />
+      </div>
+
+      {/* ---------------------------------
+       * Profile Picture
+       * --------------------------------- */}
+      <div className="mt-4 border border-gray-200 p-4 rounded-md">
+        <p className="text-sm text-gray-600 mb-2">Profile Picture</p>
+
+        {previewUrl && (
+          <div className="mb-3 text-center">
+            <img
+              src={previewUrl}
+              className="h-24 mx-auto rounded-md object-cover"
+              alt="Preview"
             />
+            <p className="text-xs text-gray-500">Selected Photo</p>
           </div>
         )}
 
-        {/* ---------------------------------
-         * Profile Picture
-         * --------------------------------- */}
-  <div className="mt-4 border border-gray-200 p-4 rounded-md">
-  <p className="text-sm text-gray-600 mb-2">Profile Picture</p>
-
-  {/* Final preview if image is set */}
-  {previewUrl && (
-    <div className="mb-3 text-center">
-      <img
-        src={previewUrl}
-        className="h-24 mx-auto rounded-md object-cover"
-        alt="Preview"
-      />
-      <p className="text-xs text-gray-500">Selected Photo</p>
-    </div>
-  )}
-
-  <div className="flex flex-col md:flex-row gap-3 mb-4">
-    {/* Open Camera Button */}
-    <Button
-      disabled={cameraOpen}
-      type="button"
-      text="Take Photo"
-      Icon={Camera}
-      onClick={openCamera}
-    />
-
-    {/* File Upload */}
-    <InputFileUpload
-      placeholder="Upload Image"
-      accept=".jpg,.png"
-      onChange={(file) => {
-        const url = URL.createObjectURL(file);
-        setPreviewUrl(url);
-        setForm((c) => ({ ...c, avatar: file }));
-      }}
-    />
-  </div>
-
-  {/* Camera UI */}
-  {cameraOpen && (
-    <div className="relative w-full h-[360px] bg-black rounded-md overflow-hidden">
-      {/* Live stream OR captured preview */}
-      {!capturedUrl ? (
-        <video
-          ref={videoRef}
-          autoPlay
-          playsInline
-          muted
-          className="w-full h-full object-cover"
-        />
-      ) : (
-        <img
-          src={capturedUrl}
-          alt="Captured Preview"
-          className="w-full h-full object-cover"
-        />
-      )}
-
-      <canvas ref={canvasRef} className="hidden" />
-
-      {/* Overlay controls */}
-      <div className="absolute inset-0 flex items-end justify-center pb-6 z-10">
-        <div className="relative w-full px-6 flex items-center justify-center">
-          {!capturedUrl ? (
-            /* Capture button */
-            <button
-              type="button"
-              onClick={capturePhoto}
-              className="w-16 h-16 rounded-full border-4 border-white bg-white/20 backdrop-blur active:scale-95 transition"
-            />
-          ) : (
-            <>
-              {/* Retake */}
-              <button
-                type="button"
-                onClick={retakePhoto}
-                className="absolute left-6 w-12 h-12 rounded-full bg-black/50 text-white flex items-center justify-center backdrop-blur"
-              >
-                ↺
-              </button>
-
-              {/* Accept */}
-              <button
-                type="button"
-                onClick={() => {
-                  if (!capturedBlob) return;
-
-                  // Save to form
-                  const file = new File([capturedBlob], "profile-photo.jpg", {
-                    type: "image/jpeg",
-                  });
-                  setForm((c) => ({ ...c, avatar: file }));
-                  acceptPhoto()
-                  // Show in smaller preview container
-                  setPreviewUrl(capturedUrl);
-
-                  // Stop camera and close block
-                  closeCamera();
-                }}
-                className="w-14 h-14 rounded-full bg-green-500 text-white flex items-center justify-center text-xl active:scale-95 transition"
-              >
-                ✓
-              </button>
-            </>
-          )}
-
-          {/* Close camera without saving */}
-          <button
+        <div className="flex flex-col md:flex-row gap-3 mb-4">
+          <Button
+            disabled={cameraOpen}
             type="button"
-            onClick={() => {
-              closeCamera();
-              setCapturedBlob(null);
-              setCapturedUrl(null);
-            }}
-            className="absolute right-6 w-12 h-12 rounded-full bg-black/50 text-white flex items-center justify-center backdrop-blur"
-          >
-            ✕
-          </button>
-        </div>
-      </div>
-    </div>
-  )}
-</div>
+            text="Take Photo"
+            Icon={Camera}
+            onClick={() => openCamera()}
+          />
 
+          <InputFileUpload
+            placeholder="Upload Image"
+            accept=".jpg,.png"
+            onChange={(file) => {
+              const url = URL.createObjectURL(file);
+              setPreviewUrl(url);
+              setForm((c) => ({ ...c, avatar: file }));
+            }}
+          />
+        </div>
+
+        {cameraOpen && (
+          <div className="relative w-full h-[360px] bg-black rounded-md overflow-hidden">
+            {!capturedUrl ? (
+              <video
+                ref={videoRef}
+                autoPlay
+                playsInline
+                muted
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <img
+                src={capturedUrl}
+                className="w-full h-full object-cover"
+                alt="Captured"
+              />
+            )}
+
+            <canvas ref={canvasRef} className="hidden" />
+
+            <div className="absolute inset-0 flex items-end justify-center pb-6">
+              <div className="relative w-full px-6 flex items-center justify-center">
+                {!capturedUrl ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={switchCamera}
+                      className="absolute left-6 bottom-20 w-12 h-12 rounded-full bg-black/50 text-white flex items-center justify-center"
+                    >
+                      <RefreshCcw size={20} />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={capturePhoto}
+                      className="w-16 h-16 rounded-full border-4 border-white bg-white/20"
+                    />
+                  </>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={retakePhoto}
+                      className="absolute left-6 w-12 h-12 rounded-full bg-black/50 text-white flex items-center justify-center"
+                    >
+                      <RotateCcw size={20} />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={acceptPhoto}
+                      className="w-14 h-14 rounded-full bg-green-500 text-white flex items-center justify-center"
+                    >
+                      <Check size={24} />
+                    </button>
+                  </>
+                )}
+
+                <button
+                  type="button"
+                  onClick={closeCamera}
+                  className="absolute right-6 w-12 h-12 rounded-full bg-black/50 text-white flex items-center justify-center"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="mt-10 flex justify-center">

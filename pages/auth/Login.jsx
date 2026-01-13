@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Button from "../../components/Button";
+import CircularLoading from "../../components/CircularLoading";
 import Input from "../../components/Input";
 import { useAnonymousUserContext } from "../../contexts/AnonymousUserContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
@@ -23,11 +24,18 @@ function Login() {
   const URLObject = new URLSearchParams(search);
   const next = URLObject.get("next");
   document.title = "Login - SchoolMummy";
-  useEffect(() => {
-    if (user) {
-      navigate(next || "/");
-    }
-  }, [user]);
+
+const oneTapLogin = useGoogleOneTapLogin({
+  disabled: !!user,
+  onSuccess: ({ credential }) => {
+    handleSocialLogin({ id_token: credential });
+  },
+  onError: () => toast.error("Login Failed"),
+});
+
+useEffect(() => {
+  if (user) navigate(next || "/");
+}, [user]);
 
   const [loginForm, setLoginForm] = useState({
     password: "",
@@ -74,36 +82,23 @@ function Login() {
 
   // GOOGLE SOCIAL AUTHENTICATION
 
-//   <GoogleLogin 
-//   useOneTap
-//   onSuccess={tokenResponse => {
-//     console.log(tokenResponse);
-//   }}
-//   onError={() => {
-//     console.log('Login Failed');
-//   }}
-  
-// />;
+  //   <GoogleLogin
+  //   useOneTap
+  //   onSuccess={tokenResponse => {
+  //     console.log(tokenResponse);
+  //   }}
+  //   onError={() => {
+  //     console.log('Login Failed');
+  //   }}
 
-
-  useGoogleOneTapLogin({
-    onSuccess: async credentialResponse => {
-      const response = await handleSocialLogin({id_token: credentialResponse.credential})
-    },
-    onError: () => {
-      toast.error('Login Failed', {
-        theme: "light",
-
-      })
-    },
-  });
+  // />;
 
   const handleSocialLogin = async (res) => {
     submitRequest({
       setIsLoading: setPageLoading,
       url: "/auth/verify/social/google-oauth2",
       method: "POST",
-      data:  res,
+      data: res,
       onSuccess: (response) => {
         if (response.status === "success") {
           setUser(() => response.user);
@@ -118,17 +113,17 @@ function Login() {
                 localStorage.setItem("csrfToken", response.csrftoken);
             },
           });
+          window.location = "/";
           toast.success("Logged in");
-          navigate("/");
         } else {
           toast.error("Login Failed", {
             theme: "light",
           });
         }
       },
-      onError:(res)=>{
-        toast.error(res.error || "Login failed")
-      }
+      onError: (res) => {
+        toast.error(res.error || "Login failed");
+      },
     });
   };
 
@@ -137,11 +132,11 @@ function Login() {
       toast.error("Google signin failed");
     },
     onSuccess: async (tokenResponse) => {
-      handleSocialLogin({access_token: tokenResponse.access_token});
+      handleSocialLogin({ access_token: tokenResponse.access_token });
     },
   });
 
-  return (
+  return user != null || !user ? (
     <>
       <h2 className="text-center text-4xl font-semibold tracking-tight text-gray-900">
         Sign in
@@ -248,6 +243,8 @@ function Login() {
         </div>
       </div>
     </>
+  ) : (
+    <CircularLoading />
   );
 }
 

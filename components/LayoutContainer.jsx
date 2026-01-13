@@ -1,7 +1,6 @@
 import { Outlet } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import { useLoadingContext } from "../contexts/LoadingContext";
-import SideNav from "./Sidenav";
 import Spinner from "./Spinner";
 
 function LayoutContainer({
@@ -27,17 +26,15 @@ function LayoutContainer({
 
       <div className="w-full flex flex-row">
         {/* LEFT SIDEBAR */}
-        {!hideSideBar && (
+        {/* {hideSideBar && (
           <div className="hidden lg:block w-72 bg-gray-50 min-h-screen fixed z-40 border-r border-neutral-200">
             <SideNav menuItems={menuItems} menuHeader={menuHeader} />
           </div>
-        )}
+        )} */}
 
         {/* MAIN CONTENT AREA */}
         <div
-          className={`flex flex-col relative flex-1 ${
-            hideSideBar ? "" : "lg:ml-72"
-          }`}
+          className={`flex flex-col relative flex-1`}
           ref={headerWidthRef}
         >
           {/* HEADER */}
@@ -60,9 +57,11 @@ function LayoutContainer({
           {/* BODY WITH OUTLET + SIDEBAR */}
           <div className={`${className} flex flex-row flex-1 relative`}>
             {/* OUTLET LEFT SIDE */}
-            <div className="flex-1 min-w-0">
+              <div className="bg-white  w-full pb-10 overflow-y-auto">
+
               <Outlet />
-            </div>
+              </div>
+           
 
             {/* RIGHT SIDEBAR */}
             {/* <div className="hidden xl:block w-72 relative">

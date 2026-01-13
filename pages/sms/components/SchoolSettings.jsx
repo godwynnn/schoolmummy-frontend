@@ -117,7 +117,7 @@ function SchoolSettings({ school }) {
           <FeatureUpgradeWrapper
             limits={[
               { plan: "free", is_enabled: false },
-              { plan: "basic", is_enabled: true },
+              { plan: "businessgo", is_enabled: true },
             ]}
             element={
               <div className="flex gap-5 justify-between items-center bg-gray-50 p-5 py-2 rounded-xl">

@@ -26,17 +26,17 @@ function Upgrade() {
       features: [
         [
           "AI-Generated Practice Questions",
-          "AI Homework Assistance",
           "AI Answer Explanations",
+          "AI Performance summary",
           "Smart Study Recommendations",
-          "Computer Based Tests (Limited)",
-          "Learning Progress Tracking",
+          // "Computer Based Tests (Limited)",
+          // "Learning Progress Tracking",
           "Daily AI Usage Limits",
         ],
       ],
     },
     // {
-    //   name: "StudentPro",
+    //   name: "Family",
     //   price: "5,000",
     //   features: [
     //     [
@@ -56,10 +56,10 @@ function Upgrade() {
       features: [
         [
           "Everything in StudentLite",
-          "Reporting system",
+          "Student Result",
+          "1 School",
+          "1 Campus",
           "Attendance Marking",
-          "1 School only",
-          "Unlimited Campuses",
           "Unlimited No. of Students",
           "E-Classroom",
           "Student/Teacher ID cards",
@@ -72,7 +72,8 @@ function Upgrade() {
       features: [
         [
           "Everything in BusinessGo",
-          "Unlimited No. of Schools",
+          "2 Schools",
+          "Unlimited Campuses",
           "Online Learning Modules",
           "Computer Based Test",
         ],
@@ -80,7 +81,7 @@ function Upgrade() {
     },
   ];
 
-  const [selected, setSelected] = useState(plans[3]);
+  const [selected, setSelected] = useState(plans[2]);
 
   /* --------------------------------------------
      30-DAY PLAN CHANGE RESTRICTION LOGIC
@@ -179,7 +180,8 @@ function Upgrade() {
       ) : (
         <>
           <div className="flex flex-col items-center mt-10 lg:pb-52 w-full justify-center">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full gap-4">
+            {/* <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full gap-4"> */}
+            <div className="md:flex-row flex-col flex w-full justify-center gap-4">
               {plans.map((planProp) => {
                 const isCurrentPlan =
                   plan?.name?.toLowerCase() === planProp.name.toLowerCase();

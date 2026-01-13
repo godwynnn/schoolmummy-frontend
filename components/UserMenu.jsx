@@ -152,7 +152,7 @@ export default function UserMenu() {
             </Popover>
           </div>
 
-          {plan?.name.toLowerCase() !== "standard" && (
+          {plan?.name.toLowerCase() !== "businessplus" && (
             <div className="w-20 flex justify-center">
               <Button
                 text="Upgrade"

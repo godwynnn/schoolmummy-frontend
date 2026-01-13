@@ -62,10 +62,7 @@ import UploadSchoolLogo from "../../pages/sms/UploadSchoolLogo";
 
 export default (
   <>
-    <Route
-      path="/"
-      element={<Authenticator element={<MainLayoutWrapper />} />}
-    >
+    <Route path="/" element={<Authenticator element={<MainLayoutWrapper />} />}>
       <Route path="/sms" element={<SMSMain />} />
       <Route path="sms">
         <Route path="schools">
@@ -105,6 +102,8 @@ export default (
                 <Route path="attendance" element={<ManageSchoolAttendance />} />
                 <Route path="campus">
                   <Route path=":cid">
+                    <Route path="student/profile/:stid" element={<Student />} />
+
                     <Route index element={<Campus />} />
                     <Route path="edit" element={<EditCampus />} />
                     <Route path="manage/pins" element={<ReportPins />} />

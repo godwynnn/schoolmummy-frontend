@@ -138,15 +138,7 @@ function Campus() {
 
   return school != null && campus != null ? (
     <div className="" ref={ref}>
-      <div className="md:p-2 p-2">
-        <p className="text-gray-600">Campus</p>
-        <p className="font-medium text-lg">
-          <span className="font-semibold">{campus?.name}</span>
-        </p>
-        <p className="text-sm text-gray-600">{school?.name}</p>
-      </div>
-
-      <AdminCampusUI
+       <AdminCampusUI
         campus={campus}
         school={school}
         teacherCampusProfile={teacherCampusProfile}

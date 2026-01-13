@@ -152,7 +152,7 @@ export default function Subscription() {
         </div>
 
         {/* Right Column – Upgrade */}
-        {plan?.name.toLowerCase() != "standard" && (
+        {plan?.name.toLowerCase() != "businessplus" && (
           <div className="flex flex-col gap-6">
             <div className="sticky top-6 rounded-xl bg-[#112220] p-6 text-white shadow-xl ">
               <h3 className="mb-2 text-xl font-bold">Upgrade your plan</h3>

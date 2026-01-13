@@ -66,6 +66,7 @@ function Students({ students, campus, school }) {
               {filteredStudents.map((studentProfile) => (
                 <StudentItem
                   key={studentProfile.id}
+                  school = {school}
                   studentProfile={studentProfile}
                   campus={campus}
                 />

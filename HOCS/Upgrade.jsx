@@ -14,7 +14,7 @@ function Upgrade({ requiredPlan, activePlan }) {
 
   const plans = [
     {
-      name: "Basic",
+      name: "businessgo",
       price: "6,000",
       features: [
         [
@@ -29,7 +29,7 @@ function Upgrade({ requiredPlan, activePlan }) {
       ],
     },
     {
-      name: "Standard",
+      name: "businessplus",
       price: "9,000",
       features: [
         [
