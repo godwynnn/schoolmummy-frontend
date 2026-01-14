@@ -1,6 +1,7 @@
 import React from 'react'
 import ChildReport from './ChildReport'
 import { useModalContext } from '../../../contexts/ModalContext'
+import { Link } from 'react-router-dom'
 
 function ChildrenCard({ children }) {
     const { setModalStatus } = useModalContext()
@@ -16,14 +17,18 @@ function ChildrenCard({ children }) {
                         <h4 className="text-base font-bold text-teal-500">{val?.child?.first_name} {val?.child?.last_name}</h4>
                         <p className="text-xs font-medium text-slate-500 mt-0.5">{`${val?.admission_status?.student_school?.school?.name || 'no school yet'}`} • Grade 10</p>
                         <div className="flex w-full gap-2 mt-6">
-                            <button className="flex-1 px-3 py-2 text-[11px] font-bold text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors uppercase">Profile</button>
-                            <button
+                            
+                            <Link to={`/parent/child/${val?.id}`} className="flex-1 px-3 py-2 text-[11px] font-bold bg-teal-500  text-white border border-slate-200 rounded-lg hover:bg-slate-50  hover:text-teal-500 transition-colors uppercase">Profile</Link>
+                            
+                            
+                            
+                            {/* <button
                                 onClick={() => setModalStatus(() => ({
                                     isOpen: true,
                                     content: <ChildReport report={val} />,
                                     title: `${val?.child?.first_name} ${val?.child?.last_name} Report`,
                                 }))}
-                                className="flex-1 px-3 py-2 text-[11px] font-bold bg-teal-500 text-white rounded-lg hover:bg-primary-hover transition-colors uppercase">Report</button>
+                                className="flex-1 px-3 py-2 text-[11px] font-bold bg-teal-500 text-white rounded-lg hover:bg-primary-hover transition-colors uppercase">Report</button> */}
                         </div>
                     </div>
                 </div>)
