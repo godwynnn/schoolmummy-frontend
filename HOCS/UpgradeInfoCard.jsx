@@ -1,6 +1,6 @@
 import { Lock } from "lucide-react";
 
-const PLAN_ORDER = ["free",'studentlite','family', "businessgo", "businessplus"];
+const PLAN_ORDER = ["free",'studentlite','family', "businessgo", "businessplus",'premium'];
 
 export default function UpgradeInfoCard({
   requiredPlan,

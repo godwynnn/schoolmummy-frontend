@@ -5,6 +5,7 @@ import { useOutletContext } from "react-router-dom";
 import Button from "../../../../components/Button";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../contexts/ModalContext";
+import UpgradeInfoCard from "../../../../HOCS/UpgradeInfoCard";
 import { submitRequest } from "../../../../utils/submitRequest";
 import AttendanceRecords from "./components/AttendanceRecords";
 import MarkAttendance from "./components/Markttendance";
@@ -30,13 +31,13 @@ export default function ManageSTudentAttendance() {
         params: {
           school_id: classProfile.school.id,
           school_class_id: classProfile.school_class.id,
-          campus_id:classProfile.campus.id,
+          campus_id: classProfile.campus.id,
           start_date: dateRange.start,
           end_date: dateRange.end,
           page,
         },
         onSuccess: (res) => {
-          console.log(res.attendances)
+          console.log(res.attendances);
           setRecords(res?.attendances || []);
           setPagination(res?.pagination || {});
         },
@@ -64,13 +65,15 @@ export default function ManageSTudentAttendance() {
     setActiveTab(value);
   };
 
-
-
   return (
-    <section className="">
-      <div className="">
-        <span className="font-semibold text-xl ">Class Attendance</span>
-      </div>
+    <UpgradeInfoCard
+      requiredPlan="premium"
+      activePlan={classProfile.school.plan?.name}
+      element={
+        <section className="">
+          <div className="">
+            <span className="font-semibold text-xl ">Class Attendance</span>
+          </div>
           <div className="flex gap-2 items-center justify-end">
             <Button
               text={"Mark"}
@@ -84,21 +87,22 @@ export default function ManageSTudentAttendance() {
                       setAttendances={setRecords}
                     />
                   ),
-                  title: 'Mark Attendance',
+                  title: "Mark Attendance",
                 }))
               }
             />
-           
           </div>
-      <AttendanceRecords
-       classProfile={classProfile}
-        records={records}
-        pagination={pagination}
-        dateRange={dateRange}
-        setDateRange={setDateRange}
-        isLoading={isLoading}
-        fetchRecords={fetchRecords}
-      />
-    </section>
+          <AttendanceRecords
+            classProfile={classProfile}
+            records={records}
+            pagination={pagination}
+            dateRange={dateRange}
+            setDateRange={setDateRange}
+            isLoading={isLoading}
+            fetchRecords={fetchRecords}
+          />
+        </section>
+      }
+    />
   );
 }
