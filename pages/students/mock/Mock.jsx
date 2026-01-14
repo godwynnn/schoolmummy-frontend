@@ -33,9 +33,10 @@ export default function Mock() {
                   limits={[
                     { plan: "free", limit: 1 },
                     { plan: "studentlite", limit: 5 },
-                    { plan: "family", limit: 10 },
-                    { plan: "businessgo", limit: 10 },
-                    { plan: "businessplus", limit: 10 },
+                    { plan: "family", limit: 5 },
+                    { plan: "businessgo", limit: 5 },
+                    { plan: "businessplus", limit: 5 },
+                    { plan: "premium", limit: 5 },
                   ]}
                   element={
                     <div className="flex justify-end">

@@ -73,13 +73,13 @@ function AddSchool({setSchools}) {
       }
       text={"Upgrade now to add more schools"}
       plan={plan}
-      max = {2}
       limits={[
         { plan: "free", limit: 1 },
         { plan: "studentlite", limit: 1 },
         { plan: "family", limit: 1 },
         { plan: "businessgo", limit: 1 },
-        { plan: "businessplus", limit: 2 },
+        { plan: "businessplus", limit: 1 },
+        { plan: "premium", limit: 1 },
       ]}
       used={schools?.filter((profile) => profile.user.id == user.id)?.length}
     />

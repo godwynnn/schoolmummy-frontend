@@ -40,12 +40,10 @@ export default function ManageSchoolClassTests() {
       requiredPlan="businessplus"
       activePlan={classProfile.school.plan?.name}
       element={
-        <div className="p-2">
-          {/* Header */}
-          <div className="mb-8">
-            <p className="text-gray-600">Tests Manager</p>
+        <div className="">
+          <div>
+            <p className="font-semibold text-xl ">Manage Tests</p>
           </div>
-
           <div className="flex items-center justify-end mb-10">
             <Button
               onClick={() =>

@@ -1,12 +1,12 @@
 import {
-    Tab,
-    TabPanel,
-    Tabs,
-    TabsBody,
-    TabsHeader,
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
-import { File, MessageCircle, Users2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Book, Calculator, CalendarDays, ChevronDown, ChevronUp, File, FileSpreadsheet, MessageCircle, Users2 } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate, useOutletContext } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 
@@ -15,32 +15,32 @@ import { useUserContext } from "../../../contexts/UserContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import ChatContainer from "../../sms/components/ChatContainer";
 import Participants from "../components/Participants";
-import TeacherClassDropdown from "../components/TeacherClassDropdown";
 import TeacherAssignmentsList from "../school/assignment/TeacherAssignmentsList";
+import ManageSTudentAttendance from "./attendance/ManageStudentAttendance";
+import ManageLessons from "./lesson/ManageLessons";
+import ManageReports from "./ManageReports";
+import ManageSchoolClassTests from "./ManageSchoolClassTests";
 
 export default function TeacherSchool() {
-  const { ref: chatUI } = useResizeObserver();
-  const { ref: containerRef, width: containerWidth } = useResizeObserver();
   const { schoolProfile, classProfile } = useOutletContext();
 
   const { user } = useUserContext();
   const navigate = useNavigate();
   const location = useLocation();
-
-  // Tabs (URL controlled)
-  const query = new URLSearchParams(location.search);
-  const initialTab = query.get("tab") || "chat";
-  const [activeTab, setActiveTab] = useState(initialTab);
+  const { ref: chatContianerUI, width: chatContainerUIWidth } =
+    useResizeObserver();
   const [studentProfiles, setStudentProfiles] = useState(null);
   const [teacherProfiles, setTeacherProfiles] = useState([]);
-  document.title = ` ${classProfile?.school_class?.name} ${classProfile?.campus?.name ? ` - ${classProfile?.campus?.name}` : '' } -
-                  ${schoolProfile.school?.name} - SchoolMummy`
+  document.title = ` ${classProfile?.school_class?.name} ${
+    classProfile?.campus?.name ? ` - ${classProfile?.campus?.name}` : ""
+  } -
+                  ${schoolProfile.school?.name} - SchoolMummy`;
   const getStudents = async () => {
     submitRequest({
       url: "/teacher/school/class/students",
       params: {
         school_id: schoolProfile.school.id,
-        campus_id:classProfile.campus?.id || '',
+        campus_id: classProfile.campus?.id || "",
         school_class_id: classProfile.school_class.id,
       },
       method: "GET",
@@ -56,7 +56,7 @@ export default function TeacherSchool() {
       url: "/teacher/school/class/teachers",
       params: {
         school_id: schoolProfile.school.id,
-        campus_id:classProfile.campus?.id || '',
+        campus_id: classProfile.campus?.id || "",
         school_class_id: classProfile.school_class.id,
       },
       method: "GET",
@@ -75,66 +75,107 @@ export default function TeacherSchool() {
     }
   }, [classProfile]);
 
-  // Sync active tab with URL
+  // --- tabs state initialized from URL (defaults to "chat") ---
+  const query = new URLSearchParams(location.search);
+  const initialTab = query.get("tab") || "chat";
+  const [activeTab, setActiveTab] = useState(initialTab);
+
+  // --- dropdown state & outside click handling ---
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+  useEffect(() => {
+    const onDocClick = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener("click", onDocClick);
+    return () => document.removeEventListener("click", onDocClick);
+  }, []);
+
+  // --- sync activeTab when URL changes (back/forward/refresh) ---
   useEffect(() => {
     const q = new URLSearchParams(location.search);
-    const tab = q.get("tab") || "chat";
-    if (tab !== activeTab) setActiveTab(tab);
+    const t = q.get("tab") || "chat";
+    if (t !== activeTab) setActiveTab(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.search]);
 
-  const handleTabChange = (value) => {
-    if (value !== activeTab) {
-      navigate(`${location.pathname}?tab=${value}`);
-    }
-  };
+  const { ref, width } = useResizeObserver();
 
-  const [tabsData, setTabsData] = useState(null);
+  const sidebarRef = useRef(null);
 
-  // Initialize tab content once classProfile loads
-  useEffect(() => {
-    if (classProfile && containerWidth) {
-      setTabsData([
-        {
-          label: "Chat",
-          value: "chat",
-          Icon: MessageCircle,
-          content: (
-            <ChatContainer
-              isAdmin={false}
-              profile={classProfile}
-              chatUIWidth={containerWidth}
-            />
-          ),
-        },
-        // {
+  const queryParams = new URLSearchParams(location.search);
+  const tabFromUrl = queryParams.get("tab");
+
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const tools = useMemo(
+    () => [
+      // {
         //   label: "Live",
         //   value: "live",
-        //   Icon: Video,
-        //   content: <div>Live Session</div>,
+        //   icon: Video,
+        //   content: <div>Live Classroom</div>,
         // },
+        {
+          label: "Results",
+          value: "results",
+          icon: FileSpreadsheet,
+          content: <ManageReports />,
+        },
+        {
+          label: "Attendance",
+          value: "attendance",
+          icon: CalendarDays,
+          content: <ManageSTudentAttendance />,
+        },
+        {
+          label: "Lesson",
+          value: "Lesson",
+          icon: Book,
+          content: <ManageLessons />,
+        },
+        {
+          label: "Tests",
+          value: "tests",
+          icon: Calculator,
+          content: <ManageSchoolClassTests />,
+        },
         {
           label: "Assignments",
           value: "assignment",
-          Icon: File,
-          content: <TeacherAssignmentsList profile={schoolProfile} />,
+          icon: File,
+          content: <TeacherAssignmentsList />,
         },
         {
-          label: "Students",
-          value: "students",
-          Icon: Users2,
+          label: "Chat",
+          value: "chat",
+          icon: MessageCircle,
           content: (
-            <Participants
-              studentProfiles={studentProfiles}
-              classProfile={classProfile}
-              teacherProfiles={teacherProfiles}
-              schoolProfile={schoolProfile}
+            <ChatContainer
+              profile={classProfile}
+              isAdmin={true}
+              chatUIWidth={chatContainerUIWidth}
             />
           ),
         },
-      ]);
-    }
-  }, [classProfile,studentProfiles, containerWidth]);
-
+        {
+          label: "Students",
+        value: "students",
+        icon: Users2,
+        content: (
+          <Participants
+            classProfile={classProfile}
+            schoolProfile={schoolProfile}
+            setStudentProfiles={setStudentProfiles}
+            studentProfiles={studentProfiles}
+          />
+        ),
+      },
+    ],
+    [classProfile, studentProfiles, chatContainerUIWidth]
+  );
   // ===============================
   //          RENDER LOGIC
   // ===============================
@@ -153,82 +194,155 @@ export default function TeacherSchool() {
     );
   }
 
-  return (
-    <section ref={containerRef}>
-      <div className="flex flex-col relative">
-        {/* Header */}
-        <div
-          className="fixed h-9 flex items-center border-b border-gray-200 z-10 bg-white"
-          style={{ width: containerWidth }}
-        >
-          <div className="flex-1 p-2">
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="font-medium text-xs text-gray-600">
-                  {classProfile?.school_class?.name} {classProfile?.campus?.name ? ` - ${classProfile?.campus?.name}` : '' } - {schoolProfile.school?.name} 
-                </div>
-              </div>
+  /* ----------------------------- URL Sync ----------------------------- */
+  useEffect(() => {
+    if (tabFromUrl) {
+      setActiveTab(tabFromUrl);
+    } else {
+      setActiveTab("chat");
+    }
+  }, [tabFromUrl]);
 
-              <TeacherClassDropdown
-                schoolProfile={schoolProfile}
-                classProfile={classProfile}
-              />
+  const handleTabChange = (value) => {
+    setActiveTab(value);
+    navigate(`?tab=${value}`, { replace: false });
+  };
+
+  /* -------------------- Close menu on outside click -------------------- */
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const handleOutside = (e) => {
+      if (sidebarRef.current && !sidebarRef.current.contains(e.target)) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, [isMenuOpen]);
+
+  return (
+    <div className="flex flex-col relative ">
+      <div className="flex flex-col  overflow-hidden" ref={ref}>
+        <div className="fixed" style={{ width: width }}>
+          {/* ============================ HEADER ============================ */}
+          <div className="h-8 shrink-0 border-b border-gray-200 bg-white flex items-center justify-between px-3">
+            <div className="flex items-center gap-2">
+              {isMenuOpen ? (
+                <span
+                  onClick={() => setIsMenuOpen(false)}
+                  className="hover:bg-gray-200 cursor-pointer md:hidden h-7 bg-gray-200 flex items-center justify-center p-0 w-7 rounded-full"
+                >
+                  <ChevronUp size={20} strokeWidth={3} />
+                </span>
+              ) : (
+                <span
+                  onClick={() => setIsMenuOpen(true)}
+                  className="hover:bg-gray-200 cursor-pointer md:hidden h-7 bg-gray-200 flex items-center justify-center p-0 w-7 rounded-full"
+                >
+                  <ChevronDown size={20} strokeWidth={3} />
+                </span>
+              )}
+              <p className="font-medium text-gray-600 truncate">
+                {classProfile?.school_class?.name}{" "}
+                {classProfile?.campus?.name
+                  ? ` - ${classProfile?.campus?.name}`
+                  : ""}{" "}
+                - {schoolProfile.school?.name}
+              </p>
             </div>
           </div>
-        </div>
 
-        {/* Tabs */}
-        <div className="mt-9" style={{ width: containerWidth }}>
-          {tabsData ? (
-            <Tabs value={activeTab}>
+          {/* ============================ BACKDROP ============================ */}
+          {isMenuOpen && (
+            <div
+              className="fixed inset-0 bg-black/30 top-24 z-20 md:hidden"
+              onClick={() => setIsMenuOpen(false)}
+            />
+          )}
+
+          {/* ============================ BODY ============================ */}
+          <Tabs
+            value={activeTab}
+            onChange={handleTabChange}
+            animate={false}
+            orientation="vertical"
+            className="flex flex-1 overflow-hidden"
+          >
+            {/* ============================ SIDEBAR ============================ */}
+
+            <div className="md:w-55 overflow-x-hidden">
               <TabsHeader
-                className="rounded-none border-b bg-white fixed z-3 border-gray-200 p-1 flex gap-1 w-full"
-                style={{ width: containerWidth }}
-                indicatorProps={{
-                  className: "bg-transparent shadow-none rounded-none w-full",
-                }}
+                ref={sidebarRef}
+                indicatorProps={{ className: "hidden" }}
+                className={`
+            bg-white border-r border-gray-200 gap-1 w-55 rounded-none
+           z-30 overflow-y-auto h-[calc(100vh-4rem)]
+            md:h-[calc(100vh-6rem)] overflow-x-hidden
+            transform transition-transform top-24 md:top-auto px-0 md:pb-5 pb-15  duration-300 ease-in-out fixed
+            ${
+              isMenuOpen
+                ? "translate-x-0"
+                : "-translate-x-full md:translate-x-0"
+            }
+          `}
               >
-                {tabsData.map(({ label, value, Icon }) => (
+                {tools.map(({ label, value, icon: Icon }) => (
                   <Tab
                     key={value}
                     value={value}
-                    onClick={() => handleTabChange(value)}
-                    className={`${
-                      activeTab === value
-                        ? "text-teal-600 font-medium"
-                        : "text-gray-700"
-                    } text-sm p-1 w-full hover:bg-gray-100 rounded-lg cursor-pointer`}
+                    onClick={() => {
+                      handleTabChange(value);
+                      setIsMenuOpen(false);
+                    }}
+                    className="p-0 group relative flex flex-1 justify-start h-10 max-h-8"
                   >
-                    <div className="flex flex-col items-center justify-center">
+                    <div
+                      className={`
+                    flex flex-1 gap-4 items-center p-2 px-4 border-l-4 w-55
+                      cursor-pointer
+                    ${
+                      activeTab === value
+                        ? "bg-gray-200 text-teal-600 border-l-teal-600"
+                        : "text-gray-500 hover:bg-gray-200 border-transparent"
+                    }
+                  `}
+                    >
                       <Icon
-                        size={15}
-                        className={
+                        size={18}
+                        className={`${
                           activeTab === value
                             ? "text-teal-600"
-                            : "text-gray-500"
-                        }
+                            : "group-hover:text-teal-600"
+                        }`}
                       />
-                      <p className="text-xs">{label}</p>
+                      <span className="text-sm mt-0.5 capitalize">{label}</span>
                     </div>
                   </Tab>
                 ))}
               </TabsHeader>
+            </div>
 
-              <div className="" ref={chatUI}>
-                <TabsBody>
-                  {tabsData.map(({ value, content }) => (
-                    <TabPanel key={value} value={value} className="p-0">
-                      {content}
-                    </TabPanel>
-                  ))}
-                </TabsBody>
-              </div>
-            </Tabs>
-          ) : (
-            <CircularLoading />
-          )}
+            {/* ============================ CONTENT ============================ */}
+            <TabsBody
+              className="flex-1 overflow-y-auto"
+              animate={false}
+              ref={chatContianerUI}
+            >
+              {tools.map(({ value, content }) => (
+                <TabPanel
+                  key={value}
+                  value={value}
+                  className="overflow-y-auto  h-[calc(100vh-6rem)]"
+                >
+                  {content}
+                </TabPanel>
+              ))}
+            </TabsBody>
+          </Tabs>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

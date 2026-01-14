@@ -2,6 +2,7 @@ import { ArrowDownward as ArrowDownwardIcon } from "@mui/icons-material";
 import { Button } from "flowbite-react";
 import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
+import useResizeObserver from "use-resize-observer";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import ChatInput from "../../../components/ChatInput";
@@ -112,7 +113,7 @@ const ChatContainer = ({ profile, isAdmin, chatUIWidth }) => {
     const fetchMessages = () => {
       submitRequest({
         url: "/teacher/school-messages",
-        method:"GET",
+        method: "GET",
         params: {
           school_id: profile.school.id,
           campus_id: profile.campus?.id || "",
@@ -256,9 +257,10 @@ const ChatContainer = ({ profile, isAdmin, chatUIWidth }) => {
     setUnreadCount(0);
     setIsAtBottom(true);
   };
-
+  const { ref: chatContianerUI, width: chatContainerUIWidth } =
+    useResizeObserver();
   return (
-    <div className="" style={{ width: chatUIWidth }}>
+    <div className="overflow-hidden pb-20" ref={chatContianerUI}>
       <div
         ref={chatRef}
         onScroll={(e) => {
@@ -267,12 +269,13 @@ const ChatContainer = ({ profile, isAdmin, chatUIWidth }) => {
           setIsAtBottom(atBottom);
           if (atBottom) setUnreadCount(0);
         }}
-        className="flex-1 space-y-3 pt-15 relative p-2 "
-        style={{ width: chatUIWidth }}
+        className="flex-1 relative top-[0px] flex flex-col items-center"
+        style={{ width: chatContainerUIWidth }}
       >
         {messages ? (
           <ChatMessageList
             messages={messages}
+            chatUIWidth={chatUIWidth}
             isAdmin={isAdmin}
             onImageClick={handleImageClick}
           />
@@ -281,37 +284,37 @@ const ChatContainer = ({ profile, isAdmin, chatUIWidth }) => {
             <CircularLoading />
           </div>
         )}
+
+        {unreadCount > 0 && (
+          <Button
+            color="light"
+            pill
+            size="sm"
+            className="absolute bottom-24 right-5 shadow-md bg-lime-50"
+            onClick={scrollToBottom}
+          >
+            <ArrowDownwardIcon fontSize="small" />
+            <span className="ml-1 text-xs">({unreadCount})</span>
+          </Button>
+        )}
+
+        <ChatInput
+          newMessage={newMessage}
+          setNewMessage={setNewMessage}
+          sendMessage={sendMessage}
+          file={file}
+          setFile={setFile}
+          chatUIWidth={chatContainerUIWidth}
+        />
+
+        <Lightbox
+          open={lightboxOpen}
+          close={() => setLightboxOpen(false)}
+          slides={lightboxSlides}
+          index={lightboxIndex}
+          onIndexChange={(idx) => setLightboxIndex(idx ?? 0)}
+        />
       </div>
-
-      {unreadCount > 0 && (
-        <Button
-          color="light"
-          pill
-          size="sm"
-          className="absolute bottom-24 right-5 shadow-md bg-lime-50"
-          onClick={scrollToBottom}
-        >
-          <ArrowDownwardIcon fontSize="small" />
-          <span className="ml-1 text-xs">({unreadCount})</span>
-        </Button>
-      )}
-
-      <ChatInput
-        newMessage={newMessage}
-        setNewMessage={setNewMessage}
-        sendMessage={sendMessage}
-        file={file}
-        setFile={setFile}
-        chatUIWidth={chatUIWidth}
-      />
-
-      <Lightbox
-        open={lightboxOpen}
-        close={() => setLightboxOpen(false)}
-        slides={lightboxSlides}
-        index={lightboxIndex}
-        onIndexChange={(idx) => setLightboxIndex(idx ?? 0)}
-      />
     </div>
   );
 };

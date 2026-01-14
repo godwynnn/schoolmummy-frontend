@@ -59,7 +59,7 @@ function Upgrade() {
           "Student Result",
           "1 School",
           "1 Campus",
-          "Attendance Marking",
+          "Teachers Attendance Marking",
           "Unlimited No. of Students",
           "E-Classroom",
           "Student/Teacher ID cards",
@@ -72,10 +72,22 @@ function Upgrade() {
       features: [
         [
           "Everything in BusinessGo",
-          "2 Schools",
-          "Unlimited Campuses",
+          "1 School",
+          "Upto 3 campuses",
           "Online Learning Modules",
           "Computer Based Test",
+        ],
+      ],
+    },
+    {
+      name: "Premium",
+      price: "25,000",
+      features: [
+        [
+          "Everything in BusinessPlus",
+          "Student attendance",
+          "1 School",
+          "Upto 10 Campuses",
         ],
       ],
     },

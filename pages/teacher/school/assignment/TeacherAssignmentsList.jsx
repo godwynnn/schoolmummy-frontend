@@ -37,10 +37,10 @@ export default function TeacherAssignmentsList() {
   }, []);
 
   return (
-    <section className="flex-1 space-y-3 pt-15 relative p-2">
-      {/* <div className="container pb-3">
-        <span className="text-sm font-semibold">Assignments</span>
-      </div> */}
+    <section className="">
+      <div>
+        <p className="font-semibold text-xl ">Assignments</p>
+      </div>
 
       <>
         <div className="flex flex-col md:flex-row justify-end items-start md:items-center gap-4 mb-6">
@@ -48,12 +48,17 @@ export default function TeacherAssignmentsList() {
             onClick={() =>
               setModalStatus(() => ({
                 isOpen: true,
-                content: <AssignmentForm classProfile={classProfile} setAssignments={setAssignments} />,
+                content: (
+                  <AssignmentForm
+                    classProfile={classProfile}
+                    setAssignments={setAssignments}
+                  />
+                ),
                 title: "Create Assignment",
               }))
             }
             Icon={CirclePlus}
-            text={"Create assignment"}
+            text={"Create"}
           />
         </div>
 

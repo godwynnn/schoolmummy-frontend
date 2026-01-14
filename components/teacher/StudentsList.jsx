@@ -32,9 +32,12 @@ function StudentsList({ students, campus, school }) {
                 used={students?.length}
                 text={"Upgrade now to add more students"}
                 limits={[
-                  { plan: "free", limit: 100 },
+                  { plan: "free", limit: 50 },
+                  { plan: "studentlite", limit: 50 },
+                  { plan: "family", limit: 50 },
                   { plan: "businessgo", limit: -1 },
                   { plan: "businessplus", limit: -1 },
+                  { plan: "premium", limit: -1 },
                 ]}
                 element={
                   <Button

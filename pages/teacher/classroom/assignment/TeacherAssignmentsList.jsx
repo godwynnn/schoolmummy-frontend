@@ -30,24 +30,28 @@ export default function TeacherAssignmentsList({ classroom }) {
   }, []);
 
   return (
-    <section className="md:p-5 p-2">
-      {/* <div className="container pb-3">
-        <span className="text-sm font-semibold">Assignments</span>
-      </div> */}
-
+    <section className="">
       {classroom ? (
         <>
-          <div className="flex flex-col md:flex-row justify-end items-start md:items-center gap-4 mb-6">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+            <div>
+              <p className="font-semibold text-xl ">Assignments</p>
+            </div>
             <Button
               onClick={() =>
                 setModalStatus(() => ({
                   isOpen: true,
-                  content: <CreateAssignment classroom={classroom} setAssignments= {setAssignments} />,
+                  content: (
+                    <CreateAssignment
+                      classroom={classroom}
+                      setAssignments={setAssignments}
+                    />
+                  ),
                   title: "Create Assignment",
                 }))
               }
               Icon={PlusCircle}
-              text={"Create assignment"}
+              text={"Create"}
             />
           </div>
 
@@ -55,7 +59,7 @@ export default function TeacherAssignmentsList({ classroom }) {
             assignments?.length ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
                 {assignments.map((a) => (
-                <AssignmentCard assignment={a} />
+                  <AssignmentCard assignment={a} />
                 ))}
               </div>
             ) : (

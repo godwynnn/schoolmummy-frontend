@@ -126,7 +126,7 @@ export default function TestInterface({
 
   /* ---------------- UI ---------------- */
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="min-h-screen bg-gray-50 p-2">
       {/* Header */}
       <div className="flex justify-between mb-4">
         <h2 className="font-semibold">
@@ -145,11 +145,11 @@ export default function TestInterface({
       </div>
 
       {/* Question */}
-      <div className="bg-white p-6 rounded-xl shadow mb-4 relative">
+      <div className="bg-white p-3 rounded-xl shadow mb-4 relative">
         <p className="mb-4 font-medium">{q.question}</p>
         {q.explanation && test.is_submitted && (
-          <div className="p-2 max-h-60 overflow-y-auto bg-gray-200 rounded-xl mb-4">
-            <p className="font-medium text-indigo-800 rounded-xl bg-indigo-50 px-3 flex w-max items-center justify-center gap-1">
+          <div className="p-2 max-h-60 overflow-y-auto bg-gray-200 rounded-xl mb-4 w-full">
+            <p className="font-medium text-indigo-800 rounded-xl bg-indigo-50 px-3 flex items-center justify-center gap-1">
               <BrainCircuit size={20} /> AI Insight
             </p>
             {/* <p className="text-sm mt-3 font-medium">{q.question}</p> */}
@@ -205,9 +205,10 @@ export default function TestInterface({
       </div>
 
       {/* Navigation */}
-      <div className="flex justify-between mt-6">
+      <div className="flex justify-between gap-2 mt-6">
         <Button
           disabled={currentIndex === 0}
+          className="w-auto"
           onClick={() => setCurrentIndex((i) => i - 1)}
           Icon={ChevronLeft}
           text="Prev"
@@ -215,14 +216,15 @@ export default function TestInterface({
 
         {currentIndex === questions.length - 1 ? (
           test.is_submitted ? (
-            <Button onClick={() => setSubmitted(true)} text="Close" />
+            <Button   className="w-auto" onClick={() => setSubmitted(true)} text="Close" />
           ) : (
-            <Button onClick={() => handleSubmit(false)} text="Submit" />
+            <Button   className="w-auto" onClick={() => handleSubmit(false)} text="Submit" />
           )
         ) : (
           <Button
             onClick={() => setCurrentIndex((i) => i + 1)}
             Icon={ChevronRight}
+              className="w-auto"
             text="Next"
           />
         )}
