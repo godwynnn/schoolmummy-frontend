@@ -1,5 +1,4 @@
 // src/pages/cbt/CreateClassTest.jsx
-import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -82,12 +81,7 @@ export default function AddEditTestForm({
   // console.log(classroom)
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-      className="p-6 bg-white shadow-lg rounded-2xl max-w-3xl mx-auto mt-6"
-    >
+
       <form onSubmit={submitAddTestForm} className="space-y-4">
         {/* <Input
           label="Topics"
@@ -219,6 +213,6 @@ export default function AddEditTestForm({
           />
         </div>
       </form>
-    </motion.div>
+   
   );
 }

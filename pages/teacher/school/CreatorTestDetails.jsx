@@ -1,12 +1,14 @@
 // src/pages/cbt/CreatorTestDetails/CreatorTestDetails.jsx
-import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { CheckCircle, FileQuestionMark, Settings } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-hot-toast";
 import { useNavigate, useOutletContext, useParams } from "react-router-dom";
 import CircularLoading from "../../../components/CircularLoading";
+import CustomVerticalTab from "../../../components/CustomVerticalTab";
+import NotFound from "../../../components/NotFound";
 import { submitRequest } from "../../../utils/submitRequest";
-import ParticipantsList from "../classroom/cbt/components/ParticipantsList";
 import QuestionBank from "../classroom/cbt/components/QuestionBank";
+import TestSubmissions from "../classroom/cbt/components/TestSubmissions";
 import TestSettings from "./test/components/TestSettings";
 
 const tabs = [
@@ -23,8 +25,48 @@ const CreatorTestDetails = () => {
   const [activeTab, setActiveTab] = useState(0);
   const [test, setTest] = useState(null);
   const [questions, setQuestions] = useState([]);
+  const [submissions, setSubmissions] = useState(null);
 
   const { classProfile } = useOutletContext();
+  const tools = useMemo(
+    () => [
+      {
+        label: "Questions",
+        value: "questions",
+        icon: FileQuestionMark,
+        content: <QuestionBank test={test} />,
+      },
+      {
+        label: "Submissions",
+        value: "submissions",
+        icon: CheckCircle,
+        content: <TestSubmissions submissions={submissions} />,
+      },
+      {
+        label: "Settings",
+        value: "settings",
+        icon: Settings,
+        content: <TestSettings setTest={setTest} test={test} />,
+      },
+    ],
+    [classProfile, test]
+  );
+
+  useEffect(() => {
+    if (!test) return;
+
+    submitRequest({
+      url: "/cbt/test/submissions",
+      method: "GET",
+      params: { test_id: test.id },
+      onSuccess: (response) => {
+        setSubmissions(response.data || []);
+      },
+      onError: () => {
+        setSubmissions([]);
+      },
+    });
+  }, [test]);
 
   useEffect(() => {
     if (id) {
@@ -70,107 +112,9 @@ const CreatorTestDetails = () => {
     navigate("..");
   };
 
-  const tabVariants = {
-    initial: { opacity: 0, x: 30 },
-    animate: { opacity: 1, x: 0 },
-    exit: { opacity: 0, x: -30 },
-  };
-
-  return (
-    <div className="">
-      {/* Header */}
-
-      {test != null ? (
-        <>
-          <div className="p-2">
-            <span className="text-gray-600">
-              {test?.subject.name} - {test?.academic_cycle.name}{" "}
-              {test?.academic_cycle.session.name}
-            </span>
-          </div>
-
-          {/* Tabs */}
-          <div className="flex overflow-x-auto scrollbar-hide border-b border-gray-200">
-            <div className="flex justify-start gap-8 min-w-max w-full">
-              {tabs.map((tab) => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`px-4 py-2 text-sm sm:text-base font-medium whitespace-nowrap transition-all rounded-t-lg ${
-                    activeTab === tab.id
-                      ? "text-teal-600 border-b-2 border-teal-600"
-                      : "text-gray-500 hover:text-teal-600"
-                  }`}
-                >
-                  {tab.title}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Animated Tab Content */}
-          <div className="relative min-h-[400px] mt-2 sm:mt-4">
-            <AnimatePresence mode="wait">
-              {activeTab === 0 && (
-                <motion.div
-                  key="questions"
-                  variants={tabVariants}
-                  initial="initial"
-                  animate="animate"
-                  exit="exit"
-                  transition={{ duration: 0.3 }}
-                  className="absolute w-full"
-                >
-                  <QuestionBank
-                    test={test}
-                    questions={questions}
-                    onAdd={handleAddQuestion}
-                    onUpdate={handleUpdateQuestion}
-                    onDelete={handleDeleteQuestion}
-                  />
-                </motion.div>
-              )}
-
-              {activeTab === 1 && (
-                <motion.div
-                  key="participants"
-                  variants={tabVariants}
-                  initial="initial"
-                  animate="animate"
-                  exit="exit"
-                  transition={{ duration: 0.3 }}
-                  className="absolute w-full"
-                >
-                  <ParticipantsList />
-                </motion.div>
-              )}
-
-              {activeTab === 2 && (
-                <motion.div
-                  key="settings"
-                  variants={tabVariants}
-                  initial="initial"
-                  animate="animate"
-                  exit="exit"
-                  transition={{ duration: 0.3 }}
-                  className="absolute w-full"
-                >
-                  <TestSettings
-                    test={test}
-                    setTest={setTest}
-                    onUpdate={handleUpdateTest}
-                    onDelete={handleDeleteTest}
-                  />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        </>
-      ) : (
-        <CircularLoading />
-      )}
-    </div>
-  );
+  if (test == null) return <CircularLoading />
+  if (!test) return <NotFound />
+  return <CustomVerticalTab tools={tools} />;
 };
 
 export default CreatorTestDetails;

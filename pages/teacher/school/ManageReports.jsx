@@ -93,7 +93,7 @@ export default function ManageReports() {
   return (
     <div>
         <div>
-          <p className="font-semibold text-xl ">Manage Reports</p>
+          <p className="font-semibold text-xl ">Manage Scores</p>
         </div>{" "}
       <div className="p-2 mt-5">
         <div className="flex items-center md:justify-between gap-5 flex-col flex-wrap md:flex-row space-y-4 md:space-y-0 pb-4 ">

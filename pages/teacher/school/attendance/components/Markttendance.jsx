@@ -170,21 +170,22 @@ function MarkAttendance({ setAttendances, classProfile }) {
   };
 
   return (
-    <form className="bg-white rounded-lg p-4 space-y-4" onSubmit={handleSubmit}>
-          <div className="flex space-x-3 rtl:space-x-reverse">
-        <Button
-          type="button"
-          Icon={QrCode}
-          variant="outline"
-          text={scannerActive ? "Scanning..." : "Scan QRCode"}
-          onClick={() => setScannerActive((prev) => !prev)}
-        />
-        {scannerActive && (
+    <form className="bg-white rounded-lg space-y-4" onSubmit={handleSubmit}>
+      <div className="flex space-x-3 items-center justify-center">
+        {scannerActive ? (
           <Button
             type="button"
             variant="outline"
             text="Stop Scanner"
             onClick={() => setScannerActive(false)}
+          />
+        ) : (
+          <Button
+            type="button"
+            Icon={QrCode}
+            variant="outline"
+            text={"Scan QRCode"}
+            onClick={() => setScannerActive(true)}
           />
         )}
       </div>
@@ -192,7 +193,7 @@ function MarkAttendance({ setAttendances, classProfile }) {
       {scannerActive && (
         <div
           id="qr-reader"
-          className="w-full max-w-sm mx-auto mt-3 border rounded-lg"
+          className="w-full max-w-sm mx-auto mt-3 border"
         />
       )}
       <CustomSelect
@@ -230,8 +231,6 @@ function MarkAttendance({ setAttendances, classProfile }) {
           }
         />
       )}
-
-
 
       <div className="pt-5 border-t">
         <Button type="submit" text="Save Attendance" disabled={btnDisabled} />
