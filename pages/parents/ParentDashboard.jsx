@@ -9,6 +9,7 @@ import ChildrenCard from './components/ChildrenCard'
 import { Link } from 'react-router-dom'
 import { UserPlus } from 'lucide-react'
 import AddChild from './components/AddChild'
+import { Search } from 'lucide-react'
 
 export default function ParentDashboard() {
 
@@ -34,18 +35,30 @@ export default function ParentDashboard() {
           <div className="flex flex-col gap-1">
             <h2 className="text-2xl font-extrabold text-teal-500 tracking-tight">Parent Overview</h2>
             <p className="text-slate-500 text-sm">Monitor progress and manage educational goals for your Kids.</p>
-          </div> 
+          </div>
 
-          <button
-          onClick={() => setModalStatus(() => ({
-                                    isOpen: true,
-                                    content: <AddChild setChildren={setChildren} setModalStatus={setModalStatus}/>,
-                                    title: `Add Child`,
-                                }))}
-          className="bg-teal-700  lg:w-[20%] text-white  justify-center py-2.5 rounded-lg font-semibold text-sm flex items-center gap-2 hover:bg-primary-hover transition-colors shadow-sm shadow-teal-100">
-            <span className="material-symbols-outlined text-sm "><UserPlus /></span>
-            Add Kid
-          </button>
+
+          <div className='grid grid-cols-2 space-x-5'>
+
+            <Link to={`/parent/schools/find`} className="  py-2.5 flex items-center justify-center gap-2 rounded-lg  px-6 border-2 border-teal-500 bg-white text-teal-500 text-sm font-bold hover:bg-teal-500 hover:text-white transition-all">
+              <span className="material-symbols-outlined text-sm"><Search /></span>
+              Find School
+            </Link>
+
+            <button
+              onClick={() => setModalStatus(() => ({
+                isOpen: true,
+                content: <AddChild setChildren={setChildren} setModalStatus={setModalStatus} />,
+                title: `Add Child`,
+              }))}
+              className="bg-teal-700 cursor-pointer text-white  justify-center py-2.5 rounded-lg font-semibold text-sm flex items-center hover:bg-primary-hover transition-colors shadow-sm shadow-teal-100">
+              <span className="material-symbols-outlined text-sm "><UserPlus /></span>
+              Add Kid
+            </button>
+          </div>
+
+
+
         </div>
         <div className="bg-teal-50 border border-teal-500 rounded-xl p-5 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-4">

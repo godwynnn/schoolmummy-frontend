@@ -43,14 +43,14 @@ function ChildProfile() {
 
     const [activeTab, setActiveTab] = useState("report");
     const [child, setChild] = useState([])
-    const {cid}=useParams()
+    const {pcid}=useParams()
 
     useEffect(() => {
         submitRequest({
-            url: `/parent/child/${cid}`,
+            url: `/parent/child/${pcid}`,
             method: 'GET',
             onSuccess: (res) => {
-                setChild(res.data)
+                setChild(res?.data)
             }
         })
     }, [])
@@ -102,7 +102,7 @@ function ChildProfile() {
                     {activeTab === 'report' ?
                         <ChildReport report={child} />
                         :
-                        <Profile/>
+                        <Profile data={child} />
                   
                     }
 

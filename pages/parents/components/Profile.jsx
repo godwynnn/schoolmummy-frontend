@@ -4,8 +4,24 @@ import { Search } from 'lucide-react'
 import { Info } from 'lucide-react'
 import { GraduationCap } from 'lucide-react'
 import { DoorOpen } from 'lucide-react'
+import { submitRequest } from '../../../utils/submitRequest'
+import { useState, useEffect, useRef } from 'react'
+import Input from '../../../components/Input'
+import CustomSelect from '../../../components/CustomSelect'
+import { Edit } from 'lucide-react'
+import { Download } from 'lucide-react'
+import { Eye } from 'lucide-react'
+import { NotepadText } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
-function Profile() {
+
+function Profile({data}) {
+    
+
+  
+
+
+
     return (
         <>
             <main className="flex-grow py-8 px-6">
@@ -19,14 +35,14 @@ function Profile() {
                                         <span className="material-symbols-outlined text-[16px] block">verified</span>
                                     </div>
                                 </div>
-                                <h1 className="text-2xl font-bold mb-1 text-teal-500">Chinecherem</h1>
+                                <h1 className="text-2xl font-bold mb-1 text-teal-500">{data?.child?.first_name} {data?.child?.last_name}</h1>
                                 <div className="px-3 py-1 bg-teal-100 text-teal-500 text-xs font-bold rounded-full mb-4 uppercase tracking-wider">
                                     Student Profile
                                 </div>
                                 <div className="w-full space-y-3 pt-4 border-t border-gray-100 dark:border-gray-800">
                                     <div className="flex justify-between items-center">
                                         <span className="text-sm text-teal-300 dark:text-gray-400">Current Grade</span>
-                                        <span className="text-sm font-semibold text-teal-500">Grade 5</span>
+                                        <span className="text-sm font-semibold text-teal-500">{data?.admission_status?.student_school?.school_class?.name || 'Not Assigned'}</span>
                                     </div>
                                     <div className="flex justify-between items-center">
                                         <span className="text-sm text-teal-300 dark:text-gray-400">Student ID</span>
@@ -39,20 +55,20 @@ function Profile() {
                                 <div className="space-y-4">
                                     <div className="flex items-start gap-3">
                                         <div className="bg-gray-50 dark:bg-gray-800 p-2 rounded-lg text-teal-500">
-                                            <span className="material-symbols-outlined "><GraduationCap/></span>
+                                            <span className="material-symbols-outlined "><GraduationCap /></span>
                                         </div>
                                         <div>
                                             <p className="text-xs  text-teal-300">Current School</p>
-                                            <p className="text-sm font-bold text-teal-500">Algoridm Academy</p>
+                                            <p className="text-sm font-bold text-teal-500">{data?.admission_status?.student_school?.school?.name || 'Not Assigned'}</p>
                                         </div>
                                     </div>
                                     <div className="flex items-start gap-3">
                                         <div className="bg-gray-50 dark:bg-gray-800 p-2 rounded-lg text-teal-500">
-                                            <span className="material-symbols-outlined"><DoorOpen/></span>
+                                            <span className="material-symbols-outlined"><DoorOpen /></span>
                                         </div>
                                         <div>
                                             <p className="text-xs text-teal-300">Classroom</p>
-                                            <p className="text-sm font-bold text-teal-500">G5 - Emerald Wing</p>
+                                            <p className="text-sm font-bold text-teal-500">{data?.admission_status?.student_school?.school_class?.name || 'Not Assigned'}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -61,38 +77,88 @@ function Profile() {
                         <div className="lg:col-span-8 space-y-8">
                             <div className="bg-white dark:bg-[#252a36] rounded-xl p-8 border border-gray-100 dark:border-gray-800 shadow-sm">
                                 <div className="mb-8">
-                                    <h2 className="text-2xl font-bold text-teal-500 dark:text-white mb-2">School Admission</h2>
-                                    <p className="text-gray-500 dark:text-gray-400">Search and request enrollment for new educational institutions.</p>
+                                    {/* <h2 className="text-2xl font-bold text-teal-500 dark:text-white mb-2">Quick Action</h2> */}
+                                    {/* <p className="text-gray-500 dark:text-gray-400">Search and request enrollment for new educational institutions.</p> */}
                                 </div>
-                                <div className="space-y-6">
-                                    <div className="relative group">
-                                        <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                                            <span className="material-symbols-outlined text-gray-400 group-focus-within:text-primary transition-colors"><Search/></span>
+
+
+
+                                <div className="flex gap-3 w-full lg:w-auto">
+                                    <button className="flex-1 lg:flex-none flex items-center justify-center gap-2 border-2 border-teal-500 rounded-lg h-11 px-6 bg-teal-500 dark:bg-teal-500 text-white dark:text-[#f6f8f8] text-sm font-bold hover:bg-white hover:text-teal-500 transition-all">
+                                        <span className="material-symbols-outlined text-sm"><Edit /></span>
+                                        Edit Profile
+                                    </button>
+                                    <Link to={`/parent/schools/find`} className="flex-1 lg:flex-none flex items-center justify-center gap-2 rounded-lg h-11 px-6 border-2 border-teal-500 bg-white text-teal-500 text-sm font-bold hover:bg-teal-500 hover:text-white transition-all">
+                                        <span className="material-symbols-outlined text-sm"><Search /></span>
+                                        Find School
+                                    </Link>                                   
+                                </div>
+
+                                 {/* <!-- Session Results List --> */}
+                                    <section className="bg-white mt-4 dark:bg-background-dark p-6 rounded-xl shadow-sm border border-[#e7f3f3] dark:border-[#223a3a]">
+                                        <h2 className="text-xl text-teal-500 font-bold mb-6">Session Results</h2>
+                                        <div className="space-y-3 text-teal-500">
+                                            {/* <!-- Result Row 1 --> */}
+                                            <div className="group flex items-center  justify-between p-4 rounded-lg bg-background-light dark:bg-[#1a2e2e] hover:ring-1 hover:ring-primary transition-all">
+                                                <div className="flex items-center gap-4">
+                                                    <div className="size-10 rounded bg-white dark:bg-background-dark flex items-center justify-center text-primary shadow-sm">
+                                                        <span className="material-symbols-outlined"><NotepadText/></span>
+                                                    </div>
+                                                    <div>
+                                                        <p className="font-bold text-sm">Second Term Report 2023/2024</p>
+                                                        <p className="text-xs text-[#4c9a9a]">Released: Mar 15, 2024 • Grade: A</p>
+                                                    </div>
+                                                </div>
+                                                <div className="flex gap-2">
+                                                    <button className="p-2 text-[#4c9a9a] hover:text-primary transition-colors">
+                                                        <span className="material-symbols-outlined"><Eye/></span>
+                                                    </button>
+                                                    <button className="p-2 text-[#4c9a9a] hover:text-primary transition-colors">
+                                                        <span className="material-symbols-outlined"><Download/></span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            {/* <!-- Result Row 2 --> */}
+                                            <div className="group flex items-center justify-between p-4 rounded-lg bg-background-light dark:bg-[#1a2e2e] hover:ring-1 hover:ring-primary transition-all">
+                                                <div className="flex items-center gap-4">
+                                                    <div className="size-10 rounded bg-white dark:bg-background-dark flex items-center justify-center text-primary shadow-sm">
+                                                        <span className="material-symbols-outlined"><NotepadText/></span>
+                                                    </div>
+                                                    <div>
+                                                        <p className="font-bold text-sm">First Term Report 2023/2024</p>
+                                                        <p className="text-xs text-[#4c9a9a]">Released: Dec 12, 2023 • Grade: A-</p>
+                                                    </div>
+                                                </div>
+                                                <div className="flex gap-2">
+                                                    <button className="p-2 text-[#4c9a9a] hover:text-primary transition-colors">
+                                                        <span className="material-symbols-outlined"><Eye/></span>
+                                                    </button>
+                                                    <button className="p-2 text-[#4c9a9a] hover:text-primary transition-colors">
+                                                        <span className="material-symbols-outlined"><Download/></span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            
+
+
                                         </div>
-                                        <input className="block w-full pl-11 pr-4 py-4 bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary transition-all text-sm placeholder:text-gray-400" placeholder="Search for schools by name, location, or curriculum..." type="text" />
-                                    </div>
-                                    <div className="flex flex-wrap gap-3">
-                                        <span className="px-3 py-1.5 bg-gray-100 dark:bg-gray-800 text-xs font-medium rounded-lg text-gray-600 dark:text-gray-300">Trending: STEM Focused</span>
-                                        <span className="px-3 py-1.5 bg-gray-100 dark:bg-gray-800 text-xs font-medium rounded-lg text-gray-600 dark:text-gray-300">Nearby</span>
-                                        <span className="px-3 py-1.5 bg-gray-100 dark:bg-gray-800 text-xs font-medium rounded-lg text-gray-600 dark:text-gray-300">Boarding Schools</span>
-                                    </div>
-                                    <div className="pt-6 border-t border-teal-500 dark:border-gray-800 flex justify-end">
-                                        <button className="hover:bg-white hover:text-teal-500 border-2 border-teal-500 bg-teal-500 text-white px-8 py-3.5 rounded-xl font-bold text-sm transition-all shadow-lg shadow-primary/20 flex items-center gap-2">
-                                            <span className="material-symbols-outlined text-[20px]"><SendHorizonal/></span>
-                                            Request Admission
-                                        </button>
-                                    </div>
-                                </div>
+                                    </section>
+
                             </div>
-                            <div className="bg-white dark:bg-white rounded-xl p-6 border border-teal-500 flex gap-4 items-start">
-                                <span className="material-symbols-outlined text-primary"><Info/></span>
+
+
+
+                            {/* <div className="bg-white dark:bg-white rounded-xl p-6 border border-teal-500 flex gap-4 items-start">
+                                <span className="material-symbols-outlined text-primary"><Info /></span>
                                 <div>
                                     <h4 className="font-bold text-sm text-primary mb-1">How it works</h4>
                                     <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
                                         Use the search bar to find partner institutions. Once you've found the desired school, click 'Request Admission' to share your child's basic profile and academic history with their registrar department.
                                     </p>
                                 </div>
-                            </div>
+                            </div> */}
+
+
                         </div>
                     </div>
                 </div>
