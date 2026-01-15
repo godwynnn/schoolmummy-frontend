@@ -6,10 +6,10 @@ import { useOutletContext, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import CustomVerticalTab from "../../components/CustomVerticalTab";
-import ReportTemplate from "../../components/ReportTemplate";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { submitRequest } from "../../utils/submitRequest";
+import ReportTemplate from "../sms/components/ReportTemplate";
 import ResultMetrics from "../sms/components/ResultMetrics";
 
 function Report() {
