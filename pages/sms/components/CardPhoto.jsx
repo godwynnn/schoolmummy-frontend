@@ -2,9 +2,9 @@ import { ENDPOINT } from "../../../utils/env";
 
 export default function CardPhoto({ avatarBase64, primaryColor, user }) {
   return (
-    <div className="w-28 h-28 flex justify-center items-center border-8 border-white rounded-full bg-white">
+    <div className="w-26 h-26 flex justify-center items-center border-6 border-white rounded-full bg-white">
       <img src={`${avatarBase64 || ENDPOINT + user.avatar}`}
-        className="w-24 h-24 rounded-full border-4"
+        className="w-23 h-23 rounded-full border-4"
         style={{
           borderColor: primaryColor,
         }}

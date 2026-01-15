@@ -76,7 +76,7 @@ export default function AccountMain() {
     return () => document.removeEventListener("mousedown", handleOutside);
   }, [isMenuOpen]);
 
-  document.title = `Teacher Workspace - SchoolMummy`;
+  document.title = `Account - SchoolMummy`;
 
   return (
     <div className="flex flex-col  overflow-hidden" ref={ref}>

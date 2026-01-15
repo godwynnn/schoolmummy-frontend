@@ -6,10 +6,12 @@ export default function CardQRCode({ user, school, campus }) {
     <div className="bg-white p-[2px]">
       <QRCode
         value={`${user?.public_id}-${school?.id}-${campus?.id}`}
-        size={65}
+        size={80}
         fgColor="#000000"
         bgColor="#ffffff"
       />
+      <p className="text-xs leading-4 font-bold text-black text-right">{user.public_id}</p>
+
     </div>
   );
 }

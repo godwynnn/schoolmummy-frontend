@@ -75,6 +75,19 @@ export default function TeacherSchool() {
   const tools = useMemo(
     () => [
       {
+        label: "Students",
+        value: "students",
+        icon: Users2,
+        content: (
+          <Participants
+            classProfile={classProfile}
+            schoolProfile={schoolProfile}
+            setStudentProfiles={setStudentProfiles}
+            studentProfiles={studentProfiles}
+          />
+        ),
+      },
+      {
         label: "Score Sheet",
         value: "scores",
         icon: FileSpreadsheet,
@@ -116,19 +129,6 @@ export default function TeacherSchool() {
           />
         ),
       },
-      {
-        label: "Students",
-        value: "students",
-        icon: Users2,
-        content: (
-          <Participants
-            classProfile={classProfile}
-            schoolProfile={schoolProfile}
-            setStudentProfiles={setStudentProfiles}
-            studentProfiles={studentProfiles}
-          />
-        ),
-      },
     ],
     [classProfile, studentProfiles, chatContainerUIWidth]
   );
@@ -149,11 +149,11 @@ export default function TeacherSchool() {
       </div>
     );
   }
-  console.log(classProfile);
 
   /* ----------------------------- URL Sync ----------------------------- */
   return (
     <CustomVerticalTab
+    defaultTab={'students'}
       title={`${classProfile?.school_class?.name} ${
         classProfile?.school?.name ? ` - ${classProfile?.school?.name}` : ""
       } ${classProfile?.campus?.name ? ` - ${classProfile?.campus?.name}` : ""}`}

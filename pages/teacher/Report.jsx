@@ -1,16 +1,16 @@
-import { Download } from "@mui/icons-material";
 import html2canvas from "html2canvas-pro";
 import jsPDF from "jspdf";
-import { useEffect, useRef, useState } from "react";
+import { ChartColumn, Download, FileSpreadsheet } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useOutletContext, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
-import Input from "../../components/Input";
+import CustomVerticalTab from "../../components/CustomVerticalTab";
 import ReportTemplate from "../../components/ReportTemplate";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { submitRequest } from "../../utils/submitRequest";
-import { downloadElementAsPDF } from "../../utils/downloadElementAsPDF";
+import ResultMetrics from "../sms/components/ResultMetrics";
 
 function Report() {
   const { classProfile } = useOutletContext();
@@ -21,6 +21,7 @@ function Report() {
   const studentId = params.stid;
   const [studentProfile, setStudentProfile] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false)
+  const [isExporting, setIsExporting] = useState(false);
 
 
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
@@ -70,6 +71,55 @@ function Report() {
     });
   };
 
+    const downloadPDF = async () => {
+      const element = reportRef.current;
+      if (!element) return;
+  
+      try {
+        setIsExporting(true);
+  
+        // Apply PDF-only layout constraint
+        element.classList.add("pdf-mode");
+  
+        const canvas = await html2canvas(element, {
+          scale: 3,
+          useCORS: true,
+          backgroundColor: "#ffffff",
+        });
+  
+        const imgData = canvas.toDataURL("image/png");
+        const pdf = new jsPDF("p", "px", "a4");
+  
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = pdf.internal.pageSize.getHeight();
+  
+        const imgWidth = pdfWidth;
+        const imgHeight = (canvas.height * imgWidth) / canvas.width;
+  
+        let heightLeft = imgHeight;
+        let position = 0;
+  
+        // First page
+        pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+        heightLeft -= pdfHeight;
+  
+        // Remaining pages
+        while (heightLeft > 0) {
+          position -= pdfHeight;
+          pdf.addPage();
+          pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+          heightLeft -= pdfHeight;
+        }
+  
+        pdf.save(
+          `${studentProfile.user.first_name}-${studentProfile.user.last_name}-${report.school_class.name}-${report.academic_cycle.name}-report.pdf`
+        );
+      } finally {
+        element.classList.remove("pdf-mode");
+        setIsExporting(false);
+      }
+    };
+  
   useEffect(() => {
     if (classProfile) getStudent();
   }, [classProfile]);
@@ -80,87 +130,56 @@ function Report() {
 
   const reportRef = useRef(null);
 
-  const downloadPDF = async () => {
-    if (reportRef.current) {
-      try {
-        setIsProcessing(true);
-        await downloadElementAsPDF(
-          reportRef.current,
-          `report-${
-            report.user?.first_name + "-" + report?.user?.last_name
-          }.pdf`
-        );
-        setIsProcessing(false);
-      } catch (err) {
-        setIsProcessing(false);
-        console.error(err);
-        alert("Failed to generate PDF");
-      }
-    }
-  };
 
 
-  return (
-    <div className="md:p-3 p-2">
-      <div className="">
-        <span className="text-2xl font-semibold">Report</span>
-      </div>
-      <div className="mt-5">
-        {report != null ? (
-          <>
-            <div className="flex justify-end">
-               <Button
-              onClick={downloadPDF}
-              disabled={isProcessing}
-              isLoading={isProcessing}
-              text={"Download"}
-              icon={<Download />}
-            />
+  const tools = useMemo(
+    () => [
+      {
+        label: "Preview",
+        value: "preview",
+        icon: FileSpreadsheet,
+        content: report ? (
+          <div className="p-2 overflow-x-auto">
+            <div className="flex justify-end mb-4">
+              <Button
+                onClick={downloadPDF}
+                isLoading={isExporting}
+                text={"Download"}
+                Icon={Download}
+                disabled={isExporting}
+              />
             </div>
+  
             <div
-              className="relative w-[900px] h-[1260px] mt-10"
               ref={reportRef}
+              className="bg-white w-full max-w-[900px] mx-auto"
             >
-              {report && user && report?.school ? (
-                <ReportTemplate report={report} student={report.student} />
+              {report.scores?.length ? (
+                <ReportTemplate report={report} studentProfile={studentProfile} />
               ) : (
                 <p>No report found</p>
               )}
             </div>
-          </>
-        ) : (
-          <div className="w-lg text-center">
-            {report ? (
-              <>
-                <Input
-                  label={"Enter Report PIN"}
-                  onChange={(value) => {
-                    setAttachPinForm((current) => ({
-                      ...current,
-                      pin: value,
-                    }));
-                  }}
-                  placeholder={`e.g ${report?.campus?.school.name
-                    .split(" ")
-                    .map((nameWord, _) => nameWord[0])
-                    .join("")}1234567890`}
-                />
-                <div className="mt-5">
-                  <Button
-                    onClick={attachReportToPin}
-                    disabled={submitBtnDisabled}
-                    text={"Submit"}
-                    className={"mt-5"}
-                  />
-                </div>
-              </>
-            ) : (
-              <CircularLoading />
-            )}
           </div>
-        )}
-      </div>
-    </div>
+        ) : (
+          <CircularLoading />
+        ),
+      },
+      {
+        label: "Metrics",
+        value: "metrics",
+        icon: ChartColumn,
+        content: report ? (
+          <ResultMetrics report={report} setReport={setReport} />
+        ) : (
+          <CircularLoading />
+        ),
+      },
+    ],[report])
+
+  return (
+    <CustomVerticalTab tools={tools}  defaultTab={'preview'} title={'Report'} />
+    
   );
 }
 

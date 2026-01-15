@@ -28,6 +28,9 @@ const CreatorTestDetails = () => {
   const [submissions, setSubmissions] = useState(null);
 
   const { classProfile } = useOutletContext();
+
+    document.title = `${test?.title || "Test"} - SchoolMummy`
+
   const tools = useMemo(
     () => [
       {

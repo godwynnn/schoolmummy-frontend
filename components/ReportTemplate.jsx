@@ -156,6 +156,45 @@ function ReportTemplate({ report, verify }) {
                     {report?.scores?.map((score, index) => (
                       <ReportScore report={report} score={score} />
                     ))}
+                    {report?.scores?.map((score, index) => (
+                      <ReportScore report={report} score={score} />
+                    ))}
+                    {report?.scores?.map((score, index) => (
+                      <ReportScore report={report} score={score} />
+                    ))}
+                    {report?.scores?.map((score, index) => (
+                      <ReportScore report={report} score={score} />
+                    ))}
+                    {report?.scores?.map((score, index) => (
+                      <ReportScore report={report} score={score} />
+                    ))}
+                    {report?.scores?.map((score, index) => (
+                      <ReportScore report={report} score={score} />
+                    ))}
+                    {report?.scores?.map((score, index) => (
+                      <ReportScore report={report} score={score} />
+                    ))}
+                    {report?.scores?.map((score, index) => (
+                      <ReportScore report={report} score={score} />
+                    ))}
+                    {report?.scores?.map((score, index) => (
+                      <ReportScore report={report} score={score} />
+                    ))}
+                    {report?.scores?.map((score, index) => (
+                      <ReportScore report={report} score={score} />
+                    ))}
+                    {report?.scores?.map((score, index) => (
+                      <ReportScore report={report} score={score} />
+                    ))}
+                    {report?.scores?.map((score, index) => (
+                      <ReportScore report={report} score={score} />
+                    ))}
+                    {report?.scores?.map((score, index) => (
+                      <ReportScore report={report} score={score} />
+                    ))}
+                    {report?.scores?.map((score, index) => (
+                      <ReportScore report={report} score={score} />
+                    ))}
                   </tbody>
                 </table>
               </div>
@@ -243,7 +282,7 @@ function ReportTemplate({ report, verify }) {
                     fgColor="#000000"
                     bgColor="#ffffff"
                   />
-                  <p className="text-xs">Scan to verify</p>
+                  <p className="text-xs leading-0">Scan to verify</p>
                 </div>
               )}
     </div>

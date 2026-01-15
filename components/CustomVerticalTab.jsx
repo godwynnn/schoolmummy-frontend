@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 
-export default function CustomVerticalTab({title, tools }) {
+export default function CustomVerticalTab({title, tools, defaultTab }) {
   // --- tabs state initialized from URL (defaults to "questions") ---
   const query = new URLSearchParams(location.search);
     const navigate = useNavigate();
@@ -23,7 +23,7 @@ export default function CustomVerticalTab({title, tools }) {
     const tabFromUrl = queryParams.get("tab");
   
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const initialTab = query.get("tab") || "questions";
+  const initialTab = query.get("tab") || defaultTab;
   const [activeTab, setActiveTab] = useState(initialTab);
 
   // --- dropdown state & outside click handling ---
@@ -33,7 +33,7 @@ export default function CustomVerticalTab({title, tools }) {
     if (tabFromUrl) {
       setActiveTab(tabFromUrl);
     } else {
-      setActiveTab("questions");
+      setActiveTab(defaultTab);
     }
   }, [tabFromUrl]);
 
@@ -69,7 +69,7 @@ export default function CustomVerticalTab({title, tools }) {
   // --- sync activeTab when URL changes (back/forward/refresh) ---
   useEffect(() => {
     const q = new URLSearchParams(location.search);
-    const t = q.get("tab") || "questions";
+    const t = q.get("tab") || defaultTab;
     if (t !== activeTab) setActiveTab(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.search]);
@@ -123,7 +123,7 @@ export default function CustomVerticalTab({title, tools }) {
                 ref={sidebarRef}
                 indicatorProps={{ className: "hidden" }}
                 className={`
-            bg-white border-r border-gray-200 gap-1 w-55 rounded-none
+            bg-white border-r border-gray-200 w-55 rounded-none
            z-30 overflow-y-auto h-[calc(100vh-4rem)]
             md:h-[calc(100vh-6rem)] overflow-x-hidden
             transform transition-transform top-24 md:top-auto px-0 md:pb-5 pb-15  duration-300 ease-in-out fixed
@@ -142,16 +142,16 @@ export default function CustomVerticalTab({title, tools }) {
                       handleTabChange(value);
                       setIsMenuOpen(false);
                     }}
-                    className="p-0 group relative flex flex-1 justify-start h-10 max-h-8"
+                    className="p-0 group relative flex flex-1 justify-start h-9 max-h-9 m-0"
                   >
                     <div
                       className={`
-                    flex flex-1 gap-4 items-center p-2 px-4 border-l-4 w-55
+                    flex flex-1 gap-4 items-center p-2 px-4 border-l-4 w-55 h-9
                       cursor-pointer
                     ${
                       activeTab === value
-                        ? "bg-gray-200 text-teal-600 border-l-teal-600"
-                        : "text-gray-500 hover:bg-gray-200 border-transparent"
+                        ? "bg-teal-50 text-teal-800 border-l-teal-600"
+                        : "text-gray-500 hover:bg-gray-100 border-transparent"
                     }
                   `}
                     >
@@ -159,8 +159,8 @@ export default function CustomVerticalTab({title, tools }) {
                         size={18}
                         className={`${
                           activeTab === value
-                            ? "text-teal-600"
-                            : "group-hover:text-teal-600"
+                            ? "text-teal-800"
+                            : "group-hover:text-teal-800"
                         }`}
                       />
                       <span className="text-sm mt-0.5 capitalize">{label}</span>
