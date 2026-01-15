@@ -21,7 +21,7 @@ export default function ParentDashboard() {
       url: '/parent/children',
       method: 'GET',
       onSuccess: (res) => {
-        console.log(res)
+        
         setChildren(res.data)
       }
     })
