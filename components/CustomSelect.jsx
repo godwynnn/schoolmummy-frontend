@@ -68,6 +68,8 @@ export default function CustomSelect({
       freeSolo={creatable}
       value={selectedOptions}
       inputValue={inputValue}
+      className="w-full"
+      
 
       /* ---------------- SELECTION ---------------- */
       onChange={(event, newValue) => {

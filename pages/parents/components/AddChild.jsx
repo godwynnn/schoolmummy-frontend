@@ -3,6 +3,8 @@ import Input from '../../../components/Input'
 import Button from '../../../components/Button'
 import { useState, useEffect, useRef } from 'react'
 import { submitRequest } from '../../../utils/submitRequest'
+import toast from 'react-hot-toast'
+
 
 function AddChild({setChildren,setModalStatus,
     setMode=null}) {
@@ -30,6 +32,8 @@ function AddChild({setChildren,setModalStatus,
                     isOpen: false,
                 }))
                 }
+
+                toast('successfully Submitted')
                 
             }
         })

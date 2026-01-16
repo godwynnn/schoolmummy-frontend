@@ -1,18 +1,20 @@
 import React from 'react'
 import CustomSelect from '../../../components/CustomSelect'
 import CircularLoading from '../../../components/CircularLoading'
+import Button from '../../../components/Button'
+
 
 function ExistingChildren({handleSubmitData,setChildData, childData,
     children,submitLoading,loading,setMode}) {
 
-        console.log(childData.children_id)
+        // console.log(childData?.children_id?.length)
   return (
     
     <>
     
     {!loading?
 
-    <form onSubmit={handleSubmitData} className='flex flex-col justify-center  gap-4' >
+    <form onSubmit={handleSubmitData} className='flex flex-col items-center gap-4' >
         <CustomSelect 
         multiple
         options={children.map(val=>({'title':`${val?.child?.first_name} ${val?.child?.last_name}`,
@@ -34,7 +36,8 @@ function ExistingChildren({handleSubmitData,setChildData, childData,
             
             :
             
-              <button type='submit' disabled={!childData.children_id} className='bg-teal-700 cursor-pointer text-white border-2 py-1 px-10 rounded-md border-teal-700 hover:bg-white hover:text-teal-700'>Send </button>
+              <Button type='submit' text={'Submit'} disabled={!childData.children_id || !childData?.children_id?.length} 
+              className='bg-teal-700 cursor-pointer text-white border-2 py-1 px-10 disabled:border-none disabled:bg-gray-400 rounded-md border-teal-700 hover:bg-white hover:text-teal-700'/>
             }
             
        
