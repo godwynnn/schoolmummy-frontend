@@ -24,7 +24,7 @@ function Upgrade() {
   const plans = [
     {
       name: "StudentLite",
-      price: "3,000",
+      price: "5,000",
       tier: 1,
       features: [
         [
@@ -44,9 +44,8 @@ function Upgrade() {
         [
           "Everything in StudentLite",
           "Student Result",
-          "1 School",
-          "1 Campus",
-          "Teachers Attendance Marking",
+          "Per School",
+          "Per Campus",
           "Unlimited No. of Students",
           "E-Classroom",
           "Student/Teacher ID cards",
@@ -60,8 +59,9 @@ function Upgrade() {
       features: [
         [
           "Everything in BusinessGo",
-          "1 School",
-          "Upto 3 campuses",
+          "Teachers Attendance Marking",
+          "Per school",
+          "Per campus",
           "Online Learning Modules",
           "Computer Based Test",
         ],
@@ -75,8 +75,8 @@ function Upgrade() {
         [
           "Everything in BusinessPlus",
           "Student attendance",
-          "1 School",
-          "Upto 10 Campuses",
+          "Per school",
+          "Per Campus",
         ],
       ],
     },
