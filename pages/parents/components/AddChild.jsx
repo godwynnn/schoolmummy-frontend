@@ -4,7 +4,10 @@ import Button from '../../../components/Button'
 import { useState, useEffect, useRef } from 'react'
 import { submitRequest } from '../../../utils/submitRequest'
 
-function AddChild({setChildren,setModalStatus}) {
+function AddChild({setChildren,setModalStatus,
+    setMode=null}) {
+
+    
 
     const [Form, setForm] = useState({
         first_name: "",
@@ -20,9 +23,14 @@ function AddChild({setChildren,setModalStatus}) {
             data:Form,
             onSuccess:(res)=>{
                 setChildren((prev)=>[...prev,res?.data])
-                setModalStatus(()=>({
+                if (setMode){
+                    setMode('existing')
+                }else{
+                    setModalStatus(()=>({
                     isOpen: false,
                 }))
+                }
+                
             }
         })
 
@@ -67,6 +75,13 @@ function AddChild({setChildren,setModalStatus}) {
                         className="px-5 py-2 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition-all disabled:opacity-60"
                     />
                 </div>
+
+                {setMode?
+               <p onClick={()=>setMode('existing')} className='text-[12px] cursor-pointer text-center font-semibold text-teal-700 hover:text-teal-500'>Child Already Exist?</p>
+                :
+                ''
+            }
+                  
             </form>
         </div>
     )
