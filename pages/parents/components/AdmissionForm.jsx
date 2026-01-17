@@ -6,6 +6,7 @@ import CircularLoading from '../../../components/CircularLoading'
 import { useParams } from 'react-router-dom'
 import ExistingChildren from './ExistingChildren'
 import AddChild from './AddChild'
+import toast from 'react-hot-toast'
 
 function AdmissionForm({school}) {
     const{ sid }=useParams()
@@ -27,8 +28,13 @@ function AdmissionForm({school}) {
             onSuccess:((res)=>{
                 setChildren(res.data.filter((val)=>!val.admission_status.approved))
                 setLoading(false)
+                // toast('successfully Submitted')
                 
-            })
+            }),
+            onError:()=>{
+                setLoading(false)
+                toast('Failed to Fetch Data')
+            }
         })
     },[])
     
@@ -44,6 +50,12 @@ function AdmissionForm({school}) {
             onSuccess:(res)=>{
                 // console.log(res)
                 setSubmitLoading(false)
+                setChildData((prev)=>({...prev,children_id:null}))
+                toast('successfully Submitted')
+            },
+            onError:()=>{
+                setSubmitLoading(false)
+                toast('Failed')
             }
         })
     }
@@ -64,7 +76,7 @@ function AdmissionForm({school}) {
 
     />
     :
-    <AddChild  setMode={setMode} setChildren={setChildren}/>
+    <AddChild submitLoading={submitLoading} setMode={setMode} setChildren={setChildren}/>
     
     )}
     

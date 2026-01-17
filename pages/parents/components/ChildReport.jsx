@@ -76,15 +76,15 @@ function ChildReport({report}) {
                                         <stop offset="100%" ></stop>
                                     </linearGradient>
                                 </defs>
-                                <line stroke="#f1f5f9" stroke-width="1" x1="0" x2="800" y1="40" y2="40"></line>
-                                <line stroke="#f1f5f9" stroke-width="1" x1="0" x2="800" y1="90" y2="90"></line>
-                                <line stroke="#f1f5f9" stroke-width="1" x1="0" x2="800" y1="140" y2="140"></line>
-                                <line stroke="#f1f5f9" stroke-width="1" x1="0" x2="800" y1="190" y2="190"></line>
+                                <line stroke="#f1f5f9" strokeWidth="1" x1="0" x2="800" y1="40" y2="40"></line>
+                                <line stroke="#f1f5f9" strokeWidth="1" x1="0" x2="800" y1="90" y2="90"></line>
+                                <line stroke="#f1f5f9" strokeWidth="1" x1="0" x2="800" y1="140" y2="140"></line>
+                                <line stroke="#f1f5f9" strokeWidth="1" x1="0" x2="800" y1="190" y2="190"></line>
                                 <path d="M0,180 Q100,165 200,140 T400,105 T600,65 T800,45 V240 H0 Z" fill="url(#tealGrad)"></path>
-                                <path d="M0,180 Q100,165 200,140 T400,105 T600,65 T800,45" fill="none" stroke="#0D9488" stroke-linecap="round" stroke-width="3.5"></path>
-                                <circle cx="200" cy="140" fill="#0D9488" r="5" stroke="#FFFFFF" stroke-width="2"></circle>
-                                <circle cx="400" cy="105" fill="#0D9488" r="5" stroke="#FFFFFF" stroke-width="2"></circle>
-                                <circle cx="600" cy="65" fill="#0D9488" r="5" stroke="#FFFFFF" stroke-width="2"></circle>
+                                <path d="M0,180 Q100,165 200,140 T400,105 T600,65 T800,45" fill="none" stroke="#0D9488" strokeLinecap="round" strokeWidth="3.5"></path>
+                                <circle cx="200" cy="140" fill="#0D9488" r="5" stroke="#FFFFFF" strokeWidth="2"></circle>
+                                <circle cx="400" cy="105" fill="#0D9488" r="5" stroke="#FFFFFF" strokeWidth="2"></circle>
+                                <circle cx="600" cy="65" fill="#0D9488" r="5" stroke="#FFFFFF" strokeWidth="2"></circle>
                             </svg>
                             <div className="flex justify-between mt-6 text-[10px] font-semibold text-slate-400 uppercase tracking-widest px-2">
                                 <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
@@ -106,7 +106,7 @@ function ChildReport({report}) {
                             </div>
                             <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl">
                                 <div className="flex items-center gap-2 mb-3">
-                                    <div className="w-8 h-8 rounded-full border border-slate-200 bg-cover" data-alt="Portrait of a male teacher" s></div>
+                                    <div className="w-8 h-8 rounded-full border border-slate-200 bg-cover" data-alt="Portrait of a male teacher" ></div>
                                     <div>
                                         <span className="text-xs font-bold text-slate-900 block">Mr. Robert Chen</span>
                                         <span className="text-[10px] text-slate-400">1 week ago</span>

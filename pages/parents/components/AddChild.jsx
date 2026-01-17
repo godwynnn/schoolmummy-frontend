@@ -4,10 +4,11 @@ import Button from '../../../components/Button'
 import { useState, useEffect, useRef } from 'react'
 import { submitRequest } from '../../../utils/submitRequest'
 import toast from 'react-hot-toast'
+import CircularLoading from '../../../components/CircularLoading'
 
 
 function AddChild({setChildren,setModalStatus,
-    setMode=null}) {
+    setMode=null,}) {
 
     
 
@@ -16,9 +17,11 @@ function AddChild({setChildren,setModalStatus,
         last_name: "",
 
     });
+    const [submitLoading,setSubmitLoading]=useState(false)
 
     const sendChildData=(e)=>{
         e.preventDefault()
+        setSubmitLoading(true)
         submitRequest({
             url:'/parent/create-child',
             method:'POST',
@@ -32,9 +35,14 @@ function AddChild({setChildren,setModalStatus,
                     isOpen: false,
                 }))
                 }
+                setSubmitLoading(false)
 
                 toast('successfully Submitted')
                 
+            },
+            onError:()=>{
+                toast('Invalid')
+                setSubmitLoading(false)
             }
         })
 
@@ -71,6 +79,8 @@ function AddChild({setChildren,setModalStatus,
 
 
                 <div className="flex justify-center pt-4">
+
+                    {!submitLoading? 
                     <Button
                         type="submit"
                         text={"Submit"}
@@ -78,6 +88,11 @@ function AddChild({setChildren,setModalStatus,
                         // disabled={btnDisabled || loading}
                         className="px-5 py-2 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition-all disabled:opacity-60"
                     />
+                    :
+                    
+                    <CircularLoading/>
+                    }
+                    
                 </div>
 
                 {setMode?

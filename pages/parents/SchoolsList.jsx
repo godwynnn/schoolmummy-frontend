@@ -46,7 +46,7 @@ function SchoolsList() {
                                     </div>
                                     <input className="w-full outline-none pl-12 pr-4 py-4 bg-transparent border-none focus:ring-0 text-lg placeholder:text-gray-400 dark:text-white" placeholder="Search by school name, keyword or motto..." type="text" />
                                 </div>
-                                <div className="grid grid-cols-3 items-center gap-2 p-1">
+                                <div className="grid grid-cols-3  max-sm:grid-cols-2 items-center gap-2  p-1">
                                     <button className="flex items-center gap-2 px-4 py-3 bg-gray-50 dark:bg-gray-800 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
                                         <span className="material-symbols-outlined text-[20px]"><MapPin /></span>
                                         Location
@@ -58,7 +58,7 @@ function SchoolsList() {
                                         <span className="material-symbols-outlined text-[16px]"><ChevronDown /></span>
                                     </button>
 
-                                    <button className="bg-primary text-white bg-teal-500 px-8 py-3 rounded-lg font-bold hover:brightness-110 transition-all shadow-lg shadow-primary/20">
+                                    <button className="bg-primary max-sm:col-span-2 text-white bg-teal-500 px-8 py-3 rounded-lg font-bold hover:brightness-110 transition-all shadow-lg shadow-primary/20">
                                         Search
                                     </button>
                                 </div>
@@ -68,7 +68,7 @@ function SchoolsList() {
                     {/* <!-- Stats and Quick Filters --> */}
                     <div className="flex flex-wrap items-center justify-between mb-8 gap-4">
                         <h2 className="text-2xl font-bold text-[#0e1a18] dark:text-white">Showing {schools.length} Schools</h2>
-                        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+                        <div className="grid  grid-cols-4 max-sm:grid-cols-2 gap-1 overflow-x-auto pb-2 scrollbar-hide">
                             <button className="whitespace-nowrap px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-bold border border-primary/20">All Schools</button>
                             <button className="whitespace-nowrap px-4 py-1.5 rounded-full bg-white dark:bg-gray-800 border border-border-light dark:border-gray-700 text-sm font-medium text-teal-600 dark:text-teal-300 hover:border-primary transition-colors">Popular Near You</button>
                             <button className="whitespace-nowrap px-4 py-1.5 rounded-full bg-white dark:bg-gray-800 border border-border-light dark:border-gray-700 text-sm font-medium text-teal-600 dark:text-teal-300 hover:border-primary transition-colors">Recently Added</button>

@@ -31,12 +31,12 @@ function ChildrenList() {
   return (
     <>
       {!loading ?
-        <div class="p-10 max-w-7xl mx-auto w-full flex h-full flex-col gap-10">
+        <div className="p-10 max-w-7xl mx-auto w-full flex h-full flex-col gap-10">
 
           <div className='flex  flex-col lg:flex-row  justify-between '>
-            <div class="flex flex-col gap-1">
-              <h2 class="text-2xl font-extrabold text-teal-500 tracking-tight">Your Kids</h2>
-              <p class="text-slate-500 text-sm">Monitor progress and manage educational goals for your Kids.</p>
+            <div className="flex flex-col gap-1">
+              <h2 className="text-2xl font-extrabold text-teal-500 tracking-tight">Your Kids</h2>
+              <p className="text-slate-500 text-sm">Monitor progress and manage educational goals for your Kids.</p>
             </div>
 
 
@@ -68,7 +68,7 @@ function ChildrenList() {
             <p className='text-gray-400 text-center text-3xl'>No Data Found</p>
             :
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
 
               <ChildrenCard children={children} />

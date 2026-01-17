@@ -138,7 +138,7 @@ function SchoolDetail() {
                                             content: <AdmissionForm school={school}/>,
                                             title: `Enroll`,
                                         }))}
-                                        className="w-full mt-2 flex justify-center items-center gap-2 bg-white  text-teal-700 py-4 rounded-xl font-bold hover:brightness-110 transition-all">
+                                        className="cursor-pointer w-full mt-2 flex justify-center items-center gap-2 bg-white  text-teal-700 py-4 rounded-xl font-bold hover:brightness-110 transition-all">
                                         <Send /> <span>Request Admission</span>
                                     </button>
                                 </div>
