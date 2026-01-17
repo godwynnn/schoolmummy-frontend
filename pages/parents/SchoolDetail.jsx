@@ -74,10 +74,10 @@ function SchoolDetail() {
                             <div className="lg:col-span-8 space-y-12">
                                 {/* <!-- Tabs --> */}
                                 <div className="flex border-b border-[#f0f4f4] dark:border-gray-800 gap-10">
-                                    {/* <button className="pb-4 border-b-2 border-primary text-primary font-bold text-sm">About Us</button> */}
-                                    {/* <button className="pb-4 border-b-2 border-transparent text-[#618989] hover:text-primary font-bold text-sm transition-colors">Facilities</button> */}
-                                    {/* <button className="pb-4 border-b-2 border-transparent text-[#618989] hover:text-primary font-bold text-sm transition-colors">Programs</button> */}
-                                    {/* <button className="pb-4 border-b-2 border-transparent text-[#618989] hover:text-primary font-bold text-sm transition-colors">Admissions</button> */}
+                                    <button className="pb-4 border-b-2 border-primary text-primary font-bold text-sm">About Us</button>
+                                    <button className="pb-4 border-b-2 border-transparent text-[#618989] hover:text-primary font-bold text-sm transition-colors">Facilities</button>
+                                    <button className="pb-4 border-b-2 border-transparent text-[#618989] hover:text-primary font-bold text-sm transition-colors">Programs</button>
+                                    <button className="pb-4 border-b-2 border-transparent text-[#618989] hover:text-primary font-bold text-sm transition-colors">Admissions</button>
                                 </div>
                                 {/* <!-- About Section --> */}
                                 <section>
