@@ -60,10 +60,10 @@ export default function ManageLessons() {
           <div className="fixed" style={{ width: width }}>
             <section>
               <div>
-                <div className="p-2 border-b border-gray-200">
-                  <p className="text-gray-600 text-xs font-normal">
-                    Manage Lessons{" "}
-                  </p>{" "}
+                <div className="">
+                  <div>
+                    <p className="font-semibold text-xl ">Manage Lessons</p>
+                  </div>
                   <p className="text-gray-700 font-medium leading-normal text-sm">
                     {classroom.name}
                   </p>

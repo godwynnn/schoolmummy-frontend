@@ -94,7 +94,8 @@ function AddCampus({ school, getSchool }) {
         { plan: "studentlite", limit: 1 },
         { plan: "family", limit: 1 },
         { plan: "businessgo", limit: 1 },
-        { plan: "businessplus", limit: -1 },
+        { plan: "businessplus", limit: 3 },
+        { plan: "premium", limit: 10 },
       ]}
       used={school.campuses.length}
     />

@@ -37,6 +37,7 @@ const CreatorTestDetails = () => {
   const [tabData, setTabData] = useState([]);
 
   const { width: UIWidth, ref: UIRef } = useResizeObserver();
+  document.title = `${test?.title} - SchoolMummy`
 
   /* -------------------- Fetch Test -------------------- */
   useEffect(() => {

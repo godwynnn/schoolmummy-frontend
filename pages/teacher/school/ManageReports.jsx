@@ -31,8 +31,8 @@ export default function ManageReports() {
           academic_cycle_id: selectedAcademicCycle,
           subject_id: selectedSubject,
           school_class: classProfile?.school_class?.id,
-          school_id:classProfile.school.id,
-          campus_id:classProfile.campus?.id || '',
+          school_id: classProfile.school.id,
+          campus_id: classProfile.campus?.id || "",
         },
         onSuccess: (response) => {
           if (response.status == "success") {
@@ -56,31 +56,31 @@ export default function ManageReports() {
         method: "PUT",
         setIsLoading,
         data: {
-          publish_status:`${
-                filteredScores.find((sc) => !sc.is_published)
-                  ? "publish"
-                  : "unpublish"
-              }`,
+          publish_status: `${
+            filteredScores.find((sc) => !sc.is_published)
+              ? "publish"
+              : "unpublish"
+          }`,
           academic_cycle_id: selectedAcademicCycle,
           subject_id: selectedSubject,
           school_class: classProfile?.school_class?.id,
-          school_id:classProfile.school.id
+          school_id: classProfile.school.id,
         },
 
         onSuccess: (response) => {
           if (response.status == "success") {
-            toast.success(`${
+            toast.success(
+              `${
                 filteredScores.find((sc) => !sc.is_published)
                   ? "Scores published"
                   : "Scores unpublished"
-              }`)
+              }`
+            );
             setScores(response.scores);
           }
         },
         onError: () => {
-          toast.error(
-            "Scores could not be updated. Try again later"
-          );
+          toast.error("Scores could not be updated. Try again later");
         },
       });
     }
@@ -92,16 +92,12 @@ export default function ManageReports() {
 
   return (
     <div>
-      <div className="p-2 border-b border-gray-200">
-        <p className="text-gray-600 text-xs font-normal">Manage Reports </p>{" "}
-        <p className="text-gray-700 font-medium leading-normal text-sm">
-          {classProfile.school_class?.name} - {schoolProfile.school?.name}
-        </p>
-      </div>
+        <div>
+          <p className="font-semibold text-xl ">Manage Scores</p>
+        </div>{" "}
       <div className="p-2 mt-5">
         <div className="flex items-center md:justify-between gap-5 flex-col flex-wrap md:flex-row space-y-4 md:space-y-0 pb-4 ">
           <div className="gap-2 grid grid-cols-2 w-full justify-between">
-
             <CustomSelect
               options={schoolProfile.school.academic_cycles?.map((cycle) => ({
                 title: `${cycle.name} ${cycle.session.name}`,
@@ -200,7 +196,11 @@ export default function ManageReports() {
                   {schoolProfile.school.test_types
                     ?.sort((a, b) => a.code.localeCompare(b.code))
                     .map((ts) => (
-                      <th scope="col" className="p-1 md:px-2 py-2" title={ts.name}>
+                      <th
+                        scope="col"
+                        className="p-1 md:px-2 py-2"
+                        title={ts.name}
+                      >
                         {ts.code}
                       </th>
                     ))}

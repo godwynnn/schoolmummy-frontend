@@ -19,7 +19,7 @@ export default function CardFront({
       style={{ width: "212px", height: "336px", backgroundColor: "#ffffff" }}
     >
       <CardHeader logoBase64={logoBase64} campus={campus} school={school} />
-      <div className="flex flex-col items-start w-full pl-6 mt-3 z-20 relative">
+      <div className="flex flex-col items-start w-full pl-6 -mt-4 z-20 relative">
         <CardPhoto
           avatarBase64={avatarBase64}
           primaryColor={primaryColor}
@@ -29,8 +29,8 @@ export default function CardFront({
       </div>
       <div className="flex justify-between w-full p-2 -mt-2 z-10 relative">
   
-        <div className="pt-7 pl-5">
-          <p className="text-lg leading-4">{studentClass}</p>
+        <div className="pt-17 pl-5">
+          <p className="text-lg leading-4 font-medium">{studentClass}</p>
         </div>
         <CardQRCode user={user} school={school} campus={campus} />
       </div>
@@ -38,11 +38,31 @@ export default function CardFront({
         className="absolute bottom-15 -right-14 h-35 w-80 rounded-[2rem] z-0"
         style={{ backgroundColor: primaryColor }}
       />
-      <img
-        src="/images/wave3.png"
-        alt=""
-        className="absolute z-0 opacity-20 right-0 left-0 h-full w-full bottom-15"
+     <svg
+  className="absolute z-0 opacity-50 top-20 right-0 left-0 h-48 w-full bottom-15"
+  viewBox="0 0 800 1600"
+  preserveAspectRatio="xMidYMid slice"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <pattern
+      id="wavePattern"
+      width="40"
+      height="40"
+      patternUnits="userSpaceOnUse"
+    >
+      <path
+        d="M0 20 Q20 0 40 20 T80 20"
+        stroke="#000"
+        strokeWidth="1"
+        fill="none"
       />
+    </pattern>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#wavePattern)" />
+</svg>
+
     </div>
   );
 }

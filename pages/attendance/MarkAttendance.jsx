@@ -205,7 +205,7 @@ export default function MarkAttendance() {
       }
     );
 
-    if (distance > 15) {
+    if (distance > 10) {
       toast.error(
         "Couldn't clock in or out. Make sure you are within school premises."
       );

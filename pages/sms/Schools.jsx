@@ -35,8 +35,11 @@ function Schools() {
                   text={"Upgrade now to add more schools"}
                   limits={[
                     { plan: "free", limit: 1 },
+                    { plan: "studentlite", limit: 1 },
+                    { plan: "family", limit: 1 },
                     { plan: "businessgo", limit: 1 },
-                    { plan: "businessplus", limit: -1 },
+                    { plan: "businessplus", limit: 1 },
+                    { plan: "premium", limit: 1 },
                   ]}
                   element={
                     <Button

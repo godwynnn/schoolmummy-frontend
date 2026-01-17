@@ -1,19 +1,17 @@
 import { useState } from "react";
+import toast from "react-hot-toast";
 import Button from "../../../../components/Button";
 import Input from "../../../../components/Input";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../contexts/ModalContext";
-import { useSnackBarContext } from "../../../../contexts/SnackBarContext";
 import { POST } from "../../../../utils/request";
-import toastMessage from "../../../../utils/toast";
 
-function InviteParticipants({ classroom, teacherSchools, setClassroom }) {
+function InviteParticipants({ classroom }) {
   const { setModalStatus } = useModalContext();
   const [inviteParticipantForm, setInviteParticipantForm] = useState({
     classroom_id: classroom.id,
     participant_email: "",
   });
-  const { setSnackBarContext } = useSnackBarContext();
   const [btnDisabled, setBtnDisabled] = useState(false);
   const { setIsLoading } = useLoadingContext();
 
@@ -27,17 +25,14 @@ function InviteParticipants({ classroom, teacherSchools, setClassroom }) {
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: "Invitation sent",
-          }));
+          toast.success("Invitation sent");
           setModalStatus(() => ({ isOpen: false }));
         } else if (response.error) {
-          toastMessage("error", response["error"]);
+          toast.error(response["error"]);
         }
       })
-      .catch((error) => {
-        toastMessage("error", error);
+      .catch((res) => {
+        toast.error(res.error);
         setIsLoading(() => false);
       });
   };

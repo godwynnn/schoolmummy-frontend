@@ -92,7 +92,10 @@ function Participants({ classProfile, schoolProfile, studentProfiles, setStudent
       );
   }, [filteredStudentsData]);
   return (
-    <div className="pt-15 relative p-2  min-h-screen">
+    <div className="">
+                        <div>
+                    <p className="font-semibold text-xl ">Students</p>
+                  </div>
       {selectedStudents.length || studentProfiles?.length ? (
         <div className="h-15">
           {selectedStudents.length ? (

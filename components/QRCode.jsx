@@ -10,27 +10,32 @@ export default function QRCode({ data, size = 120 }) {
 
     // Create once
     if (!qrCodeRef.current) {
-      qrCodeRef.current = new QRCodeStyling({
-        width: size,
-        height: size,
-        type: "svg", // ✅ IMPORTANT: avoids empty canvas
-        data,
-        dotsOptions: {
-          color: "#000000",
-          type: "rounded",
-        },
-        cornersSquareOptions: {
-          type: "extra-rounded",
-          color: "#000000",
-        },
-        cornersDotOptions: {
-          type: "dot",
-          color: "#000000",
-        },
-        backgroundOptions: {
-          color: "#ffffff",
-        },
-      });
+qrCodeRef.current = new QRCodeStyling({
+  width: size,
+  height: size,
+  type: "svg",
+  data,
+
+  margin: 0, // ✅ controls the gap before the QR code
+
+  dotsOptions: {
+    color: "#000000",
+    type: "rounded",
+  },
+  cornersSquareOptions: {
+    type: "extra-rounded",
+    color: "#000000",
+  },
+  cornersDotOptions: {
+    type: "dot",
+    color: "#000000",
+  },
+  backgroundOptions: {
+    color: "#ffffff", // unchanged
+  },
+});
+
+
 
       qrRef.current.innerHTML = "";
       qrCodeRef.current.append(qrRef.current);

@@ -37,15 +37,13 @@ export default function ManageSchoolClassTests() {
 
   return (
     <UpgradeInfoCard
-      requiredPlan="businessplus"
+      requiredPlan="businessPlus"
       activePlan={classProfile.school.plan?.name}
       element={
-        <div className="p-2">
-          {/* Header */}
-          <div className="mb-8">
-            <p className="text-gray-600">Tests Manager</p>
+        <div className="">
+          <div>
+            <p className="font-semibold text-xl ">Manage Tests</p>
           </div>
-
           <div className="flex items-center justify-end mb-10">
             <Button
               onClick={() =>
@@ -72,7 +70,7 @@ export default function ManageSchoolClassTests() {
                   <div>
                     <div className="grid sm:grid-cols-2 gap-5 max-w-7xl mt-10">
                       {tests.map((test, i) => (
-                        <TestCard test={test} key={i} url={`${test.id}`} />
+                        <TestCard test={test} key={i} url={`manage/tests/${test.id}`} />
                       ))}
                     </div>
                   </div>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-function ReportScore({ score }) {
+function ReportScore({ score, report }) {
   const [scoreArray, setScoreArry] = useState([]);
 
   useEffect(() => {
@@ -13,13 +13,17 @@ function ReportScore({ score }) {
   }, [score]);
   
   return (
-    <tr className="border odd:bg-white even:bg-gray-100">
-      <td className="p-1 border">{score.subject.name}</td>
-      {scoreArray.sort((a,b)=>a.code.localeCompare(b.code)).map((score) => (
-        <td className="">{score.score}</td>
-      ))}
-      <td className="p-1 border">{score.total}</td>
-      <td className="p-1 border">{score.grade}</td>
+    <tr className="border border-gray-400 odd:bg-white even:bg-gray-100">
+      <td className="p-1 border border-gray-400">{score.subject.name}</td>
+      {report?.school?.test_types
+        ?.sort((a, b) => a.code.localeCompare(b.code))
+        .map((tt) => (
+          <td className="p-1 border border-gray-400">
+            {score?.scores[tt?.code] || '-'}
+          </td>
+        ))}
+      <td className="p-1 border border-gray-400">{score.total}</td>
+      <td className="p-1 border border-gray-400">{score.grade}</td>
     </tr>
   );
 }

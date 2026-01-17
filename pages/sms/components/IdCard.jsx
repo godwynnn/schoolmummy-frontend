@@ -53,7 +53,7 @@ export default function IdCard({ campus, school, user, role, studentClass }) {
 
       // Capture front
       const frontCanvas = await html2canvas(front, {
-        scale: 2,
+        scale: 4,
         useCORS: true,
         allowTaint: true,
         backgroundColor: "#fff",
