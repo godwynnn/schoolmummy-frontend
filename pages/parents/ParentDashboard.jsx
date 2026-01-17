@@ -56,7 +56,7 @@ export default function ParentDashboard() {
         label: "Your Kids",
         value: "your_kids",
         icon: GraduationCap,
-        content: <ChildrenTab  children={children}/>,
+        content: <ChildrenTab  children={children} setModalStatus={setModalStatus} setChildren={setChildren}/>,
      
       },
 
