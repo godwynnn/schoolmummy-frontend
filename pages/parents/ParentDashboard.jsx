@@ -12,6 +12,7 @@ import AddChild from './components/AddChild'
 import { Search } from 'lucide-react'
 import CircularLoading from '../../components/CircularLoading'
 
+
 export default function ParentDashboard() {
 
   const [children, setChildren] = useState([])
