@@ -22,6 +22,7 @@ import { UserPlus2Icon } from 'lucide-react'
 import { Globe } from 'lucide-react'
 import Overview from './components/Overview'
 import ChildrenTab from './components/ChildrenTab'
+import { useUserContext } from "../../contexts/UserContext";
 
 
 export default function ParentDashboard() {
@@ -29,6 +30,9 @@ export default function ParentDashboard() {
   const [children, setChildren] = useState([])
   const { setModalStatus } = useModalContext()
   const [loading, setLoading] = useState(true)
+  const {user}=useUserContext()
+
+  
 
   useEffect(() => {
     setLoading(true)
@@ -48,7 +52,8 @@ export default function ParentDashboard() {
         label: "Overview",
         value: "overview",
         icon: Globe,
-        content: <Overview setModalStatus={setModalStatus} children={children} setChildren={setChildren} />,
+        content: <Overview setModalStatus={setModalStatus} 
+        children={children} setChildren={setChildren} user={user} />,
      
       },
 

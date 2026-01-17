@@ -11,7 +11,9 @@ import { ArrowRight, LucideBadge } from 'lucide-react'
 import { Icon } from 'lucide-react'
 import AddChild from './AddChild'
 
-function Overview({children,setModalStatus,setChildren}) {
+
+function Overview({children,setModalStatus,setChildren,user}) {
+    console.log(user)
   return (
     <>
     
@@ -69,7 +71,7 @@ function Overview({children,setModalStatus,setChildren}) {
               {/* <!-- Welcome Section --> */}
               <div className="flex flex-wrap justify-between gap-3 p-4 mb-4">
                 <div className="flex min-w-72 flex-col gap-2">
-                  <h1 className="text-teal-700 text-4xl font-black leading-tight tracking-[-0.033em]">Welcome back, ""</h1>
+                  <h1 className="text-teal-700 text-4xl font-black leading-tight tracking-[-0.033em]">Welcome back, {user?.first_name}</h1>
                   <p className="text-[#50958a] text-lg font-normal leading-normal">Quick actions to manage your children's learning journey</p>
                 </div>
               </div>
