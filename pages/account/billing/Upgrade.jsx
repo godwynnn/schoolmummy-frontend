@@ -5,6 +5,7 @@ import useResizeObserver from "use-resize-observer";
 import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
 import Plan from "../../../components/Plan";
+import PrimeBadge from "../../../components/PrimeBadge";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { usePlanContext } from "../../../contexts/PlanContext";
 import { submitRequest } from "../../../utils/submitRequest";
@@ -43,7 +44,7 @@ function Upgrade() {
       features: [
         [
           "Everything in StudentLite",
-          "Student Result",
+          "Student Report",
           "Per School",
           "Per Campus",
           "Unlimited No. of Students",
@@ -60,10 +61,9 @@ function Upgrade() {
         [
           "Everything in BusinessGo",
           "Teachers Attendance Marking",
+          "Online Learning Modules",
           "Per school",
           "Per campus",
-          "Online Learning Modules",
-          "Computer Based Test",
         ],
       ],
     },
@@ -74,7 +74,25 @@ function Upgrade() {
       features: [
         [
           "Everything in BusinessPlus",
+          "Computer Based Test",
           "Student attendance",
+          "Per school",
+          "Per Campus",
+        ],
+      ],
+    },
+    {
+      name: "Prime",
+      Icon:  <PrimeBadge />,
+      price: "100,000",
+      tier: 5,
+      features: [
+        [
+          "Everything in premium",
+          "Parent access management",
+          "More search visibility",
+          "Exclusive access to competitions",
+          "Exclusive access to new features",
           "Per school",
           "Per Campus",
         ],

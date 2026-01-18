@@ -14,7 +14,7 @@ export default function IdCard({ campus, school, user, role, studentClass }) {
   const [avatarBase64, setAvatarBase64] = useState(null);
   const [logoBase64, setLogoBase64] = useState(null);
 
-  const primaryColor = school?.settings?.primary_color || "#05505C";
+  const primaryColor = school?.branding?.primary_color || "#05505C";
 
   // Convert image URL to base64
   const loadImageAsBase64 = async (url) => {

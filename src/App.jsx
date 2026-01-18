@@ -23,15 +23,16 @@ import CommunityRoutes from "../routes/CommunityRoutes";
 import { DashboardRoutes } from "../routes/DashboardRoutes";
 import GameRoutes from "../routes/GameRoutes";
 import JobRoutes from "../routes/JobRoutes";
+import { ParentRoutes } from "../routes/ParentRoutes";
 import { PartnersRoutes } from "../routes/PartnersRoutes";
 import PaymentRoutes from "../routes/PaymentRoutes";
 import ProfileRoutes from "../routes/ProfileRoutes";
+import { SchoolRoutes } from "../routes/SchoolRoutes";
 import BusinessRoutes from "../routes/sms/BusinessRoutes";
 import StudentClassroomRoutes from "../routes/StudentClassroomRoutes";
 import StudentRoutes from "../routes/StudentRoutes";
 import TeacherJobRoutes from "../routes/TeacherJobRoutes";
 import TeacherRoutes from "../routes/TeacherRoutes";
-import { ParentRoutes } from "../routes/ParentRoutes";
 import { GET } from "../utils/request";
 import "./index.css";
 
@@ -75,6 +76,7 @@ function App() {
                 <Route path="*" element={<PageNotFound />} />
               </Route>
               {AccountRoutes}
+              {SchoolRoutes}
               {BusinessRoutes}
               {StudentClassroomRoutes}
               {AdminJobRoutes}

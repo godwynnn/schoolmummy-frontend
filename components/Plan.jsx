@@ -19,7 +19,7 @@ function Plan({ children, currentPlan, planProp, selected, setSelected }) {
       }}
     >
       <div className="flex justify-between items-center">
-        <h5 className="text-xl font-medium">{planProp.name}</h5>
+        <h5 className="text-xl font-medium flex gap-1 items-center">{planProp.name} {planProp.Icon && planProp.Icon}</h5>
         <div className="">
           {selected?.name == planProp.name ? (
             <CheckCircleIcon width={30} className="text-blue-500" />

@@ -44,10 +44,10 @@ export default function UserMenu() {
 
   const userMenuItems = [
     {
-      title: plan?.name.toLowerCase() != "premium" ? "Upgrade plan" : "Billing",
-      icon: plan?.name.toLowerCase() != "premium" ? Stars : CreditCard,
+      title: plan?.name.toLowerCase() != "prime" ? "Upgrade plan" : "Billing",
+      icon: plan?.name.toLowerCase() != "prime" ? Stars : CreditCard,
       to:
-        plan?.name.toLowerCase() != "premium"
+        plan?.name.toLowerCase() != "prime"
           ? "/account/choose-plan"
           : "/account?tab=billing",
     },
@@ -163,7 +163,7 @@ export default function UserMenu() {
             </Popover>
           </div>
 
-          {plan?.name.toLowerCase() !== "premium" && (
+          {plan?.name.toLowerCase() !== "prime" && (
             <div className="w-20 flex justify-center">
               <Button
                 text="Upgrade"

@@ -1,15 +1,16 @@
 import {
-    Tab,
-    TabPanel,
-    Tabs,
-    TabsBody,
-    TabsHeader,
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
 import { useEffect, useState } from "react";
-import { useOutletContext } from "react-router-dom";
+import { Link, useOutletContext } from "react-router-dom";
 
 import CircularLoading from "../../components/CircularLoading";
 
+import { ArrowUpRightFromSquareIcon } from "lucide-react";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 import Appearance from "./components/branding/Appearance";
@@ -50,7 +51,6 @@ export default function Branding() {
     });
   };
 
-
   if (branding === null) return <CircularLoading />;
 
   /* ---------------- Tabs ---------------- */
@@ -60,7 +60,11 @@ export default function Branding() {
       label: "Information",
       value: "information",
       content: (
-       <Information branding={branding} saveBranding={saveBranding} setBranding={setBranding} />
+        <Information
+          branding={branding}
+          saveBranding={saveBranding}
+          setBranding={setBranding}
+        />
       ),
     },
 
@@ -68,35 +72,46 @@ export default function Branding() {
       label: "Appearance",
       value: "appearance",
       content: (
-       <Appearance branding={branding} saveBranding={saveBranding} setBranding={setBranding} />
+        <Appearance
+          branding={branding}
+          saveBranding={saveBranding}
+          setBranding={setBranding}
+        />
       ),
     },
 
     {
       label: "Facilities",
       value: "facilities",
-      content: (
-        <Facilities branding={branding} />
-      ),
+      content: <Facilities branding={branding} />,
     },
 
     {
       label: "Gallery",
       value: "gallery",
-      content: (
-      <Gallery branding={branding} />
-      ),
+      content: <Gallery branding={branding} />,
     },
   ];
 
   return (
     <div className="">
-      <p className="text-lg font-semibold mb-1">School Branding</p>
+      <div className="flex flex-wrap justify-between mb-10">
+        <p className="text-lg font-semibold mb-1">School Branding</p>
+        <Link
+          target="_blank"
+          to={`/s/${school.slug}`}
+          className="px-4 flex items-center justify-center gap-2 font-medium rounded-full border-2 text-sm border-teal-600 text-teal-600 py-1"
+        >
+          <ArrowUpRightFromSquareIcon size={15} /> 
+          View website{" "}
+        </Link>
+      </div>
       <Tabs value={activeTab}>
         <TabsHeader
-          className="bg-transparent p-0 gap-6"
+          className="bg-transparent p-0 gap-6 border-b border-b-gray-200 rounded-none"
           indicatorProps={{
-            className: "bg-transparent border-b-2 border-teal-700 rounded-none",
+            className:
+              "bg-transparent shadow-none border-b-2 rounded-none border-teal-700",
           }}
         >
           {tabs.map((tab) => (

@@ -103,7 +103,7 @@ export default function MediaForm({
 
       {multiple ? (
         <MultiFileUploader
-          label={`Select ${field || "file(s)"}`}
+          label={`Select ${field?.split('_').join(' ') || "file(s)"}`}
           maxFiles={6}
           maxSizeMB={5}
           files={files}
@@ -112,7 +112,7 @@ export default function MediaForm({
         />
       ) : (
         <InputFileUpload
-          placeholder={`Select ${field || "file(s)"}`}
+          placeholder={`Select ${field?.split('_').join(' ') || "file(s)"}`}
           accept=".jpg,.png,.jpeg,.pdf"
           onChange={(file) => setFiles([file])}
         />

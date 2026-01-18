@@ -43,7 +43,7 @@ export default function MediaGrid({
 
   return (
     <div>
-      <h3 className="font-semibold mb-3">Current {field || "files"}</h3>
+      <h3 className="font-semibold mb-3">Current {field?.split('_').join(' ') || "files"}</h3>
 
       {(!media || media.length === 0) && (
         <p className="text-sm text-gray-500">No files uploaded yet.</p>

@@ -47,9 +47,9 @@ function LayoutContainer({
           </div>
 
           {/* BODY WITH OUTLET + SIDEBAR */}
-          <div className={`${className} flex flex-row flex-1 relative max-h-100`}>
+          <div className={`${className} flex flex-row flex-1 relative`}>
             {/* OUTLET LEFT SIDE */}
-              <div className="bg-white  w-full pb-10 overflow-y-auto h-100">
+              <div className="bg-white  w-full pb-10 overflow-y-auto">
 
               <Outlet />
               </div>

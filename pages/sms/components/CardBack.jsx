@@ -29,11 +29,18 @@ export default function CardBack({ id, school, primaryColor, logoBase64 }) {
       </div>
 
       <p
-        className="mt-4 text-[9px] text-gray-700 px-3"
+        className="mt-4 text-[9px] text-gray-700 px-5"
         style={{ color: primaryColor }}
       >
-        Property of {school?.name}. If found, please return to the school
-        administration office.
+        Property of {school?.name}. If found, please return to the school's
+        administration office at {school.location}
+
+      </p>
+      <p
+        className="mt-4 text-[6px] text-gray-700 px-3"
+        style={{ color: primaryColor }}
+      >
+      <i> Powered by </i> <strong>SchoolMummy.com</strong> 
       </p>
     </div>
   );
