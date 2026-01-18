@@ -31,6 +31,7 @@ import StudentClassroomRoutes from "../routes/StudentClassroomRoutes";
 import StudentRoutes from "../routes/StudentRoutes";
 import TeacherJobRoutes from "../routes/TeacherJobRoutes";
 import TeacherRoutes from "../routes/TeacherRoutes";
+import { ParentRoutes } from "../routes/ParentRoutes";
 import { GET } from "../utils/request";
 import "./index.css";
 
@@ -90,6 +91,7 @@ function App() {
               {PaymentRoutes}
               {StudentRoutes}
               {TeacherRoutes}
+              {ParentRoutes}
             </Route>
           </Routes>
 
