@@ -44,7 +44,7 @@ const Classes = () => {
           <div className="grid gap-4">
             {school.classes.length > 0 ? (
               school.classes.map((cls) => (
-             <ClassItem school={school} school_class={cls} />
+             <ClassItem school={school} getSchool={getSchool} school_class={cls} />
               ))
             ) : (
               <p className="text-gray-500">No classes available. Add one!</p>

@@ -8,7 +8,7 @@ import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
-function ClassItem({ school, school_class }) {
+function ClassItem({ school, getSchool, school_class }) {
   const { setSnackBarContext } = useSnackBarContext();
   const { setIsLoading } = useLoadingContext();
   const { setSchools } = useSchoolsContext();
@@ -21,8 +21,8 @@ function ClassItem({ school, school_class }) {
       setIsLoading,
       onSuccess: (response) => {
         if (response.status == "success") {
-        toast.success("Class removed")
-          setSchools(response.profiles);
+          getSchool();
+          toast.success("Class removed");
         }
       },
       onError: (err) => {

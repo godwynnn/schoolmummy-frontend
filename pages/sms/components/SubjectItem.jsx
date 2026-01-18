@@ -1,5 +1,5 @@
-import { RemoveOutlined } from "@mui/icons-material";
 import { IconButton } from "@mui/material";
+import { Trash } from "lucide-react";
 import toast from "react-hot-toast";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { submitRequest } from "../../../utils/submitRequest";
@@ -35,7 +35,7 @@ export function SubjectItem({ school, school_subject, getSchool }) {
     >
       <span className="text-md text-gray-800 font-medium">{school_subject.name}</span>
       <IconButton aria-label="delete" color="error" size="small" onClick={submitRemoveSubject}>
-        <RemoveOutlined />
+        <Trash size={15} />
       </IconButton>
     </div>
   );

@@ -18,13 +18,15 @@ function SideNav({ menuItems, toggleDrawer, menuHeader, otherComponents }) {
         </div>
 
         <div className="mt-10 overflow-y-auto overflow-x-hidden">
-          {menuHeader && <p className="text-xl font-semibold mb-5">{menuHeader}</p>}
+          {menuHeader && (
+            <p className="text-xl font-semibold mb-5">{menuHeader}</p>
+          )}
           <SideMenu menuItems={menuItems} />
         </div>
         {otherComponents && <div className="mt-5">{otherComponents}</div>}
-          
+
         <UserMenu />
-             </div>
+      </div>
     </>
   );
 }

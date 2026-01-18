@@ -43,7 +43,7 @@ export default function ManageDepartments () {
           <div className="grid gap-4">
             {school?.departments?.length > 0 ? (
               school?.departments.map((department) => (
-             <DepartmentItem school={school} department={department} />
+             <DepartmentItem school={school} getSchool={getSchool} department={department} />
               ))
             ) : (
               <p className="text-gray-500">No departments available. Add one!</p>

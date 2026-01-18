@@ -7,7 +7,7 @@ import AddFacultyForm from "./components/AddFacultyForm";
 import FacultyItem from "./components/FacultyItem";
 
 export default function ManageFaculties () {
-  const { school } = useOutletContext();
+  const { school, getSchool } = useOutletContext();
 
   const params = useParams();
   const { setModalStatus } = useModalContext();
@@ -28,6 +28,8 @@ export default function ManageFaculties () {
                   isOpen: true,
                   content: (
                     <AddFacultyForm
+                    school={school}
+                    getSchool={getSchool}
                     />
                   ),
                   title: `Add Faculty`,
@@ -41,7 +43,7 @@ export default function ManageFaculties () {
           <div className="grid gap-4">
             {school?.faculties?.length > 0 ? (
               school?.faculties.map((faculty) => (
-             <FacultyItem school={school} faculty={faculty} />
+             <FacultyItem school={school}  getSchool={getSchool} faculty={faculty} />
               ))
             ) : (
               <p className="text-gray-500">No faculties available. Add one!</p>

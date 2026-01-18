@@ -1,15 +1,11 @@
 import { IconButton } from "@mui/material";
 import { Trash } from "lucide-react";
+import toast from "react-hot-toast";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { useSchoolsContext } from "../../../contexts/sms/schools/schoolsContext";
-import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
-import toastMessage from "../../../utils/toast";
 
-export default function TestTypeItem({ school, test }) {
-  const { setSnackBarContext } = useSnackBarContext();
+export default function TestTypeItem({ school,getSchool, test }) {
   const { setIsLoading } = useLoadingContext();
-  const { setSchools } = useSchoolsContext();
 
   const submitRemoveTest= () => {
     submitRequest({
@@ -19,17 +15,12 @@ export default function TestTypeItem({ school, test }) {
       setIsLoading,
       onSuccess: (response) => {
         if (response.status == "success") {
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: "Test removed",
-          }));
-          setSchools(response.profiles);
+         toast.success("Test removed")
+          getSchool();
         }
       },
       onError: (err) => {
-        toastMessage(
-          "error",
-          err?.error || "An error occured. Try again later"
+        toast.error(err?.error || "An error occured. Try again later"
         );
       },
     });

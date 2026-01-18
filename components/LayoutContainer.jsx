@@ -25,14 +25,6 @@ function LayoutContainer({
       <Spinner loading={isLoading} className={"z-[1000]"} />
 
       <div className="w-full flex flex-row">
-        {/* LEFT SIDEBAR */}
-        {/* {hideSideBar && (
-          <div className="hidden lg:block w-72 bg-gray-50 min-h-screen fixed z-40 border-r border-neutral-200">
-            <SideNav menuItems={menuItems} menuHeader={menuHeader} />
-          </div>
-        )} */}
-
-        {/* MAIN CONTENT AREA */}
         <div
           className={`flex flex-col relative flex-1`}
           ref={headerWidthRef}
@@ -55,9 +47,9 @@ function LayoutContainer({
           </div>
 
           {/* BODY WITH OUTLET + SIDEBAR */}
-          <div className={`${className} flex flex-row flex-1 relative`}>
+          <div className={`${className} flex flex-row flex-1 relative max-h-100`}>
             {/* OUTLET LEFT SIDE */}
-              <div className="bg-white  w-full pb-10 overflow-y-auto">
+              <div className="bg-white  w-full pb-10 overflow-y-auto h-100">
 
               <Outlet />
               </div>

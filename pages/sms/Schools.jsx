@@ -1,7 +1,6 @@
 import { PlusCircleIcon } from "@heroicons/react/20/solid";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
-import UpgradeWrapper from "../../components/UpgradeWrapper";
 import { useModalContext } from "../../contexts/ModalContext";
 import { usePlanContext } from "../../contexts/PlanContext";
 import { useSchoolsContext } from "../../contexts/sms/schools/schoolsContext";
@@ -17,42 +16,24 @@ function Schools() {
 
   document.title = "Schools - SchoolMummy";
   return (
-    <div className="md:p-5 p-3">
+    <div >
       <div>
-        <span className="text-gray-600">Schools</span>
+        <span className="text-lg font-semibold">Schools</span>
       </div>
       <div className="mt-10 w-full">
         {schools != null ? (
           schools?.length > 0 ? (
             <div>
               <div className="flex">
-                <UpgradeWrapper
-                  defaultPlan={plan}
-                  used={
-                    schools.filter((school) => school.user.id == user.id)
-                      ?.length
+                <Button
+                  onClick={() =>
+                    setModalStatus(() => ({
+                      isOpen: true,
+                      content: <AddSchool />,
+                      title: `Add School`,
+                    }))
                   }
-                  text={"Upgrade now to add more schools"}
-                  limits={[
-                    { plan: "free", limit: 1 },
-                    { plan: "studentlite", limit: 1 },
-                    { plan: "family", limit: 1 },
-                    { plan: "businessgo", limit: 1 },
-                    { plan: "businessplus", limit: 1 },
-                    { plan: "premium", limit: 1 },
-                  ]}
-                  element={
-                    <Button
-                      onClick={() =>
-                        setModalStatus(() => ({
-                          isOpen: true,
-                          content: <AddSchool />,
-                          title: `Add School`,
-                        }))
-                      }
-                      text={"Add School"}
-                    />
-                  }
+                  text={"Add School"}
                 />
               </div>
 

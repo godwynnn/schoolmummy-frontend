@@ -18,7 +18,7 @@ function Dashboard() {
   return (
       <div className="">
         <div className="">
-          <p className="text-sm font-semibold">Overview</p>
+          <p className="text-lg font-semibold">Overview</p>
         </div>
 
       <div className="border p-5 mt-10 border-neutral-200 rounded-xl ">

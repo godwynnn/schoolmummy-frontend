@@ -2,11 +2,11 @@ import Invoices from "../../../components/Invoices";
 import Subscription from "./components/Subscription";
 
 function Billing() {
-  document.title = "Billing - SchoolMummy";
+  // document.title = "Billing - SchoolMummy";
   return (
     <section className="">
       <div className="">
-        <p className="text-sm font-semibold">Billing</p>
+        <p className="text-lg font-semibold">Billing</p>
       </div>
       <Subscription />
       <div className="mt-10">

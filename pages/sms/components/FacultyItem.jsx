@@ -3,14 +3,10 @@ import { Trash } from "lucide-react";
 import toast from "react-hot-toast";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
-import { useSchoolsContext } from "../../../contexts/sms/schools/schoolsContext";
-import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 
-export default function FacultyItem({ school, faculty }) {
-  const { setSnackBarContext } = useSnackBarContext();
+export default function FacultyItem({ school,getSchool, faculty }) {
   const { setIsLoading } = useLoadingContext();
-  const { setSchools } = useSchoolsContext();
 
   const submitRemoveFaculty = () => {
     submitRequest({
@@ -20,8 +16,8 @@ export default function FacultyItem({ school, faculty }) {
       setIsLoading,
       onSuccess: (response) => {
         if (response.status == "success") {
+          getSchool()
           toast.success("Faculty removed");
-          setSchools(response.profiles);
         }
       },
       onError: (err) => {

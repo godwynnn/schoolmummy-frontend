@@ -1,5 +1,10 @@
-import { Popover, PopoverButton, PopoverPanel, Transition } from "@headlessui/react";
-import { LogOut, Stars, User2, UserStar } from "lucide-react";
+import {
+  Popover,
+  PopoverButton,
+  PopoverPanel,
+  Transition,
+} from "@headlessui/react";
+import { CreditCard, LogOut, Stars, User2, UserStar } from "lucide-react";
 import { Fragment } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -11,7 +16,6 @@ import { useUserContext } from "../contexts/UserContext";
 import { ENDPOINT } from "../utils/env";
 import { submitRequest } from "../utils/submitRequest";
 import Button from "./Button";
-
 
 export default function UserMenu() {
   const { user, setUser } = useUserContext();
@@ -39,7 +43,14 @@ export default function UserMenu() {
   };
 
   const userMenuItems = [
-      { title: "Upgrade plan", icon: Stars, to: "/account/choose-plan" },
+    {
+      title: plan?.name.toLowerCase() != "premium" ? "Upgrade plan" : "Billing",
+      icon: plan?.name.toLowerCase() != "premium" ? Stars : CreditCard,
+      to:
+        plan?.name.toLowerCase() != "premium"
+          ? "/account/choose-plan"
+          : "/account?tab=billing",
+    },
     {
       title: "Professional Profile",
       icon: UserStar,
@@ -152,7 +163,7 @@ export default function UserMenu() {
             </Popover>
           </div>
 
-          {plan?.name.toLowerCase() !== "businessplus" && (
+          {plan?.name.toLowerCase() !== "premium" && (
             <div className="w-20 flex justify-center">
               <Button
                 text="Upgrade"

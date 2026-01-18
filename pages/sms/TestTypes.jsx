@@ -44,7 +44,7 @@ export const TestTypes = () => {
           <div className="grid gap-4">
             {school.test_types?.length > 0 ? (
               school.test_types?.map((test) => (
-             <TestTypeItem school={school} test={test} />
+             <TestTypeItem getSchool={getSchool} school={school} test={test} />
               ))
             ) : (
               <p className="text-gray-500">No test available. Add one!</p>

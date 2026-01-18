@@ -7,7 +7,9 @@ function Profile() {
 
   return (
     <div className="">
-
+      <div className="">
+        <p className="text-lg font-semibold">Profile</p>
+      </div>
       {user ? (
         <div className="mt-5">
           <PersonalDetails user={user} />

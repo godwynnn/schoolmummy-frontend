@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { useOutletContext } from "react-router-dom";
 import Button from "../../../components/Button";
 import Input from "../../../components/Input";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
@@ -8,9 +7,7 @@ import { useModalContext } from "../../../contexts/ModalContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
-export default function AddFacultyForm() {
-    const { school, getSchool } = useOutletContext();
-  
+export default function AddFacultyForm({school, getSchool}) {
   const [btnDisabled, setBtnStatus] = useState(true);
   const [facultyForm, setFacultyForm] = useState(
     // school.classes.map((school_class) => school_class.id)
@@ -34,7 +31,6 @@ export default function AddFacultyForm() {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toast.success(`Faculty added`);
-
           getSchool();
           setModalStatus(() => ({
             isOpen: false,
