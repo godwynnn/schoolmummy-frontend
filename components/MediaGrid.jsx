@@ -11,7 +11,7 @@ export default function MediaGrid({
 }) {
   const getFileUrl = (m) => endpoint + m.file;
   const getFileExtension = (filename) => {
-    const parts = filename.split(".");
+    const parts = filename?.split(".");
     return parts.length > 1 ? parts.pop().toLowerCase() : "";
   };
 
@@ -99,7 +99,7 @@ export default function MediaGrid({
                     <div className="h-full w-full flex flex-col items-center justify-center p-3 bg-gray-100 text-center">
                       {getIcon(ext)}
                       <p className="text-xs mt-2 break-words">
-                        {m.file.split("/").pop()}
+                        {m.file?.split("/").pop()}
                       </p>
                     </div>
                   )}

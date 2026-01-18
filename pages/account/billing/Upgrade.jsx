@@ -5,7 +5,6 @@ import useResizeObserver from "use-resize-observer";
 import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
 import Plan from "../../../components/Plan";
-import PrimeBadge from "../../../components/PrimeBadge";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { usePlanContext } from "../../../contexts/PlanContext";
 import { submitRequest } from "../../../utils/submitRequest";
@@ -81,23 +80,23 @@ function Upgrade() {
         ],
       ],
     },
-    {
-      name: "Prime",
-      Icon:  <PrimeBadge />,
-      price: "100,000",
-      tier: 5,
-      features: [
-        [
-          "Everything in premium",
-          "Parent access management",
-          "More search visibility",
-          "Exclusive access to competitions",
-          "Exclusive access to new features",
-          "Per school",
-          "Per Campus",
-        ],
-      ],
-    },
+    // {
+    //   name: "Prime",
+    //   Icon:  <PrimeBadge />,
+    //   price: "100,000",
+    //   tier: 5,
+    //   features: [
+    //     [
+    //       "Everything in premium",
+    //       "Parent access management",
+    //       "More search visibility",
+    //       "Exclusive access to competitions",
+    //       "Exclusive access to new features",
+    //       "Per school",
+    //       "Per Campus",
+    //     ],
+    //   ],
+    // },
   ];
 
   /* --------------------------------------------
