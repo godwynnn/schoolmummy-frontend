@@ -1,9 +1,9 @@
 import {
-    Calendar,
-    ChevronDown,
-    ChevronLeft,
-    ChevronRight,
-    Search,
+  Calendar,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Search,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { submitRequest } from "../utils/submitRequest";
@@ -29,8 +29,6 @@ export default function Referrals() {
       setMeta(res.meta);
     }
   };
-
-  console.log(referrals);
 
   return (
     <div className="space-y-4">

@@ -66,7 +66,7 @@ export default function MultiFileUploader({
   }, [files]);
 
   return (
-    <div>
+    <div className="max-w-md">
       <p className="mb-1 font-medium">{label}</p>
 
       <div
@@ -95,7 +95,7 @@ export default function MultiFileUploader({
       </div>
 
       {files.length > 0 && (
-        <div className="mt-4 grid grid-cols-3 gap-3">
+        <div className="mt-4 grid grid-cols-3 md:grid-cols-4 gap-3">
           {files.map((file) => {
             const isImage = file.type.startsWith("image");
             const previewUrl = isImage ? URL.createObjectURL(file) : null;
@@ -111,18 +111,21 @@ export default function MultiFileUploader({
                 >
                   <X size={14} />
                 </button>
+                <div className="flex items-center justify-center">
 
                 {isImage ? (
                   <img
                     src={previewUrl}
                     alt={file.name}
-                    className="w-full h-32 object-cover"
+                    className="w-32"
                   />
                 ) : (
-                  <div className="w-full h-32 flex items-center justify-center bg-gray-100 text-sm">
+                  <div className="h-32 flex items-center justify-center bg-gray-100 text-sm">
                     {file.name}
                   </div>
                 )}
+                </div>
+
 
                 <p className="text-xs p-1 text-center truncate">{file.name}</p>
               </div>

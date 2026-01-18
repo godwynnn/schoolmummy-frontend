@@ -1,13 +1,13 @@
 import { CreditCard, UserPlus, UserPlus2, Wallet } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
-    Area,
-    AreaChart,
-    CartesianGrid,
-    ResponsiveContainer,
-    Tooltip,
-    XAxis,
-    YAxis,
+  Area,
+  AreaChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
 } from "recharts";
 import Button from "../components/Button";
 import { useModalContext } from "../contexts/ModalContext";
@@ -38,7 +38,6 @@ export default function Dashboard() {
       });
       if (res.status == 'success') {
         
-        console.log(res)
         setReferrals(res.results)}
     };
 
@@ -46,7 +45,6 @@ export default function Dashboard() {
     fetchReferrals();
   }, []);
 
-  console.log(referrals)
   // Prepare chart data
   const chartData = dashboard.chart.months.map((month, idx) => ({
     month,

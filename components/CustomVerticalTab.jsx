@@ -20,10 +20,10 @@ export default function CustomVerticalTab({title, tools, defaultTab }) {
     const sidebarRef = useRef(null);
   
     const queryParams = new URLSearchParams(location.search);
-    const tabFromUrl = queryParams.get("tab");
+    const tabFromUrl = queryParams.get("tab") || defaultTab || '';
   
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const initialTab = query.get("tab") || defaultTab;
+  const initialTab = query.get("tab") || defaultTab || '';
   const [activeTab, setActiveTab] = useState(initialTab);
 
   // --- dropdown state & outside click handling ---
@@ -69,7 +69,7 @@ export default function CustomVerticalTab({title, tools, defaultTab }) {
   // --- sync activeTab when URL changes (back/forward/refresh) ---
   useEffect(() => {
     const q = new URLSearchParams(location.search);
-    const t = q.get("tab") || defaultTab;
+    const t = q.get("tab") || defaultTab || '';
     if (t !== activeTab) setActiveTab(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.search]);

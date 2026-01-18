@@ -1,10 +1,9 @@
-import ClearIcon from "@mui/icons-material/Clear";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import IconButton from "@mui/material/IconButton";
 import { styled } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
+import { X } from "lucide-react";
 import * as React from "react";
 import toastMessage from "../utils/toast";
 
@@ -61,19 +60,21 @@ export default function InputFileUpload({ onChange, placeholder, accept }) {
   return (
     <Box>
       {file && (
-        <div className="mt-2">
+        <div className="max-w-xs">
           <Box
             display="flex"
             alignItems="center"
-            justifyContent="space-between"
+            position={'relative'}
+            width={100}
             mb={2}
             p={1}
+            className={'flex items-center justify-center'}
             border="1px solid #ccc"
             borderRadius="8px"
             >
             {/* Preview section */}
             {preview ? (
-              <Box display="flex" alignItems="center" gap={1}>
+              <Box display="flex flex-col" alignItems="center" gap={1}>
                 <img
                   src={preview}
                   alt="Preview"
@@ -87,7 +88,7 @@ export default function InputFileUpload({ onChange, placeholder, accept }) {
                 <Typography
                   variant="body2"
                   sx={{
-                    maxWidth: "200px",
+                    maxWidth: "90px",
                     whiteSpace: "nowrap",
                     overflow: "hidden",
                     textOverflow: "ellipsis",
@@ -100,7 +101,7 @@ export default function InputFileUpload({ onChange, placeholder, accept }) {
               <Typography
                 variant="body2"
                 sx={{
-                  maxWidth: "250px",
+                  maxWidth: "90px",
                   whiteSpace: "nowrap",
                   overflow: "hidden",
                   textOverflow: "ellipsis",
@@ -109,15 +110,14 @@ export default function InputFileUpload({ onChange, placeholder, accept }) {
                 {file.name}
               </Typography>
             )}
-            <IconButton size="small" color="error" onClick={handleClear}>
-              <ClearIcon />
-            </IconButton>
+            <X size={20} onClick={handleClear} className="absolute cursor-pointer top-2 right-2 text-red-700" />
+              
           </Box>
         </div>
       )}{" "}
       {/* Upload button */}
       <Button
-      fullWidth
+      
         component="label"
         role={undefined}
         variant="outlined"

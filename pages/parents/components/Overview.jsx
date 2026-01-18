@@ -1,19 +1,10 @@
-import React from 'react'
-import { UserPlus2 } from 'lucide-react'
-import { GraduationCap } from 'lucide-react'
-import { TrendingUp } from 'lucide-react'
-import { ChevronRight } from 'lucide-react'
-import { UserPlus } from 'lucide-react'
-import { UserPlus2Icon } from 'lucide-react'
+import { ChevronRight, GraduationCap, LucideBadge, Search, TrendingUp, UserPlus, UserPlus2Icon } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { Search } from 'lucide-react'
-import { ArrowRight, LucideBadge } from 'lucide-react'
-import { Icon } from 'lucide-react'
 import AddChild from './AddChild'
 
 
 function Overview({children,setModalStatus,setChildren,user}) {
-    console.log(user)
+    // console.log(user)
   return (
     <>
     

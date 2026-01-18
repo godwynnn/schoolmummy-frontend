@@ -9,7 +9,6 @@ function SchoolCard({ school }) {
     (sca) => sca.user.id == user.id
   );
 
-  console.log(campus_admin_profiles);
   return (
     <div className="">
       {user.id == school.user.id ||

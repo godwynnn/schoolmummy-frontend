@@ -9,6 +9,7 @@ import {
   History,
   IdCard,
   NotebookText,
+  Palette,
   School2,
   Settings,
   Users,
@@ -19,6 +20,7 @@ import { useOutletContext } from "react-router-dom";
 
 import CustomVerticalTab from "../../components/CustomVerticalTab";
 import { AcademicCycleManager } from "./AcademicCycleManager";
+import Branding from "./Branding";
 import Campuses from "./Campuses";
 import Classes from "./Classes";
 import ManageDepartments from "./ManageDepartments";
@@ -115,6 +117,12 @@ function School() {
         value: "id_cards",
         icon: IdCard,
         content: <SchoolIdCards />,
+      },
+      {
+        label: "Branding",
+        value: "branding",
+        icon: Palette,
+        content: <Branding />,
       },
       {
         label: "Settings",

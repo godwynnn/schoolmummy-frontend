@@ -4,7 +4,6 @@ import { useUserContext } from "../../../contexts/UserContext";
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function StudentItem({ studentProfile, school }) {
-  console.log(school);
   const { user } = useUserContext();
   return (
     <div className="w-full">

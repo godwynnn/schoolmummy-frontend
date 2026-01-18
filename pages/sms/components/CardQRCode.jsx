@@ -1,7 +1,6 @@
 import QRCode from "react-qr-code";
 
 export default function CardQRCode({ user, school, campus }) {
-  console.log(user)
   return (
     <div className="bg-white p-[2px]">
       <QRCode

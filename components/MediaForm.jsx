@@ -1,122 +1,130 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useLoadingContext } from "../contexts/LoadingContext";
-import { useModalContext } from "../contexts/ModalContext";
-import { ENDPOINT } from "../utils/env";
 import { submitRequest } from "../utils/submitRequest";
+
 import Button from "./Button";
+import InputFileUpload from "./InputFileUpload";
 import MediaGrid from "./MediaGrid";
 import MultiFileUploader from "./MultipleFileUploader";
 
 export default function MediaForm({
   object,
   model,
-  setter,
+  label,
+  field, // e.g., "gallery", "facilities", "logo"
+  setter, // optional callback after upload
+  multiple = true, // new prop
 }) {
-  const { setModalStatus } = useModalContext();
   const { isLoading, setIsLoading } = useLoadingContext();
-  const [files, setFiles] = useState([]);
-  /** -----------------------------
-   * FORM STATE
-   ----------------------------- */
-  const [form, setForm] = useState({
-    model: model,
-    object_id: object.id,
-  });
-  const [media, setMedia] = useState(object?.media);
 
+  const [files, setFiles] = useState([]);
+  const [media, setMedia] = useState([]);
+
+  /* ---------------- Load existing media ---------------- */
+
+  /* ---------------- Load existing media ---------------- */
+  useEffect(() => {
+    if (!object || !field) return;
+
+    const value = object[field];
+
+    if (!value) {
+      setMedia([]);
+    } else if (Array.isArray(value)) {
+      setMedia(value);
+    } else {
+      setMedia([value]); // normalize single → array for UI
+    }
+  }, [object, field]);
+
+  /* ---------------- Delete media ---------------- */
   const handleDelete = (mediaId) => {
     submitRequest({
       method: "DELETE",
-      url: "/classroom/media/",
-      data: {
-        media_id: mediaId,
-        model: model,
-        object_id: object.id,
-      },
-      asJson:false,
+      url: "/base/media",
+      asJson: false,
       setIsLoading,
+      data: {
+        model,
+        object_id: object.id,
+        field,
+        media_id: mediaId,
+      },
       onSuccess: () => {
         setMedia((prev) => prev.filter((m) => m.id !== mediaId));
-        toast.success("Image removed");
+        toast.success("Media removed");
       },
-      onError: (e) => toast.error(e?.message || "Failed to delete image"),
+      onError: (e) => toast.error(e?.message || "Failed to delete media"),
     });
   };
 
-  /** -----------------------------
-   * LOAD EXISTING FILE PREVIEW
-   ----------------------------- */
-  useEffect(() => {
-    if (!object?.file) return;
-
-    const url = object.file.startsWith("http")
-      ? object.file
-      : `${ENDPOINT}${object.file}`;
-
-    setPreviewUrl(url);
-    setPreviewName(object.file.split("/").pop());
-  }, [object]);
-
-  /** -----------------------------
-   * SUBMIT FORM
-   ----------------------------- */
+  /* ---------------- Upload media ---------------- */
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    if (!files.length) {
+      toast.error("Please select files to upload");
+      return;
+    }
+
     submitRequest({
-      url: "/classroom/media",
       method: "POST",
-      data: form,
-      asJson: false,
+      url: "/base/media",
+      data: {
+        model,
+        object_id: object.id,
+        field,
+        [field]: multiple ? files : files[0],
+      },
       setIsLoading,
+      asJson: false,
       onSuccess: (res) => {
         if (res.status !== "success") {
-          toast.error(res.error || "Something went wrong");
+          toast.error(res.message || "Upload failed");
           return;
         }
 
-        // Update classroom state
-        setModalStatus(false);
-        try {
-          
-          setter(res);
-        } catch (e) {
-          toast.error(String(e))
-        }
+        multiple ? setMedia((prev) => [...prev, ...res.data]): setMedia((prev) =>res.data)
+        setFiles([]);
 
-        toast.success(`Files uploaded`);
-        // setModalStatus({ isOpen: false });
-      },
+        if (setter) setter();
 
-      onError: (res) => {
-        toast.error(res.error || "An error occurred");
+        toast.success("Files uploaded successfully");
       },
+      onError: () => toast.error("Media upload failed"),
     });
   };
 
-
-  /** -----------------------------
-   * UI
-   ----------------------------- */
-
+  /* ---------------- UI ---------------- */
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      <MediaGrid media={media} onDelete={handleDelete} />
+      <MediaGrid media={media} field={field} onDelete={handleDelete} />
 
-      <MultiFileUploader
-        label="Topic files"
-        maxFiles={6}
-        maxSizeMB={5}
-        files={files}
-        setFiles={setFiles}
-        onFilesChange={(files) => {
-          setForm((prev) => ({ ...prev, media: files }));
-        }}
-      />
+      {multiple ? (
+        <MultiFileUploader
+          label={`Select ${field || "file(s)"}`}
+          maxFiles={6}
+          maxSizeMB={5}
+          files={files}
+          setFiles={setFiles}
+          onFilesChange={setFiles}
+        />
+      ) : (
+        <InputFileUpload
+          placeholder={`Select ${field || "file(s)"}`}
+          accept=".jpg,.png,.jpeg,.pdf"
+          onChange={(file) => setFiles([file])}
+        />
+      )}
 
-      {/* Submit */}
-      <div className="flex justify-center">
-        <Button disabled={!form.media?.length || isLoading} text={"Upload files"} />
+      <div className="flex">
+        <Button
+          type="submit"
+          disabled={!files.length || isLoading}
+          loading={isLoading}
+          text="Save"
+        />
       </div>
     </form>
   );

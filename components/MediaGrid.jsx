@@ -5,11 +5,11 @@ import AttachmentLightbox from "./AttachmentLightbox";
 
 export default function MediaGrid({
   media = [],
+  field,
   endpoint = ENDPOINT,
   onDelete,
 }) {
   const getFileUrl = (m) => endpoint + m.file;
-
   const getFileExtension = (filename) => {
     const parts = filename.split(".");
     return parts.length > 1 ? parts.pop().toLowerCase() : "";
@@ -43,13 +43,13 @@ export default function MediaGrid({
 
   return (
     <div>
-      <h3 className="font-semibold mb-3">Current Files</h3>
+      <h3 className="font-semibold mb-3">Current {field || "files"}</h3>
 
       {(!media || media.length === 0) && (
         <p className="text-sm text-gray-500">No files uploaded yet.</p>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-6 gap-4">
         {media.map((m) => {
           const fileUrl = getFileUrl(m);
           const ext = getFileExtension(m.file);
@@ -57,10 +57,10 @@ export default function MediaGrid({
           return (
             <div
               key={m.id}
-              className="relative rounded-lg overflow-hidden border border-gray-200 bg-white shadow-sm flex flex-col"
+              className="relative rounded-lg overflow-hidden border border-gray-200 bg-white flex flex-col"
             >
               {/* PREVIEW AREA */}
-              <div className="h-40 w-full flex items-center justify-center bg-gray-50">
+              <div className="w-full flex items-center justify-center">
                 {/* Image Preview */}
                 {isImage(fileUrl) && (
                   <img
@@ -71,7 +71,7 @@ export default function MediaGrid({
                       setLightboxIndex(index);
                       setLightboxOpen(true);
                     }}
-                    className="h-full w-full object-cover cursor-pointer"
+                    className="h-28 cursor-pointer"
                   />
                 )}
 
