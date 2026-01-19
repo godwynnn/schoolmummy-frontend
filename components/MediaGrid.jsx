@@ -12,7 +12,7 @@ export default function MediaGrid({
   const getFileUrl = (m) => endpoint + m.file;
   const getFileExtension = (filename) => {
     const parts = filename?.split(".");
-    return parts.length > 1 ? parts.pop().toLowerCase() : "";
+    return parts?.length > 1 ? parts.pop().toLowerCase() : "";
   };
 
   const isImage = (url) => /\.(jpg|jpeg|png|webp|gif|bmp|svg)$/i.test(url);

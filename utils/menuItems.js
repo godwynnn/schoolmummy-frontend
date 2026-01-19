@@ -11,6 +11,7 @@ import {
   MessagesSquare,
   School2,
   User2,
+  UsersIcon,
   UserStar,
   Video
 } from "lucide-react";
@@ -22,7 +23,7 @@ export const menuItems = (group) => {
       { title: "Home", icon: Home, to: "/" },
       { title: "Student area", icon: User2, to: "/student-area" },
       { title: "Teacher workspace", icon: UserStar, to: "/teacher-workspace" },
-      // { title: "Parent", icon: UsersIcon, to: "/parent" },
+      { title: "Parent", icon: UsersIcon, to: "/parent" },
       { title: "Manage Schools", icon: School2, to: "/sms" },
       { title: "Attendance", icon: Footprints, to: "/attendance" },
       { title: "Community", icon: MessagesSquare, to: "/community" },
