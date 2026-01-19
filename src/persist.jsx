@@ -1,7 +1,6 @@
-import { persistor } from "./store/store";
 import { PersistGate } from "redux-persist/integration/react";
+import { persistor } from "./store/store";
 
-import React from 'react'
 
 function Persist({ children }) {
 

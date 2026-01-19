@@ -1,6 +1,7 @@
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+
 import { useEffect } from "react";
 import { Toaster } from "react-hot-toast";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import ConfirmDialog from "../components/ConfirmDialog";
 import CustomSnackBar from "../components/CustomSnackBar";
@@ -8,9 +9,6 @@ import ModalDialog from "../components/ModalDialog";
 import PageLoader from "../components/PageLoader";
 import { useUserContext } from "../contexts/UserContext";
 import GeneralLayout from "../layouts/GeneralLayout";
-import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
-import Onboarding from "../layouts/Onboarding";
-import ComingSoon from "../pages/ComingSoon";
 import OnboardNextStep from "../pages/OnboardNextStep";
 import PageNotFound from "../pages/PageNotFound";
 import Privacy from "../pages/Privacy";
@@ -33,6 +31,8 @@ import StudentClassroomRoutes from "../routes/StudentClassroomRoutes";
 import StudentRoutes from "../routes/StudentRoutes";
 import TeacherJobRoutes from "../routes/TeacherJobRoutes";
 import TeacherRoutes from "../routes/TeacherRoutes";
+import AppProviders from "../routes/wrappers/AppProviders";
+import SchoolRouteWrapper from "../routes/wrappers/SchoolRouteWrapper";
 import { GET } from "../utils/request";
 import "./index.css";
 
@@ -41,7 +41,7 @@ function App() {
 
   useEffect(() => {
     // function to fetch csrf
-    if(!user) return
+    if (!user) return;
     const fetchCSRF = async () => {
       const response = await GET({ url: "/auth/set-csrf" });
       if (response.csrftoken) {
@@ -59,53 +59,51 @@ function App() {
     // cleanup on unmount
     return () => clearInterval(interval);
   }, [user]);
-
   return (
-    <div className="">
-      <div className="">
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Onboarding />}>
-              <Route path="comingsoon" element={<ComingSoon />} />
-              <Route path="/" element={<GeneralLayout />}>
-                <Route path="privacy" element={<Privacy />} />
-                <Route path="terms" element={<Terms />} />
-                <Route path="welcome" element={<OnboardNextStep />} />
-              </Route>
-              <Route path="/" element={<MainLayoutWrapper />}>
-                <Route path="*" element={<PageNotFound />} />
-              </Route>
-              {AccountRoutes}
-              {SchoolRoutes}
-              {BusinessRoutes}
-              {StudentClassroomRoutes}
-              {AdminJobRoutes}
-              {JobRoutes}
-              {CommunityRoutes}
-              {PartnersRoutes}
-              {TeacherJobRoutes}
-              {DashboardRoutes}
-              {ProfileRoutes}
-              {GameRoutes}
-              {AuthRoutes}
-              {BaseRoutes}
-              {/* {AIRoutes} */}
-              {PaymentRoutes}
-              {StudentRoutes}
-              {TeacherRoutes}
-              {ParentRoutes}
-            </Route>
-          </Routes>
+    <BrowserRouter>
+      <Routes>
+        {/* ================= PUBLIC SCHOOL WEBSITES ================= */}
+        <Route element={<SchoolRouteWrapper />}>{SchoolRoutes}</Route>
 
-          <ConfirmDialog />
-          <ToastContainer />
-          <Toaster position="top-center" />
-          <ModalDialog />
-          <CustomSnackBar />
-          <PageLoader />
-        </BrowserRouter>
-      </div>
-    </div>
+        {/* ================= PLATFORM APP ================= */}
+        <Route element={<AppProviders />}>
+          <Route>
+            {AccountRoutes}
+            {BusinessRoutes}
+            {StudentClassroomRoutes}
+            {AdminJobRoutes}
+            {JobRoutes}
+            {CommunityRoutes}
+            {PartnersRoutes}
+            {TeacherJobRoutes}
+            {DashboardRoutes}
+            {ProfileRoutes}
+            {GameRoutes}
+            {AuthRoutes}
+            {BaseRoutes}
+            {PaymentRoutes}
+            {StudentRoutes}
+            {TeacherRoutes}
+            {ParentRoutes}
+          </Route>
+
+          <Route element={<GeneralLayout />}>
+            <Route path="privacy" element={<Privacy />} />
+            <Route path="terms" element={<Terms />} />
+            <Route path="welcome" element={<OnboardNextStep />} />
+          </Route>
+        </Route>
+
+        {/* ================= FALLBACK ================= */}
+        <Route path="*" element={<PageNotFound />} />
+      </Routes>
+      <ConfirmDialog />
+      <ToastContainer />
+      <Toaster position="top-center" />
+      <ModalDialog />
+      <CustomSnackBar />
+      <PageLoader />
+    </BrowserRouter>
   );
 }
 

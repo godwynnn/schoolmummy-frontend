@@ -43,7 +43,7 @@ export default function SchoolDetail() {
     document.documentElement.style.setProperty("--secondary", secondary);
   }, [primary, secondary]);
 
-  document.title = `${school?.name} - SchoolMummy`
+  document.title = `${school?.name || "School"} - SchoolMummy`
   
   return school != null ? (
     <div className="flex items-center justify-center">

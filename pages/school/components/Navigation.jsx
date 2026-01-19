@@ -1,6 +1,8 @@
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import MobileSideBar from "../../../components/MobileSideBar";
 import { ENDPOINT } from "../../../utils/env";
+import { menuItems } from "../../../utils/menuItems";
 
 export default function Navigation({ school, branding }) {
   const [open, setOpen] = useState(false);
@@ -8,9 +10,10 @@ export default function Navigation({ school, branding }) {
   return (
     <header className="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-gray-200">
       <div className="mx-auto px-6 h-16 flex items-center justify-between">
-        
         {/* Logo + Name */}
         <div className="flex items-center gap-3">
+          <MobileSideBar menuTitle={""} menuItems={menuItems("main")} />
+
           {branding?.logo ? (
             <img
               src={ENDPOINT + branding.logo.file}
@@ -28,9 +31,15 @@ export default function Navigation({ school, branding }) {
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex gap-8 text-sm font-semibold text-[var(--secondary)]">
-          <a href="#about" className="hover:text-[var(--primary)]">About</a>
-          <a href="#facilities" className="hover:text-[var(--primary)]">Facilities</a>
-          <a href="#gallery" className="hover:text-[var(--primary)]">Gallery</a>
+          <a href="#about" className="hover:text-[var(--primary)]">
+            About
+          </a>
+          <a href="#facilities" className="hover:text-[var(--primary)]">
+            Facilities
+          </a>
+          <a href="#gallery" className="hover:text-[var(--primary)]">
+            Gallery
+          </a>
         </nav>
 
         {/* Mobile Menu Button */}
@@ -39,7 +48,11 @@ export default function Navigation({ school, branding }) {
           onClick={() => setOpen(!open)}
           aria-label="Toggle navigation"
         >
-          {open ? <X size={24} strokeWidth={3} /> : <Menu size={24} strokeWidth={3} />}
+          {open ? (
+            <X size={24} strokeWidth={3} />
+          ) : (
+            <Menu size={24} strokeWidth={3} />
+          )}
         </button>
       </div>
 

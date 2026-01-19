@@ -1,6 +1,5 @@
-import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
-import { useState } from "react";
+import Snackbar from "@mui/material/Snackbar";
 import { useSnackBarContext } from "../contexts/SnackBarContext";
 
 export default function CustomSnackBar() {
