@@ -5,6 +5,7 @@ import { ArrowRight } from 'lucide-react'
 import { Search } from 'lucide-react'
 import { UserPlus } from 'lucide-react'
 import AddChild from './AddChild'
+import Button from '../../../components/Button'
 
 function ChildrenTab({children,setModalStatus,setChildren}) {
   return (
@@ -31,16 +32,16 @@ function ChildrenTab({children,setModalStatus,setChildren}) {
                 Find School
               </Link>
 
-              <button
+              <Button
                 onClick={() => setModalStatus(() => ({
-                  isOpen: true,
-                  content: <AddChild setChildren={setChildren} setModalStatus={setModalStatus} />,
-                  title: `Add Child`,
-                }))}
-                className="bg-teal-700 cursor-pointer text-white  justify-center py-2.5 rounded-lg font-semibold text-sm flex items-center hover:bg-primary-hover transition-colors shadow-sm shadow-teal-100">
-                <span className="material-symbols-outlined text-sm "><UserPlus /></span>
-                Add Kid
-              </button>
+                    isOpen: true,
+                    content: <AddChild setChildren={setChildren} setModalStatus={setModalStatus} />,
+                    title: `Add Child`,
+                  }))}
+                  Icon={UserPlus}
+                  text={'Add Kid'}
+                 className="bg-teal-700 cursor-pointer text-white h-16  justify-center py-2.5 rounded-lg font-semibold text-sm flex items-center hover:bg-primary-hover transition-colors shadow-sm shadow-teal-100"
+                />
             </div>
 
 

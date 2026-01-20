@@ -15,6 +15,8 @@ function AddChild({setChildren,setModalStatus,
     const [Form, setForm] = useState({
         first_name: "",
         last_name: "",
+        date_of_birth:"",
+        phone_number:""
 
     });
     const [submitLoading,setSubmitLoading]=useState(false)
@@ -37,7 +39,7 @@ function AddChild({setChildren,setModalStatus,
                 }
                 setSubmitLoading(false)
 
-                toast('successfully Submitted')
+                toast('Child successfully created, Kindly check your mail for your child credentials')
                 
             },
             onError:()=>{
@@ -68,6 +70,8 @@ function AddChild({setChildren,setModalStatus,
                     required
                 />
 
+                
+
                 <Input
                     label="Last Name"
                     name="last_name"
@@ -75,6 +79,27 @@ function AddChild({setChildren,setModalStatus,
                     value={Form.last_name}
                     onChange={(val) => setForm((p) => ({ ...p, last_name: val }))}
                     required
+                />
+
+                <Input
+                    label="Phone"
+                    name="phone_no"
+                    placeholder={'Enter Phone Number'}
+                    value={Form.phone_number}
+                    onChange={(val) => setForm((p) => ({ ...p, phone_number: val }))}
+                    required
+                    type={'text'}
+                />
+
+
+                <Input
+                    label="Date of birth"
+                    name="dob"
+                    placeholder={'Select Date of birth'}
+                    value={Form.date_of_birth}
+                    onChange={(val) => setForm((p) => ({ ...p, date_of_birth: val }))}
+                    required
+                    type={'date'}
                 />
 
 

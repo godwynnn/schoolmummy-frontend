@@ -18,6 +18,7 @@ export default function SchoolDetail() {
   const { sid } = useParams();
   const { isLoading, setIsLoading } = useLoadingContext();
   const { setModalStatus } = useModalContext();
+  console.log(sid)
 
   useEffect(() => {
     submitRequest({
