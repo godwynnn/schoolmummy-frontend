@@ -5,9 +5,10 @@ import Button from '../../../components/Button'
 
 
 function ExistingChildren({handleSubmitData,setChildData, childData,
-    children,submitLoading,loading,setMode}) {
+    children,submitLoading,loading,setMode,school}) {
 
         // console.log(childData?.children_id?.length)
+        console.log(school)
   return (
     
     <>
@@ -27,6 +28,21 @@ function ExistingChildren({handleSubmitData,setChildData, childData,
         placeholder='Select Children(Child)'
         
         label='Select Children(Child)'
+        />
+
+
+        <CustomSelect 
+        
+        options={school?.classes?.map(val=>({'title':`${val?.name}`,
+            'value':val?.id}))
+        }
+        onChange={(res)=>setChildData((prev)=>({...prev,school_class:res}))}
+        value={childData.school_class}
+        
+        
+        placeholder='Select Class'
+        
+        label='Select Class'
         />
 
 

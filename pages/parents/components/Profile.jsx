@@ -83,8 +83,8 @@ function Profile({data}) {
 
 
 
-                                <div className="flex gap-3 w-full lg:w-auto">
-                                    <button className="flex-1 lg:flex-none flex items-center justify-center gap-2 border-2 border-teal-500 rounded-lg h-11 px-6 bg-teal-500 dark:bg-teal-500 text-white dark:text-[#f6f8f8] text-sm font-bold hover:bg-white hover:text-teal-500 transition-all">
+                                <div className="flex max-sm:flex-col max-sm:h-28 gap-3 w-full lg:w-auto">
+                                    <button className="h-11 cursor-pointer flex-1 lg:flex-none flex items-center justify-center gap-2 border-2 border-teal-500 rounded-lg  px-6 bg-teal-500 dark:bg-teal-500 text-white dark:text-[#f6f8f8] text-sm font-bold hover:bg-white hover:text-teal-500 transition-all">
                                         <span className="material-symbols-outlined text-sm"><Edit /></span>
                                         Edit Profile
                                     </button>
@@ -99,8 +99,8 @@ function Profile({data}) {
                                         <h2 className="text-xl text-teal-500 font-bold mb-6">Session Results</h2>
                                         <div className="space-y-3 text-teal-500">
                                             {/* <!-- Result Row 1 --> */}
-                                            <div className="group flex items-center  justify-between p-4 rounded-lg bg-background-light dark:bg-[#1a2e2e] hover:ring-1 hover:ring-primary transition-all">
-                                                <div className="flex items-center gap-4">
+                                            <div className="group flex max-sm:flex-col items-center  justify-between p-4 rounded-lg bg-background-light dark:bg-[#1a2e2e] hover:ring-1 hover:ring-primary transition-all">
+                                                <div className="flex  items-center gap-4">
                                                     <div className="size-10 rounded bg-white dark:bg-background-dark flex items-center justify-center text-primary shadow-sm">
                                                         <span className="material-symbols-outlined"><NotepadText/></span>
                                                     </div>
@@ -119,7 +119,7 @@ function Profile({data}) {
                                                 </div>
                                             </div>
                                             {/* <!-- Result Row 2 --> */}
-                                            <div className="group flex items-center justify-between p-4 rounded-lg bg-background-light dark:bg-[#1a2e2e] hover:ring-1 hover:ring-primary transition-all">
+                                            <div className="group flex max-sm:flex-col items-center justify-between p-4 rounded-lg bg-background-light dark:bg-[#1a2e2e] hover:ring-1 hover:ring-primary transition-all">
                                                 <div className="flex items-center gap-4">
                                                     <div className="size-10 rounded bg-white dark:bg-background-dark flex items-center justify-center text-primary shadow-sm">
                                                         <span className="material-symbols-outlined"><NotepadText/></span>

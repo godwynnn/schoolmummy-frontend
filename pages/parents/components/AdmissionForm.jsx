@@ -13,11 +13,13 @@ function AdmissionForm({school}) {
     const [children,setChildren]=useState([])
     const [childData,setChildData]=useState({
         children_id: null,
-        school:school?.id
+        school:school?.id,
+        school_class:null
     })
     const [loading, setLoading] = useState(true)
     const [submitLoading,setSubmitLoading]=useState(false)
     const [mode,setMode]=useState('existing')
+    
 
     useEffect(()=>{
         setLoading(true)
@@ -73,6 +75,7 @@ function AdmissionForm({school}) {
         submitLoading={submitLoading}
         loading={loading}
         setMode={setMode}
+        school={school}
 
     />
     :

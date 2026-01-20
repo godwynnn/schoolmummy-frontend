@@ -18,7 +18,6 @@ export default function SchoolDetail() {
   const { sid } = useParams();
   const { isLoading, setIsLoading } = useLoadingContext();
   const { setModalStatus } = useModalContext();
-  console.log(sid)
 
   useEffect(() => {
     submitRequest({
@@ -54,7 +53,7 @@ export default function SchoolDetail() {
         <>
           <Navigation school={school} branding={school.branding} />
           <main>
-            <Hero branding={school.branding} />
+            <Hero branding={school.branding} school={school} />
             <About branding={school.branding} school={school} />
             <Facilities facilities={school.branding?.facilities || []} />
             <Gallery gallery={school.branding?.gallery || []} />

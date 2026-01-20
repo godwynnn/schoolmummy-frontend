@@ -1,4 +1,5 @@
 import {
+  Badge,
   Building2,
   CalendarDays,
   ChartColumn,
@@ -12,6 +13,8 @@ import {
   Palette,
   School2,
   Settings,
+  Star,
+  UserPenIcon,
   Users,
   UserStar
 } from "lucide-react";
@@ -34,6 +37,7 @@ import SchoolTeachers from "./SchoolTeachers";
 import { SessionsManager } from "./SessionsManager";
 import { Subjects } from "./Subjects";
 import { TestTypes } from "./TestTypes";
+import AdmissionRequests from "./AdmissionRequests";
 
 function School() {
   const { school, getSchool } = useOutletContext();
@@ -81,6 +85,12 @@ function School() {
         value: "departments",
         icon: GitBranch,
         content: <ManageDepartments />,
+      },
+      {
+        label: "Admissions",
+        value: "admissions",
+        icon: Badge,
+        content: <AdmissionRequests/>,
       },
       {
         label: "Subjects",
