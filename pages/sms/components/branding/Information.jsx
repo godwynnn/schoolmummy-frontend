@@ -18,6 +18,8 @@ export default function Information({ branding, setBranding }) {
       setForm({
         email_1: branding.email_1 || "",
         phone_number_1: branding.phone_number_1 || "",
+        phone_number_2: branding.phone_number_2 || "",
+        phone_number_3: branding.phone_number_3 || "",
         about_us: branding.about_us || "",
         mission: branding.mission || "",
         vision: branding.vision || "",
@@ -64,6 +66,22 @@ export default function Information({ branding, setBranding }) {
         value={form.phone_number_1}
         onChange={(value) =>
           setForm((prev) => ({ ...prev, phone_number_1: value }))
+        }
+      />
+      <Input
+        label="Phone Number 2"
+        type={'tel'}
+        value={form.phone_number_2}
+        onChange={(value) =>
+          setForm((prev) => ({ ...prev, phone_number_2: value }))
+        }
+      />
+      <Input
+        label="Phone Number 3"
+        type={'tel'}
+        value={form.phone_number_3}
+        onChange={(value) =>
+          setForm((prev) => ({ ...prev, phone_number_3: value }))
         }
       />
 

@@ -27,6 +27,8 @@ export default function ContactCard({ school }) {
         {school.branding.phone_number_1 && (
           <div className="flex items-start gap-3">
             <Phone size={16} className="mt-0.5 text-gray-400" />
+            <p>
+
             {school.branding.phone_number_1 && (
               <span>{school.branding.phone_number_1}</span>
             )}
@@ -37,6 +39,7 @@ export default function ContactCard({ school }) {
             {school.branding.phone_number_3 && (
               <span>, {school.branding.phone_number_3}</span>
             )}
+            </p>
           </div>
         )}
 

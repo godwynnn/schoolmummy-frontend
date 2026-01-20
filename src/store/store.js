@@ -1,8 +1,7 @@
-import { configureStore } from "@reduxjs/toolkit";
-import { thunk } from "redux-thunk";
+import { combineReducers, configureStore } from "@reduxjs/toolkit";
+import { persistReducer, persistStore } from "redux-persist";
 import storage from "redux-persist/lib/storage";
-import { persistReducer,persistStore } from "redux-persist";
-import { combineReducers } from "@reduxjs/toolkit";
+import { thunk } from "redux-thunk";
 import { ChatReducer, TestReducer } from "../reducer/reducer";
 
 

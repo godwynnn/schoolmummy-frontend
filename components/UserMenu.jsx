@@ -4,7 +4,7 @@ import {
   PopoverPanel,
   Transition,
 } from "@headlessui/react";
-import { CreditCard, LogOut, Stars, User2, UserStar } from "lucide-react";
+import { CreditCard, LogIn, LogOut, Stars, User2, UserStar } from "lucide-react";
 import { Fragment } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -179,7 +179,7 @@ export default function UserMenu() {
           )}
         </div>
       ) : (
-        <Button to="/auth/login" text="Login" />
+        <Button fullWidth Icon={LogIn} to="/auth/login" text="Login" />
       )}
     </div>
   );
