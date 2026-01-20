@@ -85,11 +85,11 @@ function StudentAdmissionCard({ students, setStudents }) {
                             </div>
                         </div>
                         <div className="mt-auto p-4 flex gap-3 bg-gre dark:bg-gray-800/80">
-                            <button onClick={(e) => ApproveRequest(e, student?.id)} className="flex-1 cursor-pointer bg-teal-500 text-white py-2.5 rounded-lg text-sm font-bold shadow-sm hover:opacity-90 transition-all flex items-center justify-center gap-2">
+                            <button disabled={student?.status === 'approved'} onClick={(e) => ApproveRequest(e, student?.id)} className="flex-1 cursor-pointer bg-teal-500 text-white disabled:bg-gray-400 disabled:text-white py-2.5 rounded-lg text-sm font-bold shadow-sm hover:opacity-90 transition-all flex items-center justify-center gap-2">
                                 <span className="material-symbols-outlined text-lg"><CheckCircle2 /></span>
                                 Approve
                             </button>
-                            <button onClick={(e) => RejectRequest(e, student?.id)} className="flex-1 cursor-pointer bg-white dark:bg-gray-700 text-gray-600 dark:text-gray-200 border border-gray-200 dark:border-gray-600 py-2.5 rounded-lg text-sm font-bold hover:bg-red-50 hover:text-red-600 hover:border-red-100 transition-all flex items-center justify-center gap-2">
+                            <button disabled={student?.status === 'rejected'}  onClick={(e) => RejectRequest(e, student?.id)} className="flex-1 cursor-pointer  dark:bg-gray-700  dark:text-gray-200 border border-gray-200 disabled:bg-gray-400 disabled:text-white dark:border-gray-600 py-2.5 rounded-lg text-sm font-bold bg-red-200 text-red-600 hover:border-red-100 transition-all flex items-center justify-center gap-2">
                                 <span className="material-symbols-outlined text-lg"><XCircleIcon /></span>
                                 Reject
                             </button>

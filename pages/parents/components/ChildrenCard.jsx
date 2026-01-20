@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom'
 
 function ChildrenCard({ children }) {
     const { setModalStatus } = useModalContext()
+    // console.log(children)
     return (
         <>
             {children.map((val) => {
@@ -15,7 +16,7 @@ function ChildrenCard({ children }) {
                             <span className="absolute bottom-0 right-0 size-4 bg-green-500 border-2 border-white rounded-full"></span>
                         </div>
                         <h4 className="text-base font-bold text-teal-500">{val?.child?.first_name} {val?.child?.last_name}</h4>
-                        <p className="text-xs font-medium text-slate-500 mt-0.5">{`${val?.admission_status?.student_school?.school?.name || 'no school yet'}`} • Grade 10</p>
+                        <p className="text-xs font-medium text-slate-500 mt-0.5">{`${val?.admission_status?.student_school?.school?.name || 'no school yet'}`} • Grade: {val?.admission_status?.school_class?.name || 'Not Assigned'}</p>
                         <div className="flex w-full gap-2 mt-6">
                             
                             <Link to={`/parent/pc/${val?.id}`} className="flex-1 px-3 py-2 text-[11px] font-bold bg-teal-500  text-white border border-slate-200 rounded-lg hover:bg-slate-50  hover:text-teal-500 transition-colors uppercase">Profile</Link>
