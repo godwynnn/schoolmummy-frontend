@@ -2,6 +2,7 @@ import React from 'react'
 import { ChevronDown, Download, SortDescIcon, CheckCircle2, XCircleIcon, ChevronRight, ChevronLeft } from 'lucide-react'
 import { formatDateTime } from '../../../utils/DateTimeFormat'
 import { submitRequest } from '../../../utils/submitRequest'
+import toastMessage from '../../../utils/toast'
 
 function StudentAdmissionCard({ students, setStudents }) {
     console.log(students)
@@ -19,7 +20,11 @@ function StudentAdmissionCard({ students, setStudents }) {
                         student.id === id ? res.data : student
                     )
                 );
+                toastMessage('success','Admission Status updated')
 
+            },
+            onError:()=>{
+                toastMessage('error','Failed')
             }
         })
     }
@@ -38,6 +43,10 @@ function StudentAdmissionCard({ students, setStudents }) {
                         student.id === id ? res.data : student
                     )
                 );
+                toastMessage('success','Admission Status updated')
+            },
+            onError:()=>{
+                toastMessage('error','Failed')
             }
         })
     }
