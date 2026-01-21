@@ -81,10 +81,10 @@ function AdmissionRequests() {
                 {/* <!-- Toolbar & Filters --> */}
                 <div className="flex flex-col md:flex-row justify-between items-center gap-4 mb-6 bg-[#f0f4f4]/50 dark:bg-gray-800/30 p-4 rounded-xl">
                     <div className="flex gap-3 overflow-x-auto w-full md:w-auto pb-2 md:pb-0">
-                        <button className="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-gray-800 px-4 shadow-sm border border-gray-100 dark:border-gray-700">
+                        {/* <button className="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-gray-800 px-4 shadow-sm border border-gray-100 dark:border-gray-700">
                             <p className="text-sm font-semibold">All Grades</p>
                             <span className="material-symbols-outlined text-lg"><ChevronDown/></span>
-                        </button>
+                        </button> */}
                         <button className="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-gray-800 px-4 shadow-sm border border-gray-100 dark:border-gray-700">
                             <p className="text-sm font-semibold">Status</p>
                             <span className="material-symbols-outlined text-lg"><ChevronDown/></span>
