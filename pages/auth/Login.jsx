@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Button from "../../components/Button";
-import CircularLoading from "../../components/CircularLoading";
 import Input from "../../components/Input";
 import { useAnonymousUserContext } from "../../contexts/AnonymousUserContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
@@ -14,6 +13,7 @@ import { submitRequest } from "../../utils/submitRequest";
 
 function Login() {
   const { setIsLoading, isLoading } = useLoadingContext();
+  const navigate = useNavigate();
   const { pageLoading, setPageLoading } = usePageLoadingContext();
   const isWebView = !!window.ReactNativeWebView;
 
@@ -24,25 +24,23 @@ function Login() {
   const URLObject = new URLSearchParams(search);
   const next = URLObject.get("next");
   document.title = "Login - SchoolMummy";
+  const googleOneTap = useGoogleOneTapLogin({
+    disabled: user == null || user,
+    onSuccess: ({ credential }) => {
+      handleSocialLogin({ id_token: credential });
+    },
+    onError: () => toast.error("Login Failed"),
+  });
 
   useEffect(() => {
     if (user == null) return;
-    if (user) navigate(next || "/");
-    else
-      useGoogleOneTapLogin({
-        disabled: !!user,
-        onSuccess: ({ credential }) => {
-          handleSocialLogin({ id_token: credential });
-        },
-        onError: () => toast.error("Login Failed"),
-      });
+    else if (user) navigate(next || "/");
   }, [user]);
 
   const [loginForm, setLoginForm] = useState({
     password: "",
     email: "",
   });
-  const navigate = useNavigate();
 
   const submitLogin = async (e) => {
     e.preventDefault();
@@ -137,7 +135,7 @@ function Login() {
     },
   });
 
-  return user != null || !user ? (
+  return (
     <>
       <h2 className="text-center text-4xl font-semibold tracking-tight text-gray-900">
         Sign in
@@ -244,8 +242,6 @@ function Login() {
         </div>
       </div>
     </>
-  ) : (
-    <CircularLoading />
   );
 }
 
