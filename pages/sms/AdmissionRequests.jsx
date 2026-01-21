@@ -85,6 +85,8 @@ function AdmissionRequests() {
                             <p className="text-sm font-semibold">All Grades</p>
                             <span className="material-symbols-outlined text-lg"><ChevronDown/></span>
                         </button> */}
+
+                        
                         <button className="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-gray-800 px-4 shadow-sm border border-gray-100 dark:border-gray-700">
                             <p className="text-sm font-semibold">Status</p>
                             <span className="material-symbols-outlined text-lg"><ChevronDown/></span>
@@ -94,10 +96,11 @@ function AdmissionRequests() {
                             <span className="material-symbols-outlined text-lg"><SortDescIcon/></span>
                         </button>
                     </div>
-                    <button className="flex w-full md:w-auto items-center justify-center rounded-lg h-10 bg-teal-500 text-white gap-2 text-sm font-bold px-6 shadow-md hover:shadow-lg transition-all">
+
+                    {/* <button className="flex w-full md:w-auto items-center justify-center rounded-lg h-10 bg-teal-500 text-white gap-2 text-sm font-bold px-6 shadow-md hover:shadow-lg transition-all">
                         <span className="material-symbols-outlined text-lg"><CheckCircle2/></span>
                         <span className="truncate">Batch Approve Selection</span>
-                    </button>
+                    </button> */}
                 </div>
 
                 
