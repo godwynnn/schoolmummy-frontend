@@ -17,7 +17,7 @@ import { Link } from 'react-router-dom'
 
 function Profile({data}) {
     
-console.log(data)
+// console.log(data)
   
 
 

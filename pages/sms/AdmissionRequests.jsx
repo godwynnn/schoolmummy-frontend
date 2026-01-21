@@ -29,7 +29,7 @@ function AdmissionRequests() {
 
         })
     },[])
-    console.log(students)
+    // console.log(students)
 
     const TotalPending=students?.filter((student)=>{
         return student?.status === 'pending'
@@ -86,7 +86,7 @@ function AdmissionRequests() {
                             <span className="material-symbols-outlined text-lg"><ChevronDown/></span>
                         </button> */}
 
-                        
+
                         <button className="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-gray-800 px-4 shadow-sm border border-gray-100 dark:border-gray-700">
                             <p className="text-sm font-semibold">Status</p>
                             <span className="material-symbols-outlined text-lg"><ChevronDown/></span>
