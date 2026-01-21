@@ -24,7 +24,7 @@ function LayoutContainer({
     <div>
       <Spinner loading={isLoading} className={"z-[1000]"} />
 
-      <div className="w-full  flex-row">
+      <div className="w-full ">
         <div
           className={`flex flex-col relative flex-1`}
           ref={headerWidthRef}
