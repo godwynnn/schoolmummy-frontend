@@ -25,17 +25,18 @@ function Login() {
   const next = URLObject.get("next");
   document.title = "Login - SchoolMummy";
 
-const oneTapLogin = useGoogleOneTapLogin({
-  disabled: !!user,
-  onSuccess: ({ credential }) => {
-    handleSocialLogin({ id_token: credential });
-  },
-  onError: () => toast.error("Login Failed"),
-});
-
-useEffect(() => {
-  if (user) navigate(next || "/");
-}, [user]);
+  useEffect(() => {
+    if (user == null) return;
+    if (user) navigate(next || "/");
+    else
+      useGoogleOneTapLogin({
+        disabled: !!user,
+        onSuccess: ({ credential }) => {
+          handleSocialLogin({ id_token: credential });
+        },
+        onError: () => toast.error("Login Failed"),
+      });
+  }, [user]);
 
   const [loginForm, setLoginForm] = useState({
     password: "",
