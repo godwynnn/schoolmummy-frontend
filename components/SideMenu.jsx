@@ -6,31 +6,34 @@ function SideMenu({ menuItems }) {
   const pathSegments = pathname
     .split("/")
     .filter(Boolean)
-    .map(s => s.toLowerCase());
+    .map((s) => s.toLowerCase());
 
   return (
-    <ul className="flex flex-col gap-1 p-0">
+    <ul className="flex flex-col p-0 w-full">
       {menuItems?.map((item, index) => {
         const itemSegments = (item.to || "")
           .split("/")
           .filter(Boolean)
-          .map(s => s.toLowerCase());
+          .map((s) => s.toLowerCase());
 
         // Root item
         if (item.to === "/") {
           const isActiveRoot = pathname === "/";
           return (
-            <li key={index}>
+            <li key={index} className="w-full">
               <Link
                 to={item.to}
-                className={`flex flex-row items-center gap-2 rounded-lg p-1 px-4 relative transition-all duration-200 ${
-                  isActiveRoot ? "bg-teal-50 font-semibold" : "hover:bg-teal-50"
-                }`}
+                className={`  flex flex-1 gap-6 items-center p-2 px-4 border-l-4 w-full h-11 font-normal
+                      cursor-pointer ${
+                        isActiveRoot
+                          ? "bg-teal-50  text-teal-800 border-l-teal-600"
+                          : " text-gray-500 hover:bg-gray-100 border-transparent"
+                      }`}
               >
                 {item.icon && (
                   <item.icon
-                    size={17}
-                    strokeWidth={isActiveRoot ? 2.5 : 2}
+                    size={20}
+                    strokeWidth={isActiveRoot ? 1.5 : 1.5}
                     className={isActiveRoot ? "text-teal-700" : "text-black"}
                   />
                 )}
@@ -58,8 +61,7 @@ function SideMenu({ menuItems }) {
 
         const base = itemLast.replace(/s$/, "");
         const lastMatches =
-          pathSegmentToCompare &&
-          pathSegmentToCompare.startsWith(base);
+          pathSegmentToCompare && pathSegmentToCompare.startsWith(base);
 
         const isActive =
           parentMatches &&
@@ -69,17 +71,20 @@ function SideMenu({ menuItems }) {
         const Icon = item.icon;
 
         return (
-          <li key={index}>
+          <li key={index} className="w-full">
             <Link
               to={item.to}
-              className={`flex flex-row items-center gap-2 rounded-lg p-0 px-4 relative transition-all duration-200 ${
-                isActive ? "bg-teal-50 font-semibold" : "hover:bg-teal-50"
-              }`}
+              className={`  flex flex-1 gap-6 items-center font-normal p-2 px-4 border-l-4 w-full h-11
+                      cursor-pointer ${
+                        isActive
+                          ? "bg-teal-50 text-teal-800 border-l-teal-600"
+                          : " text-gray-500 hover:bg-gray-100 border-transparent"
+                      }`}
             >
               {Icon && (
                 <Icon
-                  size={17}
-                  strokeWidth={isActive ? 2.5 : 2}
+                  size={20}
+                  strokeWidth={isActive ? 1.5 : 1.5}
                   className={isActive ? "text-teal-700" : "text-black"}
                 />
               )}

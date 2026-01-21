@@ -26,6 +26,7 @@ function AddStudent({ school, campus, getSchool }) {
     avatar: "",
     campus_id: campus?.id,
     campus: campus?.id,
+    date_of_birth: "",
   });
 
   const navigate = useNavigate();

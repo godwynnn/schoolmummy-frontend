@@ -28,25 +28,25 @@ export default function AppProviders() {
             <TestTypesContextProvider>
               <SchoolsContextProvider>
                 <StudentSchoolsContextProvider>
-                  <StudentMockTestsContextProvider>
-                    <DashboardContextProvider>
-                      <InvoicesContextProvider>
-                        <SubjectsContextProvider>
-                          <ClassesContextProvider>
-                            <SessionsContextProvider>
-                              <NavContextProvider>
-                                <AIChatContextProvider>
-                                  <ClassroomContextProvider>
+                  <DashboardContextProvider>
+                    <InvoicesContextProvider>
+                      <SubjectsContextProvider>
+                        <ClassesContextProvider>
+                          <SessionsContextProvider>
+                            <NavContextProvider>
+                              <AIChatContextProvider>
+                                <ClassroomContextProvider>
+                                  <StudentMockTestsContextProvider>
                                     <Outlet />
-                                  </ClassroomContextProvider>
-                                </AIChatContextProvider>
-                              </NavContextProvider>
-                            </SessionsContextProvider>
-                          </ClassesContextProvider>
-                        </SubjectsContextProvider>
-                      </InvoicesContextProvider>
-                    </DashboardContextProvider>
-                  </StudentMockTestsContextProvider>
+                                  </StudentMockTestsContextProvider>
+                                </ClassroomContextProvider>
+                              </AIChatContextProvider>
+                            </NavContextProvider>
+                          </SessionsContextProvider>
+                        </ClassesContextProvider>
+                      </SubjectsContextProvider>
+                    </InvoicesContextProvider>
+                  </DashboardContextProvider>
                 </StudentSchoolsContextProvider>
               </SchoolsContextProvider>
             </TestTypesContextProvider>

@@ -4,7 +4,14 @@ import {
   PopoverPanel,
   Transition,
 } from "@headlessui/react";
-import { CreditCard, LogIn, LogOut, Stars, User2, UserStar } from "lucide-react";
+import {
+  CreditCard,
+  LogIn,
+  LogOut,
+  Stars,
+  User2,
+  UserStar,
+} from "lucide-react";
 import { Fragment } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -169,7 +176,7 @@ export default function UserMenu() {
                 text="Upgrade"
                 to="/account/choose-plan"
                 className="
-                  bg-white border border-gray-300
+                  bg-white border border-gray-300 text-xs
                   rounded-full text-black
                   group-hover:bg-gray-100
                 "

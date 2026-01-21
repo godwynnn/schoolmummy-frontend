@@ -18,27 +18,26 @@ createRoot(document.getElementById("root")).render(
     <LoadingContextProvider>
       <UserContextProvider>
         <PlanContextProvider>
-
-        <ModalContextProvider>
-          <ConfirmContextProvider>
-            <SnackBarContextProvider>
-              <PageLoadingContextProvider>
-                <MTThemeProvider
-                  value={{
-                    theme: customMTTheme,
-                    mode: "light",
-                  }}
-                >
-                  <ThemeProvider theme={customTheme}>
-                    <App />
-                  </ThemeProvider>
-                </MTThemeProvider>
-              </PageLoadingContextProvider>
-            </SnackBarContextProvider>
-          </ConfirmContextProvider>
-        </ModalContextProvider>
+          <ModalContextProvider>
+            <ConfirmContextProvider>
+              <SnackBarContextProvider>
+                <PageLoadingContextProvider>
+                  <MTThemeProvider
+                    value={{
+                      theme: customMTTheme,
+                      mode: "light",
+                    }}
+                  >
+                    <ThemeProvider theme={customTheme}>
+                      <App />
+                    </ThemeProvider>
+                  </MTThemeProvider>
+                </PageLoadingContextProvider>
+              </SnackBarContextProvider>
+            </ConfirmContextProvider>
+          </ModalContextProvider>
         </PlanContextProvider>
       </UserContextProvider>
     </LoadingContextProvider>
-  </StrictMode>
+  </StrictMode>,
 );

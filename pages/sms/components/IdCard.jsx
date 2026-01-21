@@ -10,11 +10,12 @@ import CardFront from "./CardFront";
 export default function IdCard({ campus, school, user, role, studentClass }) {
   const frontRef = useRef(null);
   const backRef = useRef(null);
-  const [isProcessing, setIsProcessing] = useState(false)
+  const [isProcessing, setIsProcessing] = useState(false);
   const [avatarBase64, setAvatarBase64] = useState(null);
   const [logoBase64, setLogoBase64] = useState(null);
 
   const primaryColor = school?.branding?.primary_color || "#05505C";
+  const secondaryColor = school?.branding?.secondary_color || "#05505C";
 
   // Convert image URL to base64
   const loadImageAsBase64 = async (url) => {
@@ -41,7 +42,7 @@ export default function IdCard({ campus, school, user, role, studentClass }) {
 
   const downloadPDF = async () => {
     try {
-      setIsProcessing(true)
+      setIsProcessing(true);
       const front = frontRef.current;
       const back = backRef.current;
       if (!front || !back) return toast.error("Missing card sides");
@@ -62,7 +63,7 @@ export default function IdCard({ campus, school, user, role, studentClass }) {
 
       // Capture back
       const backCanvas = await html2canvas(back, {
-        scale: 2,
+        scale: 4,
         useCORS: true,
         allowTaint: true,
         backgroundColor: "#fff",
@@ -75,7 +76,10 @@ export default function IdCard({ campus, school, user, role, studentClass }) {
       const backImg = backCanvas.toDataURL("image/png");
 
       // Validate PNGs before adding
-      if (!frontImg.startsWith("data:image/png") || !backImg.startsWith("data:image/png")) {
+      if (
+        !frontImg.startsWith("data:image/png") ||
+        !backImg.startsWith("data:image/png")
+      ) {
         console.error("Invalid PNG data:", { frontImg, backImg });
         return toast.error("Error generating image — try again.");
       }
@@ -91,10 +95,10 @@ export default function IdCard({ campus, school, user, role, studentClass }) {
       pdf.addPage();
       pdf.addImage(backImg, "PNG", 0, 0, 212, 336);
 
-      setIsProcessing(false)
+      setIsProcessing(false);
       pdf.save(`${user.first_name}-${user.last_name}-ID.pdf`);
     } catch (error) {
-      setIsProcessing(false)
+      setIsProcessing(false);
       console.error("PDF generation error:", error);
       toast.error("Failed to generate ID card PDF");
     }
@@ -105,14 +109,14 @@ export default function IdCard({ campus, school, user, role, studentClass }) {
       {/* Download button (hidden in PDF) */}
       <button
         onClick={downloadPDF}
-        disabled = {isProcessing}
+        disabled={isProcessing}
         className="download-btn absolute top-2 right-2 z-20 p-2 bg-gray-800 text-white hover:bg-black cursor-pointer rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
       >
-       {
-        isProcessing ?
-        <Loader2 size={15} className="animate-spin animate" /> :
-        <Download size={15} />
-       }
+        {isProcessing ? (
+          <Loader2 size={15} className="animate-spin animate" />
+        ) : (
+          <Download size={15} />
+        )}
       </button>
 
       {/* FRONT */}
@@ -125,22 +129,23 @@ export default function IdCard({ campus, school, user, role, studentClass }) {
           studentClass={studentClass}
           logoBase64={logoBase64}
           avatarBase64={avatarBase64}
+          secondaryColor={secondaryColor}
           primaryColor={primaryColor}
         />
       </div>
 
       {/* BACK (hidden on screen, used for export) */}
       <div
-  ref={backRef}
-  className="absolute -left-[9999px] top-0 w-[212px] h-[336px] overflow-hidden"
->
-  <CardBack
-    school={school}
-    campus={campus}
-    logoBase64={logoBase64}
-    primaryColor={primaryColor}
-  />
-</div>
+        ref={backRef}
+        className="absolute -left-[9999px] top-0 w-[212px] h-[336px] overflow-hidden"
+      >
+        <CardBack
+          school={school}
+          campus={campus}
+          logoBase64={logoBase64}
+          primaryColor={primaryColor}
+        />
+      </div>
     </div>
   );
 }

@@ -20,7 +20,8 @@ export default function Mock() {
     <div className="">
       <div className="">
         <p className="text-sm font-semibold">Mock Tests</p>
-      </div>      <div className="mt-10">
+      </div>{" "}
+      <div className="mt-10">
         {tests != null && quota != null ? (
           <>
             {quota && (
@@ -28,7 +29,7 @@ export default function Mock() {
                 <UpgradeWrapper
                   defaultPlan={plan}
                   used={quota.today}
-                  max = {quota.today >= 10}
+                  max={quota.today >= 10}
                   text={"Your daily quota is exhausted. Will reset tomorrow."}
                   limits={[
                     { plan: "free", limit: 1 },
@@ -45,8 +46,7 @@ export default function Mock() {
                           setModalStatus(() => ({
                             isOpen: true,
                             content: (
-                              <MockForm
-                              />
+                              <MockForm getTests={getTests} quota={quota} />
                             ),
                             title: "Create Mock Test",
                           }))

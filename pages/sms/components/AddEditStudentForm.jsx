@@ -178,6 +178,23 @@ export function AddEditStudentForm({
         />
       </div>
 
+        <div className="mt-4">
+          <Input
+            label={"Date of birth"}
+            id={"date_of_birth"}
+            type={"date"}
+            placeholder={"Select date of birth"}
+            name={"dat_of_birth"}
+            required={"1"}
+            value={form.date_of_birth}
+            onChange={(value) => {
+              setForm((current) => ({
+                ...current,
+                date_of_birth: value,
+              }));
+            }}
+          ></Input>
+        </div>
       {school.campuses?.length > 0 && (
         <div className="mt-4">
           <CustomSelect

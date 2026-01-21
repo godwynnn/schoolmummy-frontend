@@ -8,12 +8,11 @@ import PageUpgradeWrapper from "../../../../components/PageUpgradeWrapper";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../contexts/ModalContext";
 import { usePlanContext } from "../../../../contexts/PlanContext";
-import { useStudentMockTestsContext } from "../../../../contexts/student/StudentMockTestsContext";
 import { submitRequest } from "../../../../utils/submitRequest";
 
-export default function MockForm() {
+export default function MockForm({ getTests, quota }) {
   const { setModalStatus } = useModalContext();
-  const { tests, getTests, quota, setTests } = useStudentMockTestsContext();
+  // const { tests, getTests, quota, setTests } = useStudentMockTestsContext();
   const [aiForm, setAiForm] = useState({
     description: "",
     numQuestions: "",
@@ -26,17 +25,17 @@ export default function MockForm() {
 
   useEffect(() => {
     if (!plan || plan?.name == "free")
-      setNOQOptions([{ value: "10", title: "10" }]);
+      setNOQOptions([{ value: "5", title: "5" }]);
     else if (plan.name.toLowerCase() == "studentlite")
       setNOQOptions([
+        { value: "5", title: "5" },
         { value: "10", title: "10" },
-        { value: "20", title: "20" },
       ]);
     else
       setNOQOptions([
         { value: "10", title: "10" },
         { value: "20", title: "20" },
-        { value: "30", title: "30" },
+        { value: "40", title: "40" },
       ]);
   }, [plan]);
 
@@ -68,7 +67,7 @@ export default function MockForm() {
       },
       onError: (response) => {
         toast.error(
-          response.error || "Mock test could not be created. Try again later"
+          response.error || "Mock test could not be created. Try again later",
         );
       },
     });

@@ -9,9 +9,9 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import Button from "../components/Button";
-import { useModalContext } from "../contexts/ModalContext";
-import { submitRequest } from "../utils/submitRequest";
+import Button from "../../components/Button";
+import { useModalContext } from "../../contexts/ModalContext";
+import { submitRequest } from "../../utils/submitRequest";
 import AddReferral from "./components/AddReferral";
 
 export default function Dashboard() {
@@ -20,7 +20,6 @@ export default function Dashboard() {
     chart: { months: [], monthly_earnings: [] },
   });
   const [referrals, setReferrals] = useState([]);
-
 
   useEffect(() => {
     const fetchDashboard = async () => {
@@ -36,9 +35,9 @@ export default function Dashboard() {
         url: "/partners/referrals",
         method: "GET",
       });
-      if (res.status == 'success') {
-        
-        setReferrals(res.results)}
+      if (res.status == "success") {
+        setReferrals(res.results);
+      }
     };
 
     fetchDashboard();

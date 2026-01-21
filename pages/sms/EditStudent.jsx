@@ -17,6 +17,7 @@ function EditStudent({ studentProfile, school, getSchool }) {
         first_name: studentProfile.user?.first_name,
         last_name: studentProfile.user?.last_name,
         school_class: studentProfile?.class_profile?.school_class?.id,
+        date_of_birth:studentProfile.user?.date_of_birth,
         // mode: studentProfile.student?.mode,
         gender: studentProfile.user?.gender,
         campus: studentProfile.campus.id,

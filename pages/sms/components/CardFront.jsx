@@ -11,6 +11,7 @@ export default function CardFront({
   avatarBase64,
   logoBase64,
   primaryColor,
+  secondaryColor,
   studentClass
 }) {
   return (
@@ -22,7 +23,7 @@ export default function CardFront({
       <div className="flex flex-col items-start w-full pl-6 -mt-4 z-20 relative">
         <CardPhoto
           avatarBase64={avatarBase64}
-          primaryColor={primaryColor}
+          secondaryColor={secondaryColor}
           user={user}
         />
         <CardInfo user={user} role={role} />

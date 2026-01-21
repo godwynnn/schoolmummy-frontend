@@ -91,6 +91,14 @@ function StudentProfile({ studentProfile }) {
             <p className="font-semibold">Gender:</p>{" "}
             <p>{studentProfile?.user?.gender}</p>
           </div>
+          <div className="flex flex-wrap gap-5">
+            <p className="font-semibold">Date of birth:</p>{" "}
+            <p> {new Date(studentProfile?.user?.date_of_birth).toLocaleDateString(undefined, {
+          year: "numeric",
+          month: "numeric",
+          day: "numeric",
+        })}</p>
+          </div>
           {studentProfile.is_admin_created && (
             <div>
               <Button
