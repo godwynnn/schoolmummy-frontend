@@ -90,7 +90,7 @@ function School() {
         label: "Admissions",
         value: "admissions",
         icon: Badge,
-        content: <AdmissionRequests/>,
+        content: <AdmissionRequests  school={school}/>,
       },
       {
         label: "Subjects",

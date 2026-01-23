@@ -1,6 +1,7 @@
 import { Autocomplete, Box, Chip, TextField } from "@mui/material";
 import { useEffect, useMemo, useState } from "react";
 
+
 export default function CustomSelect({
   options = [],
   multiple = false,
@@ -11,6 +12,7 @@ export default function CustomSelect({
   placeholder = "Choose...",
   searchable = true,
   creatable = false,
+  className="w-full"
 }) {
   const [inputValue, setInputValue] = useState("");
 
@@ -68,7 +70,7 @@ export default function CustomSelect({
       freeSolo={creatable}
       value={selectedOptions}
       inputValue={inputValue}
-      className="w-full"
+      className={className}
       
 
       /* ---------------- SELECTION ---------------- */
