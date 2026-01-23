@@ -8,7 +8,7 @@ function ExistingChildren({handleSubmitData,setChildData, childData,
     children,submitLoading,loading,setMode,school}) {
 
         // console.log(childData?.children_id?.length)
-        console.log(school)
+        // console.log(school)
   return (
     
     <>

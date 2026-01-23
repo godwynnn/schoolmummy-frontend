@@ -3,10 +3,14 @@ import { ChevronDown, Download, SortDescIcon, CheckCircle2, XCircleIcon, Chevron
 import { formatDateTime } from '../../../utils/DateTimeFormat'
 import { submitRequest } from '../../../utils/submitRequest'
 import toastMessage from '../../../utils/toast'
+import { Eye } from 'lucide-react'
+import StudentRequestProfile from '../../sms/components/StudentRequestProfile'
+import { useModalContext } from '../../../contexts/ModalContext'
+import Button from '../../../components/Button'
 
 function StudentAdmissionCard({ students, setStudents }) {
-    console.log(students)
-
+    // console.log(students)
+    const { setModalStatus } = useModalContext()
 
     const RejectRequest = (e, id) => {
         e.preventDefault()
@@ -20,11 +24,11 @@ function StudentAdmissionCard({ students, setStudents }) {
                         student.id === id ? res.data : student
                     )
                 );
-                toastMessage('success','Admission Status updated')
+                toastMessage('success', 'Admission Status updated')
 
             },
-            onError:()=>{
-                toastMessage('error','Failed')
+            onError: () => {
+                toastMessage('error', 'Failed')
             }
         })
     }
@@ -37,16 +41,15 @@ function StudentAdmissionCard({ students, setStudents }) {
             url: `/parent/approve-admission/${id}`,
             method: 'PUT',
             onSuccess: (res) => {
-                console.log(res)
                 setStudents(prev =>
                     prev.map(student =>
                         student.id === id ? res.data : student
                     )
                 );
-                toastMessage('success','Admission Status updated')
+                toastMessage('success', 'Admission Status updated')
             },
-            onError:()=>{
-                toastMessage('error','Failed')
+            onError: () => {
+                toastMessage('error', 'Failed')
             }
         })
     }
@@ -94,14 +97,20 @@ function StudentAdmissionCard({ students, setStudents }) {
                             </div>
                         </div>
                         <div className="mt-auto p-4 flex gap-3 bg-gre dark:bg-gray-800/80">
-                            <button disabled={student?.status === 'approved'} onClick={(e) => ApproveRequest(e, student?.id)} className="flex-1 cursor-pointer bg-teal-500 text-white disabled:bg-gray-400 disabled:text-white py-2.5 rounded-lg text-sm font-bold shadow-sm hover:opacity-90 transition-all flex items-center justify-center gap-2">
-                                <span className="material-symbols-outlined text-lg"><CheckCircle2 /></span>
-                                Approve
-                            </button>
-                            <button disabled={student?.status === 'rejected'}  onClick={(e) => RejectRequest(e, student?.id)} className="flex-1 cursor-pointer  dark:bg-gray-700  dark:text-gray-200 border border-gray-200 disabled:bg-gray-400 disabled:text-white dark:border-gray-600 py-2.5 rounded-lg text-sm font-bold bg-red-200 text-red-600 hover:border-red-100 transition-all flex items-center justify-center gap-2">
-                                <span className="material-symbols-outlined text-lg"><XCircleIcon /></span>
-                                Reject
-                            </button>
+                            <Button
+                                onClick={() => setModalStatus(() => ({
+                                    isOpen: true,
+                                    content: <StudentRequestProfile ApproveRequest={ApproveRequest} 
+                                    RejectRequest={RejectRequest} setModalStatus={setModalStatus} data={student} />,
+                                    title: `Profile`,
+                                }))}
+                                Icon={Eye}
+                                text={'Preview'}
+
+                                className="flex-1 cursor-pointer bg-teal-500 text-white hover:text-teal-500 hover:bg-white border border-teal-500 py-2.5 rounded-lg text-sm font-bold shadow-sm hover:opacity-90 transition-all flex items-center justify-center gap-2"/>
+                            
+                            
+                            
                         </div>
                     </div>
                     )
