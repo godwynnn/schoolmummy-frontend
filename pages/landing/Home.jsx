@@ -1,3 +1,4 @@
+import { Tooltip } from "@mui/material";
 import { Info, PanelsRightBottomIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import CircularLoading from "../../components/CircularLoading";
@@ -24,14 +25,18 @@ export default function Home() {
     <div className="flex flex-col min-h-screen w-full overflow-x-hidden">
       <div className="fixed right-0 top-0 p-2 h-screen flex flex-col items-center justify-center z-50">
         <div className="rounded-full p-2 bg-black py-5  flex flex-col gap-2 ">
-          <PanelsRightBottomIcon
-            onClick={() => setActiveUI(() => "dashboard")}
-            className={`hover:cursor-pointer ${activeUI == "dashboard" ? "text-teal-400" : "text-gray-200"}`}
-          />
-          <Info
-            onClick={() => setActiveUI(() => "home")}
-            className={`hover:cursor-pointer ${activeUI == "home" ? "text-teal-400" : "text-gray-200"}`}
-          />
+          <Tooltip title={"Dashboard"}>
+            <PanelsRightBottomIcon
+              onClick={() => setActiveUI(() => "dashboard")}
+              className={`hover:cursor-pointer ${activeUI == "dashboard" ? "text-teal-400" : "text-gray-200"}`}
+            />
+          </Tooltip>
+          <Tooltip title={"Info"}>
+            <Info
+              onClick={() => setActiveUI(() => "home")}
+              className={`hover:cursor-pointer ${activeUI == "home" ? "text-teal-400" : "text-gray-200"}`}
+            />
+          </Tooltip>
         </div>
       </div>
       {user != null ? (
