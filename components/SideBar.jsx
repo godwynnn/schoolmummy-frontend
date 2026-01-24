@@ -4,7 +4,7 @@ import { Menu } from "lucide-react";
 import * as React from "react";
 import SideNav from "./Sidenav";
 
-export default function MobileSideBar({ menuItems }) {
+export default function SideBar({ menuItems }) {
   const [state, setState] = React.useState({
     top: false,
     left: false,
@@ -45,7 +45,7 @@ export default function MobileSideBar({ menuItems }) {
           onClick={toggleDrawer("left", true)}
           className="hover:bg-gray-100 cursor-pointer h-10  flex items-center justify-center p-0 w-10 rounded-full"
         >
-          <Menu className="text-gray-700" size={20} strokeWidth={3} />
+          <Menu className="text-gray-700" size={25} strokeWidth={1.5} />
         </span>
         <SwipeableDrawer
           anchor={"left"}

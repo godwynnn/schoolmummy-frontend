@@ -1,5 +1,5 @@
 import { useUserContext } from "../../contexts/UserContext";
-import MobileSideBar from "../MobileSideBar";
+import SideBar from "../SideBar";
 import UserAccountMenu from "../UserAccountMenu";
 
 export default function Header({ menuItems, userAccountMenuItems }) {
@@ -8,10 +8,9 @@ export default function Header({ menuItems, userAccountMenuItems }) {
     <div
       className={`p-3 text-black justify-between items-center flex-row border-b-1 border-b-gray-200 flex bg-white flex-1 w-full z-10 h-16`}
     >
-
-      <MobileSideBar menuItems={menuItems} ></MobileSideBar>
+      <SideBar menuItems={menuItems}></SideBar>
       <div className="flex flex-1 items-center ">
-       <UserAccountMenu menuItems={userAccountMenuItems} />
+        <UserAccountMenu menuItems={userAccountMenuItems} />
       </div>
     </div>
   );

@@ -1,0 +1,16 @@
+export const guardianRelationships = [
+  { value: "father", title: "Father" },
+  { value: "mother", title: "Mother" },
+  { value: "step_father", title: "Stepfather" },
+  { value: "step_mother", title: "Stepmother" },
+  { value: "grandfather", title: "Grandfather" },
+  { value: "grandmother", title: "Grandmother" },
+  { value: "uncle", title: "Uncle" },
+  { value: "aunt", title: "Aunt" },
+  { value: "brother", title: "Brother" },
+  { value: "sister", title: "Sister" },
+  { value: "legal_guardian", title: "Legal Guardian" },
+  { value: "foster_parent", title: "Foster Parent" },
+  { value: "caregiver", title: "Caregiver" },
+  { value: "other", title: "Other" },
+];

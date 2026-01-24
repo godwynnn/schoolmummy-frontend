@@ -1,4 +1,7 @@
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
+import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useClassroomContext } from "../../contexts/sms/schools/ClassroomsContext";
 import { useStudentSchoolsContext } from "../../contexts/student/StudentSchoolsContext";
 import { useTeacherClassProfilesContext } from "../../contexts/teacher/TeacherClassProfilesContext";
@@ -10,10 +13,22 @@ import TeacherSchoolCard from "../teacher/components/SchoolCard";
 
 function Dashboard() {
   const { classrooms } = useClassroomContext();
+  const { setIsLoading } = useLoadingContext();
+
   const { user } = useUserContext();
   const { studentSchoolProfiles } = useStudentSchoolsContext();
   const { classProfiles } = useTeacherClassProfilesContext();
+  const navigate = useNavigate();
 
+  useEffect(() => {
+    if (user == null) setIsLoading(() => true);
+    else if (!user) {
+      setIsLoading(() => false);
+      navigate(`/auth/login?next=/dashboard`);
+    } else {
+      setIsLoading(() => false);
+    }
+  }, [user]);
   // useEffect(()=>{
   //   getSchools()
   // },[])
@@ -29,7 +44,6 @@ function Dashboard() {
           <span className="rounded-full p-1 bg-blue-50 px-3 font-medium text-xs">
             Your Classrooms
           </span>
-
         </div>
         <div className="mt-10 w-full">
           {classrooms != null ? (
@@ -49,7 +63,7 @@ function Dashboard() {
                           classroom={classroom}
                           key={classroom.id}
                         />
-                      )
+                      ),
                     )}
                 </>
               </div>
@@ -69,7 +83,6 @@ function Dashboard() {
           <span className="rounded-full p-1 bg-blue-50 px-3 font-medium text-xs">
             Your schools
           </span>
-         
         </div>
         <div className="mt-10 w-full">
           {studentSchoolProfiles != null && classProfiles != null ? (

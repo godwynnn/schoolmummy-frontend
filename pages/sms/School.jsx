@@ -13,16 +13,15 @@ import {
   Palette,
   School2,
   Settings,
-  Star,
-  UserPenIcon,
   Users,
-  UserStar
+  UserStar,
 } from "lucide-react";
 import { useMemo } from "react";
 import { useOutletContext } from "react-router-dom";
 
 import CustomVerticalTab from "../../components/CustomVerticalTab";
 import { AcademicCycleManager } from "./AcademicCycleManager";
+import AdmissionRequests from "./AdmissionRequests";
 import Branding from "./Branding";
 import Campuses from "./Campuses";
 import Classes from "./Classes";
@@ -37,7 +36,6 @@ import SchoolTeachers from "./SchoolTeachers";
 import { SessionsManager } from "./SessionsManager";
 import { Subjects } from "./Subjects";
 import { TestTypes } from "./TestTypes";
-import AdmissionRequests from "./AdmissionRequests";
 
 function School() {
   const { school, getSchool } = useOutletContext();
@@ -90,7 +88,7 @@ function School() {
         label: "Admissions",
         value: "admissions",
         icon: Badge,
-        content: <AdmissionRequests/>,
+        content: <AdmissionRequests />,
       },
       {
         label: "Subjects",
@@ -141,14 +139,17 @@ function School() {
         content: <SchoolProfile />,
       },
     ],
-    [school]
+    [school],
   );
-
 
   document.title = `${school?.name || ""} - SchoolMummy`;
 
   return (
-   <CustomVerticalTab tools={tools} title={school.name} defaultTab={'overview'} />
+    <CustomVerticalTab
+      tools={tools}
+      title={school.name}
+      defaultTab={"overview"}
+    />
   );
 }
 

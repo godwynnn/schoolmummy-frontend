@@ -30,7 +30,7 @@ export default function InputFileUpload({ onChange, placeholder, accept }) {
       if (selectedFile.size > MAX_FILE_SIZE) {
         toastMessage(
           "error",
-          "File size exceeds 50MB. Please choose a smaller file."
+          "File size exceeds 50MB. Please choose a smaller file.",
         );
         event.target.value = null;
         return;
@@ -64,14 +64,14 @@ export default function InputFileUpload({ onChange, placeholder, accept }) {
           <Box
             display="flex"
             alignItems="center"
-            position={'relative'}
+            position={"relative"}
             width={100}
             mb={2}
             p={1}
-            className={'flex items-center justify-center'}
+            className={"flex items-center justify-center"}
             border="1px solid #ccc"
             borderRadius="8px"
-            >
+          >
             {/* Preview section */}
             {preview ? (
               <Box display="flex flex-col" alignItems="center" gap={1}>
@@ -110,14 +110,16 @@ export default function InputFileUpload({ onChange, placeholder, accept }) {
                 {file.name}
               </Typography>
             )}
-            <X size={20} onClick={handleClear} className="absolute cursor-pointer top-2 right-2 text-red-700" />
-              
+            <X
+              size={20}
+              onClick={handleClear}
+              className="absolute cursor-pointer top-2 right-2 text-red-700"
+            />
           </Box>
         </div>
       )}{" "}
       {/* Upload button */}
       <Button
-      
         component="label"
         role={undefined}
         variant="outlined"

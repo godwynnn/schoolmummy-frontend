@@ -70,7 +70,7 @@ export default function UserMenu() {
   if (user === null) return null;
 
   return (
-    <div className="flex fixed bottom-0 z-50 border-t w-72 left-0 p-2 py-2 border-gray-200 bg-gray-50">
+    <div className="flex fixed bottom-0 z-50 border-t w-75 left-0 p-2 py-2 border-gray-200 bg-gray-50">
       {user ? (
         <div
           className="

@@ -171,13 +171,12 @@ export default function CustomVerticalTab({ title, tools, defaultTab }) {
             </div>
 
             {/* ============================ CONTENT ============================ */}
-            <TabsBody className="flex-1 overflow-y-auto" animate={false}>
+            <TabsBody
+              className="h-[calc(100vh-6rem)] flex-1 overflow-y-auto"
+              animate={false}
+            >
               {tools.map(({ value, content }) => (
-                <TabPanel
-                  key={value}
-                  value={value}
-                  className="overflow-y-auto  h-[calc(100vh-6rem)]"
-                >
+                <TabPanel key={value} value={value} className="">
                   {content}
                 </TabPanel>
               ))}

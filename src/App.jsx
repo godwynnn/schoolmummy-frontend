@@ -21,6 +21,7 @@ import CommunityRoutes from "../routes/CommunityRoutes";
 import { DashboardRoutes } from "../routes/DashboardRoutes";
 import GameRoutes from "../routes/GameRoutes";
 import JobRoutes from "../routes/JobRoutes";
+import { LandingRoutes } from "../routes/LandingRoutes";
 import { ParentRoutes } from "../routes/ParentRoutes";
 import { PartnersRoutes } from "../routes/PartnersRoutes";
 import PaymentRoutes from "../routes/PaymentRoutes";
@@ -68,6 +69,7 @@ function App() {
         {/* ================= PLATFORM APP ================= */}
         <Route element={<AppProviders />}>
           <Route>
+            {LandingRoutes}
             {AccountRoutes}
             {BusinessRoutes}
             {StudentClassroomRoutes}

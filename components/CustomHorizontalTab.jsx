@@ -25,7 +25,7 @@ export default function CustomHorizontalTab({ title, tools, defaultTab }) {
           {/* ============================ BODY ============================ */}
           <Tabs value={activeTab}>
             <TabsHeader
-              className="bg-transparent gap-1 w-max rounded-none"
+              className="bg-transparent gap-1 w-full pb-2 px-0 rounded-none overflow-x-auto"
               indicatorProps={{
                 className: "bg-gray-200 shadow-none ",
               }}
@@ -37,7 +37,7 @@ export default function CustomHorizontalTab({ title, tools, defaultTab }) {
                   onClick={() => {
                     handleTabChange(tool.value);
                   }}
-                  className={`p-1 px-4 text-sm rounded-lg hover:bg-gray-100 ${
+                  className={`p-1 px-4 text-sm rounded-lg hover:bg-gray-100 w-max ${
                     activeTab === tool.value ? "text-teal-700" : ""
                   }`}
                 >
@@ -46,7 +46,7 @@ export default function CustomHorizontalTab({ title, tools, defaultTab }) {
               ))}
             </TabsHeader>
 
-            <TabsBody className="mt-6 px-3">
+            <TabsBody className="mt-0 px-3  h-[calc(100vh-14rem)] overflow-y-auto">
               {tools.map((tool) => (
                 <TabPanel key={tool.value} value={tool.value} className="p-2">
                   {tool.content}

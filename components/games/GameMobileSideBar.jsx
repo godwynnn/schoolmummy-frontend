@@ -1,7 +1,7 @@
-import * as React from "react";
+import { Bars3Icon } from "@heroicons/react/24/outline";
 import Box from "@mui/material/Box";
 import SwipeableDrawer from "@mui/material/SwipeableDrawer";
-import { Bars3Icon } from "@heroicons/react/24/outline";
+import * as React from "react";
 import GameSideNav from "./GameSidenav";
 
 export default function GameMobileSideBar({ menuItems }) {
@@ -39,13 +39,11 @@ export default function GameMobileSideBar({ menuItems }) {
   return (
     <div>
       <React.Fragment key={"left"}>
-        <div onClick={toggleDrawer("left", true)} className="flex items-center bg-amber-900 justify-center rounded-full h-10 w-10 cursor-pointer lg:hidden ">
-          <Bars3Icon
-            
-            className="cursor-pointer text-amber-200"
-            
-            width={25}
-          />
+        <div
+          onClick={toggleDrawer("left", true)}
+          className="flex items-center bg-amber-900 justify-center rounded-full h-10 w-10 cursor-pointer lg:hidden "
+        >
+          <Bars3Icon className="cursor-pointer text-amber-200" width={25} />
         </div>
         <SwipeableDrawer
           anchor={"left"}

@@ -25,10 +25,7 @@ function LayoutContainer({
       <Spinner loading={isLoading} className={"z-[1000]"} />
 
       <div className="w-full ">
-        <div
-          className={`flex flex-col relative flex-1`}
-          ref={headerWidthRef}
-        >
+        <div className={`flex flex-col relative flex-1`} ref={headerWidthRef}>
           {/* HEADER */}
           <div className="h-16">
             <div
@@ -49,11 +46,9 @@ function LayoutContainer({
           {/* BODY WITH OUTLET + SIDEBAR */}
           <div className={`${className} flex flex-row flex-1 relative`}>
             {/* OUTLET LEFT SIDE */}
-              <div className="bg-white  w-full pb-10 overflow-y-auto">
-
+            <div className="bg-white  w-full pb-30 overflow-y-auto">
               <Outlet />
-              </div>
-           
+            </div>
 
             {/* RIGHT SIDEBAR */}
             {/* <div className="hidden xl:block w-72 relative">

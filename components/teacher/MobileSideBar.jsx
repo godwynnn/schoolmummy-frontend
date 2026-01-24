@@ -1,10 +1,10 @@
-import * as React from "react";
+import { Bars3Icon } from "@heroicons/react/24/outline";
 import Box from "@mui/material/Box";
 import SwipeableDrawer from "@mui/material/SwipeableDrawer";
+import * as React from "react";
 import SideNav from "../Sidenav";
-import { Bars3Icon } from "@heroicons/react/24/outline";
 
-export default function MobileSideBar({ menuItems }) {
+export default function SideBar({ menuItems }) {
   const [state, setState] = React.useState({
     top: false,
     left: false,
