@@ -1,9 +1,10 @@
 import { Route } from "react-router-dom";
-import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import Home from "../pages/landing/Home";
+import Landing from "../pages/landing/Landing";
 
 export const LandingRoutes = (
-  <Route path="/" element={<MainLayoutWrapper />}>
+  <Route path="/">
     <Route index element={<Home />} />
+    <Route path="home" element={<Landing />} />
   </Route>
 );

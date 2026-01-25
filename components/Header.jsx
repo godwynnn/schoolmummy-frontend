@@ -1,8 +1,6 @@
-import { Tooltip } from "@mui/material";
-import { Footprints } from "lucide-react";
-import { Link } from "react-router-dom";
 import CreateDropdown from "./CreateDropdown";
 import SideBar from "./SideBar";
+import ToolsDropdown from "./ToolsDropdown";
 export default function Header({
   menuItems,
   userAccountMenuItems,
@@ -34,14 +32,15 @@ export default function Header({
           {/* <div className="">
            <AIDropdown />
           </div> */}
-          <Tooltip title="Mark attendance">
+          {/* <Tooltip title="Mark attendance">
             <Link
               to={"/attendance"}
               className="hover:bg-gray-300 cursor-pointer group relative h-9 w-9 bg-gray-200 flex items-center justify-center rounded-full"
             >
               <Footprints size={20} strokeWidth={3} />
             </Link>
-          </Tooltip>
+          </Tooltip> */}
+          <ToolsDropdown />
           <CreateDropdown />
 
           {/* <UserAccountMenu menuItems={userAccountMenuItems} /> */}

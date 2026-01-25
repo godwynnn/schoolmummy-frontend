@@ -2,7 +2,6 @@
 import { Route } from "react-router-dom";
 import Authenticator from "../../layouts/Authenticator";
 import TeacherClassRoomLayout from "../../layouts/ClassroomLayout";
-import MarkAttendance from "../../pages/attendance/MarkAttendance";
 
 import AdminSchoolHOC from "../../HOCS/AdminSchoolHOC";
 import { MainLayoutWrapper } from "../../layouts/MainLayoutWrapper";
@@ -165,8 +164,6 @@ export default (
 
             <Route path="join-school" element={<JoinSchool />} />
             <Route path="job" element={<Job />} />
-
-            <Route path="attendance" element={<MarkAttendance />} />
           </Route>
         </Route>
         {/* Classroom routes */}
