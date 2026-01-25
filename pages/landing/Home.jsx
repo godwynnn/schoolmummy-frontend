@@ -10,7 +10,7 @@ export default function Home() {
 
   useEffect(() => {
     if (user == null) return;
-    if (user) navigate("/dashboard");
+    else if (user) navigate("/dashboard");
     else navigate("/home");
   }, [user]);
 

@@ -67,9 +67,9 @@ function App() {
         <Route element={<SchoolRouteWrapper />}>{SchoolRoutes}</Route>
 
         {/* ================= PLATFORM APP ================= */}
+        {LandingRoutes}
         <Route element={<AppProviders />}>
           <Route>
-            {LandingRoutes}
             {AccountRoutes}
             {BusinessRoutes}
             {StudentClassroomRoutes}
