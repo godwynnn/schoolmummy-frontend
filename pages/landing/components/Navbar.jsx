@@ -19,7 +19,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 w-full z-50 backdrop-blur-lg bg-white/80 border-b border-slate-200">
+      <header className="fixed top-0 w-full z-50 bg-white border-b border-slate-200">
         {/* {user && <QuickActions />} */}
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
