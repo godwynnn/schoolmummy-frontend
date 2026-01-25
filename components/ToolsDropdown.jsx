@@ -8,6 +8,7 @@ import { Fragment } from "react";
 
 import { AppsRounded, DirectionsWalk } from "@mui/icons-material";
 import { Tooltip } from "@mui/material";
+import { Gamepad2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useModalContext } from "../contexts/ModalContext";
 
@@ -18,8 +19,12 @@ export default function ToolsDropdown() {
     {
       label: "Mark Attendance",
       Icon: DirectionsWalk,
-
       onClick: () => navigate("/attendance"),
+    },
+    {
+      label: "eduGame",
+      Icon: Gamepad2,
+      onClick: () => navigate("/games"),
     },
   ];
 
@@ -47,12 +52,13 @@ export default function ToolsDropdown() {
             <PopoverPanel
               className="
                 absolute right-0 mt-2
-                border border-gray-200 w-[300px]
+                p-2 bg-gray-200 w-[300px]
+                border border-gray-300
                 md:w-[350px] rounded-3xl
-                bg-white shadow-xl z-50
+                 shadow-xl z-50
               "
             >
-              <div className="p-2 space-y-4">
+              <div className="p-2 space-y-4 bg-white rounded-2xl">
                 {/* Create */}
                 <div>
                   <ul>

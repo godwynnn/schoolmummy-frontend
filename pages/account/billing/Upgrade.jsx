@@ -10,7 +10,7 @@ import { usePlanContext } from "../../../contexts/PlanContext";
 import { submitRequest } from "../../../utils/submitRequest";
 
 function Upgrade() {
-  document.title = "Choose Plan - SchoolMummy";
+  document.title = "Upgrade Plan - SchoolMummy";
 
   const navigate = useNavigate();
   const { setIsLoading } = useLoadingContext();
@@ -105,8 +105,7 @@ function Upgrade() {
 
   const isFreePlan = !plan?.name || plan.name.toLowerCase() === "free";
 
-  const currentTier =
-    plans.find((p) => p.name === plan?.name)?.tier ?? 0;
+  const currentTier = plans.find((p) => p.name === plan?.name)?.tier ?? 0;
 
   const MIN_DAYS = 30;
   let canDowngrade = false;
@@ -115,9 +114,7 @@ function Upgrade() {
   if (plan?.date_time_added) {
     const start = new Date(plan.date_time_added);
     const today = new Date();
-    const daysElapsed = Math.floor(
-      (today - start) / (1000 * 60 * 60 * 24)
-    );
+    const daysElapsed = Math.floor((today - start) / (1000 * 60 * 60 * 24));
 
     canDowngrade = daysElapsed >= MIN_DAYS;
     daysLeft = Math.max(MIN_DAYS - daysElapsed, 0);
@@ -139,11 +136,7 @@ function Upgrade() {
   const actionType = useMemo(() => {
     if (!selected) return null;
     if (selected.tier > currentTier) return "upgrade";
-    if (
-      selected.tier < currentTier &&
-      canDowngrade &&
-      !isFreePlan
-    )
+    if (selected.tier < currentTier && canDowngrade && !isFreePlan)
       return "downgrade";
     return null;
   }, [selected, currentTier, canDowngrade, isFreePlan]);
@@ -157,9 +150,7 @@ function Upgrade() {
 
     if (selected.tier < currentTier && !canDowngrade) {
       toast.error(
-        `You can downgrade in ${daysLeft} day${
-          daysLeft !== 1 ? "s" : ""
-        }.`
+        `You can downgrade in ${daysLeft} day${daysLeft !== 1 ? "s" : ""}.`,
       );
       return;
     }
@@ -174,7 +165,7 @@ function Upgrade() {
           toast.success(
             actionType === "downgrade"
               ? "Plan downgraded successfully"
-              : "Plan upgraded successfully"
+              : "Plan upgraded successfully",
           );
           setPlan(res.plan);
           navigate("/account?tab=billing");
@@ -197,16 +188,14 @@ function Upgrade() {
   return (
     <section className="relative min-h-screen" ref={ref}>
       <div className="mt-10 text-center">
-        <p className="text-xl md:text-4xl font-semibold">
-          Manage Subscription
-        </p>
+        <p className="text-xl md:text-4xl font-semibold">Manage Subscription</p>
       </div>
 
       {/* Notice for paid users only */}
       {!isFreePlan && (
         <div className="mx-auto mt-6 max-w-3xl rounded-xl border border-blue-300 bg-blue-50 p-4 text-sm text-blue-800">
-          <strong>Important:</strong> Downgrades are available after <strong>30 days</strong> from
-          your last subscription.
+          <strong>Important:</strong> Downgrades are available after{" "}
+          <strong>30 days</strong> from your last subscription.
         </div>
       )}
 
@@ -250,17 +239,13 @@ function Upgrade() {
         <div className="fixed bottom-0 left-0 w-full border-t bg-white hidden md:flex justify-center gap-6 p-4">
           <div>
             <p className="font-semibold text-xl">{selected.name}</p>
-            <p className="mt-3 text-4xl font-semibold">
-              NGN {selected.price}
-            </p>
+            <p className="mt-3 text-4xl font-semibold">NGN {selected.price}</p>
             <p>Billed monthly</p>
           </div>
 
           <Button
             text={
-              actionType === "downgrade"
-                ? "Downgrade Plan"
-                : "Upgrade Plan"
+              actionType === "downgrade" ? "Downgrade Plan" : "Upgrade Plan"
             }
             onClick={submitUserPlan}
           />

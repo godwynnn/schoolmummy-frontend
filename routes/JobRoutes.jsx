@@ -1,6 +1,5 @@
 import { Route } from "react-router-dom";
-import Authenticator from "../layouts/Authenticator";
-import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
+import Authenticator from "../HOCS/Authenticator";
 import ComingSoon from "../pages/ComingSoon";
 import PageNotFound from "../pages/PageNotFound";
 import Apply from "../pages/job/Apply";
@@ -15,7 +14,7 @@ import My from "../pages/job/My";
 import Me from "../pages/job/me";
 
 const JobRoutes = (
-  <Route path="/job" element={<MainLayoutWrapper />}>
+  <Route path="/job">
     <Route index element={<JobMain />} />
     <Route path="create" element={<CreateJob />} />
     <Route path="detail/:id" element={<JobDetails />} />

@@ -80,7 +80,7 @@ export default function CreateDropdown() {
       {({ close }) => (
         <>
           <PopoverButton className="outline-none">
-            <span className="hover:bg-gray-300 cursor-pointer h-9 w-9 bg-gray-200 flex items-center justify-center rounded-full">
+            <span className="hover:bg-gray-200 cursor-pointer h-9 w-9 flex items-center justify-center rounded-full">
               <Plus size={20} strokeWidth={3} />
             </span>
           </PopoverButton>
@@ -97,12 +97,13 @@ export default function CreateDropdown() {
             <PopoverPanel
               className="
                 absolute right-0 mt-2
-                border border-gray-200 w-[300px]
+                p-2 bg-gray-200 w-[300px]
+                border border-gray-300
                 md:w-[350px] rounded-3xl
-                bg-white shadow-xl z-50
+                 shadow-xl z-50
               "
             >
-              <div className="p-6 space-y-4">
+              <div className="p-4 space-y-4 bg-white rounded-2xl">
                 {/* Schools */}
                 <div>
                   <p className="text-xs font-semibold text-gray-600">

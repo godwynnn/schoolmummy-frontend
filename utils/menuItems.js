@@ -4,7 +4,6 @@ import {
   Building2,
   Computer,
   Footprints,
-  Gamepad2,
   Home,
   LayoutDashboard,
   MessageCircle,
@@ -26,35 +25,42 @@ export const menuItems = (group) => {
       { title: "Manage Schools", icon: School2, to: "/sms" },
       { title: "Attendance", icon: Footprints, to: "/attendance" },
       { title: "Community", icon: MessagesSquare, to: "/community" },
-      { title: "Games for kids", icon: Gamepad2, to: "/games" },
+      // { title: "Games for kids", icon: Gamepad2, to: "/games" },
       { title: "Jobs", icon: Briefcase, to: "/job" },
       // { title: "Partner's hub", icon: Handshake, to: "/partner" },
       { title: "Feedback", icon: MessageCircle, to: "/feedback" },
-      
-
     ];
-  } 
-  else if (group === "student") {
+  } else if (group === "student") {
     return [
       // { title: "Learn", icon: BrainCircuit, to: "/" },
-      { title: "Dashboard", icon: LayoutDashboard, to: "/student-area/dashboard" },
+      {
+        title: "Dashboard",
+        icon: LayoutDashboard,
+        to: "/student-area/dashboard",
+      },
       { title: "Mock test", icon: Computer, to: "/student-area/mock" },
       { title: "Schools", icon: School2, to: "/student-area/schools" },
       { title: "Classrooms", icon: Video, to: "/student-area/classrooms" },
       { title: "Reports", icon: BarChart3, to: "/student-area/reports" },
       { title: "Feedback", icon: MessageCircle, to: "/student-area/feedback" },
     ];
-  } 
-  else if (group === "teacher") {
+  } else if (group === "teacher") {
     return [
       // { title: "Learn", icon: BrainCircuit, to: "/" },
-      { title: "Dashboard", icon: LayoutDashboard, to: "/teacher-workspace/dashboard" },
+      {
+        title: "Dashboard",
+        icon: LayoutDashboard,
+        to: "/teacher-workspace/dashboard",
+      },
       { title: "Schools", icon: School2, to: "/teacher-workspace/schools" },
       { title: "Classrooms", icon: Video, to: "/teacher-workspace/classrooms" },
-      { title: "Feedback", icon: MessageCircle, to: "/teacher-workspace/feedback" },
+      {
+        title: "Feedback",
+        icon: MessageCircle,
+        to: "/teacher-workspace/feedback",
+      },
     ];
-  } 
-  else if (group === "business") {
+  } else if (group === "business") {
     return [
       // { title: "Learn", icon: BrainCircuit, to: "/" },
       { title: "Home", tag: "business", icon: Home, to: "/business" },

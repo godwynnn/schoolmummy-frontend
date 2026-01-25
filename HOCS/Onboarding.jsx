@@ -20,7 +20,12 @@ function Onboarding() {
       navigate("auth/login");
     } else {
       setIsLoading(() => false);
-      
+
+      if (!user.has_selected_plan) {
+        setIsLoading(false);
+        navigate("/chooseplan");
+        return;
+      }
       if (!user.has_taken_onboard_next_step) {
         setIsLoading(false);
         navigate("/welcome");
