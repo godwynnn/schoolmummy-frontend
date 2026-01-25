@@ -9,8 +9,9 @@ function PageUpgradeWrapper({ element, limits, used, plan, max, text }) {
       setPlanObj(
         () =>
           limits?.find(
-            (limit, _) => limit?.plan.toLowerCase() == plan?.name?.toLowerCase()
-          ) || false
+            (limit, _) =>
+              limit?.plan.toLowerCase() == plan?.name?.toLowerCase(),
+          ) || false,
       );
     }
   }, [plan]);

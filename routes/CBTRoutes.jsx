@@ -1,5 +1,4 @@
 import { Route, useNavigate } from "react-router-dom";
-import Authenticator from "../layouts/Authenticator";
 import CBTWrapper from "../layouts/CBTWrapper";
 import PageNotFound from "../pages/PageNotFound";
 import CbtHome from "../pages/sms/cbt/CBTHome";
@@ -16,7 +15,6 @@ import CreateTestPage from "../pages/sms/cbt/CreateTestPage";
 import CreatorTestDetails from "../pages/sms/cbt/CreatorTestDetails";
 import PreviewTest from "../pages/sms/cbt/PreviewTest";
 
-
 // ✅ Inline wrapper so navigation works inside routes
 function TestFormWithNav() {
   const navigate = useNavigate();
@@ -29,7 +27,7 @@ function TestFormWithNav() {
 }
 
 const CBTRoutes = (
-  <Route path="/cbt" element={<Authenticator element={<CBTWrapper />} />}>
+  <Route path="/cbt" element={<CBTWrapper />}>
     {/* ✅ Default Home Page */}
     <Route index element={<CbtHome />} />
 
@@ -38,14 +36,12 @@ const CBTRoutes = (
     <Route path="tests" element={<TestList />} />
     <Route path="test/:id" element={<CreatorTestDetails />} />
     {/* Preview Created test */}
-    <Route path="test/preview/:id"  element={<PreviewTest />}/>
+    <Route path="test/preview/:id" element={<PreviewTest />} />
 
     {/* ✅ New Create Pages */}
     <Route path="create-test" element={<CreateTestPage />} />
     <Route path="create-class-test" element={<CreateClassTest />} />
     <Route path="create/competition" element={<CreateCompetitionTest />} />
-
-    
 
     {/* ✅ Organization and Management */}
     <Route path="organizations" element={<OrganizationManagement />} />
@@ -56,7 +52,10 @@ const CBTRoutes = (
 
     {/* ✅ Competitions */}
     <Route path="competitions" element={<CompetitionsList />} />
-    <Route path="competition/:id/questions" element={<CompetitionQuestions />} />
+    <Route
+      path="competition/:id/questions"
+      element={<CompetitionQuestions />}
+    />
 
     {/* ✅ 404 Fallback */}
     <Route path="*" element={<PageNotFound />} />

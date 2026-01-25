@@ -1,12 +1,12 @@
 import {
-    Calendar,
-    Download,
-    Filter,
-    MoreHorizontal,
-    Search,
+  Calendar,
+  Download,
+  Filter,
+  MoreHorizontal,
+  Search,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { submitRequest } from "../utils/submitRequest";
+import { submitRequest } from "../../utils/submitRequest";
 
 export default function Payouts() {
   const [payouts, setPayouts] = useState([]);
@@ -39,12 +39,7 @@ export default function Payouts() {
   const exportToCSV = () => {
     if (!payouts.length) return;
 
-    const headers = [
-      "Payout Date",
-      "Reference",
-      "Amount",
-      "Status",
-    ];
+    const headers = ["Payout Date", "Reference", "Amount", "Status"];
 
     const rows = payouts.map((p) => [
       new Date(p.created_at).toLocaleDateString(),
@@ -55,9 +50,7 @@ export default function Payouts() {
 
     let csvContent =
       "data:text/csv;charset=utf-8," +
-      [headers, ...rows]
-        .map((e) => e.join(","))
-        .join("\n");
+      [headers, ...rows].map((e) => e.join(",")).join("\n");
 
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
@@ -119,12 +112,8 @@ export default function Payouts() {
                 <th className="px-6 py-4 border-b border-[#e7f4f4]">
                   Reference
                 </th>
-                <th className="px-6 py-4 border-b border-[#e7f4f4]">
-                  Amount
-                </th>
-                <th className="px-6 py-4 border-b border-[#e7f4f4]">
-                  Status
-                </th>
+                <th className="px-6 py-4 border-b border-[#e7f4f4]">Amount</th>
+                <th className="px-6 py-4 border-b border-[#e7f4f4]">Status</th>
                 <th className="px-6 py-4 border-b border-[#e7f4f4] text-right">
                   Actions
                 </th>
@@ -149,9 +138,7 @@ export default function Payouts() {
                   className="hover:bg-[#f8fcfc] transition-colors"
                 >
                   <td className="px-6 py-5 text-sm">
-                    {new Date(
-                      payout.created_at
-                    ).toLocaleDateString()}
+                    {new Date(payout.created_at).toLocaleDateString()}
                   </td>
                   <td className="px-6 py-5 text-sm font-medium">
                     {payout.reference}
@@ -192,11 +179,7 @@ export default function Payouts() {
             <span className="font-bold text-[#0d1c1c]">
               {Math.min(page * pageSize, count)}
             </span>{" "}
-            of{" "}
-            <span className="font-bold text-[#0d1c1c]">
-              {count}
-            </span>{" "}
-            payouts
+            of <span className="font-bold text-[#0d1c1c]">{count}</span> payouts
           </div>
 
           <div className="flex gap-1">

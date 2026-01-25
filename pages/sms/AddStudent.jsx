@@ -26,7 +26,14 @@ function AddStudent({ school, campus, getSchool }) {
     avatar: "",
     campus_id: campus?.id,
     campus: campus?.id,
+    guardian_phone_number: "",
+    guardian_email: "",
+    guardian_full_name: "",
+    relationship_with_guardian: "",
+    date_of_birth: "",
   });
+
+  console.log(AddStudentForm);
 
   const navigate = useNavigate();
 
@@ -74,9 +81,6 @@ function AddStudent({ school, campus, getSchool }) {
       },
     });
   };
-
-  document.title = `Add Student - SchoolMummy`;
-
   return school ? (
     <PageUpgradeWrapper
       element={
@@ -116,6 +120,7 @@ function AddStudent({ school, campus, getSchool }) {
         { plan: "businessgo", limit: -1 },
         { plan: "businessplus", limit: -1 },
         { plan: "premium", limit: -1 },
+        { plan: "prime", limit: -1 },
       ]}
       used={school.student_school_profiles?.length}
     />

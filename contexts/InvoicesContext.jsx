@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { GET } from "../utils/request";
 import toastMessage from "../utils/toast";
 import { useUserContext } from "./UserContext";
@@ -10,11 +10,11 @@ export const InvoicesContextProvider = ({ children }) => {
   const { user } = useUserContext();
 
   useEffect(() => {
-    if(user){
+    if (user) {
       GET({ url: "/account/invoices" })
         .then((response) => {
           if (response.status == "success") {
-            if (response.invoices) {   
+            if (response.invoices) {
               setInvoices(() => response.invoices);
             }
           } else if (response.error) {

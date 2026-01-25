@@ -21,7 +21,7 @@ export default function CardBack({ id, school, primaryColor, logoBase64 }) {
 
       <div className="mt-4 bg-white p-1">
         <QRCode
-          value={`${school.id}`}
+          value={`https://schoolmummy.com/s/${school?.slug || school?.id}`}
           size={80}
           fgColor="#000000"
           bgColor="#ffffff"
@@ -30,7 +30,7 @@ export default function CardBack({ id, school, primaryColor, logoBase64 }) {
 
       <p
         className="mt-4 text-[9px] text-gray-700 px-5"
-        style={{ color: primaryColor }}
+       
       >
         Property of {school?.name}. If found, please return to the school's
         administration office at {school.location}
@@ -38,9 +38,9 @@ export default function CardBack({ id, school, primaryColor, logoBase64 }) {
       </p>
       <p
         className="mt-4 text-[6px] text-gray-700 px-3"
-        style={{ color: primaryColor }}
+       
       >
-      <i> Powered by </i> <strong>SchoolMummy.com</strong> 
+      <i> Powered by </i> <strong className="font-bold">SchoolMummy.com</strong> 
       </p>
     </div>
   );

@@ -1,8 +1,7 @@
 import { Route } from "react-router-dom";
+import Authenticator from "../HOCS/Authenticator";
 import StudentClassroomHOC from "../HOCS/StudentClassroomHOC";
 import StudentSchoolHOC from "../HOCS/StudentSchoolHOC";
-import Authenticator from "../layouts/Authenticator";
-import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import ClassRoomLayout from "../layouts/StudentClassroomLayout";
 import ComingSoon from "../pages/ComingSoon";
 import FeedbackForm from "../pages/FeedbackForm";
@@ -31,10 +30,7 @@ import StudentClassroomRoutes from "./StudentClassroomRoutes";
 
 const StudentRoutes = (
   <>
-    <Route
-      path="/student-area"
-      element={<Authenticator element={<MainLayoutWrapper />} />}
-    >
+    <Route path="/student-area">
       <Route path="reports" element={<Reports />} />
       <Route path="mock" element={<Mock />} />
       <Route path="mock/:mid" element={<TakeMockTest />} />

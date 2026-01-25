@@ -3,7 +3,6 @@ import Button from "../../../components/Button";
 import Input from "../../../components/Input";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
-import { useSessionsContext } from "../../../contexts/SessionsContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
@@ -19,7 +18,6 @@ export function AddSessionsForm({ school, getSchool }) {
   });
   const [btnDisabled, setBtnStatus] = useState(true);
   const [btn2Disabled, setBtn2Status] = useState(true);
-  const { sessions, getSessions } = useSessionsContext();
   const { isLoading } = useLoadingContext();
   const [sessionsForm, setSessionsForm] = useState([]);
   const { setModalStatus } = useModalContext();
@@ -107,9 +105,8 @@ export function AddSessionsForm({ school, getSchool }) {
   }, [newSessionForm]);
 
   useEffect(() => {
-    getSessions();
     setSessionsForm(() =>
-      school.sessions.map((school_session) => school_session.id)
+      school.sessions.map((school_session) => school_session.id),
     );
   }, []);
 

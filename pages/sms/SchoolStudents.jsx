@@ -40,7 +40,7 @@ export default function SchoolStudents() {
           <Dropdown
             label={
               <FButton className="cursor-pointer border-0 hover:bg-gray-100 hover:text-black h-8 w-8 rounded-full p-0">
-                <MoreVertical size={15} className="text-gray-500" />
+                <MoreVertical size={20} className="text-gray-500" />
               </FButton>
             }
             arrowIcon={false}

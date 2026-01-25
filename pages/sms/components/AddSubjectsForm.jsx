@@ -6,11 +6,9 @@ import CustomSelect from "../../../components/CustomSelect";
 import Input from "../../../components/Input";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
-import { useSnackBarContext } from "../../../contexts/SnackBarContext";
-import { useSubjectsContext } from "../../../contexts/SubjectsContext";
 import { submitRequest } from "../../../utils/submitRequest";
 
-function AddSubjectsForm({ school, getSchool }) {
+function AddSubjectsForm({ school, subjects, getSchool }) {
   const [showNewSubjectForm, setShowNewSubjectForm] = useState(false);
   const [newSubjectForm, setNewSubjectForm] = useState({
     name: "",
@@ -19,14 +17,12 @@ function AddSubjectsForm({ school, getSchool }) {
   });
   const [btnDisabled, setBtnStatus] = useState(true);
   const [btn2Disabled, setBtn2Status] = useState(true);
-  const { subjects, getSubjects } = useSubjectsContext();
   const { isLoading } = useLoadingContext();
   const [subjectsForm, setSubjectsForm] = useState([]);
   const { setModalStatus } = useModalContext();
 
   const { setIsLoading } = useLoadingContext();
 
-  const { setSnackBarContext } = useSnackBarContext();
   const submitSubjectsForm = async (e) => {
     e.preventDefault();
     setIsLoading(() => true);
@@ -38,8 +34,8 @@ function AddSubjectsForm({ school, getSchool }) {
       onSuccess: (response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-        toast.success("Subjects added");
-          getSchool()
+          toast.success("Subjects added");
+          getSchool();
           setModalStatus(() => ({
             isOpen: false,
             content: "",
@@ -66,7 +62,7 @@ function AddSubjectsForm({ school, getSchool }) {
       onSuccess: (response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-         toast.success("Subject added");
+          toast.success("Subject added");
           getSchool();
           setModalStatus(() => ({
             isOpen: false,
@@ -101,9 +97,8 @@ function AddSubjectsForm({ school, getSchool }) {
   }, [newSubjectForm]);
 
   useEffect(() => {
-    getSubjects();
     setSubjectsForm(() =>
-      school.subjects.map((school_subject) => school_subject.id)
+      school.subjects.map((school_subject) => school_subject.id),
     );
   }, []);
 
@@ -191,7 +186,7 @@ function AddSubjectsForm({ school, getSchool }) {
               value={subjectsForm}
               options={subjects?.map((s) => ({
                 value: s.id,
-                title: `${s.name} (${s.code})` ,
+                title: `${s.name} (${s.code})`,
               }))}
               onChange={(value) => {
                 setSubjectsForm((current) => value);

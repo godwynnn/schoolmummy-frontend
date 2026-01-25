@@ -6,3 +6,7 @@ DocumentRoot /var/www/clients/client3/web5/web/dist
     AllowOverride All
     Require all granted
 </Directory>
+
+
+generate a text message to your general manage(lady) requesting for possible meeting
+the message should be simple, polite and professional

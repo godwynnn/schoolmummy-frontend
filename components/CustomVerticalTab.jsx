@@ -10,20 +10,20 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 
-export default function CustomVerticalTab({title, tools, defaultTab }) {
+export default function CustomVerticalTab({ title, tools, defaultTab }) {
   // --- tabs state initialized from URL (defaults to "questions") ---
   const query = new URLSearchParams(location.search);
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
-    const { ref, width } = useResizeObserver();
-  
-    const sidebarRef = useRef(null);
-  
-    const queryParams = new URLSearchParams(location.search);
-    const tabFromUrl = queryParams.get("tab") || defaultTab || '';
-  
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const initialTab = query.get("tab") || defaultTab || '';
+  const { ref, width } = useResizeObserver();
+
+  const sidebarRef = useRef(null);
+
+  const queryParams = new URLSearchParams(location.search);
+  const tabFromUrl = queryParams.get("tab") || defaultTab || "";
+
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const initialTab = query.get("tab") || defaultTab || "";
   const [activeTab, setActiveTab] = useState(initialTab);
 
   // --- dropdown state & outside click handling ---
@@ -38,6 +38,7 @@ export default function CustomVerticalTab({title, tools, defaultTab }) {
   }, [tabFromUrl]);
 
   const handleTabChange = (value) => {
+    console.log(value);
     setActiveTab(value);
     navigate(`?tab=${value}`, { replace: false });
   };
@@ -69,7 +70,7 @@ export default function CustomVerticalTab({title, tools, defaultTab }) {
   // --- sync activeTab when URL changes (back/forward/refresh) ---
   useEffect(() => {
     const q = new URLSearchParams(location.search);
-    const t = q.get("tab") || defaultTab || '';
+    const t = q.get("tab") || defaultTab || "";
     if (t !== activeTab) setActiveTab(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.search]);
@@ -111,7 +112,6 @@ export default function CustomVerticalTab({title, tools, defaultTab }) {
           {/* ============================ BODY ============================ */}
           <Tabs
             value={activeTab}
-            onChange={handleTabChange}
             animate={false}
             orientation="vertical"
             className="flex flex-1 overflow-hidden"
@@ -172,15 +172,11 @@ export default function CustomVerticalTab({title, tools, defaultTab }) {
 
             {/* ============================ CONTENT ============================ */}
             <TabsBody
-              className="flex-1 overflow-y-auto"
+              className="h-[calc(100vh-6rem)] flex-1 overflow-y-auto"
               animate={false}
             >
               {tools.map(({ value, content }) => (
-                <TabPanel
-                  key={value}
-                  value={value}
-                  className="overflow-y-auto  h-[calc(100vh-6rem)]"
-                >
+                <TabPanel key={value} value={value} className="">
                   {content}
                 </TabPanel>
               ))}

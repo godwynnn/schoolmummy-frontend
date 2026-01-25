@@ -1,6 +1,5 @@
 import { Route } from "react-router-dom";
-import Authenticator from "../layouts/Authenticator";
-import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
+import Authenticator from "../HOCS/Authenticator";
 import ComingSoon from "../pages/ComingSoon";
 import PageNotFound from "../pages/PageNotFound";
 import Community from "../pages/community/Community";
@@ -14,7 +13,7 @@ import My from "../pages/job/My";
 import Me from "../pages/job/me";
 
 const CommunityRoutes = (
-  <Route path="/community" element={<MainLayoutWrapper />}>
+  <Route path="/community">
     <Route index element={<Authenticator element={<Community />} />} />
     <Route path=":username/status/:id" element={<Status />} />
     <Route

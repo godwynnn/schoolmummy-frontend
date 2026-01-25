@@ -6,7 +6,7 @@ import {
   Search,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { submitRequest } from "../utils/submitRequest";
+import { submitRequest } from "../../utils/submitRequest";
 
 export default function Referrals() {
   const [referrals, setReferrals] = useState([]);
@@ -74,13 +74,11 @@ export default function Referrals() {
               {referrals.map((r) => (
                 <tr key={r.id} className="hover:bg-[#f0f7f7] transition-colors">
                   <td className="px-6 py-4">
-                  
-                        <p className="font-bold text-sm">{r.public_id}</p>
-                       
+                    <p className="font-normal text-sm">{r.public_id}</p>
                   </td>
 
                   <td className="px-6 py-4">
-                    <span className="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary/20">
+                    <span className="inline-flex py-0.5 rounded-full text-xs  bg-primary/20">
                       {r.plan}
                     </span>
                   </td>
@@ -97,7 +95,7 @@ export default function Referrals() {
                     })}
                   </td>
 
-                  <td className="px-6 py-4 text-right font-bold">
+                  <td className="px-6 py-4 text-right ">
                     ₦{r.amount_earned.toLocaleString()}
                   </td>
                 </tr>
@@ -121,7 +119,7 @@ export default function Referrals() {
               <ChevronLeft size={18} />
             </IconButton>
 
-            <span className="flex items-center px-3 text-sm font-bold">
+            <span className="flex items-center px-3 text-sm font-normal">
               {page}
             </span>
 
@@ -152,7 +150,7 @@ function FilterButton({ label, icon }) {
 function TableHeader({ children, align }) {
   return (
     <th
-      className={`px-6 py-4 text-xs font-bold uppercase ${
+      className={`px-6 py-4 text-xs font-normal uppercase ${
         align === "right" ? "text-right" : ""
       }`}
     >
@@ -171,7 +169,7 @@ function StatusBadge({ status }) {
 
   return (
     <span
-      className={`inline-flex px-2 py-0.5 rounded-full text-xs font-bold ${
+      className={`inline-flex px-2 py-0.5 rounded-full text-xs font-normal ${
         map[status] || "bg-slate-100"
       }`}
     >

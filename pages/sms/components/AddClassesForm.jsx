@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import Button from "../../../components/Button";
 import Input from "../../../components/Input";
-import { UseClassesContext } from "../../../contexts/ClassesContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
 import { submitRequest } from "../../../utils/submitRequest";
@@ -10,7 +9,6 @@ import toastMessage from "../../../utils/toast";
 
 function AddClassForm({ school, getSchool }) {
   const [btnDisabled, setBtnStatus] = useState(true);
-  const { classes, getClasses } = UseClassesContext();
   const { isLoading } = useLoadingContext();
   const [classForm, setClassForm] = useState(
     // school.classes.map((school_class) => school_class.id)
@@ -18,7 +16,7 @@ function AddClassForm({ school, getSchool }) {
       school: school?.id,
       name: "",
       index: "",
-    }
+    },
   );
   const { setModalStatus } = useModalContext();
 
@@ -97,7 +95,7 @@ function AddClassForm({ school, getSchool }) {
           <Input
             type="number"
             label={"Index/Position"}
-            placeholder={'e.g 1 for grade 1, 2 for grade 2'}
+            placeholder={"e.g 1 for grade 1, 2 for grade 2"}
             value={classForm?.index}
             className=""
             name="school_class"

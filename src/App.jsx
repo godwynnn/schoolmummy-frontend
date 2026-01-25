@@ -8,7 +8,10 @@ import CustomSnackBar from "../components/CustomSnackBar";
 import ModalDialog from "../components/ModalDialog";
 import PageLoader from "../components/PageLoader";
 import { useUserContext } from "../contexts/UserContext";
+import Authenticator from "../HOCS/Authenticator";
 import GeneralLayout from "../layouts/GeneralLayout";
+import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
+import ChoosePlan from "../pages/account/billing/ChoosePlan";
 import OnboardNextStep from "../pages/OnboardNextStep";
 import PageNotFound from "../pages/PageNotFound";
 import Privacy from "../pages/Privacy";
@@ -21,6 +24,7 @@ import CommunityRoutes from "../routes/CommunityRoutes";
 import { DashboardRoutes } from "../routes/DashboardRoutes";
 import GameRoutes from "../routes/GameRoutes";
 import JobRoutes from "../routes/JobRoutes";
+import { LandingRoutes } from "../routes/LandingRoutes";
 import { ParentRoutes } from "../routes/ParentRoutes";
 import { PartnersRoutes } from "../routes/PartnersRoutes";
 import PaymentRoutes from "../routes/PaymentRoutes";
@@ -66,31 +70,34 @@ function App() {
         <Route element={<SchoolRouteWrapper />}>{SchoolRoutes}</Route>
 
         {/* ================= PLATFORM APP ================= */}
+        {LandingRoutes}
         <Route element={<AppProviders />}>
-          <Route>
-            {AccountRoutes}
-            {BusinessRoutes}
-            {StudentClassroomRoutes}
-            {AdminJobRoutes}
-            {JobRoutes}
-            {CommunityRoutes}
-            {PartnersRoutes}
-            {TeacherJobRoutes}
-            {DashboardRoutes}
-            {ProfileRoutes}
-            {GameRoutes}
-            {AuthRoutes}
-            {BaseRoutes}
-            {PaymentRoutes}
-            {StudentRoutes}
-            {TeacherRoutes}
-            {ParentRoutes}
-          </Route>
-
-          <Route element={<GeneralLayout />}>
-            <Route path="privacy" element={<Privacy />} />
-            <Route path="terms" element={<Terms />} />
-            <Route path="welcome" element={<OnboardNextStep />} />
+          <Route element={<Authenticator />}>
+            <Route element={<MainLayoutWrapper />}>
+              {AccountRoutes}
+              {BusinessRoutes}
+              {StudentClassroomRoutes}
+              {AdminJobRoutes}
+              {JobRoutes}
+              {CommunityRoutes}
+              {PartnersRoutes}
+              {TeacherJobRoutes}
+              {DashboardRoutes}
+              {ProfileRoutes}
+              {GameRoutes}
+              {AuthRoutes}
+              {BaseRoutes}
+              {PaymentRoutes}
+              {StudentRoutes}
+              {TeacherRoutes}
+              {ParentRoutes}
+            </Route>
+            <Route element={<GeneralLayout />}>
+              <Route path="privacy" element={<Privacy />} />
+              <Route path="terms" element={<Terms />} />
+              <Route path="welcome" element={<OnboardNextStep />} />
+              <Route path="chooseplan" element={<ChoosePlan />} />
+            </Route>
           </Route>
         </Route>
 

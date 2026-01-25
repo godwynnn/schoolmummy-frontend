@@ -1,6 +1,14 @@
 import { Lock } from "lucide-react";
 
-const PLAN_ORDER = ["free",'studentlite','family', "businessgo", "businessplus",'premium'];
+const PLAN_ORDER = [
+  "free",
+  "studentlite",
+  "family",
+  "businessgo",
+  "businessplus",
+  "premium",
+  "prime",
+];
 
 export default function UpgradeInfoCard({
   requiredPlan,
@@ -9,12 +17,8 @@ export default function UpgradeInfoCard({
   onNotifyAdmin,
   onViewPlans,
 }) {
-  const requiredIndex = PLAN_ORDER.indexOf(
-    requiredPlan?.toLowerCase()
-  );
-  const activeIndex = PLAN_ORDER.indexOf(
-    activePlan?.toLowerCase()
-  );
+  const requiredIndex = PLAN_ORDER.indexOf(requiredPlan?.toLowerCase());
+  const activeIndex = PLAN_ORDER.indexOf(activePlan?.toLowerCase());
 
   // Invalid plan names → fail safe (render element)
   if (requiredIndex === -1 || activeIndex === -1) {
@@ -41,14 +45,16 @@ export default function UpgradeInfoCard({
         </h2>
 
         {/* Description */}
-        <p className="text-[#111818] :text-gray-300 text-[15px] font-medium leading-relaxed opacity-80">
+        <p className="text-[#111818] text-[15px] font-medium leading-relaxed opacity-80">
           Your school is currently on the{" "}
-          <span className="font-bold capitalize">{activePlan}</span>{" "}
-          plan. This feature requires the{" "}
-          <span className="font-bold capitalize">{requiredPlan}</span>{" "}
-          plan or higher.
+          <span className="font-bold capitalize">{activePlan}</span> plan. This
+          feature requires{" "}
+          <span className="font-bold capitalize">{requiredPlan}</span>
+          {requiredIndex < PLAN_ORDER.length - 1 && " plan or higher"}.
         </p>
-        <p className="font-medium text-[15px] text-[#111818] :text-gray-300">Kindly contact this school's Administrator</p>
+        <p className="font-medium text-[15px] text-[#111818] opacity-80">
+          Kindly contact this school's Administrator
+        </p>
       </div>
     </div>
   );

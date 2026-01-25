@@ -5,7 +5,6 @@ import AdditionGame from "../components/games/basic/AdditionGame";
 import DivisionGame from "../components/games/basic/DivisionGame";
 import MultiplicationGame from "../components/games/basic/MultiplicationGame";
 import SubtractionGame from "../components/games/basic/SubtractionGame";
-import Authenticator from "../layouts/Authenticator";
 import GameLayout from "../layouts/GameLayout";
 import ComingSoon from "../pages/ComingSoon";
 import PageNotFound from "../pages/PageNotFound";
@@ -16,10 +15,7 @@ import Adventure from "../pages/games/basic/Adventure";
 import DragAndDrop from "../pages/games/basic/DragAndDrop";
 
 const GameRoutes = (
-  <Route
-    path="/games"
-    element={<Authenticator element={<GameLayout />} />}
-  >
+  <Route path="/games" element={<GameLayout />}>
     <Route index element={<Games />} />
     <Route path="businessgo" element={<Basic />} />
     <Route path="basic/adventure" element={<Adventure />} />

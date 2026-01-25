@@ -1,7 +1,6 @@
 import { Route } from "react-router-dom";
+import Authenticator from "../HOCS/Authenticator";
 import TeacherSchoolHOC from "../HOCS/TeacherSchoolHOC";
-import Authenticator from "../layouts/Authenticator";
-import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import ClassRoomLayout from "../layouts/StudentClassroomLayout";
 import ComingSoon from "../pages/ComingSoon";
 import FeedbackForm from "../pages/FeedbackForm";
@@ -32,10 +31,7 @@ import TeacherClassroomRoutes from "./TeacherClassroomRoutes";
 
 export default (
   <>
-    <Route
-      path="/teacher-workspace"
-      element={<Authenticator element={<MainLayoutWrapper />} />}
-    >
+    <Route path="/teacher-workspace">
       {TeacherClassroomRoutes}
       <Route path="mock" element={<Mock />} />
       <Route path="schools/:spid" element={<TeacherSchoolHOC />}>
@@ -61,7 +57,7 @@ export default (
               </Route>
             </Route>{" "}
             <Route path="tests">
-            <Route  index element={<ManageSchoolClassTests />} />
+              <Route index element={<ManageSchoolClassTests />} />
               <Route path="create" element={<CreateSchoolClassTest />} />
 
               <Route path=":id" element={<CreatorTestDetails />} />

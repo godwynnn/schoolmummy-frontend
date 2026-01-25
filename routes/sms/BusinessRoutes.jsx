@@ -1,11 +1,9 @@
 // routes/MainRoutes.jsx
 import { Route } from "react-router-dom";
-import Authenticator from "../../layouts/Authenticator";
+import Authenticator from "../../HOCS/Authenticator";
 import TeacherClassRoomLayout from "../../layouts/ClassroomLayout";
-import MarkAttendance from "../../pages/attendance/MarkAttendance";
 
 import AdminSchoolHOC from "../../HOCS/AdminSchoolHOC";
-import { MainLayoutWrapper } from "../../layouts/MainLayoutWrapper";
 import ComingSoon from "../../pages/ComingSoon";
 import CompetitionComingSoon from "../../pages/competition/ComingSoon";
 import FeedbackForm from "../../pages/FeedbackForm";
@@ -62,7 +60,7 @@ import UploadSchoolLogo from "../../pages/sms/UploadSchoolLogo";
 
 export default (
   <>
-    <Route path="/" element={<Authenticator element={<MainLayoutWrapper />} />}>
+    <Route path="/">
       <Route path="/sms" element={<SMSMain />} />
       <Route path="sms">
         <Route path="schools">
@@ -165,8 +163,6 @@ export default (
 
             <Route path="join-school" element={<JoinSchool />} />
             <Route path="job" element={<Job />} />
-
-            <Route path="attendance" element={<MarkAttendance />} />
           </Route>
         </Route>
         {/* Classroom routes */}

@@ -1,8 +1,6 @@
-import { Tooltip } from "@mui/material";
-import { Footprints } from "lucide-react";
-import { Link } from "react-router-dom";
 import CreateDropdown from "./CreateDropdown";
-import MobileSideBar from "./MobileSideBar";
+import SideBar from "./SideBar";
+import ToolsDropdown from "./ToolsDropdown";
 export default function Header({
   menuItems,
   userAccountMenuItems,
@@ -12,12 +10,12 @@ export default function Header({
 }) {
   return (
     <div
-      className={`p-3 text-black justify-between items-center flex-row border-b-1 border-b-gray-100 flex bg-white flex-1 w-full relative h-16`}
+      className={`p-1 text-black justify-between items-center flex-row border-b-1 border-b-gray-100 flex bg-white flex-1 w-full relative h-16`}
     >
       <div className="flex-row w-full flex justify-between relative items-center">
         <div className="flex flex-row gap-2 items-center">
           {!hideSideBar && (
-            <MobileSideBar menuTitle={menuTitle} menuItems={menuItems} />
+            <SideBar menuTitle={menuTitle} menuItems={menuItems} />
           )}
 
           <div className=" rounded-full text-xs p-1 text-gray-200 px-2 bg-black">
@@ -34,14 +32,15 @@ export default function Header({
           {/* <div className="">
            <AIDropdown />
           </div> */}
-          <Tooltip title="Mark attendance">
+          {/* <Tooltip title="Mark attendance">
             <Link
               to={"/attendance"}
               className="hover:bg-gray-300 cursor-pointer group relative h-9 w-9 bg-gray-200 flex items-center justify-center rounded-full"
             >
               <Footprints size={20} strokeWidth={3} />
             </Link>
-          </Tooltip>
+          </Tooltip> */}
+          <ToolsDropdown />
           <CreateDropdown />
 
           {/* <UserAccountMenu menuItems={userAccountMenuItems} /> */}

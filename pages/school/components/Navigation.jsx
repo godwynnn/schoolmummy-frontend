@@ -1,6 +1,6 @@
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import MobileSideBar from "../../../components/MobileSideBar";
+import SideBar from "../../../components/SideBar";
 import { ENDPOINT } from "../../../utils/env";
 import { menuItems } from "../../../utils/menuItems";
 
@@ -12,7 +12,7 @@ export default function Navigation({ school, branding }) {
       <div className="mx-auto px-6 h-16 flex items-center justify-between">
         {/* Logo + Name */}
         <div className="flex items-center gap-3">
-          <MobileSideBar menuTitle={""} menuItems={menuItems("main")} />
+          <SideBar menuTitle={""} menuItems={menuItems("main")} />
 
           {branding?.logo ? (
             <img

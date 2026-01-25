@@ -1,4 +1,9 @@
-import { Popover, PopoverButton, PopoverPanel, Transition } from "@headlessui/react";
+import {
+  Popover,
+  PopoverButton,
+  PopoverPanel,
+  Transition,
+} from "@headlessui/react";
 import { Calculator, Plus, School2, Users2 } from "lucide-react";
 import { Fragment } from "react";
 import { Link } from "react-router-dom";
@@ -6,17 +11,18 @@ import { Link } from "react-router-dom";
 import { useModalContext } from "../contexts/ModalContext";
 import { useClassroomContext } from "../contexts/sms/schools/ClassroomsContext";
 import { useSchoolsContext } from "../contexts/sms/schools/SchoolsContext";
+import { useStudentMockTestsContext } from "../contexts/student/StudentMockTestsContext";
 import AddSchool from "../pages/sms/AddSchool";
 import MockForm from "../pages/students/mock/components/MockForm";
 import CreateClassroom from "../pages/teacher/classroom/CreateClassroom";
 import CircularLoading from "./CircularLoading";
 import TwoIcons from "./TwoIcons";
 
-
 export default function CreateDropdown() {
   const { schools, setSchools } = useSchoolsContext();
   const { classrooms } = useClassroomContext();
   const { setModalStatus } = useModalContext();
+  const { tests, getTests, quota, setTests } = useStudentMockTestsContext();
 
   const menus = [
     {
@@ -31,7 +37,7 @@ export default function CreateDropdown() {
       onClick: () =>
         setModalStatus({
           isOpen: true,
-          content: <MockForm />,
+          content: <MockForm getTests={getTests} quota={quota} />,
           title: "Create Mock Test",
         }),
     },
@@ -74,7 +80,7 @@ export default function CreateDropdown() {
       {({ close }) => (
         <>
           <PopoverButton className="outline-none">
-            <span className="hover:bg-gray-300 cursor-pointer h-9 w-9 bg-gray-200 flex items-center justify-center rounded-full">
+            <span className="hover:bg-gray-200 cursor-pointer h-9 w-9 flex items-center justify-center rounded-full">
               <Plus size={20} strokeWidth={3} />
             </span>
           </PopoverButton>
@@ -91,12 +97,13 @@ export default function CreateDropdown() {
             <PopoverPanel
               className="
                 absolute right-0 mt-2
-                border border-gray-200
-                w-[250px] rounded-3xl
-                bg-white shadow-xl z-50
+                p-2 bg-gray-200 w-[300px]
+                border border-gray-300
+                md:w-[350px] rounded-3xl
+                 shadow-xl z-50
               "
             >
-              <div className="p-4 space-y-4">
+              <div className="p-4 space-y-4 bg-white rounded-2xl">
                 {/* Schools */}
                 <div>
                   <p className="text-xs font-semibold text-gray-600">
@@ -216,4 +223,3 @@ export default function CreateDropdown() {
     </Popover>
   );
 }
-

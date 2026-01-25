@@ -115,7 +115,7 @@ export default function MarkAttendance() {
     if (
       target &&
       (!["businessgo", "businessplus", "premium"].includes(
-        target?.plan?.name?.toLowerCase()
+        target?.plan?.name?.toLowerCase(),
       ) ||
         target.unpaid_invoices)
     ) {
@@ -162,8 +162,8 @@ export default function MarkAttendance() {
       attendances.filter((a) =>
         selectedTarget.type === "campus"
           ? a.campus === selectedTarget.id
-          : a.school === selectedTarget.id
-      )
+          : a.school === selectedTarget.id,
+      ),
     );
   }, [attendances, selectedTarget]);
 
@@ -179,7 +179,7 @@ export default function MarkAttendance() {
     const today = filteredAttendances.find(
       (a) =>
         new Date(a.clock_in_date_time).toLocaleDateString() ===
-        new Date().toLocaleDateString()
+        new Date().toLocaleDateString(),
     );
 
     setTodayAttendance(today || null);
@@ -202,12 +202,12 @@ export default function MarkAttendance() {
       {
         latitude: coords.latitude,
         longitude: coords.longitude,
-      }
+      },
     );
 
     if (distance > 10) {
       toast.error(
-        "Couldn't clock in or out. Make sure you are within school premises."
+        "Couldn't clock in or out. Make sure you are within school premises.",
       );
       return;
     }
@@ -293,7 +293,7 @@ export default function MarkAttendance() {
           {selectedTarget.latitude &&
             selectedTarget.longitude &&
             (["businessgo", "businessplus", "premium"].includes(
-              selectedTarget?.plan?.name?.toLowerCase()
+              selectedTarget?.plan?.name?.toLowerCase(),
             ) ||
               !selectedTarget.unpaid_invoices) && (
               <div
