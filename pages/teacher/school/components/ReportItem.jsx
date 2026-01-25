@@ -1,14 +1,14 @@
 import { Link, useOutletContext } from "react-router-dom";
 
 function ReportItem({ report, studentProfile }) {
-  const {classProfile, schoolProfile} = useOutletContext()
+  const { classProfile, schoolProfile } = useOutletContext();
   return (
     <div
       className="text-sm hover:bg-teal-50 block py-2 p-3 rounded-lg"
       report_id=""
     >
       <Link
-        to={`/teacher-workspace/schools/${schoolProfile.school.id}/class/${classProfile.id}/student/${studentProfile.user.id}/report/${report.id}`}
+        to={`/teacherworkspace/schools/${schoolProfile.school.id}/class/${classProfile.id}/student/${studentProfile.user.id}/report/${report.id}`}
         className="block
              py-1 px-3"
       >

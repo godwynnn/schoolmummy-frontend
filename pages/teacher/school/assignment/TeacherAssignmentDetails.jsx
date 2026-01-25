@@ -57,7 +57,7 @@ export default function TeacherAssignmentDetails() {
       } catch (err) {
         toastMessage(
           "error",
-          err.message || "An error occured. Try again later"
+          err.message || "An error occured. Try again later",
         );
       } finally {
         setLoading(false);
@@ -80,8 +80,8 @@ export default function TeacherAssignmentDetails() {
         if (res.status === "success") {
           toastMessage("success", "Assignment deleted successfully");
           navigate(
-            `/teacher-workspace/schools/${classProfile.school.id}/class/${classProfile.id}`,
-            { replace: true }
+            `/teacherworkspace/schools/${classProfile.school.id}/class/${classProfile.id}`,
+            { replace: true },
           );
         } else {
           toastMessage("error", res.error || "Failed to delete assignment");
@@ -90,7 +90,7 @@ export default function TeacherAssignmentDetails() {
       onError: (res) => {
         toastMessage(
           "error",
-          err.message || "An error occured. Try again later"
+          err.message || "An error occured. Try again later",
         );
       },
     });
@@ -224,7 +224,7 @@ export default function TeacherAssignmentDetails() {
                     }
                     acc[key].submissions.push(sub);
                     return acc;
-                  }, {})
+                  }, {}),
                 ).map((user, i) => (
                   <StudentSubmissionCard
                     schoolProfile={schoolProfile}

@@ -16,16 +16,17 @@ function AccountLayout() {
     {
       title: "Upgrade",
       icon: DiamondPlus,
-      to: "/account/choose-plan",
+      to: "/account/upgrade",
     },
   ];
 
   const userAccountMenuItems = [
-  {
-          title: "Billing",
-          icon: CreditCardIcon,
-          to: "/account/billing",
-        },  { title: "Profile", icon: User2, to: "/account/profile" }, 
+    {
+      title: "Billing",
+      icon: CreditCardIcon,
+      to: "/account/billing",
+    },
+    { title: "Profile", icon: User2, to: "/account/profile" },
   ];
 
   return (
@@ -33,7 +34,7 @@ function AccountLayout() {
       <LayoutContainer
         className={"p-5"}
         menuItems={menuItems}
-        menuHeader={'Account'}
+        menuHeader={"Account"}
         Header={Header}
         userAccountMenuItems={userAccountMenuItems}
       />

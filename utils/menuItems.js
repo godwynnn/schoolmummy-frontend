@@ -11,7 +11,7 @@ import {
   School2,
   User2,
   UserStar,
-  Video
+  Video,
 } from "lucide-react";
 
 export const menuItems = (group) => {
@@ -19,8 +19,8 @@ export const menuItems = (group) => {
     return [
       // { title: "Learn", icon: BrainCircuit, to: "/" },
       { title: "Home", icon: Home, to: "/" },
-      { title: "Student area", icon: User2, to: "/student-area" },
-      { title: "Teacher workspace", icon: UserStar, to: "/teacher-workspace" },
+      { title: "Student area", icon: User2, to: "/studentarea" },
+      { title: "Teacher workspace", icon: UserStar, to: "/teacherworkspace" },
       // { title: "Parent", icon: UsersIcon, to: "/parent" },
       { title: "Manage Schools", icon: School2, to: "/sms" },
       { title: "Attendance", icon: Footprints, to: "/attendance" },
@@ -36,13 +36,13 @@ export const menuItems = (group) => {
       {
         title: "Dashboard",
         icon: LayoutDashboard,
-        to: "/student-area/dashboard",
+        to: "/studentarea/dashboard",
       },
-      { title: "Mock test", icon: Computer, to: "/student-area/mock" },
-      { title: "Schools", icon: School2, to: "/student-area/schools" },
-      { title: "Classrooms", icon: Video, to: "/student-area/classrooms" },
-      { title: "Reports", icon: BarChart3, to: "/student-area/reports" },
-      { title: "Feedback", icon: MessageCircle, to: "/student-area/feedback" },
+      { title: "Mock test", icon: Computer, to: "/studentarea/mock" },
+      { title: "Schools", icon: School2, to: "/studentarea/schools" },
+      { title: "Classrooms", icon: Video, to: "/studentarea/classrooms" },
+      { title: "Reports", icon: BarChart3, to: "/studentarea/reports" },
+      { title: "Feedback", icon: MessageCircle, to: "/studentarea/feedback" },
     ];
   } else if (group === "teacher") {
     return [
@@ -50,21 +50,21 @@ export const menuItems = (group) => {
       {
         title: "Dashboard",
         icon: LayoutDashboard,
-        to: "/teacher-workspace/dashboard",
+        to: "/teacherworkspace/dashboard",
       },
-      { title: "Schools", icon: School2, to: "/teacher-workspace/schools" },
-      { title: "Classrooms", icon: Video, to: "/teacher-workspace/classrooms" },
+      { title: "Schools", icon: School2, to: "/teacherworkspace/schools" },
+      { title: "Classrooms", icon: Video, to: "/teacherworkspace/classrooms" },
       {
         title: "Feedback",
         icon: MessageCircle,
-        to: "/teacher-workspace/feedback",
+        to: "/teacherworkspace/feedback",
       },
     ];
   } else if (group === "business") {
     return [
       // { title: "Learn", icon: BrainCircuit, to: "/" },
       { title: "Home", tag: "business", icon: Home, to: "/business" },
-      { title: "Classrooms", icon: Video, to: "/teacher-workspace/classrooms" },
+      { title: "Classrooms", icon: Video, to: "/teacherworkspace/classrooms" },
       // { title: "Jobs", icon: Briefcase, to: "/sms/job/market" },
       { title: "Manage Schools", icon: Building2, to: "/sms/schools" },
       { title: "Feedback", icon: MessageCircle, to: "/sms/feedback" },

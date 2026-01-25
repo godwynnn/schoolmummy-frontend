@@ -9,7 +9,7 @@ import ClassroomCard from "../../teacher/classroom/components/ClassRoomCard";
 export default function BusinessDashboard() {
   const { classrooms } = useClassroomContext();
   const { schools } = useSchoolsContext();
-  const {user} = useUserContext()
+  const { user } = useUserContext();
 
   // useEffect(()=>{
   //   getSchools()
@@ -27,26 +27,33 @@ export default function BusinessDashboard() {
             Your Classrooms
           </span>
           <Link
-            to={"/teacher-workspace/classrooms"}
+            to={"/teacherworkspace/classrooms"}
             className="text-black hover:bg-gray-100 px-2 flex items-center justify-center rounded-full text-xs p-1"
           >
             See all
           </Link>
         </div>
         <div className="mt-10 w-full">
-          {classrooms != null ? classrooms.filter((clr)=>clr.user.id==user.id).length ? (
-            <div className="grid md:grid-cols-2 gap-2">
-              <>
-                {classrooms.filter((clr)=>clr.user.id==user.id).slice(0,2)?.map((classroom, index) => (
-                  <ClassroomCard classroom={classroom} key={classroom.id} />
-                ))}
-              </>
-            </div>
-          ): 
-            <div className="text-center">
-              <p className="text-sm">You have not created any classroom yet</p>
-            </div>
-          : (
+          {classrooms != null ? (
+            classrooms.filter((clr) => clr.user.id == user.id).length ? (
+              <div className="grid md:grid-cols-2 gap-2">
+                <>
+                  {classrooms
+                    .filter((clr) => clr.user.id == user.id)
+                    .slice(0, 2)
+                    ?.map((classroom, index) => (
+                      <ClassroomCard classroom={classroom} key={classroom.id} />
+                    ))}
+                </>
+              </div>
+            ) : (
+              <div className="text-center">
+                <p className="text-sm">
+                  You have not created any classroom yet
+                </p>
+              </div>
+            )
+          ) : (
             <CircularLoading />
           )}
         </div>
@@ -65,24 +72,25 @@ export default function BusinessDashboard() {
           </Link>
         </div>
         <div className="mt-10 w-full">
-          {schools != null ? schools.length ? (
-            <div className="grid md:grid-cols-2 gap-2">
-              <>
-                {schools.slice(0,2)?.map((school, index) => (
-                  <SchoolCard key={school.id} school={school} />
-                ))}
-              </>
-            </div>
-          ): 
-            <div className="text-sm">
-              <p>You have not created nor joined any school yet</p>
-            </div>
-          : (
+          {schools != null ? (
+            schools.length ? (
+              <div className="grid md:grid-cols-2 gap-2">
+                <>
+                  {schools.slice(0, 2)?.map((school, index) => (
+                    <SchoolCard key={school.id} school={school} />
+                  ))}
+                </>
+              </div>
+            ) : (
+              <div className="text-sm">
+                <p>You have not created nor joined any school yet</p>
+              </div>
+            )
+          ) : (
             <CircularLoading />
           )}
         </div>
       </div>
-
     </div>
   );
 }

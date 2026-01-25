@@ -65,18 +65,18 @@ const CreateClassTest = () => {
           toast.success("Test created sucessfully");
 
           navigate(
-            `/teacher-workspace/classrooms/${classId}/manage/tests/${response.data.id}`,
-            { state: { refresh: true } }
+            `/teacherworkspace/classrooms/${classId}/manage/tests/${response.data.id}`,
+            { state: { refresh: true } },
           );
         } else {
           setIsLoading(false);
-          setLoading(false)
+          setLoading(false);
           toast.error(response.error || "Failed to create test.");
         }
       },
       onError: (res) => {
         setIsLoading(false);
-        setLoading(false)
+        setLoading(false);
         toast.error(res.error || "Error creating test.");
       },
     });
@@ -94,7 +94,6 @@ const CreateClassTest = () => {
       </h2>
 
       <form onSubmit={submitAddTestForm} className="space-y-4">
-
         {/* <CustomSelect
           label="Subject"
           name="subject"
@@ -112,7 +111,6 @@ const CreateClassTest = () => {
           placeholder="Select subject"
           required
         /> */}
-
 
         {/* <CustomSelect
           label="School"

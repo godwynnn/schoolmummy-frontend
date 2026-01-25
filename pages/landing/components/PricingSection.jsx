@@ -104,7 +104,7 @@ export default function PricingSection() {
                 </div>
                 <Button
                   fullWidth
-                  to={`/account/choose-plan?plan=${plan.name}`}
+                  to={`/account/upgrade?plan=${plan.name}`}
                   variant={isPopular ? "filled" : "outline"}
                   text={plan.tier === 0 ? "Start Free" : "Get Started"}
                 />

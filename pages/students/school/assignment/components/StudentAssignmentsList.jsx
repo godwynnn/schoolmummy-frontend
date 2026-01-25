@@ -20,7 +20,10 @@ export default function StudentAssignmentsList({ profile }) {
   useEffect(() => {
     GET({
       url: "/student/assignments",
-      params: { school_id: profile?.school.id,school_class_id:profile.school_class.id },
+      params: {
+        school_id: profile?.school.id,
+        school_class_id: profile.school_class.id,
+      },
     })
       .then((res) => {
         if (res.status === "success") {
@@ -38,13 +41,13 @@ export default function StudentAssignmentsList({ profile }) {
             }
           });
           const subj = Array.from(subjMap.values()).sort((a, b) =>
-            a.name.localeCompare(b.name)
+            a.name.localeCompare(b.name),
           );
 
           // unique + sorted weeks
           const wks = [
             ...new Set(
-              res.assignments.map((a) => String(a.week)).filter(Boolean)
+              res.assignments.map((a) => String(a.week)).filter(Boolean),
             ),
           ].sort((a, b) => Number(a) - Number(b));
 
@@ -65,7 +68,7 @@ export default function StudentAssignmentsList({ profile }) {
             (!selectedSubject || String(a.subject?.id) === selectedSubject) &&
             (!selectedWeek || String(a.week) === selectedWeek)
           );
-        })
+        }),
       );
     }
   }, [assignments, selectedSubject, selectedWeek]);
@@ -130,7 +133,9 @@ export default function StudentAssignmentsList({ profile }) {
                   key={a.id}
                   className="flex flex-col justify-between h-full cursor-pointer hover:shadow-lg transition relative"
                   onClick={() =>
-                    navigate(`/student-area/schools/${profile.school.id}/assignment/${a.id}`)
+                    navigate(
+                      `/studentarea/schools/${profile.school.id}/assignment/${a.id}`,
+                    )
                   }
                 >
                   <div className="flex flex-col gap-1">

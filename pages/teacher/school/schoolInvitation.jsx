@@ -23,7 +23,7 @@ export default function SchoolInvitation() {
 
   // Fetch invitation details
   useEffect(() => {
-    if(!invitationId || invitation != null) return
+    if (!invitationId || invitation != null) return;
     submitRequest({
       url: "/teacher/school/invite",
       method: "GET",
@@ -50,12 +50,12 @@ export default function SchoolInvitation() {
           "success",
           `Invitation ${
             action === "accept" ? "accepted" : "rejected"
-          } successfully`
+          } successfully`,
         );
         setSchools(response.profiles);
 
         if (response.is_accepted) {
-          navigate(`/teacher-workspace/schools/${invitation.school.id}`);
+          navigate(`/teacherworkspace/schools/${invitation.school.id}`);
         } else {
           navigate(`/`);
         }
@@ -63,7 +63,7 @@ export default function SchoolInvitation() {
       onError: (err) => {
         toastMessage(
           "error",
-          err?.error || "An error occured. Try again later"
+          err?.error || "An error occured. Try again later",
         );
       },
     });
@@ -84,8 +84,11 @@ export default function SchoolInvitation() {
           invitation ? (
             <>
               <p className="mt-2">
-                Hi <strong>{user.first_name}</strong>, you have been invited to join{" "}
-                <strong className="text-teal-600">{invitation.school?.name}</strong>
+                Hi <strong>{user.first_name}</strong>, you have been invited to
+                join{" "}
+                <strong className="text-teal-600">
+                  {invitation.school?.name}
+                </strong>
               </p>
 
               {!invitation.is_accepted && !invitation.is_rejected ? (

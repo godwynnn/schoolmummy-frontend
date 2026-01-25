@@ -11,12 +11,9 @@ import { ENDPOINT } from "../../../../utils/env";
 import { submitRequest } from "../../../../utils/submitRequest";
 
 export default function SubmissionDetails() {
-  const {
-    asid: assignmentId,
-    subid: submissionId,
-  } = useParams();
-    const { schoolProfile, classProfile} = useOutletContext();
-  
+  const { asid: assignmentId, subid: submissionId } = useParams();
+  const { schoolProfile, classProfile } = useOutletContext();
+
   const [submission, setSubmission] = useState(null);
   const [submissions, setSubmissions] = useState(null);
   const [assignment, setAssignment] = useState(null);
@@ -35,7 +32,7 @@ export default function SubmissionDetails() {
   useEffect(() => {
     if (assignment) {
       setSubmission(
-        assignment.submissions.find((sub) => sub.id == submissionId)
+        assignment.submissions.find((sub) => sub.id == submissionId),
       );
     }
   }, [assignment]);
@@ -66,7 +63,7 @@ export default function SubmissionDetails() {
             (s) =>
               String(s.user?.id) ===
               response.assignment.submissions.find((s) => s.id == submissionId)
-                .user.id
+                .user.id,
           );
 
           setSubmissions(filtered);
@@ -96,7 +93,7 @@ export default function SubmissionDetails() {
       onSuccess: () => {
         toast.success("Grade saved");
         // navigate(
-        //   `/teacher-workspace/schools/${schoolProfile.school.id}/class/${classProfile.school_class.id}/assignments/${assignmentId}/submissions/${submission.user.id}`
+        //   `/teacherworkspace/schools/${schoolProfile.school.id}/class/${classProfile.school_class.id}/assignments/${assignmentId}/submissions/${submission.user.id}`
         // );
       },
       onError: (response) => {
@@ -120,7 +117,8 @@ export default function SubmissionDetails() {
         <p className="text-sm text-gray-400 flex items-center gap-2">
           Attempt #
           {submissions
-            ?submissions.length -  (submissions.findIndex((sub) => sub.id === submissionId))
+            ? submissions.length -
+              submissions.findIndex((sub) => sub.id === submissionId)
             : "-"}
           {submissions &&
             submissions.length > 0 &&

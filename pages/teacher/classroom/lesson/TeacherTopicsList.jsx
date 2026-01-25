@@ -49,7 +49,7 @@ export default function TeacherTopicsList({ classroom, setClassroom }) {
                     className="flex flex-col justify-between h-full cursor-pointer hover:shadow-lg transition"
                     onClick={() =>
                       navigate(
-                        `/teacher-workspace/classrooms/${classroom.id}/topic/${t.id}`
+                        `/teacherworkspace/classrooms/${classroom.id}/topic/${t.id}`,
                       )
                     }
                   >

@@ -18,7 +18,7 @@ function ClassCard({
     <div className="rounded-xl relative border-gray-200 hover:bg-teal-50 border ">
       {isEClass ? (
         <Link
-          to={`/teacher-workspace/classrooms/${cls?.id}`}
+          to={`/teacherworkspace/classrooms/${cls?.id}`}
           className="text-black block lg:p-6 p-5 "
         >
           <div className="flex flex-col gap-1">

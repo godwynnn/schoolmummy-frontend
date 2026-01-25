@@ -55,7 +55,7 @@ export default function UserMenu() {
       icon: plan?.name.toLowerCase() != "prime" ? Stars : CreditCard,
       to:
         plan?.name.toLowerCase() != "prime"
-          ? "/account/choose-plan"
+          ? "/account/upgrade"
           : "/account?tab=billing",
     },
     {
@@ -174,7 +174,7 @@ export default function UserMenu() {
             <div className="w-20 flex justify-center">
               <Button
                 text="Upgrade"
-                to="/account/choose-plan"
+                to="/account/upgrade"
                 className="
                   bg-white border border-gray-300 text-xs
                   rounded-full text-black

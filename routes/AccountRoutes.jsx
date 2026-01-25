@@ -1,6 +1,4 @@
 import { Route } from "react-router-dom";
-import Authenticator from "../HOCS/Authenticator";
-import GeneralLayout from "../layouts/GeneralLayout";
 import AccountMain from "../pages/account/AccountMain";
 import Billing from "../pages/account/billing/Billing";
 import Upgrade from "../pages/account/billing/Upgrade";
@@ -16,10 +14,7 @@ import PageNotFound from "../pages/PageNotFound";
 
 const AccountRoutes = (
   <Route path="/account">
-    <Route element={<GeneralLayout />}>
-      <Route path="choose-plan" element={<Upgrade />} />
-    </Route>
-    <Route element={<Authenticator />}>
+    <Route>
       <Route index element={<AccountMain />} />
       <Route path="upgrade" element={<Upgrade />} />
       <Route path="billing" element={<Billing />} />

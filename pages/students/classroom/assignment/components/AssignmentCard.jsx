@@ -3,15 +3,14 @@ import { useNavigate } from "react-router-dom";
 import CustomBadge from "../../../../../components/CustomBadge";
 
 export default function AssignmentCard({ assignment }) {
-
-    const navigate = useNavigate()
+  const navigate = useNavigate();
   return (
     <Card
       key={assignment.id}
       className="flex flex-col justify-between h-full cursor-pointer hover:shadow-lg transition"
       onClick={() =>
         navigate(
-          `/student-area/classrooms/${assignment.classroom.id}/assignments/${assignment.id}`
+          `/studentarea/classrooms/${assignment.classroom.id}/assignments/${assignment.id}`,
         )
       }
     >

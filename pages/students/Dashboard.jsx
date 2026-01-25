@@ -27,7 +27,7 @@ function Dashboard() {
             Your Classrooms
           </span>
           <Link
-            to={"/student-area/classrooms"}
+            to={"/studentarea/classrooms"}
             className="text-black hover:bg-gray-100 px-2 flex items-center justify-center rounded-full text-xs p-1"
           >
             See all
@@ -35,12 +35,15 @@ function Dashboard() {
         </div>
         <div className="mt-10 w-full">
           {classrooms != null ? (
-            classrooms.filter((clr)=>clr.user.id != user.id).length ? (
+            classrooms.filter((clr) => clr.user.id != user.id).length ? (
               <div className="grid md:grid-cols-2 gap-2">
                 <>
-                  {classrooms.filter((clr)=>clr.user.id != user.id).slice(0, 2)?.map((classroom, index) => (
-                    <ClassroomCard classroom={classroom} key={classroom.id} />
-                  ))}
+                  {classrooms
+                    .filter((clr) => clr.user.id != user.id)
+                    .slice(0, 2)
+                    ?.map((classroom, index) => (
+                      <ClassroomCard classroom={classroom} key={classroom.id} />
+                    ))}
                 </>
               </div>
             ) : (
@@ -62,7 +65,7 @@ function Dashboard() {
             Your schools
           </span>
           <Link
-            to={"/student-area/schools"}
+            to={"/studentarea/schools"}
             className="text-black hover:bg-gray-100 px-2 flex items-center justify-center rounded-full text-xs p-1"
           >
             See all
@@ -81,8 +84,8 @@ function Dashboard() {
             ) : (
               <div className="mt-5 p-10 rounded-2xl border border-neutral-200 text-center">
                 <p className="text-xs">
-                  You have not been added to any
-                  school yet. Check with your school(s).
+                  You have not been added to any school yet. Check with your
+                  school(s).
                 </p>
               </div>
             )

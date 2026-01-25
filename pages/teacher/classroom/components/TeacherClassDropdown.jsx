@@ -19,24 +19,22 @@ export default function TeacherClassDropdown({ classroom, setClassroom }) {
   const { setConfirmStatus } = useConfirmContext();
   const { setModalStatus } = useModalContext();
   const [teacherSchools, setTeacherSchools] = useState(null);
-    const {setIsLoading} = useLoadingContext()
+  const { setIsLoading } = useLoadingContext();
   const navigate = useNavigate();
 
-
-    useEffect(() => {
-      submitRequest({
-        url: "/academy/teacher-school-profile",
-        method: "GET",
-        setIsLoading,
-        onSuccess: (response) => {
-          setTeacherSchools(() => response.profiles);
-        },
-        onError: (err) => {
-          toast.error(err?.error || "Failed to get teacher profiles");
-        },
-      });
-    }, []);
-
+  useEffect(() => {
+    submitRequest({
+      url: "/academy/teacher-school-profile",
+      method: "GET",
+      setIsLoading,
+      onSuccess: (response) => {
+        setTeacherSchools(() => response.profiles);
+      },
+      onError: (err) => {
+        toast.error(err?.error || "Failed to get teacher profiles");
+      },
+    });
+  }, []);
 
   const submitDeleteClassroom = () => {
     submitRequest({
@@ -47,7 +45,7 @@ export default function TeacherClassDropdown({ classroom, setClassroom }) {
       onSuccess: (response) => {
         if (response.status == "success") {
           toast.success("Classroom deleted");
-          navigate("/teacher-workspace/classrooms");
+          navigate("/teacherworkspace/classrooms");
         }
       },
       onError: (err) => {
@@ -74,15 +72,12 @@ export default function TeacherClassDropdown({ classroom, setClassroom }) {
           <p className="text-gray-600 text-xs font-medium mb-1 p-2">Manage</p>
           <DropdownItem
             className="flex items-center gap-2"
-            onClick={() =>
-              navigate(`manage/lessons`)
-            }
+            onClick={() => navigate(`manage/lessons`)}
           >
             <Book size={15} />
             <span>Lessons</span>
           </DropdownItem>
 
-          
           <DropdownItem
             className="flex items-center gap-2"
             onClick={() => navigate(`manage/tests`)}

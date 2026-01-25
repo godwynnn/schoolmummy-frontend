@@ -38,7 +38,7 @@ export default function AssignmentSubmissions() {
 
           if (res.assignment.submissions) {
             const filtered = res.assignment.submissions.filter(
-              (s) => String(s.user?.id) === String(stid)
+              (s) => String(s.user?.id) === String(stid),
             );
             setSubmissions(filtered);
 
@@ -52,7 +52,7 @@ export default function AssignmentSubmissions() {
       } catch (err) {
         toastMessage(
           "error",
-          err.message || "An error occured. Try again later"
+          err.message || "An error occured. Try again later",
         );
       } finally {
         setLoading(false);
@@ -79,15 +79,16 @@ export default function AssignmentSubmissions() {
       {/* Student Info */}
       {student && (
         <div className="flex items-center gap-3 bg-gray-100 border border-gray-100 rounded-lg px-4 py-2 w-full md:w-2/3 lg:w-1/2 relative">
-            <span
-                  className="absolute right-2 top-2 flex gap-1 items-center"
-                  title="Submission has attachment"
-                >
-                  {assignment.submissions.find((sub) => sub.is_graded) ? 
-                    <CustomBadge text={"Graded"} status={"success"} />:
-                    <CustomBadge text={"Not graded"} status={"error"} />
-                  }
-                </span>
+          <span
+            className="absolute right-2 top-2 flex gap-1 items-center"
+            title="Submission has attachment"
+          >
+            {assignment.submissions.find((sub) => sub.is_graded) ? (
+              <CustomBadge text={"Graded"} status={"success"} />
+            ) : (
+              <CustomBadge text={"Not graded"} status={"error"} />
+            )}
+          </span>
           <img
             src={
               student.avatar ? ENDPOINT + student.avatar : "/default-avatar.png"
@@ -100,14 +101,14 @@ export default function AssignmentSubmissions() {
               {student?.first_name} {student?.last_name}
             </h3>
             <p className="text-xs">
-              <span className="font-medium">submissions:</span>  {submissions.length}
+              <span className="font-medium">submissions:</span>{" "}
+              {submissions.length}
             </p>
-              <p className="text-xs">
-            <span className="font-medium">Grade:</span>{" "}
-            {assignment.submissions.find((sub) => sub.is_graded)?.score}{" "}
-          </p>
+            <p className="text-xs">
+              <span className="font-medium">Grade:</span>{" "}
+              {assignment.submissions.find((sub) => sub.is_graded)?.score}{" "}
+            </p>
           </div>
-
         </div>
       )}
 
@@ -129,7 +130,7 @@ export default function AssignmentSubmissions() {
               className="w-full md:w-2/3 lg:w-1/2 cursor-pointer relative"
               onClick={() =>
                 navigate(
-                  `/teacher-workspace/classrooms/${assignment.classroom}/assignment/${submission.assignment}/submission/${submission.id}/grade`
+                  `/teacherworkspace/classrooms/${assignment.classroom}/assignment/${submission.assignment}/submission/${submission.id}/grade`,
                 )
               }
             >
@@ -158,7 +159,7 @@ export default function AssignmentSubmissions() {
                       hour: "2-digit",
                       minute: "2-digit",
                       hour12: true,
-                    }
+                    },
                   )}
                 </p>
 
@@ -168,8 +169,8 @@ export default function AssignmentSubmissions() {
                     {isExpanded
                       ? submission.text
                       : submission.text.length > 120
-                      ? submission.text.slice(0, 120) + "..."
-                      : submission.text}
+                        ? submission.text.slice(0, 120) + "..."
+                        : submission.text}
                     {submission.text.length > 120 && (
                       <button
                         onClick={() =>

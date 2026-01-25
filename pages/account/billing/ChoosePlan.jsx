@@ -190,7 +190,7 @@ export default function ChoosePlan() {
 
       {/* Sticky Footer (Desktop) */}
       {selected && (
-        <div className="fixed bottom-0 left-0 w-full border-t bg-white flex-col flex md:flex-row justify-center items-center gap-8 p-4">
+        <div className="fixed bottom-0 left-0 w-full border-t border-gray-200 bg-white flex-col flex md:flex-row justify-center items-center gap-8 p-4">
           <div className="flex-col flex items-center md:items-start">
             <p className="font-semibold text-lg">{selected.name}</p>
             <p className="mt-1 text-3xl font-semibold">
