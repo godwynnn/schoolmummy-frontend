@@ -81,7 +81,7 @@ export default function CreateDropdown() {
         <>
           <PopoverButton className="outline-none">
             <span className="hover:bg-gray-200 cursor-pointer h-9 w-9 flex items-center justify-center rounded-full">
-              <Plus size={20} strokeWidth={3} />
+              <Plus size={20} strokeWidth={1.5} />
             </span>
           </PopoverButton>
 
