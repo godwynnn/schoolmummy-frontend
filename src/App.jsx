@@ -71,6 +71,7 @@ function App() {
 
         {/* ================= PLATFORM APP ================= */}
         {LandingRoutes}
+        {AuthRoutes}
         <Route element={<AppProviders />}>
           <Route element={<Authenticator />}>
             <Route element={<MainLayoutWrapper />}>
@@ -85,7 +86,6 @@ function App() {
               {DashboardRoutes}
               {ProfileRoutes}
               {GameRoutes}
-              {AuthRoutes}
               {BaseRoutes}
               {PaymentRoutes}
               {StudentRoutes}
