@@ -14,7 +14,7 @@ export default function Subscription() {
 
   // Difference in days
   const daysSinceStart = Math.floor(
-    (today - subscriptionStartDate) / (1000 * 60 * 60 * 24)
+    (today - subscriptionStartDate) / (1000 * 60 * 60 * 24),
   );
 
   const MIN_DAYS_BEFORE_CANCEL = 30;
@@ -50,7 +50,7 @@ export default function Subscription() {
 
   const renewalDate = new Date(plan.date_time_added).toLocaleDateString(
     "en-GB",
-    { day: "numeric", month: "short", year: "numeric" }
+    { day: "numeric", month: "short", year: "numeric" },
   );
 
   return (
@@ -73,9 +73,7 @@ export default function Subscription() {
           {/* Current Plan */}
           <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <div className="mb-6 flex items-center justify-between">
-              <h3 className="text-lg font-bold text-[#111817]">
-                Current Plan
-              </h3>
+              <h3 className="text-lg font-bold text-[#111817]">Current Plan</h3>
 
               {isActive && (
                 <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
@@ -94,9 +92,7 @@ export default function Subscription() {
                   <span className="text-3xl font-bold text-[#111817] ">
                     {formattedPrice}
                   </span>
-                  <span className="text-slate-500 ">
-                    / month
-                  </span>
+                  <span className="text-slate-500 ">/ month</span>
                 </div>
 
                 {plan.name.toLowerCase() != "free" && (
@@ -162,7 +158,7 @@ export default function Subscription() {
               </p>
 
               <button
-                onClick={() => navigate("choose-plan")}
+                onClick={() => navigate("upgrade")}
                 className="w-full rounded-lg cursor-pointer py-3 text-sm font-bold text-white transition hover:bg-[#0ebcb0]"
               >
                 Upgrade Plan

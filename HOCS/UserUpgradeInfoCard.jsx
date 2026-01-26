@@ -19,8 +19,8 @@ export default function UserUpgradeInfoCard({
 }) {
   const requiredIndex = PLAN_ORDER.indexOf(requiredPlan?.toLowerCase());
   const activeIndex = PLAN_ORDER.indexOf(activePlan?.toLowerCase());
-  const {setModalStatus} = useModalContext()
-  const navigate = useNavigate()
+  const { setModalStatus } = useModalContext();
+  const navigate = useNavigate();
   // Invalid plan names → fail safe (render element)
   if (requiredIndex === -1 || activeIndex === -1) {
     return element;
@@ -62,7 +62,7 @@ export default function UserUpgradeInfoCard({
             text={"Upgrade now"}
             onClick={() => {
               setModalStatus(false);
-              navigate("/account/choose-plan");
+              navigate("/account/upgrade");
             }}
             className={"mt-3 rounded-full"}
           />

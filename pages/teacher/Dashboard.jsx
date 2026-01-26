@@ -16,10 +16,10 @@ function Dashboard() {
   // },[])
   document.title = "Dashboard - SchoolMummy";
   return (
+    <div className="">
       <div className="">
-        <div className="">
-          <p className="text-lg font-semibold">Overview</p>
-        </div>
+        <p className="text-lg font-semibold">Overview</p>
+      </div>
 
       <div className="border p-5 mt-10 border-neutral-200 rounded-xl ">
         <div className=" flex justify-between">
@@ -65,7 +65,7 @@ function Dashboard() {
             Your schools
           </span>
           <Link
-            to={"/teacher-workspace/schools"}
+            to={"/teacherworkspace/schools"}
             className="text-black hover:bg-gray-100 px-2 flex items-center justify-center rounded-full text-xs p-1"
           >
             See all
@@ -75,7 +75,7 @@ function Dashboard() {
           {classProfiles != null ? (
             classProfiles?.length > 0 ? (
               <div className="grid md:grid-cols-2 gap-5 max-w-7xl mt-10 p-2">
-                {classProfiles.slice(0,2).map((cp) => (
+                {classProfiles.slice(0, 2).map((cp) => (
                   <SchoolCard classProfile={cp} key={cp?.id} />
                 ))}
               </div>

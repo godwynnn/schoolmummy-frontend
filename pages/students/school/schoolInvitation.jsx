@@ -46,12 +46,12 @@ export default function SchoolInvitation() {
         toast.success(
           `Invitation ${
             action === "accept" ? "accepted" : "rejected"
-          } successfully`
+          } successfully`,
         );
         getStudentSchools();
 
         if (response.is_accepted) {
-          navigate(`/student-area/schools/${invitation.school.id}`);
+          navigate(`/studentarea/schools/${invitation.school.id}`);
         } else {
           navigate(`/`);
         }

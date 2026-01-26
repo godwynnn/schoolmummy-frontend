@@ -11,8 +11,8 @@ export default function Home() {
   useEffect(() => {
     if (user == null) return;
     else if (user) navigate("/dashboard");
-    else navigate("/home");
+    else navigate("/about");
   }, [user]);
 
-  if (user == null) return <SplashScreen />;
+  if (!user) return <SplashScreen />;
 }

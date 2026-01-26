@@ -81,7 +81,7 @@ export default function CreateDropdown() {
         <>
           <PopoverButton className="outline-none">
             <span className="hover:bg-gray-200 cursor-pointer h-9 w-9 flex items-center justify-center rounded-full">
-              <Plus size={20} strokeWidth={3} />
+              <Plus size={20} strokeWidth={1.5} />
             </span>
           </PopoverButton>
 
@@ -162,7 +162,7 @@ export default function CreateDropdown() {
                             <li key={classroom.id}>
                               <Link
                                 onClick={close}
-                                to={`/teacher-workspace/classrooms/${classroom.id}`}
+                                to={`/teacherworkspace/classrooms/${classroom.id}`}
                                 className="flex items-center gap-3 p-2 rounded-xl hover:bg-gray-100"
                               >
                                 <Users2 size={15} className="text-gray-600" />
@@ -183,7 +183,7 @@ export default function CreateDropdown() {
                     <div className="flex justify-end">
                       <Link
                         onClick={close}
-                        to="/teacher-workspace/classrooms"
+                        to="/teacherworkspace/classrooms"
                         className="text-xs hover:underline hover:text-teal-600"
                       >
                         See all

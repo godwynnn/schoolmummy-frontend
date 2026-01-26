@@ -31,7 +31,7 @@ import TeacherClassroomRoutes from "./TeacherClassroomRoutes";
 
 export default (
   <>
-    <Route path="/teacher-workspace">
+    <Route path="/teacherworkspace">
       {TeacherClassroomRoutes}
       <Route path="mock" element={<Mock />} />
       <Route path="schools/:spid" element={<TeacherSchoolHOC />}>

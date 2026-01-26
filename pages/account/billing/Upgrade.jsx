@@ -188,7 +188,9 @@ function Upgrade() {
   return (
     <section className="relative min-h-screen" ref={ref}>
       <div className="mt-10 text-center">
-        <p className="text-xl md:text-4xl font-semibold">Manage Subscription</p>
+        <p className="text-xl md:text-4xl font-semibold">
+          Upgrade Subscription
+        </p>
       </div>
 
       {/* Notice for paid users only */}
@@ -236,8 +238,8 @@ function Upgrade() {
 
       {/* Desktop Sticky Footer */}
       {selected && actionType && (
-        <div className="fixed bottom-0 left-0 w-full border-t bg-white hidden md:flex justify-center gap-6 p-4">
-          <div>
+        <div className="fixed bottom-0 left-0 w-full border-t border-gray-200 bg-white flex-col flex md:flex-row justify-center items-center gap-8 p-4">
+          <div className="flex-col flex items-center md:items-start">
             <p className="font-semibold text-xl">{selected.name}</p>
             <p className="mt-3 text-4xl font-semibold">NGN {selected.price}</p>
             <p>Billed monthly</p>

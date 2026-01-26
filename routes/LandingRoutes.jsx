@@ -5,6 +5,6 @@ import Landing from "../pages/landing/Landing";
 export const LandingRoutes = (
   <Route path="/">
     <Route index element={<Home />} />
-    <Route path="home" element={<Landing />} />
+    <Route path="about" element={<Landing />} />
   </Route>
 );

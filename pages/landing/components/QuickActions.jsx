@@ -8,12 +8,12 @@ export default function QuickActions() {
     {
       icon: <GraduationCap size={20} />,
       label: "Student Area",
-      href: "/student-area",
+      href: "/studentarea",
     },
     {
       icon: <UserStar size={20} />,
       label: "Teacher Workspace",
-      href: "/teacher-workspace",
+      href: "/teacherworkspace",
     },
     {
       icon: <Baby size={20} />,

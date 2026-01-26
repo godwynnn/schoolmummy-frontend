@@ -6,8 +6,6 @@ import { useNavigate, useParams } from "react-router-dom";
 import { TestAction } from "../../../../../src/reducer/reducer";
 import { submitRequest } from "../../../../../utils/submitRequest";
 
-
-
 export default function TestQuestions({ testId, questions, scorePerQuestion }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -51,7 +49,7 @@ export default function TestQuestions({ testId, questions, scorePerQuestion }) {
     dispatch(
       TestAction.setAnswers({
         answers: { ...answers, [qid]: option },
-      })
+      }),
     );
   };
 
@@ -76,7 +74,7 @@ export default function TestQuestions({ testId, questions, scorePerQuestion }) {
       },
       onSuccess: () => {
         toast.success("Test submitted successfully");
-        navigate(`/student-area/classroom/${clid}/tests`);
+        navigate(`/studentarea/classroom/${clid}/tests`);
       },
     });
   };
@@ -107,9 +105,7 @@ export default function TestQuestions({ testId, questions, scorePerQuestion }) {
               key={i}
               onClick={() => selectAnswer(q.id, opt)}
               className={`w-full text-left px-4 py-2 rounded-lg border ${
-                selected === opt
-                  ? "bg-teal-600 text-white"
-                  : "bg-gray-100"
+                selected === opt ? "bg-teal-600 text-white" : "bg-gray-100"
               }`}
             >
               {opt}

@@ -19,26 +19,27 @@ function UpgradeCard({ text, element }) {
           Upgrade Required
         </h2>
         <p className="text-[#111818] :text-gray-300 text-[15px] font-medium leading-relaxed opacity-80">
-        Hello there!, it seems you've exhausted your limit on your current plan.
-      </p>
-      {/* <div className="h-max relative cursor-not-allowed opacity-30 mt-5">
+          Hello there!, it seems you've exhausted your limit on your current
+          plan.
+        </p>
+        {/* <div className="h-max relative cursor-not-allowed opacity-30 mt-5">
         {element}
         <div className="absolute top-0 w-full h-full opacity-15 cursor-not-allowed"></div>
       </div> */}
-      <p className="text-sm font-medium">
-        {text || "Subscribe to unlock new features"}
-      </p>
-      <div className="mt-5">
-        <Button
-          text={"Upgrade now"}
-          onClick={() => {
-            setModalStatus(false);
-            navigate("/account/choose-plan");
-          }}
-          className={"mt-3 rounded-full"}
-        />
+        <p className="text-sm font-medium">
+          {text || "Subscribe to unlock new features"}
+        </p>
+        <div className="mt-5">
+          <Button
+            text={"Upgrade now"}
+            onClick={() => {
+              setModalStatus(false);
+              navigate("/account/upgrade");
+            }}
+            className={"mt-3 rounded-full"}
+          />
+        </div>
       </div>
-    </div>
     </div>
   );
 }

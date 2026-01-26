@@ -3,11 +3,13 @@ import { useUserContext } from "../../../contexts/UserContext";
 import { ENDPOINT } from "../../../utils/env";
 
 function SchoolCard({ classProfile }) {
-  const {user }= useUserContext()
+  const { user } = useUserContext();
   return (
     <div className="">
-      <Link className="block cursor-pointer bg-white rounded-2xl p-5 border-gray-100 border-1 hover:bg-teal-50 transition relative" 
-      to={`/teacher-workspace/schools/${classProfile.school.id}/class/${classProfile.id}`}>
+      <Link
+        className="block cursor-pointer bg-white rounded-2xl p-5 border-gray-100 border-1 hover:bg-teal-50 transition relative"
+        to={`/teacherworkspace/schools/${classProfile.school.id}/class/${classProfile.id}`}
+      >
         <div className=" flex flex-row flex-wrap items-center gap-2">
           <div className="rounded-full w-10 h-10 border-gray-200 border">
             {classProfile.school.logo ? (
@@ -23,15 +25,12 @@ function SchoolCard({ classProfile }) {
             <p className="font-medium leading-none">
               {classProfile.school.name}
             </p>
-            <p className="text-xs leading-none">
-              {classProfile?.campus?.name}
-            </p>
+            <p className="text-xs leading-none">{classProfile?.campus?.name}</p>
             <p className="text-gray-600 text-xs leading-none">
               {classProfile?.school_class.name}
             </p>
           </div>
         </div>
-      
       </Link>
     </div>
   );

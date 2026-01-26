@@ -3,12 +3,7 @@ import {
   EditOutlined,
   MoreVertOutlined,
 } from "@mui/icons-material";
-import {
-  Button,
-  Dropdown,
-  DropdownItem,
-  Tabs
-} from "flowbite-react";
+import { Button, Dropdown, DropdownItem, Tabs } from "flowbite-react";
 import { useEffect, useState } from "react";
 import { useNavigate, useOutletContext, useParams } from "react-router-dom";
 import CircularLoading from "../../../../../components/CircularLoading";
@@ -29,11 +24,11 @@ export default function TeacherAssignmentDetails() {
   const params = useParams();
   const assignmentId = params.asid;
   const classroomId = params.clid;
-  const {classroom} = useOutletContext()
+  const { classroom } = useOutletContext();
   const [assignment, setAssignment] = useState(null);
   const [loading, setLoading] = useState(true);
-  const {setModalStatus} = useModalContext()
-  
+  const { setModalStatus } = useModalContext();
+
   const { setConfirmStatus } = useConfirmContext();
   const [deleting, setDeleting] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -62,7 +57,7 @@ export default function TeacherAssignmentDetails() {
       } catch (err) {
         toastMessage(
           "error",
-          err.message || "An error occured. Try again later"
+          err.message || "An error occured. Try again later",
         );
       } finally {
         setLoading(false);
@@ -86,10 +81,9 @@ export default function TeacherAssignmentDetails() {
 
       if (res.status === "success") {
         toastMessage("success", "Assignment deleted successfully");
-        navigate(
-          `/teacher-workspace/classrooms/${classroom.id}`,
-          { replace: true }
-        );
+        navigate(`/teacherworkspace/classrooms/${classroom.id}`, {
+          replace: true,
+        });
       } else {
         toastMessage("error", res.error || "Failed to delete assignment");
       }
@@ -151,13 +145,19 @@ export default function TeacherAssignmentDetails() {
             >
               <DropdownItem
                 className="flex items-center gap-2"
-                 onClick={() =>
-                setModalStatus(() => ({
-                  isOpen: true,
-                  content: <AssignmentForm classroom={classroom} setAssignment={setAssignment} assignment = {assignment} />,
-                  title: "Edit Assignment",
-                }))
-              }
+                onClick={() =>
+                  setModalStatus(() => ({
+                    isOpen: true,
+                    content: (
+                      <AssignmentForm
+                        classroom={classroom}
+                        setAssignment={setAssignment}
+                        assignment={assignment}
+                      />
+                    ),
+                    title: "Edit Assignment",
+                  }))
+                }
               >
                 <EditOutlined sx={{ fontSize: 20 }} />
                 <span>Edit</span>
@@ -223,7 +223,7 @@ export default function TeacherAssignmentDetails() {
                     }
                     acc[key].submissions.push(sub);
                     return acc;
-                  }, {})
+                  }, {}),
                 ).map((user, i) => (
                   <StudentSubmissionCard key={i} user={user} />
                 ))}

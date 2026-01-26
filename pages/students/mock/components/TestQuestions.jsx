@@ -49,7 +49,7 @@ export default function TestQuestions({ testId, questions, scorePerQuestion }) {
     dispatch(
       TestAction.setAnswers({
         answers: { ...answers, [qid]: option },
-      })
+      }),
     );
   };
 
@@ -74,7 +74,7 @@ export default function TestQuestions({ testId, questions, scorePerQuestion }) {
       },
       onSuccess: () => {
         toast.success("Test submitted successfully");
-        navigate(`/student-area/classroom/${clid}/tests`);
+        navigate(`/studentarea/classroom/${clid}/tests`);
       },
     });
   };

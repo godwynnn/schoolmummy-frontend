@@ -8,7 +8,7 @@ import { TestAction } from "../../../../../src/reducer/reducer";
 import { fetchCompetitionQuestions } from "../../../../../src/services/questionService";
 import { submitRequest } from "../../../../../utils/submitRequest";
 
-export default function TestQuestions () {
+export default function TestQuestions() {
   const { id, clid } = useParams();
   const navigate = useNavigate();
   const [test, setTest] = useState(null);
@@ -26,8 +26,6 @@ export default function TestQuestions () {
   const dispatch = useDispatch();
   const TestData = useSelector((state) => state.testreducer);
   const { classroom } = useOutletContext();
-
-
 
   useEffect(() => {
     if (!classroom) return;
@@ -51,8 +49,7 @@ export default function TestQuestions () {
   }, [classroom, id]);
 
   useEffect(() => {
-    if(test){
-
+    if (test) {
       submitRequest({
         url: "/cbt/test/questions",
         params: { test_id: test.id },
@@ -87,7 +84,7 @@ export default function TestQuestions () {
       method: "PUT",
       onSuccess: (response) => {
         toast.success("Test submitted successfully!");
-        navigate(`/student-area/classroom/${clid}/tests`);
+        navigate(`/studentarea/classroom/${clid}/tests`);
       },
     });
   };
@@ -149,7 +146,7 @@ export default function TestQuestions () {
           TestAction.setAnswers({
             ...TestData,
             answers: qData.submit_data?.response,
-          })
+          }),
         );
         setLoading(false);
       } catch (err) {
@@ -215,7 +212,7 @@ export default function TestQuestions () {
         return score + (q?.answer == ans ? competition.score : 0);
       }
     },
-    0
+    0,
   );
 
   const formatTime = (sec) => {
@@ -247,8 +244,6 @@ export default function TestQuestions () {
         <p className="text-2xl font-semibold text-gray-700 mb-3">
           No questions available yet
         </p>
-     
-      
       </div>
     );
   }
@@ -337,7 +332,7 @@ export default function TestQuestions () {
                   TestAction.setAnswers({
                     ...TestData,
                     answers: { ...(TestData.answers || {}), [q.id]: opt },
-                  })
+                  }),
                 );
                 // setAnswers((prev) => ({
                 //   ...prev,
@@ -372,8 +367,8 @@ export default function TestQuestions () {
                 isActive
                   ? "bg-teal-700 text-white"
                   : answered
-                  ? "bg-green-500 text-white hover:bg-green-600"
-                  : "bg-gray-300 text-gray-700 hover:bg-gray-400"
+                    ? "bg-green-500 text-white hover:bg-green-600"
+                    : "bg-gray-300 text-gray-700 hover:bg-gray-400"
               }`}
             >
               {i + 1}
@@ -444,7 +439,9 @@ export default function TestQuestions () {
               </p>
 
               <button
-                onClick={() => navigate(`/student-area/classrooms/${clid}/tests`)}
+                onClick={() =>
+                  navigate(`/studentarea/classrooms/${clid}/tests`)
+                }
                 className="mt-5 px-6 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition"
               >
                 Back to Dashboard
@@ -455,4 +452,4 @@ export default function TestQuestions () {
       </AnimatePresence>
     </div>
   );
-};
+}

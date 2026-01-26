@@ -28,7 +28,7 @@ function CreateClassroom() {
       asJson: true,
       onSuccess: (response) => {
         setModalStatus(false);
-        navigate(`/teacher-workspace/classrooms/${response.classroom.id}`);
+        navigate(`/teacherworkspace/classrooms/${response.classroom.id}`);
       },
       onError: () => {
         setIsLoading(false);

@@ -30,7 +30,7 @@ import StudentClassroomRoutes from "./StudentClassroomRoutes";
 
 const StudentRoutes = (
   <>
-    <Route path="/student-area">
+    <Route path="/studentarea">
       <Route path="reports" element={<Reports />} />
       <Route path="mock" element={<Mock />} />
       <Route path="mock/:mid" element={<TakeMockTest />} />

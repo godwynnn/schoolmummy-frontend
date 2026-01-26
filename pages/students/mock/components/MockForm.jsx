@@ -62,7 +62,7 @@ export default function MockForm({ getTests, quota }) {
         if (response.status == "success") {
           getTests();
           setModalStatus(false);
-          navigate(`/student-area/mock/${response.data.id}`);
+          navigate(`/studentarea/mock/${response.data.id}`);
         }
       },
       onError: (response) => {
