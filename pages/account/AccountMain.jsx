@@ -1,13 +1,14 @@
-import { CreditCard, UserCog2 } from "lucide-react";
+import { CreditCard, FileSpreadsheet, UserCog2 } from "lucide-react";
 import { useMemo } from "react";
 import CustomVerticalTab from "../../components/CustomVerticalTab";
 import Billing from "./billing/Billing";
+import Payment from "./payment/Payment";
 import Profile from "./profile/Profile";
 
 export default function AccountMain() {
   /* ----------------------------- Tabs Config ----------------------------- */
-  const tools = useMemo(
-    () => [
+  const tools = useMemo(() => {
+    return [
       {
         label: "Profile",
         value: "profile",
@@ -17,18 +18,21 @@ export default function AccountMain() {
       {
         label: "Billing",
         value: "billing",
-        icon: CreditCard,
+        icon: FileSpreadsheet,
         content: <Billing />,
       },
-    ],
-    []
-  );
-
+      {
+        label: "Payment",
+        value: "payment",
+        icon: CreditCard,
+        content: <Payment />,
+      },
+    ];
+  }, []);
 
   document.title = `Account - SchoolMummy`;
 
   return (
-   <CustomVerticalTab tools={tools} title={"Account"} defaultTab={'profile'} />
-
+    <CustomVerticalTab tools={tools} title={"Account"} defaultTab={"profile"} />
   );
 }

@@ -67,10 +67,10 @@ function App() {
     <BrowserRouter>
       <Routes>
         {/* ================= PUBLIC SCHOOL WEBSITES ================= */}
+        {LandingRoutes}
         <Route element={<SchoolRouteWrapper />}>{SchoolRoutes}</Route>
 
         {/* ================= PLATFORM APP ================= */}
-        {LandingRoutes}
         {AuthRoutes}
         <Route element={<AppProviders />}>
           <Route element={<Authenticator />}>

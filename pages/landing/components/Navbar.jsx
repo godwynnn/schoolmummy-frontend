@@ -65,12 +65,8 @@ export default function Navbar() {
                   <Button to={"/dashboard"} text={"Go to dashboard"} />
                 ) : (
                   <>
-                    <Link
-                      to="/auth/login"
-                      className="hidden sm:flex text-sm font-semibold text-slate-700 hover:text-primary px-3 py-2"
-                    >
-                      Log In
-                    </Link>
+                    <Button to="/auth/login" variant="ghost" text="Log in" />
+
                     <Button text={"Start Free Trial"} to={"/dashboard"} />
                   </>
                 )
@@ -119,12 +115,7 @@ export default function Navbar() {
                   <Button to={"/dashboard"} text={"Go to dashboard"} />
                 ) : (
                   <>
-                    <Link
-                      to="/auth/login"
-                      className="hidden sm:flex text-sm font-semibold text-slate-700 hover:text-primary px-3 py-2"
-                    >
-                      Log In
-                    </Link>
+                    <Button to="/auth/login" variant="ghost" text="Log in" />
                     <Button text={"Start Free Trial"} to={"/dashboard"} />
                   </>
                 )

@@ -4,7 +4,7 @@ import Navbar from "./components/Navbar";
 import PricingSection from "./components/PricingSection";
 import WhoUsesSection from "./components/WhoUsesSection";
 
-export default function Landing() {
+export default function About() {
   document.title = "Welcome - SchoolMummy";
 
   return (

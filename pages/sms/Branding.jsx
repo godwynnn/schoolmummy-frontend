@@ -89,21 +89,20 @@ export default function Branding() {
 
   return (
     <div className="">
-      <div className="flex flex-wrap justify-between mb-10">
-        <p className="text-lg font-semibold mb-1">Branding</p>
-        <Link
-          target="_blank"
-          to={`/s/${school.slug}`}
-          className="px-4 flex items-center justify-center hover:bg-teal-50 gap-2 font-medium rounded-full border-1 text-sm border-teal-600 text-teal-600 py-1"
-        >
-          <ArrowUpRightFromSquareIcon size={15} />
-          View website{" "}
-        </Link>
-      </div>
       <CustomHorizontalTab
         tools={tools}
         defaultTab={"information"}
         title={"Branding"}
+        rightContent={
+          <Link
+            target="_blank"
+            to={`/s/${school.slug}`}
+            className="px-4 flex items-center justify-center hover:bg-teal-50 gap-2 font-medium rounded-full border-1 text-sm border-teal-600 text-teal-600 py-1"
+          >
+            <ArrowUpRightFromSquareIcon size={15} />
+            View website{" "}
+          </Link>
+        }
       />
     </div>
   );
