@@ -29,8 +29,8 @@ function ReportTemplate({ report, verify }) {
   }, []);
 
   useEffect(() => {
-    if (report?.user.avatar) {
-      handleConvert(`${ENDPOINT + report?.user.avatar}`).then((result) => {
+    if (report?.user?.avatar) {
+      handleConvert(`${ENDPOINT + report?.user?.avatar}`).then((result) => {
         setPassportBase64(() => result);
       });
     }
@@ -109,12 +109,12 @@ function ReportTemplate({ report, verify }) {
             <div className="w-[50%]">
               <p className="font-semibold">Name:</p>
               <p className=" font-18">
-                {report?.user.first_name} {report?.user.last_name}
+                {report?.user?.first_name} {report?.user?.last_name}
               </p>
             </div>
             <div className="w-[50%]">
               <p className="font-semibold">Class:</p>
-              <p className="font-18">{report.school_class.name}</p>
+              <p className="font-18">{report?.school_class?.name}</p>
             </div>
             {/* <div className="w-[50%]">
               <p className="font-semibold">Student IDN: </p>

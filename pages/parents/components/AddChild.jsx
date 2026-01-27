@@ -32,7 +32,7 @@ function AddChild({ setChildren, setModalStatus,
 
     });
 
-    console.log(Form)
+    // console.log(Form)
     const [submitLoading, setSubmitLoading] = useState(false)
 
 

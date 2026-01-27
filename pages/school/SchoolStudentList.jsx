@@ -6,7 +6,7 @@ import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
 import { submitRequest } from "../../utils/submitRequest";
 import Navigation from "./components/Navigation";
-import MobileSideBar from "../../components/MobileSideBar";
+// import MobileSideBar from "../../components/MobileSideBar";
 import { menuItems } from "../../utils/menuItems";
 
 function SchoolStudentList() {
@@ -38,7 +38,7 @@ function SchoolStudentList() {
 
     return (
         <>
-            <MobileSideBar menuTitle={""} menuItems={menuItems("main")} />
+            {/* <MobileSideBar menuTitle={""} menuItems={menuItems("main")} /> */}
             <main>
 
                     <h1>hello</h1>

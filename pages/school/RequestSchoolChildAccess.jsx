@@ -8,13 +8,23 @@ import { useState, useEffect, useRef } from 'react'
 import { useLoadingContext } from '../../contexts/LoadingContext'
 import CircularLoading from '../../components/CircularLoading'
 import CustomSelect from '../../components/CustomSelect'
+import toastMessage from '../../utils/toast'
 
 
 function RequestSchoolChildAccess() {
     const { sid } = useParams()
     const [school, setSchool] = useState(null);
     const [Loading, setLoading] = useState(true)
-    console.log(sid)
+    const [submitLoading, setSubmitLoading] = useState(false)
+    const [Form, setForm] = useState({
+            child_id: "",
+            reason: '',
+            school:sid,
+            school_class:''
+    
+        });
+
+    // console.log(sid)
 
     useEffect(() => {
         setLoading(true)
@@ -35,7 +45,29 @@ function RequestSchoolChildAccess() {
             },
         });
     }, []);
-    console.log(school)
+    // console.log(school)
+
+    const HandleSubmit=(e)=>{
+        e.preventDefault()
+        setSubmitLoading(true)
+       
+        submitRequest({
+            url:'/parent/request-child/access',
+            method:'POST',
+            data:Form,
+            onSuccess:(res)=>{
+                // console.log(res)
+                toastMessage('success',res.message)
+                setSubmitLoading(false)
+            },
+            onError:(res)=>{
+                // console.log(res)
+                toastMessage('error',res.message)
+                setSubmitLoading(false)
+            }
+        })
+
+    }
 
 
     return (
@@ -60,11 +92,15 @@ function RequestSchoolChildAccess() {
                                     <p className="text-sm text-teal-500">We'll use this data to find your child's records.</p>
                                 </div>
                             </div>
-                            <form className="space-y-5">
+                            <form className="space-y-5" onSubmit={HandleSubmit}>
                                 {/* <!-- First Name Field --> */}
                                 <div className="flex flex-col gap-2">
                                     <label className="text-teal-700 text-sm font-semibold leading-normal">Child's ID</label>
-                                    <Input label={'Child ID'} className="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-lg text-background-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-primary border border-teal-100  p-[15px] text-base font-normal transition-all" placeholder="e.g. Jane" type="text" />
+                                   
+                                    <Input label={'Child ID'}
+                                    value={Form?.child_id}
+                                    onChange={(e)=>setForm((prev)=>({...prev,child_id:e}))} 
+                                    className="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-lg text-background-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-primary border border-teal-100  p-[15px] text-base font-normal transition-all" placeholder="e.g. 123456789" type="text" />
                                 </div>
                                 {/* <!-- Last Name Field --> */}
                                 {/* <div className="flex flex-col gap-2">
@@ -76,7 +112,8 @@ function RequestSchoolChildAccess() {
                                     <label className="text-teal-700 text-sm font-semibold leading-normal">Current Class</label>
                                     <div className="relative">
                                         <CustomSelect
-                                        
+                                        onChange={(e)=>setForm((prev)=>({...prev,school_class:e}))}
+                                        value={Form?.school_class}
                                         label="Select child's class"
                                         options={school?.classes?.map((val)=>({title:val?.name,value:val?.id}))}
                                         
@@ -84,13 +121,36 @@ function RequestSchoolChildAccess() {
                                         
                                     </div>
                                 </div>
+
+
+
+                                <div className="flex flex-col gap-2">
+                                    <label className="text-teal-700 text-sm font-semibold leading-normal">Reason For Request?</label>
+                                   
+                                    <Input label={"what's the reason"}
+                                    value={Form?.reason}
+                                    onChange={(e)=>setForm((prev)=>({...prev,reason:e}))} 
+                                    className="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-lg text-background-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-primary border border-teal-100  p-[15px] text-base font-normal transition-all" placeholder="e.g. 123456789" type={'textarea'} />
+                                </div>
+
+
+                                
                                 {/* <!-- Primary Action Button --> */}
                                 <div className="pt-4">
+                                    {!submitLoading? 
                                     <Button
                                         Icon={ArrowRight}
                                         text={'Request Access'}
 
                                         className="w-full h-14 bg-teal-500 text-white font-bold text-base py-4 rounded-lg shadow-lg  transition-all flex items-center justify-center gap-2" />
+
+                                    :
+                                    <CircularLoading/>
+                                    }
+
+                                    
+                                    
+                                    
 
                                 </div>
                                 {/* <!-- Cancel Link --> */}

@@ -1,8 +1,8 @@
 import { Route } from "react-router-dom";
 import SchoolDetail from "../pages/school/SchoolDetail";
 import SchoolStudentList from "../pages/school/SchoolStudentList";
-import Authenticator from "../layouts/Authenticator";
-import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
+// import Authenticator from "../layouts/Authenticator";
+// import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import RequestSchoolChildAccess from "../pages/school/RequestSchoolChildAccess";
 
 export const SchoolRoutes = (
