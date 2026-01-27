@@ -8,6 +8,7 @@ import { AnonymousUserContextProvider } from "../contexts/AnonymousUserContext";
 import { useLoadingContext } from "../contexts/LoadingContext";
 import { useNavContext } from "../contexts/NavContext";
 import { useUserContext } from "../contexts/UserContext";
+import SplashScreen from "../pages/SplashScreen";
 
 function AuthLayout() {
   const { isLoading } = useLoadingContext();
@@ -58,7 +59,7 @@ function AuthLayout() {
       <CircularLoading />
     )
   ) : (
-    <CircularLoading />
+    <SplashScreen />
   );
 }
 

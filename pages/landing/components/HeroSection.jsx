@@ -1,4 +1,4 @@
-import { ArrowRight, Check, PlayCircle } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 
 export default function HeroSection() {
   return (
@@ -23,9 +23,9 @@ export default function HeroSection() {
                 Start Free Trial
                 <ArrowRight size={20} />
               </button>
-              <button className="h-12 px-6 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-base hover:bg-slate-50 dark:hover:bg-slate-700 transition-all flex items-center justify-center gap-2">
+              {/* <button className="h-12 px-6 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-base hover:bg-slate-50 dark:hover:bg-slate-700 transition-all flex items-center justify-center gap-2">
                 <PlayCircle size={20} /> Watch Demo
-              </button>
+              </button> */}
             </div>
             <div className="pt-6 flex items-center justify-center lg:justify-start gap-6 text-sm text-slate-500 dark:text-slate-400">
               <div className="flex items-center gap-1">
