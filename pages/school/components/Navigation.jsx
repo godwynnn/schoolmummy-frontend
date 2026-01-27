@@ -25,7 +25,7 @@ export default function Navigation({ school, branding }) {
           )}
 
           <h2 className="font-extrabold text-lg md:text-xl text-[var(--primary)]">
-            {school.name}
+            {school?.name}
           </h2>
         </div>
 

@@ -36,6 +36,8 @@ import SchoolTeachers from "./SchoolTeachers";
 import { SessionsManager } from "./SessionsManager";
 import { Subjects } from "./Subjects";
 import { TestTypes } from "./TestTypes";
+import { MessageCircleReply } from "lucide-react";
+import ParentChildRequests from "./ParentChildRequests";
 
 function School() {
   const { school, getSchool } = useOutletContext();
@@ -88,7 +90,13 @@ function School() {
         label: "Admissions",
         value: "admissions",
         icon: Badge,
-        content: <AdmissionRequests />,
+        content: <AdmissionRequests  school={school}/>,
+      },
+      {
+        label: "Parents Request",
+        value: "parents_request",
+        icon: MessageCircleReply,
+        content: <ParentChildRequests  school={school}/>,
       },
       {
         label: "Subjects",
