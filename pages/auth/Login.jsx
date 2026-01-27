@@ -14,7 +14,7 @@ import { submitRequest } from "../../utils/submitRequest";
 function Login() {
   const { setIsLoading, isLoading } = useLoadingContext();
   const navigate = useNavigate();
-  const { pageLoading, setPageLoading } = usePageLoadingContext();
+  const { setPageLoading } = usePageLoadingContext();
   const isWebView = !!window.ReactNativeWebView;
 
   const { user, setUser } = useUserContext();
@@ -47,7 +47,7 @@ function Login() {
     submitRequest({
       url: "/auth/token",
       data: loginForm,
-      setIsLoading,
+      setIsLoading: setPageLoading,
       onSuccess: (response) => {
         if (response.status == "success") {
           if (response.in_active) {
@@ -59,7 +59,7 @@ function Login() {
             submitRequest({
               url: "/auth/set-csrf",
               method: "GET",
-              setIsLoading,
+              setIsLoading: setPageLoading,
               onSuccess: (response) => {
                 if (response.csrftoken)
                   localStorage.setItem("csrfToken", response.csrftoken);

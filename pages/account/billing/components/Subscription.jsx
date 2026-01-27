@@ -55,18 +55,6 @@ export default function Subscription() {
 
   return (
     <div className="mx-auto flex flex-col gap-8 mt-5">
-      {/* Breadcrumbs & Heading */}
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-3xl font-black tracking-tight text-[#111817] sm:text-4xl">
-            Subscription & Billing
-          </h1>
-          <p className="text-base text-slate-500">
-            Manage your plan and billing details.
-          </p>
-        </div>
-      </div>
-
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         {/* Main Column */}
         <div className="flex flex-col gap-8 lg:col-span-2">

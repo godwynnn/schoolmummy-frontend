@@ -6,9 +6,11 @@ import Input from "../../../../components/Input";
 import { useLoadingContext } from "../../../../contexts/LoadingContext";
 import { useModalContext } from "../../../../contexts/ModalContext";
 import { useUserContext } from "../../../../contexts/UserContext";
-import { GET, POST } from "../../../../utils/request";
+import { submitRequest } from "../../../../utils/submitRequest";
 
-// List of African countries supported by Flutterwave
+/* ------------------------------------------------------------------
+   Flutterwave-supported African countries
+------------------------------------------------------------------- */
 const AFRICAN_COUNTRIES = [
   { title: "Nigeria", value: "NG" },
   { title: "Ghana", value: "GH" },
@@ -33,9 +35,12 @@ const AFRICAN_COUNTRIES = [
 ];
 
 export default function AccountDetailForm({ setAccountDetail }) {
-  const { isLoading, setIsLoading } = useLoadingContext();
-  const { user, setUser } = useUserContext();
+  const { setIsLoading, isLoading } = useLoadingContext();
+  const { user } = useUserContext();
   const { setModalStatus } = useModalContext();
+
+  const [banks, setBanks] = useState([]);
+  const [verifying, setVerifying] = useState(false);
   const [accountVerified, setAccountVerified] = useState(false);
 
   const [form, setForm] = useState({
@@ -46,158 +51,186 @@ export default function AccountDetailForm({ setAccountDetail }) {
     country: "NG",
   });
 
-  const [banks, setBanks] = useState([]);
-  const [verifying, setVerifying] = useState(false);
-
-  // Load user account detail
+  /* ------------------------------------------------------------------
+     Load existing account detail
+  ------------------------------------------------------------------- */
   useEffect(() => {
-    if (user?.account_detail) {
-      setForm({
-        account_name: user.account_detail.account_name || "",
-        account_number: user.account_detail.account_number || "",
-        bank_code: user.account_detail.bank_code || "",
-        bank_name: user.account_detail.bank_name || "",
-        country: user.account_detail.country || "NG",
-      });
-    }
+    if (!user?.account_detail) return;
+
+    setForm({
+      account_name: user.account_detail.account_name || "",
+      account_number: user.account_detail.account_number || "",
+      bank_code: user.account_detail.bank_code || "",
+      bank_name: user.account_detail.bank_name || "",
+      country: user.account_detail.country || "NG",
+    });
+
+    setAccountVerified(true);
   }, [user]);
 
-  // Fetch banks whenever country changes
+  /* ------------------------------------------------------------------
+     Fetch banks when country changes
+  ------------------------------------------------------------------- */
   useEffect(() => {
     if (!form.country) return;
-    GET({ url: `/pay/banks?country=${form.country}` })
-      .then((res) => {
+
+    submitRequest({
+      url: "/pay/banks",
+      method: "GET",
+      params: { country: form.country },
+      onSuccess: (res) => {
         if (res.status === "success") {
-          setBanks(res.banks);
+          setBanks(res.banks || []);
         } else {
           setBanks([]);
-          toast.error("Failed to fetch banks for selected country");
+          toast.error("Failed to fetch banks");
         }
-      })
-      .catch(() => setBanks([]));
+      },
+      onError: () => {
+        setBanks([]);
+        toast.error("Failed to fetch banks");
+      },
+    });
   }, [form.country]);
 
-  // Verify account number
-  const verifyAccount = async () => {
-    if (!form.account_number || !form.bank_code) return;
-    setVerifying(true);
-    try {
-      const res = await GET({
-        url: `/pay/verify-account?account_number=${form.account_number}&bank_code=${form.bank_code}`,
-      });
-      if (res.status == "success") {
-        // toast.success(`Account verified: ${res.data.account_name}`);
-        setAccountVerified(true);
-        setForm((prev) => ({ ...prev, account_name: res.data.account_name }));
-      } else {
-        setAccountVerified(false);
-        toast.error(res.message || "Account verification failed");
-      }
-    } catch {
-      setAccountVerified(false);
-      toast.error("Account verification failed");
-    } finally {
-      setVerifying(false);
-    }
-  };
+  /* ------------------------------------------------------------------
+     Verify account ONLY if bank code or account number changed
+  ------------------------------------------------------------------- */
   useEffect(() => {
-    const hasAccountNumberChanged =
-      form.account_number !== user.account_detail.account_number;
-    const hasBankCodeChanged = form.bank_code !== user.account_detail.bank_code;
+    if (!form.bank_code) return;
+    if (form.account_number?.length !== 10) return;
 
-    if (
-      form.account_number?.length === 10 &&
-      form.bank_code &&
-      (hasAccountNumberChanged || hasBankCodeChanged)
-    ) {
-      verifyAccount();
-    }
+    const existing = user?.account_detail;
+
+    const shouldVerify =
+      !existing || // first-time account setup
+      form.account_number !== existing.account_number ||
+      form.bank_code !== existing.bank_code;
+
+    if (!shouldVerify) return;
+
+    verifyAccount();
   }, [form.account_number, form.bank_code]);
 
-  // Submit form
-  const submitForm = async (e) => {
-    e.preventDefault();
-    setIsLoading(true);
+  const verifyAccount = () => {
+    setAccountVerified(false);
+    setVerifying(true);
 
-    POST({ url: "/pay/account-details", body: form })
-      .then((response) => {
-        if (response.status === "success") {
+    submitRequest({
+      url: "/pay/verify-account",
+      method: "GET",
+      params: {
+        account_number: form.account_number,
+        bank_code: form.bank_code,
+      },
+      onSuccess: (res) => {
+        if (res.status === "success") {
+          setForm((prev) => ({
+            ...prev,
+            account_name: res.data.account_name,
+          }));
+          setVerifying(false);
+          setAccountVerified(true);
+        } else {
+          toast.error("Account verification failed");
+        }
+      },
+      onError: () => {
+        toast.error("Account verification failed");
+      },
+      onFinally: () => {
+        setVerifying(false);
+      },
+    });
+  };
+
+  /* ------------------------------------------------------------------
+     Submit account detail
+  ------------------------------------------------------------------- */
+  const submitForm = (e) => {
+    e.preventDefault();
+
+    submitRequest({
+      url: "/pay/account-details",
+      method: "POST",
+      data: form,
+      setIsLoading,
+      onSuccess: (res) => {
+        if (res.status === "success" && res.data) {
           setAccountDetail(res.data);
           toast.success("Account details saved successfully");
           setModalStatus(false);
-        } else if (response.error) {
-          toast.error(response.error);
+        } else {
+          toast.error(res.error || "Failed to save account details");
         }
-      })
-      .catch(() => toast.error("An error occurred while saving"))
-      .finally(() => setIsLoading(false));
+      },
+      onError: (res) => {
+        toast.error(res?.error || "Failed to save account details");
+      },
+    });
   };
 
+  /* ------------------------------------------------------------------
+     UI
+  ------------------------------------------------------------------- */
   return (
-    <div>
-      <form onSubmit={submitForm} className="space-y-6">
-        {/* Country */}
-        <CustomSelect
-          label="Country"
-          value={form.country}
-          options={AFRICAN_COUNTRIES}
-          onChange={(value) =>
-            setForm((prev) => ({
-              ...prev,
-              country: value,
-              bank_code: "",
-              bank_name: "",
-            }))
-          }
-        />
+    <form onSubmit={submitForm} className="space-y-6">
+      <CustomSelect
+        label="Country"
+        value={form.country}
+        options={AFRICAN_COUNTRIES}
+        onChange={(value) =>
+          setForm((prev) => ({
+            ...prev,
+            country: value,
+            bank_code: "",
+            bank_name: "",
+            account_name: "",
+          }))
+        }
+      />
 
-        {/* Bank */}
-        <CustomSelect
-          label="Bank"
-          value={form.bank_code}
-          options={banks.map((b) => ({ title: b.name, value: b.code }))}
-          onChange={(value) => {
-            const bank = banks.find((b) => b.code === value);
-            setForm((prev) => ({
-              ...prev,
-              bank_code: value,
-              bank_name: bank?.name || "",
-            }));
-          }}
-        />
+      <CustomSelect
+        label="Bank"
+        value={form.bank_code}
+        options={banks.map((b) => ({
+          title: b.name,
+          value: b.code,
+        }))}
+        onChange={(value) => {
+          const bank = banks.find((b) => b.code === value);
+          setForm((prev) => ({
+            ...prev,
+            bank_code: value,
+            bank_name: bank?.name || "",
+            account_name: "",
+          }));
+        }}
+      />
 
-        {/* Account Number */}
-        <Input
-          label="Account Number"
-          id="account_number"
-          type="text"
-          placeholder="Enter account number"
-          value={form.account_number}
-          required
-          onChange={(value) =>
-            setForm((prev) => ({ ...prev, account_number: value }))
-          }
-        />
+      <Input
+        label="Account Number"
+        value={form.account_number}
+        placeholder="Enter account number"
+        onChange={(value) =>
+          setForm((prev) => ({ ...prev, account_number: value }))
+        }
+        required
+      />
 
-        {/* Account Name */}
-        <Input
-          label="Account Name"
-          id="account_name"
-          type="text"
-          placeholder="Account name"
-          value={form.account_name}
-          required
-          disabled
-        />
+      <Input
+        label="Account Name"
+        value={form.account_name}
+        placeholder="Account name"
+        disabled
+        required
+      />
 
-        <div className="flex items-center justify-center">
-          <Button
-            type="submit"
-            text="Save Details"
-            disabled={isLoading || verifying || !accountVerified}
-          />
-        </div>
-      </form>
-    </div>
+      <Button
+        type="submit"
+        text="Save Details"
+        disabled={isLoading || verifying || !accountVerified}
+      />
+    </form>
   );
 }

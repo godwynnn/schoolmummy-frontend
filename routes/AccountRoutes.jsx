@@ -1,6 +1,7 @@
 import { Route } from "react-router-dom";
 import AccountMain from "../pages/account/AccountMain";
 import Billing from "../pages/account/billing/Billing";
+import Invoice from "../pages/account/billing/Invoice";
 import Upgrade from "../pages/account/billing/Upgrade";
 import EditProfile from "../pages/account/profile/EditProfile";
 import UploadProfilePicture from "../pages/account/profile/UploadProfilePicture";
@@ -18,6 +19,7 @@ const AccountRoutes = (
       <Route index element={<AccountMain />} />
       <Route path="upgrade" element={<Upgrade />} />
       <Route path="billing" element={<Billing />} />
+      <Route path="invoices/:invid" element={<Invoice />} />
       <Route path="profile">
         <Route path="comingsoon" element={<ComingSoon />} />
         <Route path="edit" element={<EditProfile />} />

@@ -6,27 +6,16 @@ import StudentItem from "./StudentItem";
 
 function Students({ students, campus, school }) {
   const [filteredStudents, setFilteredStudents] = useState(
-    students.map((student, _) => ({ ...student.user, ...student }))
+    students.map((student, _) => ({ ...student.user, ...student })),
   );
   return (
     <div className="w-full">
       {campus && (
         <div className="mt-5">
-          {/* <UpgradeWrapper
-            defaultPlan={school?.plan}
-            used={students?.length}
-            text={"Upgrade now to add more students"}
-            limits={[
-              { plan: "free", limit: 100 },
-              { plan: "businessgo", limit: -1 },
-            ]}
-            element={ */}
           <Button
             text={"Add Student"}
             to={`/add-student/${campus?.school}/${campus?.id}`}
           />
-
-          {/* /> */}
         </div>
       )}
       {students ? (
