@@ -75,6 +75,7 @@ function App() {
         <Route element={<AppProviders />}>
           <Route element={<Authenticator />}>
             <Route element={<MainLayoutWrapper />}>
+              {PaymentRoutes}
               {AccountRoutes}
               {BusinessRoutes}
               {StudentClassroomRoutes}
@@ -87,7 +88,6 @@ function App() {
               {ProfileRoutes}
               {GameRoutes}
               {BaseRoutes}
-              {PaymentRoutes}
               {StudentRoutes}
               {TeacherRoutes}
               {ParentRoutes}

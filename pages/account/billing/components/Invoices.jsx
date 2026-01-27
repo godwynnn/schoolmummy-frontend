@@ -1,9 +1,8 @@
 "use client";
-import { UseInvoicesContext } from "../contexts/InvoicesContext";
-import CircularLoading from "./CircularLoading";
-import Invoice from "./Invoice";
+import CircularLoading from "../../../../components/CircularLoading";
+import InvoiceItem from "../../../../components/InvoiceItem";
+import { UseInvoicesContext } from "../../../../contexts/InvoicesContext";
 function Invoices() {
-  
   const { invoices } = UseInvoicesContext();
 
   return (
@@ -18,7 +17,7 @@ function Invoices() {
         >
           <div className="flex w-full flex-col items-start gap-2">
             {invoices ? (
-              invoices?.map((invoice, _) => <Invoice invoice={invoice} />)
+              invoices?.map((invoice, _) => <InvoiceItem invoice={invoice} />)
             ) : (
               <CircularLoading className="self-center" />
             )}

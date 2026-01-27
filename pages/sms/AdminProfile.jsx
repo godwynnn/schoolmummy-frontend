@@ -1,9 +1,9 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { Tab, TabList, TabPanel, Tabs } from "react-tabs";
 import useResizeObserver from "use-resize-observer";
-import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import PersonalDetails from "../../components/PersonalDetails";
 import { useUserContext } from "../../contexts/UserContext";
-import Invoices from "../../components/Invoices";
+import Invoices from "../account/billing/components/Invoices";
 
 function AdminProfile() {
   const { user } = useUserContext();
@@ -14,9 +14,7 @@ function AdminProfile() {
   return (
     <div className="relative container" ref={ref}>
       <div className="">
-        <span className="text-2xl font-semibold">
-          My Profile
-        </span>
+        <span className="text-2xl font-semibold">My Profile</span>
       </div>
       <Tabs
         onSelect={(index) => setActiveTab(() => index)}

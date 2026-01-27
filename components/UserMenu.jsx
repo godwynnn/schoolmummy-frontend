@@ -51,8 +51,8 @@ export default function UserMenu() {
 
   const userMenuItems = [
     {
-      title: plan?.name.toLowerCase() != "prime" ? "Upgrade plan" : "Billing",
-      icon: plan?.name.toLowerCase() != "prime" ? Stars : CreditCard,
+      title: plan?.name?.toLowerCase() != "prime" ? "Upgrade plan" : "Billing",
+      icon: plan?.name?.toLowerCase() != "prime" ? Stars : CreditCard,
       to:
         plan?.name.toLowerCase() != "prime"
           ? "/account/upgrade"

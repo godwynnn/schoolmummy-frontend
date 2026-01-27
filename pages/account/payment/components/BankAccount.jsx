@@ -37,7 +37,7 @@ export default function BankAccount() {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-lg font-semibold">Bank Account Details</h2>
+      {/* <h2 className="text-lg font-semibold">Bank Account Details</h2> */}
 
       {accountDetail ? (
         <div className="bg-white border border-[#cee8e8] rounded-xl p-6 shadow-sm flex flex-col gap-3">
@@ -62,7 +62,7 @@ export default function BankAccount() {
                   content: (
                     <AccountDetailForm
                       accountDetail={accountDetail}
-                      onSave={setAccountDetail}
+                      setAccountDetail={setAccountDetail}
                     />
                   ),
                   title: "Edit Bank Account",

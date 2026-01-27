@@ -1,4 +1,4 @@
-import Invoices from "../../../components/Invoices";
+import Invoices from "./components/Invoices";
 import Subscription from "./components/Subscription";
 
 function Billing() {

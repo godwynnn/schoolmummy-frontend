@@ -22,7 +22,7 @@ export default function CustomHorizontalTab({
   };
 
   return (
-    <div className="flex flex-col relative ">
+    <div className="flex flex-col relative pb-20">
       <div className="flex flex-col  overflow-hidden" ref={ref}>
         <div className="">
           {/* ============================ HEADER ============================ */}

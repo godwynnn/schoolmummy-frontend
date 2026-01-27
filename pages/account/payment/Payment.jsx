@@ -4,7 +4,7 @@ import BankAccount from "./components/BankAccount";
 export default function Payment() {
   const tools = [
     {
-      label: "Bank Account",
+      label: "Bank Details",
       value: "bankaccount",
       content: <BankAccount />,
     },

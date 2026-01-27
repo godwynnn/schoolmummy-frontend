@@ -1,4 +1,5 @@
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import flutterwaveLogo from "../../../src/assets/flutterwave.png";
 import paystackLogo from "../../../src/assets/paystack.png";
@@ -10,76 +11,80 @@ const PaymentOptions = ({
   user,
   reloadInvoice, // 👈 callback from parent to refresh invoice info
 }) => {
-
-    const {isLoading, setIsLoading} = useLoadingContext()
+  const { isLoading, setIsLoading } = useLoadingContext();
+  const navigate = useNavigate();
   // ───────────────────────────────
   // 🔁 HANDLE PAYMENT SUCCESS
   // ───────────────────────────────
   const onPaymentSuccess = async (res, processor) => {
-    try {
-      const url =
+    const url =
+      processor === "paystack"
+        ? "/pay/confirm/paystack/"
+        : "/pay/confirm/flutterwave/";
+
+    submitRequest({
+      url,
+      method: "POST",
+      data:
         processor === "paystack"
-          ? "/pay/confirm/paystack/"
-          : "/pay/confirm/flutterwave/";
+          ? { reference: res.reference }
+          : {
+              transaction_id: res.transaction_id || res.tx_ref,
+              reference: res.tx_ref,
+            },
+      setIsLoading,
+      onSuccess: (res) => {
+        if (res?.status === "success") {
+          toast.success("Payment verified successfully!");
 
-      const response = await submitRequest({
-        url,
-        method: "POST",
-        data:
-          processor === "paystack"
-            ? { reference: res.reference }
-            : { transaction_id: res.transaction_id || res.tx_ref, reference:res.tx_ref},
-            setIsLoading,
-      });
-
-      if (response?.status === "success") {
-        toast.success("Payment verified successfully!");
-
-        // 🔄 Reload invoice data after successful verification
-        if (typeof reloadInvoice === "function") {
-          await reloadInvoice();
+          // 🔄 Reload invoice data after successful verification
+          if (typeof reloadInvoice === "function") {
+            navigate("/account?tab=billing");
+            reloadInvoice();
+          }
+        } else {
+          toast.error(res.error);
         }
-      } else {
-        toast.error(response.error);
-      }
-    } catch (error) {
-      toast.error("Verification failed. Please contact support.");
-    }
+      },
+      onError: (res) => {
+        toast.error(
+          res.error || "Verification failed. Please contact support.",
+        );
+      },
+    });
   };
 
   // ───────────────────────────────
   // 🟩 PAYSTACK HANDLER
   // ───────────────────────────────
   const handlePaystackPayment = async () => {
-    try {
-      const response = await submitRequest({
-        url: "/pay/init/paystack/",
-        method: "POST",
-        data: { reference, amount },
-        setIsLoading
-      });
-
-      if (response?.status === "success" && response.public_key) {
-        const handler = window.PaystackPop.setup({
-          key: response.public_key,
-          email: user.email,
-          amount: amount * 100,
-          ref: response.reference,
-          callback: function (res) {
-            toast.success("Payment successful!");
-            onPaymentSuccess(res, "paystack");
-          },
-          onClose: function () {
-          
-          },
-        });
-        handler.openIframe();
-      } else {
-        toast.error("Failed to initialize Paystack payment?.");
-      }
-    } catch (error) {
-      toast.error("Unable to start Paystack payment?.");
-    }
+    submitRequest({
+      url: "/pay/init/paystack/",
+      method: "POST",
+      data: { reference, amount },
+      setIsLoading,
+      onSuccess: (res) => {
+        if (res?.status == "success" && res.public_key) {
+          const handler = window.PaystackPop.setup({
+            key: res.public_key,
+            email: user.email,
+            amount: amount * 100,
+            ref: res.reference,
+            callback: function (res) {
+              toast.success("Payment successful!");
+              onPaymentSuccess(res, "paystack");
+            },
+            onClose: function () {},
+          });
+          handler.openIframe();
+        } else {
+          toast.error("Failed to initialize Paystack payment?.");
+        }
+      },
+      onError: (res) => {
+        toast.error(res.error || "Unable to start Paystack payment");
+      },
+    });
   };
 
   // ───────────────────────────────
@@ -91,7 +96,7 @@ const PaymentOptions = ({
         url: "/pay/init/flutterwave/",
         method: "POST",
         data: { reference, amount, currency: "NGN" },
-        setIsLoading
+        setIsLoading,
       });
 
       if (response?.status === "success" && response.public_key) {
@@ -118,9 +123,7 @@ const PaymentOptions = ({
               toast.error("Payment not completed.");
             }
           },
-          onclose: function () {
-          
-          },
+          onclose: function () {},
         });
       } else {
         toast.error("Failed to initialize Flutterwave payment?.");
