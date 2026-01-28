@@ -26,7 +26,7 @@ function SideNav({ menuItems, toggleDrawer, menuHeader, otherComponents }) {
           <SideMenu menuItems={menuItems} />
         </div>
         {otherComponents && <div className="mt-5">{otherComponents}</div>}
-
+        {/* <InstallButton /> */}
         <UserMenu />
       </div>
     </>

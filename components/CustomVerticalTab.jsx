@@ -26,6 +26,7 @@ export default function CustomVerticalTab({ title, tools, defaultTab }) {
   const initialTab = query.get("tab") || defaultTab || "";
   const [activeTab, setActiveTab] = useState(initialTab);
 
+  // const [pageTitle, setPageTitle] = useState(`${title} / ${activeTab}`);
   // --- dropdown state & outside click handling ---
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
@@ -97,7 +98,7 @@ export default function CustomVerticalTab({ title, tools, defaultTab }) {
                   <ChevronDown size={20} strokeWidth={3} />
                 </span>
               )}
-              <p className="font-medium text-gray-600 truncate">{title}</p>
+              <p className="font-medium text-gray-500 truncate capitalize text-sm">{`${title} / ${activeTab}`}</p>
             </div>
           </div>
 
@@ -171,12 +172,13 @@ export default function CustomVerticalTab({ title, tools, defaultTab }) {
             </div>
 
             {/* ============================ CONTENT ============================ */}
-            <TabsBody
-              className="h-[calc(100vh-6rem)] flex-1 overflow-y-auto"
-              animate={false}
-            >
+            <TabsBody className="flex-1 " animate={false}>
               {tools.map(({ value, content }) => (
-                <TabPanel key={value} value={value} className="">
+                <TabPanel
+                  key={value}
+                  value={value}
+                  className="h-[calc(100vh-6rem)] overflow-y-auto"
+                >
                   {content}
                 </TabPanel>
               ))}

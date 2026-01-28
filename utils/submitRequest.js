@@ -27,48 +27,38 @@ export const submitRequest = async ({
       let payload = null;
       let headersObj = { Accept: "application/json" };
 
-      const normalizedUrl = "/" + normalizeUrl(url);
+      let finalUrl = normalizeUrl(url);
 
-      // Handle GET query params
-      let finalUrl = normalizedUrl;
+      // GET params
       if (method === "GET" && params) {
         const query = new URLSearchParams(params).toString();
-        finalUrl += (finalUrl.includes("?") ? "&" : "?") + query;
+        finalUrl += `?${query}`;
       }
 
-      // Handle payload for POST, PUT, PATCH, DELETE
+      // Body
       if (method !== "GET" && data) {
         if (asJson) {
           payload = JSON.stringify(data);
           headersObj["Content-Type"] = "application/json";
         } else {
-          // Build FormData (for files)
           payload = buildFormData(data);
-          // Do NOT set Content-Type manually, Axios will handle it
         }
       }
 
       const requestMethod = { GET, POST, PUT, DELETE }[method] || POST;
 
       const response = await requestMethod({
-        url: finalUrl,
+        url: "/" + finalUrl,
         body: payload,
         headersObj,
-        params,
       });
 
-      if (response?.status === "success" || response.status <300) {
-        onSuccess?.(response);
-      } else {
-        onError?.(response);
-      }
-
+      onSuccess?.(response);
       return response;
     } catch (error) {
       const shouldRetry =
-        (!error.response ||
-          (error.response.status >= 500 && error.response.status < 600)) &&
-        attempt < retries;
+        attempt < retries &&
+        (error.status === 0 || (error.status >= 500 && error.status < 600));
 
       if (shouldRetry) {
         await new Promise((res) => setTimeout(res, retryDelay));
@@ -76,7 +66,6 @@ export const submitRequest = async ({
       }
 
       onError?.(error);
-      setIsLoading?.(false);
       return null;
     } finally {
       setIsLoading?.(false);

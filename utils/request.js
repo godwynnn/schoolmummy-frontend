@@ -1,126 +1,134 @@
 import axios from "axios";
+import { ENDPOINT } from "./env";
 
-let ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
-// Remove trailing slash if present
+/* ------------------------------------------------------------------ */
+/* CONFIG                                                             */
+/* ------------------------------------------------------------------ */
+
+if (!ENDPOINT) {
+  throw new Error("VITE_APP_API_ENDPOINT is not defined");
+}
+
 if (ENDPOINT.endsWith("/")) {
   ENDPOINT = ENDPOINT.slice(0, -1);
 }
 
-// ----- UTILS -----
-function getCSRFToken(name) {
-  let cookieValue = null;
-  if (document.cookie && document.cookie !== "") {
-    const cookies = document.cookie.split(";");
-    for (let cookie of cookies) {
-      cookie = cookie.trim();
-      if (cookie.startsWith(name + "=")) {
-        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-        break;
-      }
-    }
-  }
-  return cookieValue;
-}
+/* ------------------------------------------------------------------ */
+/* SESSION / AUTH                                                      */
+/* ------------------------------------------------------------------ */
 
 const handleSessionExpired = () => {
-  localStorage.setItem("redirectAfterLogin", window.location.pathname);
+  const redirectPath = window.location.pathname;
   localStorage.clear();
+  localStorage.setItem("redirectAfterLogin", redirectPath);
+
+  // if (!window.location.pathname.startsWith("/auth")) {
+  //   window.location.href = "/auth/login";
+  // }
 };
 
 const refreshToken = async () => {
-  try {
-    const response = await axios.post(
-      `${ENDPOINT}/auth/token/refresh`,
-      {},
-      { withCredentials: true }
-    );
-    return response;
-  } catch (error) {
-    handleSessionExpired();
-    return null;
-  }
+  return axios.post(
+    `${ENDPOINT}/auth/token/refresh`,
+    {},
+    { withCredentials: true },
+  );
 };
 
-const handleError = (error) => {
-  if (!error.response) {
-    return { error: "Network error" };
+/* ------------------------------------------------------------------ */
+/* ERROR NORMALIZATION                                                 */
+/* ------------------------------------------------------------------ */
+
+const normalizeAxiosError = (error) => {
+  // Network / CORS / preflight / blocked request
+  if (!error || !error.response) {
+    return {
+      status: 0,
+      message: "Network error. Please check your connection.",
+      data: null,
+    };
   }
 
-  const status = error.response?.status;
-  const data = error.response?.data;
-
-  if (status === 401 || status === 403) {
-    return { refreshRequired: true, ...data };
-  } else if (status === 404) {
-    return data;
-  } else if (status === 400) {
-    return data;
-  } else {
-    return data;
-  }
+  return {
+    status: error.response.status,
+    message:
+      error.response.data?.detail ||
+      error.response.data?.message ||
+      error.response.statusText ||
+      "Request failed",
+    data: error.response.data,
+  };
 };
 
-// ----- GENERIC REQUEST -----
+/* ------------------------------------------------------------------ */
+/* CORE REQUEST (HTTP-PURE)                                            */
+/* ------------------------------------------------------------------ */
+
 const requestWithRetry = async (axiosRequest) => {
   try {
     const response = await axiosRequest();
-    return response?.data;
+    return response.data; // ✅ ONLY 2xx reaches here
   } catch (error) {
-    const result = handleError(error);
+    const status = error?.response?.status;
 
-    if (result.refreshRequired) {
-      const refreshed = await refreshToken();
-      if (refreshed) {
-        try {
-          const retryResponse = await axiosRequest();
-          return retryResponse?.data;
-        } catch (retryError) {
-          return handleError(retryError);
-        }
-      } else {
-        if (!window.location.href.includes("auth")) {
-          window.location = "/auth/login";
-        }
-        return { error: "Session expired. Please log in again." };
+    // 🔁 Refresh token ONLY for auth errors
+    if (status === 401 || status === 403) {
+      try {
+        await refreshToken();
+        const retryResponse = await axiosRequest();
+        return retryResponse.data;
+      } catch (refreshError) {
+        handleSessionExpired();
+        throw normalizeAxiosError(refreshError);
       }
     }
 
-    return result;
+    // ❌ All other failures propagate
+    throw normalizeAxiosError(error);
   }
 };
 
-// ----- METHODS -----
-export const GET = async ({ url, params = {} }) => {
+/* ------------------------------------------------------------------ */
+/* HTTP METHODS                                                        */
+/* ------------------------------------------------------------------ */
+
+export const GET = ({ url, params = {} }) => {
+  if (!url) throw new Error("GET request requires a url");
+
   return requestWithRetry(() =>
     axios.get(`${ENDPOINT}${url}`, {
       withCredentials: true,
       params,
-    })
+    }),
   );
 };
 
-export const POST = async ({
+export const POST = ({
   url,
   body = {},
   headersObj = { "Content-Type": "application/json" },
 }) => {
+  if (!url) throw new Error("POST request requires a url");
+
   const csrftoken = localStorage.getItem("csrfToken");
   return requestWithRetry(() =>
     axios.post(`${ENDPOINT}${url}`, body, {
       withCredentials: true,
       headers: {
         ...headersObj,
-        "X-CSRFToken": csrftoken,
+        ...(csrftoken && { "X-CSRFToken": csrftoken }),
       },
-    })
+    }),
   );
 };
 
-export const PUT = async ({
+export const PUT = ({
   url,
   body = {},
   headersObj = { "Content-Type": "application/json" },
 }) => {
+  if (!url) throw new Error("PUT request requires a url");
+
   const csrftoken = localStorage.getItem("csrfToken");
 
   return requestWithRetry(() =>
@@ -128,17 +136,19 @@ export const PUT = async ({
       withCredentials: true,
       headers: {
         ...headersObj,
-        "X-CSRFToken": csrftoken,
+        ...(csrftoken && { "X-CSRFToken": csrftoken }),
       },
-    })
+    }),
   );
 };
 
-export const DELETE = async ({
+export const DELETE = ({
   url,
   body = {},
   headersObj = { "Content-Type": "application/json" },
 }) => {
+  if (!url) throw new Error("DELETE request requires a url");
+
   const csrftoken = localStorage.getItem("csrfToken");
 
   return requestWithRetry(() =>
@@ -146,9 +156,9 @@ export const DELETE = async ({
       withCredentials: true,
       headers: {
         ...headersObj,
-        "X-CSRFToken": csrftoken,
+        ...(csrftoken && { "X-CSRFToken": csrftoken }),
       },
       data: body,
-    })
+    }),
   );
 };

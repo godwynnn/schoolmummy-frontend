@@ -46,6 +46,7 @@ function Login() {
     e.preventDefault();
     submitRequest({
       url: "/auth/token",
+      method: "POST",
       data: loginForm,
       setIsLoading: setPageLoading,
       onSuccess: (response) => {

@@ -8,28 +8,31 @@ export const UseInvoicesContext = () => useContext(InvoicesContext);
 export const InvoicesContextProvider = ({ children }) => {
   const [invoices, setInvoices] = useState(false);
   const { user } = useUserContext();
+  const getInvoices = () => {
+    GET({ url: "/account/invoices" })
+      .then((response) => {
+        if (response.status == "success") {
+          if (response.invoices) {
+            setInvoices(() => response.invoices);
+          }
+        } else if (response.error) {
+          toastMessage("error", response.error);
+        }
+      })
+      .catch((error) => {
+        toastMessage("error", error);
+      });
+    // }
+  };
 
   useEffect(() => {
     if (user) {
-      GET({ url: "/account/invoices" })
-        .then((response) => {
-          if (response.status == "success") {
-            if (response.invoices) {
-              setInvoices(() => response.invoices);
-            }
-          } else if (response.error) {
-            toastMessage("error", response.error);
-          }
-        })
-        .catch((error) => {
-          toastMessage("error", error);
-        });
-      // }
+      getInvoices();
     }
   }, [user]);
 
   return (
-    <InvoicesContext.Provider value={{ invoices, setInvoices }}>
+    <InvoicesContext.Provider value={{ invoices, setInvoices, getInvoices }}>
       {children}
     </InvoicesContext.Provider>
   );
