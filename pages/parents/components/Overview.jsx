@@ -19,10 +19,12 @@ function Overview({children,setModalStatus,setChildren,user}) {
               </div>
 
 
-              <div className='grid grid-cols-2 space-x-5'>
+              <div className='grid md:grid-cols-2 max-sm:grid-cols-1 gap-5'>
                 
 
-                <Link to={`/parent/schools/find`} className="  py-2.5 flex items-center justify-center gap-2 rounded-lg  px-6 border-2 border-teal-500 bg-white text-teal-500 text-sm font-bold hover:bg-teal-500 hover:text-white transition-all">
+                <Link to={`/parent/schools/find`} 
+                className=" w-full py-0 h-9 flex items-center justify-center gap-2 rounded-lg col-span-1  px-6 border-2 border-teal-500 bg-white text-teal-500 text-sm font-bold hover:bg-teal-500 hover:text-white transition-all"
+                >
                   <span className="material-symbols-outlined text-sm"><Search /></span>
                   Find School
                 </Link>
@@ -35,7 +37,8 @@ function Overview({children,setModalStatus,setChildren,user}) {
                   }))}
                   Icon={UserPlus}
                   text={'Add Kid'}
-                 className="bg-teal-700 cursor-pointer text-white h-16  justify-center py-2.5 rounded-lg font-semibold text-sm flex items-center hover:bg-primary-hover transition-colors shadow-sm shadow-teal-100"
+                  className='col-span-1 w-full '
+                //  className="bg-teal-700 cursor-pointer text-white h-16  justify-center py-2.5 rounded-lg font-semibold text-sm flex items-center hover:bg-primary-hover transition-colors shadow-sm shadow-teal-100"
                 />
                
               </div>
@@ -43,7 +46,7 @@ function Overview({children,setModalStatus,setChildren,user}) {
 
 
             </div>
-            <div className="bg-teal-50 border border-teal-500 rounded-xl p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="bg-white border border-teal-300 rounded-xl p-5 flex flex-col md:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-4">
                 <div className="size-10 bg-primary rounded-lg flex items-center justify-center text-teal-600 shadow-sm">
                   <span className="material-symbols-outlined"><LucideBadge /></span>
@@ -65,7 +68,7 @@ function Overview({children,setModalStatus,setChildren,user}) {
               {/* <!-- Welcome Section --> */}
               <div className="flex flex-wrap justify-between gap-3 p-4 mb-4">
                 <div className="flex min-w-72 flex-col gap-2">
-                  <h1 className="text-teal-700 text-4xl font-black leading-tight tracking-[-0.033em]">Welcome back, {user?.first_name}</h1>
+                  <h1 className="text-teal-500 text-3xl font-black leading-tight tracking-[-0.033em]">Welcome back, {user?.first_name}</h1>
                   <p className="text-[#50958a] text-lg font-normal leading-normal">Quick actions to manage your children's learning journey</p>
                 </div>
               </div>
@@ -78,7 +81,7 @@ function Overview({children,setModalStatus,setChildren,user}) {
                     content: <AddChild setChildren={setChildren} setModalStatus={setModalStatus} />,
                     title: `Add Child`,
                   }))}
-                className="quick-action-card group cursor-pointer bg-teal-100  p-8 rounded-xl flex flex-col items-center text-center gap-6 shadow-[0px_4px_12px_rgba(0,0,0,0.04)] border border-teal-50">
+                className="quick-action-card group cursor-pointer bg-white   p-8 rounded-xl flex flex-col items-center text-center gap-6 shadow-[0px_4px_12px_rgba(0,0,0,0.04)] border border-teal-300">
                   <div className="w-16 h-16 rounded-full bg-white dark:bg-icon-teal flex items-center justify-center text-icon-teal dark:text-white shadow-sm">
                     <span className="material-symbols-outlined text-4xl text-teal-500"><UserPlus2Icon/></span>
                   </div>
@@ -91,7 +94,7 @@ function Overview({children,setModalStatus,setChildren,user}) {
                   </div>
                 </div>
                 {/* <!-- Find Tutor Card --> */}
-                <div className="quick-action-card group cursor-pointer bg-teal-100 p-8 rounded-xl flex flex-col items-center text-center gap-6 shadow-[0px_4px_12px_rgba(0,0,0,0.04)] border border-teal-50 ">
+                <Link to={'/job/teacher/comingsoon'} className="quick-action-card group cursor-pointer bg-white  p-8 rounded-xl flex flex-col items-center text-center gap-6 shadow-[0px_4px_12px_rgba(0,0,0,0.04)] border border-teal-300 ">
                   <div className="w-16 h-16 rounded-full bg-white dark:bg-icon-blue flex items-center justify-center text-icon-blue dark:text-white shadow-sm">
                     <span className="material-symbols-outlined text-4xl text-teal-500" ><GraduationCap/></span>
                   </div>
@@ -102,9 +105,9 @@ function Overview({children,setModalStatus,setChildren,user}) {
                   <div className="mt-2 text-icon-blue/40 dark:text-blue-400 group-hover:text-icon-blue transition-colors">
                     <span className="material-symbols-outlined text-gray-400"><ChevronRight/></span>
                   </div>
-                </div>
+                </Link>
                 {/* <!-- View Reports Card --> */}
-                <div className="quick-action-card group cursor-pointer bg-teal-100 p-8 rounded-xl flex flex-col items-center text-center gap-6 shadow-[0px_4px_12px_rgba(0,0,0,0.04)] border border-teal-50">
+                <div className="quick-action-card group cursor-pointer bg-white p-8 rounded-xl flex flex-col items-center text-center gap-6 shadow-[0px_4px_12px_rgba(0,0,0,0.04)] border border-teal-300">
                   <div className="w-16 h-16 rounded-full bg-white dark:bg-icon-sage flex items-center justify-center text-icon-sage dark:text-white shadow-sm">
                     <span className="material-symbols-outlined text-4xl text-teal-500" ><TrendingUp/></span>
                   </div>

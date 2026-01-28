@@ -46,17 +46,19 @@ function SchoolsList() {
                                     </div>
                                     <input className="w-full outline-none pl-12 pr-4 py-4 bg-transparent border-none focus:ring-0 text-lg placeholder:text-gray-400 dark:text-white" placeholder="Search by school name, keyword or motto..." type="text" />
                                 </div>
-                                <div className="grid grid-cols-3  max-sm:grid-cols-2 items-center gap-2  p-1">
-                                    <button className="flex items-center gap-2 px-4 py-3 bg-gray-50 dark:bg-gray-800 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                <div className="grid grid-cols-1  max-sm:grid-cols-2 items-center gap-2  p-1">
+                                    {/* <button className="flex items-center gap-2 px-4 py-3 bg-gray-50 dark:bg-gray-800 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
                                         <span className="material-symbols-outlined text-[20px]"><MapPin /></span>
                                         Location
                                         <span className="material-symbols-outlined text-[16px]"><ChevronDown /></span>
-                                    </button>
-                                    <button className="flex items-center gap-2 px-4 py-3 bg-gray-50 dark:bg-gray-800 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                    </button> */}
+
+
+                                    {/* <button className="flex items-center gap-2 px-4 py-3 bg-gray-50 dark:bg-gray-800 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
                                         <span className="material-symbols-outlined text-[20px]"><GraduationCap /></span>
                                         Curriculum
                                         <span className="material-symbols-outlined text-[16px]"><ChevronDown /></span>
-                                    </button>
+                                    </button> */}
 
                                     <button className="bg-primary max-sm:col-span-2 text-white bg-teal-500 px-8 py-3 rounded-lg font-bold hover:brightness-110 transition-all shadow-lg shadow-primary/20">
                                         Search

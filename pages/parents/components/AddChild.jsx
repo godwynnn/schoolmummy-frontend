@@ -17,7 +17,7 @@ const label = { inputProps: { 'aria-label': 'Switch demo' } };
 function AddChild({ setChildren, setModalStatus,
     setMode = null, }) {
 
-    
+
 
     const [Form, setForm] = useState({
         first_name: "",
@@ -65,7 +65,7 @@ function AddChild({ setChildren, setModalStatus,
 
     }
 
-    
+
 
     return (
         <div
@@ -120,8 +120,9 @@ function AddChild({ setChildren, setModalStatus,
 
                 <FormControlLabel
                     control={
-                        <Switch checked={Form?.reside} onChange={(e) => { 
-                             setForm({ ...Form, reside: e.target.checked }) }} name="reside" />
+                        <Switch checked={Form?.reside} onChange={(e) => {
+                            setForm({ ...Form, reside: e.target.checked })
+                        }} name="reside" />
                     }
                     label="This Kid Reside with you?"
                     className='text-gray-500 text-sm'
@@ -136,6 +137,11 @@ function AddChild({ setChildren, setModalStatus,
                             onChange={(country) => setForm((prev) => ({ ...prev, countryData: country }))}
                             placeHolder="Select Country"
                             autoComplete='off'
+                            inputClassName="outline-none "
+                            style={{
+                                border: "none",
+                                boxShadow: "none",
+                            }}
                         />
 
 
@@ -144,7 +150,11 @@ function AddChild({ setChildren, setModalStatus,
                             onChange={(state) => setForm((prev) => ({ ...prev, stateData: state }))}
                             placeHolder="Select State"
                             autoComplete='off'
-                            // onTextChange={(e) => console.log(e)}
+                        inputClassName="outline-none "
+                            style={{
+                                border: "none",
+                                boxShadow: "none",
+                            }}
                         />
 
                         <CitySelect
@@ -154,6 +164,12 @@ function AddChild({ setChildren, setModalStatus,
                             required
                             onChange={(state) => setForm((prev) => ({ ...prev, cityData: state }))}
                             placeHolder="Select City"
+                            inputClassName="outline-none "
+                            style={{
+                                border: "none",
+                                boxShadow: "none",
+                            }}
+
                         />
 
 
