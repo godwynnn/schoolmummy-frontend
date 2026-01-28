@@ -1,23 +1,42 @@
 import { useEffect, useState } from "react";
 
-export function useInstallPrompt() {
-  const [prompt, setPrompt] = useState(null);
+export function usePWAInstall() {
+  const [deferredPrompt, setDeferredPrompt] = useState(null);
+  const [isInstalled, setIsInstalled] = useState(false);
+  const [isIOS, setIsIOS] = useState(false);
 
   useEffect(() => {
+    // Detect iOS
+    const userAgent = window.navigator.userAgent.toLowerCase();
+    const ios = /iphone|ipad|ipod/.test(userAgent);
+    setIsIOS(ios);
+
+    // Detect if app is already installed
+    setIsInstalled(
+      window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true,
+    );
+
+    // Capture Android install prompt
     const handler = (e) => {
       e.preventDefault();
-      setPrompt(e);
+      setDeferredPrompt(e);
     };
     window.addEventListener("beforeinstallprompt", handler);
+
     return () => window.removeEventListener("beforeinstallprompt", handler);
   }, []);
 
-  const install = async () => {
-    if (!prompt) return;
-    prompt.prompt();
-    await prompt.userChoice;
-    setPrompt(null);
+  const installApp = async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const choice = await deferredPrompt.userChoice;
+    setDeferredPrompt(null);
+    return choice.outcome; // "accepted" or "dismissed"
   };
 
-  return { install, canInstall: !!prompt };
+  // Show install UI only if not installed
+  const canInstall = !isInstalled && (deferredPrompt || isIOS);
+
+  return { installApp, canInstall, isIOS };
 }

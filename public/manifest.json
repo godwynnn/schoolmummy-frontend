@@ -2,7 +2,7 @@
   "name": "SchoolMummy",
   "short_name": "SchoolMummy",
   "description": "Smart school management for parents and schools",
-  "start_url": "/",
+  "start_url": "/dashboard",
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",

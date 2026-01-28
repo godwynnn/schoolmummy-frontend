@@ -18,6 +18,10 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: "autoUpdate",
+      workbox: {
+        navigateFallback: "/index.html",
+        maximumFileSizeToCacheInBytes: 10 * 1024 * 1024, // 10 MB
+      },
       includeAssets: ["favicon.svg", "robots.txt", "apple-touch-icon.png"],
       manifest: {
         name: "SchoolMummy",
@@ -26,7 +30,7 @@ export default defineConfig({
         theme_color: "#1e40af",
         background_color: "#ffffff",
         display: "standalone",
-        start_url: "/",
+        start_url: "/dashboard",
         scope: "/",
         orientation: "portrait",
         icons: [
