@@ -13,6 +13,7 @@ import {
   User2,
   UserStar,
   Video,
+  UsersIcon
 } from "lucide-react";
 
 export const menuItems = (group) => {
@@ -22,7 +23,7 @@ export const menuItems = (group) => {
       { title: "Home", icon: Home, to: "/" },
       { title: "Student area", icon: User2, to: "/studentarea" },
       { title: "Teacher workspace", icon: UserStar, to: "/teacherworkspace" },
-      // { title: "Parent console", icon: UsersIcon, to: "/parent" },
+      { title: "Parent console", icon: UsersIcon, to: "/parent" },
       { title: "Manage Schools", icon: School2, to: "/sms" },
       { title: "Attendance", icon: Footprints, to: "/attendance" },
       { title: "Community", icon: MessagesSquare, to: "/community" },
