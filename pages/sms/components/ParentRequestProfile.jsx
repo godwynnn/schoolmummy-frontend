@@ -46,7 +46,7 @@ function ParentRequestProfile({ data, RejectRequest, ApproveRequest }) {
                                     </div>
                                     <div className="flex justify-between items-center">
                                         <span className="text-sm text-teal-300 dark:text-gray-400">Student ID</span>
-                                        <span className="text-sm font-semibold text-teal-500">#AG-2024-88</span>
+                                        <span className="text-sm font-semibold text-teal-500">{data?.child?.public_id}</span>
                                     </div>
                                 </div>
                             </div>

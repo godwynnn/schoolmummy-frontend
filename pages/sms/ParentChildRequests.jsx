@@ -148,7 +148,7 @@ function ParentChildRequests({school}) {
 
 
                     {/* <!-- Pagination --> */}
-                    <div className="flex items-center justify-center gap-2 py-10">
+                    {/* <div className="flex items-center justify-center gap-2 py-10">
                         <button className="flex items-center justify-center h-10 w-10 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800">
                             <span className="material-symbols-outlined"><ChevronLeft /></span>
                         </button>
@@ -160,7 +160,7 @@ function ParentChildRequests({school}) {
                         <button className="flex items-center justify-center h-10 w-10 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800">
                             <span className="material-symbols-outlined"><ChevronRight /></span>
                         </button>
-                    </div>
+                    </div> */}
                 </main>
 
                 :

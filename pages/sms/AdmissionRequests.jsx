@@ -67,10 +67,10 @@ function AdmissionRequests({ school }) {
                             <p className="text-teal-700 dark:text-white text-4xl font-black leading-tight tracking-tight">Admission Requests</p>
                             <p className="text-[#618989] dark:text-gray-400 text-base font-normal">Review and process student applications for the 2024 academic year.</p>
                         </div>
-                        <button className="flex min-w-[84px] cursor-pointer items-center justify-center rounded-lg h-10 px-5 bg-teal-500 text-white text-sm font-bold tracking-wide shadow-sm hover:opacity-90 transition-all">
+                        {/* <button className="flex min-w-[84px] cursor-pointer items-center justify-center rounded-lg h-10 px-5 bg-teal-500 text-white text-sm font-bold tracking-wide shadow-sm hover:opacity-90 transition-all">
                             <span className="material-symbols-outlined mr-2 text-lg"><Download /></span>
                             <span className="truncate">Export CSV</span>
-                        </button>
+                        </button> */}
                     </div>
                     {/* <!-- Stats Bar --> */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
@@ -150,7 +150,7 @@ function AdmissionRequests({ school }) {
 
 
                     {/* <!-- Pagination --> */}
-                    <div className="flex items-center justify-center gap-2 py-10">
+                    {/* <div className="flex items-center justify-center gap-2 py-10">
                         <button className="flex items-center justify-center h-10 w-10 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800">
                             <span className="material-symbols-outlined"><ChevronLeft /></span>
                         </button>
@@ -162,7 +162,7 @@ function AdmissionRequests({ school }) {
                         <button className="flex items-center justify-center h-10 w-10 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800">
                             <span className="material-symbols-outlined"><ChevronRight /></span>
                         </button>
-                    </div>
+                    </div> */}
                 </main>
 
                 :
