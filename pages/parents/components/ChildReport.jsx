@@ -11,7 +11,7 @@ import { useModalContext } from '../../../contexts/ModalContext'
 import { formatDateTime } from '../../../utils/DateTimeFormat'
 
 function ChildReport({ report }) {
-    console.log(report)
+    // console.log(report)
     const { setModalStatus } = useModalContext()
 
     return (
@@ -34,37 +34,44 @@ function ChildReport({ report }) {
 
 
             <>
-                {report?.child_report?.map((val, idx) => {
-                    return (
-                        <div
-                            onClick={() => setModalStatus(() => ({
-                                isOpen: true,
-                                content: <ReportTemplate report={val} />,
-                                title: `Academic Performance`,
-                            }))}
+                {report?.child_report?.length !== 0 ?
+                    report?.child_report?.map((val, idx) => {
+                        return (
+                            <div
+                                onClick={() => setModalStatus(() => ({
+                                    isOpen: true,
+                                    content: <ReportTemplate report={val} />,
+                                    title: `Academic Performance`,
+                                }))}
 
-                            key={val?.id} className="flex max-sm:flex-col items-center max-sm:items-start gap-4 px-6 min-h-[80px] py-3 justify-between border rounded-2xl border-teal-200 hover:bg-teal-50 cursor-pointer dark:hover:bg-white/5 transition-colors">
-                            <div className="flex items-center gap-4">
-                                {/* <div className="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-12 w-12 border-2 border-primary/10" data-alt="Profile photo of Sofia, an English student" ></div> */}
-                                <div className="flex flex-col justify-center">
-                                    <p className="text-teal-500 text-base font-semibold leading-normal line-clamp-1">
-                                        {val?.academic_cycle?.name}{" "}
-                                        {val?.academic_cycle?.session?.start_year}/
-                                        {val?.academic_cycle?.session?.end_year}
-                                    </p>
-                                    <p className="text-[#50958a] text-sm font-normal leading-normal">Created • {formatDateTime(val?.created_at)}</p>
+                                key={val?.id} className="flex max-sm:flex-col items-center max-sm:items-start gap-4 px-6 min-h-[80px] py-3 justify-between border rounded-2xl border-teal-200 hover:bg-teal-50 cursor-pointer dark:hover:bg-white/5 transition-colors">
+                                <div className="flex items-center gap-4">
+                                    {/* <div className="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-12 w-12 border-2 border-primary/10" data-alt="Profile photo of Sofia, an English student" ></div> */}
+                                    <div className="flex flex-col justify-center">
+                                        <p className="text-teal-500 text-base font-semibold leading-normal line-clamp-1">
+                                            {val?.academic_cycle?.name}{" "}
+                                            {val?.academic_cycle?.session?.start_year}/
+                                            {val?.academic_cycle?.session?.end_year}
+                                        </p>
+                                        <p className="text-[#50958a] text-sm font-normal leading-normal">Created • {formatDateTime(val?.created_at)}</p>
+                                    </div>
+                                </div>
+                                <div className="shrink-0 cursor-pointer">
+                                    <span className="bg-teal-100 hover:bg-teal-400 hover:text-teal-100  text-teal-500 px-3  py-1 rounded-full text-xs font-bold uppercase tracking-wider">View</span>
                                 </div>
                             </div>
-                            <div className="shrink-0 cursor-pointer">
-                                <span className="bg-teal-100 hover:bg-teal-400 hover:text-teal-100  text-teal-500 px-3  py-1 rounded-full text-xs font-bold uppercase tracking-wider">View</span>
-                            </div>
-                        </div>
 
-                    )
+                        )
 
-                })
+                    })
+
+
+                    :
+                    <p>No Data Found</p>
+
 
                 }
+
 
             </>
 

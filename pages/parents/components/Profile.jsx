@@ -13,12 +13,15 @@ import { Download } from 'lucide-react'
 import { Eye } from 'lucide-react'
 import { NotepadText } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { formatDateTime } from '../../../utils/DateTimeFormat'
+import { useModalContext } from '../../../contexts/ModalContext'
+import ReportTemplate from '../../../components/ReportTemplate'
 
+function Profile({ data }) {
+    const { setModalStatus } = useModalContext()
 
-function Profile({data}) {
-    
-// console.log(data)
-  
+    // console.log(data)
+
 
 
     return (
@@ -45,7 +48,7 @@ function Profile({data}) {
                                     </div>
                                     <div className="flex justify-between items-center">
                                         <span className="text-sm text-teal-300 dark:text-gray-400">Student ID</span>
-                                        <span className="text-sm font-semibold text-teal-500">#AG-2024-88</span>
+                                        <span className="text-sm font-semibold text-teal-500">{data?.child?.public_id}</span>
                                     </div>
                                 </div>
                             </div>
@@ -90,58 +93,54 @@ function Profile({data}) {
                                     <Link to={`/parent/schools/find`} className="flex-1 lg:flex-none flex items-center justify-center gap-2 rounded-lg h-11 px-6 border-2 border-teal-500 bg-white text-teal-500 text-sm font-bold hover:bg-teal-500 hover:text-white transition-all">
                                         <span className="material-symbols-outlined text-sm"><Search /></span>
                                         Find School
-                                    </Link>                                   
+                                    </Link>
                                 </div>
 
-                                 {/* <!-- Session Results List --> */}
-                                    <section className="bg-white mt-4 dark:bg-background-dark p-6 rounded-xl shadow-sm border border-[#e7f3f3] dark:border-[#223a3a]">
-                                        <h2 className="text-xl text-teal-500 font-bold mb-6">Session Results</h2>
-                                        <div className="space-y-3 text-teal-500">
-                                            {/* <!-- Result Row 1 --> */}
-                                            <div className="group flex max-sm:flex-col items-center  justify-between p-4 rounded-lg bg-background-light dark:bg-[#1a2e2e] hover:ring-1 hover:ring-primary transition-all">
-                                                <div className="flex  items-center gap-4">
-                                                    <div className="size-10 rounded bg-white dark:bg-background-dark flex items-center justify-center text-primary shadow-sm">
-                                                        <span className="material-symbols-outlined"><NotepadText/></span>
+                                {/* <!-- Session Results List --> */}
+                                <section className="bg-white mt-4 dark:bg-background-dark p-6 max-sm:px-2 rounded-xl shadow-sm border border-[#e7f3f3] dark:border-[#223a3a]">
+                                    <h2 className="text-xl text-teal-500 font-bold mb-6 max-sm:text-sm max-sm:text-center">Session Results</h2>
+                                    <div className="space-y-3 text-teal-500">
+                                        {/* <!-- Result Row 1 --> */}
+                                        {data?.child_report?.map((val) => {
+                                            return (
+                                                <div key={val?.id} className="group flex max-sm:flex-col items-center  justify-between p-4 max-sm:p-2 cursor-pointer rounded-lg bg-background-light dark:bg-[#1a2e2e] hover:ring-1 hover:ring-primary transition-all">
+                                                    <div className="flex max-sm:flex-col items-center gap-4">
+                                                        <div className="size-10 rounded bg-white dark:bg-background-dark flex items-center justify-center text-primary shadow-sm">
+                                                            <span className="material-symbols-outlined"><NotepadText /></span>
+                                                        </div>
+                                                        <div>
+                                                            <p className="font-bold text-sm">
+                                                                {val?.academic_cycle?.name}{" "}
+                                                                {val?.academic_cycle?.session?.start_year}/
+                                                                {val?.academic_cycle?.session?.end_year}
+                                                            </p>
+                                                            <p className="text-xs text-[#4c9a9a]">Released: {formatDateTime(val?.created_at)} • Grade: {val?.school_class?.name}</p>
+                                                        </div>
                                                     </div>
-                                                    <div>
-                                                        <p className="font-bold text-sm">Second Term Report 2023/2024</p>
-                                                        <p className="text-xs text-[#4c9a9a]">Released: Mar 15, 2024 • Grade: A</p>
+                                                    <div className="flex gap-2">
+                                                        <button
+
+                                                            onClick={() => setModalStatus(() => ({
+                                                                isOpen: true,
+                                                                content: <ReportTemplate report={val} />,
+                                                                title: `Academic Performance`,
+                                                            }))}
+                                                            className="p-2 text-[#4c9a9a] hover:text-teal-800 cusor-pointer transition-colors">
+                                                            <span className="material-symbols-outlined"><Eye /></span>
+                                                        </button>
+                                                        <button className="p-2 text-[#4c9a9a] hover:text-primary transition-colors">
+                                                            <span className="material-symbols-outlined"><Download /></span>
+                                                        </button>
                                                     </div>
                                                 </div>
-                                                <div className="flex gap-2">
-                                                    <button className="p-2 text-[#4c9a9a] hover:text-primary transition-colors">
-                                                        <span className="material-symbols-outlined"><Eye/></span>
-                                                    </button>
-                                                    <button className="p-2 text-[#4c9a9a] hover:text-primary transition-colors">
-                                                        <span className="material-symbols-outlined"><Download/></span>
-                                                    </button>
-                                                </div>
-                                            </div>
-                                            {/* <!-- Result Row 2 --> */}
-                                            <div className="group flex max-sm:flex-col items-center justify-between p-4 rounded-lg bg-background-light dark:bg-[#1a2e2e] hover:ring-1 hover:ring-primary transition-all">
-                                                <div className="flex items-center gap-4">
-                                                    <div className="size-10 rounded bg-white dark:bg-background-dark flex items-center justify-center text-primary shadow-sm">
-                                                        <span className="material-symbols-outlined"><NotepadText/></span>
-                                                    </div>
-                                                    <div>
-                                                        <p className="font-bold text-sm">First Term Report 2023/2024</p>
-                                                        <p className="text-xs text-[#4c9a9a]">Released: Dec 12, 2023 • Grade: A-</p>
-                                                    </div>
-                                                </div>
-                                                <div className="flex gap-2">
-                                                    <button className="p-2 text-[#4c9a9a] hover:text-primary transition-colors">
-                                                        <span className="material-symbols-outlined"><Eye/></span>
-                                                    </button>
-                                                    <button className="p-2 text-[#4c9a9a] hover:text-primary transition-colors">
-                                                        <span className="material-symbols-outlined"><Download/></span>
-                                                    </button>
-                                                </div>
-                                            </div>
-                                            
+                                            )
+                                        })}
 
 
-                                        </div>
-                                    </section>
+
+
+                                    </div>
+                                </section>
 
                             </div>
 
