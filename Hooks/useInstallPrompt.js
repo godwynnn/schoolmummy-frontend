@@ -5,27 +5,34 @@ export function usePWAInstall() {
   const [isInstalled, setIsInstalled] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
 
-  useEffect(() => {
-    // Detect iOS
-    const userAgent = window.navigator.userAgent.toLowerCase();
-    const ios = /iphone|ipad|ipod/.test(userAgent);
-    setIsIOS(ios);
+useEffect(() => {
+  // Detect iOS
+  const ios = (() => {
+    const ua = window.navigator.userAgent;
+    const platform = window.navigator.platform;
+    if (/iPad|iPhone|iPod/.test(platform)) return true;
+    if (platform === "MacIntel" && navigator.maxTouchPoints > 1) return true;
+    return false;
+  })();
 
-    // Detect if app is already installed
-    setIsInstalled(
-      window.matchMedia("(display-mode: standalone)").matches ||
-        window.navigator.standalone === true,
-    );
+  setIsIOS(ios);
 
-    // Capture Android install prompt
-    const handler = (e) => {
-      e.preventDefault();
-      setDeferredPrompt(e);
-    };
-    window.addEventListener("beforeinstallprompt", handler);
+  // Detect if app is already installed
+  setIsInstalled(
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true
+  );
 
-    return () => window.removeEventListener("beforeinstallprompt", handler);
-  }, []);
+  // Capture Android install prompt
+  const handler = (e) => {
+    e.preventDefault();
+    setDeferredPrompt(e);
+  };
+  window.addEventListener("beforeinstallprompt", handler);
+
+  return () => window.removeEventListener("beforeinstallprompt", handler);
+}, []);
+
 
   const installApp = async () => {
     if (!deferredPrompt) return;
