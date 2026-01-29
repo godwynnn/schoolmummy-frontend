@@ -1,14 +1,16 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Toaster } from "react-hot-toast";
 import { ToastContainer } from "react-toastify";
 import ConfirmDialog from "../components/ConfirmDialog";
 import CustomSnackBar from "../components/CustomSnackBar";
+import InstallModal from "../components/InstallModal";
 import ModalDialog from "../components/ModalDialog";
 import PageLoader from "../components/PageLoader";
 import { useUserContext } from "../contexts/UserContext";
 import Authenticator from "../HOCS/Authenticator";
+import { usePWAInstall } from "../Hooks/useInstallPrompt";
 import GeneralLayout from "../layouts/GeneralLayout";
 import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import ChoosePlan from "../pages/account/billing/ChoosePlan";
@@ -42,6 +44,20 @@ import "./index.css";
 
 function App() {
   const { user } = useUserContext();
+  const [showModal, setShowModal] = useState(false);
+  const { installApp, canInstall, isIOS } = usePWAInstall();
+
+  useEffect(() => {
+    if (canInstall) {
+      const timer = setTimeout(() => setShowModal(true), 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [canInstall]);
+
+  const handleInstall = async () => {
+    await installApp();
+    setShowModal(false);
+  };
 
   useEffect(() => {
     // function to fetch csrf
@@ -110,6 +126,12 @@ function App() {
       <ModalDialog />
       <CustomSnackBar />
       <PageLoader />
+      <InstallModal
+        isOpen={showModal}
+        onClose={() => setShowModal(false)}
+        onInstall={handleInstall}
+        isIOS={isIOS}
+      />
     </BrowserRouter>
   );
 }

@@ -1,5 +1,6 @@
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
+import { UseInvoicesContext } from "../../../contexts/InvoicesContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import flutterwaveLogo from "../../../src/assets/flutterwave.png";
 import paystackLogo from "../../../src/assets/paystack.png";
@@ -13,6 +14,8 @@ const PaymentOptions = ({
 }) => {
   const { isLoading, setIsLoading } = useLoadingContext();
   const navigate = useNavigate();
+  const { getInvoices } = UseInvoicesContext();
+
   // ───────────────────────────────
   // 🔁 HANDLE PAYMENT SUCCESS
   // ───────────────────────────────
@@ -39,8 +42,8 @@ const PaymentOptions = ({
 
           // 🔄 Reload invoice data after successful verification
           if (typeof reloadInvoice === "function") {
+            getInvoices();
             navigate("/account?tab=billing");
-            reloadInvoice();
           }
         } else {
           toast.error(res.error);

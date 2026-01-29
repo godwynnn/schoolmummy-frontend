@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import toast from "react-hot-toast";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../components/CircularLoading";
@@ -27,7 +26,7 @@ function AuthLayout() {
   useEffect(() => {
     if (user == null) return;
     else if (user) {
-      toast.success("You are already logged in");
+      // toast.success("You are already logged in");
       navigate(next || "/");
     }
   }, [user]);

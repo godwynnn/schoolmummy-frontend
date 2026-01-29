@@ -14,7 +14,6 @@ const MakePayment = () => {
   const { user } = useUserContext();
   const { iid: invoiceId } = useParams();
 
-
   document.title = "Pay - SchoolMummy";
 
   // 🔹 Fetch invoice details (can be reused)
@@ -29,7 +28,7 @@ const MakePayment = () => {
           setInvoice(response.invoice);
         } else {
           setInvoice(false);
-         toast.error("Unable to fetch invoice details.", "error");
+          toast.error("Unable to fetch invoice details.", "error");
         }
       },
       onError: () => {
@@ -58,15 +57,8 @@ const MakePayment = () => {
                 <p className="text-gray-700">
                   Amount: <b>{invoice.amount}</b>
                 </p>
-                <p className="text-gray-600 text-sm">
-                  Reference: 
-                </p>
-                <p className="break-all text-sm">{invoice.id}</p>
-                {invoice.payment?.status === "success" && (
-                  <p className="text-green-600 font-medium mt-2">
-                    ✅ This invoice has already been paid.
-                  </p>
-                )}
+                <p className="text-gray-600 text-sm">Purpose:</p>
+                <p className="break-all text-sm">{invoice.purpose}</p>
               </div>
 
               {invoice.payment?.status !== "success" && (

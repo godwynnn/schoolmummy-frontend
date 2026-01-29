@@ -1,3 +1,4 @@
+import { Badge } from "@mui/material";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 import { Download, Printer } from "lucide-react";
@@ -117,6 +118,23 @@ export default function Invoice() {
 
             <div className="text-right">
               <h1 className="text-3xl font-bold">INVOICE</h1>
+              {invoice?.payment?.is_paid ? (
+                <Badge
+                  variant="businessplus"
+                  className="bg-green-100 rounded-full text-green-800 px-3 text-xs font-medium py-1"
+                  color="primary"
+                >
+                  Paid
+                </Badge>
+              ) : (
+                <Badge
+                  variant="businessplus"
+                  className="bg-amber-400 rounded-full text-black px-3 text-xs font-medium py-1"
+                  color="primary"
+                >
+                  Unpaid
+                </Badge>
+              )}
               <p className="text-sm">
                 <span className="text-gray-500">Invoice #</span>{" "}
                 <span className="font-medium">{invoice.reference}</span>
