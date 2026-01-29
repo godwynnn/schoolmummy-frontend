@@ -71,10 +71,10 @@ function SchoolsList() {
                     <div className="flex flex-wrap items-center justify-between mb-8 gap-4">
                         <h2 className="text-2xl font-bold text-[#0e1a18] dark:text-white">Showing {schools.length} Schools</h2>
                         <div className="grid  grid-cols-4 max-sm:grid-cols-2 gap-1 overflow-x-auto pb-2 scrollbar-hide">
-                            <button className="whitespace-nowrap px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-bold border border-primary/20">All Schools</button>
-                            <button className="whitespace-nowrap px-4 py-1.5 rounded-full bg-white dark:bg-gray-800 border border-border-light dark:border-gray-700 text-sm font-medium text-teal-600 dark:text-teal-300 hover:border-primary transition-colors">Popular Near You</button>
-                            <button className="whitespace-nowrap px-4 py-1.5 rounded-full bg-white dark:bg-gray-800 border border-border-light dark:border-gray-700 text-sm font-medium text-teal-600 dark:text-teal-300 hover:border-primary transition-colors">Recently Added</button>
-                            <button className="whitespace-nowrap px-4 py-1.5 rounded-full bg-white dark:bg-gray-800 border border-border-light dark:border-gray-700 text-sm font-medium text-teal-600 dark:text-teal-300 hover:border-primary transition-colors">Top Rated</button>
+                            {/* <button className="whitespace-nowrap px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-bold border border-primary/20">All Schools</button> */}
+                            {/* <button className="whitespace-nowrap px-4 py-1.5 rounded-full bg-white dark:bg-gray-800 border border-border-light dark:border-gray-700 text-sm font-medium text-teal-600 dark:text-teal-300 hover:border-primary transition-colors">Popular Near You</button> */}
+                            {/* <button className="whitespace-nowrap px-4 py-1.5 rounded-full bg-white dark:bg-gray-800 border border-border-light dark:border-gray-700 text-sm font-medium text-teal-600 dark:text-teal-300 hover:border-primary transition-colors">Recently Added</button> */}
+                            {/* <button className="whitespace-nowrap px-4 py-1.5 rounded-full bg-white dark:bg-gray-800 border border-border-light dark:border-gray-700 text-sm font-medium text-teal-600 dark:text-teal-300 hover:border-primary transition-colors">Top Rated</button> */}
                         </div>
                     </div>
                     {/* <!-- School Grid --> */}
