@@ -4,7 +4,7 @@ import Button from "../../../components/Button";
 import { useModalContext } from "../../../contexts/ModalContext";
 import SetSchoolLocation from "../SetSchoolLocation";
 
-export default function SchoolLocation({ school }) {
+export default function SchoolLocation({ school, getSchool }) {
   const { setModalStatus } = useModalContext();
 
   return (
@@ -21,7 +21,10 @@ export default function SchoolLocation({ school }) {
           onClick={() => {
             setModalStatus({
               isOpen: true,
-              content: <SetSchoolLocation school={school} />,
+              content: (
+                <SetSchoolLocation school={school} getSchool={getSchool} />
+              ),
+              title: "Update School Location",
             });
           }}
           text="Update Location"

@@ -116,7 +116,7 @@ export default function SchoolSettings() {
     {
       label: "Location",
       value: "location",
-      content: <SchoolLocation school={school} />,
+      content: <SchoolLocation school={school} getSchool={getSchool} />,
     },
 
     {

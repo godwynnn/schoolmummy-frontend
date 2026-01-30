@@ -12,7 +12,6 @@ import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { submitRequest } from "../../utils/submitRequest";
 import AttendanceRecords from "./components/AttendanceRecords";
-import SchoolAttendanceSettings from "./components/SchoolAttendanceSettings";
 
 export default function ManageSchoolAttendance() {
   const [activeTab, setActiveTab] = useState("records");
@@ -46,7 +45,7 @@ export default function ManageSchoolAttendance() {
         },
       });
     },
-    [dateRange]
+    [dateRange],
   );
 
   // ✅ Fetch on mount
@@ -75,18 +74,12 @@ export default function ManageSchoolAttendance() {
         />
       ),
     },
-    {
-      label: "Settings",
-      value: "settings",
-      content: <SchoolAttendanceSettings school={school} />,
-    },
   ];
 
   const handleTabClick = (value) => {
     if (value === activeTab) return;
     setActiveTab(value);
   };
-
 
   // ✅ Loading states
   if (school == null || school == null)
