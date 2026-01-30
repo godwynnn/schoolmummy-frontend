@@ -19,6 +19,7 @@ import {
 import { useMemo } from "react";
 import { useOutletContext } from "react-router-dom";
 
+import { MessageCircleReply } from "lucide-react";
 import CustomVerticalTab from "../../components/CustomVerticalTab";
 import { AcademicCycleManager } from "./AcademicCycleManager";
 import AdmissionRequests from "./AdmissionRequests";
@@ -28,16 +29,15 @@ import Classes from "./Classes";
 import ManageDepartments from "./ManageDepartments";
 import ManageFaculties from "./ManageFaculties";
 import ManageSchoolAttendance from "./ManageSchoolAttendance";
+import ParentChildRequests from "./ParentChildRequests";
 import SchoolIdCards from "./SchoolIdCards";
 import SchoolOverview from "./SchoolOverview";
-import SchoolProfile from "./SchoolProfile";
+import SchoolSettings from "./SchoolSettings";
 import SchoolStudents from "./SchoolStudents";
 import SchoolTeachers from "./SchoolTeachers";
 import { SessionsManager } from "./SessionsManager";
 import { Subjects } from "./Subjects";
 import { TestTypes } from "./TestTypes";
-import { MessageCircleReply } from "lucide-react";
-import ParentChildRequests from "./ParentChildRequests";
 
 function School() {
   const { school, getSchool } = useOutletContext();
@@ -90,13 +90,13 @@ function School() {
         label: "Admissions",
         value: "admissions",
         icon: Badge,
-        content: <AdmissionRequests  school={school}/>,
+        content: <AdmissionRequests school={school} />,
       },
       {
         label: "Parents Request",
         value: "parents_request",
         icon: MessageCircleReply,
-        content: <ParentChildRequests  school={school}/>,
+        content: <ParentChildRequests school={school} />,
       },
       {
         label: "Subjects",
@@ -132,19 +132,23 @@ function School() {
         label: "ID Cards",
         value: "id_cards",
         icon: IdCard,
+        removePadding: true,
+
         content: <SchoolIdCards />,
       },
       {
         label: "Branding",
         value: "branding",
         icon: Palette,
+        removePadding: true,
         content: <Branding />,
       },
       {
         label: "Settings",
         value: "settings",
         icon: Settings,
-        content: <SchoolProfile />,
+        removePadding: true,
+        content: <SchoolSettings />,
       },
     ],
     [school],

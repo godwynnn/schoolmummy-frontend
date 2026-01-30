@@ -9,17 +9,22 @@ function Plan({ children, currentPlan, planProp, selected, setSelected }) {
   return (
     <div
       className={` max-w-sm ${
-        currentPlan.name.toLowerCase() == planProp?.name.toLowerCase() ?
-        "opacity-50 hover:cursor-not-allowed" : 'hover:cursor-pointer '
+        currentPlan?.name?.toLowerCase() == planProp?.name?.toLowerCase()
+          ? "opacity-50 hover:cursor-not-allowed"
+          : "hover:cursor-pointer "
       } ${
         selected?.name == planProp.name ? "lg:border-2 lg:border-blue-500" : ""
       } p-7 bg-gray-50 rounded-3xl relative`}
       onClick={() => {
-       currentPlan.name.toLowerCase() == planProp?.name.toLowerCase() ? false: setSelected(() => planProp);
+        currentPlan?.name?.toLowerCase() == planProp?.name?.toLowerCase()
+          ? false
+          : setSelected(() => planProp);
       }}
     >
       <div className="flex justify-between items-center">
-        <h5 className="text-xl font-medium flex gap-1 items-center">{planProp.name} {planProp.Icon && planProp.Icon}</h5>
+        <h5 className="text-xl font-medium flex gap-1 items-center">
+          {planProp.name} {planProp.Icon && planProp.Icon}
+        </h5>
         <div className="">
           {selected?.name == planProp.name ? (
             <CheckCircleIcon width={30} className="text-blue-500" />

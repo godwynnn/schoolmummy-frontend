@@ -1,13 +1,39 @@
+import { useEffect, useState } from "react";
 import QRCode from "react-qr-code";
+import { ENDPOINT } from "../../../utils/env";
 
-export default function CardBack({ id, school, primaryColor, logoBase64 }) {
+export default function CardBack({ id, school }) {
+  const [logoBase64, setLogoBase64] = useState(null);
+
+  const loadImageAsBase64 = async (url) => {
+    try {
+      const res = await fetch(url, { mode: "cors" });
+      const blob = await res.blob();
+      return await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    } catch {
+      return null;
+    }
+  };
+
+  useEffect(() => {
+    if (school?.branding?.logo.file)
+      loadImageAsBase64(ENDPOINT + school.branding?.logo.file).then(
+        setLogoBase64,
+      );
+  }, [school?.branding?.logo.file]);
+
   return (
     <div
       id={id}
-      className="flex flex-col items-center justify-center text-center rounded-md shadow-md"
+      className="flex flex-col items-center justify-center text-center rounded-md shadow-md border"
       style={{ width: "212px", height: "336px", backgroundColor: "#ffffff" }}
     >
-           {logoBase64 ? (
+      {logoBase64 ? (
         <img
           src={logoBase64}
           alt="School Logo"
@@ -28,19 +54,13 @@ export default function CardBack({ id, school, primaryColor, logoBase64 }) {
         />
       </div>
 
-      <p
-        className="mt-4 text-[9px] text-gray-700 px-5"
-       
-      >
+      <p className="mt-4 text-[9px] text-gray-700 px-5">
         Property of {school?.name}. If found, please return to the school's
         administration office at {school.location}
-
       </p>
-      <p
-        className="mt-4 text-[6px] text-gray-700 px-3"
-       
-      >
-      <i> Powered by </i> <strong className="font-bold">SchoolMummy.com</strong> 
+      <p className="mt-4 text-[8px] text-gray-700 px-3">
+        <i> Powered by </i>{" "}
+        <strong className="font-bold">SchoolMummy.com</strong>
       </p>
     </div>
   );

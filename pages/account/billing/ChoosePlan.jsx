@@ -151,7 +151,7 @@ export default function ChoosePlan() {
      RENDER
   --------------------------------------------- */
 
-  if (!plan) return <CircularLoading />;
+  if (plan == null) return <CircularLoading />;
 
   return (
     <section className="relative min-h-screen pb-40" ref={ref}>
@@ -196,7 +196,9 @@ export default function ChoosePlan() {
             <p className="mt-1 text-3xl font-semibold">
               {selected.price === "0" ? "Free" : `NGN ${selected.price}`}
             </p>
-            <p className="text-sm text-gray-600">Billed monthly</p>
+            {selected.name?.toLowerCase() != "free" && (
+              <p className="text-sm text-gray-600">Billed monthly</p>
+            )}
           </div>
 
           <Button

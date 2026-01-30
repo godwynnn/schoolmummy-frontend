@@ -1,22 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { useGeolocated } from "react-geolocated";
-import { useNavigate, useParams } from "react-router-dom";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 import Button from "../../components/Button";
 import InfoCard from "../../components/InfoCard";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSchoolsContext } from "../../contexts/sms/schools/schoolsContext";
 import { GEOAPIFY_KEY } from "../../utils/env";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 
-function SetSchoolLocation() {
+function SetSchoolLocation({ school }) {
   const { setModalStatus } = useModalContext();
-  const params = useParams();
-  const schoolId = params.sid;
-  const { setSchools } = useSchoolsContext();
   const [isMobile, setIsMobile] = useState(false);
-  document.title = `Update School Location - SchoolMummy`;
 
   useEffect(() => {
     const userAgent = navigator.userAgent;
@@ -29,7 +25,7 @@ function SetSchoolLocation() {
     longitude: "",
     latitude: "",
     address: "",
-    school_id: schoolId,
+    school_id: school.id,
   });
 
   const { coords, getPosition } = useGeolocated({
@@ -44,32 +40,34 @@ function SetSchoolLocation() {
   // Prompt mobile users to grant location permission
   useEffect(() => {
     if (!isMobile) {
-      setModalStatus(() => ({
-        onAccept: getPosition,
-        isOpen: true,
-        title:
-          "Important Notice: Location Permission Requirement for Clock In/Out",
-        content: (
-          <div>
-            <p>
-              To ensure accurate and secure location-based{" "}
-              <strong>clock in and clock out</strong> for students and staff,
-              please <strong>grant location permission</strong>.
-            </p>
-            <div className="mt-5 text-center">
-              <Button
-                text={"Grant Permission"}
-                onClick={() => {
-                  setModalStatus(() => ({ isOpen: false }));
-                  getPosition();
-                }}
-              />
-            </div>
-          </div>
-        ),
-        status: "danger",
-      }));
-    }
+      getPosition();
+      toast.error("This action can only be performed on Mobile phones");
+      // setModalStatus(() => ({
+      //   onAccept: getPosition,
+      //   isOpen: true,
+      //   title:
+      //     "Important Notice: Location Permission Requirement for Clock In/Out",
+      //   content: (
+      //     <div>
+      //       <p>
+      //         To ensure accurate and secure location-based{" "}
+      //         <strong>clock in and clock out</strong> for students and staff,
+      //         please <strong>grant location permission</strong>.
+      //       </p>
+      //       <div className="mt-5 text-center">
+      //         <Button
+      //           text={"Grant Permission"}
+      //           onClick={() => {
+      //             setModalStatus(() => ({ isOpen: false }));
+      //             getPosition();
+      //           }}
+      //         />
+      //       </div>
+      //     </div>
+      //   ),
+      //   status: "danger",
+      // }));
+    } else getPosition();
   }, [isMobile]);
 
   // Update longitude/latitude
@@ -115,28 +113,23 @@ function SetSchoolLocation() {
   // Disable button if any field empty
   useEffect(() => {
     const emptyFields = Object.values(setSchoolLocationForm).some(
-      (value) => !value
+      (value) => !value,
     );
     setSubmitBtnStatus(emptyFields);
   }, [setSchoolLocationForm]);
 
   const submitsetSchoolLocationForm = (e) => {
     e.preventDefault();
-    setIsLoading(true);
-
     submitRequest({
       url: "/academy/schools",
       method: "PUT",
       data: setSchoolLocationForm,
+      setIsLoading,
       onSuccess: (response) => {
-        setIsLoading(false);
-        toastMessage("success", "School Location updated successfully");
-        setSchools(() => response.profiles);
-        navigate(`/sms/schools/${schoolId}`);
+        toast.success("School Location updated successfully");
       },
-      onError: (error) => {
-        setIsLoading(false);
-        toastMessage("error", error);
+      onError: (res) => {
+        toast.error(res.error);
       },
     });
   };
@@ -175,7 +168,9 @@ function SetSchoolLocation() {
             ) : (
               <InfoCard
                 status={"info"}
-                message={"Location setting is only available on mobile devices."}
+                message={
+                  "Location setting is only available on mobile devices."
+                }
               />
             )}
           </div>

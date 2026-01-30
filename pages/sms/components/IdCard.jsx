@@ -1,9 +1,8 @@
 import html2canvas from "html2canvas-pro";
 import jsPDF from "jspdf";
 import { Download, Loader2 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import toast from "react-hot-toast";
-import { ENDPOINT } from "../../../utils/env";
 import CardBack from "./CardBack";
 import CardFront from "./CardFront";
 
@@ -11,35 +10,8 @@ export default function IdCard({ campus, school, user, role, studentClass }) {
   const frontRef = useRef(null);
   const backRef = useRef(null);
   const [isProcessing, setIsProcessing] = useState(false);
-  const [avatarBase64, setAvatarBase64] = useState(null);
-  const [logoBase64, setLogoBase64] = useState(null);
-
   const primaryColor = school?.branding?.primary_color || "#05505C";
   const secondaryColor = school?.branding?.secondary_color || "#05505C";
-
-  // Convert image URL to base64
-  const loadImageAsBase64 = async (url) => {
-    try {
-      const res = await fetch(url, { mode: "cors" });
-      const blob = await res.blob();
-      return await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onloadend = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(blob);
-      });
-    } catch {
-      return null;
-    }
-  };
-
-  useEffect(() => {
-    if (user?.avatar)
-      loadImageAsBase64(ENDPOINT + user.avatar).then(setAvatarBase64);
-    if (school?.logo)
-      loadImageAsBase64(ENDPOINT + school.logo).then(setLogoBase64);
-  }, [user?.avatar, school?.logo]);
-
   const downloadPDF = async () => {
     try {
       setIsProcessing(true);
@@ -110,7 +82,7 @@ export default function IdCard({ campus, school, user, role, studentClass }) {
       <button
         onClick={downloadPDF}
         disabled={isProcessing}
-        className="download-btn absolute top-2 right-2 z-20 p-2 bg-gray-800 text-white hover:bg-black cursor-pointer rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        className="download-btn absolute top-2 right-2 z-20 p-2 bg-gray-800 text-white hover:bg-black cursor-pointer rounded-full transition-opacity duration-300"
       >
         {isProcessing ? (
           <Loader2 size={15} className="animate-spin animate" />
@@ -127,8 +99,6 @@ export default function IdCard({ campus, school, user, role, studentClass }) {
           campus={campus}
           role={role}
           studentClass={studentClass}
-          logoBase64={logoBase64}
-          avatarBase64={avatarBase64}
           secondaryColor={secondaryColor}
           primaryColor={primaryColor}
         />
@@ -139,12 +109,7 @@ export default function IdCard({ campus, school, user, role, studentClass }) {
         ref={backRef}
         className="absolute -left-[9999px] top-0 w-[212px] h-[336px] overflow-hidden"
       >
-        <CardBack
-          school={school}
-          campus={campus}
-          logoBase64={logoBase64}
-          primaryColor={primaryColor}
-        />
+        <CardBack school={school} campus={campus} />
       </div>
     </div>
   );
