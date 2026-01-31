@@ -10,7 +10,7 @@ import { ENDPOINT } from "../../utils/env";
 import { submitRequest } from "../../utils/submitRequest";
 
 function AssignSubject({ school, getSchool, teacherSchoolProfile }) {
-  const {setModalStatus} = useModalContext()  
+  const { setModalStatus } = useModalContext();
   const [campusesList, setCampusesList] = useState(null);
   const [teacherClasses, setTeacherClasses] = useState(null);
   const [teacherSubjects, setTeacherSubjects] = useState(null);
@@ -33,9 +33,9 @@ function AssignSubject({ school, getSchool, teacherSchoolProfile }) {
                   value: clp.campus.id,
                   title: clp.campus.name,
                 },
-              ]) || []
-            ).values()
-          )
+              ]) || [],
+            ).values(),
+          ),
         );
     }
   }, [teacherSchoolProfile]);
@@ -60,8 +60,8 @@ function AssignSubject({ school, getSchool, teacherSchoolProfile }) {
       setTeacherClasses((current) =>
         teacherSchoolProfile.teacher_class_profiles?.map((cp) => ({
           value: cp.school_class.id,
-          title: `${cp.school_class.name} ${cp.campus?.name || ""}`,
-        }))
+          title: `${cp.school_class?.name} ${cp.campus?.name || ""}`,
+        })),
       );
     }
   }, [teacherSchoolProfile]);
@@ -75,7 +75,7 @@ function AssignSubject({ school, getSchool, teacherSchoolProfile }) {
         let subjectsList = teacherSchoolProfile.teacher_class_profiles
           .find(
             (teacherClassProfile, _) =>
-              teacherClassProfile.id == assignSubjectForm.school_class_id
+              teacherClassProfile.id == assignSubjectForm.school_class_id,
           )
           ?.subjects.map((subject) => subject.id);
         setTeacherSubjects((current) => subjectsList);

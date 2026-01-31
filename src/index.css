@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700;800;900&display=swap");
 /* @import url('https://cdn.jsdelivr.net/npm/uikit@3.23.3/dist/css/uikit.min.css'); */
 @import "tailwindcss";
 @plugin "flowbite-react/plugin/tailwindcss";
@@ -8,29 +8,31 @@
 /* @tailwind base; */
 /* @tailwind components;
 @tailwind utilities; */
-.direction-rtl { direction: rtl; }
-.direction-ltr { direction: ltr; }
-
+.direction-rtl {
+  direction: rtl;
+}
+.direction-ltr {
+  direction: ltr;
+}
 
 /* Hide scrollbar but keep scrolling functionality */
 .hide-scrollbar {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;     /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
 }
 .hide-scrollbar::-webkit-scrollbar {
-  display: none;             /* Chrome, Safari, Opera */
+  display: none; /* Chrome, Safari, Opera */
 }
 
 @layer base {
-    html {
-      font-family: 'Poppins', sans-serif !important;
-      line-height: 2;
-    }
-    a{
-      text-decoration: none !important;
-    }
-    
+  html {
+    font-family: "lexend", sans-serif !important;
+    line-height: 2;
   }
+  a {
+    text-decoration: none !important;
+  }
+}
 /* Soft rainbow glow (no visible border line) */
 
 /* Subtle rainbow border glow */
@@ -69,7 +71,7 @@
 
 .border-glow {
   border: 3px solid #14b8a6; /* initial border color */
-  border-radius: 1.5rem;      /* match rounded-3xl */
+  border-radius: 1.5rem; /* match rounded-3xl */
   animation: borderGlow 5s linear infinite;
   transition: border-color 0.3s ease;
 }

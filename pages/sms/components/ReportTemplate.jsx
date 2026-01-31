@@ -117,7 +117,7 @@ function ReportTemplate({ report, verify }) {
             </div>
             <div className="w-[50%]">
               <p className="font-semibold">Class:</p>
-              <p className="font-18">{report.school_class.name}</p>
+              <p className="font-18">{report.school_class?.name}</p>
             </div>
             {/* <div className="w-[50%]">
               <p className="font-semibold">Student IDN: </p>

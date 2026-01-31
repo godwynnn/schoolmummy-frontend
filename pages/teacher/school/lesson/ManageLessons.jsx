@@ -63,7 +63,7 @@ export default function ManageLessons() {
                     Manage Lessons{" "}
                   </p>{" "}
                   <p className="text-gray-700 font-medium leading-normal text-sm">
-                    {classProfile?.school_class.name} -{" "}
+                    {classProfile?.school_class?.name} -{" "}
                     {schoolProfile.school?.name}
                   </p>
                 </div>

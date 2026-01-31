@@ -146,7 +146,7 @@ function Login() {
         <form onSubmit={submitLogin} method="POST" className="space-y-3">
           <div>
             <Input
-              label={"Email/ID"}
+              label={"Email/SMID"}
               id={"email"}
               type={"text"}
               name={"email"}

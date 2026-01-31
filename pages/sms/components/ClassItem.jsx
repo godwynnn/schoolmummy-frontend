@@ -28,7 +28,7 @@ function ClassItem({ school, getSchool, school_class }) {
       onError: (err) => {
         toastMessage(
           "error",
-          err?.error || "An error occured. Try again later"
+          err?.error || "An error occured. Try again later",
         );
       },
     });
@@ -41,7 +41,7 @@ function ClassItem({ school, getSchool, school_class }) {
       key={school_class.id}
       className="flex justify-between items-center bg-white shadow p-4 rounded-lg"
     >
-      <span className="text-lg font-medium">{school_class.name}</span>
+      <span className="text-lg font-medium">{school_class?.name}</span>
       <IconButton
         aria-label="delete"
         color="error"

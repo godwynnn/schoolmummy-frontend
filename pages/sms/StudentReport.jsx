@@ -67,7 +67,7 @@ function StudentReport() {
       onSuccess: (response) => {
         setReport(
           response.reports?.find((r) => String(r.id) === String(reportId)) ||
-            false
+            false,
         );
       },
       onError: () => setReport(false),
@@ -121,7 +121,7 @@ function StudentReport() {
       }
 
       pdf.save(
-        `${studentProfile.user.first_name}-${studentProfile.user.last_name}-${report.school_class.name}-${report.academic_cycle.name}-report.pdf`
+        `${studentProfile.user.first_name}-${studentProfile.user.last_name}-${report.school_class?.name}-${report.academic_cycle.name}-report.pdf`,
       );
     } finally {
       element.classList.remove("pdf-mode");
@@ -183,7 +183,7 @@ function StudentReport() {
           <span className="font-semibold">
             {studentProfile.user.first_name} {studentProfile.user.last_name}
           </span>{" "}
-          – {report.school_class.name} – {report.academic_cycle?.name}{" "}
+          – {report.school_class?.name} – {report.academic_cycle?.name}{" "}
           {report.academic_cycle?.session?.name}
         </p>
       </div>
