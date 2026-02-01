@@ -36,21 +36,46 @@ function SchoolsList() {
     }, [])
 
 
-    const handleChange = (e) => {
-        e.preventDefault()
-        setFilterLoading(true)
+    const FetchQuery = async (value) => {
+        if (value <= 0) {
+            setFilteredQuery([])
+            setFilterLoading(false)
+            return []
+        }
 
-        setQuery(e.target.value)
-        submitRequest({
+        const res = await submitRequest({
             url: '/academy/all-schools',
             method: 'GET',
-            params: { limit: 6, offset: 0, 'q': e.target.value },
-            onSuccess: ((res) => {
-                // console.log(res)
-                setFilteredQuery(res?.profiles)
-                setFilterLoading(false)
-            })
+            params: { limit: 6, offset: 0, q: value }
         })
+
+        return res
+    }
+
+
+    const handleSubmit = async() => {
+        setQuery(Query);
+        // setSchools(filteredQuery)
+        const data = await FetchQuery(Query)
+        if (data?.status ==='success'){
+            setSchools(data?.profiles)
+            setFilteredQuery([])
+            setFilterLoading(false)
+        }
+    }
+
+
+    const handleChange = async(e) => {
+        e.preventDefault()
+        setFilterLoading(true)
+        setQuery(e.target.value)
+        const data = await FetchQuery(e.target.value)
+        if (data?.status ==='success'){
+            setFilteredQuery(data?.profiles)
+            setFilterLoading(false)
+        }
+
+
     }
 
 
@@ -116,11 +141,7 @@ function SchoolsList() {
                                     </button> */}
 
                                     <button
-                                        onClick={() => {
-                                            setQuery(Query);
-                                            setSchools(filteredQuery)
-                                            setFilteredQuery([]);
-                                        }}
+                                        onClick={handleSubmit}
                                         className="bg-primary max-sm:col-span-2 text-white bg-teal-500 px-8 py-3 rounded-lg font-bold hover:brightness-110 transition-all shadow-lg shadow-primary/20">
                                         Search
                                     </button>

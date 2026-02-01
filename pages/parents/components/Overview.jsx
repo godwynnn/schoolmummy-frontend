@@ -54,7 +54,7 @@ export default function Overview({ user, setModalStatus, setChildren }) {
     { title: "View Reports", to: "/parent/children/reports", Icon: TrendingUp, color: "blue" },
     {
       title: "Find School",
-      to: "/parent/schools/find",
+      to: "/schools",
       Icon: Search,
       color: "green",
     },
