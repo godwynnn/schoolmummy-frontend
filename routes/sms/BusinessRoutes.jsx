@@ -4,7 +4,6 @@ import Authenticator from "../../HOCS/Authenticator";
 import TeacherClassRoomLayout from "../../layouts/ClassroomLayout";
 
 import AdminSchoolHOC from "../../HOCS/AdminSchoolHOC";
-import ComingSoon from "../../pages/ComingSoon";
 import CompetitionComingSoon from "../../pages/competition/ComingSoon";
 import FeedbackForm from "../../pages/FeedbackForm";
 import Job from "../../pages/job/Job";
@@ -155,7 +154,6 @@ export default (
                 <Route path="add-student/:cid" element={<AddStudent />} />
                 <Route path="add-student" element={<AddStudent />} />
                 <Route path="profile" element={<AdminProfile />} />
-                <Route path="comingsoon" element={<ComingSoon />} />
                 <Route path="view/teacher/:cid/:id" element={<Teacher />} />
                 <Route path="class/:cid/:clid" element={<Class />} />
               </Route>
@@ -179,7 +177,6 @@ export default (
           <Route path="feedback" element={<FeedbackForm />} />
 
           {/* <Route path="classroom/chat/:sid/:cpid/:clid" element={<Chat />} /> */}
-          <Route path="comingsoon" element={<ComingSoon />} />
         </Route>
 
         {/* Competition */}

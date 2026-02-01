@@ -3,7 +3,7 @@ import { createTheme } from "@mui/material";
 export const customTheme = createTheme({
   typography: {
     fontFamily: [
-      "lexend", // your custom font
+      "inter", // your custom font
       "sans-serif",
     ].join(","),
   },

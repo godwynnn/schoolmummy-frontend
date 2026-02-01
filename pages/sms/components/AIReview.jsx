@@ -13,21 +13,21 @@ export default function AIReview({ studentProfile, reports }) {
   const [isProcessing, setIsProcessing] = useState(false);
   const [pdfMode, setPdfMode] = useState(false);
   const reviewRef = useRef(null);
-  const scores = reports.flatMap((report) =>
+  const scores = reports?.flatMap((report) =>
     report.scores.map((score) => ({
       subject: score.subject.name,
       score: score.total,
-      period: `${score.academic_cycle.name} ${score.academic_cycle.session.name}`
-    }))
+      period: `${score.academic_cycle.name} ${score.academic_cycle.session.name}`,
+    })),
   );
-  const [fetchingReview, setFetchingReview]= useState(false)
+  const [fetchingReview, setFetchingReview] = useState(false);
   const getAIReview = () => {
     if (!scores.length) return;
 
     submitRequest({
       url: "/ai/school-summarize-reports",
       method: "POST",
-      setIsLoading:setFetchingReview,
+      setIsLoading: setFetchingReview,
       data: {
         student_id: studentProfile.user.id,
         school_id: studentProfile.school.id,
@@ -93,7 +93,11 @@ export default function AIReview({ studentProfile, reports }) {
           <div className="relative p-4 max-w-2xl :bg-background-dark/80 border border-black/5 :border-white/10">
             <div className="flex justify-end gap-2">
               {scores.length >= 3 && (
-                <Button disabled={fetchingReview} onClick={getAIReview} text={"Refresh review"} />
+                <Button
+                  disabled={fetchingReview}
+                  onClick={getAIReview}
+                  text={"Refresh review"}
+                />
               )}
               {summary.comment && (
                 <Button
@@ -127,9 +131,7 @@ export default function AIReview({ studentProfile, reports }) {
                     {summary.metrics?.breakdown?.length > 0 && (
                       <div className="p-6">
                         <SubjectPerformanceBarChart
-                          data={
-                            summary.metrics?.breakdown || []
-                          }
+                          data={summary.metrics?.breakdown || []}
                           pdfMode={pdfMode}
                         />
                       </div>
@@ -162,10 +164,13 @@ export default function AIReview({ studentProfile, reports }) {
                     )}
                   </div>
                 ) : scores.length >= 3 ? (
-                  fetchingReview ? <CircularLoading /> :
-                  <div className="flex items-center justify-center p-2">
-                    <Button onClick={getAIReview} text={"Get review"} />
-                  </div>
+                  fetchingReview ? (
+                    <CircularLoading />
+                  ) : (
+                    <div className="flex items-center justify-center p-2">
+                      <Button onClick={getAIReview} text={"Get review"} />
+                    </div>
+                  )
                 ) : (
                   <p className="text-center text-sm p-4">
                     This student does not have enough data for AI Review

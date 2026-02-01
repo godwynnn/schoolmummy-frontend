@@ -9,9 +9,7 @@ function SelectedOptions({ options, setSelectedOptions, setOriginalOptions }) {
             key={option.value}
             className="border border-blue-600 px-2 py-1 rounded-md justify-between flex-row gap-1 items-center flex"
           >
-            <p className="font-lexend-regular text-sm text-blue-800 capitalize">
-              {option.title}
-            </p>
+            <p className="text-sm text-blue-800 capitalize">{option.title}</p>
             <div className=" cursor-pointer">
               <XMarkIcon
                 width={15}

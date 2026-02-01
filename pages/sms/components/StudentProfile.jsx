@@ -201,11 +201,8 @@ function StudentProfile({ studentProfile }) {
 
             <div className="mt-5">
               <p className="flex flex-col gap-2">
-                <span className="font-semibold"> SMID:</span>
-                <span className="lowercase">
-                  {" "}
-                  {studentProfile?.user.public_id}
-                </span>
+                <span className="font-semibold"> SIDN:</span>
+                <span className="lowercase"> {studentProfile?.sidn}</span>
               </p>
             </div>
 

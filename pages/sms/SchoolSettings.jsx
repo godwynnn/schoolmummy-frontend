@@ -62,6 +62,7 @@ export default function SchoolSettings() {
         <div className="p-4 space-y-3 text-sm">
           <InfoRow label="Name" value={school.name} />
           <InfoRow label="Motto" value={school.motto} />
+          <InfoRow label="Address" value={school.address} />
           <InfoRow label="Country" value={school.country} />
 
           <Button
@@ -114,7 +115,7 @@ export default function SchoolSettings() {
       ),
     },
     {
-      label: "Location",
+      label: "Geo-Location",
       value: "location",
       content: <SchoolLocation school={school} getSchool={getSchool} />,
     },

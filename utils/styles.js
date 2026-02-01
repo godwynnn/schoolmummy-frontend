@@ -1,3 +1,3 @@
 export const styles = {
-  fontFamily: "lexend",
+  fontFamily: "inter",
 };

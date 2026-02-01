@@ -48,7 +48,7 @@ export default function CustomHorizontalTab({
                     onClick={() => {
                       handleTabChange(tool.value);
                     }}
-                    className={`p-1 px-4 text-sm rounded-none hover:bg-gray-100 w-max ${
+                    className={`p-1 px-4 text-sm rounded-none hover:bg-gray-100 w-max whitespace-nowrap ${
                       activeTab === tool.value ? "text-teal-700" : ""
                     }`}
                   >

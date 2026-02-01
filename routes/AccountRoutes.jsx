@@ -10,7 +10,6 @@ import ChangePassword from "../pages/account/security/ChangePassword";
 import ProfileConfirmCode from "../pages/account/security/ProfileConfirmCode";
 import ProfileSetNewEmail from "../pages/account/security/ProfileSetNewEmail";
 import ProfileSetNewPassword from "../pages/account/security/ProfileSetNewPassword";
-import ComingSoon from "../pages/ComingSoon";
 import PageNotFound from "../pages/PageNotFound";
 
 const AccountRoutes = (
@@ -21,7 +20,6 @@ const AccountRoutes = (
       <Route path="billing" element={<Billing />} />
       <Route path="invoices/:invid" element={<Invoice />} />
       <Route path="profile">
-        <Route path="comingsoon" element={<ComingSoon />} />
         <Route path="edit" element={<EditProfile />} />
         <Route path="password/change" element={<ChangePassword />} />
         <Route path="upload-avatar" element={<UploadProfilePicture />} />

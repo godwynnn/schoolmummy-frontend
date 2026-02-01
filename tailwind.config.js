@@ -16,7 +16,7 @@ export default withMT({
     extend: {
       fontFamily: {
         sans: ["sans-serif"],
-        lexend: ["lexend"],
+        inter: ["inter"],
       },
       keyframes: {
         typing: {

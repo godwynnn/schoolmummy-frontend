@@ -10,7 +10,6 @@ import ChangePassword from "../pages/account/security/ChangePassword";
 import ProfileConfirmCode from "../pages/account/security/ProfileConfirmCode";
 import ProfileSetNewEmail from "../pages/account/security/ProfileSetNewEmail";
 import ProfileSetNewPassword from "../pages/account/security/ProfileSetNewPassword";
-import ComingSoon from "../pages/ComingSoon";
 import PageNotFound from "../pages/PageNotFound";
 
 const ProfileRoutes = (
@@ -29,7 +28,6 @@ const ProfileRoutes = (
       <Route path="confirm-code" element={<ProfileConfirmCode />} />
       <Route path="password/set" element={<ProfileSetNewPassword />} />
       <Route path="email/set" element={<ProfileSetNewEmail />} />
-      <Route path="comingsoon" element={<ComingSoon />} />
       <Route path="*" element={<PageNotFound />} />
     </Route>
   </Route>

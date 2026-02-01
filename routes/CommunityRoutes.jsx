@@ -1,6 +1,5 @@
 import { Route } from "react-router-dom";
 import Authenticator from "../HOCS/Authenticator";
-import ComingSoon from "../pages/ComingSoon";
 import PageNotFound from "../pages/PageNotFound";
 import Community from "../pages/community/Community";
 import Status from "../pages/community/Status";
@@ -29,7 +28,6 @@ const CommunityRoutes = (
     <Route path="hire" element={<HireTeachers />} />
     <Route path="my" element={<Authenticator element={<My />} />} />
     <Route path="me" element={<Authenticator element={<Me />} />} />
-    <Route path="comingsoon" element={<ComingSoon />} />
     <Route path="*" element={<PageNotFound />} />
   </Route>
 );
