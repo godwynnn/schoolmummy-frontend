@@ -39,7 +39,6 @@ export default function CustomVerticalTab({ title, tools, defaultTab }) {
   }, [tabFromUrl]);
 
   const handleTabChange = (value) => {
-    console.log(value);
     setActiveTab(value);
     navigate(`?tab=${value}`, { replace: false });
   };
@@ -81,24 +80,29 @@ export default function CustomVerticalTab({ title, tools, defaultTab }) {
       <div className="flex flex-col  overflow-hidden" ref={ref}>
         <div className="fixed" style={{ width: width }}>
           {/* ============================ HEADER ============================ */}
-          <div className="h-8 shrink-0 border-b border-gray-200 bg-white flex items-center justify-between px-3">
-            <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 justify-between h-8 shrink-0 px-3 border-b border-gray-200 bg-white ">
+            <p className="flex items-center gap-1 md:w-auto w-[90%]">
+              <span className="font-medium text-gray-500 capitalize text-sm flex items-center truncate text-truncate w-max max-w-[70%] md:w-auto">
+                {title}
+              </span>
+              <span className="font-medium text-gray-500 capitalize text-sm">{` / ${tools.find((tool) => tool.value == activeTab)?.label}`}</span>
+            </p>
+            <div>
               {isMenuOpen ? (
                 <span
                   onClick={() => setIsMenuOpen(false)}
-                  className="hover:bg-gray-200 cursor-pointer md:hidden h-7 bg-gray-200 flex items-center justify-center p-0 w-7 rounded-full"
+                  className="hover:bg-gray-200 cursor-pointer md:hidden h-7 flex items-center justify-center p-0 w-7 rounded-full"
                 >
                   <ChevronUp size={20} strokeWidth={3} />
                 </span>
               ) : (
                 <span
                   onClick={() => setIsMenuOpen(true)}
-                  className="hover:bg-gray-200 cursor-pointer md:hidden h-7 bg-gray-200 flex items-center justify-center p-0 w-7 rounded-full"
+                  className="hover:bg-gray-200 cursor-pointer md:hidden h-7 flex items-center justify-center p-0 w-7 rounded-full"
                 >
                   <ChevronDown size={20} strokeWidth={3} />
                 </span>
               )}
-              <p className="font-medium text-gray-500 truncate capitalize text-sm">{`${title} / ${activeTab}`}</p>
             </div>
           </div>
 
@@ -173,11 +177,11 @@ export default function CustomVerticalTab({ title, tools, defaultTab }) {
 
             {/* ============================ CONTENT ============================ */}
             <TabsBody className="flex-1 " animate={false}>
-              {tools.map(({ value, content }) => (
+              {tools.map(({ value, content, removePadding }) => (
                 <TabPanel
                   key={value}
                   value={value}
-                  className="h-[calc(100vh-6rem)] overflow-y-auto"
+                  className={`h-[calc(100vh-6rem)] overflow-y-auto ${removePadding ? "p-0" : ""} `}
                 >
                   {content}
                 </TabPanel>

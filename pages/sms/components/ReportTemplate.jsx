@@ -19,12 +19,15 @@ function ReportTemplate({ report, verify }) {
       setError(err.toString());
     }
   };
+  console.log(report.school?.branding.logo.file);
 
   useEffect(() => {
-    if (report.school?.logo) {
-      handleConvert(`${ENDPOINT + report.school?.logo}`).then((result) => {
-        setBase64(() => result);
-      });
+    if (report.school?.branding.logo.file) {
+      handleConvert(`${ENDPOINT + report.school?.branding.logo.file}`).then(
+        (result) => {
+          setBase64(() => result);
+        },
+      );
     }
   }, []);
 
@@ -114,7 +117,7 @@ function ReportTemplate({ report, verify }) {
             </div>
             <div className="w-[50%]">
               <p className="font-semibold">Class:</p>
-              <p className="font-18">{report.school_class.name}</p>
+              <p className="font-18">{report.school_class?.name}</p>
             </div>
             {/* <div className="w-[50%]">
               <p className="font-semibold">Student IDN: </p>
@@ -215,13 +218,15 @@ function ReportTemplate({ report, verify }) {
                 {!verify && (
                   <div className="flex items-end justify-end flex-col text-black">
                     <div className="flex items-center flex-col gap-2">
-                    <QRCode
-                      data={`https://schoolmummy.com/verify-report/${report?.id}`}
-                      size={120}
-                      fgColor="#000000"
-                      bgColor="#ffffff"
-                    />
-                      <p className="text-xs font-normal -mt-5">Scan to verify</p>
+                      <QRCode
+                        data={`https://schoolmummy.com/verify-report/${report?.id}`}
+                        size={120}
+                        fgColor="#000000"
+                        bgColor="#ffffff"
+                      />
+                      <p className="text-xs font-normal -mt-5">
+                        Scan to verify
+                      </p>
                     </div>
                   </div>
                 )}

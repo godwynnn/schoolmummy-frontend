@@ -14,6 +14,7 @@ import { usePWAInstall } from "../Hooks/useInstallPrompt";
 import GeneralLayout from "../layouts/GeneralLayout";
 import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import ChoosePlan from "../pages/account/billing/ChoosePlan";
+import ComingSoon from "../pages/ComingSoon";
 import OnboardNextStep from "../pages/OnboardNextStep";
 import PageNotFound from "../pages/PageNotFound";
 import Privacy from "../pages/Privacy";
@@ -107,6 +108,7 @@ function App() {
               {StudentRoutes}
               {TeacherRoutes}
               {ParentRoutes}
+              <Route path="comingsoon" element={<ComingSoon />} />
             </Route>
             <Route element={<GeneralLayout />}>
               <Route path="privacy" element={<Privacy />} />

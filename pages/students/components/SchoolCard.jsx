@@ -24,7 +24,7 @@ function SchoolCard({ profile }) {
           <div className="flex flex-col">
             <p className="font-medium leading-none">{profile.school.name}</p>
             <p className="text-gray-600 text-xs leading-none">
-              {profile.class_profile?.school_class.name}
+              {profile.class_profile?.school_class?.name}
             </p>
           </div>
         </div>

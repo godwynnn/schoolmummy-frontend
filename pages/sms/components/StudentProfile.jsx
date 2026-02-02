@@ -93,11 +93,17 @@ function StudentProfile({ studentProfile }) {
           </div>
           <div className="flex flex-wrap gap-5">
             <p className="font-semibold">Date of birth:</p>{" "}
-            <p> {new Date(studentProfile?.user?.date_of_birth).toLocaleDateString(undefined, {
-          year: "numeric",
-          month: "numeric",
-          day: "numeric",
-        })}</p>
+            <p>
+              {" "}
+              {new Date(studentProfile?.user?.date_of_birth).toLocaleDateString(
+                undefined,
+                {
+                  year: "numeric",
+                  month: "numeric",
+                  day: "numeric",
+                },
+              )}
+            </p>
           </div>
           {studentProfile.is_admin_created && (
             <div>
@@ -135,18 +141,18 @@ function StudentProfile({ studentProfile }) {
               <div>
                 <Button
                   onClick={() =>
-                  setModalStatus(() => ({
-                    isOpen: true,
-                    content: (
-                      <AssignStudentCampus
-                        studentSchoolProfile={studentProfile}
-                        school={school}
-                        getSchool={getSchool}
-                      />
-                    ),
-                    title: "Edit Student Profile",
-                  }))
-                }
+                    setModalStatus(() => ({
+                      isOpen: true,
+                      content: (
+                        <AssignStudentCampus
+                          studentSchoolProfile={studentProfile}
+                          school={school}
+                          getSchool={getSchool}
+                        />
+                      ),
+                      title: "Edit Student Profile",
+                    }))
+                  }
                   text={"Assign campus"}
                 />
               </div>
@@ -159,18 +165,18 @@ function StudentProfile({ studentProfile }) {
               <div>
                 <Button
                   onClick={() =>
-                  setModalStatus(() => ({
-                    isOpen: true,
-                    content: (
-                      <AssignStudentClass
-                        studentSchoolProfile={studentProfile}
-                        school={school}
-                        getSchool={getSchool}
-                      />
-                    ),
-                    title: "Edit Student Profile",
-                  }))
-                }
+                    setModalStatus(() => ({
+                      isOpen: true,
+                      content: (
+                        <AssignStudentClass
+                          studentSchoolProfile={studentProfile}
+                          school={school}
+                          getSchool={getSchool}
+                        />
+                      ),
+                      title: "Edit Student Profile",
+                    }))
+                  }
                   text={"Assign class"}
                 />
               </div>
@@ -181,7 +187,9 @@ function StudentProfile({ studentProfile }) {
         {studentProfile.is_admin_created && (
           <div className="border border-gray-100 rounded-3xl p-5 flex flex-col gap-3 capitalize mt-5 bg-gray-50">
             <div className="flex flex-row justify-between items-center border-b border-b-gray-200 pb-2">
-              <p className="font-semibold text-lg text-red-600">Security</p>{" "}
+              <p className="font-semibold text-lg text-red-600">
+                Security
+              </p>{" "}
             </div>
 
             <div className="">
@@ -199,7 +207,7 @@ function StudentProfile({ studentProfile }) {
             </div>
 
             {studentProfile?.user.email?.startsWith(
-              studentProfile?.user.username
+              studentProfile?.user.username,
             ) && (
               <div className="mt-5">
                 <p className="flex flex-col gap-2">

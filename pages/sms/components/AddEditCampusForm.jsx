@@ -1,26 +1,21 @@
 import { Checkbox } from "@mui/material";
 import { getData } from "country-list";
 import { useEffect, useState } from "react";
-import ReactCountryFlag from "react-country-flag";
 import Button from "../../../components/Button";
 import CustomSelect from "../../../components/CustomSelect";
 import Input from "../../../components/Input";
 
-function AddEditCampusForm({ school, setCampusForm, campusForm, campus, onSubmit }) {
+function AddEditCampusForm({
+  school,
+  setCampusForm,
+  campusForm,
+  campus,
+  onSubmit,
+}) {
   const countries = Object.entries(getData()).map(([code, country]) => ({
     value: country.name,
-    title: (
-      <span>
-        <ReactCountryFlag
-          countryCode={country.code}
-          svg
-          style={{ marginRight: 8 }}
-        />
-        {country.name}
-      </span>
-    ),
+    title: country.name,
   }));
-
 
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
   useEffect(() => {
@@ -65,12 +60,12 @@ function AddEditCampusForm({ school, setCampusForm, campusForm, campus, onSubmit
           <p className="text-gray-600 text-sm">
             Is this campus in the same country as school?
             <Checkbox
-            checked={campusForm?.school_country ? true : false}
+              checked={campusForm?.school_country ? true : false}
               onChange={(e) => {
                 setCampusForm((current) => ({
                   ...current,
                   school_country: e.target.checked ? true : false,
-                  country: e.target.checked ? school?.country : '',
+                  country: e.target.checked ? school?.country : "",
                 }));
               }}
             />

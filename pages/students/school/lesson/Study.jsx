@@ -12,11 +12,13 @@ export default function Study() {
   const { ref, width } = useResizeObserver();
   const [lessonId, setLessonId] = useState(null);
   const [lessons, setLessons] = useState(null);
-  const [studentClassProfile, setStudentClassProfile] = useState(studentSchoolProfile.class_profile);
+  const [studentClassProfile, setStudentClassProfile] = useState(
+    studentSchoolProfile.class_profile,
+  );
   const [lesson, setLesson] = useState(null);
   const { setIsLoading } = useLoadingContext();
   const [mobileOpen, setMobileOpen] = useState(false);
-  
+
   useEffect(() => {
     lessons && setLesson(lessons?.[0]);
   }, [lessons]);
@@ -42,7 +44,7 @@ export default function Study() {
   }, []);
 
   useEffect(() => {
-    if(lessonId) getLessons(lessonId);
+    if (lessonId) getLessons(lessonId);
   }, [lessonId]);
 
   return studentSchoolProfile != null ? (
@@ -51,11 +53,10 @@ export default function Study() {
         <section>
           <div>
             <div className="p-2 border-b border-gray-200">
-              <p className="text-gray-600 text-xs font-normal">
-                Study
-              </p>{" "}
+              <p className="text-gray-600 text-xs font-normal">Study</p>{" "}
               <p className="text-gray-700 font-medium leading-normal text-sm">
-                {studentSchoolProfile.class_profile.school_class.name} - {studentSchoolProfile.school?.name}
+                {studentSchoolProfile.class_profile.school_class?.name} -{" "}
+                {studentSchoolProfile.school?.name}
               </p>
             </div>
             <div className="border-b md:hidden  border-gray-200 flex flex-row items-center gap-2 p-2">

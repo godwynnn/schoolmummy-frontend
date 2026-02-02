@@ -27,17 +27,18 @@ export default function CustomHorizontalTab({
         <div className="">
           {/* ============================ HEADER ============================ */}
 
+          <div className="flex flex-wrap gap-4 justify-between border-b items-center border-b-gray-200 p-2 px-4">
+            <p className="text-lg font-semibold">{title}</p>
+            {rightContent && <div>{rightContent}</div>}
+          </div>
           {/* ============================ BODY ============================ */}
           <Tabs value={activeTab}>
             <div>
-              <div className="mb-5 flex flex-wrap gap-4 justify-between">
-                <p className="text-lg font-semibold mb-1">{title}</p>
-                {rightContent && <div>{rightContent}</div>}
-              </div>
               <TabsHeader
-                className="bg-transparent gap-1 w-full pb-2 px-0 rounded-none overflow-x-auto"
+                className="bg-transparent w-full p-0 h-10  border-b border-gray-200 rounded-0 rounded-none overflow-x-auto"
                 indicatorProps={{
-                  className: "bg-gray-200 shadow-none ",
+                  className:
+                    "rounded-none shadow-none border-b border-b-2 animation ",
                 }}
               >
                 {tools.map((tool) => (
@@ -47,7 +48,7 @@ export default function CustomHorizontalTab({
                     onClick={() => {
                       handleTabChange(tool.value);
                     }}
-                    className={`p-1 px-4 text-sm rounded-lg hover:bg-gray-100 w-max ${
+                    className={`p-1 px-4 text-sm rounded-none hover:bg-gray-100 w-max whitespace-nowrap ${
                       activeTab === tool.value ? "text-teal-700" : ""
                     }`}
                   >
@@ -57,9 +58,14 @@ export default function CustomHorizontalTab({
               </TabsHeader>
             </div>
 
-            <TabsBody className="mt-0 px-3">
+            <TabsBody className="mt-0 px-3" animate={false}>
               {tools.map((tool) => (
-                <TabPanel key={tool.value} value={tool.value} className="p-2">
+                <TabPanel
+                  key={tool.value}
+                  value={tool.value}
+                  className="p-2"
+                  animate={false}
+                >
                   {tool.content}
                 </TabPanel>
               ))}

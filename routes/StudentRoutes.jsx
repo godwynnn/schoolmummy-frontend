@@ -3,7 +3,6 @@ import Authenticator from "../HOCS/Authenticator";
 import StudentClassroomHOC from "../HOCS/StudentClassroomHOC";
 import StudentSchoolHOC from "../HOCS/StudentSchoolHOC";
 import ClassRoomLayout from "../layouts/StudentClassroomLayout";
-import ComingSoon from "../pages/ComingSoon";
 import FeedbackForm from "../pages/FeedbackForm";
 import PageNotFound from "../pages/PageNotFound";
 import Admission from "../pages/students/Admission";
@@ -76,7 +75,6 @@ const StudentRoutes = (
 
       <Route path="profile" element={<StudentProfile />} />
 
-      <Route path="comingsoon" element={<ComingSoon />} />
       <Route path="*" element={<PageNotFound />} />
     </Route>
     <Route
@@ -85,7 +83,6 @@ const StudentRoutes = (
     >
       <Route path="classroom/chat" element={<Chat />} />
 
-      <Route path="comingsoon" element={<ComingSoon />} />
       <Route path="*" element={<PageNotFound />} />
     </Route>
   </>

@@ -2,7 +2,6 @@ import { Route } from "react-router-dom";
 import Authenticator from "../HOCS/Authenticator";
 import TeacherSchoolHOC from "../HOCS/TeacherSchoolHOC";
 import ClassRoomLayout from "../layouts/StudentClassroomLayout";
-import ComingSoon from "../pages/ComingSoon";
 import FeedbackForm from "../pages/FeedbackForm";
 import PageNotFound from "../pages/PageNotFound";
 import Admission from "../pages/students/Admission";
@@ -95,7 +94,6 @@ export default (
       </Route> */}
 
       <Route path="feedback" element={<FeedbackForm />} />
-      <Route path="comingsoon" element={<ComingSoon />} />
       <Route path="*" element={<PageNotFound />} />
     </Route>
     <Route
@@ -104,7 +102,6 @@ export default (
     >
       <Route path="classroom/chat" element={<Chat />} />
 
-      <Route path="comingsoon" element={<ComingSoon />} />
       <Route path="*" element={<PageNotFound />} />
     </Route>
   </>

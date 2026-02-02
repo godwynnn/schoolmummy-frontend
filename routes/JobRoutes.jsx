@@ -1,6 +1,5 @@
 import { Route } from "react-router-dom";
 import Authenticator from "../HOCS/Authenticator";
-import ComingSoon from "../pages/ComingSoon";
 import PageNotFound from "../pages/PageNotFound";
 import Apply from "../pages/job/Apply";
 import CreateJob from "../pages/job/CreateJob";
@@ -31,7 +30,6 @@ const JobRoutes = (
     <Route path="teachers" element={<HireTeachers />} />
     <Route path="my" element={<Authenticator element={<My />} />} />
     <Route path="me" element={<Authenticator element={<Me />} />} />
-    <Route path="comingsoon" element={<ComingSoon />} />
     <Route path="*" element={<PageNotFound />} />
   </Route>
 );

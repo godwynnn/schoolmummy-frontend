@@ -1,6 +1,5 @@
 import { ChartColumn, School2 } from "lucide-react";
 import { useMemo } from "react";
-import CustomVerticalTab from "../../components/CustomVerticalTab";
 import Dashboard from "./Dashboard";
 import Schools from "./Schools";
 
@@ -21,14 +20,14 @@ export default function SMSMain() {
         content: <Schools />,
       },
     ],
-    []
+    [],
   );
 
   document.title = `School Management - SchoolMummy`;
 
-
- return (
-   <CustomVerticalTab tools={tools} title={"School Management"} defaultTab={'overview'} />
+  return (
+    <section className="p-2">
+      <Schools />
+    </section>
   );
-
 }

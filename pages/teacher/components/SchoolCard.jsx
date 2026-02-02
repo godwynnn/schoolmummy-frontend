@@ -22,12 +22,10 @@ function SchoolCard({ classProfile }) {
             )}
           </div>
           <div className="flex flex-col">
-            <p className="font-medium leading-none">
-              {classProfile.school.name}
-            </p>
-            <p className="text-xs leading-none">{classProfile?.campus?.name}</p>
-            <p className="text-gray-600 text-xs leading-none">
-              {classProfile?.school_class.name}
+            <p className="font-medium text-lg">{classProfile.school.name}</p>
+            <p className="text-sm font-medium">{classProfile?.campus?.name}</p>
+            <p className="text-gray-600 text-sm">
+              {classProfile?.school_class?.name}
             </p>
           </div>
         </div>

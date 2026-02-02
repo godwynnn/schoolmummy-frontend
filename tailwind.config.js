@@ -2,7 +2,7 @@ import withMT from "@material-tailwind/react/utils/withMT";
 import flowbite from "flowbite/plugin";
 
 export default withMT({
-  darkMode: 'class',
+  darkMode: "class",
   content: [
     "./components/**/*.{js,jsx,ts,tsx}",
     "./pages/**/*.{js,jsx,ts,tsx}",
@@ -16,7 +16,7 @@ export default withMT({
     extend: {
       fontFamily: {
         sans: ["sans-serif"],
-        poppins: ["Poppins"],
+        inter: ["inter"],
       },
       keyframes: {
         typing: {
@@ -34,7 +34,5 @@ export default withMT({
       },
     },
   },
-plugins: [
-  require("@tailwindcss/line-clamp"),
-  flowbite,
-]});
+  plugins: [require("@tailwindcss/line-clamp"), flowbite],
+});

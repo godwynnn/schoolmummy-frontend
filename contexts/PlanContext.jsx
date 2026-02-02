@@ -11,11 +11,10 @@ export const PlanContextProvider = ({ children }) => {
     GET({ url: "/account/plan" })
       .then((response) => {
         if (response.status == "success") {
-            setPlan(() => response.plan || {name:'free'});
-            // localStorage.setItem("plan", JSON.stringify(response.plan));
-          
+          setPlan(() => response.plan);
+          // localStorage.setItem("plan", JSON.stringify(response.plan));
         } else if (response.error) {
-          setPlan('');
+          setPlan("");
         }
       })
       .catch((error) => {

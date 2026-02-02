@@ -16,7 +16,7 @@ function ReportItem({ report, studentProfile }) {
           {studentProfile.user.first_name} {studentProfile.user.last_name}
         </p>
         <p className="text-sm text-gray-600">
-          {report.school_class.name} - {report.academic_cycle.name}{" "}
+          {report.school_class?.name} - {report.academic_cycle.name}{" "}
           {report.academic_cycle.session.name}
         </p>
         {/* <AccessAlarmIcon /> */}

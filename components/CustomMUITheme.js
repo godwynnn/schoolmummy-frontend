@@ -3,11 +3,11 @@ import { createTheme } from "@mui/material";
 export const customTheme = createTheme({
   typography: {
     fontFamily: [
-      "Poppins", // your custom font
+      "inter", // your custom font
       "sans-serif",
     ].join(","),
   },
-   palette: {
+  palette: {
     primary: {
       main: "#008080", // Teal
       light: "#33a0a0",
@@ -17,5 +17,5 @@ export const customTheme = createTheme({
     secondary: {
       main: "#000000", // optional orange secondary
     },
-  }
+  },
 });

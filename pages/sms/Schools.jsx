@@ -16,7 +16,7 @@ function Schools() {
 
   document.title = "Schools - SchoolMummy";
   return (
-    <div >
+    <div>
       <div>
         <span className="text-lg font-semibold">Schools</span>
       </div>
@@ -24,7 +24,7 @@ function Schools() {
         {schools != null ? (
           schools?.length > 0 ? (
             <div>
-              <div className="flex">
+              <div className="flex justify-end">
                 <Button
                   onClick={() =>
                     setModalStatus(() => ({

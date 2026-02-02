@@ -10,6 +10,7 @@ import toastMessage from "../../utils/toast";
 import Appearance from "./components/branding/Appearance";
 import Facilities from "./components/branding/Facilities";
 import Gallery from "./components/branding/Gallery";
+import Hero from "./components/branding/Hero";
 import Information from "./components/branding/Information";
 
 export default function Branding() {
@@ -75,6 +76,11 @@ export default function Branding() {
     },
 
     {
+      label: "Hero",
+      value: "hero",
+      content: <Hero setBranding={setBranding} branding={branding} />,
+    },
+    {
       label: "Facilities",
       value: "facilities",
       content: <Facilities branding={branding} />,
@@ -97,7 +103,7 @@ export default function Branding() {
           <Link
             target="_blank"
             to={`/s/${school.slug}`}
-            className="px-4 flex items-center justify-center hover:bg-teal-50 gap-2 font-medium rounded-full border-1 text-sm border-teal-600 text-teal-600 py-1"
+            className="px-4 flex items-center justify-center hover:bg-teal-50 gap-2 font-medium rounded-lg text-sm text-teal-600 py-1"
           >
             <ArrowUpRightFromSquareIcon size={15} />
             View website{" "}

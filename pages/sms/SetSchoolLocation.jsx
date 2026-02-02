@@ -1,27 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import { useGeolocated } from "react-geolocated";
-import { useNavigate, useParams } from "react-router-dom";
+import toast from "react-hot-toast";
 import Button from "../../components/Button";
 import InfoCard from "../../components/InfoCard";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
-import { useSchoolsContext } from "../../contexts/sms/schools/schoolsContext";
 import { GEOAPIFY_KEY } from "../../utils/env";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 
-function SetSchoolLocation() {
+function SetSchoolLocation({ school, getSchool }) {
   const { setModalStatus } = useModalContext();
-  const params = useParams();
-  const schoolId = params.sid;
-  const { setSchools } = useSchoolsContext();
-  const [isMobile, setIsMobile] = useState(false);
-  document.title = `Update School Location - SchoolMummy`;
+  const [isMobile, setIsMobile] = useState(null);
 
   useEffect(() => {
     const userAgent = navigator.userAgent;
     if (/android/i.test(userAgent) || /iPhone|iPad|iPod/i.test(userAgent)) {
       setIsMobile(true);
+    } else {
+      setIsMobile(false);
     }
   }, []);
 
@@ -29,7 +26,7 @@ function SetSchoolLocation() {
     longitude: "",
     latitude: "",
     address: "",
-    school_id: schoolId,
+    school_id: school.id,
   });
 
   const { coords, getPosition } = useGeolocated({
@@ -43,33 +40,35 @@ function SetSchoolLocation() {
 
   // Prompt mobile users to grant location permission
   useEffect(() => {
+    if (isMobile == null) return;
     if (!isMobile) {
-      setModalStatus(() => ({
-        onAccept: getPosition,
-        isOpen: true,
-        title:
-          "Important Notice: Location Permission Requirement for Clock In/Out",
-        content: (
-          <div>
-            <p>
-              To ensure accurate and secure location-based{" "}
-              <strong>clock in and clock out</strong> for students and staff,
-              please <strong>grant location permission</strong>.
-            </p>
-            <div className="mt-5 text-center">
-              <Button
-                text={"Grant Permission"}
-                onClick={() => {
-                  setModalStatus(() => ({ isOpen: false }));
-                  getPosition();
-                }}
-              />
-            </div>
-          </div>
-        ),
-        status: "danger",
-      }));
-    }
+      toast.error("This action can only be performed on Mobile phones");
+      // setModalStatus(() => ({
+      //   onAccept: getPosition,
+      //   isOpen: true,
+      //   title:
+      //     "Important Notice: Location Permission Requirement for Clock In/Out",
+      //   content: (
+      //     <div>
+      //       <p>
+      //         To ensure accurate and secure location-based{" "}
+      //         <strong>clock in and clock out</strong> for students and staff,
+      //         please <strong>grant location permission</strong>.
+      //       </p>
+      //       <div className="mt-5 text-center">
+      //         <Button
+      //           text={"Grant Permission"}
+      //           onClick={() => {
+      //             setModalStatus(() => ({ isOpen: false }));
+      //             getPosition();
+      //           }}
+      //         />
+      //       </div>
+      //     </div>
+      //   ),
+      //   status: "danger",
+      // }));
+    } else getPosition();
   }, [isMobile]);
 
   // Update longitude/latitude
@@ -108,80 +107,63 @@ function SetSchoolLocation() {
     }
   };
 
-  const navigate = useNavigate();
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
   const { isLoading, setIsLoading } = useLoadingContext();
 
   // Disable button if any field empty
   useEffect(() => {
     const emptyFields = Object.values(setSchoolLocationForm).some(
-      (value) => !value
+      (value) => !value,
     );
     setSubmitBtnStatus(emptyFields);
   }, [setSchoolLocationForm]);
 
   const submitsetSchoolLocationForm = (e) => {
     e.preventDefault();
-    setIsLoading(true);
-
     submitRequest({
       url: "/academy/schools",
       method: "PUT",
       data: setSchoolLocationForm,
+      setIsLoading,
       onSuccess: (response) => {
-        setIsLoading(false);
-        toastMessage("success", "School Location updated successfully");
-        setSchools(() => response.profiles);
-        navigate(`/sms/schools/${schoolId}`);
+        toast.success("School Location updated successfully");
+        getSchool();
+        setModalStatus(false);
       },
-      onError: (error) => {
-        setIsLoading(false);
-        toastMessage("error", error);
+      onError: (res) => {
+        toast.error(res.error);
       },
     });
   };
 
-  return (
-    <section className="md:p-3 p-2">
-      <div className="mt-10">
-        <div className="flex items-center flex-col">
-          <div className="border-gray-300 border p-10 rounded-2xl md:w-lg text-center">
-            <p className="text-2xl font-semibold mt-5">Set School Location</p>
+  return isMobile ? (
+    <>
+      {setSchoolLocationForm.address && (
+        <p className="text-sm text-gray-700 mt-10">
+          Address:{" "}
+          <span className="px-2 p-1 bg-green-50 rounded-lg">
+            {setSchoolLocationForm.address}
+          </span>
+        </p>
+      )}
 
-            {isMobile ? (
-              <>
-                {setSchoolLocationForm.address && (
-                  <p className="text-sm text-gray-700 mt-10">
-                    Address:{" "}
-                    <span className="px-2 p-1 bg-green-50 rounded-lg">
-                      {setSchoolLocationForm.address}
-                    </span>
-                  </p>
-                )}
-
-                <div className="mt-4 p-3">
-                  <form onSubmit={submitsetSchoolLocationForm}>
-                    <p className="mt-10 text-center">
-                      <Button
-                        disabled={submitBtnDisabled}
-                        text={"Submit"}
-                        name="register"
-                        value="Register"
-                      />
-                    </p>
-                  </form>
-                </div>
-              </>
-            ) : (
-              <InfoCard
-                status={"info"}
-                message={"Location setting is only available on mobile devices."}
-              />
-            )}
-          </div>
-        </div>
+      <div className="mt-4 p-3">
+        <form onSubmit={submitsetSchoolLocationForm}>
+          <p className="mt-10 text-center">
+            <Button
+              disabled={submitBtnDisabled || isLoading}
+              isLoading={isLoading}
+              text={"Submit"}
+            />
+          </p>
+        </form>
       </div>
-    </section>
+    </>
+  ) : (
+    <InfoCard
+      status={"info"}
+      message={"Location setting is only available on mobile devices."}
+    />
   );
 }
 

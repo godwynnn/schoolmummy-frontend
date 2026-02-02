@@ -6,7 +6,6 @@ import DivisionGame from "../components/games/basic/DivisionGame";
 import MultiplicationGame from "../components/games/basic/MultiplicationGame";
 import SubtractionGame from "../components/games/basic/SubtractionGame";
 import GameLayout from "../layouts/GameLayout";
-import ComingSoon from "../pages/ComingSoon";
 import PageNotFound from "../pages/PageNotFound";
 import Basic from "../pages/games/Basic";
 import GameSettings from "../pages/games/GameSettings";
@@ -27,7 +26,6 @@ const GameRoutes = (
     <Route path="basic/multiplication" element={<MultiplicationGame />} />
     <Route path="basic/division" element={<DivisionGame />} />
     <Route path="settings" element={<GameSettings />} />
-    <Route path="comingsoon" element={<ComingSoon />} />
     <Route path="*" element={<PageNotFound />} />
   </Route>
 );

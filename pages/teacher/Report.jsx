@@ -20,9 +20,8 @@ function Report() {
   const reportId = params.id;
   const studentId = params.stid;
   const [studentProfile, setStudentProfile] = useState(null);
-  const [isProcessing, setIsProcessing] = useState(false)
+  const [isProcessing, setIsProcessing] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
-
 
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
   const { setIsLoading } = useLoadingContext();
@@ -64,62 +63,62 @@ function Report() {
         if (res.status == "success") {
           setReport(
             res.reports?.find((r) => String(r.id) === String(reportId)) ||
-              false
+              false,
           );
         }
       },
     });
   };
 
-    const downloadPDF = async () => {
-      const element = reportRef.current;
-      if (!element) return;
-  
-      try {
-        setIsExporting(true);
-  
-        // Apply PDF-only layout constraint
-        element.classList.add("pdf-mode");
-  
-        const canvas = await html2canvas(element, {
-          scale: 3,
-          useCORS: true,
-          backgroundColor: "#ffffff",
-        });
-  
-        const imgData = canvas.toDataURL("image/png");
-        const pdf = new jsPDF("p", "px", "a4");
-  
-        const pdfWidth = pdf.internal.pageSize.getWidth();
-        const pdfHeight = pdf.internal.pageSize.getHeight();
-  
-        const imgWidth = pdfWidth;
-        const imgHeight = (canvas.height * imgWidth) / canvas.width;
-  
-        let heightLeft = imgHeight;
-        let position = 0;
-  
-        // First page
+  const downloadPDF = async () => {
+    const element = reportRef.current;
+    if (!element) return;
+
+    try {
+      setIsExporting(true);
+
+      // Apply PDF-only layout constraint
+      element.classList.add("pdf-mode");
+
+      const canvas = await html2canvas(element, {
+        scale: 3,
+        useCORS: true,
+        backgroundColor: "#ffffff",
+      });
+
+      const imgData = canvas.toDataURL("image/png");
+      const pdf = new jsPDF("p", "px", "a4");
+
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = pdf.internal.pageSize.getHeight();
+
+      const imgWidth = pdfWidth;
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+      let heightLeft = imgHeight;
+      let position = 0;
+
+      // First page
+      pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+      heightLeft -= pdfHeight;
+
+      // Remaining pages
+      while (heightLeft > 0) {
+        position -= pdfHeight;
+        pdf.addPage();
         pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
         heightLeft -= pdfHeight;
-  
-        // Remaining pages
-        while (heightLeft > 0) {
-          position -= pdfHeight;
-          pdf.addPage();
-          pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
-          heightLeft -= pdfHeight;
-        }
-  
-        pdf.save(
-          `${studentProfile.user.first_name}-${studentProfile.user.last_name}-${report.school_class.name}-${report.academic_cycle.name}-report.pdf`
-        );
-      } finally {
-        element.classList.remove("pdf-mode");
-        setIsExporting(false);
       }
-    };
-  
+
+      pdf.save(
+        `${studentProfile.user.first_name}-${studentProfile.user.last_name}-${report.school_class?.name}-${report.academic_cycle.name}-report.pdf`,
+      );
+    } finally {
+      element.classList.remove("pdf-mode");
+      setIsExporting(false);
+    }
+  };
+
   useEffect(() => {
     if (classProfile) getStudent();
   }, [classProfile]);
@@ -129,8 +128,6 @@ function Report() {
   }, [studentProfile]);
 
   const reportRef = useRef(null);
-
-
 
   const tools = useMemo(
     () => [
@@ -149,13 +146,16 @@ function Report() {
                 disabled={isExporting}
               />
             </div>
-  
+
             <div
               ref={reportRef}
               className="bg-white w-full max-w-[900px] mx-auto"
             >
               {report.scores?.length ? (
-                <ReportTemplate report={report} studentProfile={studentProfile} />
+                <ReportTemplate
+                  report={report}
+                  studentProfile={studentProfile}
+                />
               ) : (
                 <p>No report found</p>
               )}
@@ -175,11 +175,12 @@ function Report() {
           <CircularLoading />
         ),
       },
-    ],[report])
+    ],
+    [report],
+  );
 
   return (
-    <CustomVerticalTab tools={tools}  defaultTab={'preview'} title={'Report'} />
-    
+    <CustomVerticalTab tools={tools} defaultTab={"preview"} title={"Report"} />
   );
 }
 
