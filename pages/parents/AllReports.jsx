@@ -30,7 +30,7 @@ function AllReports() {
             }
         })
     }, [])
-    // console.log(childrenReports)
+    console.log(childrenReports)
 
 
     return (
@@ -55,15 +55,15 @@ function AllReports() {
                                             {/* <div className="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-12 w-12 border-2 border-primary/10" data-alt="Profile photo of Sofia, an English student" ></div> */}
                                             <div className="flex flex-col justify-center">
                                                 <p className="text-teal-500 text-base font-semibold leading-normal line-clamp-1">
-                                                    {val?.academic_cycle?.name}{" "}
+                                                    {val?.user?.first_name}'s ({val?.academic_cycle?.name}{" "}
                                                     {val?.academic_cycle?.session?.start_year}/
-                                                    {val?.academic_cycle?.session?.end_year}
+                                                    {val?.academic_cycle?.session?.end_year})
                                                 </p>
-                                                <p className="text-[#50958a] text-sm font-normal leading-normal">Released • {formatDateTime(val?.created_at)}</p>
+                                                <p className="text-[#50958a] text-sm font-normal leading-normal">Released • {formatDateTime(val?.generated_at)}</p>
                                             </div>
                                         </div>
                                         <div className="shrink-0 cursor-pointer">
-                                            <span className=" hover:text-teal-900  text-teal-400 px-3  py-1 rounded-full text-xs font-bold uppercase tracking-wider"> <Eye />
+                                            <span className=" hover:text-teal-900  text-teal-400 px-3 max-sm:p-0 rounded-full  font-bold "> <Eye />
                                             </span>
 
                                         </div>

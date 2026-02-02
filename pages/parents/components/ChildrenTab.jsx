@@ -8,6 +8,7 @@ import AddChild from './AddChild'
 import Button from '../../../components/Button'
 
 function ChildrenTab({ children, setModalStatus, setChildren }) {
+
   return (
     <>
       <section className="flex flex-col gap-6">
@@ -28,7 +29,7 @@ function ChildrenTab({ children, setModalStatus, setChildren }) {
           <div className='grid md:grid-cols-2 max-sm:grid-cols-1 gap-5'>
 
 
-            <Link to={`/parent/schools/find`}
+            <Link to={`/schools`}
               className=" w-full py-0 h-9 flex items-center justify-center gap-2 rounded-lg col-span-1  px-6 border-2 border-teal-500 bg-white text-teal-500 text-sm font-bold hover:bg-teal-500 hover:text-white transition-all"
             >
               <span className="material-symbols-outlined text-sm"><Search /></span>
