@@ -11,7 +11,7 @@ import { useModalContext } from '../../../contexts/ModalContext'
 import { formatDateTime } from '../../../utils/DateTimeFormat'
 
 function ChildReport({ report }) {
-    // console.log(report)
+    console.log(report)
     const { setModalStatus } = useModalContext()
 
     return (
@@ -19,7 +19,7 @@ function ChildReport({ report }) {
             <header className="sticky top-0 z-10 bg-white/80 backdrop-blur-md border-b border-slate-200 px-8 py-5 flex max-sm:flex-col space-y-4 justify-between">
                 <div>
                     <h1 className="text-2xl max-sm:text-lg font-bold text-slate-900">Academic Performance</h1>
-                    <p className="text-sm text-slate-500">{report?.admission_status?.student_school?.school?.name || 'no School yet'}: class- {report?.admission_status?.student_school_class?.school_class?.name || 'Not Assigned'}</p>
+                    <p className="text-sm text-slate-500">{report?.admission_status?.student_school?.school?.name || 'no School yet'}: class- {report?.admission_status?.student_school?.class_profile?.school_class?.name || 'Not Assigned'}</p>
                 </div>
                 <div className="flex items-center gap-4">
                     {/* <button className="bg-teal-700 text-white px-5 py-2.5 rounded-lg font-semibold text-sm max-sm:text-xs flex items-center gap-2 hover:bg-primary-hover transition-colors shadow-sm shadow-teal-100">

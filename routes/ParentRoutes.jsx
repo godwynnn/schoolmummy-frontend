@@ -16,9 +16,9 @@ export const ParentRoutes = (
     
   </Route>
 
-  <Route path="schools">
+  {/* <Route path="schools">
       <Route index element={<SchoolsList />} />
-      {/* <Route path="school/:sid" element={<SchoolDetail />} /> */}
-    </Route>
+      <Route path="school/:sid" element={<SchoolDetail />} />
+    </Route> */}
     </>
 );

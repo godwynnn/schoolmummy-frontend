@@ -16,7 +16,7 @@ import { Link } from 'react-router-dom'
 import Button from '../../../components/Button'
 function ParentRequestProfile({ data, RejectRequest, ApproveRequest }) {
     
-    console.log(data)
+    // console.log(data)
     return (
         <>
             <main className="flex-grow py-8 px-6">
@@ -42,11 +42,11 @@ function ParentRequestProfile({ data, RejectRequest, ApproveRequest }) {
                                 <div className="w-full space-y-3 pt-4 border-t border-gray-100 dark:border-gray-800">
                                     <div className="flex justify-between items-center">
                                         <span className="text-sm text-teal-300 dark:text-gray-400">Current Grade</span>
-                                        <span className="text-sm font-semibold text-teal-500">{data?.school_class?.name || 'Not Assigned'}</span>
+                                        <span className="text-sm font-semibold text-teal-500">{data?.student_school?.school_class?.name || 'Not Assigned'}</span>
                                     </div>
                                     <div className="flex justify-between items-center">
                                         <span className="text-sm text-teal-300 dark:text-gray-400">Student ID</span>
-                                        <span className="text-sm font-semibold text-teal-500">{data?.child?.public_id}</span>
+                                        <span className="text-sm font-semibold text-teal-500">{data?.student_school?.sidn}</span>
                                     </div>
                                 </div>
                             </div>

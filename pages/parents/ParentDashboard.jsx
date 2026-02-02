@@ -14,7 +14,7 @@ import CircularLoading from '../../components/CircularLoading'
 import CustomVerticalTab from '../../components/CustomVerticalTab'
 
 import { UserPlus2 } from 'lucide-react'
-import { GraduationCap } from 'lucide-react'
+import { GraduationCap,DoorOpen } from 'lucide-react'
 import { TrendingUp } from 'lucide-react'
 import { ChevronRight } from 'lucide-react'
 import { UserPlus } from 'lucide-react'
@@ -23,6 +23,7 @@ import { Globe } from 'lucide-react'
 import Overview from './components/Overview'
 import ChildrenTab from './components/ChildrenTab'
 import { useUserContext } from "../../contexts/UserContext";
+import RequestSchoolChildAccess from '../school/RequestSchoolChildAccess'
 
 
 export default function ParentDashboard() {
@@ -62,6 +63,13 @@ export default function ParentDashboard() {
         value: "your_kids",
         icon: GraduationCap,
         content: <ChildrenTab  children={children} setModalStatus={setModalStatus} setChildren={setChildren}/>,
+     
+      },
+      {
+        label: "Request Access",
+        value: "Request_access",
+        icon: DoorOpen,
+        content: <RequestSchoolChildAccess  children={children} />,
      
       },
 

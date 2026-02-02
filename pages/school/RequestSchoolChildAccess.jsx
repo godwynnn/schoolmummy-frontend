@@ -11,7 +11,8 @@ import CustomSelect from '../../components/CustomSelect'
 import toastMessage from '../../utils/toast'
 
 
-function RequestSchoolChildAccess() {
+function RequestSchoolChildAccess({children}) {
+    console.log(children)
     const { sid } = useParams()
     const [school, setSchool] = useState(null);
     const [Loading, setLoading] = useState(true)
@@ -19,32 +20,32 @@ function RequestSchoolChildAccess() {
     const [Form, setForm] = useState({
             child_id: "",
             reason: '',
-            school:sid,
-            school_class:''
+            // school:sid,
+            // school_class:''
     
         });
 
     // console.log(sid)
 
-    useEffect(() => {
-        setLoading(true)
-        submitRequest({
-            url: `/academy/school`,
-            method: "GET",
-            params: { school_id: sid },
+    // useEffect(() => {
+    //     setLoading(true)
+    //     submitRequest({
+    //         url: `/academy/school`,
+    //         method: "GET",
+    //         params: { school_id: sid },
 
-            onSuccess: (res) => {
-                if (res.status == "success") {
-                    setSchool(res.data);
-                    setLoading(false)
-                } else setSchool(null);
-            },
-            onError: (res) => {
-                setSchool(null);
-                setLoading(false)
-            },
-        });
-    }, []);
+    //         onSuccess: (res) => {
+    //             if (res.status == "success") {
+    //                 setSchool(res.data);
+    //                 setLoading(false)
+    //             } else setSchool(null);
+    //         },
+    //         onError: (res) => {
+    //             setSchool(null);
+    //             setLoading(false)
+    //         },
+    //     });
+    // }, []);
     // console.log(school)
 
     const HandleSubmit=(e)=>{
@@ -56,7 +57,7 @@ function RequestSchoolChildAccess() {
             method:'POST',
             data:Form,
             onSuccess:(res)=>{
-                // console.log(res)
+                console.log(res)
                 toastMessage('success',res.message)
                 setSubmitLoading(false)
             },
@@ -72,7 +73,7 @@ function RequestSchoolChildAccess() {
 
     return (
         <>
-            {!Loading ?
+            {/* {!Loading ? */}
                 <main className="flex-1 flex flex-col items-center justify-center px-4 py-10">
                     <div className="max-w-[480px] w-full flex flex-col items-center">
                         {/* <!-- Headline Section --> */}
@@ -107,8 +108,12 @@ function RequestSchoolChildAccess() {
                                     <label className="text-teal-700 text-sm font-semibold leading-normal">Last Name</label>
                                     <Input label={'Last Name'} className="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-lg text-background-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-primary border border-primary/20 bg-background-light dark:bg-white/5 h-14 placeholder:text-background-dark/30 dark:placeholder:text-white/30 p-[15px] text-base font-normal transition-all" placeholder="e.g. Doe" type="text" />
                                 </div> */}
+
+
                                 {/* <!-- Class Dropdown Field --> */}
-                                <div className="flex flex-col gap-2">
+
+
+                                {/* <div className="flex flex-col gap-2">
                                     <label className="text-teal-700 text-sm font-semibold leading-normal">Current Class</label>
                                     <div className="relative">
                                         <CustomSelect
@@ -120,7 +125,7 @@ function RequestSchoolChildAccess() {
                                         />
                                         
                                     </div>
-                                </div>
+                                </div> */}
 
 
 
@@ -162,15 +167,18 @@ function RequestSchoolChildAccess() {
                             </form>
                         </div>
                         {/* <!-- Footer Help Text --> */}
-                        <div className="mt-8 text-center flex items-center gap-2 text-background-dark/40 dark:text-white/40 text-xs">
+                        {/* <div className="mt-8 text-center flex items-center gap-2 text-background-dark/40 dark:text-white/40 text-xs">
                             <span className="material-symbols-outlined text-base"><Lock /></span>
                             <span>Your data is encrypted and secure</span>
-                        </div>
+                        </div> */}
                     </div>
                 </main>
-                :
+
+
+                
+                {/* :
                 <CircularLoading />
-            }
+            } */}
 
         </>
     )

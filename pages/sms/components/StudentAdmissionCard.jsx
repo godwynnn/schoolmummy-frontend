@@ -61,8 +61,9 @@ function StudentAdmissionCard({ students, setStudents }) {
 
                 {/* <!-- Card --> */}
                 {students?.map((student) => {
-
-                    return (<div key={student?.id} className="group flex flex-col bg-white dark:bg-gray-800 rounded-xl border border-[#dbe6e6] dark:border-gray-700 overflow-hidden hover:shadow-xl transition-all duration-300">
+                    console.log(student)
+                    return (
+                    <div key={student?.id} className="group flex flex-col bg-white dark:bg-gray-800 rounded-xl border border-[#dbe6e6] dark:border-gray-700 overflow-hidden hover:shadow-xl transition-all duration-300">
                         <div className="p-6">
                             <div className="flex items-start justify-between mb-4">
                                 <div className="flex items-center gap-4">

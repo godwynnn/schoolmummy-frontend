@@ -38,7 +38,7 @@ function AdmissionRequests({ school }) {
 
         })
     }, [status,filterClass])
-    console.log(school)
+    // console.log(students)
 
     const TotalPending = students?.filter((student) => {
         return student?.status === 'pending'

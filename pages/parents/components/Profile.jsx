@@ -20,7 +20,7 @@ import ReportTemplate from '../../../components/ReportTemplate'
 function Profile({ data }) {
     const { setModalStatus } = useModalContext()
 
-    // console.log(data)
+    console.log(data)
 
 
 
@@ -44,7 +44,7 @@ function Profile({ data }) {
                                 <div className="w-full space-y-3 pt-4 border-t border-gray-100 dark:border-gray-800">
                                     <div className="flex justify-between items-center">
                                         <span className="text-sm text-teal-300 dark:text-gray-400">Current Grade</span>
-                                        <span className="text-sm font-semibold text-teal-500">{data?.admission_status?.student_school_class?.school_class?.name || 'Not Assigned'}</span>
+                                        <span className="text-sm font-semibold text-teal-500">{data?.admission_status?.student_school?.class_profile?.school_class?.name || 'Not Assigned'}</span>
                                     </div>
                                     <div className="flex justify-between items-center">
                                         <span className="text-sm text-teal-300 dark:text-gray-400">Student ID</span>
@@ -70,7 +70,7 @@ function Profile({ data }) {
                                         </div>
                                         <div>
                                             <p className="text-xs text-teal-300">Classroom</p>
-                                            <p className="text-sm font-bold text-teal-500">{data?.admission_status?.student_school_class?.school_class?.name || 'Not Assigned'}</p>
+                                            <p className="text-sm font-bold text-teal-500">{data?.admission_status?.student_school?.class_profile?.school_class?.name || 'Not Assigned'}</p>
                                         </div>
                                     </div>
                                 </div>

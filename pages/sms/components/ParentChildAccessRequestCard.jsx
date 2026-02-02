@@ -100,11 +100,11 @@ function ParentChildAccessRequestCard({ requests, setRequests }) {
                         <div className="space-y-3 py-4 border-y border-gray-50 dark:border-gray-700">
                             <div className="flex justify-between items-center text-sm">
                                 <span className="text-[#618989] dark:text-gray-400 font-medium">Current Grade</span>
-                                <span className="text-[#111818] dark:text-white font-bold">{request?.school_class?.name || 'Not Assigned'}</span>
+                                <span className="text-[#111818] dark:text-white font-bold">{request?.student_school?.school_class?.name || 'Not Assigned'}</span>
                             </div>
                             <div className="flex justify-between items-center text-sm">
                                 <span className="text-[#618989] dark:text-gray-400 font-medium">Current School</span>
-                                <span className="text-[#111818] dark:text-white font-bold">{request?.school?.name || 'Not Assigned'}</span>
+                                <span className="text-[#111818] dark:text-white font-bold">{request?.student_school?.school?.name || 'Not Assigned'}</span>
                             </div>
                             <div className="flex justify-between items-center text-sm">
                                 <span className="text-[#618989] dark:text-gray-400 font-medium"> Requested</span>
