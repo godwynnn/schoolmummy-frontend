@@ -1,5 +1,6 @@
 import { XMarkIcon } from "@heroicons/react/20/solid";
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
@@ -10,7 +11,6 @@ import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
-import toastMessage from "../../../utils/toast";
 import AssignCampus from "../AssignCampus";
 import AssignClass from "../AssignClass";
 import AssignSubject from "../AssignSubject";
@@ -33,10 +33,11 @@ function TeacherProfile({
   const { setModalStatus } = useModalContext();
   const navigate = useNavigate();
 
+  console.log(teacherSchoolProfile);
   useEffect(() => {
     if (teacherSchoolProfile) {
       setSchoolCampusProfiles(
-        (current) => teacherSchoolProfile.teacher_campus_profiles
+        (current) => teacherSchoolProfile.teacher_campus_profiles,
       );
     }
   }, [teacherSchoolProfile]);
@@ -52,7 +53,7 @@ function TeacherProfile({
   useEffect(() => {
     if (teacherCampusProfiles) {
       setTeacherAdminCampuses((_) =>
-        teacherCampusProfiles.filter((campus) => campus.is_admin)
+        teacherCampusProfiles.filter((campus) => campus.is_admin),
       );
     }
   }, [teacherCampusProfiles]);
@@ -65,21 +66,16 @@ function TeacherProfile({
       method: "DELETE",
       setIsLoading,
       onSuccess: (response) => {
-        setIsLoading(() => false);
         if (response["status"] == "success") {
-          setSnackBarContext(() => ({
-            isOpen: true,
-            message: "Teacher removed",
-          }));
+          toast.success("Teacher removed");
           getSchool();
           navigate(`/sms/schools/${school.id}`);
-        } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
+        } else if (response["error"]) {
+          toast.error(response["error"]);
         }
       },
-      onError: (error) => {
-        toastMessage("error", error);
-        setIsLoading(() => false);
+      onError: (res) => {
+        toast.error(res.error || "An error occured. Try again later");
       },
     });
   };
@@ -201,8 +197,9 @@ function TeacherProfile({
                     ? [
                         ...new Set(
                           teacherSchoolProfile.teacher_class_profiles.map(
-                            (class_profile) => class_profile?.school_class?.name
-                          )
+                            (class_profile) =>
+                              class_profile?.school_class?.name,
+                          ),
                         ),
                       ].join(", ")
                     : "Not assigned"}
@@ -218,7 +215,7 @@ function TeacherProfile({
                         <AssignClass
                           teacherSchoolProfile={teacherSchoolProfile}
                           school={school}
-                          getSchool={getSchool}
+                          getTeacherSchoolProfile={getTeacherSchoolProfile}
                         />
                       ),
                       title: "Assign Class",
@@ -252,7 +249,7 @@ function TeacherProfile({
                           <AssignSubject
                             teacherSchoolProfile={teacherSchoolProfile}
                             school={school}
-                            getSchool={getSchool}
+                            getTeacherSchoolProfile={getTeacherSchoolProfile}
                           />
                         ),
                         title: "Assign Subject",

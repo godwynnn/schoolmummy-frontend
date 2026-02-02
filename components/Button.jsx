@@ -59,7 +59,7 @@ function Button({
       fullSized
       size={size}
       // Force inline layout, like a regular <button>
-      className={`inline-flex items-center justify-center ${fullWidth ? "" : "w-45 max-w-full"} px-5 cursor-pointer
+      className={`inline-flex items-center justify-center ${fullWidth ? "" : "w-max"} px-5 cursor-pointer
         disabled:bg-${color}-200 disabled:hover:bg-${color}-200 disabled:shadow-none disabled:cursor-default
         ${variantStyles[variant]}
         ${className}

@@ -231,7 +231,7 @@ export default function Input({
                       size="small"
                       onClick={() =>
                         setCurrentType(
-                          currentType === "password" ? "text" : "password"
+                          currentType === "password" ? "text" : "password",
                         )
                       }
                     >
@@ -310,7 +310,7 @@ export default function Input({
                   <div className="flex gap-2 mt-3">
                     <button
                       onClick={() => {
-                        onChange(aiResponse.slice(0,max_char));
+                        onChange(aiResponse.slice(0, max_char));
                         setShowAIBox(false);
                         setPrompt("");
                         setAIResponse("");

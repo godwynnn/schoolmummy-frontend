@@ -1,5 +1,4 @@
 export default function CardHeader({ logoBase64, school, campus }) {
-  console.log(logoBase64);
   return (
     <div className="w-full p-2 flex flex-col items-end text-right z-10 relative">
       {logoBase64 ? (

@@ -18,7 +18,7 @@ function AddStudent({ school, campus, getSchool }) {
   const [AddStudentForm, setAddStudentForm] = useState({
     first_name: "",
     last_name: "",
-    // current_class: "",
+    school_class: "",
     // mode: "",
     school: school.id,
     department: "",
@@ -26,20 +26,18 @@ function AddStudent({ school, campus, getSchool }) {
     avatar: "",
     campus_id: campus?.id,
     campus: campus?.id,
-    guardian_phone_number: "",
-    guardian_email: "",
-    guardian_full_name: "",
-    relationship_with_guardian: "",
+    // guardian_phone_number: "",
+    // guardian_email: "",
+    // guardian_full_name: "",
+    // relationship_with_guardian: "",
     date_of_birth: "",
   });
-
-  console.log(AddStudentForm);
 
   const navigate = useNavigate();
 
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
 
-  const { setIsLoading } = useLoadingContext();
+  const { setIsLoading, isLoading } = useLoadingContext();
 
   useEffect(() => {
     let emptyFields = 0;

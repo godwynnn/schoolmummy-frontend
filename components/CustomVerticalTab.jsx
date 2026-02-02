@@ -82,7 +82,7 @@ export default function CustomVerticalTab({ title, tools, defaultTab }) {
           {/* ============================ HEADER ============================ */}
           <div className="flex items-center gap-2 justify-between h-8 shrink-0 px-3 border-b border-gray-200 bg-white ">
             <p className="flex items-center gap-1 md:w-auto w-[90%]">
-              <span className="font-medium text-gray-500 capitalize text-sm flex items-center truncate text-truncate w-max max-w-[70%] md:w-auto">
+              <span className="font-medium text-gray-500 capitalize text-sm flex items-center truncate text-truncate w-max max-w-[70%] md:max-w-full md:!truncate md:!text-truncate md:w-auto">
                 {title}
               </span>
               <span className="font-medium text-gray-500 capitalize text-sm">{` / ${tools.find((tool) => tool.value == activeTab)?.label}`}</span>
@@ -131,7 +131,7 @@ export default function CustomVerticalTab({ title, tools, defaultTab }) {
             bg-white border-r border-gray-200 w-55 rounded-none
            z-30 overflow-y-auto h-[calc(100vh-4rem)]
             md:h-[calc(100vh-6rem)] overflow-x-hidden
-            transform transition-transform top-24 md:top-auto px-0 md:pb-5 pb-15  duration-300 ease-in-out fixed
+            transform transition-transform top-24 md:top-auto px-0 md:pb-5 pb-30  duration-300 ease-in-out fixed
             ${
               isMenuOpen
                 ? "translate-x-0"

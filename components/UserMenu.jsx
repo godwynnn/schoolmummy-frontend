@@ -54,7 +54,7 @@ export default function UserMenu() {
       title: plan?.name?.toLowerCase() != "prime" ? "Upgrade plan" : "Billing",
       icon: plan?.name?.toLowerCase() != "prime" ? Stars : CreditCard,
       to:
-        plan?.name.toLowerCase() != "prime"
+        plan?.name?.toLowerCase() != "prime"
           ? "/account/upgrade"
           : "/account?tab=billing",
     },
@@ -170,7 +170,7 @@ export default function UserMenu() {
             </Popover>
           </div>
 
-          {plan?.name.toLowerCase() !== "prime" && (
+          {plan?.name?.toLowerCase() !== "prime" && (
             <div className="w-20 flex justify-center">
               <Button
                 text="Upgrade"

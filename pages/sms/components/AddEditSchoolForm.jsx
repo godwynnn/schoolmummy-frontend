@@ -76,14 +76,14 @@ function AddEditSchoolForm({ onSubmit, setSchoolForm, schoolForm, school }) {
         <div className=" mt-4 ">
           <Input
             type="text"
-            label={"School Location"}
-            value={schoolForm?.location}
+            label={"School address"}
+            value={schoolForm?.address}
             className=""
-            name="school-location"
+            name="school-address"
             onChange={(value) => {
               setSchoolForm((current) => ({
                 ...current,
-                location: value,
+                address: value,
               }));
             }}
           />

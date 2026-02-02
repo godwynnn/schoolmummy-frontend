@@ -29,7 +29,7 @@ function Schools() {
                   onClick={() =>
                     setModalStatus(() => ({
                       isOpen: true,
-                      content: <AddSchool />,
+                      content: <AddSchool setSchools={setSchools} />,
                       title: `Add School`,
                     }))
                   }
