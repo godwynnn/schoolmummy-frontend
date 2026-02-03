@@ -19,7 +19,7 @@ function ChildrenCard({ children }) {
                         <p className="text-xs font-medium text-slate-500 mt-0.5">{`${val?.admission_status?.student_school?.school?.name || 'no school yet'}`} • Grade: {val?.admission_status?.student_school?.class_profile?.school_class?.name || 'Not Assigned'}</p>
                         <div className="flex w-full gap-2 mt-6">
                             
-                            <Link to={`/parent/pc/${val?.id}`} className="flex-1 px-3 py-2 text-[11px] font-bold bg-teal-500  text-white border border-slate-200 rounded-lg hover:bg-slate-50  hover:text-teal-500 transition-colors uppercase">Profile</Link>
+                            <Link to={`/parentconsole/pc/${val?.id}`} className="flex-1 px-3 py-2 text-[11px] font-bold bg-teal-500  text-white border border-slate-200 rounded-lg hover:bg-slate-50  hover:text-teal-500 transition-colors uppercase">Profile</Link>
                             
                             
                             

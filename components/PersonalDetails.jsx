@@ -2,6 +2,7 @@ import { TrashIcon } from "@heroicons/react/20/solid";
 import { useNavigate } from "react-router-dom";
 import { useConfirmContext } from "../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../contexts/LoadingContext";
+import { useModalContext } from "../contexts/ModalContext";
 import { useUserContext } from "../contexts/UserContext";
 import { DELETE } from "../utils/request";
 import toastMessage from "../utils/toast";
@@ -11,6 +12,7 @@ import SecurityProfile from "./SecurityProfile";
 
 function PersonalDetails() {
   const { setIsLoading } = useLoadingContext();
+  const { setModalStatus } = useModalContext();
   const { setConfirmStatus } = useConfirmContext();
   const { user, setUser } = useUserContext();
   const navigate = useNavigate();

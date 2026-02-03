@@ -1,10 +1,8 @@
 import CircularLoading from "../../../components/CircularLoading";
 import { useTeacherSchoolProfilesContext } from "../../../contexts/teacher/TeacherSchoolProfilesContext";
-import { useUserContext } from "../../../contexts/UserContext";
 import SchoolCard from "../components/SchoolCard";
 
 function Schools() {
-  const { user } = useUserContext();
   const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   return (
     <div className="">
@@ -24,8 +22,8 @@ function Schools() {
           ) : (
             <div className="mt-5 p-10 rounded-2xl border border-neutral-200 text-center">
               <p className="text-sm">
-                Hi <b>{user.first_name}</b>, you have not been added to any
-                school yet. Check with your school(s).
+                You have not been added to any school yet. Check with your
+                school(s).
               </p>
             </div>
           )

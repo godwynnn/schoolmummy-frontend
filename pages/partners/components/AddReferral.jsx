@@ -48,8 +48,8 @@ export default function AddReferral() {
         <div className="">
           <Input
             value={addReferral?.public_id}
-            label={"Referral's Account ID"}
-            placeholder={"Enter Referral's 10 digits Account ID e.g 1234567890"}
+            label={"Referral's SMID"}
+            placeholder={"Enter Referral's 10 digits SMID e.g 1234567890"}
             onChange={(value) =>
               setAddReferral((current) => ({
                 ...current,

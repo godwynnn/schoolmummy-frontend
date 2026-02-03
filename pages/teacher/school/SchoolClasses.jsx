@@ -14,12 +14,13 @@ export default function SchoolClasses() {
   const [school, setSchool] = useState(null);
   const [schoolClassProfiles, setSchoolClassProfiles] = useState(null);
   document.title = "My Schools - SchoolMummy";
-
   useEffect(() => {
     if (teacherSchoolProfiles == null || !sid) return;
-    setSchool(teacherSchoolProfiles.find((tsp) => tsp.school.id == sid)?.school);
+    setSchool(
+      teacherSchoolProfiles.find((tsp) => tsp.school.id == sid)?.school,
+    );
     setSchoolClassProfiles(classProfiles.filter((clp) => clp.school.id == sid));
-  }, [school]);
+  }, [teacherSchoolProfiles, sid]);
 
   return (
     <div className="p-2">
@@ -33,8 +34,8 @@ export default function SchoolClasses() {
             // Teacher has schools but zero class assignments
             <div className="mt-5 p-10 rounded-2xl border border-neutral-200 text-center">
               <p className="text-sm">
-                Hi <b>{user.first_name}</b>, no class has been assigned to you
-                in this school. Kindly check with your school's administrator(s)
+                No class has been assigned to you in this school. Kindly check
+                with your school's administrator(s)
               </p>
             </div>
           ) : (
