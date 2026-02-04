@@ -9,7 +9,7 @@ export const ParentRoutes = (
     <Route path="parentconsole">
       <Route index element={<ParentDashboard />} />
       <Route path="children" element={<ChildrenList />} />
-      <Route path="pc/:pcid" element={<ChildProfile />} />
+      <Route path="c/:pcid" element={<ChildProfile />} />
       <Route path="children/reports" element={<AllReports />} />
     </Route>
 

@@ -1,4 +1,5 @@
 import { InputBase } from "@mui/material";
+import { Reply } from "lucide-react";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import useResizeObserver from "use-resize-observer";
@@ -8,8 +9,8 @@ import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { useUserContext } from "../../../contexts/UserContext";
 import { ENDPOINT } from "../../../utils/env";
-import { GET, POST } from "../../../utils/request";
-import toastMessage from "../../../utils/toast";
+import { POST } from "../../../utils/request";
+import { submitRequest } from "../../../utils/submitRequest";
 import CommentCard from "./CommentCard";
 import CommentView from "./CommentView";
 
@@ -22,36 +23,31 @@ function CommentSection({ status }) {
 
   useEffect(() => {
     if (status) {
-      GET({
+      submitRequest({
         url: "/community/comments",
+        method: "GET",
         params: { status_id: status.id },
-      })
-        .then((response) => {
-          setIsLoading(() => false);
-          if (response["status"] == "success") {
-            setComments(() => response.comments);
-          } else if (response["status"] == "error") {
-            toastMessage("error", response["error"]);
+        onSuccess: (res) => {
+          if (res.comments) {
+            setComments(() => res.comments);
+          } else if (res["status"] == "error") {
+            toast.error(res["error"]);
           }
-        })
-        .catch((error) => {
-          toastMessage("error", error);
-          setIsLoading(() => false);
-        });
+        },
+        onError: (res) => {
+          toast.error(res.error || "An error occured");
+        },
+      });
 
-      POST({
+      submitRequest({
         url: "/community/view",
-        body: { status_id: status.id, content_type: "status" },
-      })
-        .then((response) => {
-          if (response["status"] == "success") {
-          } else if (response["status"] == "error") {
-          }
-        })
-        .catch((error) => {
-          toastMessage("error", error);
-          setIsLoading(() => false);
-        });
+        method: "POST",
+        data: { status_id: status.id, content_type: "status" },
+        onSuccess: (res) => {},
+        onError: (res) => {
+          toast.error(res.error || "An error occured");
+        },
+      });
     }
   }, [status]);
 
@@ -101,7 +97,7 @@ function CommentSection({ status }) {
   }, [replyForm]);
 
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
-  const { setIsLoading } = useLoadingContext();
+  const { setIsLoading, isLoading } = useLoadingContext();
   const submitReplyForm = () => {
     setIsLoading(() => true);
 
@@ -179,9 +175,11 @@ function CommentSection({ status }) {
           <div className="flex justify-end mt-3">
             <Button
               text={"Reply"}
+              Icon={Reply}
               type={"button"}
               onClick={submitReplyForm}
-              disabled={submitBtnDisabled}
+              isLoading={isLoading}
+              disabled={submitBtnDisabled || isLoading}
             />
           </div>
         </div>

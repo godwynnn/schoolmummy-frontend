@@ -20,7 +20,7 @@ export default defineConfig({
       registerType: "autoUpdate",
       workbox: {
         navigateFallback: "/index.html",
-        maximumFileSizeToCacheInBytes: 10 * 1024 * 1024, // 10 MB
+        maximumFileSizeToCacheInBytes: 20 * 1024 * 1024, // 10 MB
       },
       includeAssets: ["favicon.svg", "robots.txt", "apple-touch-icon.png"],
       manifest: {

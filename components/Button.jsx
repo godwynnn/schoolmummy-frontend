@@ -68,7 +68,7 @@ function Button({
       {isLoading ? (
         <Loader2 size={15} className="animate-spin  mr-2" />
       ) : (
-        Icon && <Icon className="w-4 h-4 mr-2" />
+        Icon && <Icon size={20} className="mr-2" />
       )}
       {text}
     </FBButton>

@@ -1,5 +1,5 @@
 import { InputBase } from "@mui/material";
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, Send } from "lucide-react";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import useResizeObserver from "use-resize-observer";
@@ -10,20 +10,21 @@ import { useSnackBarContext } from "../../contexts/SnackBarContext";
 import { useUserContext } from "../../contexts/UserContext";
 import { UseStatusesContext } from "../../contexts/community/StatusesContext";
 import { ENDPOINT } from "../../utils/env";
-import { GET, POST } from "../../utils/request";
+import { GET } from "../../utils/request";
 import { styles } from "../../utils/styles";
+import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 import StatusCard from "./components/StatusCard";
 import StatusView from "./components/StatusView";
 
 function Community() {
+  document.title = "Community - SchoolMummy";
   const { user } = useUserContext();
-  const { ref, width:statusViewWidth, height } = useResizeObserver();
+  const { ref, width: statusViewWidth, height } = useResizeObserver();
   const [createStatusForm, setCreateStatusForm] = useState({
     comment: "",
   });
   const { statuses, setStatuses } = UseStatusesContext();
-  document.title = "Community - SchoolMummy";
   const { setSnackBarContext } = useSnackBarContext();
   const [activeStatus, setActiveStatus] = useState(null);
   useEffect(() => {
@@ -55,34 +56,32 @@ function Community() {
     else setSubmitBtnStatus(() => false);
   }, [createStatusForm]);
 
-
-  const { setIsLoading } = useLoadingContext();
+  const { setIsLoading, isLoading } = useLoadingContext();
 
   const submitCreateStatusForm = () => {
     setIsLoading(() => true);
 
-    POST({
+    submitRequest({
       url: "/community/status",
-      body: createStatusForm,
-    })
-      .then((response) => {
-        setIsLoading(() => false);
-        if (response["status"] == "success") {
-          setStatuses(() => response.statuses);
+      data: createStatusForm,
+      setIsLoading,
+      onSuccess: (res) => {
+        if (res.statuses) {
+          setStatuses(() => res.statuses);
 
           setCreateStatusForm((current) => ({
             ...current,
             comment: "",
           }));
           toast.success("Status posted");
-        } else if (response["status"] == "error") {
-          toast.error(response["error"]);
+        } else if (res["status"] == "error") {
+          toast.error(res["error"]);
         }
-      })
-      .catch((response) => {
-        toast.error(response.error || "An error occured");
-        setIsLoading(() => false);
-      });
+      },
+      onError: (res) => {
+        toast.error(res.error || "An error occured");
+      },
+    });
   };
 
   return (
@@ -127,6 +126,8 @@ function Community() {
               <div className="flex justify-end mt-3">
                 <Button
                   text={"Post"}
+                  Icon={Send}
+                  isLoading={isLoading}
                   type={"button"}
                   onClick={submitCreateStatusForm}
                   disabled={submitBtnDisabled}
@@ -147,10 +148,7 @@ function Community() {
           <CircularLoading />
         )}
       </div>
-      <div
-        className="hidden lg:block relative"
-        ref={ref}
-      >
+      <div className="hidden lg:block relative" ref={ref}>
         <div
           className=" fixed overflow-auto h-[90%] flex justify-center border-l border-gray-200"
           style={{ width: statusViewWidth }}
@@ -159,9 +157,13 @@ function Community() {
             <StatusView status={activeStatus} />
           ) : (
             <div className="flex items-center flex-col justify-center">
-
-              <MessageCircle className="text-gray-200 place-self-center" size={50} />
-              <p className="text-gray-300 text-sm">No comment. Select a status</p>
+              <MessageCircle
+                className="text-gray-200 place-self-center"
+                size={50}
+              />
+              <p className="text-gray-300 text-sm">
+                No comment. Select a status
+              </p>
             </div>
           )}
         </div>

@@ -4,7 +4,7 @@ import CircularLoading from "../../components/CircularLoading";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useClassroomContext } from "../../contexts/sms/schools/ClassroomsContext";
 import { useStudentSchoolsContext } from "../../contexts/student/StudentSchoolsContext";
-import { useTeacherClassProfilesContext } from "../../contexts/teacher/TeacherClassProfilesContext";
+import { useTeacherSchoolProfilesContext } from "../../contexts/teacher/TeacherSchoolProfilesContext";
 import { useUserContext } from "../../contexts/UserContext";
 import StudentClassroomCard from "../students/components/ClassroomCard";
 import SchoolCard from "../students/components/SchoolCard";
@@ -17,7 +17,7 @@ function Dashboard() {
 
   const { user } = useUserContext();
   const { studentSchoolProfiles } = useStudentSchoolsContext();
-  const { classProfiles } = useTeacherClassProfilesContext();
+  const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -85,16 +85,16 @@ function Dashboard() {
           </span>
         </div>
         <div className="mt-10 w-full">
-          {studentSchoolProfiles != null && classProfiles != null ? (
-            studentSchoolProfiles.length || classProfiles.length ? (
+          {teacherSchoolProfiles != null && studentSchoolProfiles != null ? (
+            studentSchoolProfiles.length || teacherSchoolProfiles.length ? (
               <>
                 <div className="grid md:grid-cols-2  gap-5 mt-10">
                   {studentSchoolProfiles.map((p, index) => (
                     <SchoolCard profile={p} key={p?.id} />
                   ))}
 
-                  {classProfiles.slice(0, 2).map((cp) => (
-                    <TeacherSchoolCard classProfile={cp} key={cp?.id} />
+                  {teacherSchoolProfiles.slice(0, 2).map((tsp) => (
+                    <TeacherSchoolCard school={tsp.school} key={tsp?.id} />
                   ))}
                 </div>
               </>

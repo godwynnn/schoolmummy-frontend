@@ -91,6 +91,7 @@ function App() {
         {/* ================= PLATFORM APP ================= */}
         {AuthRoutes}
         <Route element={<AppProviders />}>
+          <Route element={<MainLayoutWrapper />}>{CommunityRoutes}</Route>
           <Route element={<Authenticator />}>
             <Route element={<MainLayoutWrapper />}>
               {StaffRoutes}
@@ -100,7 +101,6 @@ function App() {
               {StudentClassroomRoutes}
               {AdminJobRoutes}
               {JobRoutes}
-              {CommunityRoutes}
               {PartnersRoutes}
               {TeacherJobRoutes}
               {DashboardRoutes}
