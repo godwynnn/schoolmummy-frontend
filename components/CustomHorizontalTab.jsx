@@ -27,7 +27,7 @@ export default function CustomHorizontalTab({
         <div className="">
           {/* ============================ HEADER ============================ */}
 
-          <div className="flex flex-wrap gap-4 justify-between border-b items-center border-b-gray-200 p-2 px-4">
+          <div className="flex flex-wrap gap-4 justify-between  items-center border-b-gray-200 p-2 px-4">
             <p className="text-lg font-semibold">{title}</p>
             {rightContent && <div>{rightContent}</div>}
           </div>

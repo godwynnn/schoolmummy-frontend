@@ -205,7 +205,7 @@ function AddChild({ setChildren, setModalStatus,
                             text={"Submit"}
                             // isLoading={loading}
                             // disabled={btnDisabled || loading}
-                            className="px-5 py-2 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition-all disabled:opacity-60"
+                            className="px-5 py-2 w-full bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition-all disabled:opacity-60"
                         />
                         :
 
@@ -214,11 +214,11 @@ function AddChild({ setChildren, setModalStatus,
 
                 </div>
 
-                {setMode ?
+                {/* {setMode ?
                     <p onClick={() => setMode('existing')} className='text-[12px] cursor-pointer text-center font-semibold text-teal-700 hover:text-teal-500'>Child Already Exist?</p>
                     :
                     ''
-                }
+                } */}
 
             </form>
         </div>

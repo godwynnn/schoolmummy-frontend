@@ -11,8 +11,8 @@ import CustomSelect from '../../components/CustomSelect'
 import toastMessage from '../../utils/toast'
 
 
-function RequestSchoolChildAccess({children}) {
-    console.log(children)
+function RequestSchoolChildAccess({children,setMode}) {
+    // console.log(children)
     const { sid } = useParams()
     const [school, setSchool] = useState(null);
     const [Loading, setLoading] = useState(true)
@@ -160,8 +160,8 @@ function RequestSchoolChildAccess({children}) {
                                 </div>
                                 {/* <!-- Cancel Link --> */}
                                 <div className="text-center pt-2">
-                                    <a className="text-gray-400 hover:text-gray-500 text-sm font-medium transition-colors" href="#">
-                                        Cancel and return to dashboard
+                                    <a onClick={()=>setMode('')}  className="text-gray-400 hover:text-gray-500 text-sm font-medium transition-colors" href="#">
+                                        Cancel and go back
                                     </a>
                                 </div>
                             </form>
