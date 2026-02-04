@@ -10,6 +10,7 @@ import SchoolsCard from './components/SchoolsCard'
 import CircularLoading from '../../components/CircularLoading'
 import { useInView } from "react-intersection-observer";
 import CustomSelect from '../../components/CustomSelect'
+import Navbar from '../landing/components/Navbar'
 
 function SchoolsList() {
     const [schools, setSchools] = useState([])
@@ -109,6 +110,7 @@ function SchoolsList() {
             {!loading ?
                 <main className="max-w-7xl mx-auto px-6 py-10">
                     {/* <!-- Hero & Search Section --> */}
+                    <Navbar/>
                     <section className="mb-12">
                         <div className="text-center mb-10">
                             <h1 className="text-4xl font-bold text-teal-800 dark:text-white mb-4 tracking-tight">Discover Learning Spaces</h1>

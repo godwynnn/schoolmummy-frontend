@@ -65,13 +65,13 @@ export default function ParentDashboard() {
         content: <ChildrenTab  children={children} setModalStatus={setModalStatus} setChildren={setChildren}/>,
      
       },
-      {
-        label: "Request Access",
-        value: "Request_access",
-        icon: DoorOpen,
-        content: <RequestSchoolChildAccess  children={children} />,
+      // {
+      //   label: "Request Access",
+      //   value: "Request_access",
+      //   icon: DoorOpen,
+      //   content: <RequestSchoolChildAccess  children={children} />,
      
-      },
+      // },
 
   ])
 

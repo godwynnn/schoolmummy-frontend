@@ -16,7 +16,7 @@ function ExistingChildren({ handleSubmitData, setChildData, childData,
 
             {!loading ?
 
-                <form onSubmit={handleSubmitData} className='flex flex-col items-center gap-4' >
+                <form onSubmit={handleSubmitData} className='flex p-5 flex-col mt-6 max-sm:px-0 px-6 items-center gap-4 space-y-3' >
                     <CustomSelect
                         multiple
                         options={children.map(val => ({
@@ -31,6 +31,7 @@ function ExistingChildren({ handleSubmitData, setChildData, childData,
                         placeholder='Select Children(Child)'
 
                         label='Select Children(Child)'
+                        
                     />
 
 
@@ -58,7 +59,7 @@ function ExistingChildren({ handleSubmitData, setChildData, childData,
                         :
 
                         <Button type='submit' text={'Submit Admission Request'} Icon={SendHorizonal} disabled={!childData.children_id || !childData?.children_id?.length}
-                            className='bg-teal-700 max-sm:text-sm w-full cursor-pointer text-white border-2 py-1 px-10 disabled:border-none disabled:bg-gray-400 rounded-md border-teal-700 hover:bg-white hover:text-teal-700' />
+                            className='bg-teal-700 max-sm:text-xs max-sm:p-2 w-full cursor-pointer text-white border-2 py-1 px-10 disabled:border-none disabled:bg-gray-400 rounded-md border-teal-700 hover:bg-white hover:text-teal-700' />
                     }
 
 

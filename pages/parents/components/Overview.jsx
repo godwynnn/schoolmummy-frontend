@@ -47,7 +47,7 @@ export default function Overview({ user, setModalStatus, setChildren }) {
   const quickActions = [
     {
       title: "Find Tutor",
-      to: "/job/teacher/comingsoon",
+      to: "#",
       Icon: GraduationCap,
       color: "purple",
     },

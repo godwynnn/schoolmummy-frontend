@@ -90,7 +90,7 @@ function Profile({ data }) {
                                         <span className="material-symbols-outlined text-sm"><Edit /></span>
                                         Edit Profile
                                     </button>
-                                    <Link to={`/parent/schools/find`} className="flex-1 lg:flex-none flex items-center justify-center gap-2 rounded-lg h-11 px-6 border-2 border-teal-500 bg-white text-teal-500 text-sm font-bold hover:bg-teal-500 hover:text-white transition-all">
+                                    <Link to={`/schools`} className="flex-1 lg:flex-none flex items-center justify-center gap-2 rounded-lg h-11 px-6 border-2 border-teal-500 bg-white text-teal-500 text-sm font-bold hover:bg-teal-500 hover:text-white transition-all">
                                         <span className="material-symbols-outlined text-sm"><Search /></span>
                                         Find School
                                     </Link>

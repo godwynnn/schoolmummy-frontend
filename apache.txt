@@ -7,6 +7,10 @@ DocumentRoot /var/www/clients/client3/web5/web/dist
     Require all granted
 </Directory>
 
+alright lets get a design for teacher earning
 
-generate a text message to your general manage(lady) requesting for possible meeting
-the message should be simple, polite and professional
+and a button that when clicked they could setup there hourly rate and other payment information
+
+please seperate the design of there earning dashboard from the form to setup hourly rate
+
+the hourly rate form is a modal which is being triggered by a button at the top section of the earning dashboard

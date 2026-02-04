@@ -70,7 +70,7 @@ function AddChild({ setChildren, setModalStatus,
     return (
         <div
 
-            className="p-6 bg-white shadow-lg rounded-2xl max-w-3xl mx-auto mt-6"
+            className="p-6 max-sm:p-0 bg-white shadow-lg rounded-2xl max-w-3xl mx-auto mt-6"
         >
 
 
