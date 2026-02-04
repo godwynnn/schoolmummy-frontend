@@ -4,7 +4,7 @@ import Community from "../pages/community/Community";
 import Status from "../pages/community/Status";
 
 const CommunityRoutes = (
-  <Route path="/community" element={<Authenticator />}>
+  <Route path="/community">
     <Route index element={<Community />} />
     <Route path=":username/status/:id" element={<Status />} />
   </Route>

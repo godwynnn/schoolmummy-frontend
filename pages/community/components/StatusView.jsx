@@ -1,6 +1,5 @@
 import useResizeObserver from "use-resize-observer";
 import CircularLoading from "../../../components/CircularLoading";
-import LoginCard from "../../../components/LoginCard";
 import NotFound from "../../../components/NotFound";
 import CommentSection from "./CommentSection";
 import StatusBody from "./StatusBody";
@@ -35,11 +34,6 @@ export default function StatusView({ status }) {
       {status != null ? (
         status ? (
           <>
-            <LoginCard
-              headerText={"Login now to join our Community"}
-              subText={"Share your thoughts with our community"}
-            />
-
             {/* <div className={`fixed bg-white z-10`} style={{ width: width }}>
               <div className="border-b border-neutral-100 p-3 flex justify-between items-center">
                 <div>

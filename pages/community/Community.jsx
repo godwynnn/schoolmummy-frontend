@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 import useResizeObserver from "use-resize-observer";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
+import LoginCard from "../../components/LoginCard";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useSnackBarContext } from "../../contexts/SnackBarContext";
 import { useUserContext } from "../../contexts/UserContext";
@@ -87,9 +88,9 @@ function Community() {
   return (
     <div className="relative lg:grid lg:grid-cols-2">
       <div className="">
-        {user && (
+        {user ? (
           <>
-            <div className="md:p-4 p-2 border-b border-neutral-200 pt-22">
+            <div className="md:p-4 p-2 border-b border-neutral-200">
               <div className="flex flex-row gap-2 ">
                 <div className="">
                   {user?.avatar ? (
@@ -135,6 +136,13 @@ function Community() {
               </div>
             </div>
           </>
+        ) : (
+          <div className="p-2 mb-5">
+            <LoginCard
+              headerText={"Login now to join our Community"}
+              subText={"Share your thoughts with our community"}
+            />
+          </div>
         )}
         {statuses != null ? (
           statuses.map((status) => (

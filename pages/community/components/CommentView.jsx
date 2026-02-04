@@ -34,13 +34,13 @@ function CommentView({
   });
   const [showMoreComment, setShowMoreComment] = useState(false);
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (comments) {
       setComment(
         (current) =>
-          comments.filter((comment, _) => comment.id == commentId)[0]
+          comments.filter((comment, _) => comment.id == commentId)[0],
       );
     }
   }, [comments]);
@@ -105,7 +105,7 @@ function CommentView({
         }
       })
       .catch((response) => {
-        toast.error(response.error || 'An error occured');
+        toast.error(response.error || "An error occured");
         setIsLoading(() => false);
       });
   };
@@ -132,12 +132,17 @@ function CommentView({
     }
   }, [comment]);
 
-
   return comment ? (
     <div
       className="fixed z-10 h-screen top-15 w-full bg-white"
       style={{ width: width }}
     >
+      {/* <div className="md:hidden">
+        <LoginCard
+          headerText={"Login now to join our Community"}
+          subText={"Share your thoughts with our community"}
+        />
+      </div> */}
       <div className="p-2 flex flex-row gap-1 items-center">
         <button
           onClick={() => setActiveComment(null)}
@@ -253,39 +258,40 @@ function CommentView({
         className="flex-1 p-3 fixed bottom-0 w-full pb-5 bg-white"
         style={{ width: width }}
       >
-        {
-          user ?
+        {user ? (
           <>
-        <div className="border-b border-neutral-100">
-          <InputBase
-            value={replyForm.text}
-            style={{ ...styles }}
-            multiline
-            onChange={(event) => {
-              setReplyForm((current) => ({
-                ...current,
-                text: event.target.value,
-              }));
-            }}
-            maxRows={7}
-            placeholder="Reply"
-            fullWidth
-          />
-        </div>
+            <div className="border-b border-neutral-100">
+              <InputBase
+                value={replyForm.text}
+                style={{ ...styles }}
+                multiline
+                onChange={(event) => {
+                  setReplyForm((current) => ({
+                    ...current,
+                    text: event.target.value,
+                  }));
+                }}
+                maxRows={7}
+                placeholder="Reply"
+                fullWidth
+              />
+            </div>
 
-        <div className="flex justify-end mt-3">
-          <Button
-            text={"Reply"}
-            type={"button"}
-            onClick={submitReplyForm}
-            disabled={submitBtnDisabled}
-          />
-        </div>
+            <div className="flex justify-end mt-3">
+              <Button
+                text={"Reply"}
+                type={"button"}
+                onClick={submitReplyForm}
+                disabled={submitBtnDisabled}
+              />
+            </div>
           </>
-          
-          :
-            <LoginCard headerText={'Login now to join our Community'} subText={'Share your thoughts with our community'}  />
-        }
+        ) : (
+          <LoginCard
+            headerText={"Login now to join our Community"}
+            subText={"Share your thoughts with our community"}
+          />
+        )}
       </div>
     </div>
   ) : (
