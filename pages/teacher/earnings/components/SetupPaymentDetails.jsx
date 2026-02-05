@@ -5,14 +5,14 @@ import React from 'react'
 function SetupPaymentDetails() {
     return (
         <>
-            <main class="flex-1 p-10 ">
-                <div className=" inset-0 z-50 flex items-center justify-center   px-4">
+            <main class="flex-1 p-2 max-sm:p-0 ">
+                <div className=" inset-0 z-50 flex items-center justify-center   px-4 max-sm:px-0">
                     {/* <!-- Modal Container --> */}
-                    <div className="w-full max-w-[520px] bg-white dark:bg-background-dark rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
+                    <div className="w-full max-w-[520px] bg-white dark:bg-background-dark rounded-xl  overflow-hidden animate-in fade-in zoom-in duration-300">
                         {/* <!-- Modal Header --> */}
                         <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 px-8 py-6">
                             <div>
-                                <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Please provide your financial information to receive payments.</p>
+                                <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Please note that your new hourly rate will only apply to new contracts..</p>
                             </div>
 
                         </div>
@@ -28,21 +28,17 @@ function SetupPaymentDetails() {
                                     </div>
                                 </div>
                             </div>
-                            {/* <!-- Bank Name --> */}
+                            {/* <!-- Service Fee --> */}
                             <div className="flex flex-col gap-2">
-                                <label className="text-[#0d1b1a] dark:text-white text-sm font-semibold">Bank Name</label>
-                                <input className="w-full h-12 outline-none px-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[#0d1b1a] dark:text-white   focus:border-transparent transition-all placeholder:text-slate-400" placeholder="e.g. Global Savings Bank" type="text" />
+                                <label className="text-[#0d1b1a] dark:text-white text-sm font-semibold">Service Fee</label>
+                                <input disabled className="w-full h-12 outline-none px-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[#0d1b1a] dark:text-white   focus:border-transparent transition-all placeholder:text-slate-400" placeholder="Service Fee" type="text" />
                             </div>
-                            {/* <!-- Account Holder Name --> */}
+                            {/* <!--  Amount You'll Receive --> */}
                             <div className="flex flex-col gap-2">
-                                <label className="text-[#0d1b1a] dark:text-white text-sm font-semibold">Account Holder Name</label>
-                                <input className="w-full h-12 outline-none px-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[#0d1b1a] dark:text-white   focus:border-transparent transition-all placeholder:text-slate-400" placeholder="Full name as it appears on account" type="text" />
+                                <label className="text-[#0d1b1a] dark:text-white text-sm font-semibold">Amount You'll Receive</label>
+                                <input disabled className="w-full h-12 outline-none px-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[#0d1b1a] dark:text-white   focus:border-transparent transition-all placeholder:text-slate-400" placeholder="You'll receive" type="number" />
                             </div>
-                            {/* <!-- Account Number --> */}
-                            <div className="flex flex-col gap-2">
-                                <label className="text-[#0d1b1a] dark:text-white text-sm font-semibold">Account Number</label>
-                                <input className="w-full h-12 outline-none px-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[#0d1b1a] dark:text-white   focus:border-transparent transition-all placeholder:text-slate-400" placeholder="Enter account number" type="text" />
-                            </div>
+                           
                         </div>
                         {/* <!-- Modal Footer --> */}
                         <div className="px-8 pb-8 pt-2 flex flex-col gap-3">
@@ -50,9 +46,9 @@ function SetupPaymentDetails() {
                                 <span className="material-symbols-outlined"><Save/></span>
                                 Save Changes
                             </button>
-                            <button className="w-full cursor-pointer h-10 text-slate-500 dark:text-slate-400 font-medium text-sm hover:text-slate-800 dark:hover:text-white transition-colors">
+                            {/* <button className="w-full cursor-pointer h-10 text-slate-500 dark:text-slate-400 font-medium text-sm hover:text-slate-800 dark:hover:text-white transition-colors">
                                 Cancel and return
-                            </button>
+                            </button> */}
                         </div>
                     </div>
                 </div>

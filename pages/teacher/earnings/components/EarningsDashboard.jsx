@@ -1,4 +1,9 @@
-import { Banknote, Calendar, ChevronLeft, ChevronRight, Clock, Filter, Search, TrendingDown, TrendingUp } from 'lucide-react'
+import {
+    Banknote, Calendar, ChevronLeft,
+    ChevronRight, Clock,
+    Filter, GraduationCap, Search,
+    TrendingDown, TrendingUp, Edit
+} from 'lucide-react'
 import React from 'react'
 import { useModalContext } from '../../../../contexts/ModalContext'
 import SetupPaymentDetails from './SetupPaymentDetails';
@@ -15,19 +20,24 @@ function EarningsDashboard() {
                         <p className="text-[#4c9a93] text-base font-normal">Track your sessions, pending payments, and growth trends.</p>
                     </div>
 
-                    <button
-                        onClick={() =>
-                            setModalStatus(() => ({
-                                isOpen: true,
-                                content: (
-                                    <SetupPaymentDetails/>
-                                ),
-                                title: `Setup Payment Details`,
-                            }))
-                        }
-                        className="hidden sm:flex min-w-[140px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-teal-500 text-white text-sm font-bold transition-all hover:shadow-lg hover:brightness-105">
-                        <span className="truncate">Set Hourly Rate &amp; Info</span>
-                    </button>
+
+                    <div className="flex items-center gap-2 text-sm bg-white dark:bg-background-dark/50 p-2 rounded-lg ">
+                        <span className="material-symbols-outlined text-lg font-semibold">25/hr</span>
+                        <span
+                            onClick={() =>
+                                setModalStatus(() => ({
+                                    isOpen: true,
+                                    content: (
+                                        <SetupPaymentDetails />
+                                    ),
+                                    title: `Change Hourly rate`,
+                                }))
+                            }
+                            className=" sm:flex  cursor-pointer items-center justify-center rounded-full border border-gray-300 p-2 hover:bg-gray-100  text-sm font-bold transition-all ">
+                            <span className="truncate"><Edit/></span>
+                        </span>
+                    </div>
+                    
                     {/* <div className="flex items-center gap-2 text-sm bg-white dark:bg-background-dark/50 p-2 rounded-lg border border-[#cfe7e5] dark:border-white/10">
                         <span className="material-symbols-outlined text-primary"><Calendar/></span>
                         <span className="font-medium">Oct 1 - Oct 31, 2023</span>
@@ -57,7 +67,7 @@ function EarningsDashboard() {
                     <div className="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-background-dark border border-[#cfe7e5] dark:border-white/10 shadow-sm">
                         <div className="flex items-center justify-between">
                             <p className="text-[#4c9a93] text-sm font-medium">Completed Lessons</p>
-                            <span className="material-symbols-outlined text-primary">school</span>
+                            <span className="material-symbols-outlined text-primary"><GraduationCap /></span>
                         </div>
                         <p className="text-[#0d1b1a] dark:text-white tracking-tight text-3xl font-bold leading-tight">124</p>
                         <div className="flex items-center gap-1 text-[#e73108] text-sm font-bold">
