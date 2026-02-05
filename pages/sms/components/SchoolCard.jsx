@@ -6,7 +6,7 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 function SchoolCard({ school }) {
   const { user } = useUserContext();
   const campus_admin_profiles = school.campus_admins.filter(
-    (sca) => sca.user.id == user.id
+    (sca) => sca.user.id == user.id,
   );
 
   return (
@@ -14,7 +14,7 @@ function SchoolCard({ school }) {
       {user.id == school.user.id ||
       school.school_admins.find((sca) => sca.user.id == user.id) ? (
         <Link
-          className="block cursor-pointer bg-white rounded-2xl p-5 border-gray-100 border-1 hover:bg-teal-50 transition relative"
+          className="block cursor-pointer bg-white rounded-2xl p-5 border-gray-100 border-1 hover:bg-sky-50 transition relative"
           to={`/sms/schools/${school.id}`}
         >
           <div className=" flex flex-row flex-wrap items-center gap-2">
@@ -41,7 +41,7 @@ function SchoolCard({ school }) {
       ) : (
         campus_admin_profiles.map((cap) => (
           <Link
-            className="block cursor-pointer bg-white rounded-2xl p-5 border-gray-100 border-1 hover:bg-teal-50 transition relative"
+            className="block cursor-pointer bg-white rounded-2xl p-5 border-gray-100 border-1 hover:bg-sky-50 transition relative"
             to={`/sms/schools/${school.id}/manage/campus/${cap.campus.id}`}
           >
             <div className=" flex flex-row flex-wrap items-center gap-2">

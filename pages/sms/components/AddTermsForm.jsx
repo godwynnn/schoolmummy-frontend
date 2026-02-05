@@ -14,7 +14,7 @@ export function AddTermsForm({ school, setSchools }) {
   const [showNewTermForm, setShowNewTermForm] = useState(false);
   const [newTermForm, setNewTermForm] = useState({
     name: "",
-    session:'',
+    session: "",
     school_id: school.id,
   });
   const [btnDisabled, setBtnStatus] = useState(true);
@@ -108,16 +108,14 @@ export function AddTermsForm({ school, setSchools }) {
 
   useEffect(() => {
     getTerms();
-    setTermsForm(() =>
-      school.terms.map((school_term) => school_term.id)
-    );
+    setTermsForm(() => school.terms.map((school_term) => school_term.id));
   }, []);
 
   return terms != null ? (
     showNewTermForm ? (
       <div className="">
         <p
-          className="text-teal-600 text-sm text-center mt-10 cursor-pointer"
+          className="text-sky-600 text-sm text-center mt-10 cursor-pointer"
           onClick={() => setShowNewTermForm((prev) => !prev)}
         >
           I want to choose form existing terms
@@ -197,7 +195,7 @@ export function AddTermsForm({ school, setSchools }) {
             />
           </p>
           <p
-            className="text-teal-600 text-sm text-center mt-10 cursor-pointer"
+            className="text-sky-600 text-sm text-center mt-10 cursor-pointer"
             onClick={() => setShowNewTermForm((prev) => !prev)}
           >
             The term that I want to add isn't listed

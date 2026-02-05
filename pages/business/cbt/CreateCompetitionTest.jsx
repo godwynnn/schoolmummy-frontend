@@ -9,7 +9,7 @@ const CreateCompetitionTest = () => {
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
     title: "",
-    organizer: "",            // ✅ Nothing selected by default
+    organizer: "", // ✅ Nothing selected by default
     organization: "",
     competitionDate: "",
     applicationDeadline: "",
@@ -29,13 +29,27 @@ const CreateCompetitionTest = () => {
   ];
 
   const classes = [
-    "Nursery 1", "Nursery 2", "Primary 1", "Primary 2", "Primary 3",
-    "Primary 4", "Primary 5", "JSS 1", "JSS 2", "SS 1", "SS 2", "SS 3",
+    "Nursery 1",
+    "Nursery 2",
+    "Primary 1",
+    "Primary 2",
+    "Primary 3",
+    "Primary 4",
+    "Primary 5",
+    "JSS 1",
+    "JSS 2",
+    "SS 1",
+    "SS 2",
+    "SS 3",
   ];
 
   const subjects = [
-    "Mathematics", "English", "Science", "Social Studies",
-    "Computer Studies", "Civic Education",
+    "Mathematics",
+    "English",
+    "Science",
+    "Social Studies",
+    "Computer Studies",
+    "Civic Education",
   ];
 
   const handleChange = (name, value) => {
@@ -248,7 +262,7 @@ const CreateCompetitionTest = () => {
           <button
             type="submit"
             disabled={loading}
-            className="px-6 py-2 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition disabled:opacity-60"
+            className="px-6 py-2 bg-sky-600 text-white rounded-xl hover:bg-sky-700 transition disabled:opacity-60"
           >
             {loading ? "Creating..." : "Create Competition"}
           </button>

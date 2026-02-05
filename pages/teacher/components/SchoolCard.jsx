@@ -5,7 +5,7 @@ function SchoolCard({ school }) {
   return (
     <div className="">
       <Link
-        className="block cursor-pointer bg-white rounded-2xl p-5 border-gray-100 border-1 hover:bg-teal-50 transition relative"
+        className="block cursor-pointer bg-white rounded-2xl p-5 border-gray-100 border-1 hover:bg-sky-50 transition relative"
         to={`/teacherworkspace/schools/${school.id}`}
       >
         <div className=" flex flex-row flex-wrap items-center gap-2">

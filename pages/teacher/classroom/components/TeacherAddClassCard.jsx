@@ -64,11 +64,11 @@ function TeacherAddClassCard({ classroom, cls, teacherSchool, setClassroom }) {
       </div>
       <div className="flex justify-between items-center gap-2">
         <div className="flex justify-between items-center">
-          <Users className="text-teal-500 h-4" /> {cls.students.length}
+          <Users className="text-sky-500 h-4" /> {cls.students.length}
         </div>
-        <span className="flex items-center justify-center h-10 w-10 hover:bg-teal-100 cursor-pointer rounded-full">
+        <span className="flex items-center justify-center h-10 w-10 hover:bg-sky-100 cursor-pointer rounded-full">
           {cls.students.length ? (
-            <Plus className="text-teal-500" onClick={submitAddClass} />
+            <Plus className="text-sky-500" onClick={submitAddClass} />
           ) : (
             <Plus
               className="text-gray-300"

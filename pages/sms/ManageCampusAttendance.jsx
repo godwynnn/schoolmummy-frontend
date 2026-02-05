@@ -27,7 +27,7 @@ export default function ManageCampusAttendance() {
   const [records, setRecords] = useState([]);
   const [pagination, setPagination] = useState(null);
   const [dateRange, setDateRange] = useState({ start: "", end: "" });
-  const {isLoading, setIsLoading} = useLoadingContext();
+  const { isLoading, setIsLoading } = useLoadingContext();
 
   // ✅ Fetch school + campus info
   useEffect(() => {
@@ -71,7 +71,7 @@ export default function ManageCampusAttendance() {
         onError: (err) => toast.error(err.message || "Failed to load records"),
       });
     },
-    [campusId, dateRange]
+    [campusId, dateRange],
   );
 
   // ✅ Fetch on mount
@@ -163,7 +163,7 @@ export default function ManageCampusAttendance() {
           className="rounded-none bg-transparent p-0 flex flex-row flex-wrap gap-3"
           indicatorProps={{
             className:
-              "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
+              "bg-transparent border-b-2 border-sky-700 shadow-none rounded-none",
           }}
         >
           {tabs.map(({ label, value }) => (
@@ -172,7 +172,7 @@ export default function ManageCampusAttendance() {
               value={value}
               onClick={() => handleTabClick(value)}
               className={`${
-                activeTab === value ? "text-teal-700" : ""
+                activeTab === value ? "text-sky-700" : ""
               } w-max text-sm p-2`}
             >
               {label}

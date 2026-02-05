@@ -1,16 +1,16 @@
 import {
-    Tab,
-    TabPanel,
-    Tabs,
-    TabsBody,
-    TabsHeader,
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
 import {
-    ChevronDown,
-    ChevronLeft,
-    FileClock,
-    FilePlus2,
-    ListTodoIcon
+  ChevronDown,
+  ChevronLeft,
+  FileClock,
+  FilePlus2,
+  ListTodoIcon,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -57,9 +57,8 @@ export default function JobMain() {
         icon: FilePlus2,
         content: <My />,
       },
-     
     ],
-    []
+    [],
   );
 
   /* ----------------------------- URL Sync ----------------------------- */
@@ -161,7 +160,7 @@ export default function JobMain() {
                      w-18 rounded-lg cursor-pointer
                     ${
                       activeTab === value
-                        ? "bg-gray-200 text-teal-600"
+                        ? "bg-gray-200 text-sky-600"
                         : "text-gray-500 hover:bg-gray-200"
                     }
                   `}
@@ -170,8 +169,8 @@ export default function JobMain() {
                       size={15}
                       className={`${
                         activeTab === value
-                          ? "text-teal-600"
-                          : "group-hover:text-teal-600"
+                          ? "text-sky-600"
+                          : "group-hover:text-sky-600"
                       }`}
                     />
                     <span className="text-[10px] mt-0.5">{label}</span>

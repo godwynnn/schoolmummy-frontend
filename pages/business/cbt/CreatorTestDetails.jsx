@@ -46,7 +46,7 @@ const CreatorTestDetails = () => {
 
   const handleUpdateQuestion = async (updated) => {
     setQuestions((prev) =>
-      prev.map((q) => (q.id === updated.id ? updated : q))
+      prev.map((q) => (q.id === updated.id ? updated : q)),
     );
   };
 
@@ -75,9 +75,7 @@ const CreatorTestDetails = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <h1 className="text-xl sm:text-2xl font-semibold text-gray-800 text-center sm:text-left">
           CBT Dashboard —{" "}
-          <span className="text-teal-600">
-            {test.title || "Untitled Test"}
-          </span>
+          <span className="text-sky-600">{test.title || "Untitled Test"}</span>
         </h1>
 
         {/* Status badge */}
@@ -86,8 +84,8 @@ const CreatorTestDetails = () => {
             status === "Online"
               ? "bg-green-100 text-green-700"
               : status === "Offline"
-              ? "bg-red-100 text-red-700"
-              : "bg-yellow-100 text-yellow-700"
+                ? "bg-red-100 text-red-700"
+                : "bg-yellow-100 text-yellow-700"
           }`}
         >
           {status}
@@ -103,8 +101,8 @@ const CreatorTestDetails = () => {
               onClick={() => setActiveTab(tab.id)}
               className={`px-4 py-2 text-sm sm:text-base font-medium whitespace-nowrap transition-all rounded-t-lg ${
                 activeTab === tab.id
-                  ? "text-teal-600 border-b-2 border-teal-600"
-                  : "text-gray-500 hover:text-teal-600"
+                  ? "text-sky-600 border-b-2 border-sky-600"
+                  : "text-gray-500 hover:text-sky-600"
               }`}
             >
               {tab.title}

@@ -10,7 +10,7 @@ import CircularLoading from "../../../../../components/CircularLoading";
 import { useModalContext } from "../../../../../contexts/ModalContext";
 import {
   deleteQuestion,
-  updateQuestion
+  updateQuestion,
 } from "../../../../../src/services/questionService";
 import { submitRequest } from "../../../../../utils/submitRequest";
 import AIQuestionForm from "./AIQuestionForm";
@@ -89,7 +89,7 @@ export default function QuestionBank({ test }) {
     // if (!editQuestion.text.trim()) return;
     const updated = await updateQuestion(editQuestion.id, editQuestion);
     setQuestions((prev) =>
-      prev.map((q) => (q.id === editQuestion.id ? { ...updated.data } : q))
+      prev.map((q) => (q.id === editQuestion.id ? { ...updated.data } : q)),
     );
 
     setEditingId(null);
@@ -117,7 +117,7 @@ export default function QuestionBank({ test }) {
     <div className="relative p-2">
       <div className="flex justify-between flex-wrap items-center">
         <div>
-          <p>{questions ? questions.length: 0} questions</p>
+          <p>{questions ? questions.length : 0} questions</p>
         </div>
         <Dropdown
           placement="auto"
@@ -181,7 +181,7 @@ export default function QuestionBank({ test }) {
                   // q.generated_by_ai &&
                   toggleAIExpand(q.id)
                 }
-                className={`relative bg-white border border-teal-100 p-4 sm:p-5 rounded-xl shadow-sm overflow-hidden cursor-pointer ${
+                className={`relative bg-white border border-sky-100 p-4 sm:p-5 rounded-xl shadow-sm overflow-hidden cursor-pointer ${
                   q.aiGenerated ? "hover:bg-gray-50 transition" : ""
                 }`}
               >
@@ -201,7 +201,7 @@ export default function QuestionBank({ test }) {
                   <>
                     <input
                       type="text"
-                      className="w-full border border-teal-200 rounded-lg px-3 py-2 mb-3 text-sm sm:text-base"
+                      className="w-full border border-sky-200 rounded-lg px-3 py-2 mb-3 text-sm sm:text-base"
                       value={editQuestion.title}
                       onChange={(e) =>
                         setEditQuestion({
@@ -218,7 +218,7 @@ export default function QuestionBank({ test }) {
                         >
                           <input
                             type="text"
-                            className="flex-1 border border-teal-200 rounded-lg px-3 py-2 text-sm sm:text-base w-full"
+                            className="flex-1 border border-sky-200 rounded-lg px-3 py-2 text-sm sm:text-base w-full"
                             value={opt}
                             onChange={(e) => {
                               const updated = [...editQuestion.options];
@@ -255,7 +255,7 @@ export default function QuestionBank({ test }) {
                     <div className="flex flex-col sm:flex-row gap-3 mt-3">
                       <button
                         onClick={handleUpdate}
-                        className="flex items-center justify-center px-3 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition"
+                        className="flex items-center justify-center px-3 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700 transition"
                       >
                         <Save className="w-4 h-4 mr-2" /> Update
                       </button>

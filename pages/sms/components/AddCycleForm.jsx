@@ -16,14 +16,14 @@ export function AddCycleForm({ school, getSchool }) {
     end_date: "",
     session: "",
     index: "",
-    is_current:false,
+    is_current: false,
     school: school.id,
   });
   const [btnDisabled, setBtnStatus] = useState(true);
   const [btn2Disabled, setBtn2Status] = useState(true);
   const { setModalStatus } = useModalContext();
   const { setIsLoading } = useLoadingContext();
-    const indexes = [
+  const indexes = [
     {
       title: "First",
       value: "1",
@@ -60,7 +60,7 @@ export function AddCycleForm({ school, getSchool }) {
       onSuccess: (response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-         toast.success("Cycle added");
+          toast.success("Cycle added");
           getSchool();
           setModalStatus(false);
         } else if (response["status"] == "error") {
@@ -98,7 +98,7 @@ export function AddCycleForm({ school, getSchool }) {
     // showNewCycleForm ? (
     //   <div className="">
     //     <p
-    //       className="text-teal-600 text-sm text-center mt-10 cursor-pointer"
+    //       className="text-sky-600 text-sm text-center mt-10 cursor-pointer"
     //       onClick={() => setShowNewCycleForm((prev) => !prev)}
     //     >
     //       I want to choose form existing cycles
@@ -137,7 +137,7 @@ export function AddCycleForm({ school, getSchool }) {
             label={"Index (e.g 1 for first)"}
             name={"index"}
             id={"index"}
-            type={'number'}
+            type={"number"}
             value={newCycleForm.index}
             options={indexes}
             onChange={(value) => {
@@ -182,13 +182,10 @@ export function AddCycleForm({ school, getSchool }) {
           />
         </div>
         <div className="text-gray-600 text-sm mt-4 flex items-center gap-2">
-          <p>
-
-          Is this the current academic cycle?
-          </p>
+          <p>Is this the current academic cycle?</p>
           <Checkbox
-            value = {newCycleForm.is_current}
-            checked =  {newCycleForm.is_current}
+            value={newCycleForm.is_current}
+            checked={newCycleForm.is_current}
             className=""
             onChange={(e) => {
               setNewCycleForm((current) => ({
@@ -248,7 +245,7 @@ export function AddCycleForm({ school, getSchool }) {
     //           />
     //         </p>
     //         <p
-    //           className="text-teal-600 text-sm text-center mt-10 cursor-pointer"
+    //           className="text-sky-600 text-sm text-center mt-10 cursor-pointer"
     //           onClick={() => setShowNewCycleForm((prev) => !prev)}
     //         >
     //           The cycle that I want to add isn't listed

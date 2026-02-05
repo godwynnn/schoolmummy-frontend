@@ -183,7 +183,7 @@ function AddChild({ setChildren, setModalStatus, setMode = null }) {
             <Button
               type="submit"
               text="Submit"
-              className="px-5 py-2 bg-teal-600 text-white rounded-xl hover:bg-teal-700"
+              className="px-5 py-2 bg-sky-600 text-white rounded-xl hover:bg-sky-700"
             />
           ) : (
             <CircularLoading />
@@ -193,7 +193,7 @@ function AddChild({ setChildren, setModalStatus, setMode = null }) {
         {setMode && (
           <p
             onClick={() => setMode("existing")}
-            className="text-xs cursor-pointer text-center font-semibold text-teal-700 hover:text-teal-500"
+            className="text-xs cursor-pointer text-center font-semibold text-sky-700 hover:text-sky-500"
           >
             Child already exists?
           </p>

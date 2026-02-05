@@ -60,7 +60,7 @@ function EditAssignment({ assignment, setAssignment, classProfile }) {
   return (
     <section className="md:p-5 p-2">
       <div className="max-w-2xl mx-auto p-4">
-        <h1 className="text-xl font-semibold text-teal-700 mb-4">
+        <h1 className="text-xl font-semibold text-sky-700 mb-4">
           Edit Assignment
         </h1>
         {teacherSubjects && classProfile ? (

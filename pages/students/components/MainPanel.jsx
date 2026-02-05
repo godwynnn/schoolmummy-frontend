@@ -42,7 +42,7 @@ export default function MainPanel({
             <h3 className="font-medium mb-3">Attachments</h3>
             <div className="">
               <MediaGrid media={lesson.media} />
-               {/* {lesson.media.map((f) => (
+              {/* {lesson.media.map((f) => (
                 <RenderPreview key={f.id} fileUrl={ENDPOINT + f.file} />
               ))} */}
             </div>
@@ -64,8 +64,8 @@ export default function MainPanel({
           <section className="mb-6">
             <h3 className="font-medium mb-3">Attachments</h3>
             <div className="">
-             <MediaGrid media={activeTopic.media} />
-               {/* {lesson.media.map((f) => (
+              <MediaGrid media={activeTopic.media} />
+              {/* {lesson.media.map((f) => (
                 <RenderPreview key={f.id} fileUrl={ENDPOINT + f.file} />
               ))} */}
             </div>
@@ -113,7 +113,7 @@ export default function MainPanel({
             <h3 className="font-medium mb-3">Attachments / Media</h3>
             <div className="">
               <MediaGrid media={activeModule.media} />
-               {/* {lesson.media.map((f) => (
+              {/* {lesson.media.map((f) => (
                 <RenderPreview key={f.id} fileUrl={ENDPOINT + f.file} />
               ))} */}
             </div>
@@ -128,7 +128,7 @@ export default function MainPanel({
             ${
               moduleCompleted
                 ? "bg-gray-400 cursor-not-allowed text-gray-200"
-                : "bg-teal-600 hover:bg-teal-700 text-white"
+                : "bg-sky-600 hover:bg-sky-700 text-white"
             }`}
           >
             <Check /> {moduleCompleted ? "Completed" : "Mark as complete"}

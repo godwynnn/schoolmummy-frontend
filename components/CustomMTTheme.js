@@ -1,7 +1,7 @@
 export const customMTTheme = {
   button: {
     defaultProps: {
-      color: "teal", // Default color for buttons
+      color: "sky", // Default color for buttons
       // variant: "filled", // Default variant
       // size: "lg", // Default size
     },
@@ -13,26 +13,26 @@ export const customMTTheme = {
         disabled: {
           opacity: 0.6, // Opacity for disabled state
           cursor: "not-allowed", // Cursor for disabled state
-          className: "!bg-teal-200", // Background for disabled state
+          className: "!bg-sky-200", // Background for disabled state
           color: "text-black", // Text color for disabled state
           pointerEvents: "pointer-events-none", // Prevent interactions
         },
       },
       variants: {
         filled: {
-          teal: {
-            background: "bg-teal-500", // Background for filled teal buttons
+          sky: {
+            background: "bg-sky-500", // Background for filled sky buttons
             color: "text-white", // Text color
             boxShadow: "shadow-none", // No shadow
-            hover: "hover:bg-teal-600", // Hover background
+            hover: "hover:bg-sky-600", // Hover background
             hoverShadow: "hover:shadow-md", // Hover shadow
           },
         },
         text: {
-          teal: {
+          sky: {
             background: "", // No background for text variant
-            color: "text-teal-500", // Text color
-            hover: "hover:bg-teal-50", // Hover background
+            color: "text-sky-500", // Text color
+            hover: "hover:bg-sky-50", // Hover background
             boxShadow: "shadow-none", // No shadow
           },
         },

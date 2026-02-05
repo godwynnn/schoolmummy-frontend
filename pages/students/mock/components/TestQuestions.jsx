@@ -105,7 +105,7 @@ export default function TestQuestions({ testId, questions, scorePerQuestion }) {
               key={i}
               onClick={() => selectAnswer(q.id, opt)}
               className={`w-full text-left px-4 py-2 rounded-lg border ${
-                selected === opt ? "bg-teal-600 text-white" : "bg-gray-100"
+                selected === opt ? "bg-sky-600 text-white" : "bg-gray-100"
               }`}
             >
               {opt}
@@ -127,14 +127,14 @@ export default function TestQuestions({ testId, questions, scorePerQuestion }) {
         {index === questions.length - 1 ? (
           <button
             onClick={handleSubmit}
-            className="px-6 py-2 bg-teal-600 text-white rounded-lg"
+            className="px-6 py-2 bg-sky-600 text-white rounded-lg"
           >
             Submit
           </button>
         ) : (
           <button
             onClick={() => setIndex((i) => i + 1)}
-            className="flex items-center gap-1 px-4 py-2 bg-teal-600 text-white rounded-lg"
+            className="flex items-center gap-1 px-4 py-2 bg-sky-600 text-white rounded-lg"
           >
             Next <ChevronRight size={16} />
           </button>

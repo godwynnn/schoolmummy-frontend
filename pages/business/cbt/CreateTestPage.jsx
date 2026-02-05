@@ -1,7 +1,6 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
-import { ClipboardList, Trophy } from "lucide-react";
 import { motion } from "framer-motion";
+import { ClipboardList, Trophy } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export default function CreateTestPage() {
   const navigate = useNavigate();
@@ -11,7 +10,7 @@ export default function CreateTestPage() {
       title: "Create Class Test",
       desc: "Design and assign tests for your classrooms with flexible settings.",
       icon: ClipboardList,
-      bg: "from-teal-400 to-teal-600",
+      bg: "from-sky-400 to-sky-600",
       path: "../../cbt/create-class-test",
       delay: 0.1,
     },
@@ -19,7 +18,7 @@ export default function CreateTestPage() {
       title: "Create Competition Test",
       desc: "Host inter-school or public competitions for participants.",
       icon: Trophy,
-      bg: "from-teal-400 to-teal-600",
+      bg: "from-sky-400 to-sky-600",
       path: "../../cbt/create/competition",
       delay: 0.2,
     },
@@ -27,7 +26,7 @@ export default function CreateTestPage() {
 
   return (
     <div className="p-6 min-h-screen bg-gray-50">
-      <h1 className="text-3xl font-bold text-teal-700 mb-4">Create a Test</h1>
+      <h1 className="text-3xl font-bold text-sky-700 mb-4">Create a Test</h1>
       <p className="text-gray-600 mb-10">
         Choose the type of test you want to create:
       </p>
@@ -53,7 +52,9 @@ export default function CreateTestPage() {
             <h2 className="text-xl font-semibold text-gray-800 mb-2">
               {option.title}
             </h2>
-            <p className="text-gray-600 text-sm leading-relaxed">{option.desc}</p>
+            <p className="text-gray-600 text-sm leading-relaxed">
+              {option.desc}
+            </p>
           </motion.div>
         ))}
       </div>

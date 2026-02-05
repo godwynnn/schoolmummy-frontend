@@ -231,7 +231,7 @@ export default function TestQuestions() {
 
   if (loading || !competition) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen text-teal-600">
+      <div className="flex flex-col items-center justify-center min-h-screen text-sky-600">
         <Loader2 className="animate-spin w-10 h-10 mb-3" />
         <p>Loading competition...</p>
       </div>
@@ -255,7 +255,7 @@ export default function TestQuestions() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
-        <h1 className="text-2xl font-bold text-teal-700 mb-3">
+        <h1 className="text-2xl font-bold text-sky-700 mb-3">
           {competition.title}
         </h1>
         <div className="bg-white shadow-lg p-6 rounded-2xl max-w-md w-full text-gray-700">
@@ -270,7 +270,7 @@ export default function TestQuestions() {
           </ul>
           <button
             onClick={startTest}
-            className="mt-3 px-6 py-3 bg-teal-600 text-white font-semibold rounded-xl hover:bg-teal-700 transition"
+            className="mt-3 px-6 py-3 bg-sky-600 text-white font-semibold rounded-xl hover:bg-sky-700 transition"
           >
             Start Test
           </button>
@@ -288,12 +288,12 @@ export default function TestQuestions() {
     <div className="p-4 sm:p-6 bg-gray-50 min-h-screen">
       {/* Header with timer */}
       <div className="flex justify-between items-center mb-4">
-        <h1 className="text-lg font-semibold text-teal-700">
+        <h1 className="text-lg font-semibold text-sky-700">
           Question {currentIndex + 1} / {questions.length}
         </h1>
         <div
           className={`flex items-center gap-2 font-semibold ${
-            timeLeft < 60 ? "text-red-600" : "text-teal-700"
+            timeLeft < 60 ? "text-red-600" : "text-sky-700"
           }`}
         >
           <Clock className="w-4 h-4" />
@@ -304,7 +304,7 @@ export default function TestQuestions() {
       {/* Progress Bar */}
       <div className="w-full bg-gray-200 rounded-full h-2 mb-6">
         <div
-          className="bg-teal-600 h-2 rounded-full transition-all"
+          className="bg-sky-600 h-2 rounded-full transition-all"
           style={{
             width: `${((currentIndex + 1) / questions.length) * 100}%`,
           }}
@@ -344,7 +344,7 @@ export default function TestQuestions() {
               }}
               className={`w-full text-left px-4 py-2 rounded-xl border transition ${
                 selected == opt
-                  ? "bg-teal-600 text-white border-teal-700"
+                  ? "bg-sky-600 text-white border-sky-700"
                   : "bg-gray-100 hover:bg-gray-200 border-gray-300 text-gray-700"
               }`}
             >
@@ -365,7 +365,7 @@ export default function TestQuestions() {
               onClick={() => handleJump(i)}
               className={`w-8 h-8 rounded-md font-medium text-sm transition ${
                 isActive
-                  ? "bg-teal-700 text-white"
+                  ? "bg-sky-700 text-white"
                   : answered
                     ? "bg-green-500 text-white hover:bg-green-600"
                     : "bg-gray-300 text-gray-700 hover:bg-gray-400"
@@ -385,7 +385,7 @@ export default function TestQuestions() {
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition ${
             currentIndex === 0
               ? "bg-gray-200 text-gray-400 cursor-not-allowed"
-              : "bg-teal-600 text-white hover:bg-teal-700"
+              : "bg-sky-600 text-white hover:bg-sky-700"
           }`}
         >
           <ChevronLeft className="w-4 h-4" /> Previous
@@ -394,14 +394,14 @@ export default function TestQuestions() {
         {currentIndex === questions.length - 1 ? (
           <button
             onClick={handleSubmit}
-            className="px-6 py-2 bg-teal-700 text-white font-semibold rounded-lg hover:bg-teal-800 transition"
+            className="px-6 py-2 bg-sky-700 text-white font-semibold rounded-lg hover:bg-sky-800 transition"
           >
             Submit Test
           </button>
         ) : (
           <button
             onClick={goNext}
-            className="flex items-center gap-2 px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition"
+            className="flex items-center gap-2 px-4 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700 transition"
           >
             Next <ChevronRight className="w-4 h-4" />
           </button>
@@ -424,7 +424,7 @@ export default function TestQuestions() {
               exit={{ y: 30, opacity: 0 }}
               transition={{ duration: 0.3 }}
             >
-              <h2 className="text-xl font-bold text-teal-700 mb-3">
+              <h2 className="text-xl font-bold text-sky-700 mb-3">
                 Test Completed 🎉
               </h2>
               <p className="text-gray-600 mb-2">
@@ -432,7 +432,7 @@ export default function TestQuestions() {
               </p>
               <p className="text-gray-700 text-lg mb-4">
                 Your Score:{" "}
-                <span className="font-semibold text-teal-700">
+                <span className="font-semibold text-sky-700">
                   {totalScore} /{" "}
                   {parseInt(questions.length * competition.score)}
                 </span>
@@ -442,7 +442,7 @@ export default function TestQuestions() {
                 onClick={() =>
                   navigate(`/studentarea/classrooms/${clid}/tests`)
                 }
-                className="mt-5 px-6 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition"
+                className="mt-5 px-6 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700 transition"
               >
                 Back to Dashboard
               </button>

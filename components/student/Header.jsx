@@ -12,7 +12,7 @@ export default function Header({ menuItems, userAccountMenuItems }) {
     >
       <SideBar menuItems={menuItems}></SideBar>
       <div className="flex flex-1 items-center ">
-        <div className=" rounded-full text-xs p-1 text-gray-600 px-2 bg-teal-50">
+        <div className=" rounded-full text-xs p-1 text-gray-600 px-2 bg-sky-50">
           Beta
         </div>
 

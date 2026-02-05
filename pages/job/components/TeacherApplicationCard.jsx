@@ -22,7 +22,7 @@ function TeacherApplicationCard({ application, job }) {
 
             <div className="flex flex-row flex-wrap gap-1 leading-none">
               {job.subjects.slice(0, 3).map((subject) => (
-                <span className="text-[10px] text-white rounded-md bg-teal-400 p-1 leading-none flex items-center">
+                <span className="text-[10px] text-white rounded-md bg-sky-400 p-1 leading-none flex items-center">
                   {subject}
                 </span>
               ))}

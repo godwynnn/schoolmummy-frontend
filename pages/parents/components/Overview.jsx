@@ -10,7 +10,7 @@ import ParentCardFront from "./ParentCardFront";
  * - Icon: component
  * - to: string (optional)
  * - onClick: function (optional)
- * - color: Tailwind color name (e.g. "teal", "purple", "blue")
+ * - color: Tailwind color name (e.g. "sky", "purple", "blue")
  */
 function QuickActionButton({ title, Icon, onClick, to, color }) {
   const Wrapper = to ? Link : "button";
@@ -99,7 +99,7 @@ export default function Overview({ user, setModalStatus, setChildren }) {
                 title: `Add Child`,
               }))
             }
-            color="teal"
+            color="sky"
           />
 
           {/* Other quick actions */}

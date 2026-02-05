@@ -1,46 +1,45 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { BookOpen, Calendar, ClipboardList, Clock, Loader2 } from "lucide-react";
+import {
+  BookOpen,
+  Calendar,
+  ClipboardList,
+  Clock,
+  Loader2,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { submitRequest } from "../../../../../utils/submitRequest";
 
 import { formatDateTime } from "../../../../../utils/DateTimeFormat";
 
-const TestList = ({ }) => {
+const TestList = ({}) => {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
-  const [tests, setTests] = useState([])
-  const { clid } = useParams()
+  const [tests, setTests] = useState([]);
+  const { clid } = useParams();
   // console.log(clid)
-
 
   useEffect(() => {
     setLoading(true);
     submitRequest({
       url: `/cbt/classroom/tests/${clid}`,
-      method: 'GET',
+      method: "GET",
 
       onSuccess: (response) => {
-        if (response?.status === 'success') {
-          setTests(response?.data)
-          setLoading(false)
-
+        if (response?.status === "success") {
+          setTests(response?.data);
+          setLoading(false);
         }
-      }
-    })
-  }, [])
-
-
-
-
+      },
+    });
+  }, []);
 
   return (
-
     <div className="p-4 sm:p-6 bg-gray-50 min-h-screen">
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
         <div>
-          <h1 className="text-3xl font-bold text-teal-700">My Tests</h1>
+          <h1 className="text-3xl font-bold text-sky-700">My Tests</h1>
           <p className="text-gray-600 text-sm sm:text-base">
             View all your available and upcoming tests
           </p>
@@ -50,7 +49,7 @@ const TestList = ({ }) => {
       {/* Loading Spinner */}
       {loading ? (
         <div className="flex justify-center items-center h-64">
-          <Loader2 className="w-10 h-10 text-teal-600 animate-spin" />
+          <Loader2 className="w-10 h-10 text-sky-600 animate-spin" />
         </div>
       ) : tests.length === 0 ? (
         <div className="text-center text-gray-500 py-20">
@@ -65,9 +64,7 @@ const TestList = ({ }) => {
             transition={{ duration: 0.4 }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
           >
-
-            {(tests.map((val, i) => {
-
+            {tests.map((val, i) => {
               return (
                 <motion.div
                   key={val?.test?.id}
@@ -75,21 +72,21 @@ const TestList = ({ }) => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.1 }}
                   onClick={() => {
-                    !val?.completed?
-                    navigate(`${val?.test?.id}/questions`)
-                    :
-                    ''
-                  
+                    !val?.completed
+                      ? navigate(`${val?.test?.id}/questions`)
+                      : "";
                   }}
-                  className="cursor-pointer bg-white rounded-2xl shadow-md border border-teal-100 
-                           hover:shadow-lg hover:bg-teal-50 transition-all duration-300 p-5 
+                  className="cursor-pointer bg-white rounded-2xl shadow-md border border-sky-100 
+                           hover:shadow-lg hover:bg-sky-50 transition-all duration-300 p-5 
                            flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center mb-3">
-                      <BookOpen className="w-8 h-8 text-teal-500 mr-3" />
-                      <h3 className="text-lg font-semibold text-teal-700">
-                        {val.test.subject?.name||val?.test?.title || "Untitled"}
+                      <BookOpen className="w-8 h-8 text-sky-500 mr-3" />
+                      <h3 className="text-lg font-semibold text-sky-700">
+                        {val.test.subject?.name ||
+                          val?.test?.title ||
+                          "Untitled"}
                       </h3>
                     </div>
 
@@ -114,21 +111,16 @@ const TestList = ({ }) => {
                       e.stopPropagation();
                       navigate(`${val?.test?.id}/questions`);
                     }}
-                    className={`mt-4 px-4 py-2 bg-gradient-to-r ${val?.completed ? "bg-gray-400" : "from-teal-500 to-teal-600"} text-white 
-                             rounded-xl text-sm font-semibold shadow hover:from-teal-600 
-                             hover:to-teal-700 transition-all`}
+                    className={`mt-4 px-4 py-2 bg-gradient-to-r ${val?.completed ? "bg-gray-400" : "from-sky-500 to-sky-600"} text-white 
+                             rounded-xl text-sm font-semibold shadow hover:from-sky-600 
+                             hover:to-sky-700 transition-all`}
                     disabled={val?.completed}
                   >
-                    {val?.completed ?
-                      'completed'
-                      :
-                      'Start Test →'
-                    }
-
+                    {val?.completed ? "completed" : "Start Test →"}
                   </button>
                 </motion.div>
-              )
-            }))}
+              );
+            })}
           </motion.div>
         </AnimatePresence>
       )}

@@ -8,8 +8,7 @@ import { useModalContext } from "../../../contexts/ModalContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
-export function AddDepartmentForm({school, getSchool}) {
- 
+export function AddDepartmentForm({ school, getSchool }) {
   const [newDepartmentForm, setNewDepartmentForm] = useState({
     name: "",
     faculty: "",
@@ -66,7 +65,7 @@ export function AddDepartmentForm({school, getSchool}) {
     // showNewDepartmentForm ? (
     //   <div className="">
     //     <p
-    //       className="text-teal-600 text-sm text-center mt-10 cursor-pointer"
+    //       className="text-sky-600 text-sm text-center mt-10 cursor-pointer"
     //       onClick={() => setShowNewDepartmentForm((prev) => !prev)}
     //     >
     //       I want to choose form existing departments

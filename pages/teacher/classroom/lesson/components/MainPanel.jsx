@@ -129,7 +129,7 @@ export default function MainPanel({
             ${
               moduleCompleted
                 ? "bg-gray-400 cursor-not-allowed text-gray-200"
-                : "bg-teal-600 hover:bg-teal-700 text-white"
+                : "bg-sky-600 hover:bg-sky-700 text-white"
             }`}
           >
             <Check /> {moduleCompleted ? "Completed" : "Mark as complete"}

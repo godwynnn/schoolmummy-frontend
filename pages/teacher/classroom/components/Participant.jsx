@@ -33,7 +33,10 @@ function Participant({
         }));
       },
       onError: (err) => {
-        toastMessage("error", err?.error || "An error occurred. Try again later");
+        toastMessage(
+          "error",
+          err?.error || "An error occurred. Try again later",
+        );
       },
     });
   };
@@ -51,8 +54,8 @@ function Participant({
                 alt={participant.first_name[0]}
               />
             ) : (
-              <div className="w-9 h-9 rounded-full bg-teal-100 flex items-center justify-center">
-                <span className="text-sm font-medium text-teal-800">
+              <div className="w-9 h-9 rounded-full bg-sky-100 flex items-center justify-center">
+                <span className="text-sm font-medium text-sky-800">
                   {participant?.first_name[0]}
                 </span>
               </div>
@@ -67,7 +70,9 @@ function Participant({
               </p>
             )}
             {participant.username && (
-              <p className="text-gray-500 text-xs truncate">@{participant.username}</p>
+              <p className="text-gray-500 text-xs truncate">
+                @{participant.username}
+              </p>
             )}
           </div>
         </div>

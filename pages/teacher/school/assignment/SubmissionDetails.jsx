@@ -108,7 +108,7 @@ export default function SubmissionDetails() {
     <div className="p-4 space-y-4">
       {/* user Info */}
       <Card>
-        <h2 className="text-lg font-semibold text-teal-700">
+        <h2 className="text-lg font-semibold text-sky-700">
           {submission.user?.first_name} {submission.user?.last_name}
         </h2>
         <p className="text-sm text-gray-500">
@@ -169,7 +169,7 @@ export default function SubmissionDetails() {
       {/* Grade Section */}
 
       <Card>
-        <h3 className="font-medium mb-2 text-teal-700">Grade & Feedback</h3>
+        <h3 className="font-medium mb-2 text-sky-700">Grade & Feedback</h3>
 
         <div className="space-y-4">
           <Input

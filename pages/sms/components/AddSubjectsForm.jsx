@@ -106,7 +106,7 @@ function AddSubjectsForm({ school, subjects, getSchool }) {
     showNewSubjectForm ? (
       <div className="">
         <p
-          className="text-teal-600 text-sm text-center mt-10 cursor-pointer"
+          className="text-sky-600 text-sm text-center mt-10 cursor-pointer"
           onClick={() => setShowNewSubjectForm((prev) => !prev)}
         >
           I want to choose form existing subjects
@@ -202,7 +202,7 @@ function AddSubjectsForm({ school, subjects, getSchool }) {
             />
           </p>
           <p
-            className="text-teal-600 text-sm text-center mt-10 cursor-pointer"
+            className="text-sky-600 text-sm text-center mt-10 cursor-pointer"
             onClick={() => setShowNewSubjectForm((prev) => !prev)}
           >
             The subject that I want to add isn't listed

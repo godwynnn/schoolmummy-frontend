@@ -114,7 +114,7 @@ export function AddSessionsForm({ school, getSchool }) {
     // showNewSessionForm ? (
     //   <div className="">
     //     <p
-    //       className="text-teal-600 text-sm text-center mt-10 cursor-pointer"
+    //       className="text-sky-600 text-sm text-center mt-10 cursor-pointer"
     //       onClick={() => setShowNewSessionForm((prev) => !prev)}
     //     >
     //       I want to choose form existing sessions
@@ -223,7 +223,7 @@ export function AddSessionsForm({ school, getSchool }) {
     //           />
     //         </p>
     //         <p
-    //           className="text-teal-600 text-sm text-center mt-10 cursor-pointer"
+    //           className="text-sky-600 text-sm text-center mt-10 cursor-pointer"
     //           onClick={() => setShowNewSessionForm((prev) => !prev)}
     //         >
     //           The session that I want to add isn't listed

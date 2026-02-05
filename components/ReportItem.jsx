@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 function ReportItem({ report }) {
   return (
     <div
-      className="p-0 m-0 rounded-xl md:w-md hover:bg-teal-50 border border-gray-100"
+      className="p-0 m-0 rounded-xl md:w-md hover:bg-sky-50 border border-gray-100"
       name=""
       report_id=""
     >

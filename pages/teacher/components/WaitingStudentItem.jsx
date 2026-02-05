@@ -8,7 +8,6 @@ export default function WaitingStudentItem({
   setSelectedStudents,
   setStudentProfiles,
   selectedStudents,
-
 }) {
   const { setIsLoading } = useLoadingContext();
   const { user } = useUserContext();
@@ -16,7 +15,8 @@ export default function WaitingStudentItem({
   return (
     <div
       className={`hover:bg-gray-100  ${
-        selectedStudents.includes(studentProfile.user.id) && "bg-teal-100 hover:bg-teal-50"
+        selectedStudents.includes(studentProfile.user.id) &&
+        "bg-sky-100 hover:bg-sky-50"
       }  flex justify-between items-center transition-colors duration-150 cursor-pointer pr-4`}
     >
       <div
@@ -25,7 +25,7 @@ export default function WaitingStudentItem({
           setSelectedStudents((prev) =>
             prev.includes(studentProfile.user.id)
               ? prev.filter((p) => p != studentProfile.user.id)
-              : [...prev, studentProfile.user.id]
+              : [...prev, studentProfile.user.id],
           )
         }
       >
@@ -37,8 +37,8 @@ export default function WaitingStudentItem({
               alt={(studentProfile?.user || participant)?.first_name?.[0]}
             />
           ) : (
-            <div className="w-9 h-9 rounded-full bg-teal-100 flex items-center justify-center">
-              <span className="text-sm font-medium text-teal-800">
+            <div className="w-9 h-9 rounded-full bg-sky-100 flex items-center justify-center">
+              <span className="text-sm font-medium text-sky-800">
                 {(studentProfile?.user || participant)?.first_name?.[0]}
               </span>
             </div>
@@ -47,9 +47,8 @@ export default function WaitingStudentItem({
 
         <div>
           <p className="font-medium text-sm text-gray-800 truncate">
-            {(studentProfile?.user)?.first_name}{" "}
-            {(studentProfile?.user)?.last_name}{" "}
-            
+            {studentProfile?.user?.first_name}{" "}
+            {studentProfile?.user?.last_name}{" "}
           </p>
 
           {studentProfile?.department && (
@@ -61,11 +60,10 @@ export default function WaitingStudentItem({
       </div>
 
       {/* MENU */}
-        <WaitingStudentClassDropdown
-          studentProfile={studentProfile}
-          setStudentProfiles={setStudentProfiles}
-        />
- 
+      <WaitingStudentClassDropdown
+        studentProfile={studentProfile}
+        setStudentProfiles={setStudentProfiles}
+      />
     </div>
   );
 }

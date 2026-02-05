@@ -26,7 +26,7 @@ function SideMenu({ menuItems }) {
                 className={`  flex flex-1 gap-6 items-center p-2 px-4 border-l-4 w-full h-11 font-normal
                       cursor-pointer ${
                         isActiveRoot
-                          ? "bg-teal-50  text-teal-800 border-l-teal-600"
+                          ? "bg-sky-50  text-sky-800 border-l-sky-600"
                           : " text-gray-500 hover:bg-gray-100 border-transparent"
                       }`}
               >
@@ -34,12 +34,12 @@ function SideMenu({ menuItems }) {
                   <item.icon
                     size={20}
                     strokeWidth={isActiveRoot ? 1.5 : 1.5}
-                    className={isActiveRoot ? "text-teal-700" : "text-black"}
+                    className={isActiveRoot ? "text-sky-700" : "text-black"}
                   />
                 )}
                 <span
                   className={`text-md ${
-                    isActiveRoot ? "text-teal-800" : "text-black"
+                    isActiveRoot ? "text-sky-800" : "text-black"
                   }`}
                 >
                   {item.title}
@@ -77,7 +77,7 @@ function SideMenu({ menuItems }) {
               className={`  flex flex-1 gap-6 items-center font-normal p-2 px-4 border-l-4 w-full h-11
                       cursor-pointer ${
                         isActive
-                          ? "bg-teal-50 text-teal-800 border-l-teal-600"
+                          ? "bg-sky-50 text-sky-800 border-l-sky-600"
                           : " text-gray-500 hover:bg-gray-100 border-transparent"
                       }`}
             >
@@ -85,12 +85,12 @@ function SideMenu({ menuItems }) {
                 <Icon
                   size={20}
                   strokeWidth={isActive ? 1.5 : 1.5}
-                  className={isActive ? "text-teal-700" : "text-black"}
+                  className={isActive ? "text-sky-700" : "text-black"}
                 />
               )}
               <span
                 className={`text-md ${
-                  isActive ? "text-teal-800" : "text-black"
+                  isActive ? "text-sky-800" : "text-black"
                 }`}
               >
                 {item.title}

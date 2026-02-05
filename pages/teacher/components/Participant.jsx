@@ -22,7 +22,8 @@ function Participant({
   return (
     <div
       className={`hover:bg-gray-100  ${
-        selectedStudents?.includes(profile.user.id) && "bg-teal-100 hover:bg-teal-50"
+        selectedStudents?.includes(profile.user.id) &&
+        "bg-sky-100 hover:bg-sky-50"
       }  flex justify-between items-center transition-colors duration-150 cursor-pointer pr-4`}
     >
       <div
@@ -31,7 +32,7 @@ function Participant({
           setSelectedStudents((prev) =>
             prev.includes(profile.user.id)
               ? prev.filter((p) => p != profile.user.id)
-              : [...prev, profile.user.id]
+              : [...prev, profile.user.id],
           )
         }
       >
@@ -43,8 +44,8 @@ function Participant({
               alt={(profile?.user || participant)?.first_name?.[0]}
             />
           ) : (
-            <div className="w-9 h-9 rounded-full bg-teal-100 flex items-center justify-center">
-              <span className="text-sm font-medium text-teal-800">
+            <div className="w-9 h-9 rounded-full bg-sky-100 flex items-center justify-center">
+              <span className="text-sm font-medium text-sky-800">
                 {(profile?.user || participant)?.first_name?.[0]}
               </span>
             </div>

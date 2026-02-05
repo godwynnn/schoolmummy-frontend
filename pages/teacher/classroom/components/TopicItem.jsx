@@ -78,7 +78,7 @@ export default function TopicItem({
       <div
         className={`group flex flex-col px-3 py-2 rounded-md cursor-pointer ${
           isTopicActive
-            ? "bg-teal-100 text-teal-700"
+            ? "bg-sky-100 text-sky-700"
             : "hover:bg-gray-100 text-gray-700"
         }`}
       >
@@ -169,7 +169,7 @@ export default function TopicItem({
                             setClassroom,
                             "topic",
                             topic.id,
-                            res.data
+                            res.data,
                           )
                         }
                         model={"topics"}
@@ -252,7 +252,7 @@ export default function TopicItem({
                         onClick={() => onSelectModule(topic, mod)}
                         className={`group px-2 py-1 rounded-md text-sm cursor-pointer flex items-center justify-between ${
                           activeModule?.id === mod.id
-                            ? "bg-teal-100 text-teal-700"
+                            ? "bg-sky-100 text-sky-700"
                             : "text-gray-700 hover:bg-gray-100"
                         }`}
                       >

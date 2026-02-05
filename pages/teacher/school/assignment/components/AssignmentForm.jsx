@@ -36,7 +36,6 @@ export default function AssignmentForm({
     due_date: normalizeDateTime(assignment?.due_date),
   });
 
-
   const [previewUrl, setPreviewUrl] = useState(null);
   const [previewFileName, setPreviewFileName] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -109,7 +108,7 @@ export default function AssignmentForm({
             isOpen: false,
           }));
           toast.success(
-            `Assignment ${assignment ? "updated" : "created"} successfully`
+            `Assignment ${assignment ? "updated" : "created"} successfully`,
           );
         } else {
           toast.error(response.error || "An error occured. Try again later");
@@ -206,8 +205,8 @@ export default function AssignmentForm({
                      file:mr-2 file:py-1 file:px-3
                      file:rounded-md file:border-0
                      file:text-sm file:font-semibold
-                     file:bg-teal-50 file:text-teal-700
-                     hover:file:bg-teal-100"
+                     file:bg-sky-50 file:text-sky-700
+                     hover:file:bg-sky-100"
               />
               <Button
                 type="button"
@@ -230,8 +229,8 @@ export default function AssignmentForm({
                  file:mr-2 file:py-1 file:px-3
                  file:rounded-md file:border-0
                  file:text-sm file:font-semibold
-                 file:bg-teal-50 file:text-teal-700
-                 hover:file:bg-teal-100"
+                 file:bg-sky-50 file:text-sky-700
+                 hover:file:bg-sky-100"
           />
         )}
       </div>

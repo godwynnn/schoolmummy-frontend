@@ -180,7 +180,7 @@ function Login() {
           <div className="">
             <Link
               to={"/auth/forgot-password"}
-              className="text-teal-900 font-semibold text-sm hover:text-blue-950"
+              className="text-sky-900 font-semibold text-sm hover:text-blue-950"
             >
               Forgot password
             </Link>

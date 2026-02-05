@@ -1,27 +1,19 @@
-import React, { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import CircularLoading from "../../components/CircularLoading";
-import { useUserContext } from "../../contexts/UserContext";
-import { UseJobsContext } from "../../contexts/job/JobsContext";
-import { ENDPOINT } from "../../utils/env";
-import PDFURLViewer from "../../components/PDFURLViewer";
 import {
-  CancelOutlined,
-  CheckOutlined,
-  DownloadOutlined,
-  MoreVertOutlined,
   DateRangeOutlined,
+  DownloadOutlined,
   HomeOutlined,
   MoneyRounded,
   PersonOutline,
   WorkOutline,
 } from "@mui/icons-material";
-import { IconButton, Menu, MenuItem } from "@mui/material";
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import CircularLoading from "../../components/CircularLoading";
+import PDFURLViewer from "../../components/PDFURLViewer";
 import { useConfirmContext } from "../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { POST } from "../../utils/request";
-import toastMessage from "../../utils/toast";
 import { UseApplicationsContext } from "../../contexts/job/ApplicationsContext";
+import { ENDPOINT } from "../../utils/env";
 import formatCurrency from "../../utils/formatCurrency";
 
 function JobApplicationView() {
@@ -46,8 +38,8 @@ function JobApplicationView() {
       setApplication(
         () =>
           applications.filter(
-            (application, _) => application?.id == applicationId
-          )[0]
+            (application, _) => application?.id == applicationId,
+          )[0],
       );
     }
   }, [applications]);
@@ -74,7 +66,6 @@ function JobApplicationView() {
                 <p className=" text-gray-400 leading-none text-sm">
                   {job.location}
                 </p>
-               
               </div>
 
               <div className="">
@@ -91,57 +82,48 @@ function JobApplicationView() {
                 )}
               </div>
             </div>
-             <div className="flex flex-row flex-wrap gap-1 mt-5">
-                  {job.subjects.slice(0, 3).map((subject) => (
-                    <span className="text-xs leading-none text-white rounded-md bg-teal-400 p-1 leading-none flex items-center">
-                      {subject}
-                    </span>
-                  ))}
+            <div className="flex flex-row flex-wrap gap-1 mt-5">
+              {job.subjects.slice(0, 3).map((subject) => (
+                <span className="text-xs leading-none text-white rounded-md bg-sky-400 p-1 leading-none flex items-center">
+                  {subject}
+                </span>
+              ))}
 
-                  {job.subjects.length ? (
-                    <span>
-                      {" "}
-                      {job.subjects.length - 3 > 0 &&
-                        `+${job.subjects.length - 3}`}{" "}
-                    </span>
-                  ) : (
-                    ""
-                  )}
-                </div>
-                <div className="flex md:flex-row flex-wrap gap-2 mt-2 capitalize text-xs">
-                  <p className="text-gray-500  leading-none flex flex-row items-center">
-                    <PersonOutline
-                      fontSize={"small"}
-                      className="text-gray-600"
-                    />{" "}
-                    {job.gender}
-                  </p>
-                  <p className="text-gray-500  leading-none flex flex-row items-center">
-                    <HomeOutlined
-                      fontSize={"small"}
-                      className="text-gray-600"
-                    />{" "}
-                    {job.mode}
-                  </p>
-                  <p className="text-gray-500  leading-none flex flex-row items-center">
-                    <WorkOutline fontSize={"small"} className="text-gray-600" />{" "}
-                    {job.type}
-                  </p>
-                  <p className="text-gray-500  leading-none flex flex-row items-center">
-                    <MoneyRounded
-                      fontSize={"small"}
-                      className="text-gray-600"
-                    />{" "}
-                    {formatCurrency(job.salary, "NGN")}
-                  </p>
-                  <p className="text-gray-500  leading-none flex flex-row items-center">
-                    <DateRangeOutlined
-                      fontSize={"small"}
-                      className="text-gray-600"
-                    />{" "}
-                    {new Date(job.date_time_added).toLocaleDateString()}
-                  </p>
-                </div>
+              {job.subjects.length ? (
+                <span>
+                  {" "}
+                  {job.subjects.length - 3 > 0 &&
+                    `+${job.subjects.length - 3}`}{" "}
+                </span>
+              ) : (
+                ""
+              )}
+            </div>
+            <div className="flex md:flex-row flex-wrap gap-2 mt-2 capitalize text-xs">
+              <p className="text-gray-500  leading-none flex flex-row items-center">
+                <PersonOutline fontSize={"small"} className="text-gray-600" />{" "}
+                {job.gender}
+              </p>
+              <p className="text-gray-500  leading-none flex flex-row items-center">
+                <HomeOutlined fontSize={"small"} className="text-gray-600" />{" "}
+                {job.mode}
+              </p>
+              <p className="text-gray-500  leading-none flex flex-row items-center">
+                <WorkOutline fontSize={"small"} className="text-gray-600" />{" "}
+                {job.type}
+              </p>
+              <p className="text-gray-500  leading-none flex flex-row items-center">
+                <MoneyRounded fontSize={"small"} className="text-gray-600" />{" "}
+                {formatCurrency(job.salary, "NGN")}
+              </p>
+              <p className="text-gray-500  leading-none flex flex-row items-center">
+                <DateRangeOutlined
+                  fontSize={"small"}
+                  className="text-gray-600"
+                />{" "}
+                {new Date(job.date_time_added).toLocaleDateString()}
+              </p>
+            </div>
             <div className="mt-3 md:px-3 px-2 ">
               <div className="flex-1 flex-col flex gap-1 mt-5">
                 <p className="font-semibold  text-gray-900 leading-none md:text-xl text-lg">
@@ -179,13 +161,11 @@ function JobApplicationView() {
                             download
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-5 py-2 bg-teal-400 hover:bg-teal-500 cursor-pointer rounded-full text-sm text-white font-semibold"
+                            className="px-5 py-2 bg-sky-400 hover:bg-sky-500 cursor-pointer rounded-full text-sm text-white font-semibold"
                           >
                             <DownloadOutlined />{" "}
-                            {application.cv
-                              .split("/")
-                              .at(-1)
-                              .slice(0, 20) + ".pdf"}
+                            {application.cv.split("/").at(-1).slice(0, 20) +
+                              ".pdf"}
                           </a>
                         </div>
                       </div>

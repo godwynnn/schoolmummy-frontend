@@ -53,7 +53,11 @@ export default function OrganizationManagement() {
       return;
     }
     try {
-      await createOrganization({ name: form.name.trim(), description: form.description, category: form.category });
+      await createOrganization({
+        name: form.name.trim(),
+        description: form.description,
+        category: form.category,
+      });
       setForm({ name: "", description: "", category: "Government" });
       setShowForm(false);
       await loadOrgs();
@@ -79,7 +83,9 @@ export default function OrganizationManagement() {
   return (
     <div className="max-w-4xl mx-auto p-6 bg-white rounded-2xl shadow space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-gray-800">Organization Management</h1>
+        <h1 className="text-2xl font-semibold text-gray-800">
+          Organization Management
+        </h1>
         <div className="space-x-2">
           <button
             onClick={() => navigate(-1)}
@@ -89,7 +95,7 @@ export default function OrganizationManagement() {
           </button>
           <button
             onClick={() => setShowForm((s) => !s)}
-            className="px-3 py-1 bg-teal-600 text-white rounded hover:bg-teal-700"
+            className="px-3 py-1 bg-sky-600 text-white rounded hover:bg-sky-700"
           >
             {showForm ? "Close" : "+ Create New Organization"}
           </button>
@@ -99,7 +105,9 @@ export default function OrganizationManagement() {
       {showForm && (
         <form onSubmit={handleCreate} className="border p-4 rounded space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Organization Name</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Organization Name
+            </label>
             <Input
               name="name"
               value={form.name}
@@ -110,7 +118,9 @@ export default function OrganizationManagement() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Description
+            </label>
             <textarea
               name="description"
               value={form.description}
@@ -121,7 +131,9 @@ export default function OrganizationManagement() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Category
+            </label>
             <CustomSelect
               options={[
                 { title: "Government", value: "Government" },
@@ -135,8 +147,19 @@ export default function OrganizationManagement() {
           </div>
 
           <div className="flex justify-end gap-3">
-            <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 bg-gray-200 rounded">Cancel</button>
-            <button type="submit" className="px-4 py-2 bg-teal-600 text-white rounded">Save Organization</button>
+            <button
+              type="button"
+              onClick={() => setShowForm(false)}
+              className="px-4 py-2 bg-gray-200 rounded"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="px-4 py-2 bg-sky-600 text-white rounded"
+            >
+              Save Organization
+            </button>
           </div>
         </form>
       )}
@@ -146,7 +169,9 @@ export default function OrganizationManagement() {
         {loading ? (
           <p className="text-gray-500">Loading...</p>
         ) : orgs.length === 0 ? (
-          <p className="text-gray-500">No organizations yet. Create one above.</p>
+          <p className="text-gray-500">
+            No organizations yet. Create one above.
+          </p>
         ) : (
           <ul className="space-y-3">
             {orgs.map((org) => {
@@ -155,11 +180,18 @@ export default function OrganizationManagement() {
               const description = org.description ?? org.desc ?? "";
               const category = org.category ?? "";
               return (
-                <li key={id} className="flex items-start justify-between p-3 border rounded">
+                <li
+                  key={id}
+                  className="flex items-start justify-between p-3 border rounded"
+                >
                   <div>
                     <div className="font-semibold">{name}</div>
                     <div className="text-sm text-gray-600">{description}</div>
-                    {category && <div className="text-xs text-gray-500 mt-1 italic">{category}</div>}
+                    {category && (
+                      <div className="text-xs text-gray-500 mt-1 italic">
+                        {category}
+                      </div>
+                    )}
                   </div>
                   <div className="flex items-center gap-2">
                     <button

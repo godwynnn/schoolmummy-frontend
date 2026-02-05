@@ -33,14 +33,14 @@ export default function ParentCardFront({ user, role }) {
   return (
     <div className="flex items-center justify-center">
       <div
-        className={`relative flex flex-col items-center overflow-hidden shadow-md text-black rounded-md border border-teal-700`}
+        className={`relative flex flex-col items-center overflow-hidden shadow-md text-black rounded-md border border-sky-700`}
         style={{ width: "212px", height: "336px", backgroundColor: "#ffffff" }}
       >
         <div className="flex flex-col items-start mt-2 w-full pl-6 z-20 relative">
           <CardHeader logoBase64={logoBase64} />
           <CardPhoto
             avatarBase64={avatarBase64}
-            secondaryColor={"teal"}
+            secondaryColor={"sky"}
             user={user}
           />
           <CardInfo user={user} />
@@ -53,7 +53,7 @@ export default function ParentCardFront({ user, role }) {
         </div>
         <div
           className="absolute bottom-15 -right-14 h-35 w-80 rounded-[2rem] z-0"
-          style={{ backgroundColor: "teal" }}
+          style={{ backgroundColor: "sky" }}
         />
         <svg
           className="absolute z-0 opacity-50 top-20 right-0 left-0 h-48 w-full bottom-15"

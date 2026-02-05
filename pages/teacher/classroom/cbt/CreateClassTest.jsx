@@ -212,7 +212,7 @@ const CreateClassTest = () => {
             text={"Create Test"}
             isLoading={loading}
             disabled={btnDisabled || loading}
-            className="px-5 py-2 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition-all disabled:opacity-60"
+            className="px-5 py-2 bg-sky-600 text-white rounded-xl hover:bg-sky-700 transition-all disabled:opacity-60"
           />
         </div>
       </form>

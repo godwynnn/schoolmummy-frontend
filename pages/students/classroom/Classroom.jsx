@@ -109,9 +109,7 @@ export default function Classroom() {
           label: "Participants",
           value: "participants",
           Icon: Users2,
-          content: (
-            <Participants classroom={classroom} />
-          ),
+          content: <Participants classroom={classroom} />,
         },
       ]);
     }
@@ -157,7 +155,7 @@ export default function Classroom() {
                       onClick={() => handleTabChange(value)}
                       className={`${
                         activeTab === value
-                          ? "text-teal-600 font-medium"
+                          ? "text-sky-600 font-medium"
                           : "text-gray-700"
                       } text-sm p-1 w-full flex flex-col items-center text-gray-500 justify-center hover:bg-gray-100 group  rounded-lg cursor-pointer`}
                     >
@@ -169,18 +167,18 @@ export default function Classroom() {
                           <Icon
                             className={`${
                               activeTab === value
-                                ? "text-teal-600 font-medium"
+                                ? "text-sky-600 font-medium"
                                 : "text-gray-500"
-                            } text-gray-500 group-hover:text-teal-600`}
+                            } text-gray-500 group-hover:text-sky-600`}
                             size={15}
                           />
                         </span>
                         <span
                           className={`${
                             activeTab === value
-                              ? "text-teal-600 font-medium"
+                              ? "text-sky-600 font-medium"
                               : "text-gray-500"
-                          } text-[10px] group-hover:text-teal-600`}
+                          } text-[10px] group-hover:text-sky-600`}
                         >
                           {(label || label).slice(0, 15)}
                         </span>
@@ -193,18 +191,18 @@ export default function Classroom() {
                           <Icon
                             className={`${
                               activeTab === value
-                                ? "text-teal-600 font-medium"
+                                ? "text-sky-600 font-medium"
                                 : "text-gray-500"
-                            } text-gray-500 group-hover:text-teal-600`}
+                            } text-gray-500 group-hover:text-sky-600`}
                             size={15}
                           />
                         </span>
                         <span
                           className={`${
                             activeTab === value
-                              ? "text-teal-600 font-medium"
+                              ? "text-sky-600 font-medium"
                               : "text-gray-500"
-                          } text-xs group-hover:text-teal-600`}
+                          } text-xs group-hover:text-sky-600`}
                         >
                           {(label || label).slice(0, 15)}
                         </span>

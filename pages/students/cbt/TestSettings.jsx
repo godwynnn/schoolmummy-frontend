@@ -39,20 +39,41 @@ const TestSettings = ({ test, onUpdate, onDelete }) => {
       {!editing ? (
         <>
           <div className="space-y-2 sm:space-y-3 text-sm sm:text-base text-gray-700">
-            <p><span className="font-medium">Title:</span> {form.title || "—"}</p>
-            <p><span className="font-medium">School:</span> {form.school || "—"}</p>
-            <p><span className="font-medium">Campus:</span> {form.campus || "—"}</p>
-            <p><span className="font-medium">Class:</span> {form.className || "—"}</p>
-            <p><span className="font-medium">Subject:</span> {form.subject || "—"}</p>
-            <p><span className="font-medium">Test Type:</span> {form.testType || "—"}</p>
-            <p><span className="font-medium">Exam Type:</span> {form.examType || "—"}</p>
-            <p><span className="font-medium">Options per Question:</span> {form.optionsCount || "—"}</p>
+            <p>
+              <span className="font-medium">Title:</span> {form.title || "—"}
+            </p>
+            <p>
+              <span className="font-medium">School:</span> {form.school || "—"}
+            </p>
+            <p>
+              <span className="font-medium">Campus:</span> {form.campus || "—"}
+            </p>
+            <p>
+              <span className="font-medium">Class:</span>{" "}
+              {form.className || "—"}
+            </p>
+            <p>
+              <span className="font-medium">Subject:</span>{" "}
+              {form.subject || "—"}
+            </p>
+            <p>
+              <span className="font-medium">Test Type:</span>{" "}
+              {form.testType || "—"}
+            </p>
+            <p>
+              <span className="font-medium">Exam Type:</span>{" "}
+              {form.examType || "—"}
+            </p>
+            <p>
+              <span className="font-medium">Options per Question:</span>{" "}
+              {form.optionsCount || "—"}
+            </p>
           </div>
 
           <div className="flex flex-col sm:flex-row justify-end gap-3 mt-6">
             <button
               onClick={() => setEditing(true)}
-              className="w-full sm:w-auto px-4 py-2 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition-all"
+              className="w-full sm:w-auto px-4 py-2 bg-sky-600 text-white rounded-xl hover:bg-sky-700 transition-all"
             >
               Edit Test
             </button>
@@ -65,7 +86,10 @@ const TestSettings = ({ test, onUpdate, onDelete }) => {
           </div>
         </>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5 mt-2 sm:mt-3">
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-4 sm:space-y-5 mt-2 sm:mt-3"
+        >
           <Input
             label="Title"
             name="title"
@@ -158,7 +182,7 @@ const TestSettings = ({ test, onUpdate, onDelete }) => {
             </button>
             <button
               type="submit"
-              className="w-full sm:w-auto px-4 py-2 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition-all"
+              className="w-full sm:w-auto px-4 py-2 bg-sky-600 text-white rounded-xl hover:bg-sky-700 transition-all"
             >
               Save Changes
             </button>

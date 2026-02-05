@@ -16,8 +16,7 @@ export default function TeacherClassUI({
   classStudents,
   campus,
 }) {
-
-    const [activeTab, setActiveTab] = useState("reports");
+  const [activeTab, setActiveTab] = useState("reports");
 
   const data = [
     {
@@ -41,7 +40,11 @@ export default function TeacherClassUI({
       value: "tests",
       content:
         teacherClassProfile && campus && school ? (
-          <SchoolClassTestList school={school} campus={campus} cls={teacherClassProfile.class} />
+          <SchoolClassTestList
+            school={school}
+            campus={campus}
+            cls={teacherClassProfile.class}
+          />
         ) : (
           <CircularLoading />
         ),
@@ -54,7 +57,7 @@ export default function TeacherClassUI({
           className="rounded-none border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-5"
           indicatorProps={{
             className:
-              "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
+              "bg-transparent border-b-2 border-sky-700 shadow-none rounded-none",
           }}
         >
           {data.map(({ label, value }) => (
@@ -63,7 +66,7 @@ export default function TeacherClassUI({
               value={value}
               onClick={() => setActiveTab(value)}
               className={`${
-                activeTab === value ? "text-teal-700" : ""
+                activeTab === value ? "text-sky-700" : ""
               } w-max text-sm p-2`}
             >
               {label}

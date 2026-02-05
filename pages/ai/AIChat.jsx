@@ -25,7 +25,8 @@ export default function AIChat() {
     ws,
     connectWS,
     connectStatus,
-    chats, setChats
+    chats,
+    setChats,
   } = useContext(AIChatContext);
 
   // const [roomName, setRoomName] = useState("");
@@ -44,7 +45,6 @@ export default function AIChat() {
       method: "POST",
       data: { title: newMessage },
       onSuccess: (res) => {
-        
         if (res.status === "success" && res?.id) {
           // setRoomName(() => res?.room_name);
           SendChatData(newMessage, res?.id);
@@ -57,12 +57,14 @@ export default function AIChat() {
                 type: "chat_message",
                 sender: "user",
               },
-            })
+            }),
           );
-          setChats((prev)=>[...prev,res])
+          setChats((prev) => [...prev, res]);
           setNewMessage(null);
-          
-          navigate(`/c/${res?.id}`, { state: { new_chat: true, title: newMessage, RoomId: res?.id } });
+
+          navigate(`/c/${res?.id}`, {
+            state: { new_chat: true, title: newMessage, RoomId: res?.id },
+          });
 
           // establishAndSend(res?.room_name);
         }
@@ -103,7 +105,7 @@ export default function AIChat() {
 
               <form
                 className="flex items-center w-full md:max-w-3xl gap-2 group p-2 shadow-sm bg-transparent  rounded-full border border-gray-200"
-                onSubmit={(e)=>handleSendMessage(e)}
+                onSubmit={(e) => handleSendMessage(e)}
               >
                 <input
                   type="text"
@@ -115,7 +117,7 @@ export default function AIChat() {
                 <button
                   type="submit"
                   disabled={!newMessage.trim()}
-                  className="flex h-10 w-10 items-center justify-center cursor-pointer disabled:cursor-auto rounded-full bg-teal-600 text-white shadow-md transition hover:opacity-90 disabled:opacity-50"
+                  className="flex h-10 w-10 items-center justify-center cursor-pointer disabled:cursor-auto rounded-full bg-sky-600 text-white shadow-md transition hover:opacity-90 disabled:opacity-50"
                 >
                   <Send className="h-5 w-5" />
                 </button>

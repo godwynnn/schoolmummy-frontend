@@ -34,7 +34,10 @@ function Participant({
         }));
       },
       onError: (err) => {
-        toastMessage("error", err?.error || "An error occurred. Try again later");
+        toastMessage(
+          "error",
+          err?.error || "An error occurred. Try again later",
+        );
       },
     });
   };
@@ -42,7 +45,10 @@ function Participant({
   return (
     <div className="p-2 hover:bg-gray-50 flex justify-between items-center transition-colors duration-150 rounded-md">
       {/* PARTICIPANT INFO */}
-      <Link className="flex-1" to={`/sms/schools/${profile.school.id}/student/profile/${profile.user.id}`}>
+      <Link
+        className="flex-1"
+        to={`/sms/schools/${profile.school.id}/student/profile/${profile.user.id}`}
+      >
         <div className="flex flex-row items-center gap-3">
           <div className="relative">
             {participant.avatar ? (
@@ -52,8 +58,8 @@ function Participant({
                 alt={participant.first_name?.[0]}
               />
             ) : (
-              <div className="w-9 h-9 rounded-full bg-teal-100 flex items-center justify-center">
-                <span className="text-sm font-medium text-teal-800">
+              <div className="w-9 h-9 rounded-full bg-sky-100 flex items-center justify-center">
+                <span className="text-sm font-medium text-sky-800">
                   {participant?.first_name?.[0]}
                 </span>
               </div>

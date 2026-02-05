@@ -37,14 +37,13 @@ export const EClassroomTestList = ({ classroom }) => {
     <div className="p-4 sm:p-6 bg-gray-50 min-h-screen">
       {/* Header */}
       <div className="flex sm:flex-row justify-end mb-6">
-
         <Button onClick={() => navigate("/cbt")} text={"Create test"} />
       </div>
 
       {/* Loading Spinner */}
       {loading ? (
         <div className="flex justify-center items-center h-64">
-          <Loader2 className="w-10 h-10 text-teal-600 animate-spin" />
+          <Loader2 className="w-10 h-10 text-sky-600 animate-spin" />
         </div>
       ) : tests.length === 0 ? (
         <div className="text-center text-gray-500 py-20">
@@ -67,14 +66,14 @@ export const EClassroomTestList = ({ classroom }) => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.1 }}
                   onClick={() => navigate("/cbt/test/" + test?.id)}
-                  className="cursor-pointer bg-white rounded-2xl shadow-md border border-teal-100 
-                           hover:shadow-lg hover:bg-teal-50 transition-all duration-300 p-5 
+                  className="cursor-pointer bg-white rounded-2xl shadow-md border border-sky-100 
+                           hover:shadow-lg hover:bg-sky-50 transition-all duration-300 p-5 
                            flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center mb-3">
-                      <BookOpen className="w-8 h-8 text-teal-500 mr-3" />
-                      <h3 className="text-lg font-semibold text-teal-700">
+                      <BookOpen className="w-8 h-8 text-sky-500 mr-3" />
+                      <h3 className="text-lg font-semibold text-sky-700">
                         {test.subject?.name || "Untitled"}
                       </h3>
                     </div>
@@ -100,9 +99,9 @@ export const EClassroomTestList = ({ classroom }) => {
                       e.stopPropagation();
                       navigate("/cbt/test/" + test?.id);
                     }}
-                    className="mt-4 px-4 py-2 bg-gradient-to-r from-teal-500 to-teal-600 text-white 
-                             rounded-xl text-sm font-semibold shadow hover:from-teal-600 
-                             hover:to-teal-700 transition-all"
+                    className="mt-4 px-4 py-2 bg-gradient-to-r from-sky-500 to-sky-600 text-white 
+                             rounded-xl text-sm font-semibold shadow hover:from-sky-600 
+                             hover:to-sky-700 transition-all"
                   >
                     Start Test →
                   </button>

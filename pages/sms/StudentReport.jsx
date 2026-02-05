@@ -193,7 +193,7 @@ function StudentReport() {
           className="rounded-none bg-transparent p-0 flex flex-row gap-5"
           indicatorProps={{
             className:
-              "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
+              "bg-transparent border-b-2 border-sky-700 shadow-none rounded-none",
           }}
         >
           {tabsData.map(({ label, value }) => (
@@ -202,7 +202,7 @@ function StudentReport() {
               value={value}
               onClick={() => handleTabChange(value)}
               className={`w-max text-sm p-2 ${
-                activeTab === value ? "text-teal-700" : ""
+                activeTab === value ? "text-sky-700" : ""
               }`}
             >
               {label}

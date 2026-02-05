@@ -107,7 +107,7 @@ export default function ManageSchoolAttendance() {
           className="rounded-none bg-transparent p-0 flex flex-row flex-wrap gap-3"
           indicatorProps={{
             className:
-              "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
+              "bg-transparent border-b-2 border-sky-700 shadow-none rounded-none",
           }}
         >
           {tabs.map(({ label, value }) => (
@@ -116,7 +116,7 @@ export default function ManageSchoolAttendance() {
               value={value}
               onClick={() => handleTabClick(value)}
               className={`${
-                activeTab === value ? "text-teal-700" : ""
+                activeTab === value ? "text-sky-700" : ""
               } w-max text-sm p-2`}
             >
               {label}

@@ -1,9 +1,9 @@
 import {
-    Tab,
-    TabPanel,
-    Tabs,
-    TabsBody,
-    TabsHeader,
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
 import { File, MessageCircle } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -19,7 +19,7 @@ import StudentClassDropdown from "../components/StudentClassDropdown";
 import StudentAssignmentsList from "./assignment/components/StudentAssignmentsList";
 
 export default function StudentSchool() {
-    const { studentSchoolProfile, school } = useOutletContext();
+  const { studentSchoolProfile, school } = useOutletContext();
   const { ref: chatUI, width: chatUIWidth } = useResizeObserver();
   const { ref: containerRef, width: containerWidth } = useResizeObserver();
 
@@ -44,7 +44,6 @@ export default function StudentSchool() {
       navigate(`${location.pathname}?tab=${value}`);
     }
   };
-
 
   const [tabsData, setTabData] = useState(null);
   useEffect(() => {
@@ -72,7 +71,11 @@ export default function StudentSchool() {
           label: "Assignments",
           value: "assignment",
           Icon: File,
-          content: studentSchoolProfile ? <StudentAssignmentsList profile={studentSchoolProfile} /> : <CircularLoading />,
+          content: studentSchoolProfile ? (
+            <StudentAssignmentsList profile={studentSchoolProfile} />
+          ) : (
+            <CircularLoading />
+          ),
         },
         // {
         //   label: "Students",
@@ -124,8 +127,7 @@ export default function StudentSchool() {
             <Tabs value={activeTab}>
               <TabsHeader
                 className="rounded-none border-b bg-white fixed z-3 border-gray-200 p-1 flex gap-1 w-full"
-                          style={{ width: containerWidth }}
-
+                style={{ width: containerWidth }}
                 indicatorProps={{
                   className: "bg-transparent shadow-none rounded-none w-full",
                 }}
@@ -137,7 +139,7 @@ export default function StudentSchool() {
                     onClick={() => handleTabChange(value)}
                     className={`${
                       activeTab === value
-                        ? "text-teal-600 font-medium"
+                        ? "text-sky-600 font-medium"
                         : "text-gray-700"
                     } text-sm p-1 w-full  hover:bg-gray-100 rounded-lg cursor-pointer`}
                   >
@@ -145,9 +147,7 @@ export default function StudentSchool() {
                       <Icon
                         size={15}
                         className={
-                          activeTab === value
-                            ? "text-teal-600"
-                            : "text-gray-500"
+                          activeTab === value ? "text-sky-600" : "text-gray-500"
                         }
                       />
                       <p className="text-xs">{label}</p>

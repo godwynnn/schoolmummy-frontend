@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 
 function Button({
   text,
-  color = "teal", // brand color
+  color = "sky", // brand color
   pill = true,
   isLoading,
   size = "sm",
@@ -20,9 +20,9 @@ function Button({
   target = "_self",
 }) {
   const variantStyles = {
-    filled: `bg-${color}-500 hover:bg-${color}-600 text-white`,
-    outline: `border border-${color}-400 text-${color}-500 hover:bg-${color}-50`,
-    ghost: `text-${color}-500 hover:bg-${color}-50`,
+    filled: `bg-${color}-700 hover:bg-${color}-800 text-white`,
+    outline: `border border-${color}-400 text-${color}-700 hover:bg-${color}-50`,
+    ghost: `text-${color}-700 hover:bg-${color}-50`,
   };
 
   let ComponentProps = {};

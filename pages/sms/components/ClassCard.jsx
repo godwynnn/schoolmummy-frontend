@@ -15,7 +15,7 @@ function ClassCard({
   const { user } = useUserContext();
 
   return (
-    <div className="rounded-xl relative border-gray-200 hover:bg-teal-50 border ">
+    <div className="rounded-xl relative border-gray-200 hover:bg-sky-50 border ">
       {isEClass ? (
         <Link
           to={`/teacherworkspace/classrooms/${cls?.id}`}

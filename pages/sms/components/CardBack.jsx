@@ -30,7 +30,7 @@ export default function CardBack({ id, school }) {
   return (
     <div
       id={id}
-      className="flex flex-col items-center justify-center text-center rounded-md shadow-md border border-teal-700"
+      className="flex flex-col items-center justify-center text-center rounded-md shadow-md border border-sky-700"
       style={{ width: "212px", height: "336px", backgroundColor: "#ffffff" }}
     >
       {logoBase64 ? (

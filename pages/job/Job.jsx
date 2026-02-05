@@ -13,8 +13,12 @@ function Job() {
         </p>
 
         <div className="flex flex-col sm:flex-row justify-center gap-6">
-          <Button className={'bg-teal-400'} text={"Hire Me"} to={"/job/list"} />
-          <Button className={'bg-teal-400'} text={"Hire Teacher"} to={"/job/hire"} />
+          <Button className={"bg-sky-400"} text={"Hire Me"} to={"/job/list"} />
+          <Button
+            className={"bg-sky-400"}
+            text={"Hire Teacher"}
+            to={"/job/hire"}
+          />
         </div>
       </div>
     </div>

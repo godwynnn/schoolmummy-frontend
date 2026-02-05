@@ -1,4 +1,3 @@
-import React from "react";
 import { UserCircle } from "lucide-react";
 
 export default function ParticipantsList() {
@@ -13,9 +12,9 @@ export default function ParticipantsList() {
       {participants.map((p) => (
         <div
           key={p.id}
-          className="p-4 border border-teal-100 rounded-xl flex items-center gap-3 hover:bg-teal-50 transition"
+          className="p-4 border border-sky-100 rounded-xl flex items-center gap-3 hover:bg-sky-50 transition"
         >
-          <UserCircle className="w-10 h-10 text-teal-600" />
+          <UserCircle className="w-10 h-10 text-sky-600" />
           <div>
             <h3 className="text-lg font-semibold text-gray-800">{p.name}</h3>
             <p className="text-sm text-gray-500">{p.gender}</p>

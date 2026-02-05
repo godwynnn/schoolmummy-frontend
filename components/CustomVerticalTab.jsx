@@ -155,7 +155,7 @@ export default function CustomVerticalTab({ title, tools, defaultTab }) {
                       cursor-pointer
                     ${
                       activeTab === value
-                        ? "bg-teal-50 text-teal-800 border-l-teal-600"
+                        ? "bg-sky-50 text-sky-800 border-l-sky-600"
                         : "text-gray-500 hover:bg-gray-100 border-transparent"
                     }
                   `}
@@ -164,8 +164,8 @@ export default function CustomVerticalTab({ title, tools, defaultTab }) {
                         size={18}
                         className={`${
                           activeTab === value
-                            ? "text-teal-800"
-                            : "group-hover:text-teal-800"
+                            ? "text-sky-800"
+                            : "group-hover:text-sky-800"
                         }`}
                       />
                       <span className="text-sm mt-0.5 capitalize">{label}</span>

@@ -11,7 +11,12 @@ import { submitRequest } from "../../../utils/submitRequest";
 import Participant from "./Participant";
 import WaitingStudents from "./WaitingStudents";
 
-function Participants({ classProfile, schoolProfile, studentProfiles, setStudentProfiles }) {
+function Participants({
+  classProfile,
+  schoolProfile,
+  studentProfiles,
+  setStudentProfiles,
+}) {
   const { user } = useUserContext();
   // const [studentProfiles, setStudentProfiles] = useState(null);
   const [selectedStudents, setSelectedStudents] = useState([]);
@@ -58,7 +63,7 @@ function Participants({ classProfile, schoolProfile, studentProfiles, setStudent
         if (response["status"] == "success") {
           toast.success(`Students ${action}ed`);
           setStudentProfiles((prev) =>
-            prev.filter((sps) => !selectedStudents.includes(sps.user.id))
+            prev.filter((sps) => !selectedStudents.includes(sps.user.id)),
           );
         } else if (response["status"] == "error") {
           toast.error(response["error"]);
@@ -87,15 +92,15 @@ function Participants({ classProfile, schoolProfile, studentProfiles, setStudent
     filteredStudentsData &&
       setFilteredStudents(
         studentProfiles?.filter((ssp) =>
-          filteredStudentsData.map((ftd) => ftd.id).includes(ssp.user.id)
-        )
+          filteredStudentsData.map((ftd) => ftd.id).includes(ssp.user.id),
+        ),
       );
   }, [filteredStudentsData]);
   return (
     <div className="">
-                        <div>
-                    <p className="font-semibold text-xl ">Students</p>
-                  </div>
+      <div>
+        <p className="font-semibold text-xl ">Students</p>
+      </div>
       {selectedStudents.length || studentProfiles?.length ? (
         <div className="h-15">
           {selectedStudents.length ? (
@@ -184,9 +189,9 @@ function Participants({ classProfile, schoolProfile, studentProfiles, setStudent
               title: `Students Awaiting Acceptance`,
             }))
           }
-          className="p-2 rounded-lg bg-teal-50 text-xs text-center hover:bg-teal-100 cursor-pointer py-3"
+          className="p-2 rounded-lg bg-sky-50 text-xs text-center hover:bg-sky-100 cursor-pointer py-3"
         >
-          <p className="text-teal-800 text-center">
+          <p className="text-sky-800 text-center">
             <Info size={15} className="inline" /> You have
             <b>
               {" "}
@@ -196,7 +201,9 @@ function Participants({ classProfile, schoolProfile, studentProfiles, setStudent
             waiting to be accepted. Click to take action
           </p>
         </div>
-      ) : ''}
+      ) : (
+        ""
+      )}
       {studentProfiles != null ? (
         filteredStudents?.length ? (
           <div className="mt-5">

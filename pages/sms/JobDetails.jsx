@@ -1,16 +1,16 @@
-import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import { GET } from "../../utils/request";
-import toastMessage from "../../utils/toast";
-import CircularLoading from "../../components/CircularLoading";
-import formatCurrency from "../../utils/formatCurrency";
 import {
-    DateRangeOutlined,
+  DateRangeOutlined,
   HomeOutlined,
   MoneyRounded,
   PersonOutline,
   WorkOutline,
 } from "@mui/icons-material";
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import CircularLoading from "../../components/CircularLoading";
+import formatCurrency from "../../utils/formatCurrency";
+import { GET } from "../../utils/request";
+import toastMessage from "../../utils/toast";
 
 function JobDetails() {
   const [job, setJob] = useState(null);
@@ -45,7 +45,7 @@ function JobDetails() {
 
               <div className="flex flex-row flex-wrap gap-2 leading-none">
                 {job.subjects.slice(0, 3).map((subject) => (
-                  <span className="text-xs leading-none text-white rounded-full bg-teal-400 px-2 py-1 leading-none flex items-center">
+                  <span className="text-xs leading-none text-white rounded-full bg-sky-400 px-2 py-1 leading-none flex items-center">
                     {subject}
                   </span>
                 ))}
@@ -85,8 +85,10 @@ function JobDetails() {
                   {new Date(job.date_time_added).toLocaleDateString()}
                 </p>
                 <div>
-                <p className="font-semibold">Job Description</p>
-                <p className="text-sm" style={{ whiteSpace: "pre-wrap" }}>{job.description}</p>
+                  <p className="font-semibold">Job Description</p>
+                  <p className="text-sm" style={{ whiteSpace: "pre-wrap" }}>
+                    {job.description}
+                  </p>
                 </div>
               </div>
             </div>

@@ -87,7 +87,7 @@ export default function TestInterface({
           ...answers,
           [qid]: option,
         },
-      })
+      }),
     );
   };
 
@@ -167,7 +167,7 @@ export default function TestInterface({
               onClick={() => selectAnswer(q.id, opt)}
               className={`w-full text-left px-4 py-2 rounded-lg border transition ${
                 selected === opt
-                  ? "bg-teal-600 text-white border-teal-700"
+                  ? "bg-sky-600 text-white border-sky-700"
                   : "bg-gray-100 border-gray-300 hover:bg-gray-200"
               }`}
             >
@@ -189,10 +189,10 @@ export default function TestInterface({
               onClick={() => setCurrentIndex(i)}
               className={`w-8 h-8 rounded-md text-sm font-medium ${
                 active
-                  ? "bg-teal-700 text-white"
+                  ? "bg-sky-700 text-white"
                   : answered
-                  ? "bg-green-500 text-white"
-                  : "bg-gray-300 text-gray-700"
+                    ? "bg-green-500 text-white"
+                    : "bg-gray-300 text-gray-700"
               }`}
             >
               {i + 1}
