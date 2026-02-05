@@ -101,7 +101,7 @@ export default function TestInterface({
         toast.success(
           isAutoSubmit
             ? "Time up! Test auto-submitted."
-            : "Test submitted successfully"
+            : "Test submitted successfully",
         );
       },
       onError: (res) => {
@@ -170,7 +170,7 @@ export default function TestInterface({
                   : "cursor-pointer hover:bg-gray-200"
               } ${
                 selected === opt
-                  ? "bg-teal-600 text-white border-teal-700 hover:bg-teal-600"
+                  ? "bg-sky-600 text-white border-sky-700 hover:bg-sky-600"
                   : "bg-gray-100 border-gray-300 "
               }`}
             >
@@ -192,10 +192,10 @@ export default function TestInterface({
               onClick={() => setCurrentIndex(i)}
               className={`w-8 h-8 rounded-md text-sm font-medium ${
                 active
-                  ? "bg-teal-700 text-white"
+                  ? "bg-sky-700 text-white"
                   : answered
-                  ? "bg-green-500 text-white"
-                  : "bg-gray-300 text-gray-700"
+                    ? "bg-green-500 text-white"
+                    : "bg-gray-300 text-gray-700"
               }`}
             >
               {i + 1}
@@ -216,15 +216,23 @@ export default function TestInterface({
 
         {currentIndex === questions.length - 1 ? (
           test.is_submitted ? (
-            <Button   className="w-auto" onClick={() => setSubmitted(true)} text="Close" />
+            <Button
+              className="w-auto"
+              onClick={() => setSubmitted(true)}
+              text="Close"
+            />
           ) : (
-            <Button   className="w-auto" onClick={() => handleSubmit(false)} text="Submit" />
+            <Button
+              className="w-auto"
+              onClick={() => handleSubmit(false)}
+              text="Submit"
+            />
           )
         ) : (
           <Button
             onClick={() => setCurrentIndex((i) => i + 1)}
             Icon={ChevronRight}
-              className="w-auto"
+            className="w-auto"
             text="Next"
           />
         )}

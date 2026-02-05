@@ -205,7 +205,7 @@ export default function Sidebar({
               onClick={onSelectOverview}
               className={`w-full text-left px-3 py-2 rounded-md text-sm font-medium cursor-pointer ${
                 activeTab === "overview"
-                  ? "bg-teal-100 text-teal-700"
+                  ? "bg-sky-100 text-sky-700"
                   : "text-gray-700 hover:bg-gray-100"
               }`}
             >
@@ -220,7 +220,7 @@ export default function Sidebar({
                 <TopicItem
                   lesson={lesson}
                   setLesson={setLesson}
-                  setLessons = {setLessons}
+                  setLessons={setLessons}
                   schoolProfile={schoolProfile}
                   setSchoolProfile={setSchoolProfile}
                   classProfile={classProfile}

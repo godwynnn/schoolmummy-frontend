@@ -53,7 +53,7 @@ const CreatorTestDetails = () => {
 
   const handleUpdateQuestion = async (updated) => {
     setQuestions((prev) =>
-      prev.map((q) => (q.id === updated.id ? updated : q))
+      prev.map((q) => (q.id === updated.id ? updated : q)),
     );
   };
 
@@ -98,8 +98,8 @@ const CreatorTestDetails = () => {
                   onClick={() => setActiveTab(tab.id)}
                   className={`px-4 py-2 text-sm sm:text-base font-medium whitespace-nowrap transition-all rounded-t-lg ${
                     activeTab === tab.id
-                      ? "text-teal-600 border-b-2 border-teal-600"
-                      : "text-gray-500 hover:text-teal-600"
+                      ? "text-sky-600 border-b-2 border-sky-600"
+                      : "text-gray-500 hover:text-sky-600"
                   }`}
                 >
                   {tab.title}

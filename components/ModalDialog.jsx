@@ -32,8 +32,8 @@ export default function ModalDialog() {
           "
         >
           {/* Header */}
-          <div className="flex justify-between items-start border-b pb-3 mb-4">
-            <Dialog.Title className="font-semibold text-lg text-gray-900">
+          <div className="flex justify-between items-start border-b border-b-gray-200 pb-3 mb-4">
+            <Dialog.Title className="font-semibold text-lg text-gray-700">
               {title}
             </Dialog.Title>
             <Dialog.Close asChild>

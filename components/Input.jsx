@@ -337,7 +337,7 @@ export default function Input({
       {max_char && text.length > 0 && (
         <div
           className={`absolute bottom-1 right-3 text-[7px] px-1 rounded ${
-            text.length > max_char ? "bg-red-500" : "bg-teal-600"
+            text.length > max_char ? "bg-red-500" : "bg-sky-600"
           } text-white`}
         >
           {text.length}/{max_char}

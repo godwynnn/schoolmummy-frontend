@@ -1,9 +1,9 @@
 import {
-    Tab,
-    TabPanel,
-    Tabs,
-    TabsBody,
-    TabsHeader,
+  Tab,
+  TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
 import { useEffect, useState } from "react";
 import { useOutletContext, useParams, useSearchParams } from "react-router-dom";
@@ -48,33 +48,29 @@ function Student() {
     });
   };
 
-
-    const getStudentReports = async () => {
-      submitRequest({
-        url: "/teacher/school/class/student/reports",
-        params: {
-          school_id: studentProfile.school.id,
-          school_class_id: studentProfile.class_profile?.school_class?.id,
-          student_id: studentProfile.user.id,
-        },
-        method: "GET",
-        onSuccess: (res) => {
-          if (res.status == "success") {
-            setReports(() => res.reports);
-          }
-        },
-      });
-    };
+  const getStudentReports = async () => {
+    submitRequest({
+      url: "/teacher/school/class/student/reports",
+      params: {
+        school_id: studentProfile.school.id,
+        school_class_id: studentProfile.class_profile?.school_class?.id,
+        student_id: studentProfile.user.id,
+      },
+      method: "GET",
+      onSuccess: (res) => {
+        if (res.status == "success") {
+          setReports(() => res.reports);
+        }
+      },
+    });
+  };
 
   useEffect(() => {
-    if(classProfile)
-    getStudent();
+    if (classProfile) getStudent();
   }, [classProfile]);
 
-
   useEffect(() => {
-    if(studentProfile)
-    getStudentReports()
+    if (studentProfile) getStudentReports();
   }, [studentProfile]);
 
   // Keep tab in sync with URL
@@ -86,24 +82,29 @@ function Student() {
 
   const [tabData, setTabData] = useState([]);
   useEffect(() => {
-    (studentProfile && reports) &&
-    setTabData([
-      {
-        label: "AI Review",
-        value: "ai",
-        content: <AIReview studentProfile={studentProfile} reports={reports} />,
-      },
-      {
-        label: "Profile",
-        value: "profile",
-        content: <StudentProfile studentProfile={studentProfile} />,
-      },
-      {
-        label: "Reports",
-        value: "reports",
-        content: <StudentReports studentProfile={studentProfile} reports={reports} />,
-      },
-    ]);
+    studentProfile &&
+      reports &&
+      setTabData([
+        {
+          label: "AI Review",
+          value: "ai",
+          content: (
+            <AIReview studentProfile={studentProfile} reports={reports} />
+          ),
+        },
+        {
+          label: "Profile",
+          value: "profile",
+          content: <StudentProfile studentProfile={studentProfile} />,
+        },
+        {
+          label: "Reports",
+          value: "reports",
+          content: (
+            <StudentReports studentProfile={studentProfile} reports={reports} />
+          ),
+        },
+      ]);
   }, [studentProfile, reports]);
 
   if (studentProfile == null) return <CircularLoading />;
@@ -117,7 +118,7 @@ function Student() {
           style={{ width: UIWidth }}
           indicatorProps={{
             className:
-              "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none transition-all duration-300",
+              "bg-transparent border-b-2 border-sky-700 shadow-none rounded-none transition-all duration-300",
           }}
         >
           {tabData.map(({ label, value }) => (
@@ -126,7 +127,7 @@ function Student() {
               value={value}
               onClick={() => setActiveTab(value)}
               className={`${
-                activeTab === value ? "text-teal-700" : ""
+                activeTab === value ? "text-sky-700" : ""
               } w-max text-sm p-2`}
             >
               {label}

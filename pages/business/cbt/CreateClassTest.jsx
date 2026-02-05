@@ -9,11 +9,9 @@ import { useSnackBarContext } from "../../../contexts/SnackBarContext";
 import { submitRequest } from "../../../utils/submitRequest";
 import toastMessage from "../../../utils/toast";
 
-
-
 const CreateClassTest = () => {
   // const { schools } = useSchoolsContext();
-  const[schools,setSchools]=useState(null)
+  const [schools, setSchools] = useState(null);
   const { setIsLoading } = useLoadingContext();
   const [selectedAcademicCycle, setSelectedAcademicCycle] = useState("");
   const { setSnackBarContext } = useSnackBarContext();
@@ -43,10 +41,7 @@ const CreateClassTest = () => {
     no_of_options_per_questions: 4,
     applicationDeadline: "",
     competitionDate: "",
-
   });
-
-
 
   // ✅ Enable or disable submit button
   useEffect(() => {
@@ -84,9 +79,6 @@ const CreateClassTest = () => {
     }
   }, [classId]);
 
-
-
-
   // ✅ Submit handler
   const submitAddTestForm = (e) => {
     e.preventDefault();
@@ -105,9 +97,11 @@ const CreateClassTest = () => {
         if (response.status === "success") {
           const createdTest = response.test;
 
-
           // ✅ Success feedback
-          toastMessage("success", response.message || "test created sucessfully");
+          toastMessage(
+            "success",
+            response.message || "test created sucessfully",
+          );
           // setSnackBarContext({
           //   isOpen: true,
           //   message: `"${createdTest.title}" created successfully!`,
@@ -159,21 +153,14 @@ const CreateClassTest = () => {
       </h2>
 
       <form onSubmit={submitAddTestForm} className="space-y-4">
-
-
         <CustomSelect
           label="School"
           name="school"
-          options={
-            schools?.map((s) => ({ title: s.name, value: s.id })) || []
-          }
+          options={schools?.map((s) => ({ title: s.name, value: s.id })) || []}
           value={classroom?.school?.name}
-          onChange={(val) =>
-            setForm((p) => ({ ...p, school: val }))
-          }
+          onChange={(val) => setForm((p) => ({ ...p, school: val }))}
           placeholder="Select school"
           required
-          
         />
 
         {/* <CustomSelect
@@ -215,8 +202,10 @@ const CreateClassTest = () => {
           value={form.subject}
           onChange={(val) => setForm((p) => ({ ...p, subject: val }))}
           options={
-            
-              classroom?.school?.subjects.map((sub) => ({ title: sub.name, value: sub.id })) || []
+            classroom?.school?.subjects.map((sub) => ({
+              title: sub.name,
+              value: sub.id,
+            })) || []
           }
           // options={
           //   schools
@@ -231,8 +220,10 @@ const CreateClassTest = () => {
           label="Academic Cycle"
           name="academic_cycle"
           options={
-            
-              classroom?.school?.academic_cycles.map((sub) => ({ title: sub.name, value: sub.id })) || []
+            classroom?.school?.academic_cycles.map((sub) => ({
+              title: sub.name,
+              value: sub.id,
+            })) || []
           }
           // options={
           //   schools
@@ -253,9 +244,11 @@ const CreateClassTest = () => {
           name="test_type"
           value={form.test_type}
           onChange={(val) => setForm((p) => ({ ...p, test_type: val }))}
-            options={
-            
-              classroom?.school?.test_types.map((sub) => ({ title: sub.name, value: sub.id })) || []
+          options={
+            classroom?.school?.test_types.map((sub) => ({
+              title: sub.name,
+              value: sub.id,
+            })) || []
           }
           required
         />
@@ -289,9 +282,7 @@ const CreateClassTest = () => {
           label="Competition Date and Time"
           name="competitionDate"
           value={form.competitionDate}
-          onChange={(val) =>
-            setForm((p) => ({ ...p, competitionDate: val }))
-          }
+          onChange={(val) => setForm((p) => ({ ...p, competitionDate: val }))}
           required
         />
 
@@ -305,8 +296,6 @@ const CreateClassTest = () => {
           }
           required
         />
-
-
 
         {/* <CustomSelect
           label="Generate With AI"
@@ -322,7 +311,7 @@ const CreateClassTest = () => {
           <button
             type="submit"
             disabled={btnDisabled || loading}
-            className="px-5 py-2 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition-all disabled:opacity-60"
+            className="px-5 py-2 bg-sky-600 text-white rounded-xl hover:bg-sky-700 transition-all disabled:opacity-60"
           >
             {loading ? "Creating..." : "Create Test"}
           </button>

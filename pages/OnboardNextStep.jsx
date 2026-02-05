@@ -117,7 +117,7 @@ export default function OnboardNextStep() {
                   handleAction("skipped");
                   navigate("/");
                 }}
-                className="text-sm font-medium text-gray-500 hover:text-teal-600 transition-colors"
+                className="text-sm font-medium text-gray-500 hover:text-sky-600 transition-colors"
               >
                 Skip for now
               </button>
@@ -143,8 +143,8 @@ function ActionCard({ icon, title, description, onClick, primary = false }) {
         cursor-pointer rounded-2xl border p-6 transition-all bg-white
         ${
           primary
-            ? "border-teal-500 bg-teal-50  shadow-lg"
-            : "border-gray-200 hover:border-teal-400"
+            ? "border-sky-500 bg-sky-50  shadow-lg"
+            : "border-gray-200 hover:border-sky-400"
         }
         hover:shadow-md
       `}
@@ -152,7 +152,7 @@ function ActionCard({ icon, title, description, onClick, primary = false }) {
       <div
         className={`
           mb-4 inline-flex size-12 items-center justify-center rounded-xl
-          ${primary ? "bg-teal-600 text-white" : "bg-teal-100 text-teal-700 "}
+          ${primary ? "bg-sky-600 text-white" : "bg-sky-100 text-sky-700 "}
         `}
       >
         {icon}
@@ -162,7 +162,7 @@ function ActionCard({ icon, title, description, onClick, primary = false }) {
 
       <p className="text-sm text-gray-600  mb-6">{description}</p>
 
-      <div className="flex items-center gap-2 text-sm font-semibold text-teal-600">
+      <div className="flex items-center gap-2 text-sm font-semibold text-sky-600">
         Get started <ArrowRight className="size-4" />
       </div>
     </div>

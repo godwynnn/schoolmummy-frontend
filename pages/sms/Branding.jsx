@@ -103,7 +103,7 @@ export default function Branding() {
           <Link
             target="_blank"
             to={`/s/${school.slug}`}
-            className="px-4 flex items-center justify-center hover:bg-teal-50 gap-2 font-medium rounded-lg text-sm text-teal-600 py-1"
+            className="px-4 flex items-center justify-center hover:bg-sky-50 gap-2 font-medium rounded-lg text-sm text-sky-600 py-1"
           >
             <ArrowUpRightFromSquareIcon size={15} />
             View website{" "}

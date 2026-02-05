@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Dot, Send, RefreshCw } from "lucide-react";
+import { Dot, RefreshCw, Send } from "lucide-react";
 import { useContext, useEffect, useRef, useState } from "react";
 import Markdown from "react-markdown";
 import { useDispatch, useSelector } from "react-redux";
@@ -25,27 +25,24 @@ export function ChatMessages({ messages, chatData, RoomId }) {
     setChatHistory,
   } = useContext(AIChatContext);
 
-
   const ResendPrompt = () => {
     const sent_by_user = messages.filter((val) => {
-      return val.sender === 'user'
-    })
-    const msg = sent_by_user[sent_by_user.length - 1]
+      return val.sender === "user";
+    });
+    const msg = sent_by_user[sent_by_user.length - 1];
     ws.current.send(
       JSON.stringify({
         message: msg?.message,
         chat_id: RoomId,
-      })
+      }),
     );
     dispatch(
       ChatAction.SetQuestionData({
         loading: true,
         data: { type: "chat_message", sender: "system" },
-      })
+      }),
     );
-
-  }
-
+  };
 
   return (
     <>
@@ -53,62 +50,55 @@ export function ChatMessages({ messages, chatData, RoomId }) {
         return (
           <div
             key={index}
-            className={`flex ${msg?.sender === "user" ? "justify-end" : "justify-start"
-              }`}
+            className={`flex ${
+              msg?.sender === "user" ? "justify-end" : "justify-start"
+            }`}
           >
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
               className={`px-4 py-2 rounded-2xl text-gray-800
-                      ${msg?.sender === "user"
-                  ? "bg-[#f3f4f6] w-[75%] md:w-[60%] max-w-[85%] "
-                  : msg?.sender === "ai"
-                    ? "bg-white"
-                    : "bg-none"
-                }`}
+                      ${
+                        msg?.sender === "user"
+                          ? "bg-[#f3f4f6] w-[75%] md:w-[60%] max-w-[85%] "
+                          : msg?.sender === "ai"
+                            ? "bg-white"
+                            : "bg-none"
+                      }`}
             >
               {msg?.sender === "user" ? (
                 // Always show user messages
                 <Markdown>{msg?.message}</Markdown>
               ) : // AI messages: show loader while loading, then AI text
-                chatData.loading && index === messages.length - 1 ? (
-                  <div className="flex items-center justify-start min-h-[40px]">
-                    <Dot className="animate-pulse" size={90} color="black" />
-                  </div>
-                ) : (
-                  <>
-
-                    <Markdown>{msg?.message}</Markdown>
-
-                  </>
-                )}
+              chatData.loading && index === messages.length - 1 ? (
+                <div className="flex items-center justify-start min-h-[40px]">
+                  <Dot className="animate-pulse" size={90} color="black" />
+                </div>
+              ) : (
+                <>
+                  <Markdown>{msg?.message}</Markdown>
+                </>
+              )}
             </motion.div>
-
           </div>
         );
       })}
 
       {/* ⬇️ SHOW TRY AGAIN AFTER USER MESSAGE IF AI DID NOT RESPOND */}
-      {!chatData.loading && ['user', 'system'].includes(messages[messages.length - 1]?.sender) && (
-        <div onClick={() => ResendPrompt()} className="w-[30%] flex p-1 border border-red-600 text-red-600 justify-center 
-        items-center hover:bg-red-600 hover:text-white rounded-xl gap-2 cursor-pointer">
-          <RefreshCw size={20} /> Try again
-        </div>
-      )}
+      {!chatData.loading &&
+        ["user", "system"].includes(messages[messages.length - 1]?.sender) && (
+          <div
+            onClick={() => ResendPrompt()}
+            className="w-[30%] flex p-1 border border-red-600 text-red-600 justify-center 
+        items-center hover:bg-red-600 hover:text-white rounded-xl gap-2 cursor-pointer"
+          >
+            <RefreshCw size={20} /> Try again
+          </div>
+        )}
     </>
-  )
+  );
 }
-
-
-
-
-
-
-
-
-
-
 
 function AIDetail() {
   const chatData = useSelector((state) => state.chatreducer);
@@ -140,8 +130,6 @@ function AIDetail() {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
-
-  
   useEffect(() => {
     // console.log(state)
     if (state?.new_chat) return;
@@ -157,7 +145,7 @@ function AIDetail() {
             data: res.data,
             type: "chat_message",
             loading: false,
-          })
+          }),
         );
       },
     });
@@ -189,29 +177,32 @@ function AIDetail() {
       JSON.stringify({
         message: input,
         chat_id: RoomId,
-      })
+      }),
     );
     dispatch(
       ChatAction.SetQuestionData({
         loading: true,
         data: { message: input, type: "chat_message", sender: "user" },
-      })
+      }),
     );
 
     dispatch(
       ChatAction.SetQuestionData({
         loading: true,
         data: { type: "chat_message", sender: "system" },
-      })
+      }),
     );
 
     setInput("");
   };
 
-  const { ref, width: chatUIWidth } = useResizeObserver()
+  const { ref, width: chatUIWidth } = useResizeObserver();
 
   return (
-    <div className="flex flex-col  relative h-screen w-full xl:px-20 bg-white" ref={ref} >
+    <div
+      className="flex flex-col  relative h-screen w-full xl:px-20 bg-white"
+      ref={ref}
+    >
       <div className="flex-1  p-4 pb-[10%] space-y-3 relative">
         <div className="flex top-0 left-0 items-center justify-between ">
           <div className="text-lg font-semibold">
@@ -242,7 +233,7 @@ function AIDetail() {
             // onClick={(e) => handleSend(e)}
 
             disabled={!input?.trim()}
-            className="flex h-10 w-10 items-center justify-center cursor-pointer disabled:cursor-auto rounded-full bg-teal-600 text-white shadow-md transition hover:opacity-90 disabled:opacity-50"
+            className="flex h-10 w-10 items-center justify-center cursor-pointer disabled:cursor-auto rounded-full bg-sky-600 text-white shadow-md transition hover:opacity-90 disabled:opacity-50"
           >
             <Send className="h-5 w-5" />
           </button>

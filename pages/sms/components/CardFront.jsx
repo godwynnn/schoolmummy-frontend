@@ -43,7 +43,7 @@ export default function CardFront({
 
   return (
     <div
-      className={`relative flex flex-col items-center overflow-hidden shadow-md text-black rounded-md border border-teal-700`}
+      className={`relative flex flex-col items-center overflow-hidden shadow-md text-black rounded-md border border-sky-700`}
       style={{ width: "212px", height: "336px", backgroundColor: "#ffffff" }}
     >
       <CardHeader logoBase64={logoBase64} campus={campus} school={school} />

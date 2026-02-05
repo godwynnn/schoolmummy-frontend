@@ -17,12 +17,12 @@ function SearchInput({
    * ---------------------------------------------------- */
   const setData = useMemo(
     () => setFiltered || setter || setResult,
-    [setFiltered, setter, setResult]
+    [setFiltered, setter, setResult],
   );
 
   if (typeof setData !== "function") {
     console.error(
-      "SearchInput error: No setter provided. Expected setter, setFiltered, or setResult."
+      "SearchInput error: No setter provided. Expected setter, setFiltered, or setResult.",
     );
   }
 
@@ -35,15 +35,12 @@ function SearchInput({
   const stableData = useMemo(() => data, [JSON.stringify(data)]);
 
   // `attributes` -> stable identity
-  const stableAttributes = useMemo(
-    () => attributes,
-    [attributes.join("|")]
-  );
+  const stableAttributes = useMemo(() => attributes, [attributes.join("|")]);
 
   // `matcher` -> stable function wrapper
   const stableMatcher = useCallback(
     matcher ? (item, q) => matcher(item, q) : null,
-    [matcher]
+    [matcher],
   );
 
   /** ----------------------------------------------------
@@ -88,7 +85,7 @@ function SearchInput({
       <input
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        className="w-full bg-transparent focus:bg-teal-50 placeholder:text-black text-sm border border-gray-300 rounded-full pl-8 pr-8 py-3 pb-2 transition duration-300 ease focus:outline-none focus:border-2 focus:border-teal-500"
+        className="w-full bg-transparent focus:bg-sky-50 placeholder:text-black text-sm border border-gray-300 rounded-full pl-8 pr-8 py-3 pb-2 transition duration-300 ease focus:outline-none focus:border-2 focus:border-sky-500"
         placeholder={placeholder}
       />
 

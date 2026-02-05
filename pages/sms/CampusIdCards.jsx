@@ -19,7 +19,7 @@ export default function CampusIdCards() {
 
   const [campus, setCampus] = useState(null);
   const [activeTab, setActiveTab] = useState("teachers");
-  document.title = "ID Card Manager - SchoolMummy"
+  document.title = "ID Card Manager - SchoolMummy";
 
   // Load campus
   useEffect(() => {
@@ -40,23 +40,24 @@ export default function CampusIdCards() {
       label: "Teachers",
       value: "teachers",
       content: (
-        
-        <TeacherIdCards   
-        data={school.teacher_campus_profiles || []}
+        <TeacherIdCards
+          data={school.teacher_campus_profiles || []}
           school={school}
           campus={campus}
-          role="Teacher" />
+          role="Teacher"
+        />
       ),
     },
     {
       label: "Students",
       value: "students",
       content: (
-         <StudentIdCards   
-        data={campus.students || []}
+        <StudentIdCards
+          data={campus.students || []}
           school={school}
           campus={campus}
-          role="Student" />
+          role="Student"
+        />
       ),
     },
   ];
@@ -74,7 +75,7 @@ export default function CampusIdCards() {
           className="rounded-none bg-transparent p-0 flex flex-row flex-wrap gap-3"
           indicatorProps={{
             className:
-              "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
+              "bg-transparent border-b-2 border-sky-700 shadow-none rounded-none",
           }}
         >
           {tabs.map(({ label, value }) => (
@@ -83,7 +84,7 @@ export default function CampusIdCards() {
               value={value}
               onClick={() => setActiveTab(value)}
               className={`${
-                activeTab === value ? "text-teal-700" : ""
+                activeTab === value ? "text-sky-700" : ""
               } w-max text-sm p-2`}
             >
               {label}

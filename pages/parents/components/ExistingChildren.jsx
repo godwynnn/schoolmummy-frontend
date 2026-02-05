@@ -88,4 +88,4 @@ function ExistingChildren({ handleSubmitData, setChildData, childData,
     )
 }
 
-export default ExistingChildren
+export default ExistingChildren;

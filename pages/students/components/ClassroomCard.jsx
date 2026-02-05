@@ -6,7 +6,7 @@ function ClassroomCard({ classroom }) {
   const { user } = useUserContext();
   return (
     <div
-      className="rounded-xl relative hover:bg-teal-50
+      className="rounded-xl relative hover:bg-sky-50
     border-neutral-100 border "
     >
       <Link

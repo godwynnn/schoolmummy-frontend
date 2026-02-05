@@ -4,7 +4,7 @@ function ReportItem({ report, studentProfile }) {
   const { classProfile, schoolProfile } = useOutletContext();
   return (
     <div
-      className="text-sm hover:bg-teal-50 block py-2 p-3 rounded-lg"
+      className="text-sm hover:bg-sky-50 block py-2 p-3 rounded-lg"
       report_id=""
     >
       <Link

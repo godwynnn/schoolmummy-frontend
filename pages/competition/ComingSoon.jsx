@@ -1,11 +1,9 @@
-import React from "react";
-import Button from "../../components/Button";
 import { motion } from "framer-motion";
-
+import Button from "../../components/Button";
 
 export default function CompetitionComingSoon() {
- return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-teal-50 to-white px-6">
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-sky-50 to-white px-6">
       <motion.div
         className="max-w-2xl text-center"
         initial={{ opacity: 0, y: 40 }}
@@ -14,7 +12,7 @@ export default function CompetitionComingSoon() {
       >
         {/* Heading */}
         <motion.h1
-          className="text-4xl md:text-5xl font-extrabold text-teal-600 mb-4"
+          className="text-4xl md:text-5xl font-extrabold text-sky-600 mb-4"
           initial={{ scale: 0.9 }}
           animate={{ scale: 1 }}
           transition={{ duration: 0.6, delay: 0.2 }}
@@ -25,7 +23,7 @@ export default function CompetitionComingSoon() {
         {/* Subheading */}
         <p className="text-lg md:text-xl text-gray-700 mb-6 leading-relaxed">
           Soon, schools, organizations, and community leaders will be able to{" "}
-          <span className="text-teal-500 font-semibold">
+          <span className="text-sky-500 font-semibold">
             host exciting quiz competitions
           </span>{" "}
           right here on <span className="font-semibold">SchoolMummy</span>.
@@ -33,13 +31,15 @@ export default function CompetitionComingSoon() {
         </p>
 
         {/* Call to Action */}
-        <Button to={'/feedback'} text={"Stay Notified 🚀"} className="!bg-teal-600 hover:!bg-teal-700 text-white font-semibold px-6 py-3 rounded-xl" />
-          
-     
+        <Button
+          to={"/feedback"}
+          text={"Stay Notified 🚀"}
+          className="!bg-sky-600 hover:!bg-sky-700 text-white font-semibold px-6 py-3 rounded-xl"
+        />
 
         {/* Extra Excitement */}
         <motion.div
-          className="mt-8 text-teal-500 font-medium"
+          className="mt-8 text-sky-500 font-medium"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1 }}

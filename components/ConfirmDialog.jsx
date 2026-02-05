@@ -59,7 +59,7 @@ export default function ConfirmDialog() {
             <Button
               text="I Accept"
               onClick={handleAccept}
-              color={confirmStatus.status === "danger" ? "red" : "teal"}
+              color={confirmStatus.status === "danger" ? "red" : "sky"}
               disabled={isAccepting}
             />
           </div>

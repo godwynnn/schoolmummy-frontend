@@ -1,11 +1,11 @@
-import { Briefcase, Calendar, Currency, Home, User2 } from 'lucide-react';
+import { Briefcase, Calendar, Currency, Home, User2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import Input from "../../components/Input";
 import { useLoadingContext } from "../../contexts/LoadingContext";
-import { usePlanContext } from '../../contexts/PlanContext';
+import { usePlanContext } from "../../contexts/PlanContext";
 import { useUserContext } from "../../contexts/UserContext";
 import formatCurrency from "../../utils/formatCurrency";
 import { GET, POST } from "../../utils/request";
@@ -14,7 +14,7 @@ import toastMessage from "../../utils/toast";
 function Apply() {
   const [job, setJob] = useState(null);
   const { user } = useUserContext();
-  const {plan} = usePlanContext()
+  const { plan } = usePlanContext();
   const navigate = useNavigate();
   const param = useParams();
   const [applicationForm, setApplicationForm] = useState({
@@ -98,7 +98,7 @@ function Apply() {
                 </p>
                 <div className="flex flex-row flex-wrap gap-2 leading-none">
                   {job.subjects.slice(0, 3).map((subject) => (
-                    <span className="text-xs leading-none text-white rounded-md bg-teal-400 p-1 leading-none flex items-center">
+                    <span className="text-xs leading-none text-white rounded-md bg-sky-400 p-1 leading-none flex items-center">
                       {subject.name}
                     </span>
                   ))}
@@ -149,7 +149,7 @@ function Apply() {
                         label={"Cover Letter"}
                         placeholder={"Tell employer more about you"}
                         max_char={1000}
-                        aiAssist={plan?.name != 'free'}
+                        aiAssist={plan?.name != "free"}
                         type={"textarea"}
                         value={applicationForm?.cover_letter}
                         onChange={(value) =>

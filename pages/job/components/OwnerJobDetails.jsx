@@ -25,8 +25,8 @@ export default function OwnerJobDetails({ job, applications }) {
     filteredApplicationsData &&
       setFilteredApplications(
         applications?.filter((a) =>
-          filteredApplicationsData.map((fad) => fad.id).includes(a.user.id)
-        )
+          filteredApplicationsData.map((fad) => fad.id).includes(a.user.id),
+        ),
       );
   }, [filteredApplicationsData]);
   const data = [
@@ -45,7 +45,7 @@ export default function OwnerJobDetails({ job, applications }) {
       label: (
         <div className="flex flex-row gap-1 items-center">
           <p>Applications</p>
-          <p className="h-4 min-w-4 bg-teal-500 text-white items-center flex justify-center rounded-full text-[10px] p-1">
+          <p className="h-4 min-w-4 bg-sky-500 text-white items-center flex justify-center rounded-full text-[10px] p-1">
             {applications?.length}
           </p>
         </div>
@@ -64,10 +64,9 @@ export default function OwnerJobDetails({ job, applications }) {
             />
           </div>
           <div className="mt-5">
-
-          {filteredApplications?.map((application, i) => (
-            <ApplicationCard application={application} job={job} key={i} />
-          ))}
+            {filteredApplications?.map((application, i) => (
+              <ApplicationCard application={application} job={job} key={i} />
+            ))}
           </div>
         </>
       ),
@@ -80,7 +79,7 @@ export default function OwnerJobDetails({ job, applications }) {
         className="rounded-none border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-5"
         indicatorProps={{
           className:
-            "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none",
+            "bg-transparent border-b-2 border-sky-700 shadow-none rounded-none",
         }}
       >
         {data.map(({ label, value }) => (
@@ -89,7 +88,7 @@ export default function OwnerJobDetails({ job, applications }) {
             value={value}
             onClick={() => setActiveTab(value)}
             className={`${
-              activeTab === value ? "text-teal-700" : ""
+              activeTab === value ? "text-sky-700" : ""
             } w-max text-sm p-2`}
           >
             {label}

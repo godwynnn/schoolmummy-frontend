@@ -1,22 +1,15 @@
-import React, { useEffect, useState, useRef } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Loader2,
-  Clock,
-  CheckCircle,
-  XCircle,
-} from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { fetchCompetitionQuestions, fetchCompetitionDetails } from "../../../../src/services/questionService";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronLeft, ChevronRight, Clock, Loader2 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
-import { submitRequest } from "../../../../utils/submitRequest";
 import { useDispatch, useSelector } from "react-redux";
+import { useNavigate, useParams } from "react-router-dom";
 import { TestAction } from "../../../../src/reducer/reducer";
+import { fetchCompetitionQuestions } from "../../../../src/services/questionService";
+import { submitRequest } from "../../../../utils/submitRequest";
 
 const CompetitionQuestions = () => {
-  const { id,clid } = useParams();
+  const { id, clid } = useParams();
   const navigate = useNavigate();
 
   const [loading, setLoading] = useState(true);
@@ -29,12 +22,8 @@ const CompetitionQuestions = () => {
   const [timeLeft, setTimeLeft] = useState(null);
   const [initialTime, setInitialTime] = useState(null);
   const timerRef = useRef(null);
-  const dispatch = useDispatch()
-  const TestData = useSelector((state) => state.testreducer)
-
-
-
-
+  const dispatch = useDispatch();
+  const TestData = useSelector((state) => state.testreducer);
 
   // useEffect(() => {
   //   if (questions) {
@@ -43,31 +32,34 @@ const CompetitionQuestions = () => {
   //   }
   // }, [questions, TestData]);
 
-
-
-
-
   const submitTest = () => {
     // Logic to submit the test responses
     submitRequest({
       url: `/cbt/test/${id}`,
-      data: { response: TestData.answers, countdown: timeLeft, auto_save: false, score: totalScore },
+      data: {
+        response: TestData.answers,
+        countdown: timeLeft,
+        auto_save: false,
+        score: totalScore,
+      },
       method: "PUT",
       onSuccess: (response) => {
         toast.success("Test submitted successfully!");
         navigate(`/classroom/${clid}/tests`);
-      }
-    })
-  }
-
+      },
+    });
+  };
 
   // console.log(timeLeft)
   const updateTest = () => {
-
     // Logic to submit the test responses
     submitRequest({
       url: `/cbt/test/${id}`,
-      data: { response: TestData.answers, countdown: timeLeft, auto_save: true },
+      data: {
+        response: TestData.answers,
+        countdown: timeLeft,
+        auto_save: true,
+      },
       method: "PUT",
       onSuccess: (response) => {
         // console.log(response)
@@ -75,18 +67,16 @@ const CompetitionQuestions = () => {
         // navigate("/cbt");
       },
     });
-  }
-
-
+  };
 
   // 🧩 Load competition details + questions
   useEffect(() => {
     const loadData = async () => {
       try {
         setLoading(true);
-        const qData = await fetchCompetitionQuestions(id)
-        setQuestions(qData.data.questions?.length ? qData.data.questions : [])
-        setCompetition(qData.data)
+        const qData = await fetchCompetitionQuestions(id);
+        setQuestions(qData.data.questions?.length ? qData.data.questions : []);
+        setCompetition(qData.data);
 
         // const [qData,details] = await Promise.all([
         //   // fetchCompetitionDetails(Number(id)),
@@ -114,42 +104,34 @@ const CompetitionQuestions = () => {
         setTimeLeft(duration);
 
         setInitialTime(duration / 60);
-        dispatch(TestAction.setAnswers({ ...TestData, answers: qData.submit_data?.response }))
+        dispatch(
+          TestAction.setAnswers({
+            ...TestData,
+            answers: qData.submit_data?.response,
+          }),
+        );
         setLoading(false);
       } catch (err) {
         console.error(err);
         toast.error("Failed to load competition data");
       }
-
     };
 
     loadData();
   }, [id]);
 
-
-
-
-
-  
   // 🕒 Countdown timer
   useEffect(() => {
     if (started && timeLeft > 0) {
-
       timerRef.current = setInterval(() => {
-
         setTimeLeft((t) => t - 1);
       }, 1000);
     } else if (started && timeLeft === 0) {
-     
-      handleSubmit()
-      
+      handleSubmit();
     }
     updateTest(); // auto-submit
     return () => clearInterval(timerRef.current);
   }, [started, timeLeft]);
-
-
-
 
   const startTest = () => {
     if (!questions.length) {
@@ -179,38 +161,39 @@ const CompetitionQuestions = () => {
   const handleSubmit = () => {
     clearInterval(timerRef.current);
     setShowResults(true);
-    submitTest()
+    submitTest();
   };
 
+  const totalScore = Object.entries(TestData.answers).reduce(
+    (score, [qid, ans]) => {
+      if (questions) {
+        // console.log(score, qid, ans)
 
-  const totalScore = Object.entries(TestData.answers).reduce((score, [qid, ans]) => {
-    if (questions) {
-      // console.log(score, qid, ans)
+        const q = questions.find((q) => q?.id == qid);
 
-      const q = questions.find((q) => q?.id == qid);
-
-      return score + (q?.answer == ans ? competition.score : 0);
-
-    }
-
-  }, 0);
+        return score + (q?.answer == ans ? competition.score : 0);
+      }
+    },
+    0,
+  );
 
   const formatTime = (sec) => {
     // console.log(sec)
     if (sec) {
-      const h =Math.floor(sec / 3600).toString().padStart(2, "0");
-      const m = Math.floor((sec % 3600) / 60).toString().padStart(2, "0");
+      const h = Math.floor(sec / 3600)
+        .toString()
+        .padStart(2, "0");
+      const m = Math.floor((sec % 3600) / 60)
+        .toString()
+        .padStart(2, "0");
       const s = (sec % 60).toString().padStart(2, "0");
       return `${h}:${m}:${s}`;
     }
-
   };
-
-
 
   if (loading || !competition) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen text-teal-600">
+      <div className="flex flex-col items-center justify-center min-h-screen text-sky-600">
         <Loader2 className="animate-spin w-10 h-10 mb-3" />
         <p>Loading competition...</p>
       </div>
@@ -228,7 +211,7 @@ const CompetitionQuestions = () => {
         </p>
         <button
           onClick={() => navigate(`/classroom/${clid}/tests`)}
-          className="px-6 py-3 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition"
+          className="px-6 py-3 bg-sky-600 text-white rounded-xl hover:bg-sky-700 transition"
         >
           Back to Dashboard
         </button>
@@ -243,7 +226,7 @@ const CompetitionQuestions = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
-        <h1 className="text-2xl font-bold text-teal-700 mb-3">
+        <h1 className="text-2xl font-bold text-sky-700 mb-3">
           {competition.title}
         </h1>
         <div className="bg-white shadow-lg p-6 rounded-2xl max-w-md w-full text-gray-700">
@@ -258,7 +241,7 @@ const CompetitionQuestions = () => {
           </ul>
           <button
             onClick={startTest}
-            className="mt-3 px-6 py-3 bg-teal-600 text-white font-semibold rounded-xl hover:bg-teal-700 transition"
+            className="mt-3 px-6 py-3 bg-sky-600 text-white font-semibold rounded-xl hover:bg-sky-700 transition"
           >
             Start Test
           </button>
@@ -276,12 +259,13 @@ const CompetitionQuestions = () => {
     <div className="p-4 sm:p-6 bg-gray-50 min-h-screen">
       {/* Header with timer */}
       <div className="flex justify-between items-center mb-4">
-        <h1 className="text-lg font-semibold text-teal-700">
+        <h1 className="text-lg font-semibold text-sky-700">
           Question {currentIndex + 1} / {questions.length}
         </h1>
         <div
-          className={`flex items-center gap-2 font-semibold ${timeLeft < 60 ? "text-red-600" : "text-teal-700"
-            }`}
+          className={`flex items-center gap-2 font-semibold ${
+            timeLeft < 60 ? "text-red-600" : "text-sky-700"
+          }`}
         >
           <Clock className="w-4 h-4" />
           {formatTime(timeLeft)}
@@ -291,7 +275,7 @@ const CompetitionQuestions = () => {
       {/* Progress Bar */}
       <div className="w-full bg-gray-200 rounded-full h-2 mb-6">
         <div
-          className="bg-teal-600 h-2 rounded-full transition-all"
+          className="bg-sky-600 h-2 rounded-full transition-all"
           style={{
             width: `${((currentIndex + 1) / questions.length) * 100}%`,
           }}
@@ -311,14 +295,16 @@ const CompetitionQuestions = () => {
 
         {/* Options */}
         <div className="space-y-3">
-          {(q.options.map((opt, i) => (
+          {q.options.map((opt, i) => (
             <button
               key={i}
               onClick={() => {
-                dispatch(TestAction.setAnswers({
-                  ...TestData,
-                  answers: { ...TestData.answers || {}, [q.id]: opt }
-                }))
+                dispatch(
+                  TestAction.setAnswers({
+                    ...TestData,
+                    answers: { ...(TestData.answers || {}), [q.id]: opt },
+                  }),
+                );
                 // setAnswers((prev) => ({
                 //   ...prev,
                 //   // selected: opt,
@@ -326,16 +312,16 @@ const CompetitionQuestions = () => {
 
                 // }));
                 //  updateTest()
-
               }}
-              className={`w-full text-left px-4 py-2 rounded-xl border transition ${selected == opt
-                ? "bg-teal-600 text-white border-teal-700"
-                : "bg-gray-100 hover:bg-gray-200 border-gray-300 text-gray-700"
-                }`}
+              className={`w-full text-left px-4 py-2 rounded-xl border transition ${
+                selected == opt
+                  ? "bg-sky-600 text-white border-sky-700"
+                  : "bg-gray-100 hover:bg-gray-200 border-gray-300 text-gray-700"
+              }`}
             >
               {opt}
             </button>
-          )))}
+          ))}
         </div>
       </motion.div>
 
@@ -348,12 +334,13 @@ const CompetitionQuestions = () => {
             <button
               key={i}
               onClick={() => handleJump(i)}
-              className={`w-8 h-8 rounded-md font-medium text-sm transition ${isActive
-                ? "bg-teal-700 text-white"
-                : answered
-                  ? "bg-green-500 text-white hover:bg-green-600"
-                  : "bg-gray-300 text-gray-700 hover:bg-gray-400"
-                }`}
+              className={`w-8 h-8 rounded-md font-medium text-sm transition ${
+                isActive
+                  ? "bg-sky-700 text-white"
+                  : answered
+                    ? "bg-green-500 text-white hover:bg-green-600"
+                    : "bg-gray-300 text-gray-700 hover:bg-gray-400"
+              }`}
             >
               {i + 1}
             </button>
@@ -366,10 +353,11 @@ const CompetitionQuestions = () => {
         <button
           onClick={goPrevious}
           disabled={currentIndex === 0}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition ${currentIndex === 0
-            ? "bg-gray-200 text-gray-400 cursor-not-allowed"
-            : "bg-teal-600 text-white hover:bg-teal-700"
-            }`}
+          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition ${
+            currentIndex === 0
+              ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+              : "bg-sky-600 text-white hover:bg-sky-700"
+          }`}
         >
           <ChevronLeft className="w-4 h-4" /> Previous
         </button>
@@ -377,14 +365,14 @@ const CompetitionQuestions = () => {
         {currentIndex === questions.length - 1 ? (
           <button
             onClick={handleSubmit}
-            className="px-6 py-2 bg-teal-700 text-white font-semibold rounded-lg hover:bg-teal-800 transition"
+            className="px-6 py-2 bg-sky-700 text-white font-semibold rounded-lg hover:bg-sky-800 transition"
           >
             Submit Test
           </button>
         ) : (
           <button
             onClick={goNext}
-            className="flex items-center gap-2 px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition"
+            className="flex items-center gap-2 px-4 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700 transition"
           >
             Next <ChevronRight className="w-4 h-4" />
           </button>
@@ -407,23 +395,23 @@ const CompetitionQuestions = () => {
               exit={{ y: 30, opacity: 0 }}
               transition={{ duration: 0.3 }}
             >
-              <h2 className="text-xl font-bold text-teal-700 mb-3">
+              <h2 className="text-xl font-bold text-sky-700 mb-3">
                 Test Completed 🎉
               </h2>
               <p className="text-gray-600 mb-2">
-                Time Used:{" "}
-                <strong>{formatTime(timeLeft)}</strong>
+                Time Used: <strong>{formatTime(timeLeft)}</strong>
               </p>
               <p className="text-gray-700 text-lg mb-4">
                 Your Score:{" "}
-                <span className="font-semibold text-teal-700">
-                  {totalScore} / {parseInt(questions.length*competition.score)}
+                <span className="font-semibold text-sky-700">
+                  {totalScore} /{" "}
+                  {parseInt(questions.length * competition.score)}
                 </span>
               </p>
 
               <button
                 onClick={() => navigate(`/classroom/${clid}/tests`)}
-                className="mt-5 px-6 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition"
+                className="mt-5 px-6 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700 transition"
               >
                 Back to Dashboard
               </button>
@@ -434,6 +422,5 @@ const CompetitionQuestions = () => {
     </div>
   );
 };
-
 
 export default CompetitionQuestions;

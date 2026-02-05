@@ -29,7 +29,7 @@ export default function GameHeader({ menuItems, userAccountMenuItems }) {
       <div className="flex-row w-full flex justify-between relative items-center">
         <GameMobileSideBar menuItems={menuItems} />
         <div className="flex gap-5">
-          <div className="flex items-center hover:bg-teal-800 bg-teal-700 justify-center rounded-full h-10 w-10 cursor-pointer">
+          <div className="flex items-center hover:bg-sky-800 bg-sky-700 justify-center rounded-full h-10 w-10 cursor-pointer">
             <Link to={"/games/settings"}>
               <Settings htmlColor="white" />
             </Link>

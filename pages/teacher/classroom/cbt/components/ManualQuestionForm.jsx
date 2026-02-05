@@ -9,8 +9,8 @@ export default function ManualQuestionForm({
   newQuestion,
   setQuestions,
 }) {
-      const { setModalStatus } = useModalContext();
-    
+  const { setModalStatus } = useModalContext();
+
   // --- Manual Save ---
   const handleSaveManual = async () => {
     if (newQuestion.title.length == 0) {
@@ -30,7 +30,7 @@ export default function ManualQuestionForm({
 
   return (
     <div>
-      <h3 className="text-base sm:text-lg font-semibold mb-3 text-teal-700">
+      <h3 className="text-base sm:text-lg font-semibold mb-3 text-sky-700">
         ✍️ Add Manual Question
       </h3>
 
@@ -42,7 +42,7 @@ export default function ManualQuestionForm({
           setNewQuestion({ ...newQuestion, title: e.target.value })
         }
         required
-        className="w-full border border-teal-200 rounded-lg px-3 py-2 text-sm sm:text-base"
+        className="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm sm:text-base"
       />
 
       <div className="mt-4 space-y-3">
@@ -61,7 +61,7 @@ export default function ManualQuestionForm({
                   updated[i] = e.target.value;
                   setNewQuestion({ ...newQuestion, options: updated });
                 }}
-                className="flex-1 border border-teal-200 rounded-lg px-3 py-2 text-sm sm:text-base w-full"
+                className="flex-1 border border-sky-200 rounded-lg px-3 py-2 text-sm sm:text-base w-full"
               />
               <label className="flex items-center gap-1 text-xs sm:text-sm">
                 <input

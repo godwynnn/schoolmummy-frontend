@@ -96,7 +96,7 @@ const ChatInput = ({
             onClick={sendMessage}
             color="light"
             style={{ border: "none" }}
-            className="!p-2 px-5 py-5 h-10 w-10 rounded-full hover:bg-teal-600 hover:text-white text-teal-600 cursor-pointer"
+            className="!p-2 px-5 py-5 h-10 w-10 rounded-full hover:bg-sky-600 hover:text-white text-sky-600 cursor-pointer"
           >
             <Send size={20} className="" />
           </Button>

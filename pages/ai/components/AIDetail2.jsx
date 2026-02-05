@@ -40,7 +40,7 @@ function AIDetail() {
             data: res.data,
             type: "chat_message",
             loading: false,
-          })
+          }),
         );
       },
     });
@@ -72,20 +72,20 @@ function AIDetail() {
       JSON.stringify({
         message: input,
         chat_id: RoomId,
-      })
+      }),
     );
     dispatch(
       ChatAction.SetQuestionData({
         loading: true,
         data: { message: input, type: "chat_message", sender: "user" },
-      })
+      }),
     );
 
     dispatch(
       ChatAction.SetQuestionData({
         loading: true,
         data: { type: "chat_message", sender: "system" },
-      })
+      }),
     );
 
     setInput("");
@@ -121,7 +121,7 @@ function AIDetail() {
             // onClick={(e) => handleSend(e)}
 
             disabled={!input?.trim()}
-            className="flex h-10 w-10 items-center justify-center cursor-pointer disabled:cursor-auto rounded-full bg-teal-600 text-white shadow-md transition hover:opacity-90 disabled:opacity-50"
+            className="flex h-10 w-10 items-center justify-center cursor-pointer disabled:cursor-auto rounded-full bg-sky-600 text-white shadow-md transition hover:opacity-90 disabled:opacity-50"
           >
             <Send className="h-5 w-5" />
           </button>

@@ -72,10 +72,10 @@ function RequestSchoolChildAccess({children,setMode}) {
         <div className="max-w-[480px] w-full flex flex-col items-center">
           {/* <!-- Headline Section --> */}
           <div className="text-center mb-8">
-            <h1 className="text-teal-700 tracking-tight text-[28px] md:text-[32px] font-bold leading-tight pb-3">
+            <h1 className="text-sky-700 tracking-tight text-[28px] md:text-[32px] font-bold leading-tight pb-3">
               Request Access to Child Profile
             </h1>
-            <p className="text-teal-500  ax-w-sm mx-auto">
+            <p className="text-sky-500  ax-w-sm mx-auto">
               Enter your child's information below to link their academic
               records to your account.
             </p>
@@ -83,17 +83,17 @@ function RequestSchoolChildAccess({children,setMode}) {
           {/* <!-- Form Card --> */}
           <div className="w-full bg-white dark:bg-background-dark border border-gray-100 dark:border-white/5 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.2)] p-6 md:p-8">
             {/* <!-- Illustration/Header Card Style --> */}
-            <div className="mb-8 rounded-lg overflow-hidden bg-teal-100 flex items-center p-4 border border-teal-200">
-              <div className="bg-teal-200 p-3 rounded-lg mr-4">
-                <span className="material-symbols-outlined text-teal-400 text-3xl">
+            <div className="mb-8 rounded-lg overflow-hidden bg-sky-100 flex items-center p-4 border border-sky-200">
+              <div className="bg-sky-200 p-3 rounded-lg mr-4">
+                <span className="material-symbols-outlined text-sky-400 text-3xl">
                   <Smile />
                 </span>
               </div>
               <div>
-                <h3 className="font-bold text-teal-700">
+                <h3 className="font-bold text-sky-700">
                   Profile Identification
                 </h3>
-                <p className="text-sm text-teal-500">
+                <p className="text-sm text-sky-500">
                   We'll use this data to find your child's records.
                 </p>
               </div>
@@ -101,7 +101,7 @@ function RequestSchoolChildAccess({children,setMode}) {
             <form className="space-y-5" onSubmit={HandleSubmit}>
               {/* <!-- First Name Field --> */}
               <div className="flex flex-col gap-2">
-                <label className="text-teal-700 text-sm font-semibold leading-normal">
+                <label className="text-sky-700 text-sm font-semibold leading-normal">
                   Child's ID
                 </label>
 
@@ -111,21 +111,21 @@ function RequestSchoolChildAccess({children,setMode}) {
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, child_id: e }))
                   }
-                  className="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-lg text-background-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-primary border border-teal-100  p-[15px] text-base font-normal transition-all"
+                  className="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-lg text-background-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-primary border border-sky-100  p-[15px] text-base font-normal transition-all"
                   placeholder="e.g. 123456789"
                   type="text"
                 />
               </div>
               {/* <!-- Last Name Field --> */}
               {/* <div className="flex flex-col gap-2">
-                                    <label className="text-teal-700 text-sm font-semibold leading-normal">Last Name</label>
+                                    <label className="text-sky-700 text-sm font-semibold leading-normal">Last Name</label>
                                     <Input label={'Last Name'} className="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-lg text-background-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-primary border border-primary/20 bg-background-light dark:bg-white/5 h-14 placeholder:text-background-dark/30 dark:placeholder:text-white/30 p-[15px] text-base font-normal transition-all" placeholder="e.g. Doe" type="text" />
                                 </div> */}
 
               {/* <!-- Class Dropdown Field --> */}
 
               {/* <div className="flex flex-col gap-2">
-                                    <label className="text-teal-700 text-sm font-semibold leading-normal">Current Class</label>
+                                    <label className="text-sky-700 text-sm font-semibold leading-normal">Current Class</label>
                                     <div className="relative">
                                         <CustomSelect
                                         onChange={(e)=>setForm((prev)=>({...prev,school_class:e}))}
@@ -139,7 +139,7 @@ function RequestSchoolChildAccess({children,setMode}) {
                                 </div> */}
 
               <div className="flex flex-col gap-2">
-                <label className="text-teal-700 text-sm font-semibold leading-normal">
+                <label className="text-sky-700 text-sm font-semibold leading-normal">
                   Reason For Request?
                 </label>
 
@@ -147,7 +147,7 @@ function RequestSchoolChildAccess({children,setMode}) {
                   label={"what's the reason"}
                   value={Form?.reason}
                   onChange={(e) => setForm((prev) => ({ ...prev, reason: e }))}
-                  className="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-lg text-background-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-primary border border-teal-100  p-[15px] text-base font-normal transition-all"
+                  className="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-lg text-background-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-primary border border-sky-100  p-[15px] text-base font-normal transition-all"
                   placeholder="e.g. 123456789"
                   type={"textarea"}
                 />

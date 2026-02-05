@@ -6,7 +6,6 @@ import PaginationControls from "../../../../sms/components/PaginationControls";
 import AttendancePDF from "./AttendancePDF";
 import AttendanceRow from "./AttendanceRow";
 
-
 export default function AttendanceRecords({
   classProfile,
   records,
@@ -29,7 +28,7 @@ export default function AttendanceRecords({
                 school={classProfile.school}
               />
             }
-            fileName={`attendance_${classProfile.school_class?.name || "campus"}_${dateRange.start || ''}_${dateRange.start || ''}.pdf`}
+            fileName={`attendance_${classProfile.school_class?.name || "campus"}_${dateRange.start || ""}_${dateRange.start || ""}.pdf`}
           >
             {({ loading }) =>
               loading ? (
@@ -37,7 +36,7 @@ export default function AttendanceRecords({
               ) : (
                 <Button
                   disabled={isLoading}
-                  color="teal"
+                  color="sky"
                   text={"Download PDF"}
                 />
               )
@@ -77,7 +76,10 @@ export default function AttendanceRecords({
       )}
 
       {pagination?.total_pages > 1 && (
-        <PaginationControls pagination={pagination} onPageChange={fetchRecords} />
+        <PaginationControls
+          pagination={pagination}
+          onPageChange={fetchRecords}
+        />
       )}
     </div>
   );

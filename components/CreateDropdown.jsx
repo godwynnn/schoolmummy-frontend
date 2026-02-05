@@ -140,7 +140,7 @@ export default function CreateDropdown() {
                       <Link
                         onClick={close}
                         to="/sms/schools"
-                        className="text-xs hover:underline hover:text-teal-600"
+                        className="text-xs hover:underline hover:text-sky-600"
                       >
                         See all
                       </Link>
@@ -184,7 +184,7 @@ export default function CreateDropdown() {
                       <Link
                         onClick={close}
                         to="/teacherworkspace/classrooms"
-                        className="text-xs hover:underline hover:text-teal-600"
+                        className="text-xs hover:underline hover:text-sky-600"
                       >
                         See all
                       </Link>

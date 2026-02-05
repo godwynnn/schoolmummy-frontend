@@ -37,7 +37,7 @@ const CreatorTestDetails = () => {
   const [tabData, setTabData] = useState([]);
 
   const { width: UIWidth, ref: UIRef } = useResizeObserver();
-  document.title = `${test?.title} - SchoolMummy`
+  document.title = `${test?.title} - SchoolMummy`;
 
   /* -------------------- Fetch Test -------------------- */
   useEffect(() => {
@@ -85,7 +85,7 @@ const CreatorTestDetails = () => {
 
   const handleUpdateQuestion = (updated) => {
     setQuestions((prev) =>
-      prev.map((q) => (q.id === updated.id ? updated : q))
+      prev.map((q) => (q.id === updated.id ? updated : q)),
     );
   };
 
@@ -125,11 +125,7 @@ const CreatorTestDetails = () => {
         label: "Settings",
         value: "settings",
         content: (
-          <TestSettings
-          classroom={classroom}
-            test={test}
-            setTest={setTest}
-          />
+          <TestSettings classroom={classroom} test={test} setTest={setTest} />
         ),
       },
     ]);
@@ -153,7 +149,7 @@ const CreatorTestDetails = () => {
           style={{ width: UIWidth }}
           indicatorProps={{
             className:
-              "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none ",
+              "bg-transparent border-b-2 border-sky-700 shadow-none rounded-none ",
           }}
         >
           <div className="p-2">
@@ -168,7 +164,7 @@ const CreatorTestDetails = () => {
                 value={value}
                 onClick={() => setActiveTab(value)}
                 className={`w-max text-sm p-2 ${
-                  activeTab === value ? "text-teal-700" : "text-gray-500"
+                  activeTab === value ? "text-sky-700" : "text-gray-500"
                 }`}
               >
                 {label}

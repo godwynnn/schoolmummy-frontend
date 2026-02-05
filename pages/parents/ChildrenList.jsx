@@ -30,7 +30,7 @@ function ChildrenList() {
         <div className="p-10 max-w-7xl mx-auto w-full flex h-full flex-col gap-10">
           <div className="flex  flex-col lg:flex-row  justify-between ">
             <div className="flex flex-col gap-1">
-              <h2 className="text-2xl font-extrabold text-teal-500 tracking-tight">
+              <h2 className="text-2xl font-extrabold text-sky-500 tracking-tight">
                 Your Kids
               </h2>
               <p className="text-slate-500 text-sm">
@@ -41,7 +41,7 @@ function ChildrenList() {
             <div className="grid grid-cols-2 space-x-5">
               <Link
                 to={`/parentconsole/schools/find`}
-                className="  py-2.5 flex items-center justify-center gap-2 rounded-lg  px-6 border-2 border-teal-500 bg-white text-teal-500 text-sm font-bold hover:bg-teal-500 hover:text-white transition-all"
+                className="  py-2.5 flex items-center justify-center gap-2 rounded-lg  px-6 border-2 border-sky-500 bg-white text-sky-500 text-sm font-bold hover:bg-sky-500 hover:text-white transition-all"
               >
                 <span className="material-symbols-outlined text-sm">
                   <Search />
@@ -62,7 +62,7 @@ function ChildrenList() {
                     title: `Add Child`,
                   }))
                 }
-                className="bg-teal-700 cursor-pointer text-white  justify-center py-2.5 rounded-lg font-semibold text-sm flex items-center hover:bg-primary-hover transition-colors shadow-sm shadow-teal-100"
+                className="bg-sky-700 cursor-pointer text-white  justify-center py-2.5 rounded-lg font-semibold text-sm flex items-center hover:bg-primary-hover transition-colors shadow-sm shadow-sky-100"
               >
                 <span className="material-symbols-outlined text-sm ">
                   <UserPlus />

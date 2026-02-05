@@ -1,12 +1,12 @@
-import React, { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
 import {
-  Tabs,
-  TabsHeader,
-  TabsBody,
   Tab,
   TabPanel,
+  Tabs,
+  TabsBody,
+  TabsHeader,
 } from "@material-tailwind/react";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Dashboard } from "./SMSDashboard";
 import Schools from "./Schools";
 
@@ -58,7 +58,7 @@ export function SMS() {
         className="rounded-none border-b border-neutral-200 bg-transparent p-0 flex-wrap flex flex-row gap-3"
         indicatorProps={{
           className:
-            "bg-transparent border-b-2 border-teal-700 shadow-none rounded-none transition-all duration-300",
+            "bg-transparent border-b-2 border-sky-700 shadow-none rounded-none transition-all duration-300",
         }}
       >
         {data.map(({ label, value }) => (
@@ -67,7 +67,7 @@ export function SMS() {
             value={value}
             onClick={() => handleTabChange(value)}
             className={`${
-              activeTab === value ? "text-teal-700" : ""
+              activeTab === value ? "text-sky-700" : ""
             } w-max text-sm p-2`}
           >
             {label}

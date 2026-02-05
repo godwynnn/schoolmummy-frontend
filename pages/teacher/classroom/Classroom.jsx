@@ -124,7 +124,7 @@ export default function Classroom() {
         ),
       },
     ],
-    [classroom, chatContainerUIWidth]
+    [classroom, chatContainerUIWidth],
   );
 
   /* ----------------------------- URL Sync ----------------------------- */
@@ -233,7 +233,7 @@ export default function Classroom() {
                       cursor-pointer
                     ${
                       activeTab === value
-                        ? "bg-gray-200 text-teal-600 border-l-teal-600"
+                        ? "bg-gray-200 text-sky-600 border-l-sky-600"
                         : "text-gray-500 hover:bg-gray-200 border-transparent"
                     }
                   `}
@@ -242,8 +242,8 @@ export default function Classroom() {
                         size={18}
                         className={`${
                           activeTab === value
-                            ? "text-teal-600"
-                            : "group-hover:text-teal-600"
+                            ? "text-sky-600"
+                            : "group-hover:text-sky-600"
                         }`}
                       />
                       <span className="text-sm mt-0.5 capitalize">{label}</span>

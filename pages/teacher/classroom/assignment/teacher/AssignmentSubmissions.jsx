@@ -139,7 +139,7 @@ export default function AssignmentSubmissions() {
                   className="absolute right-2 top-2 flex gap-1 items-center"
                   title="Submission has attachment"
                 >
-                  <Paperclip className="text-teal-600" size={15} />
+                  <Paperclip className="text-sky-600" size={15} />
 
                   {submission.is_graded && (
                     <CustomBadge text={"Graded"} status={"success"} />

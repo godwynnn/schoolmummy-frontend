@@ -12,8 +12,7 @@ import { ENDPOINT } from "../../../../utils/env";
 import { submitRequest } from "../../../../utils/submitRequest";
 
 export default function StudentAssignmentDetails() {
-  
-    const { schoolProfile, school } = useOutletContext();
+  const { schoolProfile, school } = useOutletContext();
   const params = useParams();
   const [assignment, setAssignment] = useState(null);
   const { setIsLoading } = useLoadingContext();
@@ -78,7 +77,11 @@ export default function StudentAssignmentDetails() {
     const res = await submitRequest({
       url: `/student/school/assignment`,
       method: "GET",
-      params: { assignment_id: assignmentId, school_id: schoolProfile.school.id,school_class_id: classProfile.school_class.id },
+      params: {
+        assignment_id: assignmentId,
+        school_id: schoolProfile.school.id,
+        school_class_id: classProfile.school_class.id,
+      },
     });
     if (res) setAssignment(res.assignment);
   };
@@ -179,9 +182,7 @@ export default function StudentAssignmentDetails() {
                   src={`${assignment.attachment}`}
                   alt="Assignment Attachment"
                   className="w-40 h-40 border rounded-md object-contain cursor-pointer"
-                  onClick={() =>
-                    setLightboxUrl(`${assignment.attachment}`)
-                  }
+                  onClick={() => setLightboxUrl(`${assignment.attachment}`)}
                 />
               ) : (
                 <a
@@ -245,8 +246,8 @@ export default function StudentAssignmentDetails() {
                         file:mr-2 file:py-1 file:px-3
                         file:rounded-md file:border-0
                         file:text-sm file:font-semibold
-                        file:bg-teal-50 file:text-teal-700
-                        hover:file:bg-teal-100"
+                        file:bg-sky-50 file:text-sky-700
+                        hover:file:bg-sky-100"
                       />
                       <Button
                         type="button"
@@ -268,8 +269,8 @@ export default function StudentAssignmentDetails() {
                     file:mr-2 file:py-1 file:px-3
                     file:rounded-md file:border-0
                     file:text-sm file:font-semibold
-                    file:bg-teal-50 file:text-teal-700
-                    hover:file:bg-teal-100"
+                    file:bg-sky-50 file:text-sky-700
+                    hover:file:bg-sky-100"
                   />
                 )}
               </div>
@@ -279,7 +280,7 @@ export default function StudentAssignmentDetails() {
                   size="sm"
                   pill
                   type="submit"
-                  color="teal"
+                  color="sky"
                   disabled={loading || !form.text.trim()}
                   className={`mt-4 ${
                     loading ? "opacity-50 cursor-not-allowed" : "cursor-pointer"

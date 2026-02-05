@@ -57,7 +57,7 @@ const Chat = ({ profile }) => {
               !isAtBottom
             ) {
               setUnreadCount(
-                (count) => count + (response.messages.length - messages.length)
+                (count) => count + (response.messages.length - messages.length),
               );
             }
             setMessages(() => response.messages);
@@ -225,7 +225,8 @@ const Chat = ({ profile }) => {
 
                 let bubbleClass = "bg-gray-100 text-gray-900"; // student default
                 if (alignRight) bubbleClass = "bg-green-500 text-white";
-                else if (msg.is_teacher) bubbleClass = "bg-blue-100 text-gray-900";
+                else if (msg.is_teacher)
+                  bubbleClass = "bg-blue-100 text-gray-900";
 
                 return (
                   <React.Fragment key={msg.id}>
@@ -277,7 +278,7 @@ const Chat = ({ profile }) => {
                         >
                           {new Date(msg.date_time_added).toLocaleTimeString(
                             [],
-                            { hour: "2-digit", minute: "2-digit" }
+                            { hour: "2-digit", minute: "2-digit" },
                           )}
                         </div>
                       </div>
@@ -288,7 +289,7 @@ const Chat = ({ profile }) => {
             })()
           ) : (
             <div className="flex items-center flex-col">
-              <p className="text-center text-black text-xs bg-teal-100 p-3 rounded-lg ">
+              <p className="text-center text-black text-xs bg-sky-100 p-3 rounded-lg ">
                 No message yet. Be the first to send a message here.
               </p>
             </div>
@@ -346,7 +347,11 @@ const Chat = ({ profile }) => {
               }
             }}
           />
-          <Button color="white" size="sm" onClick={() => fileRef.current?.click()}>
+          <Button
+            color="white"
+            size="sm"
+            onClick={() => fileRef.current?.click()}
+          >
             <AttachFileIcon fontSize="small" />
           </Button>
           <TextInput
@@ -356,7 +361,9 @@ const Chat = ({ profile }) => {
             }
             placeholder="Type a message…"
             onKeyDown={(e) =>
-              e.key === "Enter" && !e.shiftKey ? (e.preventDefault(), send()) : null
+              e.key === "Enter" && !e.shiftKey
+                ? (e.preventDefault(), send())
+                : null
             }
             style={{ backgroundColor: "#D1D5DB" }}
             className="flex-1"

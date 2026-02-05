@@ -38,7 +38,7 @@ const FeedbackForm = () => {
 document.title = 'Feedback - SchoolMummy'
   return (
     <div className="max-w-lg mx-auto bg-white shadow-md rounded-xl p-6 text-center mt-10">
-      <h2 className="text-2xl font-bold text-teal-600 mb-4">
+      <h2 className="text-2xl font-bold text-sky-600 mb-4">
         We Value Your Feedback
       </h2>
       <form onSubmit={handleSubmit}>

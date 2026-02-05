@@ -63,7 +63,7 @@ export default function InstallModal({ isOpen, onClose, onInstall, isIOS }) {
             "Works offline after first load",
           ].map((text) => (
             <div key={text} className="flex items-center gap-3">
-              <CheckCircle size={15} className="text-teal-400" />
+              <CheckCircle size={15} className="text-sky-400" />
               <p className="text-sm text-[#0e1b18] dark:text-gray-200">
                 {text}
               </p>

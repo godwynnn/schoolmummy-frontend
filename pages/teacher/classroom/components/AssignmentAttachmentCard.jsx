@@ -1,7 +1,10 @@
 import { Card } from "flowbite-react";
 import { ENDPOINT } from "../../../../utils/env";
 
-export default function AssignmentAttachmentCard({ attachment, onOpenLightbox }) {
+export default function AssignmentAttachmentCard({
+  attachment,
+  onOpenLightbox,
+}) {
   return (
     <Card>
       <h2 className="text-lg font-semibold mb-2">Attachment</h2>
@@ -19,7 +22,7 @@ export default function AssignmentAttachmentCard({ attachment, onOpenLightbox })
           href={ENDPOINT + attachment}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-teal-600 hover:underline text-sm font-medium break-words flex items-center gap-2"
+          className="text-sky-600 hover:underline text-sm font-medium break-words flex items-center gap-2"
         >
           📄 Download Attachment
         </a>

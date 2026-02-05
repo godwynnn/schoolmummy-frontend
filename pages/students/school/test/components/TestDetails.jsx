@@ -1,12 +1,7 @@
 import { Calculator, CircleQuestionMark, Clock } from "lucide-react";
 import Button from "../../../../../components/Button";
 
-export default function TestDetails({
-  test,
-  questions,
-  initialTime,
-  onStart,
-}) {
+export default function TestDetails({ test, questions, initialTime, onStart }) {
   return (
     <>
       <div className="px-5 pt-6">
@@ -43,7 +38,7 @@ function Stat({ label, value, Icon }) {
   return (
     <div class="flex flex-col gap-2 rounded-xl bg-background-light :bg-gray-900 border border-gray-100 :border-gray-800 p-3 items-center text-center shadow-sm">
       <div class="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-1">
-        {<Icon color={'teal'} />}
+        {<Icon color={"sky"} />}
       </div>
       <div class="flex flex-col">
         <h2 class="text-text-main :text-white text-base font-bold leading-tight">

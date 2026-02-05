@@ -21,7 +21,7 @@ function AdmissionForm({ school }) {
     })
     const [loading, setLoading] = useState(true)
     const [submitLoading, setSubmitLoading] = useState(false)
-    const [mode, setMode] = useState('existing')
+    const [mode, setMode] = useState('')
 
 
 

@@ -56,8 +56,8 @@ export default function Overview({ user, setModalStatus, setChildren }) {
       title: "ID Card",
       href: "#",
       Icon: IdCard,
-      bgColor: "bg-action-teal-light dark:bg-action-teal/10",
-      textColor: "text-action-teal",
+      bgColor: "bg-action-sky-light dark:bg-action-sky/10",
+      textColor: "text-action-sky",
     },
   ];
 
@@ -65,7 +65,7 @@ export default function Overview({ user, setModalStatus, setChildren }) {
     <div className="p-10 max-sm:p-2 max-w-7xl mx-auto w-full flex flex-col gap-10">
       {/* Header */}
       <div className="flex flex-col gap-6">
-        <h2 className="text-2xl font-extrabold text-teal-500 tracking-tight">
+        <h2 className="text-2xl font-extrabold text-sky-500 tracking-tight">
           Parent Overview
         </h2>
         <p className="text-slate-500 text-sm">
@@ -91,8 +91,8 @@ export default function Overview({ user, setModalStatus, setChildren }) {
               title: `Add Child`,
             }))
           }
-          bgColor="bg-action-teal-light dark:bg-action-teal/10"
-          textColor="text-action-teal"
+          bgColor="bg-action-sky-light dark:bg-action-sky/10"
+          textColor="text-action-sky"
         />
 
         {/* Map over other quick actions */}

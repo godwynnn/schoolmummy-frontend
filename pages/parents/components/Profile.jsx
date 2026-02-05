@@ -1,4 +1,12 @@
-import { DoorOpen, Download, Edit, Eye, GraduationCap, NotepadText, Search } from "lucide-react";
+import {
+    DoorOpen,
+    Download,
+    Edit,
+    Eye,
+    GraduationCap,
+    NotepadText,
+    Search,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 import ReportTemplate from "../../../components/ReportTemplate";
 import { useModalContext } from "../../../contexts/ModalContext";
@@ -27,27 +35,27 @@ function Profile({ data }) {
                     </span>
                   </div>
                 </div>
-                <h1 className="text-2xl font-bold mb-1 text-teal-500">
+                <h1 className="text-2xl font-bold mb-1 text-sky-500">
                   {data?.child?.first_name} {data?.child?.last_name}
                 </h1>
-                <div className="px-3 py-1 bg-teal-100 text-teal-500 text-xs font-bold rounded-full mb-4 uppercase tracking-wider">
+                <div className="px-3 py-1 bg-sky-100 text-sky-500 text-xs font-bold rounded-full mb-4 uppercase tracking-wider">
                   Student Profile
                 </div>
                 <div className="w-full space-y-3 pt-4 border-t border-gray-100 dark:border-gray-800">
                   <div className="flex justify-between items-center">
-                    <span className="text-sm text-teal-300 dark:text-gray-400">
+                    <span className="text-sm text-sky-300 dark:text-gray-400">
                       Current Grade
                     </span>
-                    <span className="text-sm font-semibold text-teal-500">
+                    <span className="text-sm font-semibold text-sky-500">
                       {data?.admission_status?.student_school?.class_profile
                         ?.school_class?.name || "Not Assigned"}
                     </span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-sm text-teal-300 dark:text-gray-400">
+                    <span className="text-sm text-sky-300 dark:text-gray-400">
                       Student ID
                     </span>
-                    <span className="text-sm font-semibold text-teal-500">
+                    <span className="text-sm font-semibold text-sky-500">
                       {data?.child?.public_id}
                     </span>
                   </div>
@@ -59,28 +67,28 @@ function Profile({ data }) {
                 </h3>
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">
-                    <div className="bg-gray-50 dark:bg-gray-800 p-2 rounded-lg text-teal-500">
+                    <div className="bg-gray-50 dark:bg-gray-800 p-2 rounded-lg text-sky-500">
                       <span className="material-symbols-outlined ">
                         <GraduationCap />
                       </span>
                     </div>
                     <div>
-                      <p className="text-xs  text-teal-300">Current School</p>
-                      <p className="text-sm font-bold text-teal-500">
+                      <p className="text-xs  text-sky-300">Current School</p>
+                      <p className="text-sm font-bold text-sky-500">
                         {data?.admission_status?.student_school?.school?.name ||
                           "Not Assigned"}
                       </p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="bg-gray-50 dark:bg-gray-800 p-2 rounded-lg text-teal-500">
+                    <div className="bg-gray-50 dark:bg-gray-800 p-2 rounded-lg text-sky-500">
                       <span className="material-symbols-outlined">
                         <DoorOpen />
                       </span>
                     </div>
                     <div>
-                      <p className="text-xs text-teal-300">Classroom</p>
-                      <p className="text-sm font-bold text-teal-500">
+                      <p className="text-xs text-sky-300">Classroom</p>
+                      <p className="text-sm font-bold text-sky-500">
                         {data?.admission_status?.student_school?.class_profile
                           ?.school_class?.name || "Not Assigned"}
                       </p>
@@ -92,12 +100,12 @@ function Profile({ data }) {
             <div className="lg:col-span-8 space-y-8">
               <div className="bg-white dark:bg-[#252a36] rounded-xl p-8 border border-gray-100 dark:border-gray-800 shadow-sm">
                 <div className="mb-8">
-                  {/* <h2 className="text-2xl font-bold text-teal-500 dark:text-white mb-2">Quick Action</h2> */}
+                  {/* <h2 className="text-2xl font-bold text-sky-500 dark:text-white mb-2">Quick Action</h2> */}
                   {/* <p className="text-gray-500 dark:text-gray-400">Search and request enrollment for new educational institutions.</p> */}
                 </div>
 
                 <div className="flex max-sm:flex-col max-sm:h-28 gap-3 w-full lg:w-auto">
-                  <button className="h-11 cursor-pointer flex-1 lg:flex-none flex items-center justify-center gap-2 border-2 border-teal-500 rounded-lg  px-6 bg-teal-500 dark:bg-teal-500 text-white dark:text-[#f6f8f8] text-sm font-bold hover:bg-white hover:text-teal-500 transition-all">
+                  <button className="h-11 cursor-pointer flex-1 lg:flex-none flex items-center justify-center gap-2 border-2 border-sky-500 rounded-lg  px-6 bg-sky-500 dark:bg-sky-500 text-white dark:text-[#f6f8f8] text-sm font-bold hover:bg-white hover:text-sky-500 transition-all">
                     <span className="material-symbols-outlined text-sm">
                       <Edit />
                     </span>
@@ -105,7 +113,7 @@ function Profile({ data }) {
                   </button>
                   <Link
                     to={`/schools`}
-                    className="flex-1 lg:flex-none flex items-center justify-center gap-2 rounded-lg h-11 px-6 border-2 border-teal-500 bg-white text-teal-500 text-sm font-bold hover:bg-teal-500 hover:text-white transition-all"
+                    className="flex-1 lg:flex-none flex items-center justify-center gap-2 rounded-lg h-11 px-6 border-2 border-sky-500 bg-white text-sky-500 text-sm font-bold hover:bg-sky-500 hover:text-white transition-all"
                   >
                     <span className="material-symbols-outlined text-sm">
                       <Search />
@@ -116,10 +124,10 @@ function Profile({ data }) {
 
                 {/* <!-- Session Results List --> */}
                 <section className="bg-white mt-4 dark:bg-background-dark p-6 max-sm:px-2 rounded-xl shadow-sm border border-[#e7f3f3] dark:border-[#223a3a]">
-                  <h2 className="text-xl text-teal-500 font-bold mb-6 max-sm:text-sm max-sm:text-center">
+                  <h2 className="text-xl text-sky-500 font-bold mb-6 max-sm:text-sm max-sm:text-center">
                     Session Results
                   </h2>
-                  <div className="space-y-3 text-teal-500">
+                  <div className="space-y-3 text-sky-500">
                     {/* <!-- Result Row 1 --> */}
                     {data?.child_report?.map((val) => {
                       return (
@@ -154,7 +162,7 @@ function Profile({ data }) {
                                   title: `Academic Performance`,
                                 }))
                               }
-                              className="p-2 text-[#4c9a9a] hover:text-teal-800 cusor-pointer transition-colors"
+                              className="p-2 text-[#4c9a9a] hover:text-sky-800 cusor-pointer transition-colors"
                             >
                               <span className="material-symbols-outlined">
                                 <Eye />
@@ -173,7 +181,7 @@ function Profile({ data }) {
                 </section>
               </div>
 
-              {/* <div className="bg-white dark:bg-white rounded-xl p-6 border border-teal-500 flex gap-4 items-start">
+              {/* <div className="bg-white dark:bg-white rounded-xl p-6 border border-sky-500 flex gap-4 items-start">
                                 <span className="material-symbols-outlined text-primary"><Info /></span>
                                 <div>
                                     <h4 className="font-bold text-sm text-primary mb-1">How it works</h4>

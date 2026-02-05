@@ -28,7 +28,7 @@ const CompetitionList = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
         <div>
-          <h1 className="text-3xl font-bold text-teal-700">Competitions</h1>
+          <h1 className="text-3xl font-bold text-sky-700">Competitions</h1>
           <p className="text-gray-600 text-sm sm:text-base">
             View and join all available competitions
           </p>
@@ -36,7 +36,7 @@ const CompetitionList = () => {
 
         <button
           onClick={() => navigate("/cbt")}
-          className="mt-4 sm:mt-0 px-5 py-2 bg-teal-600 text-white rounded-xl shadow hover:bg-teal-700 transition-all"
+          className="mt-4 sm:mt-0 px-5 py-2 bg-sky-600 text-white rounded-xl shadow hover:bg-sky-700 transition-all"
         >
           ← Back to Dashboard
         </button>
@@ -45,7 +45,7 @@ const CompetitionList = () => {
       {/* Loading Spinner */}
       {loading ? (
         <div className="flex justify-center items-center h-64">
-          <Loader2 className="w-10 h-10 text-teal-600 animate-spin" />
+          <Loader2 className="w-10 h-10 text-sky-600 animate-spin" />
         </div>
       ) : competitions.length === 0 ? (
         <div className="text-center text-gray-500 py-20">
@@ -66,15 +66,17 @@ const CompetitionList = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
-                onClick={() => navigate(`/cbt/competition/${comp.id}/questions`)}
-                className="cursor-pointer bg-white rounded-2xl shadow-md border border-teal-100 
-                           hover:shadow-lg hover:bg-teal-50 transition-all duration-300 p-5 
+                onClick={() =>
+                  navigate(`/cbt/competition/${comp.id}/questions`)
+                }
+                className="cursor-pointer bg-white rounded-2xl shadow-md border border-sky-100 
+                           hover:shadow-lg hover:bg-sky-50 transition-all duration-300 p-5 
                            flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center mb-3">
-                    <Trophy className="w-8 h-8 text-teal-500 mr-3" />
-                    <h3 className="text-lg font-semibold text-teal-700">
+                    <Trophy className="w-8 h-8 text-sky-500 mr-3" />
+                    <h3 className="text-lg font-semibold text-sky-700">
                       {comp.title}
                     </h3>
                   </div>
@@ -100,9 +102,9 @@ const CompetitionList = () => {
                     e.stopPropagation();
                     navigate(`/cbt/competition/${comp.id}/questions`);
                   }}
-                  className="mt-4 px-4 py-2 bg-gradient-to-r from-teal-500 to-teal-600 text-white 
-                             rounded-xl text-sm font-semibold shadow hover:from-teal-600 
-                             hover:to-teal-700 transition-all"
+                  className="mt-4 px-4 py-2 bg-gradient-to-r from-sky-500 to-sky-600 text-white 
+                             rounded-xl text-sm font-semibold shadow hover:from-sky-600 
+                             hover:to-sky-700 transition-all"
                 >
                   View Questions →
                 </button>

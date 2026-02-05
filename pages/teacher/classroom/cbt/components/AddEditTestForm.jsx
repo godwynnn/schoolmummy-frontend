@@ -16,7 +16,7 @@ export default function AddEditTestForm({
 }) {
   // const { schools } = useSchoolsContext();,
   const { setIsLoading } = useLoadingContext();
-  const {plan} = usePlanContext()
+  const { plan } = usePlanContext();
   const { setModalStatus } = useModalContext();
 
   const [loading, setLoading] = useState(false);
@@ -91,7 +91,7 @@ export default function AddEditTestForm({
         type={"textarea"}
         label="Description"
         name="description"
-        aiAssist={!(plan.name.toLowerCase() == 'free')}
+        aiAssist={!(plan.name.toLowerCase() == "free")}
         value={form.description}
         onChange={(val) => setForm((p) => ({ ...p, description: val }))}
         required
@@ -145,7 +145,7 @@ export default function AddEditTestForm({
           text={"Create Test"}
           isLoading={loading}
           disabled={btnDisabled || loading}
-          className="px-5 py-2 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition-all disabled:opacity-60"
+          className="px-5 py-2 bg-sky-600 text-white rounded-xl hover:bg-sky-700 transition-all disabled:opacity-60"
         />
       </div>
     </form>

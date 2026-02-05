@@ -1,13 +1,11 @@
-import {
-  ChevronRight
-} from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { useModalContext } from "../../../contexts/ModalContext";
 import { useUserContext } from "../../../contexts/UserContext";
 
 export default function TopicItem({
-    lesson,
+  lesson,
   topic,
   topicProgress,
   activeModule,
@@ -24,7 +22,7 @@ export default function TopicItem({
   const { setConfirmStatus } = useConfirmContext();
   const topicOpen = !collapsedTopics[topic.id]; // default collapsed
   const isTopicActive = activeTopic?.id === topic.id;
-  const {setIsLoading} = useLoadingContext()
+  const { setIsLoading } = useLoadingContext();
   const { user } = useUserContext();
   const groups = groupModules(topic.modules || []);
   // const progress =  topicProgress(topic);
@@ -37,14 +35,13 @@ export default function TopicItem({
       : "opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto"
   } transition-opacity`;
 
-
   return (
     <div key={topic.id} className="">
       {/* Topic Header - use group so children can use group-hover */}
       <div
         className={`group flex flex-col px-3 py-2 rounded-md cursor-pointer ${
           isTopicActive
-            ? "bg-teal-100 text-teal-700"
+            ? "bg-sky-100 text-sky-700"
             : "hover:bg-gray-100 text-gray-700"
         }`}
       >
@@ -58,26 +55,23 @@ export default function TopicItem({
           >
             {topic.title}
           </p>
-
-
         </div>
-{/* 
+        {/* 
           <div>
             {progress > 0 && (
               <div className="flex items-center">
                 <div className="w-full bg-gray-200 h-1 rounded-full mt-1">
                   <div
-                    className="bg-teal-600 h-1 rounded-full"
+                    className="bg-sky-600 h-1 rounded-full"
                     style={{ width: `${progress}%` }}
                   ></div>
                 </div>
-                <span className="text-[6px] font-medium w-5 h-5 -ml-1 flex items-center justify-center rounded-full bg-teal-600 text-white">
+                <span className="text-[6px] font-medium w-5 h-5 -ml-1 flex items-center justify-center rounded-full bg-sky-600 text-white">
                   {progress}%
                 </span>
               </div>
             )}
           </div> */}
-      
       </div>
 
       {/* Topic Groups */}
@@ -123,12 +117,11 @@ export default function TopicItem({
                         onClick={() => onSelectModule(topic, mod)}
                         className={`group px-2 py-1 rounded-md text-sm cursor-pointer flex items-center justify-between ${
                           activeModule?.id === mod.id
-                            ? "bg-teal-100 text-teal-700"
+                            ? "bg-sky-100 text-sky-700"
                             : "text-gray-700 hover:bg-gray-100"
                         }`}
                       >
                         <span>{mod.title}</span>
-
                       </div>
                     );
                   })}

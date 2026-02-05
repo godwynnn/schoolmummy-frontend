@@ -16,7 +16,7 @@ export default function StudentAssignmentDetails() {
   const params = useParams();
   const [assignment, setAssignment] = useState(null);
   const { setIsLoading, isLoading } = useLoadingContext();
-  const {user} = useUserContext()
+  const { user } = useUserContext();
   const { classroom } = useOutletContext();
   const assignmentId = params.asid;
   const [form, setForm] = useState({
@@ -183,9 +183,7 @@ export default function StudentAssignmentDetails() {
                   src={`${assignment.attachment}`}
                   alt="Assignment Attachment"
                   className="w-40 h-40 border rounded-md object-contain cursor-pointer"
-                  onClick={() =>
-                    setLightboxUrl(`${assignment.attachment}`)
-                  }
+                  onClick={() => setLightboxUrl(`${assignment.attachment}`)}
                 />
               ) : (
                 <a
@@ -249,8 +247,8 @@ export default function StudentAssignmentDetails() {
                         file:mr-2 file:py-1 file:px-3
                         file:rounded-md file:border-0
                         file:text-sm file:font-semibold
-                        file:bg-teal-50 file:text-teal-700
-                        hover:file:bg-teal-100"
+                        file:bg-sky-50 file:text-sky-700
+                        hover:file:bg-sky-100"
                       />
                       <Button
                         text={"Remove"}
@@ -272,8 +270,8 @@ export default function StudentAssignmentDetails() {
                     file:mr-2 file:py-1 file:px-3
                     file:rounded-md file:border-0
                     file:text-sm file:font-semibold
-                    file:bg-teal-50 file:text-teal-700
-                    hover:file:bg-teal-100"
+                    file:bg-sky-50 file:text-sky-700
+                    hover:file:bg-sky-100"
                   />
                 )}
               </div>

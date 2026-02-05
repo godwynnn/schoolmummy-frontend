@@ -1,5 +1,5 @@
 // TestForm.jsx
-import React, { useState } from "react";
+import { useState } from "react";
 import { createTest, updateTest } from "../../../../src/services/cbtService";
 
 export default function TestForm({ initial = {}, onSaved, onCancel }) {
@@ -91,8 +91,7 @@ export default function TestForm({ initial = {}, onSaved, onCancel }) {
               educationSubjects: form.isBasicEducation
                 ? form.educationSubjects
                 : [],
-              maxParticipants:
-                Number(form.maxParticipants) || undefined,
+              maxParticipants: Number(form.maxParticipants) || undefined,
             }
           : {}),
       };
@@ -124,7 +123,7 @@ export default function TestForm({ initial = {}, onSaved, onCancel }) {
           Title
         </label>
         <input
-          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none"
+          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none"
           name="title"
           value={form.title}
           onChange={change}
@@ -138,7 +137,7 @@ export default function TestForm({ initial = {}, onSaved, onCancel }) {
           Mode
         </label>
         <select
-          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none"
+          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none"
           name="mode"
           value={form.mode}
           onChange={change}
@@ -157,7 +156,7 @@ export default function TestForm({ initial = {}, onSaved, onCancel }) {
               Scope
             </label>
             <select
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none"
               name="scope"
               value={form.scope}
               onChange={change}
@@ -175,7 +174,7 @@ export default function TestForm({ initial = {}, onSaved, onCancel }) {
               Class
             </label>
             <input
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none"
               name="classId"
               value={form.classId}
               onChange={change}
@@ -189,7 +188,7 @@ export default function TestForm({ initial = {}, onSaved, onCancel }) {
               Subject
             </label>
             <input
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none"
               name="subjectId"
               value={form.subjectId}
               onChange={change}
@@ -203,7 +202,7 @@ export default function TestForm({ initial = {}, onSaved, onCancel }) {
               Test Type
             </label>
             <select
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none"
               name="testType"
               value={form.testType}
               onChange={change}
@@ -224,7 +223,7 @@ export default function TestForm({ initial = {}, onSaved, onCancel }) {
               min="2"
               max="6"
               name="numberOfOptions"
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none"
               value={form.numberOfOptions}
               onChange={change}
             />
@@ -238,7 +237,7 @@ export default function TestForm({ initial = {}, onSaved, onCancel }) {
             <input
               type="datetime-local"
               name="startAt"
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none"
               value={form.startAt}
               onChange={change}
             />
@@ -252,7 +251,7 @@ export default function TestForm({ initial = {}, onSaved, onCancel }) {
             <input
               type="datetime-local"
               name="endAt"
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none"
               value={form.endAt}
               onChange={change}
             />
@@ -269,7 +268,7 @@ export default function TestForm({ initial = {}, onSaved, onCancel }) {
               Competition Name
             </label>
             <input
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none"
               name="competitionName"
               value={form.competitionName}
               onChange={change}
@@ -283,7 +282,7 @@ export default function TestForm({ initial = {}, onSaved, onCancel }) {
               Organizer
             </label>
             <select
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none"
               name="organizer"
               value={form.organizer}
               onChange={change}
@@ -299,7 +298,7 @@ export default function TestForm({ initial = {}, onSaved, onCancel }) {
                 Select Organization
               </label>
               <select
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none"
                 name="organizationId"
                 value={form.organizationId}
                 onChange={change}
@@ -319,7 +318,7 @@ export default function TestForm({ initial = {}, onSaved, onCancel }) {
             <input
               type="datetime-local"
               name="competitionDate"
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none"
               value={form.competitionDate}
               onChange={change}
             />
@@ -333,7 +332,7 @@ export default function TestForm({ initial = {}, onSaved, onCancel }) {
             <input
               type="datetime-local"
               name="applicationDeadline"
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none"
               value={form.applicationDeadline}
               onChange={change}
             />
@@ -360,7 +359,7 @@ export default function TestForm({ initial = {}, onSaved, onCancel }) {
                 type="number"
                 name="minAge"
                 placeholder="Min Age"
-                className="w-1/2 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none"
+                className="w-1/2 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none"
                 value={form.minAge}
                 onChange={change}
               />
@@ -368,7 +367,7 @@ export default function TestForm({ initial = {}, onSaved, onCancel }) {
                 type="number"
                 name="maxAge"
                 placeholder="Max Age"
-                className="w-1/2 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none"
+                className="w-1/2 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none"
                 value={form.maxAge}
                 onChange={change}
               />
@@ -444,7 +443,7 @@ export default function TestForm({ initial = {}, onSaved, onCancel }) {
             <input
               type="number"
               min="1"
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none"
               name="maxParticipants"
               value={form.maxParticipants}
               onChange={change}
@@ -458,7 +457,7 @@ export default function TestForm({ initial = {}, onSaved, onCancel }) {
       <div className="flex items-center space-x-4 pt-4">
         <button
           type="submit"
-          className="px-6 py-2 bg-teal-600 text-white rounded-lg shadow hover:bg-teal-700 transition disabled:opacity-50"
+          className="px-6 py-2 bg-sky-600 text-white rounded-lg shadow hover:bg-sky-700 transition disabled:opacity-50"
           disabled={saving}
         >
           {saving ? "Saving..." : "Save"}
@@ -481,6 +480,6 @@ function toDateTimeLocal(dateStr) {
   const d = new Date(dateStr);
   const pad = (n) => (n < 10 ? `0${n}` : `${n}`);
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(
-    d.getDate()
+    d.getDate(),
   )}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }

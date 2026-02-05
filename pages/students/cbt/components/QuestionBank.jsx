@@ -7,7 +7,7 @@ import {
   Save,
   Telescope,
   Trash2,
-  X
+  X,
 } from "lucide-react";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
@@ -17,7 +17,7 @@ import {
   deleteQuestion,
   fetchQuestions,
   syncQuestions,
-  updateQuestion
+  updateQuestion,
 } from "../../../../src/services/questionService";
 import { submitRequest } from "../../../../utils/submitRequest";
 
@@ -29,8 +29,8 @@ export default function QuestionBank({ testId }) {
   const [editQuestion, setEditQuestion] = useState(null);
   const [newQuestion, setNewQuestion] = useState({
     title: "",
-    options: Array(4).fill(''),
-    answer:""
+    options: Array(4).fill(""),
+    answer: "",
   });
   const [aiForm, setAiForm] = useState({
     topics: [],
@@ -43,7 +43,7 @@ export default function QuestionBank({ testId }) {
   const [toast, setToast] = useState("");
   const [expandedAI, setExpandedAI] = useState(null); // 👈 NEW: track which AI question is expanded
   // console.log(expandedAI)
-  const params = useParams()
+  const params = useParams();
   const navigate = useNavigate();
   const location = useLocation();
   const currentPathname = location.pathname;
@@ -52,10 +52,12 @@ export default function QuestionBank({ testId }) {
   useLayoutEffect(() => {
     const load = async () => {
       const data = await fetchQuestions(testId);
-      
+
       setQuestions(data.data.questions);
-      setNewQuestion({...newQuestion,
-        options:Array(data.data.no_of_options_per_questions).fill('')})
+      setNewQuestion({
+        ...newQuestion,
+        options: Array(data.data.no_of_options_per_questions).fill(""),
+      });
     };
     load();
   }, [testId]);
@@ -86,10 +88,9 @@ export default function QuestionBank({ testId }) {
 
   // --- Manual Save ---
   const handleSaveManual = async () => {
-    if (newQuestion.title.length == 0){
+    if (newQuestion.title.length == 0) {
       showToast("Title field can't be empty");
-      return
-      
+      return;
     }
     // console.log(newQuestion)
     // if (!newQuestion.text.trim()) return;
@@ -99,12 +100,12 @@ export default function QuestionBank({ testId }) {
     setMode("default");
     setNewQuestion({
       title: "",
-      options: Array(4).fill(''),
-      answer:''
+      options: Array(4).fill(""),
+      answer: "",
     });
     showToast("✅ Question saved successfully");
     // window.location.reload();
-    navigate(currentPathname)
+    navigate(currentPathname);
   };
 
   // --- AI Generation ---
@@ -132,28 +133,27 @@ export default function QuestionBank({ testId }) {
       // setQuestions((prev) => [...prev, ...cleaned]);
       submitRequest({
         url: `/cbt/question/ai/${params.id}`,
-        method: 'POST',
+        method: "POST",
         data: aiForm,
         onSuccess: (response) => {
-          if (response.status === 'success') {
+          if (response.status === "success") {
             setMode("default");
             showToast(`✅ Generated ${aiForm.numQuestions} AI questions`);
             setIsGenerating(false);
             setQuestions(response.data);
             // window.location.reload();
-            navigate(currentPathname)
+            navigate(currentPathname);
           }
         },
         onError: (response) => {
           showToast("❌ Failed to generate questions");
           setIsGenerating(false);
-        }
-      })
-
+        },
+      });
     } catch (err) {
       console.error("AI generation failed:", err);
       showToast("❌ Failed to generate questions");
-    } 
+    }
     // finally {
     //   setIsGenerating(false);
     // }
@@ -170,19 +170,20 @@ export default function QuestionBank({ testId }) {
     // if (!editQuestion.text.trim()) return;
     const updated = await updateQuestion(editQuestion.id, editQuestion);
     setQuestions((prev) =>
-      prev.map((q) => (q.id === editQuestion.id ? { ...updated.data} : q))
+      prev.map((q) => (q.id === editQuestion.id ? { ...updated.data } : q)),
     );
 
     setEditingId(null);
     setEditQuestion(null);
     showToast("✅ Question updated");
-    navigate(currentPathname)
+    navigate(currentPathname);
     // window.location.reload();
   };
 
   // --- Delete ---
   const handleDelete = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this question?")) return;
+    if (!window.confirm("Are you sure you want to delete this question?"))
+      return;
     await deleteQuestion(id);
     setQuestions((prev) => prev.filter((q) => q.id !== id));
     showToast("🗑️ Question deleted");
@@ -197,24 +198,25 @@ export default function QuestionBank({ testId }) {
     <div className="relative px-3 sm:px-6 pb-10">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-        <h2 className="text-xl sm:text-2xl font-semibold text-teal-700 flex items-center gap-2">
+        <h2 className="text-xl sm:text-2xl font-semibold text-sky-700 flex items-center gap-2">
           Question Bank
-          {isSyncing && <Loader2 className="animate-spin text-teal-600 w-5 h-5" />}
+          {isSyncing && (
+            <Loader2 className="animate-spin text-sky-600 w-5 h-5" />
+          )}
         </h2>
 
         {mode === "default" && (
-
           <div className="grid grid-cols-2 gap-2">
             <button
               onClick={() => navigate(`/cbt/test/preview/${params.id}`)}
-              className="flex items-center justify-center cursor-pointer bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition w-full sm:w-auto"
+              className="flex items-center justify-center cursor-pointer bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-sky-700 transition w-full sm:w-auto"
             >
               <Telescope className="w-5 h-5 mr-2" /> Preview
             </button>
 
             <button
               onClick={() => setMode("select")}
-              className="flex items-center justify-center bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition w-full sm:w-auto"
+              className="flex items-center justify-center bg-sky-600 text-white px-4 py-2 rounded-lg hover:bg-sky-700 transition w-full sm:w-auto"
             >
               <PlusCircle className="w-5 h-5 mr-2" /> Add Question
             </button>
@@ -231,7 +233,7 @@ export default function QuestionBank({ testId }) {
             animate={{ opacity: 1, y: 0, x: 0 }}
             exit={{ opacity: 0, y: -20, x: 50 }}
             transition={{ duration: 0.3 }}
-            className="fixed top-4 right-4 bg-teal-600 text-white px-4 py-2 rounded-lg shadow-md z-50 text-sm sm:text-base"
+            className="fixed top-4 right-4 bg-sky-600 text-white px-4 py-2 rounded-lg shadow-md z-50 text-sm sm:text-base"
           >
             {toast}
           </motion.div>
@@ -241,7 +243,11 @@ export default function QuestionBank({ testId }) {
       {/* Mode Selector */}
       <AnimatePresence>
         {mode === "select" && (
-          <motion.div key="select" {...slideDown} className="bg-teal-50 p-4 sm:p-6 rounded-lg mb-6 shadow text-center">
+          <motion.div
+            key="select"
+            {...slideDown}
+            className="bg-sky-50 p-4 sm:p-6 rounded-lg mb-6 shadow text-center"
+          >
             <p className="text-gray-700 mb-4 font-medium text-sm sm:text-base">
               How would you like to add questions?
             </p>
@@ -254,7 +260,7 @@ export default function QuestionBank({ testId }) {
               </button>
               <button
                 onClick={() => setMode("manual")}
-                className="flex items-center justify-center gap-2 px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition"
+                className="flex items-center justify-center gap-2 px-4 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700 transition"
               >
                 <PlusCircle className="w-5 h-5" /> Add Manually
               </button>
@@ -272,12 +278,20 @@ export default function QuestionBank({ testId }) {
       {/* AI Form */}
       <AnimatePresence>
         {mode === "ai" && (
-          <motion.div key="ai-form" {...slideDown} className="bg-purple-50 p-4 sm:p-6 rounded-lg mb-6 shadow">
-            <h3 className="text-base sm:text-lg font-semibold mb-3 text-purple-700">🧠 AI Question Generator</h3>
+          <motion.div
+            key="ai-form"
+            {...slideDown}
+            className="bg-purple-50 p-4 sm:p-6 rounded-lg mb-6 shadow"
+          >
+            <h3 className="text-base sm:text-lg font-semibold mb-3 text-purple-700">
+              🧠 AI Question Generator
+            </h3>
 
             <div className="space-y-4">
               <div>
-                <label className="font-medium text-sm sm:text-base">Select Topics</label>
+                <label className="font-medium text-sm sm:text-base">
+                  Select Topics
+                </label>
                 <input
                   type="text"
                   className="w-full mt-1 border border-purple-200 rounded-lg px-3 py-2"
@@ -295,11 +309,14 @@ export default function QuestionBank({ testId }) {
 
               <div>
                 {/* <label className="font-medium text-sm sm:text-base">Describe the exam</label> */}
-                <Input label={'Describe the exam'} 
-                name={'Description'}
-                value={aiForm.description}
-                onChange={(v) => setAiForm((f) => ({ ...f, description: v }))}
-                type={'textarea'} aiAssist/>
+                <Input
+                  label={"Describe the exam"}
+                  name={"Description"}
+                  value={aiForm.description}
+                  onChange={(v) => setAiForm((f) => ({ ...f, description: v }))}
+                  type={"textarea"}
+                  aiAssist
+                />
                 {/* <textarea
                   rows={3}
                   className="w-full mt-1 border border-purple-200 rounded-lg px-3 py-2"
@@ -308,7 +325,9 @@ export default function QuestionBank({ testId }) {
               </div>
 
               <div>
-                <label className="font-medium text-sm sm:text-base">Number of Questions</label>
+                <label className="font-medium text-sm sm:text-base">
+                  Number of Questions
+                </label>
                 <input
                   type="number"
                   min="1"
@@ -330,9 +349,11 @@ export default function QuestionBank({ testId }) {
                   disabled={isGenerating}
                   className="flex items-center justify-center px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition"
                 >
-                  {isGenerating ? <Loader2 className="w-5 h-5 animate-spin mr-2" />
-                   : <Brain className="w-5 h-5 mr-2" />
-                  }
+                  {isGenerating ? (
+                    <Loader2 className="w-5 h-5 animate-spin mr-2" />
+                  ) : (
+                    <Brain className="w-5 h-5 mr-2" />
+                  )}
                   Generate
                 </button>
                 <button
@@ -350,56 +371,72 @@ export default function QuestionBank({ testId }) {
       {/* Manual Form */}
       <AnimatePresence>
         {mode === "manual" && (
-          <motion.div key="manual-form" {...slideDown} className="bg-teal-50 p-4 sm:p-6 rounded-lg mb-6 shadow">
-            <h3 className="text-base sm:text-lg font-semibold mb-3 text-teal-700">✍️ Add Manual Question</h3>
+          <motion.div
+            key="manual-form"
+            {...slideDown}
+            className="bg-sky-50 p-4 sm:p-6 rounded-lg mb-6 shadow"
+          >
+            <h3 className="text-base sm:text-lg font-semibold mb-3 text-sky-700">
+              ✍️ Add Manual Question
+            </h3>
 
             <input
               type="text"
               placeholder="Enter question title..."
               value={newQuestion.title}
-              onChange={(e) => setNewQuestion({ ...newQuestion, title: e.target.value })}
+              onChange={(e) =>
+                setNewQuestion({ ...newQuestion, title: e.target.value })
+              }
               required
-              className="w-full border border-teal-200 rounded-lg px-3 py-2 text-sm sm:text-base"
+              className="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm sm:text-base"
             />
 
             <div className="mt-4 space-y-3">
               {newQuestion.options.map((opt, i) => {
                 // console.log(opt);
-               return (
-                <div key={i} className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3">
-                  <input
-                    type="text"
-                    placeholder={`Option ${String.fromCharCode(65 + i)}`}
-                    onChange={(e) => {
-                      const updated = [...newQuestion.options];
-                      updated[i] = e.target.value;
-                      setNewQuestion({ ...newQuestion, options: updated });
-                    }}
-                    className="flex-1 border border-teal-200 rounded-lg px-3 py-2 text-sm sm:text-base w-full"
-                  />
-                  <label className="flex items-center gap-1 text-xs sm:text-sm">
+                return (
+                  <div
+                    key={i}
+                    className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3"
+                  >
                     <input
-                      type="checkbox"
-                      checked={(opt !=="" && opt == newQuestion.answer)?true:false }
-                      
+                      type="text"
+                      placeholder={`Option ${String.fromCharCode(65 + i)}`}
                       onChange={(e) => {
-                        // console.log(e.target.value)
-                        // const updated = [...newQuestion.options];
-                        // updated[i].answer = e.target.value;
-                        setNewQuestion({ ...newQuestion, answer: e.target.value });
+                        const updated = [...newQuestion.options];
+                        updated[i] = e.target.value;
+                        setNewQuestion({ ...newQuestion, options: updated });
                       }}
-                      value={opt}
+                      className="flex-1 border border-sky-200 rounded-lg px-3 py-2 text-sm sm:text-base w-full"
                     />
-                    Correct
-                  </label>
-                </div>
-              )})}
+                    <label className="flex items-center gap-1 text-xs sm:text-sm">
+                      <input
+                        type="checkbox"
+                        checked={
+                          opt !== "" && opt == newQuestion.answer ? true : false
+                        }
+                        onChange={(e) => {
+                          // console.log(e.target.value)
+                          // const updated = [...newQuestion.options];
+                          // updated[i].answer = e.target.value;
+                          setNewQuestion({
+                            ...newQuestion,
+                            answer: e.target.value,
+                          });
+                        }}
+                        value={opt}
+                      />
+                      Correct
+                    </label>
+                  </div>
+                );
+              })}
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 mt-5">
               <button
                 onClick={handleSaveManual}
-                className="flex items-center justify-center px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition"
+                className="flex items-center justify-center px-4 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700 transition"
               >
                 <Save className="w-5 h-5 mr-2" /> Save
               </button>
@@ -414,12 +451,6 @@ export default function QuestionBank({ testId }) {
         )}
       </AnimatePresence>
 
-
-
-
-
-
-
       {/* Questions List */}
       <div className="space-y-4">
         {questions.map((q) => {
@@ -428,11 +459,13 @@ export default function QuestionBank({ testId }) {
           return (
             <div
               key={q.id}
-              onClick={() => 
-                // q.generated_by_ai && 
-                toggleAIExpand(q.id)}
-              className={`relative bg-white border border-teal-100 p-4 sm:p-5 rounded-xl shadow-sm overflow-hidden cursor-pointer ${q.aiGenerated ? "hover:bg-gray-50 transition" : ""
-                }`}
+              onClick={() =>
+                // q.generated_by_ai &&
+                toggleAIExpand(q.id)
+              }
+              className={`relative bg-white border border-sky-100 p-4 sm:p-5 rounded-xl shadow-sm overflow-hidden cursor-pointer ${
+                q.aiGenerated ? "hover:bg-gray-50 transition" : ""
+              }`}
             >
               {q.generated_by_ai && (
                 <motion.span
@@ -450,35 +483,47 @@ export default function QuestionBank({ testId }) {
                 <>
                   <input
                     type="text"
-                    className="w-full border border-teal-200 rounded-lg px-3 py-2 mb-3 text-sm sm:text-base"
+                    className="w-full border border-sky-200 rounded-lg px-3 py-2 mb-3 text-sm sm:text-base"
                     value={editQuestion.title}
                     onChange={(e) =>
-                      setEditQuestion({ ...editQuestion, title: e.target.value })
+                      setEditQuestion({
+                        ...editQuestion,
+                        title: e.target.value,
+                      })
                     }
                   />
                   <div className="space-y-2">
                     {editQuestion.options.map((opt, i) => (
-                      <div key={i} className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3">
+                      <div
+                        key={i}
+                        className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3"
+                      >
                         <input
                           type="text"
-                          className="flex-1 border border-teal-200 rounded-lg px-3 py-2 text-sm sm:text-base w-full"
+                          className="flex-1 border border-sky-200 rounded-lg px-3 py-2 text-sm sm:text-base w-full"
                           value={opt}
                           onChange={(e) => {
                             const updated = [...editQuestion.options];
                             updated[i] = e.target.value;
-                            setEditQuestion({ ...editQuestion, options: updated });
+                            setEditQuestion({
+                              ...editQuestion,
+                              options: updated,
+                            });
                           }}
                         />
                         <label className="flex items-center gap-1 text-xs sm:text-sm">
                           <input
                             type="checkbox"
-                            checked={opt == editQuestion.answer?true:false}
+                            checked={opt == editQuestion.answer ? true : false}
                             value={opt}
                             onChange={(e) => {
                               // console.log(opt,editQuestion.answer,e.target.value)
                               // const updated = [...editQuestion.options];
                               // updated[i].is_correct = e.target.checked;
-                              setEditQuestion({ ...editQuestion, answer: e.target.value });
+                              setEditQuestion({
+                                ...editQuestion,
+                                answer: e.target.value,
+                              });
                             }}
                           />
                           Correct
@@ -490,7 +535,7 @@ export default function QuestionBank({ testId }) {
                   <div className="flex flex-col sm:flex-row gap-3 mt-3">
                     <button
                       onClick={handleUpdate}
-                      className="flex items-center justify-center px-3 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition"
+                      className="flex items-center justify-center px-3 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700 transition"
                     >
                       <Save className="w-4 h-4 mr-2" /> Update
                     </button>
@@ -554,7 +599,7 @@ export default function QuestionBank({ testId }) {
                 </>
               )}
             </div>
-          )
+          );
         })}
       </div>
     </div>

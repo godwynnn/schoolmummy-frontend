@@ -49,7 +49,7 @@ function AdmissionRequests({ school }) {
           {/* <!-- Page Heading --> */}
           <div className="flex flex-wrap justify-between items-end gap-4 mb-8">
             <div className="flex flex-col gap-2">
-              <p className="text-teal-700 dark:text-white text-4xl font-black leading-tight tracking-tight">
+              <p className="text-sky-700 dark:text-white text-4xl font-black leading-tight tracking-tight">
                 Admission Requests
               </p>
               <p className="text-[#618989] dark:text-gray-400 text-base font-normal">
@@ -57,7 +57,7 @@ function AdmissionRequests({ school }) {
                 year.
               </p>
             </div>
-            {/* <button className="flex min-w-[84px] cursor-pointer items-center justify-center rounded-lg h-10 px-5 bg-teal-500 text-white text-sm font-bold tracking-wide shadow-sm hover:opacity-90 transition-all">
+            {/* <button className="flex min-w-[84px] cursor-pointer items-center justify-center rounded-lg h-10 px-5 bg-sky-500 text-white text-sm font-bold tracking-wide shadow-sm hover:opacity-90 transition-all">
                             <span className="material-symbols-outlined mr-2 text-lg"><Download /></span>
                             <span className="truncate">Export CSV</span>
                         </button> */}
@@ -130,7 +130,7 @@ function AdmissionRequests({ school }) {
               </button>
             </div>
 
-            {/* <button className="flex w-full md:w-auto items-center justify-center rounded-lg h-10 bg-teal-500 text-white gap-2 text-sm font-bold px-6 shadow-md hover:shadow-lg transition-all">
+            {/* <button className="flex w-full md:w-auto items-center justify-center rounded-lg h-10 bg-sky-500 text-white gap-2 text-sm font-bold px-6 shadow-md hover:shadow-lg transition-all">
                             <span className="material-symbols-outlined text-lg"><CheckCircle2 /></span>
                             <span className="truncate">Batch Approve Selection</span>
                         </button> */}

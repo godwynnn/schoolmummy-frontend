@@ -38,7 +38,7 @@
 /* Subtle rainbow border glow */
 @keyframes borderGlow {
   0% {
-    border-color: #14b8a6; /* teal */
+    border-color: #14b8a6; /* sky */
   }
   20% {
     border-color: #3b82f6; /* blue */
@@ -53,7 +53,7 @@
     border-color: #ef4444; /* red */
   }
   100% {
-    border-color: #14b8a6; /* teal again */
+    border-color: #14b8a6; /* sky again */
   }
 }
 

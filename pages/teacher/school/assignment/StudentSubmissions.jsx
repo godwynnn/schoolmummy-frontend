@@ -11,7 +11,7 @@ import toastMessage from "../../../../utils/toast";
 
 export default function StudentSubmissions() {
   const { asid, stid } = useParams();
-  const { schoolProfile, classProfile} = useOutletContext();
+  const { schoolProfile, classProfile } = useOutletContext();
 
   const [assignment, setAssignment] = useState(null);
   const [submissions, setSubmissions] = useState([]);
@@ -39,7 +39,7 @@ export default function StudentSubmissions() {
 
           if (res.assignment.submissions) {
             const filtered = res.assignment.submissions.filter(
-              (s) => String(s.user?.id) === String(stid)
+              (s) => String(s.user?.id) === String(stid),
             );
             setSubmissions(filtered);
 
@@ -53,7 +53,7 @@ export default function StudentSubmissions() {
       } catch (err) {
         toastMessage(
           "error",
-          err.message || "An error occured. Try again later"
+          err.message || "An error occured. Try again later",
         );
       } finally {
         setLoading(false);
@@ -80,15 +80,16 @@ export default function StudentSubmissions() {
       {/* Student Info */}
       {student && (
         <div className="flex items-center gap-3 bg-gray-100 border border-gray-100 rounded-lg px-4 py-2 w-full md:w-2/3 lg:w-1/2 relative">
-            <span
-                  className="absolute right-2 top-2 flex gap-1 items-center"
-                  title="Submission has attachment"
-                >
-                  {assignment.submissions.find((sub) => sub.is_graded) ? 
-                    <CustomBadge text={"Graded"} status={"success"} />:
-                    <CustomBadge text={"Not graded"} status={"error"} />
-                  }
-                </span>
+          <span
+            className="absolute right-2 top-2 flex gap-1 items-center"
+            title="Submission has attachment"
+          >
+            {assignment.submissions.find((sub) => sub.is_graded) ? (
+              <CustomBadge text={"Graded"} status={"success"} />
+            ) : (
+              <CustomBadge text={"Not graded"} status={"error"} />
+            )}
+          </span>
           <img
             src={
               student.avatar ? ENDPOINT + student.avatar : "/default-avatar.png"
@@ -101,14 +102,14 @@ export default function StudentSubmissions() {
               {student?.first_name} {student?.last_name}
             </h3>
             <p className="text-xs">
-              <span className="font-medium">submissions:</span>  {submissions.length}
+              <span className="font-medium">submissions:</span>{" "}
+              {submissions.length}
             </p>
-              <p className="text-xs">
-            <span className="font-medium">Grade:</span>{" "}
-            {assignment.submissions.find((sub) => sub.is_graded)?.score}{" "}
-          </p>
+            <p className="text-xs">
+              <span className="font-medium">Grade:</span>{" "}
+              {assignment.submissions.find((sub) => sub.is_graded)?.score}{" "}
+            </p>
           </div>
-
         </div>
       )}
 
@@ -128,18 +129,14 @@ export default function StudentSubmissions() {
             <Card
               key={submission.id || index}
               className="w-full md:w-2/3 lg:w-1/2 cursor-pointer relative"
-              onClick={() =>
-                navigate(
-                  `submission/${submission.id}/grade`
-                )
-              }
+              onClick={() => navigate(`submission/${submission.id}/grade`)}
             >
               {submission.attachment && (
                 <span
                   className="absolute right-2 top-2 flex gap-1 items-center"
                   title="Submission has attachment"
                 >
-                  <Paperclip className="text-teal-600" size={15} />
+                  <Paperclip className="text-sky-600" size={15} />
 
                   {submission.is_graded && (
                     <CustomBadge text={"Graded"} status={"success"} />
@@ -159,7 +156,7 @@ export default function StudentSubmissions() {
                       hour: "2-digit",
                       minute: "2-digit",
                       hour12: true,
-                    }
+                    },
                   )}
                 </p>
 
@@ -169,8 +166,8 @@ export default function StudentSubmissions() {
                     {isExpanded
                       ? submission.text
                       : submission.text.length > 120
-                      ? submission.text.slice(0, 120) + "..."
-                      : submission.text}
+                        ? submission.text.slice(0, 120) + "..."
+                        : submission.text}
                     {submission.text.length > 120 && (
                       <button
                         onClick={() =>
