@@ -57,15 +57,15 @@ const plans = [
 export default function PricingSection() {
   return (
     <section
-      className="py-20 bg-background-light dark:bg-background-dark"
+      className="py-20 bg-background-light :bg-background-dark"
       id="pricing"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 :text-white mb-4">
             Transparent Pricing
           </h2>
-          <p className="text-lg text-slate-600 dark:text-slate-400">
+          <p className="text-lg text-slate-600 :text-slate-400">
             Choose the plan that fits your institution's size.
           </p>
         </div>
@@ -78,18 +78,18 @@ export default function PricingSection() {
                 className={`flex flex-col p-8 rounded-2xl border ${
                   isPopular
                     ? "border-2 border-primary shadow-xl shadow-primary/10 scale-105 z-10"
-                    : "border-slate-200 dark:border-slate-800"
-                } bg-white dark:bg-slate-900`}
+                    : "border-slate-200 :border-slate-800"
+                } bg-white :bg-slate-900`}
               >
                 {isPopular && (
                   <div className="absolute top-0 bg-sky-100 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-slate-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
                     Most Popular
                   </div>
                 )}
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                <h3 className="text-lg font-bold text-slate-900 :text-white mb-2">
                   {plan.name}
                 </h3>
-                <p className="text-slate-500 dark:text-slate-400 text-sm mb-6">
+                <p className="text-slate-500 :text-slate-400 text-sm mb-6">
                   {plan.tier === 1
                     ? "For small schools getting started."
                     : plan.tier === 2
@@ -97,7 +97,7 @@ export default function PricingSection() {
                       : "For large organizations."}
                 </p>
                 <div className="mb-6">
-                  <span className="text-4xl font-black text-slate-900 dark:text-white">
+                  <span className="text-4xl font-black text-slate-900 :text-white">
                     {plan.price}
                   </span>
                   <span className="text-slate-500 text-sm">/month</span>
@@ -109,7 +109,7 @@ export default function PricingSection() {
                   text={plan.tier === 0 ? "Start Free" : "Get Started"}
                 />
 
-                <ul className="flex flex-col gap-3 text-sm text-slate-600 dark:text-slate-300 mt-10">
+                <ul className="flex flex-col gap-3 text-sm text-slate-600 :text-slate-300 mt-10">
                   {plan.features.map((feat, i) => (
                     <li key={i} className="flex items-center gap-2">
                       <Check size={16} className="text-primary" />

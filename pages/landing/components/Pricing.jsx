@@ -64,9 +64,9 @@ const plans = [
 
 export default function Pricing() {
   return (
-    <section className="py-20 bg-background-light dark:bg-background-dark">
+    <section className="py-20 bg-background-light :bg-background-dark">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold text-slate-900 dark:text-white text-center mb-12">
+        <h2 className="text-3xl font-bold text-slate-900 :text-white text-center mb-12">
           Pricing Plans
         </h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">

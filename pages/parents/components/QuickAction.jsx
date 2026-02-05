@@ -22,7 +22,7 @@ function QuickActionButton({ title, Icon, onClick, href, bgColor, textColor }) {
       >
         {Icon && <Icon className={`text-3xl ${textColor}`} />}
       </div>
-      <span className="text-sm font-semibold text-background-dark/80 dark:text-white/80">
+      <span className="text-sm font-semibold text-background-dark/80 :text-white/80">
         {title}
       </span>
     </Link>
@@ -35,28 +35,28 @@ export default function Overview({ user, setModalStatus, setChildren }) {
       title: "Find Tutor",
       href: "/job/teacher/comingsoon",
       Icon: GraduationCap,
-      bgColor: "bg-action-purple-light dark:bg-action-purple/10",
+      bgColor: "bg-action-purple-light :bg-action-purple/10",
       textColor: "text-action-purple",
     },
     {
       title: "View Reports",
       href: "#",
       Icon: TrendingUp,
-      bgColor: "bg-action-blue-light dark:bg-action-blue/10",
+      bgColor: "bg-action-blue-light :bg-action-blue/10",
       textColor: "text-action-blue",
     },
     {
       title: "Find School",
       href: "/schools",
       Icon: Search,
-      bgColor: "bg-action-green-light dark:bg-action-green/10",
+      bgColor: "bg-action-green-light :bg-action-green/10",
       textColor: "text-action-green",
     },
     {
       title: "ID Card",
       href: "#",
       Icon: IdCard,
-      bgColor: "bg-action-sky-light dark:bg-action-sky/10",
+      bgColor: "bg-action-sky-light :bg-action-sky/10",
       textColor: "text-action-sky",
     },
   ];
@@ -69,12 +69,12 @@ export default function Overview({ user, setModalStatus, setChildren }) {
           Parent Overview
         </h2>
         <p className="text-slate-500 text-sm">
-          Monitor progress and manage educational goals for your kids.
+          Monitor progress and manage educational goals for your children.
         </p>
       </div>
 
       {/* Quick Actions Section */}
-      <div className="flex items-center gap-12 p-8 mb-8 bg-white dark:bg-white/5 rounded-2xl shadow-sm justify-center md:justify-start flex-wrap">
+      <div className="flex items-center gap-12 p-8 mb-8 bg-white :bg-white/5 rounded-2xl shadow-sm justify-center md:justify-start flex-wrap">
         {/* Add Child */}
         <QuickActionButton
           title="Add Child"
@@ -91,7 +91,7 @@ export default function Overview({ user, setModalStatus, setChildren }) {
               title: `Add Child`,
             }))
           }
-          bgColor="bg-action-sky-light dark:bg-action-sky/10"
+          bgColor="bg-action-sky-light :bg-action-sky/10"
           textColor="text-action-sky"
         />
 

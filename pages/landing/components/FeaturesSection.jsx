@@ -36,17 +36,17 @@ export default function FeaturesSection() {
 
   return (
     <section
-      className="py-20 bg-background-light dark:bg-background-dark"
+      className="py-20 bg-background-light :bg-background-dark"
       id="features"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row gap-12 items-start">
           {/* Text Side */}
           <div className="md:w-1/3 flex flex-col gap-6 sticky top-32">
-            <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <h2 className="text-3xl font-bold tracking-tight text-slate-900 :text-white">
               Modern Learning Experience
             </h2>
-            <p className="text-slate-600 dark:text-slate-400 text-lg leading-relaxed">
+            <p className="text-slate-600 :text-slate-400 text-lg leading-relaxed">
               Empower your classrooms with integrated LMS tools. From lesson
               planning to real-time grading, SchoolMummy keeps everyone in sync.
             </p>
@@ -54,10 +54,10 @@ export default function FeaturesSection() {
               <li className="flex items-start gap-3">
                 <CheckCircle size={18} className="text-primary mt-1" />
                 <div>
-                  <h3 className="font-bold text-slate-900 dark:text-white">
+                  <h3 className="font-bold text-slate-900 :text-white">
                     Interactive Content
                   </h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                  <p className="text-sm text-slate-500 :text-slate-400">
                     Support for video, quizzes, and documents.
                   </p>
                 </div>
@@ -65,10 +65,10 @@ export default function FeaturesSection() {
               <li className="flex items-start gap-3">
                 <CheckCircle size={18} className="text-primary mt-1" />
                 <div>
-                  <h3 className="font-bold text-slate-900 dark:text-white">
+                  <h3 className="font-bold text-slate-900 :text-white">
                     Instant Feedback
                   </h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                  <p className="text-sm text-slate-500 :text-slate-400">
                     Automated grading for objective assessments.
                   </p>
                 </div>
@@ -87,7 +87,7 @@ export default function FeaturesSection() {
             {features.map((f, idx) => (
               <div
                 key={idx}
-                className={`bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow ${
+                className={`bg-white :bg-slate-800 border border-slate-200 :border-slate-700 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow ${
                   f.fullWidth ? "sm:col-span-2" : ""
                 }`}
               >
@@ -95,15 +95,15 @@ export default function FeaturesSection() {
                   <>
                     <div className="flex items-center gap-4 mb-4">
                       <div
-                        className={`p-3 rounded-lg text-${colorClasses[f.color]}-600 dark:text-${colorClasses[f.color]}-400 bg-${colorClasses[f.color]}-50 dark:bg-${colorClasses[f.color]}-900/20 transition-colors`}
+                        className={`p-3 rounded-lg text-${colorClasses[f.color]}-600 :text-${colorClasses[f.color]}-400 bg-${colorClasses[f.color]}-50 :bg-${colorClasses[f.color]}-900/20 transition-colors`}
                       >
                         {f.icon}
                       </div>
                       <div>
-                        <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                        <h3 className="text-lg font-bold text-slate-900 :text-white">
                           {f.title}
                         </h3>
-                        <p className="text-sm text-slate-500 dark:text-slate-400">
+                        <p className="text-sm text-slate-500 :text-slate-400">
                           {f.description}
                         </p>
                       </div>
@@ -112,7 +112,7 @@ export default function FeaturesSection() {
                       {f.chart.map((val, i) => (
                         <div
                           key={i}
-                          className="w-full bg-slate-100 dark:bg-slate-700 rounded-t-md h-[40%] hover:bg-primary/50 transition-colors cursor-pointer relative group/bar"
+                          className="w-full bg-slate-100 :bg-slate-700 rounded-t-md h-[40%] hover:bg-primary/50 transition-colors cursor-pointer relative group/bar"
                         >
                           <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover/bar:opacity-100 transition-opacity">
                             {val}%
@@ -125,26 +125,26 @@ export default function FeaturesSection() {
                   <>
                     <div className="flex justify-between items-start mb-4">
                       <div
-                        className={`p-3 rounded-lg text-${colorClasses[f.color]}-600 dark:text-${colorClasses[f.color]}-400 bg-${colorClasses[f.color]}-50 dark:bg-${colorClasses[f.color]}-900/20 transition-colors`}
+                        className={`p-3 rounded-lg text-${colorClasses[f.color]}-600 :text-${colorClasses[f.color]}-400 bg-${colorClasses[f.color]}-50 :bg-${colorClasses[f.color]}-900/20 transition-colors`}
                       >
                         {f.icon}
                       </div>
-                      <span className="text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded">
+                      <span className="text-xs font-mono text-slate-400 bg-slate-100 :bg-slate-700 px-2 py-1 rounded">
                         {f.type}
                       </span>
                     </div>
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                    <h3 className="text-lg font-bold text-slate-900 :text-white mb-2">
                       {f.title}
                     </h3>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">
+                    <p className="text-sm text-slate-500 :text-slate-400 mb-6">
                       {f.description}
                     </p>
                     <div className="space-y-2">
-                      <div className="flex justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+                      <div className="flex justify-between text-xs font-medium text-slate-500 :text-slate-400">
                         <span>Completion</span>
                         <span>{f.progress}%</span>
                       </div>
-                      <div className="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2">
+                      <div className="w-full bg-slate-100 :bg-slate-700 rounded-full h-2">
                         <div
                           className="bg-primary h-2 rounded-full"
                           style={{ width: `${f.progress}%` }}
