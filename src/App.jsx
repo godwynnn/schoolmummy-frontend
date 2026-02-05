@@ -34,6 +34,7 @@ import PaymentRoutes from "../routes/PaymentRoutes";
 import ProfileRoutes from "../routes/ProfileRoutes";
 import { SchoolRoutes } from "../routes/SchoolRoutes";
 import BusinessRoutes from "../routes/sms/BusinessRoutes";
+import StaffRoutes from "../routes/StaffRoutes";
 import StudentClassroomRoutes from "../routes/StudentClassroomRoutes";
 import StudentRoutes from "../routes/StudentRoutes";
 import TeacherJobRoutes from "../routes/TeacherJobRoutes";
@@ -90,15 +91,16 @@ function App() {
         {/* ================= PLATFORM APP ================= */}
         {AuthRoutes}
         <Route element={<AppProviders />}>
+          <Route element={<MainLayoutWrapper />}>{CommunityRoutes}</Route>
           <Route element={<Authenticator />}>
             <Route element={<MainLayoutWrapper />}>
+              {StaffRoutes}
               {PaymentRoutes}
               {AccountRoutes}
               {BusinessRoutes}
               {StudentClassroomRoutes}
               {AdminJobRoutes}
               {JobRoutes}
-              {CommunityRoutes}
               {PartnersRoutes}
               {TeacherJobRoutes}
               {DashboardRoutes}
@@ -113,8 +115,8 @@ function App() {
             <Route element={<GeneralLayout />}>
               <Route path="privacy" element={<Privacy />} />
               <Route path="terms" element={<Terms />} />
-              <Route path="welcome" element={<OnboardNextStep />} />
               <Route path="chooseplan" element={<ChoosePlan />} />
+              <Route path="welcome" element={<OnboardNextStep />} />
             </Route>
           </Route>
         </Route>

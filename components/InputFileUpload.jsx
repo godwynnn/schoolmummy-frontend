@@ -60,15 +60,15 @@ export default function InputFileUpload({ onChange, placeholder, accept }) {
   return (
     <Box>
       {file && (
-        <div className="max-w-xs">
+        <div className="md:w-md w-full">
           <Box
             display="flex"
             alignItems="center"
             position={"relative"}
-            width={100}
+            width={"100%"}
             mb={2}
             p={1}
-            className={"flex items-center justify-center"}
+            className={"flex flex-1 items-center justify-center w-full"}
             border="1px solid #ccc"
             borderRadius="8px"
           >

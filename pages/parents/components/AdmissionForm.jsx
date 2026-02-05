@@ -117,4 +117,4 @@ function AdmissionForm({ school }) {
     )
 }
 
-export default AdmissionForm
+export default AdmissionForm;

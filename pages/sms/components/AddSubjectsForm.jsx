@@ -156,10 +156,9 @@ function AddSubjectsForm({ school, subjects, getSchool }) {
 
           <p className=" mt-10 text-center flex justify-center">
             <Button
-              disabled={btn2Disabled}
+              disabled={btn2Disabled || isLoading}
               className=""
-              name="register"
-              value="Register"
+              isLoading={isLoading}
               text={"Add subject"}
             />
           </p>
@@ -196,7 +195,8 @@ function AddSubjectsForm({ school, subjects, getSchool }) {
           <p className=" mt-10 text-center">
             <Button
               // className=""
-              disabled={btnDisabled}
+              disabled={btnDisabled || isLoading}
+              isLoading={isLoading}
               variant={"filled"}
               text={"Add subjects"}
             />

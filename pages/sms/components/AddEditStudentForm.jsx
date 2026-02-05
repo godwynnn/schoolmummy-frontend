@@ -4,8 +4,8 @@ import Button from "../../../components/Button";
 import CustomSelect from "../../../components/CustomSelect";
 import Input from "../../../components/Input";
 import InputFileUpload from "../../../components/InputFileUpload";
+import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { ENDPOINT } from "../../../utils/env";
-import { guardianRelationships } from "../../../utils/guardianRelationships";
 
 export function AddEditStudentForm({
   onSubmit,
@@ -18,6 +18,8 @@ export function AddEditStudentForm({
    * State
    * --------------------------------------------- */
   const [btnDisabled, setBtnDisabled] = useState(true);
+  const { isLoading } = useLoadingContext();
+
   const [cameraOpen, setCameraOpen] = useState(false);
   const [stream, setStream] = useState(null);
   const [facingMode, setFacingMode] = useState("environment"); // back camera
@@ -221,7 +223,14 @@ export function AddEditStudentForm({
           onChange={(v) => setForm((c) => ({ ...c, last_name: v }))}
         />
       </div>
-
+      <div className="mt-4">
+        <CustomSelect
+          label="Gender"
+          value={form.gender}
+          options={genders}
+          onChange={(v) => setForm((c) => ({ ...c, gender: v }))}
+        />
+      </div>
       <div className="mt-4">
         <Input
           label={"Date of birth"}
@@ -239,6 +248,25 @@ export function AddEditStudentForm({
           }}
         ></Input>
       </div>
+      <div className="mt-4 ">
+        <CustomSelect
+          label={"Student Class*"}
+          name={"classes"}
+          id={"classes"}
+          options={school.classes.map((cls) => ({
+            title: cls.name,
+            value: cls.id,
+          }))}
+          value={form.school_class}
+          selected={form.school_class}
+          onChange={(value) =>
+            setForm((current) => ({
+              ...current,
+              school_class: value,
+            }))
+          }
+        ></CustomSelect>
+      </div>
 
       {school.campuses?.length > 0 && (
         <div className="mt-4">
@@ -254,16 +282,7 @@ export function AddEditStudentForm({
         </div>
       )}
 
-      <div className="mt-4">
-        <CustomSelect
-          label="Gender"
-          value={form.gender}
-          options={genders}
-          onChange={(v) => setForm((c) => ({ ...c, gender: v }))}
-        />
-      </div>
-
-      <div className="mt-4">
+      {/* <div className="mt-4">
         <Input
           label="Guardian's full name"
           value={form.guardian_full_name}
@@ -293,7 +312,7 @@ export function AddEditStudentForm({
             setForm((c) => ({ ...c, relationship_with_guardian: v }))
           }
         />
-      </div>
+      </div> */}
       {/* ---------------------------------
        * Profile Picture
        * --------------------------------- */}
@@ -406,7 +425,11 @@ export function AddEditStudentForm({
       </div>
 
       <div className="mt-10 flex justify-center">
-        <Button disabled={btnDisabled} text="Submit" />
+        <Button
+          disabled={btnDisabled || isLoading}
+          isLoading={isLoading}
+          text="Submit"
+        />
       </div>
     </form>
   );

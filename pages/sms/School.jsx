@@ -13,8 +13,8 @@ import {
   Palette,
   School2,
   Settings,
-  Users,
-  UserStar,
+  UserCheck2,
+  UserCircle2,
 } from "lucide-react";
 import { useMemo } from "react";
 import { useOutletContext } from "react-router-dom";
@@ -34,10 +34,10 @@ import SchoolIdCards from "./SchoolIdCards";
 import SchoolOverview from "./SchoolOverview";
 import SchoolSettings from "./SchoolSettings";
 import SchoolStudents from "./SchoolStudents";
-import SchoolTeachers from "./SchoolTeachers";
 import { SessionsManager } from "./SessionsManager";
 import { Subjects } from "./Subjects";
 import { TestTypes } from "./TestTypes";
+import SchoolStaffs from "./components/SchoolStaffs";
 
 function School() {
   const { school, getSchool } = useOutletContext();
@@ -53,14 +53,15 @@ function School() {
       {
         label: "Students",
         value: "students",
-        icon: Users,
+        icon: UserCircle2,
         content: <SchoolStudents />,
       },
       {
-        label: "Teachers",
-        value: "teachers",
-        icon: UserStar,
-        content: <SchoolTeachers />,
+        label: "Staff",
+        value: "staff",
+        icon: UserCheck2,
+        removePadding: true,
+        content: <SchoolStaffs />,
       },
       {
         label: "Attendance",

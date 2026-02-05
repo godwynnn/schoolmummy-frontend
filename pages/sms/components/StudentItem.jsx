@@ -6,9 +6,9 @@ const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 function StudentItem({ studentProfile, school }) {
   const { user } = useUserContext();
   return (
-    <div className="w-full">
+    <div className="w-full text-sm hover:bg-gray-50 pr-3 block border-b border-b-gray-200">
       <Link
-        className="text-sm hover:bg-teal-50 block py-2 p-3 rounded-lg"
+        className="flex items-center cursor-pointer flex-1  py-2 p-3"
         to={`${
           user.id == school.user.id ||
           school.school_admins.some((sca) => sca.user.id == user.id)
@@ -19,7 +19,7 @@ function StudentItem({ studentProfile, school }) {
         <div className="flex items-center">
           <div className="shrink-0">
             <img
-              className="w-8 h-8 rounded-full"
+              className="w-10 h-10 rounded-full"
               src={ENDPOINT + studentProfile.user?.avatar}
               alt={studentProfile.user?.first_name[0]}
             />

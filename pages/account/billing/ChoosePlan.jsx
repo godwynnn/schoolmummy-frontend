@@ -26,7 +26,7 @@ export default function ChoosePlan() {
 
   useEffect(() => {
     if (!user) return;
-    if (user.has_selected_plan) navigate("/");
+    if (user.has_selected_plan && plan) navigate("/");
   }, [user]);
 
   const plans = [

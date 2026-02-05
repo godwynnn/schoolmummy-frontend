@@ -1,71 +1,89 @@
-import React from 'react'
-import Input from '../../../components/Input'
-import Button from '../../../components/Button'
-import { useState, useEffect, useRef } from 'react'
-import { submitRequest } from '../../../utils/submitRequest'
-import toast from 'react-hot-toast'
-import CircularLoading from '../../../components/CircularLoading'
-import Switch from '@mui/material/Switch';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import { CountrySelect, StateSelect, CitySelect } from 'react-country-state-city'
-import "react-country-state-city/dist/react-country-state-city.css";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Switch from "@mui/material/Switch";
+import { City, Country, State } from "country-state-city";
+import { useMemo, useState } from "react";
+import toast from "react-hot-toast";
 
-const label = { inputProps: { 'aria-label': 'Switch demo' } };
+import Button from "../../../components/Button";
+import CircularLoading from "../../../components/CircularLoading";
+import CustomSelect from "../../../components/CustomSelect";
+import Input from "../../../components/Input";
+import { submitRequest } from "../../../utils/submitRequest";
 
+function AddChild({ setChildren, setModalStatus, setMode = null }) {
+  const [Form, setForm] = useState({
+    first_name: "",
+    last_name: "",
+    date_of_birth: "",
+    phone_number: "",
+    countryData: null,
+    stateData: null,
+    cityData: null,
+    description: "",
+    reside: true,
+  });
 
+  const [submitLoading, setSubmitLoading] = useState(false);
 
-function AddChild({ setChildren, setModalStatus,
-    setMode = null, }) {
+  /* -------------------- DATASETS -------------------- */
+  const countries = useMemo(
+    () =>
+      Country.getAllCountries().map((c) => ({
+        title: c.name,
+        value: c.isoCode,
+        raw: c,
+      })),
+    [],
+  );
 
+  console.log(countries);
+  const states = useMemo(() => {
+    if (!Form.countryData) return [];
+    return State.getStatesOfCountry(Form.countryData).map((s) => ({
+      title: s.name,
+      value: s.isoCode,
+      raw: s,
+    }));
+  }, [Form.countryData]);
 
+  const cities = useMemo(() => {
+    if (!Form.countryData || !Form.stateData) return [];
+    return City.getCitiesOfState(Form.countryData, Form.stateData).map((c) => ({
+      title: c.name,
+      value: c.name,
+      raw: c,
+    }));
+  }, [Form.countryData, Form.stateData]);
 
-    const [Form, setForm] = useState({
-        first_name: "",
-        last_name: "",
-        date_of_birth: "",
-        phone_number: "",
-        countryData: null,
-        stateData: null,
-        cityData: null,
-        description: null,
-        reside: true
+  /* -------------------- SUBMIT -------------------- */
+  const sendChildData = (e) => {
+    e.preventDefault();
+    setSubmitLoading(true);
 
+    submitRequest({
+      url: "/parent/create-child",
+      method: "POST",
+      data: Form,
+      onSuccess: (res) => {
+        setChildren((prev) => [...prev, res?.data]);
+        setSubmitLoading(false);
+
+        if (setMode) {
+          setMode("existing");
+        } else {
+          setModalStatus({ isOpen: false });
+        }
+
+        toast(
+          "Child successfully created. Kindly check your mail for credentials.",
+        );
+      },
+      onError: () => {
+        toast("Invalid");
+        setSubmitLoading(false);
+      },
     });
-
-    // console.log(Form)
-    const [submitLoading, setSubmitLoading] = useState(false)
-
-
-    const sendChildData = (e) => {
-        e.preventDefault()
-        setSubmitLoading(true)
-        submitRequest({
-            url: '/parent/create-child',
-            method: 'POST',
-            data: Form,
-            onSuccess: (res) => {
-                setChildren((prev) => [...prev, res?.data])
-                if (setMode) {
-                    setMode('existing')
-                } else {
-                    setModalStatus(() => ({
-                        isOpen: false,
-                    }))
-                }
-                setSubmitLoading(false)
-
-                toast('Child successfully created, Kindly check your mail for your child credentials')
-
-            },
-            onError: () => {
-                toast('Invalid')
-                setSubmitLoading(false)
-            }
-        })
-
-    }
-
-
+  };
 
     return (
         <div
@@ -88,114 +106,88 @@ function AddChild({ setChildren, setModalStatus,
 
 
 
-                <Input
-                    label="Last Name"
-                    name="last_name"
-                    placeholder={'Enter Last Name'}
-                    value={Form.last_name}
-                    onChange={(val) => setForm((p) => ({ ...p, last_name: val }))}
-                    required
-                />
+        <Input
+          label="Last Name"
+          value={Form.last_name}
+          onChange={(v) => setForm((p) => ({ ...p, last_name: v }))}
+          required
+        />
 
-                <Input
-                    label="Phone"
-                    name="phone_no"
-                    placeholder={'Enter Phone Number'}
-                    value={Form.phone_number}
-                    onChange={(val) => setForm((p) => ({ ...p, phone_number: val }))}
-                    required
-                    type={'text'}
-                />
+        <Input
+          label="Phone"
+          value={Form.phone_number}
+          onChange={(v) => setForm((p) => ({ ...p, phone_number: v }))}
+          required
+        />
 
+        <Input
+          label="Date of Birth"
+          type="date"
+          value={Form.date_of_birth}
+          onChange={(v) => setForm((p) => ({ ...p, date_of_birth: v }))}
+          required
+        />
 
-                <Input
-                    label="Date of birth"
-                    name="dob"
-                    placeholder={'Select Date of birth'}
-                    value={Form.date_of_birth}
-                    onChange={(val) => setForm((p) => ({ ...p, date_of_birth: val }))}
-                    required
-                    type={'date'}
-                />
+        <FormControlLabel
+          control={
+            <Switch
+              checked={Form.reside}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, reside: e.target.checked }))
+              }
+            />
+          }
+          label="This kid resides with you?"
+          className="text-gray-500 text-sm"
+        />
 
-                <FormControlLabel
-                    control={
-                        <Switch checked={Form?.reside} onChange={(e) => {
-                            setForm({ ...Form, reside: e.target.checked })
-                        }} name="reside" />
-                    }
-                    label="This Kid Reside with you?"
-                    className='text-gray-500 text-sm'
-                />
+        {!Form?.reside && (
+          <>
+            <p className="text-gray-500 text-sm font-medium">
+              Child Residence Location
+            </p>
 
+            <CustomSelect
+              label="Country"
+              placeholder="Select country"
+              options={countries}
+              value={Form.countryData}
+              onChange={(opt) =>
+                setForm((p) => ({
+                  ...p,
+                  countryData: opt,
+                  stateData: null,
+                  cityData: null,
+                }))
+              }
+            />
 
-                {!Form?.reside ?
-                    <>
-                        <p className='text-gray-500'>Fill Address Form</p>
+            <CustomSelect
+              label="State"
+              placeholder="Select state"
+              options={states}
+              disabled={!Form.countryData}
+              value={Form.stateData}
+              onChange={(opt) =>
+                setForm((p) => ({
+                  ...p,
+                  stateData: opt,
+                  cityData: null,
+                }))
+              }
+            />
 
-                        <CountrySelect
-                            onChange={(country) => setForm((prev) => ({ ...prev, countryData: country }))}
-                            placeHolder="Select Country"
-                            autoComplete='off'
-                            inputClassName="outline-none "
-                            style={{
-                                border: "none",
-                                boxShadow: "none",
-                            }}
-                        />
-
-
-                        <StateSelect
-                            countryid={Form?.countryData?.id}
-                            onChange={(state) => setForm((prev) => ({ ...prev, stateData: state }))}
-                            placeHolder="Select State"
-                            autoComplete='off'
-                        inputClassName="outline-none "
-                            style={{
-                                border: "none",
-                                boxShadow: "none",
-                            }}
-                        />
-
-                        <CitySelect
-                            countryid={Form?.countryData?.id}
-                            stateid={Form?.stateData?.id}
-                            autoComplete='off'
-                            required
-                            onChange={(state) => setForm((prev) => ({ ...prev, cityData: state }))}
-                            placeHolder="Select City"
-                            inputClassName="outline-none "
-                            style={{
-                                border: "none",
-                                boxShadow: "none",
-                            }}
-
-                        />
-
-
-                        <Input
-                            label="Description (Less than 30words)"
-                            name="description"
-                            placeholder={'Describe'}
-                            value={Form.description}
-                            onChange={(val) => setForm((p) => ({ ...p, description: val }))}
-                            type={'text'}
-                            max_char={30}
-                        />
-
-
-
-                    </>
-
-
-                    :
-                    ''
-                }
-
-
-
-
-
+            <CustomSelect
+              label="City"
+              placeholder="Select city"
+              options={cities}
+              disabled={!Form.stateData}
+              value={Form.cityData}
+              onChange={(opt) => setForm((p) => ({ ...p, cityData: opt }))}
+              required
+            />
+          </>
+        )}
 
                 <div className="flex justify-center pt-4">
 
@@ -225,4 +217,4 @@ function AddChild({ setChildren, setModalStatus,
     )
 }
 
-export default AddChild
+export default AddChild;

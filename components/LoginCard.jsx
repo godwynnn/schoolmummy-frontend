@@ -1,19 +1,15 @@
 import { useUserContext } from "../contexts/UserContext";
 import Button from "./Button";
 
-function LoginCard({headerText, subText}) {
-    const {user} = useUserContext()
+function LoginCard({ headerText, subText }) {
+  const { user } = useUserContext();
   return (
     user != null &&
     !user && (
-      <div className="p-5">
-        <div className="p-4 border border-neutral-300 rounded-2xl w-full ">
-          <p className="font-bold text-2xl">{headerText}</p>
+      <div className="p-3 border border-neutral-300 rounded-2xl w-full max-w-xs gap-2 flex items-center justify-center bg-gray-100">
+        <p className="text-xs">{subText}</p>
 
-          <p className="text-sm mt-3">{subText}</p>
-
-          <Button text={"Login"} to={"/auth/login"} className={"mt-3"} />
-        </div>
+        <Button text={"Login"} to={"/auth/login"} fullWidth className={""} />
       </div>
     )
   );

@@ -107,10 +107,11 @@ function SchoolsList() {
 
     return (
         <>
+          <Navbar/>
             {!loading ?
                 <main className="max-w-7xl mx-auto px-6 py-10">
                     {/* <!-- Hero & Search Section --> */}
-                    <Navbar/>
+                  
                     <section className="mb-12">
                         <div className="text-center mb-10">
                             <h1 className="text-4xl font-bold text-teal-800 dark:text-white mb-4 tracking-tight">Discover Learning Spaces</h1>

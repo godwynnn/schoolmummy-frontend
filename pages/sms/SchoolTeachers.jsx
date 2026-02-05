@@ -1,18 +1,17 @@
-import { UserPlus2Icon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
 import SearchInput from "../../components/SearchInput";
 import { useModalContext } from "../../contexts/ModalContext";
-import InviteTeacher from "./components/InviteTeacher";
+import InviteStaff from "./components/InviteStaff";
 import TeacherItem from "./components/TeacherItem";
 
 export default function SchoolTeachers() {
   const { setModalStatus } = useModalContext();
   const { school, getSchool } = useOutletContext();
-  const [filteredTeachers, setFilteredTeachers] = useState([]);
-  const [filteredTeachersData, setFilteredTeachersData] = useState([]);
+  const [filteredTeachers, setFilteredTeachers] = useState(null);
+  const [filteredTeachersData, setFilteredTeachersData] = useState(null);
 
   useEffect(() => {
     school && setFilteredTeachers(school?.teacher_school_profiles);
@@ -22,34 +21,17 @@ export default function SchoolTeachers() {
     filteredTeachersData &&
       setFilteredTeachers(
         school?.teacher_school_profiles.filter((tsp) =>
-          filteredTeachersData.map((ftd) => ftd.id).includes(tsp.user.id)
-        )
+          filteredTeachersData.map((ftd) => ftd.id).includes(tsp.user.id),
+        ),
       );
   }, [filteredTeachersData]);
 
-  return school != null ? (
-    <div>
-      <div>
-        <p className="font-semibold text-xl ">School Teachers</p>
-      </div>
+  return (
+    <div className="max-w-xl">
       {school?.teacher_school_profiles?.length > 0 ? (
         <div className="w-full  bg-white ">
           <div className="flex flex-col md:gap-1 gap-1 mt-10">
-            <div className="mb-4 justify-end flex flex-row">
-              <Button
-                onClick={() =>
-                  setModalStatus(() => ({
-                    isOpen: true,
-                    content: <InviteTeacher school={school} />,
-                    title: "Invite Teacher",
-                  }))
-                }
-                className=""
-                Icon={UserPlus2Icon}
-                text={"Invite Teacher"}
-              />
-            </div>
-            <div className="flex justify-center">
+            <div className="flex justify-center md:justify-start">
               <SearchInput
                 data={school?.teacher_school_profiles.map((teacher, _) => ({
                   ...teacher.user,
@@ -60,13 +42,17 @@ export default function SchoolTeachers() {
               />
             </div>
             <div className="mt-10">
-              {filteredTeachers?.map((teacher, _) => (
-                <TeacherItem
-                  teacher={teacher}
-                  key={teacher.user.id}
-                  school={school}
-                />
-              ))}
+              {filteredTeachers != null && filteredTeachersData != null ? (
+                filteredTeachers?.map((teacher, _) => (
+                  <TeacherItem
+                    teacher={teacher}
+                    key={teacher.user.id}
+                    school={school}
+                  />
+                ))
+              ) : (
+                <CircularLoading />
+              )}
             </div>
           </div>
         </div>
@@ -79,19 +65,17 @@ export default function SchoolTeachers() {
                 onClick={() =>
                   setModalStatus(() => ({
                     isOpen: true,
-                    content: <InviteTeacher school={school} />,
-                    title: "Invite Teacher",
+                    content: <InviteStaff school={school} />,
+                    title: "Invite Staff",
                   }))
                 }
                 className=""
-                text={"Invite Teacher"}
+                text={"Invite Staff"}
               />
             </div>
           </div>
         </>
       )}
     </div>
-  ) : (
-    <CircularLoading />
   );
 }

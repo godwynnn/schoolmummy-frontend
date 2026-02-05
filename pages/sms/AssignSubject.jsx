@@ -9,7 +9,11 @@ import { useModalContext } from "../../contexts/ModalContext";
 import { ENDPOINT } from "../../utils/env";
 import { submitRequest } from "../../utils/submitRequest";
 
-function AssignSubject({ school, getSchool, teacherSchoolProfile }) {
+function AssignSubject({
+  school,
+  getTeacherSchoolProfile,
+  teacherSchoolProfile,
+}) {
   const { setModalStatus } = useModalContext();
   const [campusesList, setCampusesList] = useState(null);
   const [teacherClasses, setTeacherClasses] = useState(null);
@@ -112,8 +116,8 @@ function AssignSubject({ school, getSchool, teacherSchoolProfile }) {
       setIsLoading,
       onSuccess: (res) => {
         if (res["status"] == "success") {
+          getTeacherSchoolProfile();
           toast.success("Subjects assigned successfully");
-          getSchool();
           setModalStatus(false);
         } else if (res["status"] == "error") {
           toast.error(res["error"]);
@@ -219,10 +223,9 @@ function AssignSubject({ school, getSchool, teacherSchoolProfile }) {
 
           <p className=" mt-10 text-center">
             <Button
-              disabled={submitBtnDisabled}
+              disabled={submitBtnDisabled || isLoading}
               className=""
-              name="register"
-              value="Register"
+              isLoading={isLoading}
               text={"Submit"}
             />
           </p>

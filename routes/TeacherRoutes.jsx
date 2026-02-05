@@ -21,6 +21,7 @@ import CreatorTestDetails from "../pages/teacher/school/CreatorTestDetails";
 import ManageLessons from "../pages/teacher/school/lesson/ManageLessons";
 import ManageReports from "../pages/teacher/school/ManageReports";
 import ManageSchoolClassTests from "../pages/teacher/school/ManageSchoolClassTests";
+import SchoolClasses from "../pages/teacher/school/SchoolClasses";
 import SchoolInvitation from "../pages/teacher/school/schoolInvitation";
 import Schools from "../pages/teacher/school/Schools";
 import Student from "../pages/teacher/school/Student";
@@ -33,6 +34,10 @@ export default (
     <Route path="/teacherworkspace">
       {TeacherClassroomRoutes}
       <Route path="mock" element={<Mock />} />
+      <Route path="schools">
+        <Route index element={<Schools />} />
+        <Route path=":sid" element={<SchoolClasses />} />
+      </Route>
       <Route path="schools/:spid" element={<TeacherSchoolHOC />}>
         <Route path="class/:cpid">
           <Route path="student/:stid/report/:id" element={<Report />} />
@@ -62,18 +67,6 @@ export default (
               <Route path=":id" element={<CreatorTestDetails />} />
             </Route>
           </Route>
-          {/* <Route path="assignment/:asid">
-            <Route index element={<TeacherAssignmentDetails />} />
-            <Route path="edit" element={<EditAssignment />} />
-            <Route
-              path="submission/:subid/grade"
-              element={<SubmissionDetails />}
-            />
-            <Route
-              path="submissions/:stid"
-              element={<StudentSubmissions />}
-            />
-          </Route> */}
         </Route>
       </Route>
 
@@ -82,7 +75,6 @@ export default (
       <Route path="admission" element={<Admission />} />
       <Route path="apply/:id" element={<Apply />} />
       <Route path="select-school" element={<SelectSchool />} />
-      <Route path="schools" element={<Schools />} />
       <Route path="school/invite/:iid" element={<SchoolInvitation />} />
 
       <Route path="profile" element={<StudentProfile />} />

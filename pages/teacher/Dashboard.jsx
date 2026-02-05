@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import CircularLoading from "../../components/CircularLoading";
 import { useClassroomContext } from "../../contexts/sms/schools/ClassroomsContext";
-import { useTeacherClassProfilesContext } from "../../contexts/teacher/TeacherClassProfilesContext";
+import { useTeacherSchoolProfilesContext } from "../../contexts/teacher/TeacherSchoolProfilesContext";
 import { useUserContext } from "../../contexts/UserContext";
 import ClassroomCard from "./classroom/components/ClassRoomCard";
 import SchoolCard from "./components/SchoolCard";
@@ -9,8 +9,8 @@ import SchoolCard from "./components/SchoolCard";
 function Dashboard() {
   const { classrooms } = useClassroomContext();
   const { user } = useUserContext();
-  const { classProfiles } = useTeacherClassProfilesContext();
-
+  const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
+  console.log(teacherSchoolProfiles);
   // useEffect(()=>{
   //   getSchools()
   // },[])
@@ -72,11 +72,11 @@ function Dashboard() {
           </Link>
         </div>
         <div className="mt-10 w-full">
-          {classProfiles != null ? (
-            classProfiles?.length > 0 ? (
+          {teacherSchoolProfiles != null ? (
+            teacherSchoolProfiles?.length > 0 ? (
               <div className="grid md:grid-cols-2 gap-5 max-w-7xl mt-10 p-2">
-                {classProfiles.slice(0, 2).map((cp) => (
-                  <SchoolCard classProfile={cp} key={cp?.id} />
+                {teacherSchoolProfiles.slice(0, 2).map((tcp) => (
+                  <SchoolCard school={tcp.school} key={tcp?.id} />
                 ))}
               </div>
             ) : (

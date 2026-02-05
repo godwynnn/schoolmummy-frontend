@@ -1,13 +1,15 @@
 import {
   ChartColumn,
   School2,
-  Users2
+  Users2,Banknote,
+  Wallet
 } from "lucide-react";
 import { useMemo } from "react";
 import CustomVerticalTab from "../../components/CustomVerticalTab";
 import Classrooms from "./classroom/Classrooms";
 import Dashboard from "./Dashboard";
 import Schools from "./school/Schools";
+import EarningsDashboard from "./earnings/components/EarningsDashboard";
 
 export default function TeacherMain() {
   /* ----------------------------- Tabs Config ----------------------------- */
@@ -30,6 +32,12 @@ export default function TeacherMain() {
         value: "classrooms",
         icon: Users2,
         content: <Classrooms />,
+      },
+      {
+        label: "Earnings",
+        value: "Earnings",
+        icon: Wallet,
+        content: <EarningsDashboard />,
       },
     ],
     []

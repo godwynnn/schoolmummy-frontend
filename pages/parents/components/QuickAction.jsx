@@ -1,9 +1,9 @@
 import {
-    GraduationCap,
-    IdCard,
-    Search,
-    TrendingUp,
-    UserPlus2Icon,
+  GraduationCap,
+  IdCard,
+  Search,
+  TrendingUp,
+  UserPlus2Icon,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import AddChild from "./AddChild";
@@ -47,7 +47,7 @@ export default function Overview({ user, setModalStatus, setChildren }) {
     },
     {
       title: "Find School",
-      href: "/parent/schools/find",
+      href: "/schools",
       Icon: Search,
       bgColor: "bg-action-green-light dark:bg-action-green/10",
       textColor: "text-action-green",

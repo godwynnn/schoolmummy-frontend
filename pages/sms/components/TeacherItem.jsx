@@ -1,18 +1,22 @@
 import { Button, Dropdown, DropdownItem } from "flowbite-react";
-import { MoreVertical, User2, UserStar } from "lucide-react";
+import { MoreVertical, User2, UserRoundPen, UserStar } from "lucide-react";
 import toast from "react-hot-toast";
 import { useNavigate, useOutletContext } from "react-router-dom";
 import CustomBadge from "../../../components/CustomBadge";
 import { useConfirmContext } from "../../../contexts/ConfirmDialogContext";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
+import { useModalContext } from "../../../contexts/ModalContext";
 import { useUserContext } from "../../../contexts/UserContext";
 import { submitRequest } from "../../../utils/submitRequest";
+import EditStaffForm from "./EditStaffForm";
 
 const ENDPOINT = import.meta.env.VITE_APP_API_ENDPOINT;
 
 function TeacherItem({ teacher }) {
   const { school, getSchool } = useOutletContext();
   const { user } = useUserContext();
+  const { setModalStatus } = useModalContext();
+
   const { setConfirmStatus } = useConfirmContext();
   const navigate = useNavigate();
   const { setIsLoading } = useLoadingContext();
@@ -33,7 +37,7 @@ function TeacherItem({ teacher }) {
               action == "make"
                 ? "Teacher made admin"
                 : "Admin previlege revoked"
-            }`
+            }`,
           );
           getSchool();
         } else if (response["status"] == "error") {
@@ -46,25 +50,25 @@ function TeacherItem({ teacher }) {
     });
   };
   return (
-    <div className="w-full text-sm hover:bg-teal-50 pr-3 block rounded-lg">
+    <div className="w-full text-sm hover:bg-gray-50 pr-3 block border-b border-b-gray-200">
       <div className="flex items-center justify-between">
         <div
           className="flex items-center cursor-pointer flex-1  py-2 p-3"
           onClick={() =>
             navigate(
-              `/sms/schools/${school.id}/teacher/profile/${teacher.user.id}`
+              `/sms/schools/${school.id}/teacher/profile/${teacher.user.id}`,
             )
           }
         >
           <div className="shrink-0">
             {teacher.avatar ? (
               <img
-                className="w-8 h-8 rounded-full"
+                className="w-10 h-10 rounded-full"
                 src={ENDPOINT + teacher.avatar}
                 alt={teacher?.user.first_name}
               />
             ) : (
-              <div className="w-8 h-8 rounded-full bg-green-200 items-center justify-center flex">
+              <div className="w-10 h-10 rounded-full bg-green-200 items-center justify-center flex">
                 {teacher?.user?.first_name[0]}
               </div>
             )}
@@ -83,7 +87,7 @@ function TeacherItem({ teacher }) {
               outline
               className="cursor-pointer border-0 hover:bg-gray-100 hover:text-black h-8 w-8 rounded-full p-0"
             >
-              <MoreVertical size={15} className="text-gray-500" />
+              <MoreVertical size={20} className="text-gray-500" />
             </Button>
           }
           arrowIcon={false}
@@ -96,13 +100,36 @@ function TeacherItem({ teacher }) {
               className="flex items-center gap-2"
               onClick={() =>
                 navigate(
-                  `/sms/schools/${school.id}/teacher/profile/${teacher.user.id}`
+                  `/sms/schools/${school.id}/teacher/profile/${teacher.user.id}`,
                 )
               }
             >
-              <User2 size={15} />
+              <User2 size={20} />
               <span>Profile</span>
             </DropdownItem>
+            {school.staffs.find((stf) => stf.user.id == teacher.user.id) && (
+              <DropdownItem
+                className="flex items-center gap-2"
+                onClick={() =>
+                  setModalStatus(() => ({
+                    isOpen: true,
+                    content: (
+                      <EditStaffForm
+                        staff={school.staffs.find(
+                          (stf) => stf.user.id == teacher.user.id,
+                        )}
+                        getSchool={getSchool}
+                        school={school}
+                      />
+                    ),
+                    title: "Edit Staff",
+                  }))
+                }
+              >
+                <UserRoundPen size={20} />
+                <span>Edit Staff</span>
+              </DropdownItem>
+            )}
             {teacher.user.id != school.user.id && (
               <DropdownItem
                 className="flex items-center gap-2"

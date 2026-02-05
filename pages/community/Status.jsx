@@ -20,14 +20,14 @@ function Status() {
   const { user } = useUserContext();
 
   document.title = `${
-    status ? status?.user.username + ' ' +  status?.comment.slice(0, 10) : "Status"
+    status
+      ? status?.user.username + " " + status?.comment.slice(0, 10)
+      : "Status"
   } - SchoolMummy Community`;
 
   useEffect(() => {
     if (statuses?.length) {
-      setStatus(
-        () => statuses.filter((status, _) => status.id == statusId)[0]
-      );
+      setStatus(() => statuses.filter((status, _) => status.id == statusId)[0]);
     }
   }, [statuses]);
 
@@ -54,23 +54,20 @@ function Status() {
       {status != null ? (
         status ? (
           <>
-            <LoginCard
-              headerText={"Login now to join our Community"}
-              subText={"Share your thoughts with our community"}
-            />
-
             <div className={`fixed bg-white z-10`} style={{ width: width }}>
-              <div className="border-b border-neutral-100 p-3 flex justify-between items-center">
-                <div>
-                  <Link
-                    to={"/community"}
-                    aria-label="Like"
-                    title="Like"
-                    className="flex flex-row gap-1 items-center justify-center cursor-pointer hover:bg-gray-100 h-10 w-10 rounded-full"
-                  >
-                    <ArrowBackOutlined />
-                  </Link>
-                </div>
+              <div className="border-b border-neutral-100 p-1 flex justify-between items-center">
+                <Link
+                  to={"/community"}
+                  aria-label="Like"
+                  title="Like"
+                  className="flex flex-row gap-1 items-center justify-center cursor-pointer hover:bg-gray-100 h-10 w-10 rounded-full"
+                >
+                  <ArrowBackOutlined />
+                </Link>
+                <LoginCard
+                  headerText={"Login now to join our Community"}
+                  subText={"Share your thoughts with our community"}
+                />
                 {/* {user && (
                   <Button
                     text={"Reply"}
@@ -83,13 +80,11 @@ function Status() {
             </div>
             <div className="pt-15 relative">
               <StatusBody status={status} />
-              <CommentSection
-                status={status}
-              />
+              <CommentSection status={status} />
             </div>
           </>
         ) : (
-         <NotFound />
+          <NotFound />
         )
       ) : (
         <div className="pt-10">

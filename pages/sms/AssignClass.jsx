@@ -9,7 +9,11 @@ import { ENDPOINT } from "../../utils/env";
 import { POST } from "../../utils/request";
 import toastMessage from "../../utils/toast";
 
-function AssignClass({ school, getSchool, teacherSchoolProfile }) {
+function AssignClass({
+  school,
+  getTeacherSchoolProfile,
+  teacherSchoolProfile,
+}) {
   const params = useParams();
   const teacherId = params.tid;
   const { setModalStatus } = useModalContext();
@@ -27,7 +31,7 @@ function AssignClass({ school, getSchool, teacherSchoolProfile }) {
       setTeacherClasses((current) =>
         teacherSchoolProfile.teacher_class_profiles
           .filter((clp) => clp.campus?.id == assignClassForm.campus_id)
-          .map((clp) => clp.school_class.id)
+          .map((clp) => clp.school_class.id),
       );
     }
   }, [assignClassForm.campus_id]);
@@ -63,7 +67,8 @@ function AssignClass({ school, getSchool, teacherSchoolProfile }) {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Class assigned successfully");
-          getSchool();
+          getTeacherSchoolProfile();
+
           setModalStatus(false);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);

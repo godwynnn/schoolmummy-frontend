@@ -17,7 +17,7 @@ function EditSchool({ school, getSchool }) {
       setEditSchoolForm((current) => ({
         // ...current,
         name: school?.name,
-        location: school?.location,
+        address: school?.address,
         motto: school?.motto,
         country: school?.country,
         school_id: school?.id,
@@ -57,23 +57,20 @@ function EditSchool({ school, getSchool }) {
 
   return (
     <section className="">
-
-
-            <div className="mt-4 p-3 w-full">
-              {school && editSchoolForm != null ? (
-                <AddEditSchoolForm
-                  onSubmit={submitEditSchoolForm}
-                  school={school}
-                  schoolForm={editSchoolForm}
-                  setSchoolForm={setEditSchoolForm}
-                />
-              ) : (
-                <p className="text-center">
-                  <CircularProgress />
-                </p>
-              )}
-            </div>
-       
+      <div className="mt-4 p-3 w-full">
+        {school && editSchoolForm != null ? (
+          <AddEditSchoolForm
+            onSubmit={submitEditSchoolForm}
+            school={school}
+            schoolForm={editSchoolForm}
+            setSchoolForm={setEditSchoolForm}
+          />
+        ) : (
+          <p className="text-center">
+            <CircularProgress />
+          </p>
+        )}
+      </div>
     </section>
   );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import Button from "../../components/Button";
 import CircularLoading from "../../components/CircularLoading";
@@ -7,7 +8,6 @@ import { useLoadingContext } from "../../contexts/LoadingContext";
 import { useModalContext } from "../../contexts/ModalContext";
 import { ENDPOINT } from "../../utils/env";
 import { POST } from "../../utils/request";
-import toastMessage from "../../utils/toast";
 
 function AssignCampus({
   teacherSchoolProfile,
@@ -26,7 +26,7 @@ function AssignCampus({
   useEffect(() => {
     if (teacherSchoolProfile?.teacher_campus_profiles?.length) {
       setTeacherCampuses((_) =>
-        teacherSchoolProfile.teacher_campus_profiles?.map((cp) => cp.campus.id)
+        teacherSchoolProfile.teacher_campus_profiles?.map((cp) => cp.campus.id),
       );
     }
   }, [teacherSchoolProfile]);
@@ -49,7 +49,7 @@ function AssignCampus({
     if (school) {
       let campusesList = [];
       school.campuses.map((campus, _) =>
-        campusesList.push({ value: campus.id, title: campus.name })
+        campusesList.push({ value: campus.id, title: campus.name }),
       );
       setCampusesList(() => campusesList);
     }
@@ -106,16 +106,16 @@ function AssignCampus({
       .then((response) => {
         setIsLoading(() => false);
         if (response["status"] == "success") {
-          toastMessage("success", "Campus assigned successfully");
+          toast.success("Campus assigned successfully");
           getTeacherSchoolProfile();
 
           setModalStatus(false);
         } else if (response["status"] == "error") {
-          toastMessage("error", response["error"]);
+          toast.error(response["error"]);
         }
       })
       .catch((error) => {
-        toastMessage("error", error);
+        toast.error(error);
         setIsLoading(() => false);
       });
   };
@@ -175,10 +175,9 @@ function AssignCampus({
 
             <p className=" mt-10 text-center">
               <Button
-                disabled={submitBtnDisabled}
+                disabled={submitBtnDisabled || isLoading}
+                isLoading={isLoading}
                 className=""
-                name="register"
-                value="Register"
                 text={"Submit"}
               />
             </p>
