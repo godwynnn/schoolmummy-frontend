@@ -9,7 +9,7 @@ export const customTheme = createTheme({
   },
   palette: {
     primary: {
-      main: "#008080", // Teal
+      main: "#076595", // Teal
       light: "#33a0a0",
       dark: "#005f5f",
       contrastText: "#ffffff",
