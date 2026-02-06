@@ -29,13 +29,13 @@ const cards = [
 
 export default function WhoUsesSection() {
   return (
-    <section className="py-20 bg-white dark:bg-slate-900" id="solutions">
+    <section className="py-20 bg-white :bg-slate-900" id="solutions">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 :text-white mb-4">
             Built for the entire ecosystem
           </h2>
-          <p className="text-lg text-slate-600 dark:text-slate-400">
+          <p className="text-lg text-slate-600 :text-slate-400">
             SchoolMummy connects every stakeholder in the education process,
             creating a seamless flow of information.
           </p>
@@ -44,19 +44,19 @@ export default function WhoUsesSection() {
           {cards.map((c, idx) => (
             <div
               key={idx}
-              className="group p-8 rounded-2xl bg-background-light dark:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all"
+              className="group p-8 rounded-2xl bg-background-light :bg-slate-800 border border-transparent hover:border-slate-200 :hover:border-slate-700 transition-all"
             >
-              <div className="w-12 h-12 rounded-xl bg-white dark:bg-slate-700 flex items-center justify-center shadow-sm mb-6 group-hover:scale-110 transition-transform">
-                <c.Icon className="text-slate-900 dark:text-white" size={20} />
+              <div className="w-12 h-12 rounded-xl bg-white :bg-slate-700 flex items-center justify-center shadow-sm mb-6 group-hover:scale-110 transition-transform">
+                <c.Icon className="text-slate-900 :text-white" size={20} />
               </div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3">
+              <h3 className="text-xl font-bold text-slate-900 :text-white mb-3">
                 {c.title}
               </h3>
-              <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+              <p className="text-slate-600 :text-slate-400 leading-relaxed mb-4">
                 {c.description}
               </p>
               <Link
-                className="text-sm font-semibold text-slate-900 dark:text-white border-b border-primary/50 hover:border-primary transition-colors inline-block pb-0.5"
+                className="text-sm font-semibold text-slate-900 :text-white border-b border-primary/50 hover:border-primary transition-colors inline-block pb-0.5"
                 to={c.href}
               >
                 {c.link}

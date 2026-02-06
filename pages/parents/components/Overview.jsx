@@ -1,4 +1,10 @@
-import { IdCard, Search, TrendingUp, UserPlus2Icon,GraduationCap } from "lucide-react";
+import {
+  GraduationCap,
+  IdCard,
+  Search,
+  TrendingUp,
+  UserPlus2Icon,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 import AddChild from "./AddChild";
 import ParentCardFront from "./ParentCardFront";
@@ -75,7 +81,7 @@ export default function Overview({ user, setModalStatus, setChildren }) {
       <div className="flex flex-col gap-6">
         <p className="text-xl font-medium">Dashboard</p>
         <p className="text-slate-500 text-sm">
-          Monitor progress and manage educational goals for your kids.
+          Monitor progress and manage educational goals for your children.
         </p>
       </div>
 

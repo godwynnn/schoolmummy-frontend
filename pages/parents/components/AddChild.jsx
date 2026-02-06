@@ -5,7 +5,6 @@ import { useMemo, useState } from "react";
 import toast from "react-hot-toast";
 
 import Button from "../../../components/Button";
-import CircularLoading from "../../../components/CircularLoading";
 import CustomSelect from "../../../components/CustomSelect";
 import Input from "../../../components/Input";
 import { submitRequest } from "../../../utils/submitRequest";
@@ -36,7 +35,6 @@ function AddChild({ setChildren, setModalStatus, setMode = null }) {
     [],
   );
 
-  console.log(countries);
   const states = useMemo(() => {
     if (!Form.countryData) return [];
     return State.getStatesOfCountry(Form.countryData).map((s) => ({
@@ -85,26 +83,17 @@ function AddChild({ setChildren, setModalStatus, setMode = null }) {
     });
   };
 
-    return (
-        <div
-
-            className="p-6 max-sm:p-0 bg-white shadow-lg rounded-2xl max-w-3xl mx-auto mt-6"
-        >
-
-
-            <form onSubmit={sendChildData} className="space-y-4" autoComplete='off'>
-
-
-                <Input
-                    label="First Name"
-                    name="first_name"
-                    placeholder={'Enter First Name'}
-                    value={Form.first_name}
-                    onChange={(val) => setForm((p) => ({ ...p, first_name: val }))}
-                    required
-                />
-
-
+  return (
+    <div className="bg-white rounded-2xl max-w-3xl mx-auto">
+      <form onSubmit={sendChildData} className="space-y-4" autoComplete="off">
+        <Input
+          label="First Name"
+          name="first_name"
+          placeholder={"Enter First Name"}
+          value={Form.first_name}
+          onChange={(val) => setForm((p) => ({ ...p, first_name: val }))}
+          required
+        />
 
         <Input
           label="Last Name"
@@ -137,7 +126,7 @@ function AddChild({ setChildren, setModalStatus, setMode = null }) {
               }
             />
           }
-          label="This kid resides with you?"
+          label="This child resides with you?"
           className="text-gray-500 text-sm"
         />
 
@@ -189,32 +178,23 @@ function AddChild({ setChildren, setModalStatus, setMode = null }) {
           </>
         )}
 
-                <div className="flex justify-center pt-4">
+        <div className="flex justify-center pt-4">
+          <Button
+            type="submit"
+            text={"Submit"}
+            isLoading={submitLoading}
+            disabled={submitLoading}
+          />
+        </div>
 
-                    {!submitLoading ?
-                        <Button
-                            type="submit"
-                            text={"Submit"}
-                            // isLoading={loading}
-                            // disabled={btnDisabled || loading}
-                            className="px-5 py-2 w-full bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition-all disabled:opacity-60"
-                        />
-                        :
-
-                        <CircularLoading />
-                    }
-
-                </div>
-
-                {/* {setMode ?
+        {/* {setMode ?
                     <p onClick={() => setMode('existing')} className='text-[12px] cursor-pointer text-center font-semibold text-teal-700 hover:text-teal-500'>Child Already Exist?</p>
                     :
                     ''
                 } */}
-
-            </form>
-        </div>
-    )
+      </form>
+    </div>
+  );
 }
 
 export default AddChild;

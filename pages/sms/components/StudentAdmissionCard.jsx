@@ -16,9 +16,9 @@ function StudentAdmissionCard({ students, setStudents }) {
       url: `/parent/reject-admission/${id}`,
       method: "PUT",
       onSuccess: (res) => {
-        console.log(res);
+        // console.log(res?.data);
         setStudents((prev) =>
-          prev.map((student) => (student.id === id ? res.data : student)),
+          prev.map((student) => (student.id === id ? res?.data : student)),
         );
         toastMessage("success", "Admission Status updated");
       },
@@ -34,8 +34,9 @@ function StudentAdmissionCard({ students, setStudents }) {
       url: `/parent/approve-admission/${id}`,
       method: "PUT",
       onSuccess: (res) => {
+        // console.log(res?.data)
         setStudents((prev) =>
-          prev.map((student) => (student.id === id ? res.data : student)),
+          prev.map((student) => (student.id === id ? res?.data : student)),
         );
         toastMessage("success", "Admission Status updated");
       },
@@ -49,11 +50,11 @@ function StudentAdmissionCard({ students, setStudents }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6">
         {/* <!-- Card --> */}
         {students?.map((student) => {
-          console.log(student);
+          // console.log(student);
           return (
             <div
               key={student?.id}
-              className="group flex flex-col bg-white dark:bg-gray-800 rounded-xl border border-[#dbe6e6] dark:border-gray-700 overflow-hidden hover:shadow-xl transition-all duration-300"
+              className="group flex flex-col bg-white :bg-gray-800 rounded-xl border border-[#dbe6e6] :border-gray-700 overflow-hidden hover:shadow-xl transition-all duration-300"
             >
               <div className="p-6">
                 <div className="flex items-start justify-between mb-4">
@@ -63,7 +64,7 @@ function StudentAdmissionCard({ students, setStudents }) {
                       data-alt="Student headshot - Ethan J. Walters"
                     ></div>
                     <div>
-                      <h3 className="text-lg font-bold text-[#111818] dark:text-white leading-tight">
+                      <h3 className="text-lg font-bold text-[#111818] :text-white leading-tight">
                         {student?.child?.first_name}{" "}
                         {student?.child?.last_name}{" "}
                       </h3>
@@ -87,28 +88,28 @@ function StudentAdmissionCard({ students, setStudents }) {
                       </>
                     </div>
                   </div>
-                  {/* <input className="form-checkbox h-5 w-5 text-primary border-gray-300 dark:border-gray-600 rounded focus:ring-primary" type="checkbox" /> */}
+                  {/* <input className="form-checkbox h-5 w-5 text-primary border-gray-300 :border-gray-600 rounded focus:ring-primary" type="checkbox" /> */}
                 </div>
-                <div className="space-y-3 py-4 border-y border-gray-50 dark:border-gray-700">
+                <div className="space-y-3 py-4 border-y border-gray-50 :border-gray-700">
                   <div className="flex justify-between items-center text-sm">
-                    <span className="text-[#618989] dark:text-gray-400 font-medium">
+                    <span className="text-[#618989] :text-gray-400 font-medium">
                       Grade Applied
                     </span>
-                    <span className="text-[#111818] dark:text-white font-bold">
+                    <span className="text-[#111818] :text-white font-bold">
                       {student?.school_class?.name || "Not Assigned"}
                     </span>
                   </div>
                   <div className="flex justify-between items-center text-sm">
-                    <span className="text-[#618989] dark:text-gray-400 font-medium">
+                    <span className="text-[#618989] :text-gray-400 font-medium">
                       Submission Date
                     </span>
-                    <span className="text-[#111818] dark:text-white font-bold">
+                    <span className="text-[#111818] :text-white font-bold">
                       {formatDateTime(student?.created_at)}
                     </span>
                   </div>
                 </div>
               </div>
-              <div className="mt-auto p-4 flex gap-3 bg-gre dark:bg-gray-800/80">
+              <div className="mt-auto p-4 flex gap-3 bg-gre :bg-gray-800/80">
                 <Button
                   onClick={() =>
                     setModalStatus(() => ({

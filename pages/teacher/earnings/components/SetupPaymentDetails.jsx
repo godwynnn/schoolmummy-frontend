@@ -1,6 +1,4 @@
-import { Banknote, Save } from 'lucide-react'
-import React from 'react'
-
+import { Banknote, Save } from "lucide-react";
 
 function SetupPaymentDetails() {
     return (
@@ -24,7 +22,7 @@ function SetupPaymentDetails() {
                                 <div className="relative">
                                     <input className="w-full h-12 outline-none px-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[#0d1b1a] dark:text-white   focus:border-transparent transition-all placeholder:text-slate-400" placeholder="e.g. 50.00" type="text" />
                                     <div className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400">
-                                        <span className="material-symbols-outlined text-xl"><Banknote/></span>
+                                        <span className="material-symbols-outlined text-xl"><Banknote /></span>
                                     </div>
                                 </div>
                             </div>
@@ -38,12 +36,12 @@ function SetupPaymentDetails() {
                                 <label className="text-[#0d1b1a] dark:text-white text-sm font-semibold">Amount You'll Receive</label>
                                 <input disabled className="w-full h-12 outline-none px-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[#0d1b1a] dark:text-white   focus:border-transparent transition-all placeholder:text-slate-400" placeholder="You'll receive" type="number" />
                             </div>
-                           
+
                         </div>
                         {/* <!-- Modal Footer --> */}
                         <div className="px-8 pb-8 pt-2 flex flex-col gap-3">
                             <button className="w-full h-14 cursor-pointer bg-teal-500 text-white font-bold text-base rounded-lg hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
-                                <span className="material-symbols-outlined"><Save/></span>
+                                <span className="material-symbols-outlined"><Save /></span>
                                 Save Changes
                             </button>
                             {/* <button className="w-full cursor-pointer h-10 text-slate-500 dark:text-slate-400 font-medium text-sm hover:text-slate-800 dark:hover:text-white transition-colors">
@@ -52,9 +50,10 @@ function SetupPaymentDetails() {
                         </div>
                     </div>
                 </div>
+
             </main>
         </>
-    )
+    );
 }
 
-export default SetupPaymentDetails
+export default SetupPaymentDetails;

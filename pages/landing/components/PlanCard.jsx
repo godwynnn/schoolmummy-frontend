@@ -2,12 +2,12 @@
 
 export default function PlanCard({ plan }) {
   return (
-    <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-4">
-      <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+    <div className="bg-white :bg-slate-800 border border-slate-200 :border-slate-700 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-4">
+      <h3 className="text-xl font-bold text-slate-900 :text-white">
         {plan.name}
       </h3>
       <p className="text-3xl font-extrabold text-primary">₦{plan.price}</p>
-      <ul className="list-disc list-inside text-sm text-slate-600 dark:text-slate-400 flex-1">
+      <ul className="list-disc list-inside text-sm text-slate-600 :text-slate-400 flex-1">
         {plan.features[0].map((feature) => (
           <li key={feature}>{feature}</li>
         ))}

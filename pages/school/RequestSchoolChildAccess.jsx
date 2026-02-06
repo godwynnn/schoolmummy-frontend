@@ -7,21 +7,18 @@ import Input from "../../components/Input";
 import { submitRequest } from "../../utils/submitRequest";
 import toastMessage from "../../utils/toast";
 
-
-
-function RequestSchoolChildAccess({children,setMode}) {
-    // console.log(children)
-    const { sid } = useParams()
-    const [school, setSchool] = useState(null);
-    const [Loading, setLoading] = useState(true)
-    const [submitLoading, setSubmitLoading] = useState(false)
-    const [Form, setForm] = useState({
-            child_id: "",
-            reason: '',
-            // school:sid,
-            // school_class:''
-    
-        });
+function RequestSchoolChildAccess({ children, setMode }) {
+  // console.log(children)
+  const { sid } = useParams();
+  const [school, setSchool] = useState(null);
+  const [Loading, setLoading] = useState(true);
+  const [submitLoading, setSubmitLoading] = useState(false);
+  const [Form, setForm] = useState({
+    child_id: "",
+    reason: "",
+    // school:sid,
+    // school_class:''
+  });
 
   // useEffect(() => {
   //     setLoading(true)
@@ -81,7 +78,7 @@ function RequestSchoolChildAccess({children,setMode}) {
             </p>
           </div>
           {/* <!-- Form Card --> */}
-          <div className="w-full bg-white dark:bg-background-dark border border-gray-100 dark:border-white/5 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.2)] p-6 md:p-8">
+          <div className="w-full bg-white :bg-background-dark border border-gray-100 :border-white/5 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] :shadow-[0_8px_30px_rgb(0,0,0,0.2)] p-6 md:p-8">
             {/* <!-- Illustration/Header Card Style --> */}
             <div className="mb-8 rounded-lg overflow-hidden bg-sky-100 flex items-center p-4 border border-sky-200">
               <div className="bg-sky-200 p-3 rounded-lg mr-4">
@@ -111,7 +108,7 @@ function RequestSchoolChildAccess({children,setMode}) {
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, child_id: e }))
                   }
-                  className="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-lg text-background-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-primary border border-sky-100  p-[15px] text-base font-normal transition-all"
+                  className="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-lg text-background-dark :text-white focus:ring-2 focus:ring-primary focus:border-primary border border-sky-100  p-[15px] text-base font-normal transition-all"
                   placeholder="e.g. 123456789"
                   type="text"
                 />
@@ -119,7 +116,7 @@ function RequestSchoolChildAccess({children,setMode}) {
               {/* <!-- Last Name Field --> */}
               {/* <div className="flex flex-col gap-2">
                                     <label className="text-sky-700 text-sm font-semibold leading-normal">Last Name</label>
-                                    <Input label={'Last Name'} className="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-lg text-background-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-primary border border-primary/20 bg-background-light dark:bg-white/5 h-14 placeholder:text-background-dark/30 dark:placeholder:text-white/30 p-[15px] text-base font-normal transition-all" placeholder="e.g. Doe" type="text" />
+                                    <Input label={'Last Name'} className="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-lg text-background-dark :text-white focus:ring-2 focus:ring-primary focus:border-primary border border-primary/20 bg-background-light :bg-white/5 h-14 placeholder:text-background-dark/30 :placeholder:text-white/30 p-[15px] text-base font-normal transition-all" placeholder="e.g. Doe" type="text" />
                                 </div> */}
 
               {/* <!-- Class Dropdown Field --> */}
@@ -147,51 +144,53 @@ function RequestSchoolChildAccess({children,setMode}) {
                   label={"what's the reason"}
                   value={Form?.reason}
                   onChange={(e) => setForm((prev) => ({ ...prev, reason: e }))}
-                  className="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-lg text-background-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-primary border border-sky-100  p-[15px] text-base font-normal transition-all"
+                  className="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-lg text-background-dark :text-white focus:ring-2 focus:ring-primary focus:border-primary border border-sky-100  p-[15px] text-base font-normal transition-all"
                   placeholder="e.g. 123456789"
                   type={"textarea"}
                 />
               </div>
 
-                                <div className="flex flex-col gap-2">
-                                    <label className="text-teal-700 text-sm font-semibold leading-normal">Reason For Request?</label>
-                                   
-                                    <Input label={"what's the reason"}
-                                    value={Form?.reason}
-                                    onChange={(e)=>setForm((prev)=>({...prev,reason:e}))} 
-                                    className="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-lg text-background-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-primary border border-teal-100  p-[15px] text-base font-normal transition-all" placeholder="e.g. 123456789" type={'textarea'} />
-                                </div>
+              <div className="flex flex-col gap-2">
+                <label className="text-teal-700 text-sm font-semibold leading-normal">
+                  Reason For Request?
+                </label>
 
+                <Input
+                  label={"what's the reason"}
+                  value={Form?.reason}
+                  onChange={(e) => setForm((prev) => ({ ...prev, reason: e }))}
+                  className="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-lg text-background-dark :text-white focus:ring-2 focus:ring-primary focus:border-primary border border-teal-100  p-[15px] text-base font-normal transition-all"
+                  placeholder="e.g. 123456789"
+                  type={"textarea"}
+                />
+              </div>
 
-                                
-                                {/* <!-- Primary Action Button --> */}
-                                <div className="pt-4">
-                                    {!submitLoading? 
-                                    <Button
-                                        Icon={ArrowRight}
-                                        text={'Request Access'}
-
-                                        className="w-full h-14 bg-teal-500 text-white font-bold text-base py-4 rounded-lg shadow-lg  transition-all flex items-center justify-center gap-2" />
-
-                                    :
-                                    <CircularLoading/>
-                                    }
-
-                                    
-                                    
-                                    
-
-                                </div>
-                                {/* <!-- Cancel Link --> */}
-                                <div className="text-center pt-2">
-                                    <a onClick={()=>setMode('')}  className="text-gray-400 hover:text-gray-500 text-sm font-medium transition-colors" href="#">
-                                        Cancel and go back
-                                    </a>
-                                </div>
-                            </form>
-                        </div>
-                        {/* <!-- Footer Help Text --> */}
-                        {/* <div className="mt-8 text-center flex items-center gap-2 text-background-dark/40 dark:text-white/40 text-xs">
+              {/* <!-- Primary Action Button --> */}
+              <div className="pt-4">
+                {!submitLoading ? (
+                  <Button
+                    Icon={ArrowRight}
+                    text={"Request Access"}
+                    className="w-full h-14 bg-teal-500 text-white font-bold text-base py-4 rounded-lg shadow-lg  transition-all flex items-center justify-center gap-2"
+                  />
+                ) : (
+                  <CircularLoading />
+                )}
+              </div>
+              {/* <!-- Cancel Link --> */}
+              <div className="text-center pt-2">
+                <a
+                  onClick={() => setMode("")}
+                  className="text-gray-400 hover:text-gray-500 text-sm font-medium transition-colors"
+                  href="#"
+                >
+                  Cancel and go back
+                </a>
+              </div>
+            </form>
+          </div>
+          {/* <!-- Footer Help Text --> */}
+          {/* <div className="mt-8 text-center flex items-center gap-2 text-background-dark/40 :text-white/40 text-xs">
                             <span className="material-symbols-outlined text-base"><Lock /></span>
                             <span>Your data is encrypted and secure</span>
                         </div> */}

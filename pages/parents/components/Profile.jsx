@@ -23,13 +23,13 @@ function Profile({ data }) {
         <div className="max-w-[1100px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-4 space-y-6">
-              <div className="bg-white dark:bg-[#252a36] rounded-xl p-8 border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col items-center text-center">
+              <div className="bg-white :bg-[#252a36] rounded-xl p-8 border border-gray-100 :border-gray-800 shadow-sm flex flex-col items-center text-center">
                 <div className="relative mb-4">
                   <div
                     className="size-32 rounded-full bg-cover bg-center border-4 border-primary/10"
                     data-alt="Profile photo of the student Chinecherem"
                   ></div>
-                  <div className="absolute bottom-0 right-1 bg-primary text-white p-1.5 rounded-full border-2 border-white dark:border-[#252a36]">
+                  <div className="absolute bottom-0 right-1 bg-primary text-white p-1.5 rounded-full border-2 border-white :border-[#252a36]">
                     <span className="material-symbols-outlined text-[16px] block">
                       verified
                     </span>
@@ -41,9 +41,9 @@ function Profile({ data }) {
                 <div className="px-3 py-1 bg-sky-100 text-sky-500 text-xs font-bold rounded-full mb-4 uppercase tracking-wider">
                   Student Profile
                 </div>
-                <div className="w-full space-y-3 pt-4 border-t border-gray-100 dark:border-gray-800">
+                <div className="w-full space-y-3 pt-4 border-t border-gray-100 :border-gray-800">
                   <div className="flex justify-between items-center">
-                    <span className="text-sm text-sky-300 dark:text-gray-400">
+                    <span className="text-sm text-sky-300 :text-gray-400">
                       Current Grade
                     </span>
                     <span className="text-sm font-semibold text-sky-500">
@@ -52,7 +52,7 @@ function Profile({ data }) {
                     </span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-sm text-sky-300 dark:text-gray-400">
+                    <span className="text-sm text-sky-300 :text-gray-400">
                       Student ID
                     </span>
                     <span className="text-sm font-semibold text-sky-500">
@@ -61,13 +61,13 @@ function Profile({ data }) {
                   </div>
                 </div>
               </div>
-              <div className="bg-white dark:bg-[#252a36] rounded-xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm">
+              <div className="bg-white :bg-[#252a36] rounded-xl p-6 border border-gray-100 :border-gray-800 shadow-sm">
                 <h3 className="text-sm font-bold uppercase tracking-wider text-gray-400 mb-4">
                   Institutional Details
                 </h3>
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">
-                    <div className="bg-gray-50 dark:bg-gray-800 p-2 rounded-lg text-sky-500">
+                    <div className="bg-gray-50 :bg-gray-800 p-2 rounded-lg text-sky-500">
                       <span className="material-symbols-outlined ">
                         <GraduationCap />
                       </span>
@@ -81,7 +81,7 @@ function Profile({ data }) {
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="bg-gray-50 dark:bg-gray-800 p-2 rounded-lg text-sky-500">
+                    <div className="bg-gray-50 :bg-gray-800 p-2 rounded-lg text-sky-500">
                       <span className="material-symbols-outlined">
                         <DoorOpen />
                       </span>
@@ -98,14 +98,14 @@ function Profile({ data }) {
               </div>
             </div>
             <div className="lg:col-span-8 space-y-8">
-              <div className="bg-white dark:bg-[#252a36] rounded-xl p-8 border border-gray-100 dark:border-gray-800 shadow-sm">
+              <div className="bg-white :bg-[#252a36] rounded-xl p-8 border border-gray-100 :border-gray-800 shadow-sm">
                 <div className="mb-8">
-                  {/* <h2 className="text-2xl font-bold text-sky-500 dark:text-white mb-2">Quick Action</h2> */}
-                  {/* <p className="text-gray-500 dark:text-gray-400">Search and request enrollment for new educational institutions.</p> */}
+                  {/* <h2 className="text-2xl font-bold text-sky-500 :text-white mb-2">Quick Action</h2> */}
+                  {/* <p className="text-gray-500 :text-gray-400">Search and request enrollment for new educational institutions.</p> */}
                 </div>
 
                 <div className="flex max-sm:flex-col max-sm:h-28 gap-3 w-full lg:w-auto">
-                  <button className="h-11 cursor-pointer flex-1 lg:flex-none flex items-center justify-center gap-2 border-2 border-sky-500 rounded-lg  px-6 bg-sky-500 dark:bg-sky-500 text-white dark:text-[#f6f8f8] text-sm font-bold hover:bg-white hover:text-sky-500 transition-all">
+                  <button className="h-11 cursor-pointer flex-1 lg:flex-none flex items-center justify-center gap-2 border-2 border-sky-500 rounded-lg  px-6 bg-sky-500 :bg-sky-500 text-white :text-[#f6f8f8] text-sm font-bold hover:bg-white hover:text-sky-500 transition-all">
                     <span className="material-symbols-outlined text-sm">
                       <Edit />
                     </span>
@@ -123,7 +123,7 @@ function Profile({ data }) {
                 </div>
 
                 {/* <!-- Session Results List --> */}
-                <section className="bg-white mt-4 dark:bg-background-dark p-6 max-sm:px-2 rounded-xl shadow-sm border border-[#e7f3f3] dark:border-[#223a3a]">
+                <section className="bg-white mt-4 :bg-background-dark p-6 max-sm:px-2 rounded-xl shadow-sm border border-[#e7f3f3] :border-[#223a3a]">
                   <h2 className="text-xl text-sky-500 font-bold mb-6 max-sm:text-sm max-sm:text-center">
                     Session Results
                   </h2>
@@ -133,10 +133,10 @@ function Profile({ data }) {
                       return (
                         <div
                           key={val?.id}
-                          className="group flex max-sm:flex-col items-center  justify-between p-4 max-sm:p-2 cursor-pointer rounded-lg bg-background-light dark:bg-[#1a2e2e] hover:ring-1 hover:ring-primary transition-all"
+                          className="group flex max-sm:flex-col items-center  justify-between p-4 max-sm:p-2 cursor-pointer rounded-lg bg-background-light :bg-[#1a2e2e] hover:ring-1 hover:ring-primary transition-all"
                         >
                           <div className="flex max-sm:flex-col items-center gap-4">
-                            <div className="size-10 rounded bg-white dark:bg-background-dark flex items-center justify-center text-primary shadow-sm">
+                            <div className="size-10 rounded bg-white :bg-background-dark flex items-center justify-center text-primary shadow-sm">
                               <span className="material-symbols-outlined">
                                 <NotepadText />
                               </span>
@@ -181,11 +181,11 @@ function Profile({ data }) {
                 </section>
               </div>
 
-              {/* <div className="bg-white dark:bg-white rounded-xl p-6 border border-sky-500 flex gap-4 items-start">
+              {/* <div className="bg-white :bg-white rounded-xl p-6 border border-sky-500 flex gap-4 items-start">
                                 <span className="material-symbols-outlined text-primary"><Info /></span>
                                 <div>
                                     <h4 className="font-bold text-sm text-primary mb-1">How it works</h4>
-                                    <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                                    <p className="text-sm text-gray-600 :text-gray-400 leading-relaxed">
                                         Use the search bar to find partner institutions. Once you've found the desired school, click 'Request Admission' to share your child's basic profile and academic history with their registrar department.
                                     </p>
                                 </div>

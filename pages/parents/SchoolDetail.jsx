@@ -76,7 +76,7 @@ function SchoolDetail() {
               {/* <!-- Main Content (Left) --> */}
               <div className="lg:col-span-8 space-y-12">
                 {/* <!-- Tabs --> */}
-                <div className="flex border-b border-[#f0f4f4] dark:border-gray-800 gap-10">
+                <div className="flex border-b border-[#f0f4f4] :border-gray-800 gap-10">
                   <button className="pb-4 border-b-2 border-primary text-primary font-bold text-sm">
                     About Us
                   </button>
@@ -98,7 +98,7 @@ function SchoolDetail() {
                     </span>
                     Our Philosophy
                   </h2>
-                  <div className="prose dark:prose-invert max-w-none text-lg text-sky-500 leading-relaxed">
+                  <div className="prose :prose-invert max-w-none text-lg text-sky-500 leading-relaxed">
                     <p className="mb-4">
                       Founded in 2005, Algoridm Academy has been at the
                       forefront of modern education. We believe that learning
@@ -122,9 +122,9 @@ function SchoolDetail() {
                 {/* <!-- Academic Programs --> */}
 
                 {/* <!-- Location Map --> */}
-                <div className="bg-white dark:bg-gray-800/30 rounded-3xl overflow-hidden border border-[#f0f4f4] dark:border-gray-800 shadow-sm">
+                <div className="bg-white :bg-gray-800/30 rounded-3xl overflow-hidden border border-[#f0f4f4] :border-gray-800 shadow-sm">
                   <div
-                    className="h-48 bg-gray-200 dark:bg-gray-700 bg-cover bg-center"
+                    className="h-48 bg-gray-200 :bg-gray-700 bg-cover bg-center"
                     data-alt="Stylized map showing school location in urban area"
                     data-location="San Francisco"
                   ></div>
@@ -148,7 +148,7 @@ function SchoolDetail() {
               {/* <!-- Sidebar (Right) --> */}
               <aside className="lg:col-span-4 space-y-8">
                 {/* <!-- Action Card --> */}
-                <div className="p-8 bg-sky-700  rounded-3xl text-white dark:text-black">
+                <div className="p-8 bg-sky-700  rounded-3xl text-white :text-black">
                   <h3 className="text-xl font-bold mb-3 flex gap-2">
                     <Info /> How it works
                   </h3>
@@ -208,7 +208,7 @@ function SchoolDetail() {
                 </div>
 
                 {/* <!-- Contact Information --> */}
-                <div className="p-6 bg-white dark:bg-gray-800/30 rounded-3xl border border-sky-500 dark:border-gray-800 shadow-sm">
+                <div className="p-6 bg-white :bg-gray-800/30 rounded-3xl border border-sky-500 :border-gray-800 shadow-sm">
                   <h3 className="font-bold mb-6 text-sky-700">
                     Contact Details
                   </h3>

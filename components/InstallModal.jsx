@@ -35,13 +35,13 @@ export default function InstallModal({ isOpen, onClose, onInstall, isIOS }) {
         </div>
 
         {/* Headline */}
-        <h2 className="text-[#0e1b18] dark:text-white text-xl font-bold text-center mb-3">
+        <h2 className="text-[#0e1b18] :text-white text-xl font-bold text-center mb-3">
           Install SchoolMummy for a Better Experience
         </h2>
 
         {/* Body */}
         {isIOS ? (
-          <p className="text-[#4e6b66] dark:text-gray-400 text-sm leading-relaxed mb-6">
+          <p className="text-[#4e6b66] :text-gray-400 text-sm leading-relaxed mb-6">
             To install on iPhone or iPad:
             <br />
             1. Tap <strong>Share</strong> in Safari
@@ -49,7 +49,7 @@ export default function InstallModal({ isOpen, onClose, onInstall, isIOS }) {
             2. Select <strong>Add to Home Screen</strong>
           </p>
         ) : (
-          <p className="text-[#4e6b66] dark:text-gray-400 text-sm text-center leading-relaxed mb-6">
+          <p className="text-[#4e6b66] :text-gray-400 text-sm text-center leading-relaxed mb-6">
             Access your child’s progress faster, get real-time notifications,
             and work offline seamlessly.
           </p>
@@ -64,9 +64,7 @@ export default function InstallModal({ isOpen, onClose, onInstall, isIOS }) {
           ].map((text) => (
             <div key={text} className="flex items-center gap-3">
               <CheckCircle size={15} className="text-sky-400" />
-              <p className="text-sm text-[#0e1b18] dark:text-gray-200">
-                {text}
-              </p>
+              <p className="text-sm text-[#0e1b18] :text-gray-200">{text}</p>
             </div>
           ))}
         </div>
@@ -79,7 +77,7 @@ export default function InstallModal({ isOpen, onClose, onInstall, isIOS }) {
 
           <button
             onClick={onClose}
-            className="w-full cursor-pointer text-[#4e6b66] dark:text-gray-400 py-2 text-sm font-semibold hover:underline"
+            className="w-full cursor-pointer text-[#4e6b66] :text-gray-400 py-2 text-sm font-semibold hover:underline"
           >
             Not now, continue in browser
           </button>

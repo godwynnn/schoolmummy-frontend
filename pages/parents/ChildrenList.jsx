@@ -29,14 +29,7 @@ function ChildrenList() {
       {!loading ? (
         <div className="p-10 max-w-7xl mx-auto w-full flex h-full flex-col gap-10">
           <div className="flex  flex-col lg:flex-row  justify-between ">
-            <div className="flex flex-col gap-1">
-              <h2 className="text-2xl font-extrabold text-sky-500 tracking-tight">
-                Your Kids
-              </h2>
-              <p className="text-slate-500 text-sm">
-                Monitor progress and manage educational goals for your Kids.
-              </p>
-            </div>
+            <p className="text-xl font-medium">My Children</p>
 
             <div className="grid grid-cols-2 space-x-5">
               <Link
@@ -67,7 +60,7 @@ function ChildrenList() {
                 <span className="material-symbols-outlined text-sm ">
                   <UserPlus />
                 </span>
-                Add Kid
+                Add Child
               </button>
             </div>
           </div>

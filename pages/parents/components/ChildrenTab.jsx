@@ -9,9 +9,9 @@ function ChildrenTab({ children, setModalStatus, setChildren }) {
       <section className="flex flex-col gap-6">
         <div className="flex  flex-wrap gap-4  justify-between ">
           <div className="flex flex-col gap-1">
-            <h2 className="text-xl font-medium text-gray-700">Your Kids</h2>
+            <h2 className="text-xl font-medium text-gray-700">Your Children</h2>
             <p className="text-slate-500 text-sm">
-              Monitor progress and manage educational goals for your Kids.
+              Monitor progress and manage educational goals for your Children.
             </p>
           </div>
 
