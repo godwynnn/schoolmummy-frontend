@@ -1,10 +1,4 @@
-import {
-  GraduationCap,
-  IdCard,
-  Search,
-  TrendingUp,
-  UserPlus2Icon,
-} from "lucide-react";
+import { IdCard, Search, TrendingUp, UserPlus2Icon } from "lucide-react";
 import { Link } from "react-router-dom";
 import AddChild from "./AddChild";
 import ParentCardFront from "./ParentCardFront";
@@ -42,14 +36,14 @@ function QuickActionButton({ title, Icon, onClick, to, color }) {
   );
 }
 
-export default function Overview({ user, setModalStatus, setChildren }) {
+export default function Dashboard({ user, setModalStatus, setChildren }) {
   const quickActions = [
-    {
-      title: "Find Tutor",
-      to: "#",
-      Icon: GraduationCap,
-      color: "orange",
-    },
+    // {
+    //   title: "Find Tutor",
+    //   to: "#",
+    //   Icon: GraduationCap,
+    //   color: "orange",
+    // },
     {
       title: "View Reports",
       to: "/parentconsole/children/reports",

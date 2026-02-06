@@ -24,7 +24,7 @@ export default function MockForm({ getTests, quota }) {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!plan || plan?.name == "free")
+    if (!plan || plan?.name?.toLowerCase() == "free")
       setNOQOptions([{ value: "5", title: "5" }]);
     else if (plan.name.toLowerCase() == "studentlite")
       setNOQOptions([
@@ -99,7 +99,6 @@ export default function MockForm({ getTests, quota }) {
                   numQuestions: v,
                 }))
               }
-              className="w-full mt-1 border border-purple-200 rounded-lg px-3 py-2"
             />
           </div>
 

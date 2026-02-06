@@ -15,26 +15,21 @@ export default function GeneralNavbar({ centerContent }) {
         {/* {user && <QuickActions />} */}
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
+          <div className="flex items-center justify-between h-16 gap-4">
             {/* Logo & Mobile Menu */}
             <div className="flex items-center gap-3">
-              <SideBar
-                menuTitle=""
-                menuItems={menuItems("main")}
-                onClose={() => setMobileOpen(false)}
-              />
-
               {/* Logo */}
               <Link
                 to="/"
                 className="rounded-lg items-center justify-center cursor-pointer hidden md:flex"
               >
-                <img
-                  src="/images/logo.png"
-                  className="w-8 md:w-10"
-                  alt="Logo"
-                />
+                <img src="/images/logo.png" className="w-8 md:w-8" alt="Logo" />
               </Link>
+              <SideBar
+                menuTitle=""
+                menuItems={menuItems("main")}
+                onClose={() => setMobileOpen(false)}
+              />
             </div>
 
             {/* Desktop nav links */}
