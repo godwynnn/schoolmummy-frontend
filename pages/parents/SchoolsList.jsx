@@ -115,8 +115,9 @@ function SchoolsList() {
               </div>
               <div className="grid grid-cols-1  max-sm:grid-cols-2 items-center gap-2  p-1">
                 <button
+                  disabled={!Query}
                   onClick={handleSubmit}
-                  className="bg-primary max-sm:col-span-2 hover:bg-sky-100 cursor-pointer text-sky-500 p-2 px-2 text-sm rounded-full hover:brightness-110 transition-all 
+                  className="bg-primary max-sm:col-span-2 hover:bg-sky-100 cursor-pointer text-gray-700 p-2 px-2 text-sm rounded-full hover:brightness-110 transition-all 
                    "
                 >
                   Search

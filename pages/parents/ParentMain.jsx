@@ -5,12 +5,12 @@ import { submitRequest } from "../../utils/submitRequest";
 import CircularLoading from "../../components/CircularLoading";
 import CustomVerticalTab from "../../components/CustomVerticalTab";
 
-import { GraduationCap, Home } from "lucide-react";
+import { Home, Users2 } from "lucide-react";
 import { useUserContext } from "../../contexts/UserContext";
 import ChildrenTab from "./components/ChildrenTab";
-import Overview from "./components/Overview";
+import Dashboard from "./components/Dashboard";
 
-export default function ParentDashboard() {
+export default function ParentMain() {
   const [children, setChildren] = useState([]);
   const { setModalStatus } = useModalContext();
   const [loading, setLoading] = useState(true);
@@ -31,10 +31,10 @@ export default function ParentDashboard() {
   const tools = useMemo(() => [
     {
       label: "Dashboard",
-      value: "overview",
+      value: "dashboard",
       icon: Home,
       content: (
-        <Overview
+        <Dashboard
           setModalStatus={setModalStatus}
           children={children}
           setChildren={setChildren}
@@ -46,7 +46,7 @@ export default function ParentDashboard() {
     {
       label: "My Children",
       value: "your_kids",
-      icon: GraduationCap,
+      icon: Users2,
       content: (
         <ChildrenTab
           children={children}

@@ -3,6 +3,7 @@ import {
   Briefcase,
   Building2,
   Computer,
+  HandHeart,
   Handshake,
   Home,
   LayoutDashboard,
@@ -10,9 +11,8 @@ import {
   MessagesSquare,
   School2,
   User2,
-  UsersIcon,
   UserStar,
-  Video,
+  Video
 } from "lucide-react";
 
 export const menuItems = (group) => {
@@ -22,7 +22,7 @@ export const menuItems = (group) => {
       { title: "Home", icon: Home, to: "/" },
       { title: "Student area", icon: User2, to: "/studentarea" },
       { title: "Teacher workspace", icon: UserStar, to: "/teacherworkspace" },
-      { title: "Parent console", icon: UsersIcon, to: "/parentconsole" },
+      { title: "Parent console", icon: HandHeart, to: "/parentconsole" },
       { title: "Manage Schools", icon: School2, to: "/sms" },
       // { title: "Attendance", icon: Footprints, to: "/attendance" },
       { title: "Community", icon: MessagesSquare, to: "/community" },
