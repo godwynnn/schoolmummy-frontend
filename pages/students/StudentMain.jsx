@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   Calculator,
   ChartColumn,
   FileBarChart2,
@@ -12,6 +13,7 @@ import Dashboard from "./Dashboard";
 import Mock from "./mock/Mock";
 import Reports from "./Reports";
 import Schools from "./school/Schools";
+import Revisions from "./Revision/Revisions";
 
 export default function StudentMain() {
   /* ----------------------------- Tabs Config ----------------------------- */
@@ -47,6 +49,13 @@ export default function StudentMain() {
         value: "reports",
         icon: FileBarChart2,
         content: <Reports />,
+      },
+
+      {
+        label: "Revision",
+        value: "Revision",
+        icon: BookOpen,
+        content: <Revisions/>,
       },
     ],
     []

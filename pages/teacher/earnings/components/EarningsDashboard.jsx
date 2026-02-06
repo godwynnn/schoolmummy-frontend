@@ -90,7 +90,7 @@ function EarningsDashboard() {
                 Completed Lessons
               </p>
               <span className="material-symbols-outlined text-primary">
-                school
+                <GraduationCap/>
               </span>
             </div>
             <p className="text-[#0d1b1a] :text-white tracking-tight text-3xl font-bold leading-tight">
@@ -265,16 +265,26 @@ function EarningsDashboard() {
                       </div>
                       Leo Rodriguez
                     </div>
-                    <div className="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-background-dark border border-[#cfe7e5] dark:border-white/10 shadow-sm">
-                        <div className="flex items-center justify-between">
-                            <p className="text-[#4c9a93] text-sm font-medium">Completed Lessons</p>
-                            <span className="material-symbols-outlined text-primary"><GraduationCap /></span>
-                        </div>
-                        <p className="text-[#0d1b1a] dark:text-white tracking-tight text-3xl font-bold leading-tight">124</p>
-                        <div className="flex items-center gap-1 text-[#e73108] text-sm font-bold">
-                            <span className="material-symbols-outlined text-xs"><TrendingDown /></span>
-                            <span>-3 sessions vs Sept</span>
-                        </div>
+                  </td>
+                  <td className="px-6 py-4 text-sm">English Literature</td>
+                  <td className="px-6 py-4 text-sm">60 mins</td>
+                  <td className="px-6 py-4 text-sm font-bold">$50.00</td>
+                  <td className="px-6 py-4">
+                    <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700">
+                      Pending
+                    </span>
+                  </td>
+                </tr>
+                <tr className="hover:bg-background-light/50 :hover:bg-white/5 transition-colors">
+                  <td className="px-6 py-4 text-sm font-medium">
+                    Oct 21, 2023
+                  </td>
+                  <td className="px-6 py-4 text-sm">
+                    <div className="flex items-center gap-2">
+                      <div className="size-6 rounded-full bg-purple-100 flex items-center justify-center text-[10px] font-bold text-purple-600">
+                        SM
+                      </div>
+                      Sarah Miller
                     </div>
                   </td>
                   <td className="px-6 py-4 text-sm">Beginner Piano</td>
