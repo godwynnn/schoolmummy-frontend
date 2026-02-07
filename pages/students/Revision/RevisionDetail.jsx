@@ -7,11 +7,14 @@ import Button from '../../../components/Button'
 import { Zap } from 'lucide-react'
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
+import { useModalContext } from '../../../contexts/ModalContext'
+import MockForm from '../mock/components/MockForm'
 
 function RevisionDetail() {
     const { rid } = useParams()
     const [revision, setRevision] = useState([])
     const [Loading, setLoading] = useState(true)
+    const { setModalStatus } = useModalContext();
     // console.log(rid)
 
     useEffect(() => {
@@ -28,8 +31,8 @@ function RevisionDetail() {
 
 
 
-    const GenerateMockTest=()=>{
-        
+    const GenerateMockTest = () => {
+
     }
     return (
         <>
@@ -39,6 +42,14 @@ function RevisionDetail() {
                         text={'Generate Mock test'}
                         className='fixed bottom-10 right-16 max-sm:right-5 max-sm:text-xs'
                         Icon={Zap}
+                        onClick={() => {
+                            setModalStatus({
+                                isOpen: true,
+                                content: <MockForm/>,
+                                // onClose: '',
+                                title: 'Create Mock Test'
+                            })
+                        }}
                     />
 
                     {/* <!-- Main Content Workspace --> */}
