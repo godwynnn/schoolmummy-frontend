@@ -17,7 +17,7 @@ function RevisionDetail() {
   const [Loading, setLoading] = useState(true);
   const { setModalStatus } = useModalContext();
   // console.log(rid)
-  const { quota } = useStudentMockTestsContext();
+  const { quota, getTests } = useStudentMockTestsContext();
 
   useEffect(() => {
     setLoading(true);
@@ -43,7 +43,7 @@ function RevisionDetail() {
             onClick={() => {
               setModalStatus({
                 isOpen: true,
-                content: <MockForm quota={quota} />,
+                content: <MockForm quota={quota} getTests={getTests} />,
                 // onClose: '',
                 title: "Create Mock Test",
               });
