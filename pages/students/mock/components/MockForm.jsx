@@ -10,7 +10,7 @@ import { useModalContext } from "../../../../contexts/ModalContext";
 import { usePlanContext } from "../../../../contexts/PlanContext";
 import { submitRequest } from "../../../../utils/submitRequest";
 
-export default function MockForm({ getTests, quota }) {
+export default function MockForm({ prompt,getTests, quota }) {
   const { setModalStatus } = useModalContext();
   // const { tests, getTests, quota, setTests } = useStudentMockTestsContext();
   const [aiForm, setAiForm] = useState({
@@ -76,7 +76,7 @@ export default function MockForm({ getTests, quota }) {
   return (
     <PageUpgradeWrapper
       plan={plan}
-      used={quota.today}
+      used={quota?.today}
       text={"Upgrade now to create more tests"}
       limits={[
         { plan: "free", limit: 1 },
