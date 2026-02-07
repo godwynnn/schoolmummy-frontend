@@ -14,7 +14,7 @@ export default function MockForm({ prompt, getTests, quota }) {
   const { setModalStatus } = useModalContext();
   // const { tests, getTests, quota, setTests } = useStudentMockTestsContext();
   const [aiForm, setAiForm] = useState({
-    description: "",
+    description: prompt?prompt:"",
     numQuestions: "",
   });
   const { isLoading, setIsLoading } = useLoadingContext();
