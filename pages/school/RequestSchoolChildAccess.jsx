@@ -150,20 +150,7 @@ function RequestSchoolChildAccess({ children, setMode }) {
                 />
               </div>
 
-              <div className="flex flex-col gap-2">
-                <label className="text-teal-700 text-sm font-semibold leading-normal">
-                  Reason For Request?
-                </label>
-
-                <Input
-                  label={"what's the reason"}
-                  value={Form?.reason}
-                  onChange={(e) => setForm((prev) => ({ ...prev, reason: e }))}
-                  className="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-lg text-background-dark :text-white focus:ring-2 focus:ring-primary focus:border-primary border border-teal-100  p-[15px] text-base font-normal transition-all"
-                  placeholder="e.g. 123456789"
-                  type={"textarea"}
-                />
-              </div>
+              
 
               {/* <!-- Primary Action Button --> */}
               <div className="pt-4">
