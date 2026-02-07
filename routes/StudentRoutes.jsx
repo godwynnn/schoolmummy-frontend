@@ -26,6 +26,7 @@ import SelectSchool from "../pages/students/SelectSchool";
 import StudentMain from "../pages/students/StudentMain";
 import StudentProfile from "../pages/students/StudentProfile";
 import StudentClassroomRoutes from "./StudentClassroomRoutes";
+import RevisionDetail from "../pages/students/Revision/RevisionDetail";
 
 const StudentRoutes = (
   <>
@@ -33,6 +34,7 @@ const StudentRoutes = (
       <Route path="reports" element={<Reports />} />
       <Route path="mock" element={<Mock />} />
       <Route path="mock/:mid" element={<TakeMockTest />} />
+      <Route path="revision/:rid" element={<RevisionDetail />} />
       <Route path="report/:id" element={<Report />} />
       <Route path="schools">
         <Route index element={<Schools />} />
