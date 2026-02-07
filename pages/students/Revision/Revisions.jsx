@@ -119,8 +119,12 @@ function Revisions() {
                 );
               })}
             </div>
+
+            
             {/* <!-- Bottom CTA (Featured) --> */}
-            <div className="mt-12 p-4 @container">
+
+
+            {/* <div className="mt-12 p-4 @container">
               <div className="flex flex-col items-stretch justify-start rounded-xl @xl:flex-row @xl:items-start shadow-md bg-white border border-gray-300 overflow-hidden">
                 <div
                   className="w-full @xl:w-1/3 bg-center bg-no-repeat aspect-video bg-cover"
@@ -140,18 +144,19 @@ function Revisions() {
                     ready for next week.
                   </p>
                   <div className="flex items-center gap-4 mt-2">
-                    {/* <div className="flex-1">
+                    <div className="flex-1">
                                         <div className="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-3">
                                             <div className="bg-primary h-3 rounded-full" ></div>
                                         </div>
-                                    </div> */}
+                                    </div>
                     <button className="flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg h-12 px-6 bg-primary text-[#0d1b1a] text-sm font-bold transition-transform active:scale-95 shadow-lg">
                       <span className="truncate">Resume Now</span>
                     </button>
                   </div>
                 </div>
               </div>
-            </div>
+            </div> */}
+
           </div>
         </main>
       ) : (
