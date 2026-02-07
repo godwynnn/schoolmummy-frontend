@@ -106,9 +106,10 @@ export default function MockForm({ prompt, getTests, quota }) {
             <Input
               label={"Describe the exam"}
               name={"Description"}
-              value={aiForm.description}
+              value={prompt?prompt:aiForm.description}
               onChange={(v) => setAiForm((f) => ({ ...f, description: v }))}
               type={"textarea"}
+              disabled={!!prompt}
               aiAssist
             />
           </div>

@@ -43,7 +43,7 @@ function RevisionDetail() {
             onClick={() => {
               setModalStatus({
                 isOpen: true,
-                content: <MockForm quota={quota} />,
+                content: <MockForm quota={quota} prompt={revision?.title}/>,
                 // onClose: '',
                 title: "Create Mock Test",
               });
