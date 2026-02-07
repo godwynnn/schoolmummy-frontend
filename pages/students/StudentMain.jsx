@@ -4,7 +4,7 @@ import {
   ChartColumn,
   FileBarChart2,
   School2,
-  Users2
+  Users2,
 } from "lucide-react";
 import { useMemo } from "react";
 import CustomVerticalTab from "../../components/CustomVerticalTab";
@@ -12,8 +12,8 @@ import Classrooms from "./classroom/Classrooms";
 import Dashboard from "./Dashboard";
 import Mock from "./mock/Mock";
 import Reports from "./Reports";
-import Schools from "./school/Schools";
 import Revisions from "./Revision/Revisions";
+import Schools from "./school/Schools";
 
 export default function StudentMain() {
   /* ----------------------------- Tabs Config ----------------------------- */
@@ -26,7 +26,7 @@ export default function StudentMain() {
         content: <Dashboard />,
       },
       {
-        label: "Mock",
+        label: "Mock Tests",
         value: "mock",
         icon: Calculator,
         content: <Mock />,
@@ -55,17 +55,19 @@ export default function StudentMain() {
         label: "Revision",
         value: "Revision",
         icon: BookOpen,
-        content: <Revisions/>,
+        content: <Revisions />,
       },
     ],
-    []
+    [],
   );
-
 
   document.title = `Student area - SchoolMummy`;
 
   return (
-   <CustomVerticalTab tools={tools} title={"Student Area"} defaultTab={'overview'} />
-
+    <CustomVerticalTab
+      tools={tools}
+      title={"Student Area"}
+      defaultTab={"overview"}
+    />
   );
 }

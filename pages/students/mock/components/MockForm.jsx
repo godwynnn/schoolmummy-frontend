@@ -10,7 +10,7 @@ import { useModalContext } from "../../../../contexts/ModalContext";
 import { usePlanContext } from "../../../../contexts/PlanContext";
 import { submitRequest } from "../../../../utils/submitRequest";
 
-export default function MockForm({ prompt,getTests, quota }) {
+export default function MockForm({ prompt, getTests, quota }) {
   const { setModalStatus } = useModalContext();
   // const { tests, getTests, quota, setTests } = useStudentMockTestsContext();
   const [aiForm, setAiForm] = useState({

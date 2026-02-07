@@ -43,7 +43,7 @@ function Revisions() {
                 </p>
               </div>
               <Button
-                text={"Create New Revision"}
+                text={"Ask a question"}
                 Icon={Plus}
                 onClick={() => {
                   setModalStatus({
@@ -100,12 +100,11 @@ function Revisions() {
                         <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">
                           {revision?.introduction?.slice(0, 35)}...
                         </p>
-                      </div>
-
-                      <div className="">
-                        <span className=" text-gray-900 rounded-full p-1 px-2 text-[10px] bg-gray-100">
-                          {formatDateTime(revision?.date_time_created)}
-                        </span>
+                        <div className="">
+                          <span className=" text-gray-900 rounded-full p-1 px-2 text-[10px] bg-gray-100">
+                            {formatDateTime(revision?.date_time_created)}
+                          </span>
+                        </div>
                       </div>
 
                       <Button
