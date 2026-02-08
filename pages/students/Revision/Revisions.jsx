@@ -1,15 +1,11 @@
-import { Plus, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Button from "../../../components/Button";
 import CircularLoading from "../../../components/CircularLoading";
-import { useModalContext } from "../../../contexts/ModalContext";
 import { formatDateTime } from "../../../utils/DateTimeFormat";
 import { submitRequest } from "../../../utils/submitRequest";
-import CreateRevision from "./components/CreateRevision";
 
 function Revisions() {
-  const { setModalStatus } = useModalContext();
   const [revisions, setRevisions] = useState([]);
   const [Loading, setLoading] = useState(true);
   const navigate = useNavigate();
@@ -31,28 +27,9 @@ function Revisions() {
     <>
       {!Loading ? (
         <main className="flex flex-1 justify-center py-8">
-          <div className="layout-content-container flex flex-col max-w-[1200px] flex-1 px-6 md:px-10">
+          <div className="layout-content-container flex flex-col max-w-[1200px] flex-1 px-6">
             {/* <!-- Header Section --> */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
-              <div>
-                <h1 className="text-[#0d1b1a] dark:text-white text-2xl font-black leading-tight tracking-[-0.033em]">
-                  My Revisions
-                </h1>
-                <p className="text-gray-500 dark:text-gray-400 mt-1">
-                  Track and manage your learning progress
-                </p>
-              </div>
-              <Button
-                text={"Ask a question"}
-                Icon={Plus}
-                onClick={() => {
-                  setModalStatus({
-                    isOpen: true,
-                    content: <CreateRevision />,
-                    title: "New Revision",
-                  });
-                }}
-              />
               {/* <button className="flex items-center justify-center gap-2 rounded-lg h-12 px-6 bg-primary text-[#0d1b1a] text-base font-bold transition-all hover:brightness-105 active:scale-95 shadow-sm">
                             <span className="material-symbols-outlined"><Plus/></span>
                             <span>Create New Revision</span>
@@ -77,29 +54,23 @@ function Revisions() {
               </div>
             </div>
             {/* <!-- Revision Grid --> */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 max-w-3xl w-full gap-6">
               {/* <!-- Card  --> */}
               {revisions?.map((revision, idx) => {
                 return (
                   <div
                     key={revision?.id}
-                    className="flex  flex-col rounded-xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 overflow-hidden shadow-sm hover:shadow-md transition-shadow group"
+                    onClick={() =>
+                      navigate(`/studentarea/revision/${revision?.id}`)
+                    }
+                    className="flex cursor-pointer hover:bg-gray-50 flex-col p-3 rounded-xl bg-white border border-gray-100  overflow-hidden transition-shadow group"
                   >
-                    {/* <div
-                      className="relative w-full aspect-video bg-cover bg-center overflow-hidden"
-                      data-alt="Mathematical equations on a chalkboard background"
-                    >
-                      <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors"></div>
-                      <div className="absolute top-3 right-3 bg-white/90 dark:bg-black/60 backdrop-blur px-2 py-1 rounded text-xs font-bold text-[#0d1b1a] dark:text-white">Active</div>
-                    </div> */}
-                    <div className="p-5 flex flex-col gap-4">
+                    <div className="flex flex-col gap-4">
                       <div>
-                        <h3 className="text-[#0d1b1a] dark:text-white text-lg font-bold">
+                        <h3 className="text-[#0d1b1a] dark:text-white text-lg font-normal">
                           {revision?.title}
                         </h3>
-                        <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">
-                          {revision?.introduction?.slice(0, 35)}...
-                        </p>
+
                         <div className="">
                           <span className=" text-gray-900 rounded-full p-1 px-2 text-[10px] bg-gray-100">
                             {formatDateTime(revision?.date_time_created)}
@@ -107,22 +78,20 @@ function Revisions() {
                         </div>
                       </div>
 
-                      <Button
+                      {/* <Button
                         className="w-full cursor-pointer h-10 "
                         text={"Continue Revision"}
                         onClick={() =>
                           navigate(`/studentarea/revision/${revision?.id}`)
                         }
-                      />
+                      /> */}
                     </div>
                   </div>
                 );
               })}
             </div>
 
-            
             {/* <!-- Bottom CTA (Featured) --> */}
-
 
             {/* <div className="mt-12 p-4 @container">
               <div className="flex flex-col items-stretch justify-start rounded-xl @xl:flex-row @xl:items-start shadow-md bg-white border border-gray-300 overflow-hidden">
@@ -156,7 +125,6 @@ function Revisions() {
                 </div>
               </div>
             </div> */}
-
           </div>
         </main>
       ) : (

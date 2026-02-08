@@ -126,116 +126,119 @@ export default function TestInterface({
 
   /* ---------------- UI ---------------- */
   return (
-    <div className="min-h-screen bg-gray-50 p-2">
-      {/* Header */}
-      <div className="flex justify-between mb-4">
-        <h2 className="font-semibold">
-          Question {currentIndex + 1} / {questions.length}
-        </h2>
-        {!test.is_submitted && (
-          <div
-            className={`flex items-center gap-1 font-semibold ${
-              timeLeft < 60 ? "text-red-600" : ""
-            }`}
-          >
-            <Clock className="w-4 h-4" />
-            {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, "0")}
-          </div>
-        )}
-      </div>
-
-      {/* Question */}
-      <div className="bg-white p-3 rounded-xl shadow mb-4 relative">
-        <p className="mb-4 font-medium">{q.question}</p>
-        {q.explanation && test.is_submitted && (
-          <div className="p-2 max-h-60 overflow-y-auto bg-gray-200 rounded-xl mb-4 w-full">
-            <p className="font-medium text-indigo-800 rounded-xl bg-indigo-50 px-3 flex items-center justify-center gap-1">
-              <BrainCircuit size={20} /> AI Insight
-            </p>
-            {/* <p className="text-sm mt-3 font-medium">{q.question}</p> */}
-            <p className="text-sm mt-3">{q.explanation}</p>
-          </div>
-        )}
-
-        <div className="space-y-3">
-          {q.options.map((opt, i) => (
-            <button
-              key={i}
-              onClick={() =>
-                !test.is_submitted && selectAnswer(currentIndex, opt)
-              }
-              className={`w-full text-left px-4 py-2 rounded-lg border transition  ${
-                test.is_submitted
-                  ? opt == q.answer && "bg-green-600 text-white"
-                  : "cursor-pointer hover:bg-gray-200"
-              } ${
-                selected === opt
-                  ? "bg-sky-600 text-white border-sky-700 hover:bg-sky-600"
-                  : "bg-gray-100 border-gray-300 "
+    <div className="min-h-screen flex items-center justify-center p-2">
+      <div className=" bg-gray-50 p-2 max-w-3xl">
+        {/* Header */}
+        <div className="flex justify-between mb-4">
+          <h2 className="font-semibold">
+            Question {currentIndex + 1} / {questions.length}
+          </h2>
+          {!test.is_submitted && (
+            <div
+              className={`flex items-center gap-1 font-semibold ${
+                timeLeft < 60 ? "text-red-600" : ""
               }`}
             >
-              {opt}
-            </button>
-          ))}
+              <Clock className="w-4 h-4" />
+              {Math.floor(timeLeft / 60)}:
+              {String(timeLeft % 60).padStart(2, "0")}
+            </div>
+          )}
         </div>
-      </div>
 
-      {/* Question Navigator */}
-      <div className="grid grid-cols-8 sm:grid-cols-10 gap-2 mt-6">
-        {questions.map((_, i) => {
-          const answered = answers[i] !== undefined;
-          const active = currentIndex === i;
+        {/* Question */}
+        <div className="bg-white p-3 rounded-xl shadow mb-4 relative">
+          <p className="mb-4 font-medium">{q.question}</p>
+          {q.explanation && test.is_submitted && (
+            <div className="p-2 max-h-60 overflow-y-auto bg-gray-200 rounded-xl mb-4 w-full">
+              <p className="font-medium text-indigo-800 rounded-xl bg-indigo-50 px-3 flex items-center justify-center gap-1">
+                <BrainCircuit size={20} /> AI Insight
+              </p>
+              {/* <p className="text-sm mt-3 font-medium">{q.question}</p> */}
+              <p className="text-sm mt-3">{q.explanation}</p>
+            </div>
+          )}
 
-          return (
-            <button
-              key={i}
-              onClick={() => setCurrentIndex(i)}
-              className={`w-8 h-8 rounded-md text-sm font-medium ${
-                active
-                  ? "bg-sky-700 text-white"
-                  : answered
-                    ? "bg-green-500 text-white"
-                    : "bg-gray-300 text-gray-700"
-              }`}
-            >
-              {i + 1}
-            </button>
-          );
-        })}
-      </div>
+          <div className="space-y-3">
+            {q.options.map((opt, i) => (
+              <button
+                key={i}
+                onClick={() =>
+                  !test.is_submitted && selectAnswer(currentIndex, opt)
+                }
+                className={`w-full text-left px-4 py-2 rounded-lg border transition  ${
+                  test.is_submitted
+                    ? opt == q.answer && "bg-green-600 text-white"
+                    : "cursor-pointer hover:bg-gray-200"
+                } ${
+                  selected === opt
+                    ? "bg-sky-600 text-white border-sky-700 hover:bg-sky-600"
+                    : "bg-gray-100 border-gray-300 "
+                }`}
+              >
+                {opt}
+              </button>
+            ))}
+          </div>
+        </div>
 
-      {/* Navigation */}
-      <div className="flex justify-between gap-2 mt-6">
-        <Button
-          disabled={currentIndex === 0}
-          className="w-auto"
-          onClick={() => setCurrentIndex((i) => i - 1)}
-          Icon={ChevronLeft}
-          text="Prev"
-        />
+        {/* Question Navigator */}
+        <div className="grid grid-cols-8 sm:grid-cols-10 gap-2 mt-6">
+          {questions.map((_, i) => {
+            const answered = answers[i] !== undefined;
+            const active = currentIndex === i;
 
-        {currentIndex === questions.length - 1 ? (
-          test.is_submitted ? (
-            <Button
-              className="w-auto"
-              onClick={() => setSubmitted(true)}
-              text="Close"
-            />
+            return (
+              <button
+                key={i}
+                onClick={() => setCurrentIndex(i)}
+                className={`w-8 h-8 rounded-md text-sm font-medium ${
+                  active
+                    ? "bg-sky-700 text-white"
+                    : answered
+                      ? "bg-green-500 text-white"
+                      : "bg-gray-300 text-gray-700"
+                }`}
+              >
+                {i + 1}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Navigation */}
+        <div className="flex justify-between gap-2 mt-6">
+          <Button
+            disabled={currentIndex === 0}
+            className="w-auto"
+            onClick={() => setCurrentIndex((i) => i - 1)}
+            Icon={ChevronLeft}
+            text="Prev"
+          />
+
+          {currentIndex === questions.length - 1 ? (
+            test.is_submitted ? (
+              <Button
+                className="w-auto"
+                onClick={() => setSubmitted(true)}
+                text="Close"
+              />
+            ) : (
+              <Button
+                className="w-auto"
+                onClick={() => handleSubmit(false)}
+                text="Submit"
+              />
+            )
           ) : (
             <Button
+              onClick={() => setCurrentIndex((i) => i + 1)}
+              Icon={ChevronRight}
               className="w-auto"
-              onClick={() => handleSubmit(false)}
-              text="Submit"
+              text="Next"
             />
-          )
-        ) : (
-          <Button
-            onClick={() => setCurrentIndex((i) => i + 1)}
-            Icon={ChevronRight}
-            className="w-auto"
-            text="Next"
-          />
-        )}
+          )}
+        </div>
       </div>
     </div>
   );

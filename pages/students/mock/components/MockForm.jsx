@@ -14,7 +14,7 @@ export default function MockForm({ prompt, getTests, quota }) {
   const { setModalStatus } = useModalContext();
   // const { tests, getTests, quota, setTests } = useStudentMockTestsContext();
   const [aiForm, setAiForm] = useState({
-    description: prompt?prompt:"",
+    description: prompt ? prompt : "",
     numQuestions: "",
   });
   const { isLoading, setIsLoading } = useLoadingContext();
@@ -102,17 +102,19 @@ export default function MockForm({ prompt, getTests, quota }) {
             />
           </div>
 
-          <div>
-            <Input
-              label={"Describe the exam"}
-              name={"Description"}
-              value={prompt?prompt:aiForm.description}
-              onChange={(v) => setAiForm((f) => ({ ...f, description: v }))}
-              type={"textarea"}
-              disabled={!!prompt}
-              aiAssist
-            />
-          </div>
+          {!prompt && (
+            <div>
+              <Input
+                label={"Describe the exam"}
+                name={"Description"}
+                value={prompt ? prompt : aiForm.description}
+                onChange={(v) => setAiForm((f) => ({ ...f, description: v }))}
+                type={"textarea"}
+                disabled={!!prompt}
+                aiAssist
+              />
+            </div>
+          )}
 
           <div className="flex items-center">
             <Button

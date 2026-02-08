@@ -43,7 +43,13 @@ function RevisionDetail() {
             onClick={() => {
               setModalStatus({
                 isOpen: true,
-                content: <MockForm quota={quota} getTests={getTests} prompt={revision?.title} />,
+                content: (
+                  <MockForm
+                    quota={quota}
+                    getTests={getTests}
+                    prompt={revision?.title}
+                  />
+                ),
                 // onClose: '',
                 title: "Create Mock Test",
               });
@@ -52,19 +58,12 @@ function RevisionDetail() {
 
           {/* <!-- Main Content Workspace --> */}
           {/* <main className="flex-1 p-6 md:p-10 bg-white dark:bg-background-dark min-h-screen"> */}
-          <div className="w-[70%] max-sm:w-full mx-auto">
+          <div className="w-[70%] max-sm:w-full mx-auto p-2">
             {/* <!-- Topic Header --> */}
             <div className="mb-8">
-              <div className="flex items-center gap-2 mb-2">
-                <span className="px-2 py-0.5 bg-primary/20 text-primary text-[10px] font-bold rounded uppercase">
-                  Revision
-                </span>
-                <span className="text-slate-400 text-xs">•</span>
-                {/* <span className="text-slate-500 text-xs font-medium uppercase tracking-tight">15-20 Minutes Lesson</span> */}
-              </div>
-              <h1 className="text-lg md:text-4xl font-black text-slate-900 dark:text-white mb-4">
-                Topic: {revision?.title}
-              </h1>
+              <p className="text-lg md:text-4xl font-medium text-slate-900 dark:text-white mb-4">
+                {revision?.title}
+              </p>
               <p className="text-slate-600 dark:text-slate-400 text-sm md:text-lg leading-relaxed">
                 {revision?.introduction}
               </p>

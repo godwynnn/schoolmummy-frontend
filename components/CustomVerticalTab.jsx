@@ -80,6 +80,7 @@ export default function CustomVerticalTab({ title, tools, defaultTab }) {
       <div className="flex flex-col  overflow-hidden" ref={ref}>
         <div className="fixed" style={{ width: width }}>
           {/* ============================ HEADER ============================ */}
+
           <div className="flex items-center gap-2 justify-between h-8 shrink-0 px-3 border-b border-gray-200 bg-white ">
             <p className="flex items-center gap-1 md:w-auto w-[90%]">
               <span className="font-medium text-gray-500 capitalize text-sm flex items-center truncate text-truncate w-max max-w-[70%] md:max-w-full md:!truncate md:!text-truncate md:w-auto">
@@ -177,13 +178,19 @@ export default function CustomVerticalTab({ title, tools, defaultTab }) {
 
             {/* ============================ CONTENT ============================ */}
             <TabsBody className="flex-1 " animate={false}>
-              {tools.map(({ value, content, removePadding }) => (
+              {tools.map(({ value, content, removePadding, rightContent }) => (
                 <TabPanel
                   key={value}
                   value={value}
-                  className={`h-[calc(100vh-6rem)] overflow-y-auto ${removePadding ? "p-0" : ""} `}
+                  className={`h-[calc(100vh-6rem)] overflow-y-auto } p-0`}
                 >
-                  {content}
+                  <div className="flex flex-wrap gap-4 justify-between  items-center border-b-gray-200 p-2 px-4 border-b">
+                    <p className="text-lg font-semibold">{`${tools.find((tool) => tool.value == activeTab)?.label}`}</p>
+                    {rightContent && <div>{rightContent}</div>}
+                  </div>
+                  <div className={`${removePadding ? "p-0" : "p-2"}`}>
+                    {content}
+                  </div>
                 </TabPanel>
               ))}
             </TabsBody>
