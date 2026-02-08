@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { formatDateTime } from "../../../../utils/DateTimeFormat";
 export default function TestCard({ test }) {
   const navigate = useNavigate();
+  console.log(test)
   return (
     <div
       onClick={() => navigate(`/studentarea/mock/${test.id}`)}
@@ -10,7 +11,7 @@ export default function TestCard({ test }) {
       <div className="flex items-center space-x-3 mb-3">
         {/* <test.icon className="w-8 h-8 text-sky-500" /> */}
         <h3 className="text-lg font-semibold text-sky-700">
-          Test ID: #{test.id.slice(0, 10)}
+          Test ID: #{test?.id.slice(0, 10)}
         </h3>
       </div>
       {/* <p className="text-gray-600"><strong>Subject:</strong> {test.subject.name}</p>

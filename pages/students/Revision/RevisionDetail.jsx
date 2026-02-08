@@ -37,7 +37,8 @@ function RevisionDetail() {
       {!Loading ? (
         <div className="max-w-[1440px] mx-auto px-5 flex relative">
           <Button
-            text={"Generate Mock test"}
+            text={"Generate Test"}
+            
             className="fixed bottom-10 right-16 max-sm:right-5 max-sm:text-xs"
             Icon={Zap}
             onClick={() => {
