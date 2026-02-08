@@ -15,8 +15,8 @@ export const StudentMockTestsContextProvider = ({ children }) => {
       url: "/cbt/mock-test",
       method: "GET",
       onSuccess: (res) => {
-        setTests(res.data);
-        setQuota(res.quota);
+        setTests(res?.data);
+        setQuota(res?.quota);
       },
       onError: () => {
         setTests([]);

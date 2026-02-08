@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router-dom'
 import { useModalContext } from '../../../../contexts/ModalContext'
 
 
-function CreateRevision() {
+function CreateRevision({quota,getRevisions}) {
     const [prompt,setPrompt]=useState('')
     const [Loading,setLoading]=useState(false)
     const navigate=useNavigate()

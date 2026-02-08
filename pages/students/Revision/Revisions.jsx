@@ -7,32 +7,66 @@ import { useModalContext } from "../../../contexts/ModalContext";
 import { formatDateTime } from "../../../utils/DateTimeFormat";
 import { submitRequest } from "../../../utils/submitRequest";
 import CreateRevision from "./components/CreateRevision";
+import { useStudentRevisionContext } from "../../../contexts/student/StudentRevisionContext";
+import RevisionCard from "./components/RevisionCard";
+import UpgradeWrapper from "../../../components/UpgradeWrapper";
+import { usePlanContext } from "../../../contexts/PlanContext";
 
 function Revisions() {
   const { setModalStatus } = useModalContext();
-  const [revisions, setRevisions] = useState([]);
-  const [Loading, setLoading] = useState(true);
+   const { plan } = usePlanContext();
+  // const [revisions, setRevisions] = useState([]);
+  // const [Loading, setLoading] = useState(true);
   const navigate = useNavigate();
+  const { revisions, quota, setRevisions, getRevisions,Loading } = useStudentRevisionContext();
 
-  useEffect(() => {
-    setLoading(true);
-    submitRequest({
-      url: "/cbt/revision",
-      method: "GET",
-      onSuccess: (res) => {
-        setRevisions(res?.data);
-        setLoading(false);
-      },
-    });
-  }, []);
-
-  // console.log(revisions)
+  
+  // console.log(quota,plan)
   return (
     <>
-      {!Loading ? (
+      {!Loading && (revisions != null && quota != null)? (
         <main className="flex flex-1 justify-center py-8">
           <div className="layout-content-container flex flex-col max-w-[1200px] flex-1 px-6 md:px-10">
             {/* <!-- Header Section --> */}
+          
+          <>
+            {quota && (
+              <div className="mb-10">
+                <UpgradeWrapper
+                  defaultPlan={plan}
+                  used={quota.today}
+                  max={quota.today >= 10}
+                  text={"Your daily quota is exhausted. Will reset tomorrow."}
+                  limits={[
+                    { plan: "free", limit: 1 },
+                    { plan: "studentlite", limit: 5 },
+                    { plan: "family", limit: 5 },
+                    { plan: "businessgo", limit: 5 },
+                    { plan: "businessplus", limit: 5 },
+                    { plan: "premium", limit: 5 },
+                  ]}
+                  element={
+                    <div className="flex justify-end">
+                      <Button
+                        onClick={() =>
+                          setModalStatus(() => ({
+                            isOpen: true,
+                            content: (
+                              <CreateRevision getRevisions={getRevisions} quota={quota} />
+                            ),
+                            title: "New Revision",
+                          }))
+                        }
+                        Icon={Plus}
+                        text={"Ask a question"}
+                      />
+                    </div>
+                  }
+                />
+              </div>
+            )}
+
+
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
               <div>
                 <h1 className="text-[#0d1b1a] dark:text-white text-2xl font-black leading-tight tracking-[-0.033em]">
@@ -42,7 +76,7 @@ function Revisions() {
                   Track and manage your learning progress
                 </p>
               </div>
-              <Button
+              {/* <Button
                 text={"Ask a question"}
                 Icon={Plus}
                 onClick={() => {
@@ -52,11 +86,8 @@ function Revisions() {
                     title: "New Revision",
                   });
                 }}
-              />
-              {/* <button className="flex items-center justify-center gap-2 rounded-lg h-12 px-6 bg-primary text-[#0d1b1a] text-base font-bold transition-all hover:brightness-105 active:scale-95 shadow-sm">
-                            <span className="material-symbols-outlined"><Plus/></span>
-                            <span>Create New Revision</span>
-                        </button> */}
+              /> */}
+           
             </div>
             {/* <!-- Search and Filters Bar --> */}
             <div className="flex flex-col md:flex-row gap-4 mb-8">
@@ -76,50 +107,21 @@ function Revisions() {
                 </label>
               </div>
             </div>
+            
             {/* <!-- Revision Grid --> */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
               {/* <!-- Card  --> */}
               {revisions?.map((revision, idx) => {
                 return (
-                  <div
-                    key={revision?.id}
-                    className="flex  flex-col rounded-xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 overflow-hidden shadow-sm hover:shadow-md transition-shadow group"
-                  >
-                    {/* <div
-                      className="relative w-full aspect-video bg-cover bg-center overflow-hidden"
-                      data-alt="Mathematical equations on a chalkboard background"
-                    >
-                      <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors"></div>
-                      <div className="absolute top-3 right-3 bg-white/90 dark:bg-black/60 backdrop-blur px-2 py-1 rounded text-xs font-bold text-[#0d1b1a] dark:text-white">Active</div>
-                    </div> */}
-                    <div className="p-5 flex flex-col gap-4">
-                      <div>
-                        <h3 className="text-[#0d1b1a] dark:text-white text-lg font-bold">
-                          {revision?.title}
-                        </h3>
-                        <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">
-                          {revision?.introduction?.slice(0, 35)}...
-                        </p>
-                        <div className="">
-                          <span className=" text-gray-900 rounded-full p-1 px-2 text-[10px] bg-gray-100">
-                            {formatDateTime(revision?.date_time_created)}
-                          </span>
-                        </div>
-                      </div>
-
-                      <Button
-                        className="w-full cursor-pointer h-10 "
-                        text={"Continue Revision"}
-                        onClick={() =>
-                          navigate(`/studentarea/revision/${revision?.id}`)
-                        }
-                      />
-                    </div>
-                  </div>
+                  <RevisionCard revision={revision}/>
                 );
               })}
             </div>
+            
 
+            </>
+          
             
             {/* <!-- Bottom CTA (Featured) --> */}
 
