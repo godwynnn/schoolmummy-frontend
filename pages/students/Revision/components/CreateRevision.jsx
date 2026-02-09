@@ -5,7 +5,7 @@ import Input from "../../../../components/Input";
 import { useModalContext } from "../../../../contexts/ModalContext";
 import { submitRequest } from "../../../../utils/submitRequest";
 
-function CreateRevision() {
+function CreateRevision({ quota, getRevisions }) {
   const [prompt, setPrompt] = useState("");
   const [Loading, setLoading] = useState(false);
   const navigate = useNavigate();

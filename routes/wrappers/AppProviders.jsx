@@ -20,6 +20,7 @@ import { TeacherProfilesContextProvider } from "../../contexts/teacher/TeacherPr
 import { TeacherSchoolProfilesContextProvider } from "../../contexts/teacher/TeacherSchoolProfilesContext";
 import { TermsContextProvider } from "../../contexts/TermsContext";
 import { TestTypesContextProvider } from "../../contexts/TestTypesContext.jsx";
+import StudentRevisionContextProvider from "../../contexts/student/StudentRevisionContext.jsx";
 
 import { Outlet } from "react-router-dom";
 export default function AppProviders() {
@@ -34,6 +35,7 @@ export default function AppProviders() {
                   <AIChatContextProvider>
                     <ClassroomContextProvider>
                       <StudentMockTestsContextProvider>
+                      <StudentRevisionContextProvider>
                         <SchoolsContextProvider>
                           <ReportsContextProvider>
                             <ClassroomContextProvider>
@@ -71,6 +73,7 @@ export default function AppProviders() {
                             </ClassroomContextProvider>
                           </ReportsContextProvider>
                         </SchoolsContextProvider>
+                      </StudentRevisionContextProvider>
                       </StudentMockTestsContextProvider>
                     </ClassroomContextProvider>
                   </AIChatContextProvider>
