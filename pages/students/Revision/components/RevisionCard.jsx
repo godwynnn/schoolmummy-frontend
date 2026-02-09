@@ -1,9 +1,11 @@
 import React from 'react'
 import { formatDateTime } from '../../../../utils/DateTimeFormat'
 import Button from '../../../../components/Button'
+import { useNavigate } from 'react-router-dom'
 
 
 function RevisionCard({revision}) {
+  const navigate = useNavigate();
   return (
     <>
     <div
