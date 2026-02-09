@@ -24,28 +24,27 @@ function Upgrade() {
   const plans = [
     {
       name: "StudentLite",
-      price: "5,000",
+      price: "3,000",
       tier: 1,
       features: [
         [
           "AI-Generated Practice Questions",
           "AI Answer Explanations",
           "AI Performance summary",
-          "Smart Study Recommendations",
+          "Smart Study tools",
           "Daily AI Usage Limits",
         ],
       ],
     },
     {
       name: "BusinessGo",
-      price: "7,000",
+      price: "11,000",
       tier: 2,
       features: [
         [
           "Everything in StudentLite",
           "Student Report",
-          "Per School",
-          "Per Campus",
+          "Per School/campus/campus",
           "Unlimited No. of Students",
           "E-Classroom",
           "Student/Teacher ID cards",
@@ -54,49 +53,31 @@ function Upgrade() {
     },
     {
       name: "BusinessPlus",
-      price: "15,000",
+      price: "17,000",
       tier: 3,
       features: [
         [
           "Everything in BusinessGo",
           "Teachers Attendance Marking",
           "Online Learning Modules",
-          "Per school",
-          "Per campus",
+          "Per school/campus",
         ],
       ],
     },
     {
       name: "Premium",
-      price: "25,000",
+      price: "33,000",
       tier: 4,
       features: [
         [
           "Everything in BusinessPlus",
           "Computer Based Test",
-          "Student attendance",
-          "Per school",
-          "Per Campus",
+          "Students attendance marking",
+          "Access control",
+          "Per school/campus",
         ],
       ],
     },
-    // {
-    //   name: "Prime",
-    //   Icon:  <PrimeBadge />,
-    //   price: "100,000",
-    //   tier: 5,
-    //   features: [
-    //     [
-    //       "Everything in premium",
-    //       "Parent access management",
-    //       "More search visibility",
-    //       "Exclusive access to competitions",
-    //       "Exclusive access to new features",
-    //       "Per school",
-    //       "Per Campus",
-    //     ],
-    //   ],
-    // },
   ];
 
   /* --------------------------------------------

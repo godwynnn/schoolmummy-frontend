@@ -127,7 +127,7 @@ export default function TestInterface({
   /* ---------------- UI ---------------- */
   return (
     <div className="min-h-screen flex items-center justify-center p-2">
-      <div className=" bg-gray-50 p-2 max-w-3xl">
+      <div className=" bg-gray-50 p-2 md:w-3xl">
         {/* Header */}
         <div className="flex justify-between mb-4">
           <h2 className="font-semibold">

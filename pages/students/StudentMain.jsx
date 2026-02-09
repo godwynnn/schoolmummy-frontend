@@ -3,19 +3,16 @@ import {
   Calculator,
   ChartColumn,
   FileBarChart2,
-  Plus,
   School2,
   Users2,
 } from "lucide-react";
 import { useMemo } from "react";
-import Button from "../../components/Button";
 import CustomVerticalTab from "../../components/CustomVerticalTab";
 import { useModalContext } from "../../contexts/ModalContext";
 import Classrooms from "./classroom/Classrooms";
 import Dashboard from "./Dashboard";
 import Mock from "./mock/Mock";
 import Reports from "./Reports";
-import CreateRevision from "./Revision/components/CreateRevision";
 import Revisions from "./Revision/Revisions";
 import Schools from "./school/Schools";
 
@@ -61,19 +58,8 @@ export default function StudentMain() {
         label: "Revision",
         value: "Revision",
         icon: BookOpen,
-        rightContent: (
-          <Button
-            text={"Ask a question"}
-            Icon={Plus}
-            onClick={() => {
-              setModalStatus({
-                isOpen: true,
-                content: <CreateRevision />,
-                title: "New Revision",
-              });
-            }}
-          />
-        ),
+        removePadding: true,
+
         content: <Revisions />,
       },
     ],

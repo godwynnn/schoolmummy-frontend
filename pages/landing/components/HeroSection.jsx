@@ -1,4 +1,5 @@
 import { ArrowRight, Check } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function HeroSection() {
   return (
@@ -19,10 +20,13 @@ export default function HeroSection() {
               modern educational ecosystem.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start pt-4">
-              <button className="h-12 px-6 rounded-lg bg-primary text-slate-900 font-bold text-base hover:bg-primary/90 transition-all flex items-center justify-center gap-2">
+              <Link
+                to={"/auth/login"}
+                className="h-12 px-6 rounded-lg bg-primary text-slate-900 font-bold text-base hover:bg-primary/90 transition-all flex items-center justify-center gap-2"
+              >
                 Start Free Trial
                 <ArrowRight size={20} />
-              </button>
+              </Link>
               {/* <button className="h-12 px-6 rounded-lg bg-white :bg-slate-800 border border-slate-200 :border-slate-700 text-slate-700 :text-slate-200 font-bold text-base hover:bg-slate-50 :hover:bg-slate-700 transition-all flex items-center justify-center gap-2">
                 <PlayCircle size={20} /> Watch Demo
               </button> */}

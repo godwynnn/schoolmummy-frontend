@@ -38,7 +38,6 @@ function RevisionDetail() {
         <div className="max-w-[1440px] mx-auto px-5 flex relative">
           <Button
             text={"Generate Test"}
-            
             className="fixed bottom-10 right-16 max-sm:right-5 max-sm:text-xs"
             Icon={Zap}
             onClick={() => {
@@ -62,7 +61,7 @@ function RevisionDetail() {
           <div className="w-[70%] max-sm:w-full mx-auto p-2">
             {/* <!-- Topic Header --> */}
             <div className="mb-8">
-              <p className="text-lg md:text-4xl font-medium text-slate-900 dark:text-white mb-4">
+              <p className="text-lg md:text-4xl font-medium text-slate-900 mb-4">
                 {revision?.title}
               </p>
               <p className="text-slate-600 dark:text-slate-400 text-sm md:text-lg leading-relaxed">

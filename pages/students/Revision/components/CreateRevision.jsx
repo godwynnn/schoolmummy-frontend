@@ -34,6 +34,7 @@ function CreateRevision({ quota, getRevisions }) {
           label={"What's the topic?"}
           type={"textarea"}
           value={prompt}
+          aiAssist={false}
           onChange={(e) => {
             setPrompt(e);
           }}
@@ -42,7 +43,6 @@ function CreateRevision({ quota, getRevisions }) {
           isLoading={Loading}
           disabled={Loading}
           text={"Generate"}
-          className="w-full"
           type="submit"
         />
       </form>

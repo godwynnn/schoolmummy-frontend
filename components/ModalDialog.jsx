@@ -25,7 +25,7 @@ export default function ModalDialog() {
             fixed top-1/2 left-1/2 z-[1000]
             w-[90%] max-w-3xl
             -translate-x-1/2 -translate-y-1/2
-            rounded-2xl bg-white p-6 shadow-xl
+            rounded-2xl bg-white p-4 shadow-xl
             focus:outline-none
             data-[state=open]:animate-scaleIn
             data-[state=closed]:animate-scaleOut
@@ -39,7 +39,7 @@ export default function ModalDialog() {
             <Dialog.Close asChild>
               <button
                 onClick={handleClose}
-                className="text-gray-400 hover:text-gray-600 transition-colors"
+                className="text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -47,7 +47,7 @@ export default function ModalDialog() {
           </div>
 
           {/* Body */}
-          <div className="max-h-[70vh] overflow-y-auto pt-2 p-2">{content}</div>
+          <div className="max-h-[70vh] overflow-y-auto pt-2">{content}</div>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

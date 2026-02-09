@@ -3,53 +3,72 @@ import Button from "../../../components/Button";
 
 const plans = [
   {
+    name: "Free",
+    price: "0",
+    tier: 0,
+    features: [
+      [
+        "Limited AI-Generated Practice Questions",
+        "Basic AI Answer Explanations",
+        "Limited AI Usage",
+        "Maximum of 50 Students",
+      ],
+    ],
+  },
+  {
     name: "StudentLite",
-    price: "5,000",
+    price: "3,000",
     tier: 1,
     features: [
-      "More AI-Generated Practice Questions",
-      "AI Answer Explanations",
-      "AI Performance summary",
-      "Smart Study Recommendations",
-      "Higher Daily AI Usage Limits",
+      [
+        "AI-Generated Practice Questions",
+        "AI Answer Explanations",
+        "AI Performance summary",
+        "Smart Study tools",
+        "Daily AI Usage Limits",
+      ],
     ],
   },
   {
     name: "BusinessGo",
-    price: "7,000",
+    price: "11,000",
     tier: 2,
     features: [
-      "Everything in StudentLite",
-      "Student Report",
-      "Per School",
-      "Per Campus",
-      "Unlimited No. of Students",
-      "E-Classroom",
-      "Student/Teacher ID cards",
+      [
+        "Everything in StudentLite",
+        "Student Report",
+        "Per School/campus/campus",
+        "Unlimited No. of Students",
+        "E-Classroom",
+        "Student/Teacher ID cards",
+      ],
     ],
   },
   {
     name: "BusinessPlus",
-    price: "15,000",
+    price: "17,000",
     tier: 3,
     features: [
-      "Everything in BusinessGo",
-      "Teachers Attendance Marking",
-      "Online Learning Modules",
-      "Per school",
-      "Per campus",
+      [
+        "Everything in BusinessGo",
+        "Teachers Attendance Marking",
+        "Online Learning Modules",
+        "Per school/campus",
+      ],
     ],
   },
   {
     name: "Premium",
-    price: "25,000",
+    price: "33,000",
     tier: 4,
     features: [
-      "Everything in BusinessPlus",
-      "Computer Based Test",
-      "Student attendance",
-      "Per school",
-      "Per Campus",
+      [
+        "Everything in BusinessPlus",
+        "Computer Based Test",
+        "Students attendance marking",
+        "Access control",
+        "Per school/campus",
+      ],
     ],
   },
 ];

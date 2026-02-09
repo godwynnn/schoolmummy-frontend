@@ -184,10 +184,6 @@ export default function CustomVerticalTab({ title, tools, defaultTab }) {
                   value={value}
                   className={`h-[calc(100vh-6rem)] overflow-y-auto } p-0`}
                 >
-                  <div className="flex flex-wrap gap-4 justify-between  items-center border-b-gray-200 p-2 px-4 border-b">
-                    <p className="text-lg font-semibold">{`${tools.find((tool) => tool.value == activeTab)?.label}`}</p>
-                    {rightContent && <div>{rightContent}</div>}
-                  </div>
                   <div className={`${removePadding ? "p-0" : "p-2"}`}>
                     {content}
                   </div>
