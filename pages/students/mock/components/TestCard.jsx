@@ -11,7 +11,7 @@ export default function TestCard({ test }) {
         {/* <test.icon className="w-8 h-8 text-sky-500" /> */}
         <p className="text-lg font-semibold text-gray-700">
           {test?.title ||
-            test?.prompt.slice(0, 20) ||
+            test?.prompt?.slice(0, 20) ||
             "ID " + test?.id.slice(0, 10)}
         </p>
       </div>
