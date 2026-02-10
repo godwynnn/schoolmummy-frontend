@@ -8,21 +8,21 @@ function RevisionCard({ revision }) {
       <div
         onClick={() => navigate(`/studentarea/revision/${revision?.id}`)}
         key={revision?.id}
-        className="flex cursor-pointer hover:bg-gray-50 flex-col rounded-xl bg-white  
-        w-full max-w-3xl border border-gray-100 overflow-hidden  transition-shadow group p-3 py-2"
+        className="flex cursor-pointer hover:bg-gray-50 flex-col bg-white  
+        w-full border-b border-gray-100 overflow-hidden  transition-shadow group p-3 py-2"
       >
-        <div className="flex flex-col gap-4">
-          <div>
-            <p className="text-[#0d1b1a] text-lg font-normal">
-              {revision?.title}
-            </p>
-
-            {/* <div className="">
-              <span className=" text-gray-900 rounded-full p-1 px-2 text-[10px] bg-gray-100">
+        <div className="">
+          <div className="flex gap-1 justify-between items-center">
+            <p className="font-normal text-black">{revision?.title}</p>
+            <div className="">
+              <span className=" text-gray-700 text-sm">
                 {formatDateTime(revision?.date_time_created)}
               </span>
-            </div> */}
+            </div>
           </div>
+          <p className="text-gray-700 dark:text-gray-400 text-sm">
+            {revision?.introduction?.slice(0, 35)}...
+          </p>
         </div>
       </div>
     </>

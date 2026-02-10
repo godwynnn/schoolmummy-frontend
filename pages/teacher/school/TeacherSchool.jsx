@@ -130,7 +130,7 @@ export default function TeacherSchool() {
         ),
       },
     ],
-    [classProfile, studentProfiles, chatContainerUIWidth]
+    [classProfile, studentProfiles, chatContainerUIWidth],
   );
   // ===============================
   //          RENDER LOGIC
@@ -153,7 +153,7 @@ export default function TeacherSchool() {
   /* ----------------------------- URL Sync ----------------------------- */
   return (
     <CustomVerticalTab
-    defaultTab={'students'}
+      defaultTab={"students"}
       title={`${classProfile?.school_class?.name} ${
         classProfile?.school?.name ? ` - ${classProfile?.school?.name}` : ""
       } ${classProfile?.campus?.name ? ` - ${classProfile?.campus?.name}` : ""}`}

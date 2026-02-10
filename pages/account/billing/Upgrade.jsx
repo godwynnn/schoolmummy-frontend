@@ -23,6 +23,20 @@ function Upgrade() {
 
   const plans = [
     {
+      name: "Free",
+      price: "0",
+      tier: 0,
+      features: [
+        [
+          "Limited AI-Generated Practice Questions",
+          "Basic AI Answer Explanations",
+          "Limited AI Usage",
+          "E-Classrooms",
+          "Maximum of 50 Students",
+        ],
+      ],
+    },
+    {
       name: "StudentLite",
       price: "3,000",
       tier: 1,
@@ -44,29 +58,17 @@ function Upgrade() {
         [
           "Everything in StudentLite",
           "Student Report",
-          "Per School/campus/campus",
           "Unlimited No. of Students",
-          "E-Classroom",
           "Student/Teacher ID cards",
-        ],
-      ],
-    },
-    {
-      name: "BusinessPlus",
-      price: "17,000",
-      tier: 3,
-      features: [
-        [
-          "Everything in BusinessGo",
           "Teachers Attendance Marking",
           "Online Learning Modules",
-          "Per school/campus",
+          "Per School/campus",
         ],
       ],
     },
     {
       name: "Premium",
-      price: "33,000",
+      price: "25,000",
       tier: 4,
       features: [
         [
