@@ -6,6 +6,12 @@ import NotFound from "../../components/NotFound";
 import { submitRequest } from "../../utils/submitRequest";
 import DiscoveryCard from "./components/DiscoveryCard";
 
+import ReactMarkdown from "react-markdown";
+import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
+import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
+import rehypeSanitize from "rehype-sanitize";
+import remarkGfm from "remark-gfm";
+
 export default function Discovery() {
   const { did } = useParams();
   const [discovery, setDiscovery] = useState(null);
@@ -61,20 +67,60 @@ export default function Discovery() {
             <h1 className="text-4xl md:text-6xl font-bold mt-4 italic">
               {discovery.title}
             </h1>
-
-            <p className="text-lg md:text-2xl italic mt-4 opacity-90">
-              {discovery.intro}
-            </p>
           </div>
         </div>
       </div>
 
       {/* ================= CONTENT ================= */}
-      <div className="max-w-5xl mx-auto px-6 py-16">
-        <div
-          className="text-lg leading-relaxed space-y-6"
-          dangerouslySetInnerHTML={{ __html: discovery.content }}
-        />
+      <div className="max-w-5xl mx-auto px-6 ">
+        <div className="flex justify-center">
+          <p className="text-md  italic mt-4 opacity-90 bg-sky-100 max-w-3xl w-full rounded-lg p-4">
+            {discovery.intro}
+          </p>
+        </div>
+        <div className="prose prose-lg max-w-none mt-10">
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            rehypePlugins={[rehypeSanitize]}
+            components={{
+              code({ node, inline, className, children, ...props }) {
+                const match = /language-(\w+)/.exec(className || "");
+
+                return !inline && match ? (
+                  <SyntaxHighlighter
+                    style={oneDark}
+                    language={match[1]}
+                    PreTag="div"
+                    {...props}
+                  >
+                    {String(children).replace(/\n$/, "")}
+                  </SyntaxHighlighter>
+                ) : (
+                  <code className="bg-gray-200 px-1 py-0.5 rounded" {...props}>
+                    {children}
+                  </code>
+                );
+              },
+              h2: ({ children }) => (
+                <h2 className="text-3xl font-bold mt-12 mb-4">{children}</h2>
+              ),
+              h3: ({ children }) => (
+                <h3 className="text-2xl font-semibold mt-8 mb-3">{children}</h3>
+              ),
+              p: ({ children }) => (
+                <p className="leading-relaxed text-gray-800 mb-6">{children}</p>
+              ),
+              ul: ({ children }) => (
+                <ul className="list-disc ml-6 mb-6 space-y-2">{children}</ul>
+              ),
+              ol: ({ children }) => (
+                <ol className="list-decimal ml-6 mb-6 space-y-2">{children}</ol>
+              ),
+            }}
+          >
+            {discovery.content}
+          </ReactMarkdown>
+        </div>
 
         {/* Source */}
         {discovery.source_url && (
