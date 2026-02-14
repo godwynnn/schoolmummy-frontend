@@ -1,118 +1,45 @@
-import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import CircularLoading from "../../components/CircularLoading";
-import { useLoadingContext } from "../../contexts/LoadingContext";
-import { useClassroomContext } from "../../contexts/sms/schools/ClassroomsContext";
-import { useStudentSchoolsContext } from "../../contexts/student/StudentSchoolsContext";
-import { useTeacherSchoolProfilesContext } from "../../contexts/teacher/TeacherSchoolProfilesContext";
-import { useUserContext } from "../../contexts/UserContext";
-import StudentClassroomCard from "../students/components/ClassroomCard";
-import SchoolCard from "../students/components/SchoolCard";
-import ClassroomCard from "../teacher/classroom/components/ClassroomCard";
-import TeacherSchoolCard from "../teacher/components/SchoolCard";
+import { submitRequest } from "../../utils/submitRequest";
+import Discoveries from "../ai/components/Discoveries";
+import SelectInterests from "../ai/components/SelectInterests";
 
-function Dashboard() {
-  const { classrooms } = useClassroomContext();
-  const { setIsLoading } = useLoadingContext();
-
-  const { user } = useUserContext();
-  const { studentSchoolProfiles } = useStudentSchoolsContext();
-  const { teacherSchoolProfiles } = useTeacherSchoolProfilesContext();
-  const navigate = useNavigate();
+export default function Dashboard() {
+  const [isLoading, setIsLoading] = useState(true);
+  const [userInterest, setUserInterest] = useState(null);
 
   useEffect(() => {
-    if (user == null) setIsLoading(() => true);
-    else if (!user) {
-      setIsLoading(() => false);
-      navigate(`/auth/login?next=/dashboard`);
-    } else {
-      setIsLoading(() => false);
-    }
-  }, [user]);
-  // useEffect(()=>{
-  //   getSchools()
-  // },[])
-  document.title = "Dashboard - SchoolMummy";
-  return (
-    <div className="md:p-5 p-3">
-      <div className="">
-        <span className="text-2xl font-semibold">Dashboard</span>
-      </div>
+    fetchUserInterests();
+  }, []);
 
-      <div className="border p-5 mt-10 border-neutral-200 rounded-xl ">
-        <div className=" flex justify-between">
-          <span className="rounded-full p-1 bg-blue-50 px-3 font-medium text-xs">
-            Your Classrooms
-          </span>
-        </div>
-        <div className="mt-10 w-full">
-          {classrooms != null ? (
-            classrooms.length ? (
-              <div className="grid md:grid-cols-2 gap-2">
-                <>
-                  {classrooms
-                    .slice(0, 2)
-                    ?.map((classroom, index) =>
-                      classroom.user.id == user.id ? (
-                        <ClassroomCard
-                          classroom={classroom}
-                          key={classroom.id}
-                        />
-                      ) : (
-                        <StudentClassroomCard
-                          classroom={classroom}
-                          key={classroom.id}
-                        />
-                      ),
-                    )}
-                </>
-              </div>
-            ) : (
-              <div>
-                <p>You have not created nor joined any classroom yet</p>
-              </div>
-            )
-          ) : (
-            <CircularLoading />
-          )}
-        </div>
-      </div>
+  const fetchUserInterests = () => {
+    submitRequest({
+      url: "/ai/interests",
+      method: "GET",
+      onSuccess: (response) => {
+        if (response.status === "success") {
+          setUserInterest(response.data);
+        }
+        setIsLoading(false);
+      },
+      onError: () => {
+        toast.error("Failed to load user interests");
+        setIsLoading(false);
+      },
+    });
+  };
 
-      <div className="border p-5 mt-10 border-neutral-200 rounded-xl ">
-        <div className=" flex justify-between">
-          <span className="rounded-full p-1 bg-blue-50 px-3 font-medium text-xs">
-            Your schools
-          </span>
-        </div>
-        <div className="mt-10 w-full">
-          {teacherSchoolProfiles != null && studentSchoolProfiles != null ? (
-            studentSchoolProfiles.length || teacherSchoolProfiles.length ? (
-              <>
-                <div className="grid md:grid-cols-2  gap-5 mt-10">
-                  {studentSchoolProfiles.map((p, index) => (
-                    <SchoolCard profile={p} key={p?.id} />
-                  ))}
+  if (isLoading) return <CircularLoading />;
 
-                  {teacherSchoolProfiles.slice(0, 2).map((tsp) => (
-                    <TeacherSchoolCard school={tsp.school} key={tsp?.id} />
-                  ))}
-                </div>
-              </>
-            ) : (
-              <div className="mt-5 p-10 rounded-2xl border border-neutral-200 text-center">
-                <p className="text-xs">
-                  You have not been added to any school yet. Check with your
-                  school(s).
-                </p>
-              </div>
-            )
-          ) : (
-            <CircularLoading />
-          )}
-        </div>
-      </div>
-    </div>
+  const shouldShowSelectInterests =
+    !userInterest ||
+    (!userInterest.is_skipped &&
+      (!userInterest.interests || userInterest.interests.length === 0));
+
+  return shouldShowSelectInterests ? (
+    <SelectInterests onCompleted={fetchUserInterests} />
+  ) : (
+    <Discoveries />
   );
 }
-
-export default Dashboard;

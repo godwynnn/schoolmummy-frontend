@@ -21,6 +21,7 @@ import Privacy from "../pages/Privacy";
 import Terms from "../pages/Terms";
 import AccountRoutes from "../routes/AccountRoutes";
 import AdminJobRoutes from "../routes/AdminJobRoute";
+import { AIRoutes } from "../routes/AIRoutes";
 import AuthRoutes from "../routes/AuthRoutes";
 import { BaseRoutes } from "../routes/BaseRoutes";
 import CommunityRoutes from "../routes/CommunityRoutes";
@@ -95,6 +96,7 @@ function App() {
           <Route element={<Authenticator />}>
             <Route element={<MainLayoutWrapper />}>
               {StaffRoutes}
+              {AIRoutes}
               {PaymentRoutes}
               {AccountRoutes}
               {BusinessRoutes}

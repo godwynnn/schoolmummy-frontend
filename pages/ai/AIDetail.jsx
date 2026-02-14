@@ -144,7 +144,6 @@ function AIDetail() {
             loading: false,
             data: res.data,
             type: "chat_message",
-            loading: false,
           }),
         );
       },

@@ -10,16 +10,17 @@ import {
   MessageCircle,
   MessagesSquare,
   School2,
+  Sparkles,
   User2,
   UserStar,
-  Video
+  Video,
 } from "lucide-react";
 
 export const menuItems = (group) => {
   if (group === "main") {
     return [
       // { title: "Learn", icon: BrainCircuit, to: "/" },
-      { title: "Home", icon: Home, to: "/" },
+      { title: "Discover", icon: Sparkles, to: "/discover" },
       { title: "Student area", icon: User2, to: "/studentarea" },
       { title: "Teacher workspace", icon: UserStar, to: "/teacherworkspace" },
       { title: "Parent console", icon: HandHeart, to: "/parentconsole" },

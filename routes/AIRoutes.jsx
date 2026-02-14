@@ -1,15 +1,14 @@
 import { Route } from "react-router-dom";
-import { MainLayoutWrapper } from "../layouts/MainLayoutWrapper";
 import AIChat from "../pages/ai/AIChat";
 import AIDetail from "../pages/ai/AIDetail";
-import ChatHistory from "../pages/ai/components/ChatHistory";
+import Discover from "../pages/ai/Discover";
+import Discovery from "../pages/ai/Discovery";
 
 export const AIRoutes = (
-  <Route
-    path="/"
-    element={<MainLayoutWrapper rightSidebarComponents={<ChatHistory />} />}
-  >
+  <Route path="/">
     <Route index element={<AIChat />} />
+    <Route path="discover" element={<Discover />} />
+    <Route path="d/:did" element={<Discovery />} />
     <Route path="c/:RoomId" element={<AIDetail />} />
   </Route>
 );
