@@ -81,7 +81,7 @@ export default function SelectInterests({ onCompleted, setModalStatus }) {
             <div
               key={key}
               onClick={() => toggleInterest(key)}
-              className={`cursor-pointer px-4 py-2 rounded-full text-sm font-semibold border transition-all flex items-center gap-2 ${
+              className={`cursor-pointer px-2 py-1 rounded-full text-[11px] font-semibold border transition-all flex items-center gap-2 ${
                 isActive
                   ? "bg-gray-700 text-white border-gray-700"
                   : "bg-transparent text-gray-600 border-gray-600 hover:bg-indigo-100"

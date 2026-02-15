@@ -76,10 +76,10 @@ export default function Discoveries({ fetchUserInterests, userInterest }) {
   if (isLoading) return <CircularLoading />;
 
   return (
-    <main className="flex-1 flex flex-col overflow-y-auto custom-scrollbar min-h-screen pt-10 p-5">
+    <main className="flex-1 flex flex-col overflow-y-auto custom-scrollbar min-h-screen pt-10">
       {/* Interest Warning */}
       {needsInterests && (
-        <div className="mb-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg text-sm text-yellow-700">
+        <div className="mb-6 p-4 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-700">
           Add your interests to get better personalized discoveries.
         </div>
       )}
@@ -115,7 +115,7 @@ export default function Discoveries({ fetchUserInterests, userInterest }) {
       {/* End of List */}
       {!nextPage && items.length > 0 && (
         <div className="text-center text-sm text-slate-400 mt-10">
-          You're all caught up.
+          You're all caught up. There will be more tomorrow
         </div>
       )}
     </main>
