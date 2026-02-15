@@ -1,98 +1,79 @@
 export const INTEREST_CATALOG = {
-  // ======================
-  // STEM
-  // ======================
-  science: {
-    label: "Science & Discovery",
-  },
+  // # ================= STEM =================
+  science: { label: "Science" },
+  physics: { label: "Physics" },
+  chemistry: { label: "Chemistry" },
+  biology: { label: "Biology" },
+  astronomy: { label: "Astronomy" },
+  ecology: { label: "Ecology" },
+  technology: { label: "Technology" },
+  programming: { label: "Programming" },
+  robotics: { label: "Robotics" },
+  engineering: { label: "Engineering" },
+  mathematics: { label: "Mathematics" },
+  statistics: { label: "Statistics" },
+  logic: { label: "Logic" },
 
-  technology: {
-    label: "Technology",
-  },
+  // # ================= HUMANITIES =================
+  history: { label: "History" },
+  geography: { label: "Geography" },
+  civics: { label: "Civics" },
+  politics: { label: "Politics" },
+  philosophy: { label: "Philosophy" },
+  anthropology: { label: "Anthropology" },
+  archaeology: { label: "Archaeology" },
 
-  engineering: {
-    label: "Engineering & Inventions",
-  },
+  // # ================= LANGUAGE =================
+  language: { label: "Language" },
+  grammar: { label: "Grammar" },
+  writing: { label: "Writing" },
+  literature: { label: "Literature" },
+  poetry: { label: "Poetry" },
+  communication: { label: "Communication" },
 
-  mathematics: {
-    label: "Mathematics",
-  },
+  // # ================= ARTS =================
+  art: { label: "Art" },
+  drawing: { label: "Drawing" },
+  painting: { label: "Painting" },
+  design: { label: "Design" },
+  music: { label: "Music" },
+  theatre: { label: "Theatre" },
+  dance: { label: "Dance" },
+  photography: { label: "Photography" },
+  film: { label: "Film" },
 
-  // ======================
-  // HUMANITIES
-  // ======================
-  history: {
-    label: "History",
-  },
+  // # ================= HEALTH =================
+  health: { label: "Health" },
+  fitness: { label: "Fitness" },
+  nutrition: { label: "Nutrition" },
+  wellness: { label: "Wellness" },
+  psychology: { label: "Psychology" },
+  mindfulness: { label: "Mindfulness" },
 
-  geography: {
-    label: "Geography & Earth",
-  },
+  // # ================= LIFE =================
+  leadership: { label: "Leadership" },
+  productivity: { label: "Productivity" },
+  finance: { label: "Finance" },
+  entrepreneurship: { label: "Entrepreneurship" },
+  ethics: { label: "Ethics" },
 
-  civics: {
-    label: "Civics & Society",
-  },
+  // # ================= RECREATION =================
+  sports: { label: "Sports" },
+  football: { label: "Football" },
+  basketball: { label: "Basketball" },
+  athletics: { label: "Athletics" },
+  games: { label: "Games" },
+  puzzles: { label: "Puzzles" },
+  chess: { label: "Chess" },
 
-  // ======================
-  // CULTURE & LANGUAGES
-  // ======================
-  languages: {
-    label: "Languages",
-  },
+  // # ================= ENVIRONMENT =================
+  environment: { label: "Environment" },
+  climate: { label: "Climate" },
+  conservation: { label: "Conservation" },
+  sustainability: { label: "Sustainability" },
 
-  culture: {
-    label: "Culture & Traditions",
-  },
-
-  // ======================
-  // ARTS & CREATIVITY
-  // ======================
-  arts: {
-    label: "Arts & Creativity",
-  },
-
-  music: {
-    label: "Music",
-  },
-
-  literature: {
-    label: "Books & Stories",
-  },
-
-  // ======================
-  // HEALTH & LIFE SKILLS
-  // ======================
-  health: {
-    label: "Health & Wellness",
-  },
-
-  life_skills: {
-    label: "Life Skills",
-  },
-
-  financial_literacy: {
-    label: "Money & Financial Skills",
-  },
-
-  // ======================
-  // SPORTS & RECREATION
-  // ======================
-  sports: {
-    label: "Sports & Fitness",
-  },
-
-  games: {
-    label: "Games & Puzzles",
-  },
-
-  // ======================
-  // ENVIRONMENT & FUTURE
-  // ======================
-  environment: {
-    label: "Environment & Sustainability",
-  },
-
-  future_careers: {
-    label: "Careers & the Future",
-  },
+  // # ================= FUTURE =================
+  careers: { label: "Careers" },
+  innovation: { label: "Innovation" },
+  space: { label: "Space" },
 };
