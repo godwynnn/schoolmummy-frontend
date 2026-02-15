@@ -24,8 +24,9 @@ const MakePayment = () => {
       method: "GET",
       setIsLoading,
       onSuccess: (response) => {
-        if (response.status === "success") {
-          setInvoice(response.invoice);
+        // console.log(response)
+        if (response?.status === "success") {
+          setInvoice(response?.invoice);
         } else {
           setInvoice(false);
           toast.error("Unable to fetch invoice details.", "error");
@@ -55,18 +56,18 @@ const MakePayment = () => {
             <>
               <div className="text-center mb-4">
                 <p className="text-gray-700">
-                  Amount: <b>{invoice.amount}</b>
+                  Amount: <b>{invoice?.amount}</b>
                 </p>
                 <p className="text-gray-600 text-sm">Purpose:</p>
-                <p className="break-all text-sm">{invoice.purpose}</p>
+                <p className="break-all text-sm">{invoice?.purpose}</p>
               </div>
 
               {invoice.payment?.status !== "success" && (
                 <PaymentOptions
                   isLoading={isLoading}
                   user={user}
-                  amount={invoice.amount}
-                  reference={invoice.id}
+                  amount={invoice?.amount}
+                  reference={invoice?.id}
                   reloadInvoice={fetchInvoiceData} // 🔁 refreshes after payment verification
                 />
               )}
