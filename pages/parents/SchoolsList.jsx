@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
 import CircularLoading from "../../components/CircularLoading";
 import { submitRequest } from "../../utils/submitRequest";
+import ClosestSchoolsModal from "../general/components/ClosestSchoolsModal";
 import GeneralNavbar from "../landing/components/GeneralNavbar";
 import SchoolsCard from "./components/SchoolsCard";
 
@@ -15,7 +16,7 @@ function SchoolsList() {
   const Entries = 6;
   const [offset, setOffset] = useState(Entries);
   const [Query, setQuery] = useState();
-
+  document.title = "Find Schools - SchoolMummy";
   useEffect(() => {
     setLoading(true);
     submitRequest({
@@ -174,7 +175,7 @@ function SchoolsList() {
             ""
           )}
 
-          {/* <!-- Load More --> */}
+          <ClosestSchoolsModal />
           <div className="mt-16 text-center">
             {/* <button className="px-10 py-4 bg-white :bg-white border-2 border-sky-500 hover:border-sky-700 text-sky-500 font-bold rounded-xl transition-all shadow-lg shadow-gray-200/50 :shadow-none inline-flex items-center gap-3">
                             Load More Schools
