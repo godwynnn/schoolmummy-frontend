@@ -28,6 +28,8 @@ import Student from "../pages/teacher/school/Student";
 import TeacherSchool from "../pages/teacher/school/TeacherSchool";
 import TeacherMain from "../pages/teacher/TeacherMain";
 import TeacherClassroomRoutes from "./TeacherClassroomRoutes";
+import AllTeachers from "../pages/teacher/AllTeachers";
+import TeacherDetail from "../pages/teacher/TeacherDetail";
 
 export default (
   <>
@@ -95,6 +97,12 @@ export default (
       <Route path="classroom/chat" element={<Chat />} />
 
       <Route path="*" element={<PageNotFound />} />
+    </Route>
+
+    <Route path="/tutors">
+        <Route index element={<AllTeachers/>}/>
+        <Route path=":tuid" element={<TeacherDetail/>}/>
+
     </Route>
   </>
 );
