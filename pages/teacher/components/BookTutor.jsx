@@ -6,6 +6,7 @@ import { SendHorizonal } from 'lucide-react'
 import { duration } from '@mui/material'
 import { submitRequest } from '../../../utils/submitRequest'
 import { useParams } from 'react-router-dom'
+import toastMessage from '../../../utils/toast'
 
 function BookTutor({ tutor }) {
     const [BookingData, setBookingData] = useState({
@@ -26,7 +27,10 @@ function BookTutor({ tutor }) {
             method:'POST',
             data:BookingData,
             onSuccess:(res)=>{
-                console.log(res)
+                toastMessage('success','Request sent successfully')
+            },
+            onError:(res)=>{
+                toastMessage('error',res?.message)
             }
         })
 
