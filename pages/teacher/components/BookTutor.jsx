@@ -1,13 +1,39 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import CustomSelect from '../../../components/CustomSelect'
 import Input from '../../../components/Input'
 import Button from '../../../components/Button'
 import { SendHorizonal } from 'lucide-react'
+import { duration } from '@mui/material'
+import { submitRequest } from '../../../utils/submitRequest'
+import { useParams } from 'react-router-dom'
 
 function BookTutor({ tutor }) {
+    const [BookingData, setBookingData] = useState({
+        'hourly_rate': tutor?.hourly_rate,
+        // 'amount':0,
+        'students': null,
+        'duration': 1,
+        'teacher':tutor?.user?.id,
+
+
+    })
+
+    const handleSubmit=(e)=>{
+        
+        e.preventDefault()
+        submitRequest({
+            url:'/teacher/service',
+            method:'POST',
+            data:BookingData,
+            onSuccess:(res)=>{
+                console.log(res)
+            }
+        })
+
+    }
     return (
         <>
-            <div className="bg-white dark:bg-card-dark rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden p-6">
+            <form onSubmit={handleSubmit} className="bg-white dark:bg-card-dark rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden p-6">
                 <div className="flex items-end justify-between mb-6">
                     <div>
                         <p className="text-slate-500 dark:text-slate-400 text-sm font-medium">Hourly Rate</p>
@@ -25,12 +51,18 @@ function BookTutor({ tutor }) {
                         <label className="block text-sm font-bold mb-1.5 text-slate-700 dark:text-slate-300">Hire for which child?</label>
                         <div className="relative">
                             <CustomSelect
-                                multiple
-                                options={tutor?.children.map((val) => ({
+
+                                multiple={true}
+                                options={tutor?.children?.map((val) => ({
                                     title: `${val?.child?.first_name} ${val?.child?.last_name}`,
                                     value: val?.child?.id,
                                 }))}
                                 label="Select Children(Child)"
+
+                                onChange={(res) => (
+                                    setBookingData((prev) => ({ ...prev, students: res }))
+                                )}
+                                value={BookingData.students}
 
                             />
                         </div>
@@ -40,6 +72,14 @@ function BookTutor({ tutor }) {
                         <div className="relative">
                             <Input
                                 type={'number'}
+                                value={Number(BookingData?.duration)}
+                                onChange={(e) =>{ 
+                                    const value = Math.max(1, Number(e));
+                                    setBookingData((prev) => ({
+                                    ...prev, hourly_rate: value * tutor?.hourly_rate,
+                                    duration: value
+                                }))}}
+
                                 className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 focus:ring-primary focus:border-primary text-sm"
                             />
                         </div>
@@ -51,6 +91,7 @@ function BookTutor({ tutor }) {
                         <div className="relative">
                             <Input
                                 disabled={true}
+                                value={BookingData?.hourly_rate}
                                 className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 focus:ring-primary focus:border-primary text-sm"
                             />
                         </div>
@@ -64,7 +105,7 @@ function BookTutor({ tutor }) {
                 />
 
 
-            </div>
+            </form>
         </>
     )
 }

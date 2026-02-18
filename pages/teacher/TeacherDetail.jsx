@@ -8,23 +8,25 @@ import Button from '../../components/Button'
 import BookTutor from './components/BookTutor'
 
 function TeacherDetail() {
-    const {tuid}=useParams()
-    const [tutor,setTutor]=useState()
+    const { tuid } = useParams()
+    const [tutor, setTutor] = useState()
+    
     const { setModalStatus } = useModalContext();
 
-    useEffect(()=>{
+    useEffect(() => {
         submitRequest({
-            url:`/teacher/find/${tuid}`,
-            method:'GET',
-            onSuccess:(res)=>{
-                
+            url: `/teacher/find/${tuid}`,
+            method: 'GET',
+            onSuccess: (res) => {
+
                 setTutor(res?.data)
+                // setBookingData((prev) => ({ ...prev, hourly_rate: res?.data?.hourly_rate }))
             },
-            onError:(res)=>{
-                toastMessage('error',res?.message)
+            onError: (res) => {
+                toastMessage('error', res?.message)
             }
         })
-    },[])
+    }, [])
     return (
         <>
             <main className="max-w-7xl mx-auto px-4 py-8">
@@ -38,7 +40,7 @@ function TeacherDetail() {
                                     <img className="w-full h-full object-cover" data-alt="Professional tutor portrait of Sarah Jenkins" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9hlxi7plGIPUwbrhdKp7FL7KdU_lMQGN4jEyKLg7O9-txqRgVaaquHx093pEHtMU-ajTUmpzfPwK2ewzJ-JBmPZGk-hP-LbPUNQRDAQ7b47qsQ4MNBgIA7rDx9E9uJPZKWPno5vLvrshVz-N3EPBkEudbbc6pf1R7l-boBuh3aU3XgZ9PJMD-mP7dDG9n-k4V8dol0WLtMb61UDZ7rQck7920cER_zZFgHTu28TxDPK4Mhuczbn1X8uhjpSUBInIB01pooBgqW_g" />
                                 </div>
                                 <div className="absolute -bottom-2 -right-2 bg-green-500 text-white p-1 rounded-4xl border-4 border-white dark:border-card-dark flex items-center justify-center shadow-md">
-                                    <span className="material-symbols-outlined text-sm"><Check/></span>
+                                    <span className="material-symbols-outlined text-sm"><Check /></span>
                                 </div>
                             </div>
                             <div className="pb-2">
@@ -49,12 +51,12 @@ function TeacherDetail() {
                                 <p className="text-slate-500 dark:text-slate-400 text-lg font-medium">Expert GCSE Maths &amp; Physics Tutor</p>
                                 <div className="flex items-center justify-center sm:justify-start gap-4 mt-2">
                                     <div className="flex items-center gap-1 text-primary">
-                                        <span className="material-symbols-outlined text-base fill-current"><Star/></span>
+                                        <span className="material-symbols-outlined text-base fill-current"><Star /></span>
                                         <span className="font-bold">4.9</span>
                                         <span className="text-slate-400 dark:text-slate-500 font-normal text-sm">(124 reviews)</span>
                                     </div>
                                     <div className="flex items-center gap-1 text-slate-500 dark:text-slate-400">
-                                        <span className="material-symbols-outlined text-base"><History/></span>
+                                        <span className="material-symbols-outlined text-base"><History /></span>
                                         <span className="text-sm">540+ Lessons Taught</span>
                                     </div>
                                 </div>
@@ -84,16 +86,16 @@ function TeacherDetail() {
                         {/* <!-- About Me --> */}
                         <section className="bg-white dark:bg-card-dark rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800" id="about">
                             <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                                <span className="material-symbols-outlined text-primary"><UserRoundSearchIcon/></span>
+                                <span className="material-symbols-outlined text-primary"><UserRoundSearchIcon /></span>
                                 About Me
                             </h3>
                             <div className="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-400 space-y-4">
                                 <p>{tutor?.about}</p>
-                                
+
                             </div>
                         </section>
                         {/* <!-- Education & Qualifications --> */}
-                        
+
 
 
 
@@ -102,7 +104,7 @@ function TeacherDetail() {
                         {/* <!-- Subjects Taught --> */}
                         <section className="bg-white dark:bg-card-dark rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800" id="subjects">
                             <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
-                                <span className="material-symbols-outlined text-primary"><Book/></span>
+                                <span className="material-symbols-outlined text-primary"><Book /></span>
                                 Subjects Taught
                             </h3>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -130,14 +132,14 @@ function TeacherDetail() {
                                 </div>
                             </div>
                         </section>
-                       
+
 
 
                         {/* <!-- Reviews --> */}
                         <section className="bg-white dark:bg-card-dark rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800" id="reviews">
                             <div className="flex items-center justify-between mb-8">
                                 <h3 className="text-xl font-bold flex items-center gap-2">
-                                    <span className="material-symbols-outlined text-primary"><MessageCircle/></span>
+                                    <span className="material-symbols-outlined text-primary"><MessageCircle /></span>
                                     Parent Reviews
                                 </h3>
                                 <button className="text-sm font-bold text-primary hover:underline">See All Reviews</button>
@@ -201,17 +203,20 @@ function TeacherDetail() {
                                         <span className="bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-xs font-bold px-2 py-1 rounded">ACTIVE NOW</span>
                                     </div> */}
                                 </div>
-                                
+
                                 <Button
-                                 className="w-full bg-teal-500 h-16 text-md text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 mb-4"
-                                 text={`Hire ${tutor?.user?.first_name} for your child`}
-                                 onClick={()=>setModalStatus({
-                                    isOpen:true,
-                                    title:'Hire Tutor',
-                                    content:<BookTutor tutor={tutor}/>
-                                 })}
+                                    className="w-full bg-teal-500 h-16 text-md text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 mb-4"
+                                    text={`Hire ${tutor?.user?.first_name} for your child`}
+                                    onClick={() => setModalStatus({
+                                        isOpen: true,
+                                        title: 'Hire Tutor',
+                                        content: <BookTutor tutor={tutor}
+                                            // BookingData={BookingData}
+                                            // setBookingData={setBookingData} 
+                                            />
+                                    })}
                                 />
-                                
+
                                 <p className="text-[11px] text-center text-slate-400 dark:text-slate-500 px-4">
                                     You won't be charged yet. We'll send a booking request to {tutor?.user?.first_name} first.
                                 </p>
@@ -219,7 +224,7 @@ function TeacherDetail() {
 
 
                             {/* <!-- Trust Signals Card --> */}
-                          
+
 
 
 
