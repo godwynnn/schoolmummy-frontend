@@ -40,7 +40,7 @@ export default function Dashboard({ user, setModalStatus, setChildren }) {
   const quickActions = [
     {
       title: "Find Tutor",
-      to: "#",
+      to: "/tutors",
       Icon: GraduationCap,
       color: "orange",
     },

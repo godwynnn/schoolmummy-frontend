@@ -108,6 +108,7 @@ function Contracts() {
                             <button className="px-4 py-1.5 text-xs font-bold text-neutral-500 hover:text-neutral-800">Active Contracts</button>
                         </div> */}
                         {/* <div className="h-8 w-px bg-neutral-200 mx-2"></div> */}
+                        
                         <div className="flex flex-1 items-center gap-4">
                             {/* <div className="relative flex-1 max-w-sm">
                                 <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 text-lg"><Search /></span>
