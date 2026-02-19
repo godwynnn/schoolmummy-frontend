@@ -79,22 +79,22 @@ function Contracts() {
                     {/* <!-- Header & Stats --> */}
                     <div className="mb-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
                         <div>
-                            <h1 className="text-3xl font-black tracking-tight text-neutral-800">Booking Requests &amp; Contracts</h1>
+                            <h1 className="text-2xl font-black tracking-tight text-neutral-600">Booking Requests &amp; Contracts</h1>
                             <p className="mt-1 text-neutral-500">Efficiently manage your student engagements and pending session requests.</p>
                         </div>
                         <div className="flex gap-3">
-                            <div className="flex flex-col rounded-lg border border-neutral-200 bg-white px-5 py-3 shadow-sm min-w-[140px]">
+                            {/* <div className="flex flex-col rounded-lg border border-neutral-200 bg-white px-5 py-3 shadow-sm min-w-[140px]">
                                 <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400">Total Active</span>
                                 <div className="mt-1 flex items-baseline gap-2">
                                     <span className="text-2xl font-bold text-neutral-800">12</span>
                                     <span className="text-xs font-medium text-primary">+2%</span>
                                 </div>
-                            </div>
+                            </div> */}
                             <div className="flex flex-col rounded-lg border border-neutral-200 bg-white px-5 py-3 shadow-sm min-w-[140px]">
                                 <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400">Pending</span>
                                 <div className="mt-1 flex items-baseline gap-2">
                                     <span className="text-2xl font-bold text-neutral-800">05</span>
-                                    <span className="text-xs font-medium text-primary">+15%</span>
+                                    {/* <span className="text-xs font-medium text-primary">+15%</span> */}
                                 </div>
                             </div>
 
@@ -102,12 +102,12 @@ function Contracts() {
                     </div>
                     {/* <!-- Filters --> */}
                     <div className="mb-6 flex flex-wrap items-center gap-4 border-b border-neutral-100 pb-4">
-                        <div className="flex items-center gap-1 rounded-lg bg-neutral-100 p-1">
+                        {/* <div className="flex items-center gap-1 rounded-lg bg-neutral-100 p-1">
                             <button className="rounded-md bg-white px-4 py-1.5 text-xs font-bold shadow-sm text-neutral-800">All Bookings</button>
                             <button className="px-4 py-1.5 text-xs font-bold text-neutral-500 hover:text-neutral-800">Requests</button>
                             <button className="px-4 py-1.5 text-xs font-bold text-neutral-500 hover:text-neutral-800">Active Contracts</button>
-                        </div>
-                        <div className="h-8 w-px bg-neutral-200 mx-2"></div>
+                        </div> */}
+                        {/* <div className="h-8 w-px bg-neutral-200 mx-2"></div> */}
                         <div className="flex flex-1 items-center gap-4">
                             {/* <div className="relative flex-1 max-w-sm">
                                 <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 text-lg"><Search /></span>
