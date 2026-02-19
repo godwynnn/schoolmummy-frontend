@@ -7,6 +7,7 @@ import { duration } from '@mui/material'
 import { submitRequest } from '../../../utils/submitRequest'
 import { useParams } from 'react-router-dom'
 import toastMessage from '../../../utils/toast'
+import CircularLoading from '../../../components/CircularLoading'
 
 function BookTutor({ tutor }) {
     const [BookingData, setBookingData] = useState({
@@ -14,23 +15,26 @@ function BookTutor({ tutor }) {
         // 'amount':0,
         'students': null,
         'duration': 1,
-        'teacher':tutor?.user?.id,
+        'teacher': tutor?.user?.id,
 
 
     })
+    const [Loading, setLoading] = useState(false)
 
-    const handleSubmit=(e)=>{
-        
+    const handleSubmit = (e) => {
+        setLoading(true)
         e.preventDefault()
         submitRequest({
-            url:'/teacher/service',
-            method:'POST',
-            data:BookingData,
-            onSuccess:(res)=>{
-                toastMessage('success','Request sent successfully')
+            url: '/teacher/service',
+            method: 'POST',
+            data: BookingData,
+            onSuccess: (res) => {
+                toastMessage('success', 'Request sent successfully')
+                setLoading(false)
             },
-            onError:(res)=>{
-                toastMessage('error',res?.message)
+            onError: (res) => {
+                toastMessage('error', res?.message)
+                setLoading(false)
             }
         })
 
@@ -77,12 +81,13 @@ function BookTutor({ tutor }) {
                             <Input
                                 type={'number'}
                                 value={Number(BookingData?.duration)}
-                                onChange={(e) =>{ 
+                                onChange={(e) => {
                                     const value = Math.max(1, Number(e));
                                     setBookingData((prev) => ({
-                                    ...prev, hourly_rate: value * tutor?.hourly_rate,
-                                    duration: value
-                                }))}}
+                                        ...prev, hourly_rate: value * tutor?.hourly_rate,
+                                        duration: value
+                                    }))
+                                }}
 
                                 className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 focus:ring-primary focus:border-primary text-sm"
                             />
@@ -101,12 +106,18 @@ function BookTutor({ tutor }) {
                         </div>
                     </div>
                 </div>
-                <Button
-                    className="w-full bg-teal-600 text-white font-bold py-4 rounded-xl h-16 shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 mb-4"
-                    text={'Send Request'}
-                    Icon={SendHorizonal}
+                {!Loading ?
+                    <Button
+                        className="w-full bg-teal-600 text-white font-bold py-4 rounded-xl h-16 shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 mb-4"
+                        text={'Send Request'}
+                        Icon={SendHorizonal}
 
-                />
+                    />
+                    :
+                    <CircularLoading />
+
+                }
+
 
 
             </form>
