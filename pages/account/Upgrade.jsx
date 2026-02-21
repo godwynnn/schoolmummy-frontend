@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import useResizeObserver from "use-resize-observer";
+import Button from "../../components/Button";
 import Plan from "../../components/Plan";
 import { useLoadingContext } from "../../contexts/LoadingContext";
 import { usePlanContext } from "../../contexts/PlanContext";
 import { POST } from "../../utils/request";
-import useResizeObserver from "use-resize-observer";
-import Button from "../../components/Button";
 import toastMessage from "../../utils/toast";
 
 function Upgrade() {
@@ -19,7 +19,7 @@ function Upgrade() {
   const plans = [
     {
       name: "Basic",
-      price: "4,000",
+      price: "7,000",
       features: [
         [
           "Upload reports",
@@ -27,14 +27,15 @@ function Upgrade() {
           "Add Unlimited Campuses",
           "Report Checking",
           "Unlimited No. of Students",
-          "Report Checking with PIN",
+          "E-Classroom",
+          "Job Market"
         ],
-        ["Attendance Marking", "Accept Admission", "Job Market", "E-Classroom"],
+        ["Attendance Marking", "Accept Admission", , ],
       ],
     },
     {
       name: "Premium",
-      price: "6,000",
+      price: "11,000",
       features: [
         [
           "Upload reports",
@@ -42,11 +43,8 @@ function Upgrade() {
           "Add Unlimited No. of Campuses",
           "Report Checking",
           "Unlimited No. of Students",
-          "Report Checking with PIN",
           "Attendance Marking",
           "Accept Admission",
-          "Job Market",
-          "E-Classroom",
         ],
         [],
       ],

@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import useResizeObserver from "use-resize-observer";
+import Button from "../../../components/Button";
 import Plan from "../../../components/Plan";
 import { useLoadingContext } from "../../../contexts/LoadingContext";
 import { usePlanContext } from "../../../contexts/PlanContext";
 import { POST } from "../../../utils/request";
-import useResizeObserver from "use-resize-observer";
-import Button from "../../../components/Button";
 import toastMessage from "../../../utils/toast";
 
 function Upgrade() {
@@ -19,34 +19,31 @@ function Upgrade() {
   const plans = [
     {
       name: "Basic",
-      price: "4,000",
-      features: [
-        [
-          "Upload reports",
-          "Add 1 School",
-          "Add Unlimited Campuses",
-          "Report Checking",
-          "Unlimited No. of Students",
-          "Report Checking with PIN",
-        ],
-        ["Attendance Marking", "Accept Admission", "Job Market", "E-Classroom"],
-      ],
-    },
-    {
-      name: "Premium",
       price: "6,000",
       features: [
         [
           "Upload reports",
-          "Add Unlimited No. of Schools",
-          "Add Unlimited No. of Campuses",
+          "Add 1 School",
+          "Add Unlimited Campuses (branches)",
           "Report Checking",
           "Unlimited No. of Students",
-          "Report Checking with PIN",
-          "Attendance Marking",
-          "Accept Admission",
-          "Job Market",
           "E-Classroom",
+          'Student/Teacher ID cards'
+          
+        ],
+        // ["Attendance Marking", "Accept Admission", ],
+      ],
+    },
+    {
+      name: "Premium",
+      price: "9,000",
+      features: [
+        [
+          "Everthing in Basic plan",
+          "Add Unlimited No. of Schools",
+          "Attendance Marking",
+          "Access to Job Market"
+          // "Accept Admission",
         ],
         [],
       ],
@@ -62,9 +59,9 @@ function Upgrade() {
       } else {
         setSelected(
           () =>
-            plans.filter(
+            plans.find(
               (plan) => plan.name.toLowerCase() == planQueryName.toLowerCase()
-            )[0] || plans[1]
+            ) || plans[1]
         );
       }
     }
