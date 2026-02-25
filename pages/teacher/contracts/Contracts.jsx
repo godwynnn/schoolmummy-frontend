@@ -30,7 +30,7 @@ const status = [
 function Contracts() {
     const [contracts, setContracts] = useState()
     const [contractStatus, setContractStatus] = useState('all')
-    const [statusLoading,setStatusLoading]=useState(false)
+    const [statusLoading, setStatusLoading] = useState(false)
 
     useEffect(() => {
         submitRequest({
@@ -51,17 +51,17 @@ function Contracts() {
         submitRequest({
             url: `/teacher/service/status/${contractId}`,
             method: 'PUT',
-            data: {"service_status": val},
+            data: { "service_status": val },
             onSuccess: (res) => {
                 setContracts((prev) =>
                     prev.map((contract) => (contract?.id === contractId ? res?.data : contract)),
                 );
-                toastMessage('success','status Updated')
+                toastMessage('success', 'status Updated')
                 setStatusLoading(false)
-                
+
             },
-            onError:()=>{
-                toastMessage('error',res?.message)
+            onError: () => {
+                toastMessage('error', res?.message)
                 setStatusLoading(false)
             }
         })
@@ -108,7 +108,7 @@ function Contracts() {
                             <button className="px-4 py-1.5 text-xs font-bold text-neutral-500 hover:text-neutral-800">Active Contracts</button>
                         </div> */}
                         {/* <div className="h-8 w-px bg-neutral-200 mx-2"></div> */}
-                        
+
                         <div className="flex flex-1 items-center gap-4">
                             {/* <div className="relative flex-1 max-w-sm">
                                 <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 text-lg"><Search /></span>
@@ -138,6 +138,7 @@ function Contracts() {
                                     <th className="px-4 py-3 font-semibold text-neutral-500 uppercase tracking-wider text-[11px]">Request Date</th>
                                     {/* <th className="px-4 py-3 font-semibold text-neutral-500 uppercase tracking-wider text-[11px]">Session Type</th> */}
                                     <th className="px-4 py-3 font-semibold text-neutral-500 uppercase tracking-wider text-[11px]">Hourly Rate</th>
+                                    <th className="px-4 py-3 font-semibold text-neutral-500 uppercase tracking-wider text-[11px]">Total Amount</th>
                                     <th className="px-4 py-3 font-semibold text-neutral-500 uppercase tracking-wider text-[11px]">Status</th>
                                     <th className="px-6 py-3 font-semibold text-neutral-500 uppercase tracking-wider text-[11px] text-right">Actions</th>
                                 </tr>
@@ -149,40 +150,13 @@ function Contracts() {
                                         contract?.status === 'pending' || contract?.status === 'rejected'
                                             ? status.filter(s => ['Accept', 'Reject'].includes(s.title))
                                             : status.filter(s => ['Cancel', 'Complete'].includes(s.title));
-                                    return (
-                                        <tr className="hover:bg-neutral-50/50 transition-colors group">
-                                            <td className="px-6">
-                                                <div className="flex items-center gap-3">
-                                                    <div className="h-8 w-8 rounded-full bg-neutral-200 flex items-center justify-center font-bold text-xs text-neutral-500">AT</div>
-                                                    <span className="font-medium text-neutral-800">{contract?.child?.first_name} {contract?.child?.last_name}</span>
-                                                </div>
-                                            </td>
-                                            {/* <td className="px-4 text-neutral-600">Advanced Mathematics</td> */}
-                                            <td className="px-4 text-neutral-500">{formatDateTime(contract?.date_time_created)}</td>
-                                            {/* <td className="px-4">
-                                        <div className="flex items-center gap-1.5 text-neutral-600">
-                                            <span className="material-symbols-outlined text-[18px]"><Globe/></span>
-                                            <span>Online</span>
-                                        </div>
-                                    </td> */}
-                                            <td className="px-4 font-medium text-neutral-800">N{contract?.proposed_rate}/hr</td>
-                                            <td className="px-4">
-                                                <span className="status-badge-pending px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase">{contract?.status}</span>
-                                            </td>
-                                            <td className="px-0 relative">
-                                                <div className="flex justify-end-safe relative">
-
-                                                    <ContractCard
+                                    
+                                             return (<ContractCard
                                                         handleStatusUpdate={handleStatusUpdate}
                                                         filteredStatus={filteredStatus}
                                                         contract={contract}
                                                         statusLoading={statusLoading}
-                                                        />
-
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    )
+                                                    /> )
                                 })}
 
 

@@ -12,7 +12,7 @@ import CircularLoading from '../../../components/CircularLoading'
 function BookTutor({ tutor }) {
     const [BookingData, setBookingData] = useState({
         'hourly_rate': tutor?.hourly_rate,
-        // 'amount':0,
+        'amount': tutor?.hourly_rate,
         'students': null,
         'duration': 1,
         'teacher': tutor?.user?.id,
@@ -84,7 +84,7 @@ function BookTutor({ tutor }) {
                                 onChange={(e) => {
                                     const value = Math.max(1, Number(e));
                                     setBookingData((prev) => ({
-                                        ...prev, hourly_rate: value * tutor?.hourly_rate,
+                                        ...prev, amount: value * tutor?.hourly_rate,
                                         duration: value
                                     }))
                                 }}
@@ -100,7 +100,7 @@ function BookTutor({ tutor }) {
                         <div className="relative">
                             <Input
                                 disabled={true}
-                                value={BookingData?.hourly_rate}
+                                value={BookingData?.amount}
                                 className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 focus:ring-primary focus:border-primary text-sm"
                             />
                         </div>
