@@ -2,7 +2,7 @@ import {
   ChartColumn,
   School2,
   Users2,Banknote,
-  Wallet
+  Wallet,BriefcaseBusiness
 } from "lucide-react";
 import { useMemo } from "react";
 import CustomVerticalTab from "../../components/CustomVerticalTab";
@@ -10,6 +10,7 @@ import Classrooms from "./classroom/Classrooms";
 import Dashboard from "./Dashboard";
 import Schools from "./school/Schools";
 import EarningsDashboard from "./earnings/components/EarningsDashboard";
+import Contracts from "./contracts/Contracts";
 
 export default function TeacherMain() {
   /* ----------------------------- Tabs Config ----------------------------- */
@@ -35,9 +36,15 @@ export default function TeacherMain() {
       },
       {
         label: "Earnings",
-        value: "Earnings",
+        value: "earnings",
         icon: Wallet,
         content: <EarningsDashboard />,
+      },
+      {
+        label: "Contracts",
+        value: "contracts",
+        icon: BriefcaseBusiness,
+        content: <Contracts/>,
       },
     ],
     []

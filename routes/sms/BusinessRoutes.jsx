@@ -56,6 +56,7 @@ import Teacher from "../../pages/sms/Teacher";
 import { TestTypes } from "../../pages/sms/TestTypes";
 import UploadCampusPhoto from "../../pages/sms/UploadCampusPhoto";
 import UploadSchoolLogo from "../../pages/sms/UploadSchoolLogo";
+import ContractManagement from "../../pages/teacher/contracts/ContractManagement";
 
 export default (
   <>
@@ -182,9 +183,10 @@ export default (
         {/* Competition */}
         <Route path="competition" element={<CompetitionComingSoon />} />
       </Route>
-
+      <Route path="contract/:cid" element={<ContractManagement/>} />
       {/* Catch-all */}
       <Route path="*" element={<PageNotFound />} />
+
     </Route>
   </>
 );
