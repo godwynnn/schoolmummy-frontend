@@ -2,8 +2,7 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import CircularLoading from "../../components/CircularLoading";
 import { submitRequest } from "../../utils/submitRequest";
-import Discoveries from "../ai/components/Discoveries";
-import SelectInterests from "../ai/components/SelectInterests";
+import Discover from "../ai/Discover";
 
 export default function Dashboard() {
   const [isLoading, setIsLoading] = useState(true);
@@ -32,14 +31,5 @@ export default function Dashboard() {
 
   if (isLoading) return <CircularLoading />;
 
-  const shouldShowSelectInterests =
-    !userInterest ||
-    (!userInterest.is_skipped &&
-      (!userInterest.interests || userInterest.interests.length === 0));
-
-  return shouldShowSelectInterests ? (
-    <SelectInterests onCompleted={fetchUserInterests} />
-  ) : (
-    <Discoveries />
-  );
+  return <Discover />;
 }

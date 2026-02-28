@@ -11,12 +11,19 @@ export default function ClosestSchoolCard({ school }) {
       key={school.id}
       className="flex items-center justify-center gap-4 cursor-pointer p-4 border border-gray-200 bg-white rounded-xl hover:shadow-md transition"
     >
-      <img
-        src={ENDPOINT + school.branding.logo.file}
-        alt={school.name}
-        className="w-11 h-11 rounded-xl object-cover"
-      />
       <div className="flex-1 gap-2 flex flex-col">
+        <div className="flex items-center justify-between">
+          <img
+            src={ENDPOINT + school.branding.logo.file}
+            alt={school.name}
+            className="w-11 h-11 rounded-xl object-cover"
+          />
+          <Button
+            to={`/s/${school?.slug}`}
+            variant="ghost"
+            text={"Learn more"}
+          />
+        </div>
         <p className="font-semibold text-gray-800 leading-none">
           {school.name}
         </p>
@@ -50,13 +57,6 @@ export default function ClosestSchoolCard({ school }) {
             </div>
           </div>
         )}
-        <div className="mt-2">
-          <Button
-            to={`/s/${school?.slug}`}
-            variant="outline"
-            text={"View Details"}
-          />
-        </div>
       </div>
     </div>
   );

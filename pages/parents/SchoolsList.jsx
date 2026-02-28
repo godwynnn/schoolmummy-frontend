@@ -153,7 +153,7 @@ function SchoolsList() {
         <main className="max-w-7xl mx-auto px-6 py-10">
           {/* <!-- Stats and Quick Filters --> */}
           <div className="flex flex-wrap items-center justify-between mb-8 gap-4">
-            <h2 className="font-bold text-gray-700 :text-white">
+            <h2 className="font-bold text-gray-500 :text-white">
               Showing {schools.length} School(s)
             </h2>
             <div className="grid  grid-cols-4 max-sm:grid-cols-2 gap-1 overflow-x-auto pb-2 scrollbar-hide">
