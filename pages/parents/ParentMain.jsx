@@ -5,10 +5,11 @@ import { submitRequest } from "../../utils/submitRequest";
 import CircularLoading from "../../components/CircularLoading";
 import CustomVerticalTab from "../../components/CustomVerticalTab";
 
-import { Home, Users2 } from "lucide-react";
+import { Briefcase, Home, Users2 } from "lucide-react";
 import { useUserContext } from "../../contexts/UserContext";
 import ChildrenTab from "./components/ChildrenTab";
 import Dashboard from "./components/Dashboard";
+import Contracts from "./components/Contracts";
 
 export default function ParentMain() {
   const [children, setChildren] = useState([]);
@@ -55,12 +56,13 @@ export default function ParentMain() {
         />
       ),
     },
-    // {
-    //   label: "Request Access",
-    //   value: "Request_access",
-    //   icon: DoorOpen,
-    //   content: <RequestSchoolChildAccess children={children} />,
-    // },
+
+    {
+      label: "Contracts",
+      value: "contracts",
+      icon: Briefcase,
+      content: <Contracts/>,
+    },
   ]);
 
   return (
