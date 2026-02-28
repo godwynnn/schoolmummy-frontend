@@ -4,57 +4,57 @@ import { submitRequest } from '../../utils/submitRequest'
 import { useParams } from 'react-router-dom'
 
 function TeacherContractInvoice() {
-    const [invoice,setInvoice]=useState()
-    const {tiid}=useParams()
+    const [invoice, setInvoice] = useState()
+    const { tiid } = useParams()
 
 
-    useEffect(()=>{
+    useEffect(() => {
         submitRequest({
-            url:`/teacher/invoice/${tiid}`,
-            method:'GET',
-            onSuccess:(res)=>{
+            url: `/teacher/invoice/${tiid}`,
+            method: 'GET',
+            onSuccess: (res) => {
                 console.log(res)
                 setInvoice(res?.data)
             },
-            onError:(res)=>{
+            onError: (res) => {
                 console.log(res)
             }
         })
 
-    },[])
+    }, [])
 
 
 
 
     const ApproveInvoiceRequest = (id) => {
-            submitRequest({
-                url: `/teacher/pay/request/approve/${id}`,
-                method: 'POST',
-                onSuccess: (res) => {
-                    // console.log(res)
-                    setInvoice(res?.data)
-                },
-                onError: (res) => {
-                    // console.log(res)
-                }
-            })
-        }
-    
-    
-        const RejectInvoiceRequest = (id) => {
-            submitRequest({
-                url: `/teacher/pay/request/reject/${id}`,
-                method: 'POST',
-                onSuccess: (res) => {
-                    // console.log(res)
-                    setInvoice(res?.data)
-                },
-                onError: (res) => {
-                    // console.log(res)
-                }
-            })
-        }
-    
+        submitRequest({
+            url: `/teacher/pay/request/approve/${id}`,
+            method: 'POST',
+            onSuccess: (res) => {
+                // console.log(res)
+                setInvoice(res?.data)
+            },
+            onError: (res) => {
+                // console.log(res)
+            }
+        })
+    }
+
+
+    const RejectInvoiceRequest = (id) => {
+        submitRequest({
+            url: `/teacher/pay/request/reject/${id}`,
+            method: 'POST',
+            onSuccess: (res) => {
+                // console.log(res)
+                setInvoice(res?.data)
+            },
+            onError: (res) => {
+                // console.log(res)
+            }
+        })
+    }
+
 
 
     return (
@@ -67,14 +67,14 @@ function TeacherContractInvoice() {
                         <div>
                             <nav className="flex items-center gap-2 text-xs text-slate-gray mb-2 uppercase tracking-wider font-semibold">
                                 <span>Payments</span>
-                                <span className="material-symbols-outlined text-sm"><ChevronRight/></span>
+                                <span className="material-symbols-outlined text-sm"><ChevronRight /></span>
                                 <span className="text-primary">Review Request</span>
                             </nav>
                             <h1 className="text-charcoal text-3xl font-bold leading-tight">Payment Request Review</h1>
                             <p className="text-slate-gray text-sm mt-1">Review the details below to approve or reject the tutor's submitted invoice.</p>
                         </div>
                         <div className="flex items-center gap-2 bg-yellow-50 text-yellow-700 px-3 py-1.5 rounded-lg border border-yellow-100 self-start md:self-auto">
-                            <span className="material-symbols-outlined text-lg"><CalendarCheck2/></span>
+                            <span className="material-symbols-outlined text-lg"><CalendarCheck2 /></span>
                             <span className="text-sm font-medium">{invoice?.status}</span>
                         </div>
                     </div>
@@ -117,11 +117,11 @@ function TeacherContractInvoice() {
                                 <table className="w-full text-left border-collapse">
                                     <thead>
                                         <tr className="border-b border-slate-100">
-                                            <th className="px-6 py-4 text-xs font-bold text-slate-gray uppercase">Description</th>
-                                            <th className="px-6 py-4 text-xs font-bold text-slate-gray uppercase text-center">Contract Hours</th>
-                                            <th className="px-6 py-4 text-xs font-bold text-slate-gray uppercase text-right">Hours</th>
-                                            <th className="px-6 py-4 text-xs font-bold text-slate-gray uppercase text-right">Rate(hr)</th>
-                                            <th className="px-6 py-4 text-xs font-bold text-slate-gray uppercase text-right">Amount</th>
+                                            <th className="px-6 py-4 text-xs font-bold text-slate-gray ">Description</th>
+                                            <th className="px-6 py-4 text-xs font-bold text-slate-gray  text-center">Contract Hours</th>
+                                            <th className="px-6 py-4 text-xs font-bold text-slate-gray  text-right">Hours</th>
+                                            <th className="px-6 py-4 text-xs font-bold text-slate-gray  text-right">Rate/hr</th>
+                                            <th className="px-6 py-4 text-xs font-bold text-slate-gray  text-right">Amount</th>
                                         </tr>
                                     </thead>
                                     <tbody className="text-sm">
@@ -132,7 +132,7 @@ function TeacherContractInvoice() {
                                             <td className="px-6 py-4 text-right">N{invoice?.contract?.proposed_rate}</td>
                                             <td className="px-6 py-4 text-right font-medium">N{invoice?.amount_requested}</td>
                                         </tr>
-                                        
+
                                     </tbody>
                                     <tfoot>
                                         {/* <tr className="bg-slate-50/50">
@@ -150,18 +150,29 @@ function TeacherContractInvoice() {
                             </div>
                         </div>
                         {/* <!-- Reviewer Comments Section --> */}
-                        
+
                     </div>
                     {/* <!-- Actions --> */}
                     <div className="flex flex-col-reverse md:flex-row items-center justify-end gap-3 mb-10">
-                        <button onClick={()=>RejectInvoiceRequest(invoice?.id)} className="w-full md:w-auto px-6 py-2.5 rounded-lg border border-red-600 text-red-600 font-semibold text-sm hover:bg-red-600/10 transition-colors flex items-center justify-center gap-2">
-                            <span className="material-symbols-outlined text-lg"><X/></span>
-                            Reject Request
-                        </button>
-                        <button onClick={()=>ApproveInvoiceRequest(invoice?.id)} className="w-full md:w-auto px-8 py-2.5 rounded-lg bg-teal-400 text-white font-bold text-sm hover:bg-primary/90 shadow-sm shadow-primary/20 transition-all flex items-center justify-center gap-2">
-                            <span className="material-symbols-outlined text-lg"><CheckCircle/></span>
-                            Approve Payment
-                        </button>
+                        {!['pending', 'cancelled'].includes(invoice?.status) ?
+
+                            <p className='text-2xl font-semibold'>Cleared</p>
+
+                            :
+                            <>
+
+                                <button onClick={() => RejectInvoiceRequest(invoice?.id)} className="w-full md:w-auto px-6 py-2.5 rounded-lg border border-red-600 text-red-600 font-semibold text-sm hover:bg-red-600/10 transition-colors flex items-center justify-center gap-2">
+                                    <span className="material-symbols-outlined text-lg"><X /></span>
+                                    Reject Request
+                                </button>
+                                <button onClick={() => ApproveInvoiceRequest(invoice?.id)} className="w-full md:w-auto px-8 py-2.5 rounded-lg bg-teal-400 text-white font-bold text-sm hover:bg-primary/90 shadow-sm shadow-primary/20 transition-all flex items-center justify-center gap-2">
+                                    <span className="material-symbols-outlined text-lg"><CheckCircle /></span>
+                                    Approve Payment
+                                </button>
+
+                            </>
+                        }
+
                     </div>
                 </div>
             </main>
