@@ -52,7 +52,7 @@ export default function FeaturedDiscoveries({ featured }) {
                       {slide.interest_key}
                     </span>
 
-                    <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-display font-bold text-white mb-4 leading-tight">
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-display font-bold text-white mb-4 leading-tight">
                       {slide.title}
                     </h2>
 
