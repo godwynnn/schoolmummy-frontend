@@ -77,7 +77,7 @@ function Contracts() {
                 </div>
                 {/* <!-- Chips & Filtering --> */}
                 <div className="flex flex-wrap items-center justify-between gap-4 mb-6 bg-white dark:bg-[#1a2e2e] p-3 rounded-xl border border-[#dbe6e6] dark:border-[#2a3f3f]">
-                    <div className="flex gap-2 p-1 overflow-x-auto no-scrollbar">
+                    {/* <div className="flex gap-2 p-1 overflow-x-auto no-scrollbar">
                         <button className="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-gray-500 text-white px-4 text-sm font-bold">
                             All Requests
                         </button>
@@ -85,7 +85,7 @@ function Contracts() {
                             Pending <span className="bg-primary/20 text-primary px-1.5 rounded text-[10px] font-bold">42</span>
                         </button>
 
-                    </div>
+                    </div> */}
                     {/* <div className="flex gap-2">
                         <button className="flex h-9 items-center justify-center gap-2 rounded-lg bg-[#f0f4f4] dark:bg-[#112121] text-[#111818] dark:text-gray-300 px-4 text-sm font-medium border border-[#dbe6e6] dark:border-[#2a3f3f]">
                             <span className="material-symbols-outlined text-lg">filter_list</span> Filter
