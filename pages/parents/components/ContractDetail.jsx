@@ -100,7 +100,7 @@ function ContractDetail() {
                         <div className="relative group">
 
 
-                            <div className="appearance-none w-full bg-white border border-slate-200 rounded-lg px-4 py-2.5 pr-10 text-sm font-semibold focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all cursor-pointer">
+                            <div className="appearance-none w-full bg-white border border-slate-200 rounded-lg px-4 py-2.5 pr-10 text-sm font-semibold focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all ">
 
 
 
@@ -116,7 +116,6 @@ function ContractDetail() {
 
 
 
-                            <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-secondary-gray"><ChevronDown /></span>
                         </div>
                     </div>
                 </div>
@@ -149,12 +148,12 @@ function ContractDetail() {
                                     </div>
                                     <div className="space-y-1">
                                         <p className="text-xs font-semibold text-secondary-gray uppercase tracking-wide">Total Hours Logged</p>
-                                        <p className="text-md font-bold text-charcoal">32.5 <span className="text-sm font-normal text-secondary-gray">hrs</span></p>
+                                        <p className="text-md font-bold text-charcoal">{contract?.duration} <span className="text-sm font-normal text-secondary-gray">hrs</span></p>
                                     </div>
-                                    <div className="space-y-1">
+                                    {/* <div className="space-y-1">
                                         <p className="text-xs font-semibold text-secondary-gray uppercase tracking-wide">Total Earned to Date</p>
                                         <p className="text-md font-bold text-primary">$1,787.50</p>
-                                    </div>
+                                    </div> */}
                                 </div>
                             </div>
                         </section>
@@ -162,7 +161,7 @@ function ContractDetail() {
                         <section className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
                             <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
                                 <h3 className="font-bold text-charcoal">Recent Sessions</h3>
-                                <button className="text-primary text-sm font-semibold hover:underline">View All</button>
+                                {/* <button className="text-primary text-sm font-semibold hover:underline">View All</button> */}
                             </div>
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left border-collapse">

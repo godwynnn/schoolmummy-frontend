@@ -140,7 +140,7 @@ function Contracts() {
                                     <th className="px-4 py-3 font-semibold text-neutral-500 uppercase tracking-wider text-[11px]">Hourly Rate</th>
                                     <th className="px-4 py-3 font-semibold text-neutral-500 uppercase tracking-wider text-[11px]">Total Amount</th>
                                     <th className="px-4 py-3 font-semibold text-neutral-500 uppercase tracking-wider text-[11px]">Status</th>
-                                    <th className="px-6 py-3 font-semibold text-neutral-500 uppercase tracking-wider text-[11px] text-right">Actions</th>
+                                    {/* <th className="px-6 py-3 font-semibold text-neutral-500 uppercase tracking-wider text-[11px] text-right">Actions</th> */}
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-neutral-100">
