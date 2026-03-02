@@ -29,7 +29,7 @@ function Contracts() {
     });
 
     const TotalApproved = contracts?.filter((contract) => {
-        return contract?.status === "approved";
+        return contract?.status === "accepted";
     });
 
     const TotalRejected = contracts?.filter((contract) => {
