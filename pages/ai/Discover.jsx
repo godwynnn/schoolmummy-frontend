@@ -1,5 +1,3 @@
-import { Tooltip } from "@mui/material";
-import { SlidersHorizontal, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import CircularLoading from "../../components/CircularLoading";
@@ -43,41 +41,15 @@ export default function Discover() {
       (!userInterest.interests || userInterest.interests.length === 0));
 
   return (
-    <section className="p-2">
-      <div className="mb-10">
-        <div className="flex justify-between gap-2">
-          <h2 className="text-2xl font-extrabold text-charcoal flex items-center gap-3">
-            <Sparkles className="text-primary text-green-600" size={22} />
-            Discover
+    <section className=" px-4 sm:px-6 lg:px-8 pt-5  min-h-screen">
+      <div className="mb-5">
+        <div className="flex flex-col justify-between">
+          <h2 className="text-2xl font-extrabold text-charcoal flex items-center">
+            {/* <Sparkles className="text-primary text-green-600" size={22} /> */}
+            Your Daily Discoveries
           </h2>
-
-          <span
-            onClick={() => {
-              setModalStatus({
-                isOpen: true,
-                title: "Adjust Your Interests",
-                content: (
-                  <SelectInterests
-                    onCompleted={fetchUserInterests}
-                    setModalStatus={setModalStatus}
-                  />
-                ),
-              });
-            }}
-            className="hover:bg-gray-100 cursor-pointer h-10  flex items-center justify-center p-0 w-10 rounded-full"
-          >
-            <Tooltip title="Adjust your interests">
-              <SlidersHorizontal
-                className="text-gray-700"
-                size={25}
-                strokeWidth={1.5}
-              />
-            </Tooltip>
-          </span>
+          <p className="text-slate-500">Inspired by your interests.</p>
         </div>
-        <p className="text-sm text-slate-500 mt-1">
-          Personalized lessons based on your interests.
-        </p>
       </div>
       {shouldShowSelectInterests ? (
         <SelectInterests onCompleted={fetchUserInterests} />

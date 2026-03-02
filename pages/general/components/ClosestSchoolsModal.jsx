@@ -1,5 +1,6 @@
+import { Tooltip } from "@mui/material";
 import { AnimatePresence, motion } from "framer-motion";
-import { Dot, MapPin, X } from "lucide-react";
+import { Dot, LocateIcon, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import CustomSelect from "../../../components/CustomSelect";
@@ -73,15 +74,17 @@ export default function ClosestSchoolsModal() {
   return (
     <>
       {/* Floating Button */}
-      <button
-        onClick={() => {
-          setOpen(true);
-          handleLocate();
-        }}
-        className="fixed cursor-pointer bottom-6 right-6 bg-sky-700 text-white p-4 rounded-full shadow-xl hover:scale-110 transition-all"
-      >
-        <MapPin size={22} />
-      </button>
+      <Tooltip title={"Find closest schools"}>
+        <button
+          onClick={() => {
+            setOpen(true);
+            handleLocate();
+          }}
+          className="fixed cursor-pointer bottom-6 right-6 bg-sky-700 text-white p-4 rounded-full shadow-xl hover:scale-110 transition-all"
+        >
+          <LocateIcon size={22} />
+        </button>
+      </Tooltip>
 
       {/* Modal */}
       <AnimatePresence>
