@@ -2,17 +2,19 @@ import {
     Banknote, Calendar, ChevronLeft,
     ChevronRight, Clock,
     Filter, GraduationCap, Search,
-    TrendingDown, TrendingUp, Edit
+    TrendingDown, TrendingUp, Edit,
+    BanknoteArrowDown
 } from 'lucide-react'
 import React from 'react'
 import { useModalContext } from '../../../../contexts/ModalContext'
 import SetupPaymentDetails from './SetupPaymentDetails';
+import Withdraw from './Withdraw';
 
 function EarningsDashboard() {
   const { setModalStatus } = useModalContext();
   return (
     <>
-      <main className="max-w-[1200px] mx-auto px-4 md:px-10 py-8">
+      <main className="  px-0 md:px-1 py-8">
         {/* <!-- Page Heading --> */}
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div className="flex flex-col gap-1">
@@ -26,7 +28,7 @@ function EarningsDashboard() {
 
 
                     <div className="flex items-center gap-2 text-sm bg-white dark:bg-background-dark/50 p-2 rounded-lg ">
-                        <span className="material-symbols-outlined text-lg font-semibold">25/hr</span>
+                        {/* <span className="material-symbols-outlined text-lg font-semibold">25/hr</span>
                         <span
                             onClick={() =>
                                 setModalStatus(() => ({
@@ -39,7 +41,25 @@ function EarningsDashboard() {
                             }
                             className=" sm:flex  cursor-pointer items-center justify-center rounded-full border border-gray-300 p-2 hover:bg-gray-100  text-sm font-bold transition-all ">
                             <span className="truncate"><Edit/></span>
+                        </span> */}
+
+
+                        <span className="material-symbols-outlined text-lg font-semibold">Withdraw</span>
+                        <span
+                            onClick={() =>
+                                setModalStatus(() => ({
+                                    isOpen: true,
+                                    content: (
+                                        <Withdraw />
+                                    ),
+                                    title: `Select Bank`,
+                                }))
+                            }
+                            className=" sm:flex  cursor-pointer items-center justify-center rounded-full border border-gray-300 p-2 hover:bg-gray-100  text-sm font-bold transition-all ">
+                            <span className="truncate"><BanknoteArrowDown/></span>
                         </span>
+
+
                     </div>
                     
                     {/* <div className="flex items-center gap-2 text-sm bg-white dark:bg-background-dark/50 p-2 rounded-lg border border-[#cfe7e5] dark:border-white/10">
