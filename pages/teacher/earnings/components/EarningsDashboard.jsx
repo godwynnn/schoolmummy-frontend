@@ -52,7 +52,7 @@ function EarningsDashboard() {
                                     content: (
                                         <Withdraw />
                                     ),
-                                    title: `Select Bank`,
+                                    title: `Withdraw`,
                                 }))
                             }
                             className=" sm:flex  cursor-pointer items-center justify-center rounded-full border border-gray-300 p-2 hover:bg-gray-100  text-sm font-bold transition-all ">
