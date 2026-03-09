@@ -13,7 +13,7 @@ function Withdraw() {
     const { setModalStatus } = useModalContext();
     const [selected, setSelected] = useState(false)
     const [paymentData, setPaymentData] = useState({
-        'amount': null,
+        'amount': 0.00,
         'bank': selectedBank,
         'narration': ''
     })

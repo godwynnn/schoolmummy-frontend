@@ -9,20 +9,20 @@ function PaymentEntry({ setPaymentData, paymentData, selected, setSelected }) {
 
     const handleSubmit = (e) => {
         console.log(paymentData)
-        setLoading(true)
-        submitRequest({
-            url: '/pay/fw/initiate-payout',
-            method: 'POST',
-            data: paymentData,
-            onSuccess: (res) => {
-                console.log(res)
-                setLoading(false)
-            },
-            onError: (res) => {
-                console.log(res)
-                setLoading(false)
-            },
-        })
+        // setLoading(true)
+        // submitRequest({
+        //     url: '/pay/fw/initiate-payout',
+        //     method: 'POST',
+        //     data: paymentData,
+        //     onSuccess: (res) => {
+        //         console.log(res)
+        //         setLoading(false)
+        //     },
+        //     onError: (res) => {
+        //         console.log(res)
+        //         setLoading(false)
+        //     },
+        // })
 
     }
     return (
@@ -37,9 +37,15 @@ function PaymentEntry({ setPaymentData, paymentData, selected, setSelected }) {
 
                             <div className='pl-10'>
                                 <Input
-                                    onChange={(val) => { setPaymentData((prev) => ({ ...prev, 'amount': Number(val) })) }}
+                                    onChange={(val) => { 
+                                        const value = Math.max(1, Number(val));
+                                        
+                                        setPaymentData((prev) => ({ ...prev, 'amount':value })) 
+                                    
+                                    }}
                                     value={paymentData.amount}
-                                    className="w-full h-16 pl-12 pr-4 rounded-xl border-2 border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-2xl font-bold focus:border-primary focus:ring-0 transition-all placeholder:text-slate-300 dark:placeholder:text-slate-600" placeholder="0.00" type="number"
+                                    // value={paymentData.amount ? paymentData.amount.toLocaleString() : 0}
+                                    className="w-full h-16 pl-12 pr-4 rounded-xl border-2 border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-2xl font-bold focus:border-primary focus:ring-0 transition-all placeholder:text-slate-300 dark:placeholder:text-slate-600" placeholder="0.00" type="text"
 
 
 
