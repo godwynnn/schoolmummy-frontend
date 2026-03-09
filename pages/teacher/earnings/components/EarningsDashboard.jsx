@@ -50,7 +50,7 @@ function EarningsDashboard() {
                                 setModalStatus(() => ({
                                     isOpen: true,
                                     content: (
-                                        <Withdraw />
+                                        <Withdraw/>
                                     ),
                                     title: `Withdraw`,
                                 }))

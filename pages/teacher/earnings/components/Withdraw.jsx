@@ -3,11 +3,14 @@ import React, { useEffect, useState } from 'react'
 import { submitRequest } from '../../../../utils/submitRequest'
 import PaymentEntry from './PaymentEntry'
 import CircularLoading from '../../../../components/CircularLoading'
+import { useNavigate } from 'react-router-dom'
+import { useModalContext } from '../../../../contexts/ModalContext'
 
 
 function Withdraw() {
     const [Banks, setBanks] = useState()
     const [selectedBank, setSelectedBank] = useState()
+    const { setModalStatus } = useModalContext();
     const [selected, setSelected] = useState(false)
     const [paymentData, setPaymentData] = useState({
         'amount': null,
@@ -15,6 +18,7 @@ function Withdraw() {
         'narration': ''
     })
     const [Loading, setLoading] = useState(true)
+    const navigate=useNavigate()
 
     useEffect(() => {
         setLoading(true)
@@ -27,7 +31,7 @@ function Withdraw() {
                     setLoading(false)
                 }
             },
-            onError: () => {
+            onError: (res) => {
                 console.log(res)
                 
                 setLoading(false)
@@ -62,7 +66,7 @@ function Withdraw() {
                                 </div>
                                 {/* <!-- Account List --> */}
 
-                                {Banks.length > 0 ?
+                                {Banks?.length > 0 ?
                                     <div className="space-y-4">
                                         {/* <!-- Account Card 1 --> */}
                                         {Banks?.map((bank) => {
@@ -108,7 +112,12 @@ function Withdraw() {
 
                                     // {/* <!-- Empty State Suggestion (Commented out but logic included in styling) --> */}
                                     // {/* <!-- */}
-                                    <div className="mt-12 flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-800 py-16 text-center">
+                                    <div onClick={()=>{navigate('/account?tab=payment')
+                                        setTimeout(()=>{
+                                            setModalStatus({isOpen:false})
+                                        },500)
+
+                                    }} className="mt-12 cursor-pointer flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-800 py-16 text-center">
                                         <div className="mb-4 rounded-full bg-slate-100 dark:bg-slate-800 p-4">
                                             <span className="material-symbols-outlined text-4xl text-slate-400"><Banknote /></span>
                                         </div>
