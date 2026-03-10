@@ -80,6 +80,7 @@ export default function AccountDetailForm({ setAccountDetail }) {
       params: { country: form.country },
       onSuccess: (res) => {
         if (res.status === "success") {
+          console.log(res)
           setBanks(res.banks || []);
         } else {
           setBanks([]);
@@ -117,7 +118,7 @@ export default function AccountDetailForm({ setAccountDetail }) {
     setVerifying(true);
 
     submitRequest({
-      url: "/pay/verify-account",
+      url: "/pay/fw/verify-account",
       method: "GET",
       params: {
         account_number: form.account_number,
@@ -127,7 +128,7 @@ export default function AccountDetailForm({ setAccountDetail }) {
         if (res.status === "success") {
           setForm((prev) => ({
             ...prev,
-            account_name: res.data.account_name,
+            account_name: res?.data?.account_name,
           }));
           setVerifying(false);
           setAccountVerified(true);
@@ -151,7 +152,7 @@ export default function AccountDetailForm({ setAccountDetail }) {
     e.preventDefault();
 
     submitRequest({
-      url: "/pay/account-details",
+      url: "/pay/fw/account-details",
       method: "POST",
       data: form,
       setIsLoading,
@@ -198,7 +199,9 @@ export default function AccountDetailForm({ setAccountDetail }) {
           value: b.code,
         }))}
         onChange={(value) => {
+          
           const bank = banks.find((b) => b.code === value);
+          console.log(bank)
           setForm((prev) => ({
             ...prev,
             bank_code: value,

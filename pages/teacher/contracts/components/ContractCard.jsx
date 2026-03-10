@@ -35,10 +35,10 @@ function ContractCard({ filteredStatus, contract, handleStatusUpdate, statusLoad
                                     </td> */}
                 <td className="px-4 font-medium text-neutral-800">N{contract?.proposed_rate}/hr</td>
                 <td className="px-4 font-medium text-neutral-800">N{contract?.amount}</td>
-                <td className="px-4">
+                <td className="px-4 text-left">
                     <span className="status-badge-pending px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase">{contract?.status}</span>
                 </td>
-                <td className="px-0 relative">
+                {/* <td className="px-0 relative">
                     <div className="flex justify-end-safe relative">
                         <Dropdown
                             className=""
@@ -76,7 +76,7 @@ function ContractCard({ filteredStatus, contract, handleStatusUpdate, statusLoad
 
 
                     </div>
-                </td>
+                </td> */}
             </tr>
 
         </>

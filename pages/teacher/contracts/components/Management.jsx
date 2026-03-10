@@ -81,9 +81,10 @@ function Management({contract,serviceFee}) {
                                             {/* <input step="0.5" type="number" /> */}
                                             <Input
                                             type={'number'}
-                                            value={contractPaymentData?.duration}
+                                            value={Number(contractPaymentData?.duration)}
                                             onChange={(e)=>{
-                                                handleDurationChange(e)
+                                                const value = Math.max(1, Number(e));
+                                                handleDurationChange(value)
                                             }} 
 
                                             />
