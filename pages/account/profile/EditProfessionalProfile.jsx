@@ -7,7 +7,9 @@ import {
 import { Switch } from "@mui/material";
 import {
   AtSign,
+  Banknote,
   Book,
+  Edit,
   Eye,
   FileCheck,
   Image,
@@ -31,18 +33,26 @@ import EditUsername from "./components/EditUsername";
 import UploadCoverPhoto from "./components/UploadCoverPhoto";
 import UploadIntroVideo from "./components/UploadIntroVideo";
 import UploadResume from "./components/UploadResume";
+import SetupPaymentDetails from "../../teacher/earnings/components/SetupPaymentDetails";
 
 function EditProfessionalProfile() {
   const { setModalStatus } = useModalContext();
   const [professionalProfile, setProfessionalProfile] = useState(null);
+  const [serviceFee, setServiceFee] = useState()
+
+
   document.title = `${professionalProfile?.user?.first_name} ${professionalProfile?.user?.last_name} - SchoolMummy`;
   useEffect(() => {
     submitRequest({
       url: "/account/professional",
       method: "GET",
       onSuccess: (response) => {
-        if (response.status == "success") {
-          setProfessionalProfile(() => response.profile);
+        console.log(response?.service_fee)
+        if (response?.status == "success") {
+          setServiceFee(response?.service_fee)
+          setProfessionalProfile(() => response?.profile);
+          
+          
         } else if (response.error) {
           setProfessionalProfile(() => false);
           document.title = `Not found - SchoolMummy`;
@@ -67,7 +77,7 @@ function EditProfessionalProfile() {
         }
       },
       onError: (response) => {
-        toast.error( response.error || 'An error occured');
+        toast.error(response.error || 'An error occured');
       },
     });
   };
@@ -84,7 +94,7 @@ function EditProfessionalProfile() {
 
           <Switch
             checked={professionalProfile?.is_visible}
-            onChange={(e)=>changeVisibility(e.target.checked)}
+            onChange={(e) => changeVisibility(e.target.checked)}
             defaultChecked={professionalProfile?.is_visible}
           />
         </div>
@@ -218,6 +228,40 @@ function EditProfessionalProfile() {
           ))}
         </div>
       </div>
+
+
+      <div className="mt-3">
+        <div className="border-b border-b-neutral-300 ">
+          <div className="flex flex-wrap justify-between items-center pb-2 font-semibold">
+            <p className="flex gap-2 ">
+              <Banknote width={20} />
+              <span>Earnings</span>
+            </p>
+
+            <div className="flex items-center space-x-2">
+              <span className="material-symbols-outlined text-lg font-semibold">{professionalProfile?.hourly_rate}/hr</span>
+              <span
+                onClick={() =>
+                  setModalStatus(() => ({
+                    isOpen: true,
+                    content: (
+                      <SetupPaymentDetails serviceFee={serviceFee} />
+                    ),
+                    title: `Change Hourly rate`,
+                  }))
+                }
+                className=" sm:flex  cursor-pointer items-center justify-center rounded-full border border-gray-300 p-2 hover:bg-gray-100  text-sm font-bold transition-all ">
+                <span className="truncate"><Edit /></span>
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+
 
       <div className="mt-3">
         <div className="border-b border-b-neutral-300 ">
