@@ -1,25 +1,45 @@
 import { Banknote, Save } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { submitRequest } from "../../../../utils/submitRequest";
+import toastMessage from "../../../../utils/toast";
+import CircularLoading from "../../../../components/CircularLoading";
 
-function SetupPaymentDetails({ serviceFee }) {
+function SetupPaymentDetails({ serviceFee, setProfessionalProfile, professionalProfile }) {
     const [EarningsData, setEarningsData] = useState({
-        'hourly_rate': 0,
+        'hourly_rate': professionalProfile?.hourly_rate,
         'received': null
     })
+    const [Loading, setLoading] = useState(false)
 
     const commission = (serviceFee * EarningsData?.hourly_rate) / 100
     const receive = EarningsData?.hourly_rate - commission
 
 
 
-    const HandleSubmit=(e)=>{
+    const HandleSubmit = (e) => {
         e.preventDefault()
-        console.log(EarningsData)
+        // console.log(EarningsData)
+        setLoading(true)
+        submitRequest({
+            url: '/teacher/earnings',
+            method: 'POST',
+            data: EarningsData,
+            onSuccess: (res) => {
+                setProfessionalProfile(() => res?.data);
+                setLoading(false)
+                toastMessage('success', 'Updated')
+
+            },
+            onError: (res) => {
+                toastMessage('error', res?.message)
+                setLoading(false)
+            }
+        })
     }
 
-    useEffect(()=>{
-        setEarningsData((prev)=>({...prev,'received':receive}))
-    },[receive])
+    useEffect(() => {
+        setEarningsData((prev) => ({ ...prev, 'received': receive }))
+    }, [receive])
 
     return (
         <>
@@ -66,18 +86,24 @@ function SetupPaymentDetails({ serviceFee }) {
                             {/* <!--  Amount You'll Receive --> */}
                             <div className="flex flex-col gap-2">
                                 <label className="text-[#0d1b1a] dark:text-white text-sm font-semibold">Amount You'll Receive</label>
-                                <input disabled value={receive} 
-                                
-                                className="w-full h-12 outline-none px-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[#0d1b1a] dark:text-white   focus:border-transparent transition-all placeholder:text-slate-400" placeholder="You'll receive" type="number" />
+                                <input disabled value={receive}
+
+                                    className="w-full h-12 outline-none px-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[#0d1b1a] dark:text-white   focus:border-transparent transition-all placeholder:text-slate-400" placeholder="You'll receive" type="number" />
                             </div>
 
                         </div>
                         {/* <!-- Modal Footer --> */}
+
                         <div className="px-8 pb-8 pt-2 flex flex-col gap-3">
-                            <button type="submit" className="w-full h-14 cursor-pointer bg-teal-500 text-white font-bold text-base rounded-lg hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
-                                <span className="material-symbols-outlined"><Save /></span>
-                                Save Changes
-                            </button>
+                            {!Loading ?
+                                <button type="submit" className="w-full h-14 cursor-pointer bg-teal-500 text-white font-bold text-base rounded-lg hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                                    <span className="material-symbols-outlined"><Save /></span>
+                                    Save Changes
+                                </button>
+                                :
+                                <CircularLoading />
+                            }
+
                             {/* <button className="w-full cursor-pointer h-10 text-slate-500 dark:text-slate-400 font-medium text-sm hover:text-slate-800 dark:hover:text-white transition-colors">
                                 Cancel and return
                             </button> */}

@@ -245,7 +245,10 @@ function EditProfessionalProfile() {
                   setModalStatus(() => ({
                     isOpen: true,
                     content: (
-                      <SetupPaymentDetails serviceFee={serviceFee} />
+                      <SetupPaymentDetails 
+                       serviceFee={serviceFee} 
+                       professionalProfile={professionalProfile}
+                       setProfessionalProfile={setProfessionalProfile}/>
                     ),
                     title: `Change Hourly rate`,
                   }))
