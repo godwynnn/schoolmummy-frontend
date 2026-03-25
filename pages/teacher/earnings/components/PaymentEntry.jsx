@@ -1,30 +1,87 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 import { X, ArrowRight, Info } from 'lucide-react'
 import CircularLoading from '../../../../components/CircularLoading'
 import { submitRequest } from '../../../../utils/submitRequest'
 import Input from '../../../../components/Input'
+import toastMessage from '../../../../utils/toast'
+import { ENDPOINT } from '../../../../utils/env'
 
-function PaymentEntry({ setPaymentData, paymentData, selected, setSelected }) {
+function PaymentEntry({ setPaymentData, paymentData, selected, setSelected, setModalStatus }) {
     const [Loading, setLoading] = useState(false)
+    const [status, setStatus] = useState("connecting");
+    const [data, setData] = useState(null);
+    const intervalRef = useRef(null);
+
+
+    const verify_transaction = (data) => {
+        if (!data?.reference) return;
+
+        
+        const eventSource = new EventSource(
+            `${ENDPOINT}/pay/fw/verify-transaction?tx_ref=${data.reference}`,
+            { withCredentials: true } // important for auth
+        );
+        console.log('ref : ', eventSource)
+
+        eventSource.onmessage = (event) => {
+            const parsed = JSON.parse(event.data);
+            console.log(parsed)
+            //   setData(parsed);
+
+            if (parsed.status !== "pending") {
+                setStatus("completed");
+                eventSource.close();
+            } else {
+                setStatus("waiting");
+            }
+        };
+
+        eventSource.onerror = (err) => {
+            console.error("SSE error:", err);
+            setStatus("error");
+            eventSource.close();
+        };
+
+        return () => {
+            eventSource.close();
+        };
+    }
 
     const handleSubmit = (e) => {
-        console.log(paymentData)
+        // console.log(paymentData)
         setLoading(true)
         submitRequest({
             url: '/pay/fw/initiate-payout',
             method: 'POST',
             data: paymentData,
             onSuccess: (res) => {
-                console.log(res)
-                setLoading(false)
+                console.log(res?.data?.data)
+                if (res?.status == 'success') {
+                    toastMessage('success', 'initiated successfully')
+                    verify_transaction(res?.data?.data)
+                    setLoading(false)
+                    setModalStatus({ isOpen: false })
+                }else{
+                    toastMessage('success', 'initiated successfully')
+                    verify_transaction(res?.data?.data)
+                    setLoading(false)
+                    setModalStatus({ isOpen: false })
+                }
+
             },
             onError: (res) => {
-                console.log(res)
+                // console.log(res)
                 setLoading(false)
+                toastMessage('error', res?.message)
             },
         })
 
     }
+
+    //  console.log('ref : ', intervalRef)
+
+
+
     return (
         <>
             {!Loading ?
@@ -37,11 +94,11 @@ function PaymentEntry({ setPaymentData, paymentData, selected, setSelected }) {
 
                             <div className='pl-10'>
                                 <Input
-                                    onChange={(val) => { 
+                                    onChange={(val) => {
                                         const value = Math.max(1, Number(val));
-                                        
-                                        setPaymentData((prev) => ({ ...prev, 'amount':value })) 
-                                    
+
+                                        setPaymentData((prev) => ({ ...prev, 'amount': value }))
+
                                     }}
                                     value={paymentData.amount}
                                     // value={paymentData.amount ? paymentData.amount.toLocaleString() : 0}
@@ -53,7 +110,7 @@ function PaymentEntry({ setPaymentData, paymentData, selected, setSelected }) {
 
                             </div>
 
-                           
+
                         </div>
                         <div className="flex justify-between mt-3 px-1">
                             <p className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Min: 100.00</p>

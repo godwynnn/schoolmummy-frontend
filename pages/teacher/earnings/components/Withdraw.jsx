@@ -149,7 +149,7 @@ function Withdraw() {
                             <PaymentEntry
                                 // handleSubmit={handleSubmit}
                                 setPaymentData={setPaymentData} paymentData={paymentData}
-                                selected={selected} setSelected={setSelected}
+                                selected={selected} setSelected={setSelected} setModalStatus={setModalStatus}
                             />
 
                         }
