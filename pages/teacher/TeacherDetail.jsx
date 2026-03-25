@@ -50,15 +50,15 @@ function TeacherDetail() {
                                 </div>
                                 <p className="text-slate-500 dark:text-slate-400 text-lg font-medium">Expert GCSE Maths &amp; Physics Tutor</p>
                                 <div className="flex items-center justify-center sm:justify-start gap-4 mt-2">
-                                    <div className="flex items-center gap-1 text-primary">
+                                    {/* <div className="flex items-center gap-1 text-primary">
                                         <span className="material-symbols-outlined text-base fill-current"><Star /></span>
                                         <span className="font-bold">4.9</span>
                                         <span className="text-slate-400 dark:text-slate-500 font-normal text-sm">(124 reviews)</span>
-                                    </div>
-                                    <div className="flex items-center gap-1 text-slate-500 dark:text-slate-400">
+                                    </div> */}
+                                    {/* <div className="flex items-center gap-1 text-slate-500 dark:text-slate-400">
                                         <span className="material-symbols-outlined text-base"><History /></span>
                                         <span className="text-sm">540+ Lessons Taught</span>
-                                    </div>
+                                    </div> */}
                                 </div>
                             </div>
                         </div>

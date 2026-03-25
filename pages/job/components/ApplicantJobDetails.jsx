@@ -13,7 +13,7 @@ export default function ApplicantJobDetails({ job, jobApplication }) {
                 <CheckOutlined fontSize="small" /> Applied
               </p>
             ) : (
-              <Button to={`/job/apply/${job.id}`} text={"Apply"} />
+              <Button to={`/job/apply/${job?.id}`} text={"Apply"} />
             )}
           </div>
           {/* {<JobParameters job={job} />} */}

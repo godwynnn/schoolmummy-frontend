@@ -23,6 +23,7 @@ function Apply() {
   });
   const { setIsLoading } = useLoadingContext();
   const [submitBtnDisabled, setSubmitBtnStatus] = useState(true);
+  console.log(param)
 
   useEffect(() => {
     if (job) {
@@ -69,7 +70,7 @@ function Apply() {
         setIsLoading(() => false);
         if (response["status"] == "success") {
           toastMessage("success", "Application sent successfully");
-          navigate(`/job/detail/${job.id}`);
+          navigate(`/job/detail/${job?.id}`);
         } else if (response["status"] == "error") {
           toastMessage("error", response["error"]);
         }
@@ -79,6 +80,7 @@ function Apply() {
         setIsLoading(() => false);
       });
   };
+  
 
   return (
     <div className="md:p-5 p-3">

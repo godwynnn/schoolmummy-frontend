@@ -9,20 +9,20 @@ function PaymentEntry({ setPaymentData, paymentData, selected, setSelected }) {
 
     const handleSubmit = (e) => {
         console.log(paymentData)
-        // setLoading(true)
-        // submitRequest({
-        //     url: '/pay/fw/initiate-payout',
-        //     method: 'POST',
-        //     data: paymentData,
-        //     onSuccess: (res) => {
-        //         console.log(res)
-        //         setLoading(false)
-        //     },
-        //     onError: (res) => {
-        //         console.log(res)
-        //         setLoading(false)
-        //     },
-        // })
+        setLoading(true)
+        submitRequest({
+            url: '/pay/fw/initiate-payout',
+            method: 'POST',
+            data: paymentData,
+            onSuccess: (res) => {
+                console.log(res)
+                setLoading(false)
+            },
+            onError: (res) => {
+                console.log(res)
+                setLoading(false)
+            },
+        })
 
     }
     return (

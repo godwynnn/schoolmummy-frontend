@@ -93,7 +93,7 @@ function ContractDetail() {
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
                     <div className="space-y-1">
                         <h1 className="text-2xl font-extrabold tracking-tight text-charcoal">Contract Management</h1>
-                        <p className="text-secondary-gray text-base">Overview of your active tutoring agreement with Alex Johnson.</p>
+                        <p className="text-secondary-gray text-base">Overview of your active tutoring agreement with {contract?.teacher?.first_name} {contract?.teacher?.last_name}.</p>
                     </div>
                     <div className="flex flex-col gap-2 min-w-[200px]">
                         <label className="text-xs font-bold uppercase tracking-wider text-secondary-gray">Contract Status</label>

@@ -1,4 +1,4 @@
-import { IdCard, Search, TrendingUp, UserPlus2Icon,GraduationCap } from "lucide-react";
+import { IdCard, Search, TrendingUp, UserPlus2Icon,GraduationCap, BriefcaseMedicalIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import AddChild from "./AddChild";
 import ParentCardFront from "./ParentCardFront";
@@ -66,6 +66,12 @@ export default function Dashboard({ user, setModalStatus, setChildren }) {
           content: <ParentCardFront user={user} role={"Parent"} />,
           title: `My ID Card`,
         })),
+    },
+    {
+      title: "Create Job",
+      to: "/job/parent/create",
+      Icon: BriefcaseMedicalIcon,
+      color: "green",
     },
   ];
 

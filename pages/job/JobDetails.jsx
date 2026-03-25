@@ -19,7 +19,7 @@ function JobDetails() {
     GET({ url: "/job/detail", params: { job_id: param.id } })
       .then((response) => {
         if (response.status == "success") {
-          setJob(() => response.job);
+          setJob(() => response?.job);
         } else if (response.error) {
           toastMessage("error", response.error);
         }
@@ -50,7 +50,7 @@ function JobDetails() {
       </div>
       {job != null ? (
         <>
-          {job.user.id == user?.id ? (
+          {job?.user?.id == user?.id ? (
             <OwnerJobDetails job={job} applications={jobApplications} />
           ) : (
             <ApplicantJobDetails job={job} jobApplication={jobApplication} />
