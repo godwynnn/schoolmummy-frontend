@@ -28,7 +28,7 @@ export default function FeaturedDiscoveries({ featured }) {
   return (
     featured.length > 0 && (
       <section className="relative group mb-12">
-        <div className="relative w-full h-[400px] sm:h-[450px] md:h-[450px] lg:h-[500px] overflow-hidden rounded-xl bg-slate-200 dark:bg-slate-800 shadow-xl">
+        <div className="relative w-full h-[480px] sm:h-[450px] md:h-[450px] lg:h-[500px] overflow-hidden rounded-xl bg-slate-200 dark:bg-slate-800 shadow-xl">
           {featured.map((slide, index) => (
             <div
               key={slide.id}
