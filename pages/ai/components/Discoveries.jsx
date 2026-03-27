@@ -80,7 +80,7 @@ export default function Discoveries({ fetchUserInterests, userInterest }) {
 
   return (
     <main className="overflow-y-auto custom-scrollbar min-h-screen relative">
-      <div className="flex flex-col max-w-7xl mx-auto pb-24">
+      <div className="flex flex-col mx-auto pb-24">
         {/* Featured */}
         <FeaturedDiscoveries featured={featured} />
 
